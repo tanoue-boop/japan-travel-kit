@@ -22,6 +22,7 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import EsimQuickLine from "../../../components/EsimQuickLine";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import { hreflangLinks } from "../../../components/Hreflang";
+import Stay22Map from "../../../components/Stay22Map";
 
 // CTA links — both in Klook's 5% passes-and-transport band. The pass listing (1107)
 // is a new constant in lib/klook-links.ts, confirmed live through the www.klook.com
@@ -1225,6 +1226,7 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
               Haruka One-way Ticket →
             </KlookLink>
           </div>
+          <Stay22Map place="kyotoStation" />
         </section>
 
         {/* R04 (4 Dec 2026): Kansai Thru Pass status, read off Surutto KANSAI. */}

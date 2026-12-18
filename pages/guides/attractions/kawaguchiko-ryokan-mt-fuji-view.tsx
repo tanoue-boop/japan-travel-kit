@@ -21,6 +21,7 @@ import {
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * A night at Lake Kawaguchi for the Mt Fuji view. Added 12 Nov 2026
@@ -477,6 +478,7 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
               All Fujikawaguchiko hotels →
             </KlookLink>
           </div>
+          <Stay22Map place="lakeKawaguchi" />
         </section>
 
         {/* Inns */}

@@ -89,6 +89,7 @@ export default function KoTsugaikeKogenLiftTicketPage({ updated }: { updated: Pa
         {
           label: "운영 시간과 기간",
           title: "요금별 적용 기간은 언제인가요?",
+          stay22: "tsugaike",
           body: (
             <p className={styles.bodyText}>
               시즌 초·봄 시즌 요금은 시즌 개장일부터 2026년 12월 11일까지, 그리고 2027년 3월 23일부터 5월 5일까지 적용됩니다. 성수기 매표소 판매 기간은 2026년 12월 12일부터 2027년 3월 22일까지입니다. 오전권은 리프트 운행 시작부터 13:00까지, 오후권은 12:00부터 리프트 운행 종료까지 사용할 수 있습니다. 2026-27 시즌에는 야간 스키를 운영하지 않습니다.{" "}

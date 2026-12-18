@@ -842,6 +842,7 @@ export default function Nagoya2DayItineraryPage({ updated }: { updated: PageUpda
           heading="Hotel Searches for Nagoya"
           intro="Room prices and availability change by date, so each area links to Klook's hotel search for it."
           areas={nagoyaParkStayAreas}
+          mapPlace="nagoyaStation"
         />
 
         {/* When to go */}

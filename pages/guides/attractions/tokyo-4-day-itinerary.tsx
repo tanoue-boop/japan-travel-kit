@@ -689,6 +689,7 @@ export default function Tokyo4DayItineraryPage({ updated }: { updated: PageUpdat
           heading="Hotel Searches for 4 Days in Tokyo"
           intro="Availability and price are per date, so each area links to Klook's hotel search for it. Read the cancellation terms before paying."
           areas={tokyoFourDayStayAreas}
+          mapPlace="shinjuku"
         />
 
         <section className={styles.bodySection}>

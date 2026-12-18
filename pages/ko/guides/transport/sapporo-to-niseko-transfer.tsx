@@ -36,6 +36,7 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import EsimQuickLine from "../../../../components/EsimQuickLine";
 import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
 import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
+import Stay22Map from "../../../../components/Stay22Map";
 
 // Mirrors the English page (/guides/transport/sapporo-to-niseko-transfer) section by section as of
 // 2026-12-04 (task jtk-20261204-TR01): same sections, three tables, FAQ (5) and Klook CTAs in the
@@ -382,6 +383,7 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
           <p className={styles.bodyText} style={note}>
             최종 확인: 2026-12-11. 출처: {ext(SKIBUS_URL, "니세코 버스 2026-27 스키 버스, 고속 니세코호 시간표")}, {ext(SKIBUS_EN_URL, "주오버스 스키 버스 페이지(영어)")}, {ext(NU_SAPPORO_URL, "Niseko United(영어)")}. 스키 버스는 주오버스 삿포로 터미널(0570-200-600)에서 예약하며, 운행 개시일과 종료일은 적설 상황에 따라 달라집니다. 고속 니세코호의 겨울 시간표는 2026년 12월 11일부터 적용되며, 주말에는 삿포로행 첫 버스가 13:18에 도착합니다. Niseko United는 12월부터 3월까지 폭설로 버스가 지연되거나 운행이 중단될 수 있다고 안내합니다.
           </p>
+          <Stay22Map place="hirafu" />
         </section>
 
         <section className={styles.comparisonSection}>

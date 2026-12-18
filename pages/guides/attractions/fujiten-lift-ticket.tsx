@@ -222,6 +222,7 @@ export default function FujitenLiftTicketPage({ updated }: { updated: PageUpdate
         {
           label: "Shuttle bus",
           title: "Is there a bus from Kawaguchiko Station to Fujiten?",
+          stay22: "kawaguchikoStation",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Yes, a paid shuttle linked from Fujiten&apos;s{" "}

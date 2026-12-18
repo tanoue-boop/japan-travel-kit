@@ -90,6 +90,7 @@ export default function OtaruAquariumTicketsPage({ updated }: { updated: PageUpd
         {
           label: "Hours and access",
           title: "When is it open and how do you get there?",
+          stay22: "otaru",
           body: (
             <p className={styles.bodyText}>
               Winter season 12 December 2026 – 23 February 2027, 10:00–16:00 (entry until 15:30). Buses leave from

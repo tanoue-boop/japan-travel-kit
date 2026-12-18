@@ -37,6 +37,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import Stay22Map from "../../../../components/Stay22Map";
 
 // Thai edition of /guides/attractions/tokyo-snow-day-trip, as of 2026-12-13 (task jtk-20261213-TR02).
 // Same sections, tables, FAQ and Klook CTAs in the same places as the English page; every date, price
@@ -342,6 +343,7 @@ export default function ThTokyoSnowDayTripPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             ตรวจสอบล่าสุด: 2026-11-16 https://www.yeti-resort.com/ https://fujiten.net/ https://gala.co.jp/winter/
           </p>
+          <Stay22Map place="tokyoStation" />
         </section>
 
         <section className={styles.bodySection}>

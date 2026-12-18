@@ -920,6 +920,7 @@ export default function ZhTwTokyoToOsakaShinkansenPage({ updated }: { updated: P
           heading="御堂筋線沿線的大阪飯店"
           intro="這三個地區皆可從新大阪搭乘御堂筋線抵達，因此，選擇住宿地區時，應以後續行程為考量，而非前往住宿地區的交通方式。"
           areas={stayAreas}
+          mapPlace="umeda"
         />
 
         <KlookTripPrep

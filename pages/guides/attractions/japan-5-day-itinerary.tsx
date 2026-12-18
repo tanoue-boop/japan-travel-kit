@@ -888,6 +888,7 @@ export default function Japan5DayItineraryPage({ updated }: { updated: PageUpdat
           heading="Where Should You Stay for 5 Days in Japan?"
           intro="Three nights at one Tokyo address, then one beside Kyoto Station. Four nights on two hotel bills is what makes five days feel unhurried. Pick the Tokyo base by the day it helps most; in Kyoto, the single night settles it."
           areas={japanFiveDayStayAreas}
+          mapPlace="tokyoStation"
         />
 
         <EsimCtaBottom />

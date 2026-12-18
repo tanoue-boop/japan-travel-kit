@@ -262,7 +262,6 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
               <HotelStayBlock
                 city="kanazawa"
                 as="h3"
-                mapArea={false}
                 heading="Where to stay in Kanazawa on the pass week"
                 intro="Kanazawa Station is where the THUNDERBIRD connection and the shinkansen arrive; Kenrokuen and Higashi Chaya are a bus ride away."
               />

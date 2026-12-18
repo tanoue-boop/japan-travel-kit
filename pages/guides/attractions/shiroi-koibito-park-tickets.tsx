@@ -89,6 +89,7 @@ export default function ShiroiKoibitoParkTicketsPage({ updated }: { updated: Pag
         {
           label: "Hours and access",
           title: "When is it open and where is it?",
+          stay22: "sapporoStation",
           body: (
             <p className={styles.bodyText}>
               The paid area, including the factory, opens 10:00–17:30, with last admission at 16:30; New Year hours may

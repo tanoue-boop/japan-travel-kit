@@ -89,6 +89,7 @@ export default function KoAsahiyamaZooDayTripPage({ updated }: { updated: PageUp
         {
           label: "운영 시간",
           title: "아사히야마 동물원은 겨울에 언제 여나요?",
+          stay22: "sapporoStation",
           body: (
             <p className={styles.bodyText}>
               2026년: 11월 11일~12월 29일, 10:30~15:30. 2027년: 1월 2일~4월 7일, 10:30~15:30이며 2월 5~7일에는 10:30~20:30입니다. 입장 마감은 폐장 30분 전입니다.{" "}

@@ -27,6 +27,7 @@ import {
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import OtaruTenguyamaLine from "../../../components/OtaruTenguyamaLine";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Five winter days in Hokkaido (December to February), added 30 Nov 2026
@@ -473,6 +474,7 @@ export default function Hokkaido5DayWinterItineraryPage({ updated }: { updated: 
               JR Hokkaido Rail Pass →
             </KlookLink>
           </div>
+          <Stay22Map place="sapporoStation" />
         </section>
 
         <section className={styles.comparisonSection}>

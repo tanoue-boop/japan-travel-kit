@@ -95,6 +95,7 @@ export default function SapporoTeineLiftTicketPage({ updated }: { updated: PageU
         {
           label: "Hours and access",
           title: "When are the seasons and night skiing?",
+          stay22: "sapporoStation",
           body: (
             <p className={styles.bodyText}>
               The first-ski period runs from opening to 18 December 2026, the regular season from 19 December 2026 to

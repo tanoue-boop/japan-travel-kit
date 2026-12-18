@@ -1658,6 +1658,7 @@ export default function TokyoAirportTransferPage({ updated }: { updated: PageUpd
           heading="Where to Stay So the Airport Run Is Easy"
           intro="Which transfer is best depends less on the airport than on where you sleep, because only a handful of areas have a direct airport train. If you have not booked a hotel yet, picking one of these first makes the arrival and the departure straightforward — and matters most on an early-morning flight out."
           areas={tokyoAirportStayAreas}
+          mapPlace="tokyoStation"
         />
 
         {/* Klook: three things the transfer ticket does not cover (luggage card added 21 Nov 2026) */}

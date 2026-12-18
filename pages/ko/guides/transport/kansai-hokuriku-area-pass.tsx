@@ -215,7 +215,6 @@ export default function KoKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
               <HotelStayBlock
                 city="kanazawa"
                 as="h3"
-                mapArea={false}
                 heading="패스 여행 중 가나자와 숙소"
                 intro="썬더버드에서 갈아탄 신칸센이 도착하는 곳은 가나자와역이며, 겐로쿠엔과 히가시차야는 버스로 이동합니다."
               />

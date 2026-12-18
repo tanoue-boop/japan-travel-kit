@@ -148,6 +148,7 @@ export default function ShigaKogenLiftTicketPage({ updated }: { updated: PageUpd
         {
           label: "Where to stay",
           title: "Where should I stay for Shiga Kogen?",
+          stay22: "shigaKogen",
           body: (
             <>
               <p className={styles.bodyText}>

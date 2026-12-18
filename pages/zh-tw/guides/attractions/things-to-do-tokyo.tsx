@@ -38,6 +38,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel, priceLabel } from "../../../../lib/i18n";
 import { PRICES, TOKYO_GUIDE_PRICES } from "../../../../lib/attraction-prices";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import Stay22Map from "../../../../components/Stay22Map";
 
 // Mirrors the English page (pages/guides/attractions/things-to-do-tokyo.tsx) as of
 // 2026-11-07, section for section and block for block; no figures added beyond it.
@@ -839,6 +840,7 @@ export default function ZhThingsToDoTokyoPage({ updated }: { updated: PageUpdate
             <Link href="/guides/attractions/hakone-day-trip-from-tokyo" style={linkStyle}>箱根（英文）</Link>{" "}
             是溫泉的替代方案，一張周遊券涵蓋整個環線。
           </p>
+          <Stay22Map place="shinjuku" />
         </section>
 
         <EsimCtaBottom />

@@ -376,6 +376,7 @@ export default function ThNewChitoseAirportToSapporoPage({ updated }: { updated:
           heading="ลงเครื่องแล้วควรพักย่านไหนในซัปโปโร?"
           intro="รถไฟสิ้นสุดที่สถานีซัปโปโร และรถบัสจอดที่ซูซูกิโนะ โอโดริ และสถานี ราคาและห้องว่างเปลี่ยนแปลงตามวันที่เดินทาง ลิงก์ของแต่ละย่านจึงนำไปยังหน้าค้นหาโรงแรมบน Klook"
           areas={stayAreas}
+          mapPlace="sapporoStation"
         />
 
         <section className={styles.bodySection}>

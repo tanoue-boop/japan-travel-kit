@@ -15,6 +15,7 @@ import {
 import GygCompare from "../../../components/GygCompare";
 import { gygFujiBusTours, gygFujiFromTokyo } from "../../../lib/gyg-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 // Mt. Fuji Pass prices and conditions read off bus.fujikyu.co.jp/mtpass/en on 19 Oct 2026.
 // Fuji Excursion journey time and frequency from Klook's own Fuji Excursion rail page the
@@ -370,6 +371,7 @@ export default function MtFujiDayTripTokyoPage({ updated }: { updated: PageUpdat
             </Link>{" "}
             guide.
           </p>
+          <Stay22Map place="shinjuku" />
         </section>
 
         {/* Who for */}

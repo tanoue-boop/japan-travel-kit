@@ -325,7 +325,7 @@ export default function TokyoTransportationIntl({ copy, updated }: { copy: Tokyo
           </p>
         </section>
 
-        <KlookStayAreas heading={copy.stay.heading} intro={copy.stay.intro} areas={stayAreas} locale={locale} />
+        <KlookStayAreas heading={copy.stay.heading} intro={copy.stay.intro} areas={stayAreas} locale={locale} mapPlace="shinjuku" />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>{copy.pass.label}</span>

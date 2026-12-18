@@ -30,6 +30,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import JrEastPassExtras from "../../../../components/JrEastPassExtras";
+import Stay22Map from "../../../../components/Stay22Map";
 
 // Thai edition of /guides/transport/jr-east-pass, as of 2026-12-03 (task jtk-20261203-TR03).
 // Same sections, tables, FAQ (9) and Klook CTAs as the English page, in the same order. Every
@@ -673,6 +674,7 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
               เที่ยวคารุอิซาวะด้วยชินคันเซ็น →
             </KlookLink>
           </div>
+          <Stay22Map place="yuzawa" />
         </section>
 
         <section className={styles.bodySection}>

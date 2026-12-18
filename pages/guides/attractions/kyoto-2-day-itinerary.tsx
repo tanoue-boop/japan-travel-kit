@@ -1005,6 +1005,7 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
           heading="Hotel Searches for the Four Areas Above"
           intro="Which rooms are left and at what price is a per-date question, so each area links into Klook's own hotel search for it. On two days the thing to compare is not the nightly rate but how many city crossings the location saves you — which is what the why line on each one is about."
           areas={kyotoTwoDayStayAreas}
+          mapPlace="kyotoStation"
         />
 
         {/* Winter */}

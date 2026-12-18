@@ -526,6 +526,7 @@ export default function ZhCnShirakawagoWinterLightUpPage({ updated }: { updated:
           heading="观看夜间亮灯的住宿推荐"
           intro="房价和空房情况随日期变化，各住宿区域均附有 Klook 对应地区的酒店搜索链接。"
           areas={stayAreas}
+          mapPlace="takayama"
         />
 
         <section className={styles.bodySection}>

@@ -1108,6 +1108,7 @@ export default function OsakaKyotoThreeDayItineraryPage({ updated }: { updated: 
           heading="Hotel Searches for the Bases Above"
           intro="Which rooms are left and at what price is a per-date question, so each option links into Klook's own hotel search for it. On three days the thing to compare is not the nightly rate but how many city crossings and luggage moves the location saves you — which is what the why line on each one is about."
           areas={osakaKyotoThreeDayStayAreas}
+          mapPlace="namba"
         />
 
         {/* Getting there */}

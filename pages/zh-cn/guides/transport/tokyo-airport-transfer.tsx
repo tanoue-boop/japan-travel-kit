@@ -1416,6 +1416,7 @@ export default function CnTokyoAirportTransferPage({ updated }: { updated: PageU
           heading="住在哪里，机场往返最轻松"
           intro="哪一种交通最好，与其说取决于机场，不如说取决于你住哪里，因为只有少数区域有直达机场的电车。如果你还没订酒店，先从这几个区域挑一家，抵达与离开都会简单很多——坐清晨航班离开时尤其重要。"
           areas={stayAreas}
+          mapPlace="tokyoStation"
         />
 
         {/* Klook: two things the transfer ticket does not cover */}

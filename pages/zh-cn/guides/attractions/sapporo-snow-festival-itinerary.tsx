@@ -519,6 +519,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
               ] as Partial<typeof item>[])[i],
             ),
           )}
+          mapPlace="odori"
         />
 
         <section className={styles.bodySection}>

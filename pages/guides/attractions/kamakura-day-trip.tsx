@@ -8,6 +8,7 @@ import { kamakuraEnoshimaDayTourUrl, tokyoSubwayTicket, tokyoSightseeingBusTour 
 import { checkedLabel, PRICES } from "../../../lib/attraction-prices";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 // CTA link — Klook affiliate redirect (tracking link, listing confirmed live 19 Oct 2026),
 // shared with the ticket price table.
@@ -338,6 +339,7 @@ export default function KamakuraDayTripPage({ updated }: { updated: PageUpdated 
             </Link>{" "}
             covers the journey entirely.
           </p>
+          <Stay22Map place="tokyoStation" />
         </section>
 
         {/* Admissions */}

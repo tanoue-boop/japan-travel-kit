@@ -921,6 +921,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
           heading="Hotel Searches for the Three Bases Above"
           intro="Which rooms are left and at what price is a per-date question, so each base links into Klook's own hotel search for it. For festival dates the thing to compare is not the nightly rate but how far you are from a heated building — which is what the why line on each one is about."
           areas={sapporoSnowFestivalStayAreas}
+          mapPlace="odori"
         />
 
         {/* Weather */}

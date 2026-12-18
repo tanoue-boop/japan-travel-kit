@@ -95,6 +95,7 @@ export default function NikkoPassPage({ updated }: { updated: PageUpdated }) {
         {
           label: "Coverage",
           title: "NIKKO PASS All Area vs World Heritage Area: what's covered?",
+          stay22: "nikko",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               The trains are the same on both; the difference is the buses and the extras above Nikko town.

@@ -38,6 +38,7 @@ import {
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import Stay22Map from "../../../../components/Stay22Map";
 
 // Traditional Chinese (Taiwan / Hong Kong) edition of /guides/attractions/kumano-kodo-tour, as of
 // 2026-12-18 (task jtk-20261218-TR01). Same sections, five tables, FAQ (10, five of them in FAQPage as
@@ -742,6 +743,7 @@ export default function KumanoKodoTourZhTwPage({ updated }: { updated: PageUpdat
               湯峰青年旅館 →
             </KlookLink>
           </div>
+          <Stay22Map place="kumanoHongu" />
         </section>
 
         <section className={styles.bodySection}>

@@ -287,6 +287,7 @@ export default function NisekoLiftTicketPage({ updated }: { updated: PageUpdated
         {
           label: "Hours and access",
           title: "When is each Niseko area open in 2026-27?",
+          stay22: "hirafu",
           body: (
             <p className={styles.bodyText}>
               All four areas opened on 28 November 2026. Grand Hirafu and Annupuri are scheduled to run to 5 May 2027,

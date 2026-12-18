@@ -879,6 +879,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           heading="공항 이동이 편한 숙소는 어디인가요?"
           intro="숙소 위치에 따라 간사이 공항에서 이용할 열차가 달라집니다. 라피트와 하루카는 오사카 시내의 서로 다른 지역으로 운행하므로 호텔 근처에 정차하는 열차를 타면 됩니다. 아직 예약 전이라면 아래 지역 중 하나를 고르면 도착할 때와 귀국할 때의 이동이 모두 정해집니다."
           areas={stayAreas}
+          mapPlace="namba"
         />
 
         <EsimCtaBottom />

@@ -984,6 +984,7 @@ export default function ZhCnKyotoToTokyoShinkansenPage({ updated }: { updated: P
           heading="抵达东京后住在哪里"
           intro="以下住宿区域的排序依据是新干线到站后二十分钟内的交通便利性，而非整个东京行程，因此与一般的东京住宿区域推荐排名不同。丸之内排第一，因为东海道新干线站台就在东京站内；涩谷也被列入推荐区域，是因为列车在终点站前会停品川。"
           areas={stayAreas}
+          mapPlace="tokyoStation"
         />
 
         <EsimCtaBottom />

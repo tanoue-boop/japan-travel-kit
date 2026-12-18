@@ -800,6 +800,7 @@ export default function ZhCnTokyoToOsakaShinkansenPage({ updated }: { updated: P
           heading="大阪御堂筋线沿线酒店"
           intro="三个区域都在新大阪出发的御堂筋线上，因此可根据后续行程选择住宿区域，无需过多考虑如何抵达。"
           areas={stayAreas}
+          mapPlace="umeda"
         />
 
         <KlookTripPrep

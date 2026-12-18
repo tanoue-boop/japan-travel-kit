@@ -17,6 +17,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { checkedLabel, PRICES } from "../../../lib/attraction-prices";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 // This page is the day itself: the timed loop, the day's cost and the trains in and
 // out. The Freepass's own price table, coverage and break-even live on
@@ -359,6 +360,7 @@ export default function HakoneDayTripFromTokyoPage({ updated }: { updated: PageU
             compares 15 stays by area and budget, nine of them with an open-air bath in every room. The same loop spread over two days, with the museums on the
             second, is our <Link href="/guides/attractions/hakone-2-day-itinerary">Hakone 2 day itinerary</Link>.
           </p>
+          <Stay22Map place="shinjuku" />
         </section>
 
         {/* Timed loop */}

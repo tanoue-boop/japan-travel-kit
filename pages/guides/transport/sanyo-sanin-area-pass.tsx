@@ -308,6 +308,7 @@ export default function SanyoSaninAreaPassPage({ updated }: { updated: PageUpdat
         {
           label: "Coverage & map",
           title: "What does the Sanyo-San'in Area Pass cover? (map)",
+          stay22: "hiroshimaStation",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               <strong>JR West from Kansai to Hakata and the San&apos;in coast — not JR Central or JR Kyushu.</strong>{" "}

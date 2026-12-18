@@ -3,12 +3,14 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import styles from "../styles/BestEsimJapan.module.css";
 import KlookLink from "./KlookLink";
+import Stay22Map from "./Stay22Map";
 import { hreflangLinks } from "./Hreflang";
 import { EsimCtaBottom, EsimCtaTop } from "./EsimCta";
 import EsimQuickLine from "./EsimQuickLine";
 import { articleJsonLd } from "../lib/structured-data";
 import type { PageUpdated } from "../lib/page-dates";
 import type { KlookTour } from "../lib/klook-links";
+import type { Stay22Place } from "../lib/stay22";
 import { seoTags } from "./IntlSeo";
 import { Breadcrumb, Disclosure, TRAIL_BASE, breadcrumbJsonLd, faqJsonLd, type Crumb } from "./IntlChrome";
 import { JSONLD_LANG, monthLabel, type TranslatedLocale } from "../lib/i18n";
@@ -48,6 +50,11 @@ export type GuideSection = {
   afterTable?: ReactNode;
   /** Optional Klook buttons under the section (the page's own product). */
   ctas?: { href: string; label: string }[];
+  /**
+   * A Stay22 hotel map at the end of the section, under its Klook buttons (task
+   * jtk-20261218-A49): set on the section about where to stay or how to get there.
+   */
+  stay22?: Stay22Place;
 };
 
 export type ProductTicketGuideProps = {
@@ -275,6 +282,7 @@ function GuideBody({ p, t, updatedLabel }: { p: ProductTicketGuideProps; t: Labe
                 ))}
               </div>
             ) : null}
+            {s.stay22 ? <Stay22Map place={s.stay22} /> : null}
           </section>
         ))}
 

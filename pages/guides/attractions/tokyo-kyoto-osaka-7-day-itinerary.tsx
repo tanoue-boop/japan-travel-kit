@@ -1316,6 +1316,7 @@ export default function TokyoKyotoOsaka7DayItineraryPage({ updated }: { updated:
           heading="Where Should You Stay in Tokyo, Kyoto and Osaka for a 7-Day Trip?"
           intro="Beside a station that is also an interchange, in each city — and on a seven-day trip, chosen around the two moving days rather than around the sights. Tokyo Station puts the Day 4 shinkansen under your hotel; Kyoto Station is where that train arrives and where the sightseeing buses start; Namba is the Nankai terminus the Day 7 airport run leaves from. The alternatives in each city are the ones to pick if your arrival or your evenings matter more."
           areas={tokyoKyotoOsakaStayAreas}
+          mapPlace="kyotoStation"
         />
 
         {/* Budget */}

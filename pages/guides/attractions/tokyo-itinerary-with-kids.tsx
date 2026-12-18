@@ -971,6 +971,7 @@ export default function TokyoItineraryWithKidsPage({ updated }: { updated: PageU
           heading="Hotels for a Family Trip to Tokyo"
           intro="Four bases, each tied to a day in this itinerary — not a ranking of neighbourhoods. Klook's hotel search for each area opens with your dates."
           areas={tokyoKidsStayAreas}
+          mapPlace="tokyoStation"
         />
 
         {/* JR Pass / long-distance */}

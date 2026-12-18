@@ -630,6 +630,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
           heading={"搜索上述三个住宿区域的酒店"}
           intro={"还有哪些房间、多少钱要看日期，所以每个住宿地点都链接到 Klook 的酒店搜索。雪祭期间要比较的不是每晚房价，而是从住处到有暖气的室内场所有多远，每一项的说明就是在讲这件事。"}
           areas={sapporoSnowFestivalStayAreas.map((item, i) => withKlookLocale(item, LOCALE, ([{ why: "到大通一站地铁或走有遮蔽的路，新千岁来的快速 Airport 也停这里。2 月的八天里，这比任何景观都重要，因为住在这里能在会场之间回到室内。", area: "札幌站" }, { why: "门外的街道就是冰雕会场：薄野会场沿站前通南 4 到南 6 条，亮灯到 23:00，晚场看完走回去就好，不用赶末班地铁。", area: "薄野" }, { why: "札幌订满时的备选，本身也是目的地：小樽坐 JR 函馆本线快速 Airport 33 到 41 分钟，同样在 2 月举办小樽雪灯之路。", area: "小樽站" }] as Partial<typeof item>[])[i]))}
+          mapPlace="odori"
         />
 
                 <section className={styles.bodySection}>

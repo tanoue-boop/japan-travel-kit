@@ -551,6 +551,7 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
           heading="Where Should You Stay in Kyoto After Flying into Kansai?"
           intro="The HARUKA and the airport bus both end at Kyoto Station, which makes it the easy first night. Availability and price change by date, so each area links to Klook's hotel search."
           areas={kyotoStayAreas}
+          mapPlace="kyotoStation"
         />
 
         <BookingEsimCard lead="Platform numbers, the bus stand and your hotel map — get mobile data before you land at Kansai." />

@@ -242,6 +242,7 @@ export default function HokurikuAreaPassPage({ updated }: { updated: PageUpdated
         {
           label: "JR Pass",
           title: "Can you use the JR Pass to Kanazawa?",
+          stay22: "kanazawa",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Yes. The nationwide JAPAN RAIL PASS (¥50,000 for 7 days online) covers the whole Hokuriku Shinkansen

@@ -150,6 +150,7 @@ export default function ZaoOnsenLiftTicketPage({ updated }: { updated: PageUpdat
         {
           label: "Where to stay",
           title: "Where should I stay for Zao Onsen?",
+          stay22: "zao",
           body: (
             <>
               <p className={styles.bodyText}>

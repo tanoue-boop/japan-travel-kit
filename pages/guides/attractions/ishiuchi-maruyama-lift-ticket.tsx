@@ -95,6 +95,7 @@ export default function IshiuchiMaruyamaLiftTicketPage({ updated }: { updated: P
         {
           label: "Hours and access",
           title: "When is Ishiuchi Maruyama open in 2026-27?",
+          stay22: "ishiuchi",
           body: (
             <p className={styles.bodyText}>
               Winter opening is planned for 18 December 2026. The all-day ticket runs from 8:30 a.m. to 8:00 p.m.; night

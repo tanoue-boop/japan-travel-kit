@@ -503,6 +503,7 @@ export default function OkinawaWhaleWatchingPage({ updated }: { updated: PageUpd
           heading="Where to Stay for a Whale Watching Morning"
           intro="Naha hotels near Kokusai-dori, within reach of the whale boats and Tomari Port."
           areas={okinawaWhaleStayAreas}
+          mapPlace="naha"
         />
 
         <section className={styles.bodySection}>

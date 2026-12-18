@@ -103,6 +103,7 @@ export default function SunqPassPage({ updated }: { updated: PageUpdated }) {
         {
           label: "Coverage",
           title: "Where can you use the SUNQ Pass?",
+          stay22: "hakata",
           body: (
             <p className={styles.bodyText}>
               Northern Kyushu: Fukuoka, Saga, Nagasaki, Oita and Kumamoto prefectures plus Shimonoseki. Southern

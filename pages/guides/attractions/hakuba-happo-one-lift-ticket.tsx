@@ -150,6 +150,7 @@ export default function HakubaHappoOneLiftTicketPage({ updated }: { updated: Pag
         {
           label: "Hours and access",
           title: "When are the early, peak and spring seasons?",
+          stay22: "hakuba",
           body: (
             <p className={styles.bodyText}>
               The early season runs from 1 to 18 December 2026, the peak season from 19 December 2026 to 22 March 2027,

@@ -28,6 +28,7 @@ import {
   umedaSkyBuildingTicket,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * One day in Osaka, added 29 Nov 2026 (task-jtk-20261129-01).
@@ -531,6 +532,7 @@ export default function Osaka1DayItineraryPage({ updated }: { updated: PageUpdat
               HARUKA to Osaka &amp; Tennoji →
             </KlookLink>
           </div>
+          <Stay22Map place="namba" />
         </section>
 
         <section className={styles.comparisonSection}>

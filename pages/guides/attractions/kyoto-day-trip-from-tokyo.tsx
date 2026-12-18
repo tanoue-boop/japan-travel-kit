@@ -19,6 +19,7 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { hreflangLinks } from "../../../components/Hreflang";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Kyoto Day Trip from Tokyo, written for the exact phrase. Added 5 Nov 2026 (task
@@ -351,6 +352,7 @@ export default function KyotoDayTripFromTokyoPage({ updated }: { updated: PageUp
             guide compares the tour with the train. For other ways to make the journey, see{" "}
             <Link href="/guides/transport/tokyo-to-kyoto" style={LINK}>Tokyo to Kyoto compared</Link>.
           </p>
+          <Stay22Map place="tokyoStation" />
         </section>
 
         <section className={styles.comparisonSection}>

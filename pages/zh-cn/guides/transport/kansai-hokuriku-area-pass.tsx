@@ -216,7 +216,6 @@ export default function ZhCnKansaiHokurikuAreaPassPage({ updated }: { updated: P
               <HotelStayBlock
                 city="kanazawa"
                 as="h3"
-                mapArea={false}
                 heading="使用周游券期间，在金泽住哪里"
                 intro="乘坐雷鸟号并换乘北陆新干线后，可抵达金泽站；兼六园和东茶屋街乘巴士即可到达。"
               />

@@ -7,6 +7,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { nikkoCulturalDayTourUrl, tokyoSightseeingBusTour, tokyoSubwayTicket } from "../../../lib/klook-links";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 // CTA link — Klook affiliate redirect (tracking link, listing confirmed live 19 Oct 2026).
 // The URL itself now lives in lib/klook-links.ts, so the attraction ticket price
@@ -333,6 +334,7 @@ export default function NikkoDayTripPage({ updated }: { updated: PageUpdated }) 
             because Klook prices change by date, so open the listing for the figure on
             your date.
           </p>
+          <Stay22Map place="ueno" />
         </section>
 
         {/* Admissions and the pass */}

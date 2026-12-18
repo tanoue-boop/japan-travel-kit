@@ -14,6 +14,7 @@ import {
   jbtUrls,
 } from "../../../lib/inbound-partners";
 import { FactTable, InboundCta, InboundGuideShell, ext, note, type Faq, type Related } from "../../../components/InboundGuide";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Tokyo to Kyoto shinkansen ticket booking — added 11 Dec 2026 (task jtk-20261211-A48).
@@ -205,6 +206,7 @@ export default function TokyoKyotoTicketBookingPage({ updated }: { updated: Page
           <Link href="/guides/transport/how-to-book-shinkansen-tickets-online">how to book shinkansen tickets
           online</Link> compares every booking site.
         </p>
+        <Stay22Map place="kyotoStation" />
       </section>
 
       <InboundCta

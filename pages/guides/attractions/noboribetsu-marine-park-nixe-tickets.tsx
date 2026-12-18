@@ -89,6 +89,7 @@ export default function NoboribetsuMarineParkNixeTicketsPage({ updated }: { upda
         {
           label: "Hours and access",
           title: "When is Nixe open?",
+          stay22: "noboribetsu",
           body: (
             <p className={styles.bodyText}>
               Every day from 9 a.m. to 5 p.m.; ticket sales and last entry end at 4:30 p.m. The park is closed from 12 to 16

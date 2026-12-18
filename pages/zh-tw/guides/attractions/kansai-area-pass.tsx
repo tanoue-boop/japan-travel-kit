@@ -37,6 +37,7 @@ import { articleJsonLd, productOfferJsonLd } from "../../../../lib/structured-da
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
+import Stay22Map from "../../../../components/Stay22Map";
 
 // Mirrors the English page (/guides/attractions/kansai-area-pass) section by section as of
 // 2026-11-25 (task-jtk-20261125-TR02): same sections, tables, FAQ and Klook CTAs in the same
@@ -681,6 +682,7 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
               HARUKA 單程票 →
             </KlookLink>
           </div>
+          <Stay22Map place="kyotoStation" />
         </section>
 
         {/* R04 (2026-12-04): Kansai Thru Pass status, read off Surutto KANSAI. */}

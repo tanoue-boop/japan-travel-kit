@@ -15,6 +15,7 @@ import { InboundCta, ext, note } from "../../../../components/InboundGuide";
 import { InboundGuideIntlShell, IntlFactTable } from "../../../../components/InboundGuideIntl";
 import { KLOOK_REL, type FaqItem, type RelatedItem } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
+import Stay22Map from "../../../../components/Stay22Map";
 import { shinkansenTokyoKyoto } from "../../../../lib/klook-links";
 import { klookFor } from "../../../../lib/klook-locale";
 
@@ -179,6 +180,7 @@ export default function ThTokyoKyotoTicketBookingPage({ updated }: { updated: Pa
         <p className={styles.bodyText}>
           เดินทางขากลับ? คู่มือ <Link href="/th/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>ชินคันเซ็น เกียวโต โตเกียว</Link> อธิบายเส้นทางไปทางตะวันออก และ <Link href="/guides/transport/how-to-book-shinkansen-tickets-online" style={linkStyle}>วิธีจองตั๋วชินคันเซ็นออนไลน์ (ภาษาอังกฤษ)</Link> เทียบเว็บไซต์จองทุกแห่ง
         </p>
+        <Stay22Map place="kyotoStation" />
       </section>
 
       <InboundCta

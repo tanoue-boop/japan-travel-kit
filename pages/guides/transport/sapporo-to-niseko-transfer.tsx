@@ -21,6 +21,7 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
 import EsimQuickLine from "../../../components/EsimQuickLine";
 import WinterSkiSameDayCards from "../../../components/WinterSkiSameDayCards";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Sapporo / New Chitose Airport to Niseko, added 28 Nov 2026 (task-jtk-20261128-02).
@@ -530,6 +531,7 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
             times from 11 Dec 2026; on weekends the first bus back reaches Sapporo at 13:18. Niseko United warns that
             heavy snow may delay or cancel buses from December to March.
           </p>
+          <Stay22Map place="hirafu" />
         </section>
 
         <section className={styles.comparisonSection}>

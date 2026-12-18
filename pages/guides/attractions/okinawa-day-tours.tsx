@@ -729,6 +729,7 @@ export default function OkinawaDayToursPage({ updated }: { updated: PageUpdated 
           heading="Where Should You Stay for Okinawa Day Tours?"
           intro="In Naha, near the monorail, because that is where pick-ups are and where the tours bring you back. A night by the aquarium only makes sense if you are driving."
           areas={okinawaChuraumiStayAreas}
+          mapPlace="naha"
         />
 
         <section className={styles.bodySection}>

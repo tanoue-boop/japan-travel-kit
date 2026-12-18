@@ -802,6 +802,7 @@ export default function KobeDayTripFromOsakaPage({ updated }: { updated: PageUpd
           heading="Where to Base Yourself in Osaka for Kansai Day Trips"
           intro="This is a day trip, so the hotel question is an Osaka one: which of the three Midosuji Line hubs you sleep at decides how long the 30 minutes to Sannomiya actually takes door to door. Umeda is the one with the JR, Hankyu and Hanshin Kobe lines all underneath it, which is why it leads for a trip with Kobe in it."
           areas={osakaStayAreas}
+          mapPlace="umeda"
         />
 
         <KlookTourPicks

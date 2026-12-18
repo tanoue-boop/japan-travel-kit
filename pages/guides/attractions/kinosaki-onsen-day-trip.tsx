@@ -586,6 +586,7 @@ export default function KinosakiOnsenDayTripPage({ updated }: { updated: PageUpd
           heading="Kinosaki Onsen Ryokan on Klook"
           intro="The town-wide hotel search, and two inns near the station."
           areas={kinosakiStayAreas}
+          mapPlace="kinosaki"
         />
 
         {/* Other things */}

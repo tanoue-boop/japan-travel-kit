@@ -239,6 +239,7 @@ export default function ZhTwNisekoLiftTicketPage({ updated }: { updated: PageUpd
         {
           label: "開放期間",
           title: "2026-27 二世谷各區開放到什麼時候？",
+          stay22: "hirafu",
           body: (
             <p className={styles.bodyText}>
               四個雪場皆於 2026 年 11 月 28 日開放。Grand Hirafu 與 Annupuri 預定開放到 2027 年 5 月 5 日，Hanazono 到 4 月 11 日，Niseko Village 到 4 月 4 日。多日票須連續使用，纜車票僅限購票者本人使用。開放日期可能依積雪狀況調整。{" "}

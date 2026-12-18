@@ -90,6 +90,7 @@ export default function NoboribetsuBearParkTicketsPage({ updated }: { updated: P
         {
           label: "Hours and access",
           title: "When is it open and how do you get there?",
+          stay22: "noboribetsu",
           body: (
             <p className={styles.bodyText}>
               From 21 October to 20 April, ticket sales run 9:30–15:50 and the park closes at 16:30; from 21 April to

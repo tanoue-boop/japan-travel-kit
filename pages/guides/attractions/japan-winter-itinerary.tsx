@@ -1408,6 +1408,7 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
           heading="Where Should You Stay on a Winter Trip to Japan?"
           intro="Five bases in twelve days, and winter adds one criterion to the usual ones: how far you walk from the station in the dark with a case. Each of these is a Klook hotel search for that area, picked for the line or the bus terminal the plan actually uses. Our where-to-stay guides compare the areas inside Tokyo, Kyoto and Osaka in more detail."
           areas={japanWinterStayAreas}
+          mapPlace="sapporoStation"
         />
 
         <p className={styles.bodyText} style={{ marginTop: "-1.5rem", marginBottom: "3rem" }}>

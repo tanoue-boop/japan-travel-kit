@@ -13,6 +13,7 @@ import {
   airportTaxiUrls,
 } from "../../../lib/inbound-partners";
 import { AirportTaxiZoneTable, FactTable, InboundCta, InboundGuideShell, InboundLink, ext, note, type Faq, type Related } from "../../../components/InboundGuide";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Narita airport taxi fixed fares — added 11 Dec 2026 (task jtk-20261211-A48) for "narita
@@ -159,6 +160,7 @@ export default function NaritaAirportTaxiPage({ updated }: { updated: PageUpdate
           other actual charges are added; a late-night and early-morning surcharge applies from 22:00 to 5:00, and the
           Aqua-Line costs extra.
         </p>
+        <Stay22Map place="tokyoStation" />
       </section>
 
       <section className={styles.bodySection}>

@@ -5,6 +5,7 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import { AT_HANEDA_FROM, AT_HANEDA_SHINJUKU, AT_NARITA_FROM, AT_NARITA_SHINJUKU, AT_NIGHT, INBOUND_CHECKED, airportTaxiSources, airportTaxiUrls } from "../../../lib/inbound-partners";
 import { hanedaLimousineBus, keiseiSkylinerUrl, naritaExpressRoundTripUrl, naritaLimousineBus } from "../../../lib/klook-links";
 import { AirportTaxiZoneTable, FactTable, InboundCta, InboundGuideShell, ext, note, type Faq, type Related } from "../../../components/InboundGuide";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Airport taxi vs limousine bus vs train, Tokyo — added 11 Dec 2026 (task jtk-20261211-A48),
@@ -159,6 +160,7 @@ export default function AirportTaxiVsBusVsTrainPage({ updated }: { updated: Page
           <Link href="/guides/transport/tokyo-airport-transfer">Tokyo airport transfer</Link> and{" "}
           <Link href="/guides/transport/tokyo-airport-limousine-bus">limousine bus</Link> guides.
         </p>
+        <Stay22Map place="tokyoStation" />
       </section>
 
       <section className={styles.bodySection}>

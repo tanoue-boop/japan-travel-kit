@@ -850,6 +850,7 @@ export default function Sapporo3DayItineraryPage({ updated }: { updated: PageUpd
           heading="Hotel Searches for Sapporo"
           intro="Room prices and availability change by date, so each area links to Klook's hotel search for it."
           areas={[sapporoSnowFestivalStayAreas[0], sapporoSnowFestivalStayAreas[1], sapporoSnowFestivalStayAreas[2]]}
+          mapPlace="sapporoStation"
         />
 
         <section className={styles.bodySection}>

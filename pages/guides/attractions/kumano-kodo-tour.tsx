@@ -25,6 +25,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * The Kumano Kodo as a tour or an overnight walk. Added 6 Nov 2026.
@@ -893,6 +894,7 @@ export default function KumanoKodoTourPage({ updated }: { updated: PageUpdated }
               Guesthouse at Yunomine →
             </KlookLink>
           </div>
+          <Stay22Map place="kumanoHongu" />
         </section>
 
         {/* Cancellation */}

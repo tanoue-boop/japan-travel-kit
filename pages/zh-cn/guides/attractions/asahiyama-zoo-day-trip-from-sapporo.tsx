@@ -90,6 +90,7 @@ export default function ZhCnAsahiyamaZooDayTripPage({ updated }: { updated: Page
         {
           label: "开放时间",
           title: "旭山动物园冬季什么时候开放？",
+          stay22: "sapporoStation",
           body: (
             <p className={styles.bodyText}>
               2026 年：11 月 11 日至 12 月 29 日，10:30–15:30。2027 年：1 月 2 日至 4 月 7 日，10:30–15:30，2 月 5–7 日为 10:30–20:30。最后入园时间为闭园前 30 分钟。{" "}

@@ -569,6 +569,7 @@ export default function KoShirakawagoWinterLightUpPage({ updated }: { updated: P
           heading="야간 조명 여행을 위한 호텔 검색"
           intro="객실 요금과 예약 가능 여부는 날짜에 따라 달라지므로, 거점마다 해당 지역의 클룩 호텔 검색으로 연결했습니다."
           areas={stayAreas}
+          mapPlace="takayama"
         />
 
         <section className={styles.bodySection}>

@@ -911,6 +911,7 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
           heading="Hotels in Osaka Near the Midosuji Line"
           intro="All three sit on the Midosuji Line from Shin-Osaka, so the choice is about what comes next rather than how you get there."
           areas={tokyoOsakaArrivalStayAreas}
+          mapPlace="umeda"
         />
 
         <KlookTripPrep

@@ -94,6 +94,7 @@ export default function ShizukuishiLiftTicketPage({ updated }: { updated: PageUp
         {
           label: "Hours and access",
           title: "When is Shizukuishi open in 2026-27?",
+          stay22: "shizukuishi",
           body: (
             <p className={styles.bodyText}>
               The 2026-27 season pass is valid from 19 December 2026 to 22 March 2027; the official lift page does not list a

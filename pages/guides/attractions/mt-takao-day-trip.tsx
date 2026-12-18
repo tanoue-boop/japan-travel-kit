@@ -17,6 +17,7 @@ import {
   tokyoStayAreas,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Mt Takao day trip, added 22 Nov 2026 (task-jtk-20261122-02).
@@ -441,6 +442,7 @@ export default function MtTakaoDayTripPage({ updated }: { updated: PageUpdated }
               Hotels in Shinjuku →
             </KlookLink>
           </div>
+          <Stay22Map place="shinjuku" />
         </section>
 
         <section className={styles.comparisonSection}>

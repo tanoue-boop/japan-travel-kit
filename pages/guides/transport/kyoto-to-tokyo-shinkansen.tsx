@@ -1299,6 +1299,7 @@ export default function KyotoToTokyoShinkansenPage({ updated }: { updated: PageU
           heading="Where to Stay at the Tokyo End"
           intro="Ranked for the twenty minutes after a shinkansen arrives rather than for a whole Tokyo trip — which is a different list. Marunouchi leads because the Tokaido platforms are inside the building; Shibuya is on it at all because the train calls at Shinagawa before the terminus."
           areas={kyotoToTokyoArrivalStayAreas}
+          mapPlace="tokyoStation"
         />
 
         <EsimCtaBottom />

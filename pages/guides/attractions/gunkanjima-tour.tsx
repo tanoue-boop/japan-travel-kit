@@ -139,6 +139,7 @@ export default function GunkanjimaTourPage({ updated }: { updated: PageUpdated }
         {
           label: "Times",
           title: "What time does the Battleship Island tour leave?",
+          stay22: "nagasaki",
           body: null,
           table: {
             head: ["Step", "Morning", "Afternoon"],

@@ -94,6 +94,7 @@ export default function NoboribetsuDateJidaimuraTicketsPage({ updated }: { updat
         {
           label: "Getting there",
           title: "How do I get to Date Jidaimura?",
+          stay22: "noboribetsu",
           body: (
             <p className={styles.bodyText}>
               From JR Noboribetsu Station, the Donan Bus toward Noboribetsu Onsen takes about 6 minutes; by car it is

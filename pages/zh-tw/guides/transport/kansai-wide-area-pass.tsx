@@ -141,6 +141,7 @@ export default function ZhTwKansaiWideAreaPassPage({ updated }: { updated: PageU
         {
           label: "路線圖",
           title: "JR 關西廣域鐵路周遊券的路線圖範圍到哪裡？",
+          stay22: "umeda",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               西到岡山、倉敷與高松，北到城崎溫泉、天橋立與鳥取，南到白濱與新宮，東到米原與敦賀。下表依區域列出主要車站，所有路線都畫在 JR 西日本的{" "}

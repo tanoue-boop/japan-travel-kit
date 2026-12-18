@@ -103,6 +103,7 @@ export default function KoHakubaGoryu47LiftTicketPage({ updated }: { updated: Pa
         {
           label: "운영 기간과 가는 방법",
           title: "시즌 초·봄 시즌 요금은 언제 적용되나요?",
+          stay22: "goryu",
           body: (
             <p className={styles.bodyText}>
               시즌 초 요금은 2026년 12월 15일까지, 봄 시즌 요금은 2027년 3월 10일 이후에 적용됩니다(일본어 매표소 공지에는 봄 시즌이 3월 15일부터로 나와 있습니다). 반일권은 운영 시작부터 13:00까지, 또는 12:00부터 운영 종료까지 사용할 수 있습니다. 리프트 카드는 온라인으로 충전해 다른 날이나 하쿠바 밸리의 다른 스키장에서도 사용할 수 있습니다.{" "}

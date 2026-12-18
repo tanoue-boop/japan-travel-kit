@@ -216,7 +216,6 @@ export default function ZhTwKansaiHokurikuAreaPassPage({ updated }: { updated: P
               <HotelStayBlock
                 city="kanazawa"
                 as="h3"
-                mapArea={false}
                 heading="使用周遊券的這一週，金澤住哪裡"
                 intro="搭雷鳥號再轉乘北陸新幹線即可抵達金澤站；兼六園與東茶屋街從車站搭巴士即可到達。"
               />

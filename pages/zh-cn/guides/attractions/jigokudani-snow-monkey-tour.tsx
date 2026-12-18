@@ -583,6 +583,7 @@ export default function JigokudaniSnowMonkeyTourPage({ updated }: { updated: Pag
           heading={"看雪猴住哪里？"}
           intro={"在公苑附近住一晚，就不用花三小时从东京赶路，早上散步就能到公苑。以下四个住宿地点从步道起点到长野站，都附 Klook 酒店链接。"}
           areas={jigokudaniStayAreas.map((item, i) => withKlookLocale(item, LOCALE, ([{ why: "步道起点的温泉乡：公苑的免费停车场和 2 公里游步道都从这里开始，你可以在一日游人潮到达前就上路。", area: "上林温泉（上林酒店仙寿阁）" }, { why: "公苑下方的老旅馆街，适合看完猴子、坐车回长野前住一晚。", area: "涩温泉（和风の宿 MASUYA）" }, { why: "长野电铁的终点，往 Snow Monkey Park 站的 15 分钟路线巴士从这里出发。", area: "汤田中（Hotel Tsubakino）" }, { why: "保留所有选项的住宿地点：东京来的新干线、往汤田中的长电、往公苑的急行巴士和善光寺都从这里开始。", area: "长野站" }] as Partial<typeof item>[])[i]))}
+          mapPlace="yudanaka"
         />
 
                 <section className={styles.bodySection}>

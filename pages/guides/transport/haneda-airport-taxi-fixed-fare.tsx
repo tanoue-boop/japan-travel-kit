@@ -13,6 +13,7 @@ import {
   airportTaxiUrls,
 } from "../../../lib/inbound-partners";
 import { AirportTaxiZoneTable, FactTable, InboundCta, InboundGuideShell, InboundLink, ext, note, type Faq, type Related } from "../../../components/InboundGuide";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Haneda airport taxi fixed fares — added 11 Dec 2026 (task jtk-20261211-A48) for "haneda
@@ -173,6 +174,7 @@ export default function HanedaAirportTaxiPage({ updated }: { updated: PageUpdate
           chart; tolls extra; 19 wards and cities listed); {ext(HND_TAXI_URL, "Haneda Airport, Taxi")} (flat-rate scheme,
           tolls on top).
         </p>
+        <Stay22Map place="tokyoStation" />
       </section>
 
       <section className={styles.bodySection}>

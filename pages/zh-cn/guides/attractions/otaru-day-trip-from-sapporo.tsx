@@ -40,6 +40,7 @@ import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import OtaruTenguyamaLine from "../../../../components/OtaruTenguyamaLine";
+import Stay22Map from "../../../../components/Stay22Map";
 
 // Added 12 Dec 2026 (task jtk-20261212-TR02). Mirrors the English guide
 // (pages/guides/attractions/otaru-day-trip-from-sapporo.tsx) section for section; every figure,
@@ -433,6 +434,7 @@ export default function OtaruDayTripFromSapporoZhCnPage({ updated }: { updated: 
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             最后核对：{LAST_CHECKED}。资料来源：<a href="https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html" target="_blank" rel="noopener">JR 北海道票价</a>（札幌–小樽 {JR_FARE}，指定席 ¥1,800）、<a href="https://www.jrhokkaido.co.jp/global/english/travel/model/winter03.html" target="_blank" rel="noopener">JR 北海道冬季推荐路线</a>（札幌 → 小樽 35 分钟，快速 Airport）。新千岁机场的数字来自 JR 北海道机场页面，巴士票价和路线为北海道中央巴士官方资料，核对日期均为 {OWN}。普通列车 46 分钟是 2026 年 10 月 30 日为<Link href="/zh-cn/guides/attractions/sapporo-snow-festival-tours" style={{ color: "var(--text)", fontWeight: 600 }}>札幌雪祭指南</Link>核对的数字。
           </p>
+          <Stay22Map place="sapporoStation" />
         </section>
 
         <section className={styles.comparisonSection}>

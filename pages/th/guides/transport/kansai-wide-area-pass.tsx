@@ -142,6 +142,7 @@ export default function ThKansaiWideAreaPassPage({ updated }: { updated: PageUpd
         {
           label: "แผนที่",
           title: "JR Kansai WIDE Area Pass ใช้เดินทางไปได้ไกลแค่ไหน?",
+          stay22: "umeda",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               ทางตะวันตกถึงโอกายามะ คุราชิกิ และทาคามัตสึ ทางเหนือถึงคิโนซากิออนเซ็น อามาโนะฮาชิดาเตะ และทตโตริ ทางใต้ถึงชิราฮามะและชิงงู ทางตะวันออกถึงไมบาระและสึรุกะ ตารางด้านล่างแสดงสถานีหลักตามพื้นที่ ส่วนทุกเส้นทางดูได้จาก{" "}

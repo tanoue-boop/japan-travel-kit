@@ -17,6 +17,7 @@ import {
   seibuKawagoePass,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Kawagoe day trip from Tokyo, added 20 Nov 2026 (task-jtk-20261120-02).
@@ -404,6 +405,7 @@ export default function KawagoeDayTripPage({ updated }: { updated: PageUpdated }
             replaces the Koedo with the &ldquo;Tokiiro Express&rdquo;, which adds stops (
             {ext(SEIBU_TOKIIRO_URL, "Seibu release")}).
           </p>
+          <Stay22Map place="ikebukuro" />
         </section>
 
         <section className={styles.comparisonSection}>

@@ -142,6 +142,7 @@ export default function TomamuIceVillagePage({ updated }: { updated: PageUpdated
         {
           label: "Day visitors",
           title: "Can non-hotel guests visit the Tomamu Ice Village?",
+          stay22: "tomamu",
           body: (
             <>
               <p className={styles.bodyText}>

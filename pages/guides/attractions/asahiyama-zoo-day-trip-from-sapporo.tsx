@@ -96,6 +96,7 @@ export default function AsahiyamaZooDayTripPage({ updated }: { updated: PageUpda
         {
           label: "Hours",
           title: "When is Asahiyama Zoo open in winter?",
+          stay22: "sapporoStation",
           body: (
             <p className={styles.bodyText}>
               2026: 11 November – 29 December, 10:30–15:30. 2027: 2 January – 7 April, 10:30–15:30, with 10:30–20:30

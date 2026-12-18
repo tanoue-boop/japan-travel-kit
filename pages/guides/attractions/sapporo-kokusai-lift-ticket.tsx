@@ -115,6 +115,7 @@ export default function SapporoKokusaiLiftTicketPage({ updated }: { updated: Pag
         {
           label: "Bus",
           title: "Is there a bus from Sapporo to Sapporo Kokusai?",
+          stay22: "sapporoStation",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Yes. Hokkaido Chuo Bus and Jotetsu Bus run the Kokusai Ski Resort Line from the Sapporo Station hotels via

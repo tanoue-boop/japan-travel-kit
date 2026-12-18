@@ -138,6 +138,7 @@ export default function LotteAraiLiftTicketPage({ updated }: { updated: PageUpda
         {
           label: "Where to stay",
           title: "Where should I stay for Lotte Arai?",
+          stay22: "lotteArai",
           body: (
             <>
               <p className={styles.bodyText}>

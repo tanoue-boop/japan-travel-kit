@@ -20,6 +20,7 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import ThunderbirdLine from "../../../components/ThunderbirdLine";
 import { hreflangLinks } from "../../../components/Hreflang";
 import HokurikuArchExtras from "../../../components/HokurikuArchExtras";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * ---------------------------------------------------------------------------
@@ -1195,6 +1196,7 @@ export default function HokurikuArchPassPage({ updated }: { updated: PageUpdated
               Shirakawa-go Day From Kanazawa →
             </KlookLink>
           </div>
+          <Stay22Map place="kanazawa" />
         </section>
 
         <section className={styles.bodySection}>

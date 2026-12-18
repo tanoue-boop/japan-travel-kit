@@ -876,6 +876,7 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
           heading="ควรพักที่ไหนให้เดินทางจากสนามบินสะดวก"
           intro="การเลือกสายรถไฟจากสนามบินคันไซขึ้นอยู่กับย่านที่พัก Rapi:t และ Haruka จอดคนละย่านในโอซาก้า ควรเลือกสายที่จอดสถานีใกล้โรงแรม หากยังไม่ได้จอง เลือกพักในย่านใดย่านหนึ่งด้านล่างจะช่วยให้ทั้งขามาถึงและขากลับสะดวก"
           areas={stayAreas}
+          mapPlace="namba"
         />
 
         <EsimCtaBottom />

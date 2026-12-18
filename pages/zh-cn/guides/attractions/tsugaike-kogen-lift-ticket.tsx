@@ -89,6 +89,7 @@ export default function ZhCnTsugaikeKogenLiftTicketPage({ updated }: { updated: 
         {
           label: "开放时间与期间",
           title: "各票价适用于哪些日期？",
+          stay22: "tsugaike",
           body: (
             <p className={styles.bodyText}>
               雪季初期与春季票价适用于雪季开始至 2026 年 12 月 11 日，以及 2027 年 3 月 23 日至 5 月 5 日。旺季售票处销售期间为 2026 年 12 月 12 日至 2027 年 3 月 22 日。上午票从开放起可使用至 13:00，下午票自 12:00 起可使用至当天停止营业。2026-27 雪季暂停夜间滑雪。{" "}

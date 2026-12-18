@@ -11,6 +11,7 @@ import { gygNaraFromOsaka, gygOsaka } from "../../../lib/gyg-links";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { priceById } from "../../../lib/attraction-prices";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 // Osaka Amazing Pass prices read off the official site, osp.osaka-info.jp, on 19 Oct 2026.
 // Individual attraction admissions are deliberately absent — most of the included venues
@@ -277,6 +278,7 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
             guide has the ¥1,800 adult price and the 18:00–21:30 winter hours of the outdoor night exhibition
             in Nagai Botanical Garden.
           </p>
+          <Stay22Map place="namba" />
         </section>
 
         {/* Passes & day trips */}

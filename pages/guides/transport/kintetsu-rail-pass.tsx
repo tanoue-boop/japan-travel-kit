@@ -20,6 +20,7 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
 import { KintetsuJrTable, KintetsuMapLinks, KintetsuPassTable } from "../../../components/KintetsuJrFacts";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * ---------------------------------------------------------------------------
@@ -957,6 +958,7 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
               Hotels in Nara →
             </KlookLink>
           </div>
+          <Stay22Map place="namba" />
         </section>
 
         <section className={styles.bodySection}>

@@ -1014,6 +1014,7 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
           heading="도쿄 도착 후 숙소 지역"
           intro="도쿄 여행 전체가 아니라 신칸센 도착 후 20분을 기준으로 순서를 정했기 때문에 일반적인 숙소 순위와는 다릅니다. 도카이도 신칸센 승강장이 역 건물 안에 있어 마루노우치가 첫 번째이고, 열차가 종착역에 도착하기 전에 시나가와역에 정차하기 때문에 시부야도 목록에 있습니다."
           areas={stayAreas}
+          mapPlace="tokyoStation"
         />
 
         <EsimCtaBottom />

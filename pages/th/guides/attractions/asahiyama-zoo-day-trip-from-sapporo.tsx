@@ -90,6 +90,7 @@ export default function ThAsahiyamaZooDayTripPage({ updated }: { updated: PageUp
         {
           label: "เวลาเปิด",
           title: "สวนสัตว์อาซาฮิยามะเปิดช่วงไหนในหน้าหนาว",
+          stay22: "sapporoStation",
           body: (
             <p className={styles.bodyText}>
               ปี 2026: 11 พฤศจิกายน – 29 ธันวาคม เวลา 10:30–15:30 ปี 2027: 2 มกราคม – 7 เมษายน เวลา 10:30–15:30 และวันที่ 5–7 กุมภาพันธ์เปิด 10:30–20:30 เวลาเข้าชมได้ช้าที่สุดคือ 30 นาทีก่อนปิด{" "}

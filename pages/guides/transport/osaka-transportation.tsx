@@ -342,6 +342,7 @@ export default function OsakaTransportationPage({ updated }: { updated: PageUpda
           heading="Where to Stay So Getting Around Is Easy"
           intro="In Osaka the answer is unusually simple: stay on the Midosuji Line. It runs north to south through every hub a visitor needs, trains come every 2–3 minutes, and end-to-end fares are small change. These three stops are the ones worth booking around."
           areas={osakaStayAreas}
+          mapPlace="umeda"
         />
 
         {/* Day Passes */}

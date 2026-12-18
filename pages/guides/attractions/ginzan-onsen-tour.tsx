@@ -22,6 +22,7 @@ import {
   zaoTwoDayTourFromTokyo,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Ginzan Onsen tour. Added 10 Nov 2026 (task-jtk-20261110-02), a winter page for the
@@ -495,6 +496,7 @@ export default function GinzanOnsenTourPage({ updated }: { updated: PageUpdated 
               2-day tour with onsen hotel →
             </KlookLink>
           </div>
+          <Stay22Map place="ginzan" />
         </section>
 
         {/* Tours */}

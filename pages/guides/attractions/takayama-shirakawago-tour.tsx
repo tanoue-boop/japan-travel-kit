@@ -29,6 +29,7 @@ import {
 import { shirakawagoFairytale2027NagoyaTour } from "../../../lib/klook-links-winter-honshu";
 import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * A Takayama and Shirakawa-go tour, written as a which-departure guide.
@@ -622,6 +623,7 @@ export default function TakayamaShirakawagoTourPage({ updated }: { updated: Page
               Nagoya: Hida beef lunch option →
             </KlookLink>
           </div>
+          <Stay22Map place="takayama" />
         </section>
 
         {/* Bus fares */}

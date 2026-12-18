@@ -1,6 +1,6 @@
 import { useRouter } from "next/router";
 import { useComponentLocale } from "./componentLocale";
-import { stay22Campaign, stay22MapUrl } from "../lib/stay22";
+import { stay22Campaign, stay22MapUrl, stay22Place, type Stay22Place } from "../lib/stay22";
 import type { Locale } from "../lib/i18n";
 
 /**
@@ -10,10 +10,15 @@ import type { Locale } from "../lib/i18n";
  * Stay22's partners' own — this site states no rates.
  */
 type Props = {
-  /** "Area, City, Japan" — geocoded by Stay22. */
-  address: string;
-  /** The area as the page names it, for the frame title. */
-  label: string;
+  /** "Area, City, Japan" — geocoded by Stay22. Not needed when `place` is set. */
+  address?: string;
+  /** The area as the page names it, for the frame title. Not needed when `place` is set. */
+  label?: string;
+  /**
+   * A checked map centre from lib/stay22.ts (task jtk-20261218-A49): gives the address and
+   * the label in the page's language.
+   */
+  place?: Stay22Place;
   locale?: Locale;
   /** Hide the one-line caption, e.g. when a block already carries a disclosure. */
   bare?: boolean;
@@ -51,15 +56,16 @@ export const STAY22_CAPTION: Record<Locale, string> = {
   th: COPY.th.caption,
 };
 
-export default function Stay22Map({ address, label, locale, bare }: Props) {
+export default function Stay22Map({ address, label, place, locale, bare }: Props) {
   const loc = useComponentLocale(locale);
   const { pathname } = useRouter();
   const copy = COPY[loc];
+  const resolved = place ? stay22Place(place, loc) : { address: address ?? "", label: label ?? "" };
   return (
     <div data-placement="stay22-map" data-product-type="hotel" style={{ marginTop: "1rem" }}>
       <iframe
-        src={stay22MapUrl(address, stay22Campaign(pathname, loc))}
-        title={copy.title(label)}
+        src={stay22MapUrl(resolved.address, stay22Campaign(pathname, loc))}
+        title={copy.title(resolved.label)}
         loading="lazy"
         width="100%"
         height="420"

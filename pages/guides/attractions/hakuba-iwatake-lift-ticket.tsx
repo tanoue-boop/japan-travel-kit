@@ -151,6 +151,7 @@ export default function HakubaIwatakeLiftTicketPage({ updated }: { updated: Page
         {
           label: "Where to stay",
           title: "Where should I stay for Hakuba Iwatake?",
+          stay22: "iwatake",
           body: (
             <>
               <p className={styles.bodyText}>

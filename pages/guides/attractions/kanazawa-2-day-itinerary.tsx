@@ -793,6 +793,7 @@ export default function Kanazawa2DayItineraryPage({ updated }: { updated: PageUp
           heading="Hotel Searches for Kanazawa"
           intro="Room prices and availability change by date, so each area links to Klook's listing or hotel search for it."
           areas={kanazawaTwoDayStayAreas}
+          mapPlace="kanazawa"
         />
 
         {/* Winter */}

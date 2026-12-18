@@ -694,6 +694,7 @@ export default function Kansai5DayItineraryPage({ updated }: { updated: PageUpda
           heading="Where Should You Stay for 5 Days in Kansai?"
           intro="Availability and price change by date, so each area links to Klook's hotel search. Read the cancellation terms before paying."
           areas={kansai5DayStayAreas}
+          mapPlace="namba"
         />
 
         <BookingEsimCard lead="QR passes, timed USJ entries and five days of train changes — get mobile data before you land." />

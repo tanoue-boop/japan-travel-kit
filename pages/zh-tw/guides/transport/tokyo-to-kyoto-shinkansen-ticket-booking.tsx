@@ -15,6 +15,7 @@ import { InboundCta, ext, note } from "../../../../components/InboundGuide";
 import { InboundGuideIntlShell, IntlFactTable } from "../../../../components/InboundGuideIntl";
 import { KLOOK_REL, type FaqItem, type RelatedItem } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
+import Stay22Map from "../../../../components/Stay22Map";
 import { shinkansenTokyoKyoto } from "../../../../lib/klook-links";
 import { klookFor } from "../../../../lib/klook-locale";
 
@@ -196,6 +197,7 @@ export default function ZhTwTokyoKyotoTicketBookingPage({ updated }: { updated: 
           <Link href="/zh-tw/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>東京到大阪新幹線</Link>
           攻略。
         </p>
+        <Stay22Map place="kyotoStation" />
       </section>
 
       <InboundCta

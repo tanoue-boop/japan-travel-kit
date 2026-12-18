@@ -84,6 +84,7 @@ export default function HakoneKamakuraPassPage({ updated }: { updated: PageUpdat
         {
           label: "Coverage",
           title: "What does the Hakone Kamakura Pass cover?",
+          stay22: "hakoneOnsen",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Odakyu lists ten transport services on the pass.

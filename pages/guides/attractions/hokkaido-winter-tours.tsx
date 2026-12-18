@@ -641,6 +641,7 @@ export default function HokkaidoWinterToursPage({ updated }: { updated: PageUpda
           heading="Where to Stay for Sapporo Winter Tours"
           intro="Most coach days meet near Sapporo Station or Odori. Room prices change by date, so each area links to Klook's hotel search."
           areas={[sapporoSnowFestivalStayAreas[0], sapporoSnowFestivalStayAreas[1], sapporoSnowFestivalStayAreas[2]]}
+          mapPlace="sapporoStation"
         />
         <p className={styles.bodyText}>
           Which of the three suits you — Odori, Sapporo Station or Susukino — is in{" "}

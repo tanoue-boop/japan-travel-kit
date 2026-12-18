@@ -15,6 +15,7 @@ import { InboundCta, ext, note } from "../../../../components/InboundGuide";
 import { InboundGuideIntlShell, IntlFactTable } from "../../../../components/InboundGuideIntl";
 import { KLOOK_REL, type FaqItem, type RelatedItem } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
+import Stay22Map from "../../../../components/Stay22Map";
 import { shinkansenTokyoKyoto } from "../../../../lib/klook-links";
 import { klookFor } from "../../../../lib/klook-locale";
 
@@ -206,6 +207,7 @@ export default function KoTokyoKyotoTicketBookingPage({ updated }: { updated: Pa
           <Link href="/ko/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>도쿄 오사카 신칸센</Link> 가이드에서
           확인하세요.
         </p>
+        <Stay22Map place="kyotoStation" />
       </section>
 
       <InboundCta

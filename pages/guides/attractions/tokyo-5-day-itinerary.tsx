@@ -1172,6 +1172,7 @@ export default function Tokyo5DayItineraryPage({ updated }: { updated: PageUpdat
           heading="Where Should You Stay for 5 Days in Tokyo?"
           intro="On the Yamanote loop, at a station that is also a subway interchange. Over five days the thing that costs you most is a base that needs two changes to reach anything, and these four need none — Shinjuku for the west side and the Kawaguchiko bus, Tokyo Station for the shinkansen and the Kamakura line, Ueno and Asakusa for the whole of Day 2, and Shibuya for the sunset deck and the evenings around it."
           areas={tokyoFiveDayStayAreas}
+          mapPlace="shibuya"
         />
 
         {/* Booking window */}

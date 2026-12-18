@@ -127,6 +127,7 @@ export default function ZhCnHakubaHappoOneLiftTicketPage({ updated }: { updated:
         {
           label: "开放期间与交通",
           title: "雪季初期、旺季和春季是什么时候？",
+          stay22: "hakuba",
           body: (
             <p className={styles.bodyText}>
               雪季初期为 2026 年 12 月 1 日至 18 日，旺季为 2026 年 12 月 19 日至 2027 年 3 月 22 日，春季为 2027 年 3 月 23 日至 5 月 5 日。线上早鸟票在 2026 年 10 月 1 日至 11 月 30 日销售，现已停售。持白马山谷通用票，滑雪当天也可乘坐白马山谷接驳巴士。交通方面，新宿出发的高速巴士和长野出发的巴士均停靠“八方巴士总站”；冬季票价请见{" "}

@@ -593,6 +593,7 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
           heading="Hotel Searches for the Light Up"
           intro="Room prices and availability change by date, so each base links to Klook's hotel search for it."
           areas={[japanWinterStayAreas[3], japanWinterStayAreas[2]]}
+          mapPlace="takayama"
         />
 
         <section className={styles.bodySection}>

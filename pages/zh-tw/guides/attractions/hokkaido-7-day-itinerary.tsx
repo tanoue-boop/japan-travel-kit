@@ -1120,6 +1120,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
           heading={"依上述住宿地點搜尋飯店"}
           intro={"兩個住宿地點一週行程的四個飯店搜尋，外加兩個替換方案。北海道 2 月旺季特別明顯，還有哪些房間、多少錢要看日期，所以每個住宿地點都連到 Klook 飯店搜尋，每項說明著重於上表的交通便利性，而非景觀。"}
           areas={hokkaidoSevenDayStayAreas.map((item, i) => withKlookLocale(item, LOCALE, ([{ why: "六晚中的三到四晚，因為這條路線每個內陸和海岸行程都從這裡出發：新千歲來的機場快速列車、往旭川的 Lilac 和 Kamui，以及夏季的薰衣草特快都從札幌站出發，到大通只需搭一站地鐵，或走有遮蔽的地下步道。", area: "札幌站" }, { why: "想看點燈的運河，以及一日遊旅客離開後的小樽雪燈之路，值得住一晚而不是當天來回。依 JR 北海道數字回札幌 ¥800、約 33 分鐘，改住這裡，交通費幾乎不會增加。", area: "小樽站" }, { why: "住在這裡，就能把內陸段從十小時的巴士行程，變成兩天悠閒的旅程：能在晨光中欣賞富田農場和美瑛山丘，不必等到一日遊行程尾聲才抵達，夏季搭薰衣草特快回札幌兩小時。", area: "富良野" }, { why: "只適合以雪為主的一週：纜車就在門口，能放雪具的巴士從新千歲直達，所以滑雪版路線抵達當天不經過札幌。", area: "二世谷" }] as Partial<typeof item>[])[i]))}
+          mapPlace="sapporoStation"
         />
 
         <p className={styles.bodyText} style={{ marginTop: "-1.5rem", marginBottom: "3rem" }}>

@@ -94,6 +94,7 @@ export default function MaikoLiftTicketPage({ updated }: { updated: PageUpdated 
         {
           label: "Hours and access",
           title: "When is Maiko open in 2026-27?",
+          stay22: "maiko",
           body: (
             <p className={styles.bodyText}>
               Maiko plans to open on 19 December 2026. The Maiko gondola runs 8:30 a.m. to 3:00 p.m. on weekdays and 8:00 a.m.

@@ -2745,6 +2745,7 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
           heading="Where Should You Stay on a 10-Day Japan Itinerary?"
           intro="Beside a station that is also an interchange, in each city — and chosen around the two moving days rather than around the sights. Shinjuku is the Tokyo base this plan prefers, because the Odakyu line to Hakone and the Fuji highway buses both leave from under it; Kyoto Station is where the westbound train arrives and where the Nara trains and the sightseeing buses start; Namba is the Nankai terminus the Day 10 airport run leaves from. Gion appears here and not on our seven-day plan for one reason: it only earns its place at three Kyoto nights."
           areas={japanTenDayStayAreas}
+          mapPlace="shinjuku"
         />
 
         {/* Budget */}

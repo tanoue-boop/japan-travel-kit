@@ -1149,6 +1149,7 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
           heading="Where to Stay If Hiroshima Becomes a Night"
           intro="Two areas, and the choice is the same one the day-trip argument above turns on: the station, if Hiroshima is one stop inside a longer rail itinerary, or the park, if the reason you came is the thing you can walk to before the coaches arrive."
           areas={hiroshimaStayAreas}
+          mapPlace="hiroshimaStation"
         />
 
         <EsimCtaBottom />

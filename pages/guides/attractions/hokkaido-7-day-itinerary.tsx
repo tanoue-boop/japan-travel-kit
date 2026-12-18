@@ -1522,6 +1522,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
           heading="Hotel Searches for the Bases Above"
           intro="Four searches for a two-base week, plus the two swaps. Which rooms are left and at what price is a per-date question on an island with a hard February peak, so each base links into Klook's own hotel search for it — and the why line on each one is the transport argument from the tables above rather than a view."
           areas={hokkaidoSevenDayStayAreas}
+          mapPlace="sapporoStation"
         />
         <p className={styles.bodyText}>
           For the Sapporo nights, <Link href="/guides/attractions/where-to-stay-in-sapporo">where to stay in Sapporo</Link>{" "}

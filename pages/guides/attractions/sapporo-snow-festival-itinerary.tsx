@@ -641,6 +641,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           heading="Hotels for Festival Week, by Area"
           intro="Room prices and availability are per date, so each area links to Klook's hotel search for it."
           areas={sapporoSnowFestivalStayAreas}
+          mapPlace="odori"
         />
 
         {/* Otaru */}

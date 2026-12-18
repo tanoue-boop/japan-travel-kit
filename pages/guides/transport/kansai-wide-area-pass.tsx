@@ -166,6 +166,7 @@ export default function KansaiWideAreaPassPage({ updated }: { updated: PageUpdat
         {
           label: "Map",
           title: "Where does the JR Kansai WIDE Area Pass map reach?",
+          stay22: "umeda",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               West to Okayama, Kurashiki and Takamatsu, north to Kinosaki Onsen, Amanohashidate and Tottori, south to

@@ -784,6 +784,7 @@ export default function ZhCnTokyoToNagoyaShinkansenPage({ updated }: { updated: 
           heading="在名古屋过夜，住在哪里比较方便？"
           intro="可选择以下两个住宿区域，具体选择取决于上表所列行程安排：如果名古屋只是长途铁路行程中的一站，且计划当天往返乐园，就住车站周边；如果此行的目的是赶上吉卜力大仓库上午 9 点的入场时段，就住 Linimo 沿线。"
           areas={stayAreas}
+          mapPlace="nagoyaStation"
         />
 
         <EsimCtaBottom />

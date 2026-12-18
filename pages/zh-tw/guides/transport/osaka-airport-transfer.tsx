@@ -880,6 +880,7 @@ export default function ZhTwOsakaAirportTransferPage({ updated }: { updated: Pag
           heading="住哪裡往返機場最方便？"
           intro="關西機場的交通依飯店位置清楚分開：Rapi:t 與 HARUKA 分別前往大阪市區的不同區域，通常選停靠飯店附近的那一班即可。如果還沒訂房，從以下區域中挑選，抵達與回程的交通就一起決定了。"
           areas={stayAreas}
+          mapPlace="namba"
         />
 
         <EsimCtaBottom />

@@ -1180,6 +1180,7 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
           heading="Where should I stay for an easy airport run?"
           intro="Kansai Airport splits neatly by hotel: the Rapi:t serves one side of Osaka and the Haruka the other, and whichever one stops near your hotel is usually the right answer. If the booking is still open, choosing one of these areas settles both the arrival and the trip back out."
           areas={osakaAirportStayAreas}
+          mapPlace="namba"
         />
 
         <EsimCtaBottom />

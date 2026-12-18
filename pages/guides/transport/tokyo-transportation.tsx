@@ -633,6 +633,7 @@ export default function TokyoTransportationPage({ updated }: { updated: PageUpda
           heading="Where to Stay So Getting Around Is Easy"
           intro="Tokyo is big enough that your hotel decides how much of your day you spend on trains. The rule of thumb is to sleep on the Yamanote loop, or one or two stops off it: anything on that circle reaches the rest of the city without a transfer. Three areas do that best."
           areas={tokyoStayAreas}
+          mapPlace="shinjuku"
         />
 
         {/* Day Passes */}

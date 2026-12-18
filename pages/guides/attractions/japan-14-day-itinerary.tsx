@@ -1794,6 +1794,7 @@ export default function Japan14DayItineraryPage({ updated }: { updated: PageUpda
           heading="Where to Stay in Tokyo for the First Five Nights"
           intro="With five nights and two timed tickets, the base that costs you least is the one on the Yamanote loop that is also a subway interchange. These three are picked on that basis — Shinjuku for the Day 2 side of the city, Ueno and Asakusa for Day 3, Tokyo Station for Day 4 and for the Day 7 shinkansen."
           areas={tokyoStayAreas}
+          mapPlace="shinjuku"
         />
 
         <KlookStayAreas

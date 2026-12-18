@@ -26,6 +26,7 @@ import GygCompare from "../../../components/GygCompare";
 import { gygTokyo, gygTokyoEntryTickets } from "../../../lib/gyg-links";
 import { PRICES, TOKYO_GUIDE_PRICES, checkedLabel } from "../../../lib/attraction-prices";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 // Every yen figure on this page comes from lib/attraction-prices.ts, so it cannot drift from
 // the guide that verified it. (It did once: until 1 Nov 2026 this page still printed Shibuya
@@ -1024,6 +1025,7 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
             <Link href="/guides/attractions/hakone-free-pass" style={linkStyle}>Hakone Free Pass</Link> includes is
             in its own guide.
           </p>
+          <Stay22Map place="shinjuku" />
         </section>
 
         {/* FAQ */}

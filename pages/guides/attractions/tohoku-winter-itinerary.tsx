@@ -27,6 +27,7 @@ import {
   zaoOnsenHotelsUrl,
 } from "../../../lib/klook-links-tohoku";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Four winter days in Tohoku, added 3 Dec 2026 (task-jtk-20261203-01).
@@ -521,6 +522,7 @@ export default function TohokuWinterItineraryPage({ updated }: { updated: PageUp
               Tokyo → Sendai shinkansen →
             </KlookLink>
           </div>
+          <Stay22Map place="sendai" />
         </section>
 
         <KlookSameDayCards heading="Book with the shinkansen" cards={tohokuWinterSameDayCards} />

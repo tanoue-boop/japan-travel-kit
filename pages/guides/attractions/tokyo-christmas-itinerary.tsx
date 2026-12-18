@@ -677,6 +677,7 @@ export default function TokyoChristmasItineraryPage({ updated }: { updated: Page
           heading="Where Should You Stay for Christmas in Tokyo?"
           intro="Availability and price change by date, so each area links to Klook's hotel search. Read the cancellation terms before paying."
           areas={tokyoChristmasStayAreas}
+          mapPlace="tokyoStation"
         />
 
         <BookingEsimCard lead="Market last-entry times, lighting changes and dated QR tickets — get mobile data before you land." />

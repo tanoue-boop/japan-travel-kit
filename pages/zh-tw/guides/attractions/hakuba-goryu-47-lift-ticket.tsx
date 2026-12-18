@@ -103,6 +103,7 @@ export default function ZhTwHakubaGoryu47LiftTicketPage({ updated }: { updated: 
         {
           label: "開放期間與交通",
           title: "雪季初期與春季票價何時適用？",
+          stay22: "goryu",
           body: (
             <p className={styles.bodyText}>
               雪季初期票價適用到 2026 年 12 月 15 日，春季票價適用於 2027 年 3 月 10 日以後（日文版售票櫃檯公告寫的是 3 月 15 日起）；半日票可從開放到 13:00，或從 12:00 到結束營運使用。纜車 IC 卡可線上儲值，用於之後的日期與白馬山谷的其他雪場。{" "}

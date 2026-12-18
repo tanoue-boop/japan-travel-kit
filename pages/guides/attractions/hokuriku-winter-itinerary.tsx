@@ -28,6 +28,7 @@ import {
   naganoStationHotelsUrl,
 } from "../../../lib/klook-links-hokuriku";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Five winter days from Tokyo to Osaka by way of Hokuriku, added 4 Dec 2026 (task-jtk-20261204-01).
@@ -550,6 +551,7 @@ export default function HokurikuWinterItineraryPage({ updated }: { updated: Page
               Tokyo → Kanazawa shinkansen →
             </KlookLink>
           </div>
+          <Stay22Map place="kanazawa" />
         </section>
 
         <KlookSameDayCards heading="Book with the shinkansen" cards={hokurikuWinterSameDayCards} />

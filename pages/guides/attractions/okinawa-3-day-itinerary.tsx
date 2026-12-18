@@ -925,6 +925,7 @@ export default function Okinawa3DayItineraryPage({ updated }: { updated: PageUpd
           heading="Hotel Searches for Three Days in Okinawa"
           intro="Room prices and availability change by date, so each area links to Klook's listing or hotel search for it."
           areas={okinawaThreeDayStayAreas}
+          mapPlace="naha"
         />
 
         {/* Booking */}

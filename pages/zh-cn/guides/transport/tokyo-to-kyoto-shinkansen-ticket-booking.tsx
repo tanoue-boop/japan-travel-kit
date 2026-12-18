@@ -15,6 +15,7 @@ import { InboundCta, ext, note } from "../../../../components/InboundGuide";
 import { InboundGuideIntlShell, IntlFactTable } from "../../../../components/InboundGuideIntl";
 import { KLOOK_REL, type FaqItem, type RelatedItem } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
+import Stay22Map from "../../../../components/Stay22Map";
 import { shinkansenTokyoKyoto } from "../../../../lib/klook-links";
 import { klookFor } from "../../../../lib/klook-locale";
 
@@ -179,6 +180,7 @@ export default function ZhCnTokyoKyotoTicketBookingPage({ updated }: { updated: 
         <p className={styles.bodyText}>
           要反方向出行？<Link href="/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>京都到东京新干线</Link>指南介绍往东的行程；<Link href="/guides/transport/how-to-book-shinkansen-tickets-online" style={linkStyle}>新干线网上购票方法（英文）</Link>则比较了所有购票网站。
         </p>
+        <Stay22Map place="kyotoStation" />
       </section>
 
       <InboundCta

@@ -65,6 +65,7 @@ export default function MtFujiPassPage({ updated }: { updated: PageUpdated }) {
         {
           label: "Price",
           title: "How much is the Mt. Fuji Pass?",
+          stay22: "lakeKawaguchi",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Three lengths. Fujikyu&apos;s page notes its details are current as of November 2024 and subject to

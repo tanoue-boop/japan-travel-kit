@@ -197,6 +197,7 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
         {
           label: "Map",
           title: "What Does the JR-WEST All Area Pass Cover? (Map in Words)",
+          stay22: "umeda",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               <strong>All of JR West&apos;s network from Hakata in the west to Joetsu-Myoko in the east, plus the

@@ -807,6 +807,7 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
           heading="Where to Stay for Three Days in Tokyo"
           intro="With three days and two timed tickets, the base that costs you least is the one on the Yamanote loop that is also a subway interchange. These three are picked on that basis — Shinjuku and Shibuya for the Day 1 side of the city, Ueno and Asakusa for Day 2, Tokyo Station for Day 3 and for anything you add afterwards."
           areas={tokyoStayAreas}
+          mapPlace="shinjuku"
         />
 
         {/* Getting in and out */}

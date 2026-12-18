@@ -97,6 +97,7 @@ export default function RusutsuLiftTicketPage({ updated }: { updated: PageUpdate
         {
           label: "Hours and access",
           title: "When is it open?",
+          stay22: "rusutsu",
           body: (
             <p className={styles.bodyText}>
               The early season was scheduled from 28 November 2026, but on 27 November Rusutsu posted a notice that the

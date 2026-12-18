@@ -968,6 +968,7 @@ export default function ZhTwKyotoToTokyoShinkansenPage({ updated }: { updated: P
           heading="抵達東京後住哪裡"
           intro="排序依據是抵達東京後二十分鐘內的交通便利性，而不是整趟東京旅程，所以和一般的住宿排名不同。丸之內排第一，因為東海道新幹線月台就在車站建築內；澀谷也在名單上，因為列車在抵達終點站前會停靠品川。"
           areas={stayAreas}
+          mapPlace="tokyoStation"
         />
 
         <EsimCtaBottom />

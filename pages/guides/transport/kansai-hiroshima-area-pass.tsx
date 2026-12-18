@@ -20,6 +20,7 @@ import {
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * JR West Kansai-Hiroshima Area Pass, added 21 Nov 2026 (task-jtk-20261121-02).
@@ -638,6 +639,7 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
             </Link>{" "}
             and ride with a day pack.
           </p>
+          <Stay22Map place="hiroshimaStation" />
         </section>
 
         {/* Day trip */}

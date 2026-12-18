@@ -676,6 +676,7 @@ export default function JapanNewYearItineraryPage({ updated }: { updated: PageUp
           heading="Hotel Searches for New Year in Japan"
           intro="Availability and price are per date, so each area links to Klook's hotel search for it. Read the cancellation terms before paying."
           areas={japanNewYearStayAreas}
+          mapPlace="shinjuku"
         />
 
         <section className={styles.bodySection}>

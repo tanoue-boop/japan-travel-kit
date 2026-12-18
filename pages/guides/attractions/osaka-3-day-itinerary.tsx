@@ -865,6 +865,7 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
           heading="Hotel Searches for the Three Areas"
           intro="Availability and price are per date, so each area links to Klook's hotel search for it."
           areas={osakaThreeDayStayAreas}
+          mapPlace="namba"
         />
 
         <section className={styles.whoForSection}>

@@ -98,6 +98,7 @@ export default function KaruizawaPrinceSkiLiftTicketPage({ updated }: { updated:
         {
           label: "Hours and access",
           title: "Is Karuizawa Prince Snow Resort open now?",
+          stay22: "karuizawa",
           body: (
             <p className={styles.bodyText}>
               Yes: the 2026-27 season runs from 31 October 2026 to 31 March 2027. The early season runs from 31 October to 18 December 2026, 8:30 a.m. to 4:30 p.m. The main season runs from

@@ -740,6 +740,7 @@ export default function JigokudaniSnowMonkeyTourPage({ updated }: { updated: Pag
           heading="Where Should You Stay for the Snow Monkeys?"
           intro="One night near the park turns a three-hour commute into a morning walk. These are four bases, from the trailhead itself to Nagano Station, each with a Klook hotel link."
           areas={jigokudaniStayAreas}
+          mapPlace="yudanaka"
         />
 
         {/* eSIM */}

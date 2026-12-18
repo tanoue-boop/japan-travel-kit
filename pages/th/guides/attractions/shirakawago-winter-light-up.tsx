@@ -528,6 +528,7 @@ export default function ThShirakawagoWinterLightUpPage({ updated }: { updated: P
           heading="ค้นหาโรงแรมสำหรับการชมไฟประดับ"
           intro="ราคาห้องและห้องว่างเปลี่ยนตามวัน เราจึงใส่ลิงก์หน้าค้นหาโรงแรมบน Klook แยกตามแต่ละเมือง"
           areas={stayAreas}
+          mapPlace="takayama"
         />
 
         <section className={styles.bodySection}>

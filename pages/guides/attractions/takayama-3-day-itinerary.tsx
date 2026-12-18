@@ -21,6 +21,7 @@ import {
 import { jrTakayamaHokurikuAreaPass, shinhotakaRopewayTicket } from "../../../lib/klook-links-a35";
 import { takayama3DaySameDayCards, takayama3DayTripPrep } from "../../../lib/klook-links-takayama";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Three days based in Takayama, added 2 Dec 2026 (task-jtk-20261202-01).
@@ -517,6 +518,7 @@ export default function Takayama3DayItineraryPage({ updated }: { updated: PageUp
               Shirakawa-go bus ticket →
             </KlookLink>
           </div>
+          <Stay22Map place="takayama" />
         </section>
 
         <section className={styles.comparisonSection}>

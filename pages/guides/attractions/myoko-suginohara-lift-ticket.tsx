@@ -92,6 +92,7 @@ export default function MyokoSuginoharaLiftTicketPage({ updated }: { updated: Pa
         {
           label: "Hours and access",
           title: "When is Suginohara open in 2026-27?",
+          stay22: "suginohara",
           body: (
             <p className={styles.bodyText}>
               The on-season runs from 19 December 2026 to 28 March 2027, with lifts from 8:30 a.m. to 4:00 p.m. The 4-hour

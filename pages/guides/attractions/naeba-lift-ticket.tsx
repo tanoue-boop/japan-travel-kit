@@ -114,6 +114,7 @@ export default function NaebaLiftTicketPage({ updated }: { updated: PageUpdated 
         {
           label: "Access",
           title: "How do I get to Naeba from Tokyo and Echigo-Yuzawa?",
+          stay22: "naeba",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Take the Joetsu Shinkansen to Echigo-Yuzawa, then about 40 minutes by road; Naeba gives about 2 hours from

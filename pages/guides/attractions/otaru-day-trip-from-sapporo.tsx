@@ -29,6 +29,7 @@ import {
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import OtaruTenguyamaLine from "../../../components/OtaruTenguyamaLine";
 import { hreflangLinks } from "../../../components/Hreflang";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Otaru as a day out of Sapporo, written for the reader searching "Otaru Day
@@ -655,6 +656,7 @@ export default function OtaruDayTripFromSapporoPage({ updated }: { updated: Page
             </Link>
             .
           </p>
+          <Stay22Map place="sapporoStation" />
         </section>
 
         {/* What the day is made of */}

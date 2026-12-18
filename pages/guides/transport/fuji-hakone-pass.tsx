@@ -86,6 +86,7 @@ export default function FujiHakonePassPage({ updated }: { updated: PageUpdated }
         {
           label: "Coverage",
           title: "What does the Fuji Hakone Pass cover?",
+          stay22: "hakoneOnsen",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Hakone and the Fuji Five Lakes are both covered, but the link between Tokyo and Kawaguchiko is not: the

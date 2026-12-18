@@ -678,6 +678,7 @@ export default function JapanFirstTimeItineraryPage({ updated }: { updated: Page
           heading="Where Should You Stay on a First Trip to Japan?"
           intro="Three hotels for eight nights: three in Tokyo, three in Kyoto and two in Osaka. Two areas per city, chosen around the moving days, and each link opens Klook's hotel search for that area."
           areas={firstTimeItineraryStayAreas}
+          mapPlace="tokyoStation"
         />
 
         {/* JR Pass */}

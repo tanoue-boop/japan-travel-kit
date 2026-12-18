@@ -120,6 +120,7 @@ export default function SapporoToFuranoPage({ updated }: { updated: PageUpdated 
         {
           label: "Compare",
           title: "How do you get from Sapporo to Furano?",
+          stay22: "furano",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               <strong>By the Chuo Bus express for the lowest fare, or by JR via Takikawa for the shortest time.</strong>{" "}

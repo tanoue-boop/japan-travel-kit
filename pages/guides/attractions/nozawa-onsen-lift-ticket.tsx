@@ -95,6 +95,7 @@ export default function NozawaOnsenLiftTicketPage({ updated }: { updated: PageUp
         {
           label: "Hours and access",
           title: "When do these prices apply?",
+          stay22: "nozawa",
           body: (
             <p className={styles.bodyText}>
               These are the main-season prices, from 19 December 2026 to 28 March 2027. The 4-hour ticket runs for four

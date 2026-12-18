@@ -236,6 +236,7 @@ export default function KoNisekoLiftTicketPage({ updated }: { updated: PageUpdat
         {
           label: "운영 기간",
           title: "2026-27 시즌 니세코 각 구역 운영 기간은 언제인가요?",
+          stay22: "hirafu",
           body: (
             <p className={styles.bodyText}>
               4개 구역 모두 2026년 11월 28일에 개장했습니다. 그랜드 히라후와 안누푸리는 2027년 5월 5일까지, 하나조노는 4월 11일까지, 니세코 빌리지는 4월 4일까지 운영할 예정입니다. 여러 날 리프트권은 연속된 날짜에만 사용할 수 있고, 구매자 본인만 사용할 수 있습니다. 적설 상황에 따라 운영 일정이 변경될 수 있습니다.{" "}

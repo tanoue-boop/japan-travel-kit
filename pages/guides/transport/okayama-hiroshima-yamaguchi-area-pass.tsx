@@ -89,6 +89,7 @@ export default function OkayamaHiroshimaYamaguchiAreaPassPage({ updated }: { upd
         {
           label: "Coverage",
           title: "What does the Okayama-Hiroshima-Yamaguchi Area Pass cover?",
+          stay22: "hiroshimaStation",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Reserved seats are free but must be booked before boarding; on a train with only reserved seats there is

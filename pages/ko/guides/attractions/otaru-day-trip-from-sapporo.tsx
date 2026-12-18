@@ -40,6 +40,7 @@ import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import OtaruTenguyamaLine from "../../../../components/OtaruTenguyamaLine";
+import Stay22Map from "../../../../components/Stay22Map";
 
 // Added 12 Dec 2026 (task jtk-20261212-TR02). Mirrors the English guide
 // (pages/guides/attractions/otaru-day-trip-from-sapporo.tsx) section for section; every figure,
@@ -433,6 +434,7 @@ export default function OtaruDayTripFromSapporoKoPage({ updated }: { updated: Pa
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             최종 확인: {LAST_CHECKED} · 출처: <a href="https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html" target="_blank" rel="noopener">JR 홋카이도 요금</a>(삿포로–오타루 {JR_FARE}, 지정석 ¥1,800), <a href="https://www.jrhokkaido.co.jp/global/english/travel/model/winter03.html" target="_blank" rel="noopener">JR 홋카이도 겨울 모델 코스</a>(삿포로 → 오타루 35분, 쾌속 에어포트). 신치토세 공항 수치는 JR 홋카이도 공항 페이지, 버스 요금과 경유 노선은 홋카이도 주오 버스 공식 정보이며 둘 다 확인일 {OWN}입니다. 보통열차 46분은 2026년 10월 30일에 <Link href="/ko/guides/attractions/sapporo-snow-festival-tours" style={{ color: "var(--text)", fontWeight: 600 }}>삿포로 눈축제 가이드</Link>를 위해 확인한 수치입니다.
           </p>
+          <Stay22Map place="sapporoStation" />
         </section>
 
         <section className={styles.comparisonSection}>

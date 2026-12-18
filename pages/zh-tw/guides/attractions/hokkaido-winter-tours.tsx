@@ -544,6 +544,7 @@ export default function HokkaidoWinterToursZhTwPage({ updated }: { updated: Page
               { area: "小樽站", why: "札幌訂滿時的備案，本身也是目的地：小樽搭 JR 函館本線快速 Airport 33 到 41 分鐘，同樣在 2 月舉辦小樽雪燈之路。" },
             ] as Partial<typeof item>[])[i]),
           )}
+          mapPlace="sapporoStation"
         />
         <p className={styles.bodyText}>
           大通、札幌站與薄野哪一區適合您，請看<Link href="/guides/attractions/where-to-stay-in-sapporo" hrefLang="en">札幌住宿攻略（英文）</Link>，裡面把行程集合地點與雪祭會場放在一起比較。

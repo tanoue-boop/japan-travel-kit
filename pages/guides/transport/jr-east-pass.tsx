@@ -16,6 +16,7 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
 import JrEastPassExtras from "../../../components/JrEastPassExtras";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * ---------------------------------------------------------------------------
@@ -964,6 +965,7 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
               Karuizawa Shinkansen Day Trip →
             </KlookLink>
           </div>
+          <Stay22Map place="yuzawa" />
         </section>
 
         <section className={styles.bodySection}>

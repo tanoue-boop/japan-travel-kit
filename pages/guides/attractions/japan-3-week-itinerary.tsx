@@ -765,6 +765,7 @@ export default function Japan3WeekItineraryPage({ updated }: { updated: PageUpda
           heading="Hotel Searches for Each Base"
           intro="Availability and price are per date, so each base links to Klook's hotel search for that area."
           areas={japanThreeWeekStayAreas}
+          mapPlace="tokyoStation"
         />
 
         <section className={styles.bodySection}>

@@ -239,6 +239,7 @@ export default function ThNisekoLiftTicketPage({ updated }: { updated: PageUpdat
         {
           label: "ช่วงเปิดให้บริการ",
           title: "ลานสกีแต่ละแห่งในนิเซโกะเปิดถึงเมื่อไรในฤดูกาล 2026-27?",
+          stay22: "hirafu",
           body: (
             <p className={styles.bodyText}>
               ลานสกีทั้ง 4 แห่งเปิดให้บริการเมื่อ 28 พฤศจิกายน 2026 Grand Hirafu และ Annupuri มีกำหนดเปิดถึง 5 พฤษภาคม 2027 Hanazono ถึง 11 เมษายน และ Niseko Village ถึง 4 เมษายน บัตรหลายวันต้องใช้ในวันติดต่อกัน และผู้ซื้อต้องเป็นผู้ใช้บัตรเอง กำหนดการเปิดให้บริการอาจเปลี่ยนแปลงตามปริมาณหิมะ{" "}

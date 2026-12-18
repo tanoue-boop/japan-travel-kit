@@ -133,6 +133,7 @@ export default function SapporoNoboribetsuAreaPassPage({ updated }: { updated: P
         {
           label: "Rules",
           title: "What does the Sapporo-Noboribetsu Area Pass cover?",
+          stay22: "noboribetsu",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               JR Hokkaido lists New Chitose Airport, Sapporo, Otaru and Noboribetsu as the places the pass connects;

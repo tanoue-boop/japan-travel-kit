@@ -582,6 +582,7 @@ export default function KusatsuOnsenDayTripPage({ updated }: { updated: PageUpda
           heading="Kusatsu Onsen Ryokan on Klook"
           intro="The town-wide hotel search, a small ryokan, and a bus tour that includes the night."
           areas={kusatsuStayAreas}
+          mapPlace="kusatsu"
         />
 
         {/* Kids */}

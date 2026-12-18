@@ -85,6 +85,7 @@ export default function IseKumanoWakayamaAreaPassPage({ updated }: { updated: Pa
         {
           label: "Coverage",
           title: "What does the Ise-Kumano-Wakayama pass cover?",
+          stay22: "kumanoHongu",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Trains on the loop and the bus lines that reach the shrines. Sights marked with an extra fee on

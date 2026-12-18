@@ -19,6 +19,7 @@ import { gygNara, gygNaraFromOsaka } from "../../../lib/gyg-links";
 import { checkedLabel, PRICES } from "../../../lib/attraction-prices";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 // CTA link — Klook affiliate redirect (tracking link, listing confirmed live 19 Oct 2026).
 const NARA_TOUR_URL = naraDayTourUrl;
@@ -493,6 +494,7 @@ export default function NaraDayTripPage({ updated }: { updated: PageUpdated }) {
             Last checked: {LAST_CHECKED} (fares; journey times 2026-10-26) · {KINTETSU_FARES_URL} · {JR_FARES_URL} ·
             https://www.visitnara.jp/
           </p>
+          <Stay22Map place="kyotoStation" />
         </section>
 
         {/* Kyoto or Osaka (R04) */}

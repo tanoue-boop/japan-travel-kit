@@ -818,6 +818,7 @@ export default function KoTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
           heading="나고야에서 1박한다면 어디에 묵을까"
           intro="위의 교통편을 보면 두 지역 중 어디에 묵을지 쉽게 정할 수 있습니다. 나고야가 장거리 철도 여행의 중간 경유지이고 테마파크를 당일치기로 다녀온다면 역 주변, 지브리 대창고 오전 9시 입장이 여행의 목적이라면 리니모 근처입니다."
           areas={stayAreas}
+          mapPlace="nagoyaStation"
         />
 
         <EsimCtaBottom />

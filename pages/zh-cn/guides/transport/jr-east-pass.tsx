@@ -30,6 +30,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import JrEastPassExtras from "../../../../components/JrEastPassExtras";
+import Stay22Map from "../../../../components/Stay22Map";
 
 // Simplified Chinese edition of /guides/transport/jr-east-pass, as of 2026-12-03 (task
 // jtk-20261203-TR03). Same sections, tables, FAQ and Klook CTAs as the English page, in the
@@ -662,6 +663,7 @@ export default function ZhCnJrEastPassPage({ updated }: { updated: PageUpdated }
               新干线轻井泽一日游 →
             </KlookLink>
           </div>
+          <Stay22Map place="yuzawa" />
         </section>
 
         <section className={styles.bodySection}>

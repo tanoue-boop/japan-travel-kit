@@ -770,6 +770,7 @@ export default function Fukuoka2DayItineraryPage({ updated }: { updated: PageUpd
           heading="Hotel Searches for Fukuoka"
           intro="Room prices and availability change by date, so each area links to Klook's hotel search for it."
           areas={[fukuokaStayAreas[1], fukuokaStayAreas[2], fukuokaStayAreas[0]]}
+          mapPlace="hakata"
         />
 
         {/* JR pass */}

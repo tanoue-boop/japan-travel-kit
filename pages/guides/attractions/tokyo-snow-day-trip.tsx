@@ -20,6 +20,7 @@ import {
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Tokyo snow day trip. Added 11 Nov 2026 (task-jtk-20261111-02), a winter entry page
@@ -365,6 +366,7 @@ export default function TokyoSnowDayTripPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Last checked: 2026-11-16 · https://www.yeti-resort.com/ · https://fujiten.net/ · https://gala.co.jp/winter/
           </p>
+          <Stay22Map place="tokyoStation" />
         </section>
 
         {/* No ski */}

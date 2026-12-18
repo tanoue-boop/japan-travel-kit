@@ -871,6 +871,7 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
           heading="住在哪里往返机场最方便？"
           intro="从关西机场出发，按酒店位置就能分清：Rapi:t 和 HARUKA 分别服务大阪市内不同区域，通常选择停靠酒店附近车站的列车即可。如果还没订房，选下列区域之一，抵达和回程的交通都能一并定下来。"
           areas={stayAreas}
+          mapPlace="namba"
         />
 
         <EsimCtaBottom />

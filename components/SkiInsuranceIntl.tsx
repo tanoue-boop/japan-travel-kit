@@ -3,6 +3,7 @@ import Head from "next/head";
 import styles from "../styles/BestEsimJapan.module.css";
 import KlookLink from "./KlookLink";
 import KlookSameDayCards from "./KlookSameDayCards";
+import Stay22Map from "./Stay22Map";
 import EsimQuickLine from "./EsimQuickLine";
 import { EsimCtaBottom, EsimCtaTop } from "./EsimCta";
 import { seoTags } from "./IntlSeo";
@@ -326,6 +327,8 @@ export default function SkiInsuranceIntl({
           {c.niseko.paras.map((p, i) => (
             <p key={i} className={styles.bodyText}>{p}</p>
           ))}
+          {/* Stay22 map of Hirafu, as on the English page (task jtk-20261218-A49). */}
+          <Stay22Map place="hirafu" />
         </section>
 
         <section className={styles.bodySection}>

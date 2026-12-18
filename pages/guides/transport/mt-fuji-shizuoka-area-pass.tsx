@@ -86,6 +86,7 @@ export default function MtFujiShizuokaAreaPassPage({ updated }: { updated: PageU
         {
           label: "Coverage",
           title: "What does the Mt. Fuji-Shizuoka pass cover?",
+          stay22: "lakeKawaguchi",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               JR trains on three lines plus one private railway, five bus operators&apos; listed routes and two boats.

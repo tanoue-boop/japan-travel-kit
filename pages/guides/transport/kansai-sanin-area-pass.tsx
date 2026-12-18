@@ -92,6 +92,7 @@ export default function KansaiSaninAreaPassPage({ updated }: { updated: PageUpda
         {
           label: "Coverage",
           title: "What does the Kansai-San'in Area Pass cover?",
+          stay22: "umeda",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               The San&apos;in coast is reached by limited express, not shinkansen. On a reserved-only train, reserve the

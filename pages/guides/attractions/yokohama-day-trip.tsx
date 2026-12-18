@@ -17,6 +17,7 @@ import {
   yokohamaPrivateCityTour,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Yokohama day trip from Tokyo, added 20 Nov 2026 (task-jtk-20261120-02).
@@ -450,6 +451,7 @@ export default function YokohamaDayTripPage({ updated }: { updated: PageUpdated 
             <Link href="/guides/transport/jr-pass-guide">JR Pass guide</Link> and{" "}
             <Link href="/guides/transport/tokyo-transportation">getting around Tokyo</Link>.
           </p>
+          <Stay22Map place="shibuya" />
         </section>
 
         <section className={styles.comparisonSection}>

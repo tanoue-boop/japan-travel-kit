@@ -36,6 +36,7 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import EsimQuickLine from "../../../../components/EsimQuickLine";
 import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
 import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
+import Stay22Map from "../../../../components/Stay22Map";
 
 // Mirrors the English page (/guides/transport/sapporo-to-niseko-transfer) section by section as of
 // 2026-12-11 (task jtk-20261211-R07; first mirrored 2026-12-04, task jtk-20261204-TR01): same
@@ -382,6 +383,7 @@ export default function ThSapporoToNisekoTransferPage({ updated }: { updated: Pa
           <p className={styles.bodyText} style={note}>
             ตรวจสอบล่าสุด: 2026-12-11 แหล่งข้อมูล: {ext(SKIBUS_URL, "ตารางเวลารถบัสสกีและ Kosoku Niseko-go 2026-27 ของ Niseko Bus")}; {ext(SKIBUS_EN_URL, "หน้ารถบัสสกีของ Chuo Bus (ภาษาอังกฤษ)")}; {ext(NU_SAPPORO_URL, "Niseko United (ภาษาอังกฤษ)")} จองรถบัสสกีผ่าน Chuo Bus Sapporo Terminal (0570-200-600) วันเริ่มและวันสิ้นสุดการให้บริการเปลี่ยนตามปริมาณหิมะ ตารางเวลาฤดูหนาวของ Kosoku Niseko-go เริ่มใช้ 11 ธันวาคม 2026 วันเสาร์อาทิตย์รถเที่ยวแรกขากลับถึงซัปโปโรเวลา 13:18 Niseko United เตือนว่าช่วงธันวาคมถึงมีนาคม หิมะตกหนักอาจทำให้รถบัสล่าช้าหรืองดเดินรถ
           </p>
+          <Stay22Map place="hirafu" />
         </section>
 
         <section className={styles.comparisonSection}>

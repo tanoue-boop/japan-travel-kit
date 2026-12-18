@@ -121,6 +121,7 @@ export default function ShirakawaGoBusPage({ updated }: { updated: PageUpdated }
         {
           label: "Timetable & fares",
           title: "How do you get from Kanazawa to Shirakawa-go by bus?",
+          stay22: "takayama",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Take the highway bus from Kanazawa Station West Exit (stop 4): ¥2,900 one way, 75–85 minutes, first

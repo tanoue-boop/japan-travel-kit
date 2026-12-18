@@ -661,6 +661,7 @@ export default function Kyoto3DayItineraryPage({ updated }: { updated: PageUpdat
           heading="Hotel Searches for the Three Options Above"
           intro="Rooms and prices change by date, so each option links to Klook's own hotel search."
           areas={kyotoThreeDayStayAreas}
+          mapPlace="kyotoStation"
         />
 
         {/* Getting there */}

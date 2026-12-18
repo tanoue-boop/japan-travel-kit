@@ -143,6 +143,7 @@ export default function KoKansaiWideAreaPassPage({ updated }: { updated: PageUpd
         {
           label: "노선도",
           title: "JR 간사이 와이드 패스 노선도는 어디까지인가요?",
+          stay22: "umeda",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               서쪽으로 오카야마, 구라시키, 다카마쓰, 북쪽으로 기노사키 온천, 아마노하시다테, 돗토리, 남쪽으로 시라하마와 신구, 동쪽으로 마이바라와 쓰루가까지입니다. 아래 표는 지역별 주요 역을 정리한 것이며, 모든 노선은 JR 서일본의{" "}

@@ -799,6 +799,7 @@ export default function ThTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
           heading="พักที่ไหนถ้าค้างคืนที่นาโกย่า"
           intro="สองย่าน และการเลือกขึ้นอยู่กับตารางด้านบนโดยตรง พักใกล้สถานีถ้านาโกย่าเป็นแค่จุดแวะหนึ่งในแผนเที่ยวด้วยรถไฟที่ยาวกว่าและไปสวนสนุกแบบไปกลับวันเดียว หรือพักใกล้ Linimo หากจุดหมายหลักคือการเข้าชม Ghibli's Grand Warehouse รอบ 9 โมงเช้า"
           areas={stayAreas}
+          mapPlace="nagoyaStation"
         />
 
         <EsimCtaBottom />

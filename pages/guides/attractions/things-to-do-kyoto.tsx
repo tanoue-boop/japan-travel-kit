@@ -16,6 +16,7 @@ import {
 import GygCompare from "../../../components/GygCompare";
 import { gygKyoto, gygKyotoDayTrips } from "../../../lib/gyg-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 // Kyoto pass and single-fare figures are the ones our Kyoto Subway & Bus Pass guide verified
 // against the city's own tables. Temple admissions come from data/attraction-prices.json
@@ -309,6 +310,7 @@ export default function ThingsToDoKyotoPage({ updated }: { updated: PageUpdated 
             For how the two subway lines and the sightseeing bus routes fit together, see{" "}
             <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>Kyoto transportation</Link> guide.
           </p>
+          <Stay22Map place="kyotoStation" />
         </section>
 
         <BookingEsimCard lead="Kyoto day planned? Get mobile data before you land." />

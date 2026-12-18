@@ -530,6 +530,7 @@ export default function ZhTwShirakawagoWinterLightUpPage({ updated }: { updated:
           heading="點燈活動住宿推薦"
           intro="房價與空房狀況因日期而異，以下提供各住宿地區的 Klook 飯店搜尋連結。"
           areas={stayAreas}
+          mapPlace="takayama"
         />
 
         <section className={styles.bodySection}>

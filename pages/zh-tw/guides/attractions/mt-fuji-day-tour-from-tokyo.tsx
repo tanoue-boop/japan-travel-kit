@@ -32,6 +32,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import Stay22Map from "../../../../components/Stay22Map";
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/attractions/mt-fuji-day-tour-from-tokyo";
@@ -326,6 +327,7 @@ export default function ZhMtFujiDayTourPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             內容與時間依 {CHECKED} Klook 行程頁上的描述。這裡不列價格：Klook 價格依日期而變——請打開行程頁查看你那天的即時價格。
           </p>
+          <Stay22Map place="shinjuku" />
         </section>
 
         <section className={styles.whoForSection}>

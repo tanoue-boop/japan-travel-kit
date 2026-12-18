@@ -958,6 +958,7 @@ export default function TokyoToNagoyaShinkansenPage({ updated }: { updated: Page
           heading="Where to Stay If Nagoya Becomes a Night"
           intro="Two areas, and the choice follows straight from the table above: the station, if Nagoya is one stop inside a longer rail itinerary and the parks are day trips from it, or out by the Linimo, if the thing that brought you here is a 9 a.m. entry time at Ghibli's Grand Warehouse."
           areas={nagoyaParkStayAreas}
+          mapPlace="nagoyaStation"
         />
 
         <EsimCtaBottom />

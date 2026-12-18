@@ -397,6 +397,7 @@ export default function KoNewChitoseAirportToSapporoPage({ updated }: { updated:
           heading="삿포로 도착 후 어디에 묵어야 하나요?"
           intro="열차는 삿포로역에서 끝나고 버스는 스스키노, 오도리, 삿포로역에 정차합니다. 예약 가능 여부와 가격은 날짜에 따라 달라지므로 각 지역의 클룩 호텔 검색 결과로 연결되는 링크를 마련했습니다."
           areas={stayAreas}
+          mapPlace="sapporoStation"
         />
 
         <section className={styles.bodySection}>

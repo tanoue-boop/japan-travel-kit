@@ -250,6 +250,7 @@ export default function KoyasanWorldHeritageTicketPage({ updated }: { updated: P
         {
           label: "Temple stay",
           title: "Can you stay overnight (shukubo) with the Koyasan ticket?",
+          stay22: "koyasan",
           body: (
             <>
               <p className={styles.bodyText}>

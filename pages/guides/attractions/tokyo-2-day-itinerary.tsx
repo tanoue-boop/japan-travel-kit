@@ -824,6 +824,7 @@ export default function Tokyo2DayItineraryPage({ updated }: { updated: PageUpdat
           heading="Hotel Searches for the Three Areas"
           intro="Room prices and availability change by date, so each area links to Klook's hotel search for it."
           areas={tokyoTwoDayStayAreas}
+          mapPlace="shinjuku"
         />
 
         {/* Layover */}

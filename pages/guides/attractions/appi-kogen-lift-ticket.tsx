@@ -96,6 +96,7 @@ export default function AppiKogenLiftTicketPage({ updated }: { updated: PageUpda
         {
           label: "Hours and access",
           title: "When is APPI open in 2026-27?",
+          stay22: "appi",
           body: (
             <p className={styles.bodyText}>
               The early season runs from 5 to 18 December 2026, the regular season from 19 December 2026 to 28 March 2027,

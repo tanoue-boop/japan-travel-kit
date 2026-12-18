@@ -24,6 +24,7 @@ import { nozawaOnsenLiftTicket } from "../../../lib/klook-links-a35";
 import { snowMonkeySukiyakiTourTokyo, snowMonkeysZenkojiSakeNaganoTour } from "../../../lib/klook-links-winter-honshu";
 import { nagano2DaySameDayCards, nagano2DayTripPrep } from "../../../lib/klook-links-nagano";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Two winter days in Nagano, added 1 Dec 2026 (task-jtk-20261201-01).
@@ -496,6 +497,7 @@ export default function Nagano2DayItineraryPage({ updated }: { updated: PageUpda
             ({ext(NAGADEN_TICKET_URL, "nagaden-net.co.jp/info/ticket")}); the {LOCAL_BUS} bus on{" "}
             {ext(LOCAL_FARE_URL, "Nagaden Bus's fare table")}; times on {ext(PARK_ACCESS_URL, "the park's access page")}.
           </p>
+          <Stay22Map place="nagano" />
         </section>
 
         <section className={styles.comparisonSection}>

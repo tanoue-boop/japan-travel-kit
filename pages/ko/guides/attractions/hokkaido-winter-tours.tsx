@@ -546,6 +546,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
               { area: "오타루역", why: "삿포로 숙소가 만실일 때의 대안이 될 수 있고, 오타루 자체도 여행지입니다. 오타루는 JR 하코다테 본선 쾌속 에어포트로 33~41분이며 2월에는 오타루 눈빛거리 축제가 열립니다." },
             ] as Partial<typeof item>[])[i]),
           )}
+          mapPlace="sapporoStation"
         />
         <p className={styles.bodyText}>
           오도리, 삿포로역, 스스키노 중 어디가 맞는지는 <Link href="/guides/attractions/where-to-stay-in-sapporo" hrefLang="en">삿포로 숙소 가이드(영어)</Link>에서 투어 집합 장소와 눈축제 행사장까지의 접근성을 비교합니다.

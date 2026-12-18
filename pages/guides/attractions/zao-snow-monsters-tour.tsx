@@ -17,6 +17,7 @@ import {
   zaoTwoDayTourFromTokyo,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Zao snow monsters tour. Added 9 Nov 2026 (task-jtk-20261109-02), a winter page
@@ -426,6 +427,7 @@ export default function ZaoSnowMonstersTourPage({ updated }: { updated: PageUpda
               JR EAST PASS →
             </KlookLink>
           </div>
+          <Stay22Map place="zao" />
         </section>
 
         {/* Tours */}

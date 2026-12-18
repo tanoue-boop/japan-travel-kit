@@ -724,6 +724,7 @@ export default function Tokyo7DayItineraryPage({ updated }: { updated: PageUpdat
           heading="Hotel Searches for a Tokyo Week"
           intro="Availability and price are per date, so each area links to Klook's hotel search for it."
           areas={tokyoSevenDayStayAreas}
+          mapPlace="shinjuku"
         />
 
         <section className={styles.bodySection}>

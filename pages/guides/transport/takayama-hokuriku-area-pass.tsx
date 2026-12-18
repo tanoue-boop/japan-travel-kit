@@ -89,6 +89,7 @@ export default function TakayamaHokurikuAreaPassPage({ updated }: { updated: Pag
         {
           label: "Coverage",
           title: "What does the Takayama-Hokuriku pass cover?",
+          stay22: "takayama",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               JR Central warns that a sight off the mapped lines can cost extra, so check the access to each place

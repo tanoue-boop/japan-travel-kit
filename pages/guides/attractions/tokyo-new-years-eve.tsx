@@ -594,6 +594,7 @@ export default function TokyoNewYearsEvePage({ updated }: { updated: PageUpdated
           heading="Where Should You Stay for New Year's Eve in Tokyo?"
           intro="Near a JR line that runs extra trains after midnight. Availability and price change by date, so each area links to Klook's hotel search. Read the cancellation terms before paying."
           areas={tokyoNewYearsEveStayAreas}
+          mapPlace="shinjuku"
         />
 
         <BookingEsimCard lead="Night-train route searches, shrine queues and a taxi at 1:00 — get mobile data before you land." />

@@ -513,7 +513,6 @@ export default function KyotoNaraDayTourFromOsakaPage({ updated }: { updated: Pa
           <HotelStayBlock
             city="kyoto"
             as="h3"
-            mapArea={false}
             heading="Staying in Kyoto instead of Osaka?"
             intro="Kyoto Station is where the JR Nara Line to Inari and Nara leaves, and where several of these tours also pick up."
           />

@@ -93,6 +93,7 @@ export default function TsugaikeKogenLiftTicketPage({ updated }: { updated: Page
         {
           label: "Hours and access",
           title: "When do the rates apply?",
+          stay22: "tsugaike",
           body: (
             <p className={styles.bodyText}>
               The first-ski and spring rate applies from the start of the season to 11 December 2026 and from 23 March

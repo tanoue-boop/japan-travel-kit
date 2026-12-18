@@ -40,6 +40,7 @@ import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import OtaruTenguyamaLine from "../../../../components/OtaruTenguyamaLine";
+import Stay22Map from "../../../../components/Stay22Map";
 
 // Added 12 Dec 2026 (task jtk-20261212-TR02). Mirrors the English guide
 // (pages/guides/attractions/otaru-day-trip-from-sapporo.tsx) section for section; every figure,
@@ -433,6 +434,7 @@ export default function OtaruDayTripFromSapporoThPage({ updated }: { updated: Pa
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             ตรวจสอบล่าสุด: {LAST_CHECKED} ที่มา: <a href="https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html" target="_blank" rel="noopener">ค่าโดยสาร JR Hokkaido</a> (ซัปโปโร–โอตารุ {JR_FARE} แบบระบุที่นั่ง ¥1,800) และ <a href="https://www.jrhokkaido.co.jp/global/english/travel/model/winter03.html" target="_blank" rel="noopener">เส้นทางแนะนำฤดูหนาวของ JR Hokkaido</a> (ซัปโปโร → โอตารุ 35 นาที Rapid Airport) ตัวเลขจากสนามบินนิวชิโตเสะมาจากหน้าสนามบินของ JR Hokkaido ส่วนค่าโดยสารและเส้นทางรถบัสมาจาก Hokkaido Chuo Bus ทั้งสองตรวจสอบเมื่อ {OWN} ตัวเลขรถไฟธรรมดา 46 นาทีตรวจสอบเมื่อ 30 ต.ค. 2026 สำหรับ<Link href="/th/guides/attractions/sapporo-snow-festival-tours" style={{ color: "var(--text)", fontWeight: 600 }}>คู่มือเทศกาลหิมะซัปโปโร</Link>
           </p>
+          <Stay22Map place="sapporoStation" />
         </section>
 
         <section className={styles.comparisonSection}>

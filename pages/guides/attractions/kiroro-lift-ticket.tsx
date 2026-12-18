@@ -115,6 +115,7 @@ export default function KiroroLiftTicketPage({ updated }: { updated: PageUpdated
         {
           label: "Sapporo bus",
           title: "Is there a bus from Sapporo to Kiroro?",
+          stay22: "kiroro",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Yes. The Kiroro Sapporo Liner, run by Hokkaido Access Network and linked from Kiroro&apos;s own access

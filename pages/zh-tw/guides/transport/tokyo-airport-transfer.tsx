@@ -1418,6 +1418,7 @@ export default function ZhTokyoAirportTransferPage({ updated }: { updated: PageU
           heading="住在哪裡，機場來回最輕鬆"
           intro="哪一種交通最好，與其說取決於機場，不如說取決於您住哪裡，因為只有少數區域有直達機場的電車。如果您還沒訂飯店，先從這幾區挑一間，抵達與離開都會簡單很多——搭清晨航班離開時尤其重要。"
           areas={stayAreas}
+          mapPlace="tokyoStation"
         />
 
         {/* Klook: two things the transfer ticket does not cover */}

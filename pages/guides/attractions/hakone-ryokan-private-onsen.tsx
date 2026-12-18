@@ -31,6 +31,7 @@ import {
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 import type { KlookTour } from "../../../lib/klook-links";
 
 /**
@@ -843,6 +844,7 @@ export default function HakoneRyokanPrivateOnsenPage({ updated }: { updated: Pag
             <KlookLink href={hakoneChisujiListing.url} target="_blank" rel="sponsored nofollow noopener">Chisuji Ryokan</KlookLink>
             , so they are not in the table. Read the room type on Klook to see what bath you are booking.
           </p>
+          <Stay22Map place="hakoneOnsen" />
         </section>
 
         {/* Types */}

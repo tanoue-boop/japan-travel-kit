@@ -20,6 +20,7 @@ import {
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Yufuin and Beppu as a day out of Fukuoka. Added 6 Nov 2026.
@@ -452,6 +453,7 @@ export default function YufuinBeppuTourFromFukuokaPage({ updated }: { updated: P
             <Link href="/guides/attractions/japan-14-day-itinerary">Japan 14 day itinerary</Link> for how the
             route fits together.
           </p>
+          <Stay22Map place="hakata" />
         </section>
 
         {/* Tours */}

@@ -19,6 +19,7 @@ import {
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Furano and Biei as a day out of Sapporo. Added 7 Nov 2026, so that it is live before
@@ -580,6 +581,7 @@ export default function FuranoBieiTourPage({ updated }: { updated: PageUpdated }
             each way, so at least 5 hours of the day is on the coach. A late start suits the light-up routes,
             because the Blue Pond lights do not come on until 16:30 to 18:30 depending on the month.
           </p>
+          <Stay22Map place="sapporoStation" />
         </section>
 
         {/* Tour or train */}

@@ -39,6 +39,7 @@ import {
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import Stay22Map from "../../../../components/Stay22Map";
 
 // Traditional Chinese edition of /guides/attractions/sapporo-ski-day-trip, as of 2026-12-17 (task
 // jtk-20261217-TR03). Same sections, three tables, FAQ (5), trip prep, tour picks and Klook CTAs as the
@@ -289,6 +290,7 @@ export default function SapporoSkiDayTripZhTwPage({ updated }: { updated: PageUp
               札幌出發二世谷纜車票＋巴士 →
             </KlookLink>
           </div>
+          <Stay22Map place="sapporoStation" />
         </section>
 
         <section className={styles.comparisonSection}>

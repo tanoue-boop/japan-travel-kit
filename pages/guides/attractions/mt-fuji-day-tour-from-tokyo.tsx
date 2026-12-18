@@ -15,6 +15,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { hreflangLinks } from "../../../components/Hreflang";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 // Tour contents and durations below are as the Klook listings describe them, checked 19 Oct 2026.
 // Klook answers automated requests to its product pages with HTTP 403, so no price is quoted here.
@@ -368,6 +369,7 @@ export default function MtFujiDayTourFromTokyoPage({ updated }: { updated: PageU
             Contents and durations are as the Klook listings described them on {CHECKED}. No prices are quoted
             here: Klook prices change by date, so open a listing for the current price on your date.
           </p>
+          <Stay22Map place="shinjuku" />
         </section>
 
         {/* Who for */}

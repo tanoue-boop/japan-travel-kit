@@ -547,6 +547,7 @@ export default function HokkaidoWinterToursThPage({ updated }: { updated: PageUp
               { area: "สถานีโอตารุ", why: "ตัวเลือกสำรองเมื่อโรงแรมในซัปโปโรถูกจองเต็ม และเป็นเมืองที่น่าเที่ยวในตัวเอง โอตารุอยู่ห่าง 33–41 นาทีด้วย Rapid Airport บนรถไฟ JR สายฮาโกดาเตะ และมีเทศกาลแสงไฟหิมะโอตารุในช่วงเดียวกันของเดือนกุมภาพันธ์" },
             ] as Partial<typeof item>[])[i]),
           )}
+          mapPlace="sapporoStation"
         />
         <p className={styles.bodyText}>
           โอโดริ สถานีซัปโปโร หรือซูซูกิโนะ ย่านไหนเหมาะกับคุณ ดูได้ใน<Link href="/guides/attractions/where-to-stay-in-sapporo" hrefLang="en">คู่มือที่พักซัปโปโร (ภาษาอังกฤษ)</Link> ซึ่งเทียบจุดนัดรับของทัวร์กับสถานที่จัดเทศกาลหิมะไว้ด้วยกัน

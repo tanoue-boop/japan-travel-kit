@@ -95,6 +95,7 @@ export default function KandatsuLiftTicketPage({ updated }: { updated: PageUpdat
         {
           label: "Hours and access",
           title: "When is Kandatsu open in 2026-27?",
+          stay22: "yuzawa",
           body: (
             <p className={styles.bodyText}>
               Pre-season runs from 11 to 18 December 2026 (8:00 a.m. to 4:00 p.m.). The top season runs from 19 December 2026

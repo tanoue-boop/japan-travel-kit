@@ -381,6 +381,7 @@ export default function ZhTwNewChitoseAirportToSapporoPage({ updated }: { update
           heading="抵達後住札幌哪一區？"
           intro="JR 列車的終點是札幌站，巴士停靠薄野、大通與札幌站。空房與價格依日期而異，每個區域都連到 Klook 的飯店搜尋。"
           areas={stayAreas}
+          mapPlace="sapporoStation"
         />
 
         <section className={styles.bodySection}>

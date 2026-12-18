@@ -726,6 +726,7 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           heading="โรงแรมในโอซาก้าใกล้สายมิโดสุจิ"
           intro="ทั้งสามย่านเดินทางจากสถานีชินโอซาก้าได้ด้วยรถไฟใต้ดินสายมิโดสุจิ จึงควรเลือกย่านที่พักตามแผนเที่ยวหลังจากเดินทางถึง ไม่ใช่ตามวิธีเดินทางจากชินโอซาก้า"
           areas={stayAreas}
+          mapPlace="umeda"
         />
 
         <KlookTripPrep

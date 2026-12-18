@@ -941,6 +941,7 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           heading="미도스지선 근처 오사카 호텔"
           intro="세 지역 모두 신오사카에서 미도스지선으로 이어지므로, 교통편보다는 도착 후 일정에 맞춰 숙소를 고르면 됩니다."
           areas={stayAreas}
+          mapPlace="umeda"
         />
 
         <KlookTripPrep

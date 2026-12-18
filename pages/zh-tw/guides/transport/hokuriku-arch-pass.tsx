@@ -34,6 +34,7 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import ThunderbirdLine from "../../../../components/ThunderbirdLine";
 import HokurikuArchExtras from "../../../../components/HokurikuArchExtras";
+import Stay22Map from "../../../../components/Stay22Map";
 
 // Traditional Chinese edition of /guides/transport/hokuriku-arch-pass, as of 2026-12-05 (task
 // jtk-20261205-TR01). Same sections, tables, FAQ (5) and Klook CTAs as the English page, in the
@@ -880,6 +881,7 @@ export default function ZhTwHokurikuArchPassPage({ updated }: { updated: PageUpd
               金澤出發白川鄉一日遊 →
             </KlookLink>
           </div>
+          <Stay22Map place="kanazawa" />
         </section>
 
         <section className={styles.bodySection}>

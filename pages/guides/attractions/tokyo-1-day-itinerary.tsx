@@ -25,6 +25,7 @@ import {
   tsukijiStreetFoodTour,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * One day in Tokyo, added 27 Nov 2026 (task-jtk-20261127-01, re-run of 20261125-01).
@@ -450,6 +451,7 @@ export default function Tokyo1DayItineraryPage({ updated }: { updated: PageUpdat
               Tsukiji food tour →
             </KlookLink>
           </div>
+          <Stay22Map place="ueno" />
         </section>
 
         <section className={styles.comparisonSection}>

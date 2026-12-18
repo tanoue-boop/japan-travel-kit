@@ -634,6 +634,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
           heading={"위 세 거점의 호텔 검색"}
           intro={"남은 객실과 가격은 날짜별로 다르므로 각 거점에서 클룩 호텔 검색으로 연결했습니다. 축제 기간에 비교할 것은 1박 요금보다 난방이 되는 실내까지의 거리이며, 각 항목의 설명이 그 내용입니다."}
           areas={sapporoSnowFestivalStayAreas.map((item, i) => withKlookLocale(item, LOCALE, ([{ why: "오도리까지 지하철 한 정거장 또는 지붕 있는 길로 걸을 수 있고 신치토세발 쾌속 에어포트가 내리는 곳입니다. 8일간의 축제 기간에는 행사장 사이에 실내로 돌아올 수 있어 전망 좋은 방보다 더 중요합니다.", area: "삿포로역" }, { why: "숙소 앞 거리가 얼음 조각 행사장입니다. 스스키노 행사장은 미나미 4조~6조의 에키마에도리를 따라 23:00까지 조명이 켜져 있어 늦은 시간에도 막차 걱정 없이 걸어서 숙소로 돌아올 수 있습니다.", area: "스스키노" }, { why: "삿포로가 만실일 때의 대안이자 그 자체로 여행지입니다. 오타루는 JR 하코다테 본선 쾌속 에어포트로 33~41분이며 같은 2월에 눈빛거리 축제가 열립니다.", area: "오타루역" }] as Partial<typeof item>[])[i]))}
+          mapPlace="odori"
         />
 
                 <section className={styles.bodySection}>

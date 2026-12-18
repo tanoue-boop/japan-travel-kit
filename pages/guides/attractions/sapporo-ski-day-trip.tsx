@@ -25,6 +25,7 @@ import {
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Sapporo ski day trip. Added 10 Nov 2026 (task-jtk-20261110-02). niseko-ski-tours is the
@@ -386,6 +387,7 @@ export default function SapporoSkiDayTripPage({ updated }: { updated: PageUpdate
               Niseko lift + bus from Sapporo →
             </KlookLink>
           </div>
+          <Stay22Map place="sapporoStation" />
         </section>
 
         {/* Tours */}

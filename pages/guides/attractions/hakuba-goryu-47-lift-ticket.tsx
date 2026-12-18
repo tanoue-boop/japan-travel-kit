@@ -120,6 +120,7 @@ export default function HakubaGoryu47LiftTicketPage({ updated }: { updated: Page
         {
           label: "Hours and access",
           title: "When do the early and spring rates apply?",
+          stay22: "goryu",
           body: (
             <p className={styles.bodyText}>
               The early rate applies until 15 December 2026 and the spring rate after 10 March 2027 (the Japanese

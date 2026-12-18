@@ -36,6 +36,7 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import EsimQuickLine from "../../../../components/EsimQuickLine";
 import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
 import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
+import Stay22Map from "../../../../components/Stay22Map";
 
 // Mirrors the English page (/guides/transport/sapporo-to-niseko-transfer) section by section as of
 // 2026-12-04 (task jtk-20261204-TR01): same sections, three tables, FAQ (5) and Klook CTAs in the
@@ -384,6 +385,7 @@ export default function ZhCnSapporoToNisekoTransferPage({ updated }: { updated: 
           <p className={styles.bodyText} style={note}>
             最近核实日期：2026-12-11。资料来源：{ext(SKIBUS_URL, "二世谷巴士 2026-27 滑雪巴士与高速二世谷号时刻表")}、{ext(SKIBUS_EN_URL, "中央巴士滑雪巴士页面（英文）")}、{ext(NU_SAPPORO_URL, "Niseko United（英文）")}。滑雪巴士通过中央巴士札幌总站（0570-200-600）预约，运营起止日期将根据积雪情况调整。高速二世谷号冬季时刻自 2026 年 12 月 11 日起适用；周末开往札幌的第一班车于 13:18 到达。Niseko United 提醒，12 月至 3 月可能因大雪导致巴士延误或停运。
           </p>
+          <Stay22Map place="hirafu" />
         </section>
 
         <section className={styles.comparisonSection}>

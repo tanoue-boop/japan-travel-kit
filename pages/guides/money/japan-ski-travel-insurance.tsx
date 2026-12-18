@@ -25,6 +25,7 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import EsimQuickLine from "../../../components/EsimQuickLine";
 import { hreflangLinks } from "../../../components/Hreflang";
+import Stay22Map from "../../../components/Stay22Map";
 
 // The same SafetyWing ambassador link the other two insurance guides use — it is
 // the only approved insurance affiliate on this site. Heymondo and World Nomads
@@ -1331,6 +1332,7 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
             <Link href="/guides/attractions/japan-ski-trip-itinerary">Japan ski trip itinerary</Link> shows
             how many nights a 7- or 10-day ski trip spends at each.
           </p>
+          <Stay22Map place="hakuba" />
         </section>
 
         {/* Book on the same trip (R03): Klook ski tours, 6.5% tours band. */}

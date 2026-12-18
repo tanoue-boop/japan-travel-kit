@@ -98,6 +98,7 @@ export default function AllShikokuRailPassPage({ updated }: { updated: PageUpdat
         {
           label: "Coverage",
           title: "What does the ALL SHIKOKU Rail Pass cover?",
+          stay22: "takamatsu",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               The railways of all four prefectures. From the mainland, the pass starts at Kojima on the Seto-Ohashi

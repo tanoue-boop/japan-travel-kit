@@ -880,6 +880,7 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
           heading="Hotel Searches for the Three Areas"
           intro="Room prices and availability change by date, so each area links to Klook's hotel search for it."
           areas={hiroshimaTwoDayStayAreas}
+          mapPlace="hiroshimaStation"
         />
 
         {/* Tour or DIY */}

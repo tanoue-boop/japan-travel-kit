@@ -27,6 +27,7 @@ import {
 } from "../../../lib/klook-links";
 import { nijoCastleTicket } from "../../../lib/klook-links-a35";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * One day in Kyoto, added 28 Nov 2026 (task-jtk-20261128-01).
@@ -517,6 +518,7 @@ export default function Kyoto1DayItineraryPage({ updated }: { updated: PageUpdat
               HARUKA from Kansai Airport →
             </KlookLink>
           </div>
+          <Stay22Map place="kyotoStation" />
         </section>
 
         <section className={styles.comparisonSection}>

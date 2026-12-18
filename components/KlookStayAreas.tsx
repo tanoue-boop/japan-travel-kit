@@ -3,6 +3,7 @@ import KlookLink from "./KlookLink";
 import Stay22Map, { STAY22_CAPTION } from "./Stay22Map";
 import { useComponentLocale } from "./componentLocale";
 import type { KlookStayArea } from "../lib/klook-links";
+import type { Stay22Place } from "../lib/stay22";
 import type { Locale } from "../lib/i18n";
 
 /**
@@ -26,6 +27,11 @@ type Props = {
    * a lazy map under its line (task jtk-20261127-A30, the where-to-stay pages).
    */
   maps?: Record<string, string>;
+  /**
+   * One Stay22 map under the whole list, centred on this place (task jtk-20261218-A49:
+   * itineraries, between-city and airport pages). Ignored when `maps` is set.
+   */
+  mapPlace?: Stay22Place;
 };
 
 const COPY: Record<Locale, { label: string; cta: string; note: string }> = {
@@ -56,7 +62,7 @@ const COPY: Record<Locale, { label: string; cta: string; note: string }> = {
   },
 };
 
-export default function KlookStayAreas({ heading, intro, areas, locale, maps }: Props) {
+export default function KlookStayAreas({ heading, intro, areas, locale, maps, mapPlace }: Props) {
   const loc = useComponentLocale(locale);
   const copy = COPY[loc];
   return (
@@ -87,6 +93,7 @@ export default function KlookStayAreas({ heading, intro, areas, locale, maps }: 
           </li>
         ))}
       </ul>
+      {!maps && mapPlace && <Stay22Map place={mapPlace} locale={loc} />}
       {maps && (
         <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.78rem", color: "var(--text-muted)" }}>
           {STAY22_CAPTION[loc]}

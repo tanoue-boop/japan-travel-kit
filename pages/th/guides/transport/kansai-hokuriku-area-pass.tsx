@@ -217,7 +217,6 @@ export default function ThKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
               <HotelStayBlock
                 city="kanazawa"
                 as="h3"
-                mapArea={false}
                 heading="พักที่คานาซาวะในสัปดาห์ที่ใช้พาส"
                 intro="สถานีคานาซาวะคือจุดที่ชินคันเซ็นต่อจาก Thunderbird มาถึง ส่วนเคนโรคุเอ็นและฮิงาชิชายะนั่งรถบัสต่อไปไม่ไกล"
               />

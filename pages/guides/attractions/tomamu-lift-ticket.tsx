@@ -147,6 +147,7 @@ export default function TomamuLiftTicketPage({ updated }: { updated: PageUpdated
         {
           label: "Where to stay",
           title: "Where should I stay for Tomamu?",
+          stay22: "tomamu",
           body: (
             <>
               <p className={styles.bodyText}>

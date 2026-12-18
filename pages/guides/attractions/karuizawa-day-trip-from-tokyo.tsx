@@ -16,6 +16,7 @@ import {
   shinkansenTokyoKaruizawa,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Karuizawa as a day trip from Tokyo — the Hokuriku Shinkansen resort town, as distinct from
@@ -561,6 +562,7 @@ export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: Pa
               JR EAST PASS (Nagano / Niigata) →
             </KlookLink>
           </div>
+          <Stay22Map place="tokyoStation" />
         </section>
 
         {/* Which version */}

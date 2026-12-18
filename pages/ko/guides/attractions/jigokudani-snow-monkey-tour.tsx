@@ -583,6 +583,7 @@ export default function JigokudaniSnowMonkeyTourPage({ updated }: { updated: Pag
           heading={"원숭이 공원을 보려면 어디에 묵어야 하나요?"}
           intro={"공원 근처에서 하루 묵으면 3시간 이동 대신 아침 산책으로 공원에 갈 수 있습니다. 산책로 입구부터 나가노역까지 네 곳을 클룩 호텔 링크와 함께 정리했습니다."}
           areas={jigokudaniStayAreas.map((item, i) => withKlookLocale(item, LOCALE, ([{ why: "산책로 입구의 온천 마을입니다. 공원의 무료 주차장과 2 km의 유미치 산책로가 여기서 시작되어 당일 여행객보다 먼저 길에 나설 수 있습니다.", area: "간바야시 온천(간바야시 호텔 센주카쿠)" }, { why: "공원 아래쪽의 오래된 료칸 거리로, 원숭이를 본 뒤 나가노행 전철을 타기 전에 하룻밤 묵기 좋습니다.", area: "시부 온천(와후노야도 MASUYA)" }, { why: "나가노 전철의 종점으로, 스노 몽키 파크 정류장까지 가는 15분 노선버스가 여기서 출발합니다.", area: "유다나카(호텔 쓰바키노)" }, { why: "어느 경로든 고를 수 있는 숙박 거점입니다. 도쿄발 신칸센, 유다나카행 나가덴, 공원행 급행버스, 젠코지가 모두 여기서 시작됩니다.", area: "나가노역" }] as Partial<typeof item>[])[i]))}
+          mapPlace="yudanaka"
         />
 
                 <section className={styles.bodySection}>

@@ -871,6 +871,7 @@ export default function Osaka4DayItineraryPage({ updated }: { updated: PageUpdat
           heading="Hotel Searches for 4 Days in Osaka"
           intro="Availability and price are per date, so each area links to Klook's hotel search for it. Read the cancellation terms before paying."
           areas={stayAreas}
+          mapPlace="namba"
         />
 
         <KlookTripPrep
