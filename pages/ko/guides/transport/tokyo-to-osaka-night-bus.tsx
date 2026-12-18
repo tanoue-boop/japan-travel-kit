@@ -667,7 +667,7 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
 
         <Related
           items={[
-            { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", title: "도쿄 오사카 신칸센 가격 2026: 14,720엔·2시간 27분" },
+            { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", title: "도쿄 오사카 신칸센 요금·가격 2026: 14,720엔·2시간 27분" },
             { href: "/ko/guides/transport/tokyo-to-kyoto", title: "도쿄 교토 신칸센 2026: 가격, 소요 시간, 가장 싼 방법" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 2026: 지하철, 열차, IC 카드(영어)" },
             { href: "/guides/transport/japan-luggage-delivery", title: "일본 수하물 배송 2026: 다큐빈 요금과 마감 시간(영어)" },

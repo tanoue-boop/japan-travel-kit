@@ -467,7 +467,7 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
         />
         {/* task-jtk-20261207-04: the USJ same-day guide, directly under the tour and USJ-hotel cards. */}
         <section className={styles.bodySection}>
-          <p className={styles.bodyText}>USJ 방문일은 패스에 포함되지 않습니다. 입구 앞 공식 호텔 비교는 <Link href="/guides/attractions/usj-hotels" hrefLang="en" style={linkStyle}>USJ 호텔 가이드(영어)</Link>, 난바·우메다 등 숙박 지역은 <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>오사카 숙박 지역 가이드(영어)</Link>에 있습니다.</p>
+          <p className={styles.bodyText}>USJ 방문일은 패스에 포함되지 않습니다. 입구 앞 공식 호텔 비교는 <Link href="/guides/attractions/usj-hotels" hrefLang="en" style={linkStyle}>USJ 호텔 가이드(영어)</Link>, 난바·우메다 등 숙박 지역은 <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>오사카 숙박 지역 가이드(영어)</Link>에 있습니다. 도쿄에서 신칸센으로 오는 날은 패스를 신오사카에서부터 쓸 수 있으며, 열차 요금은 <Link href="/ko/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>도쿄 오사카 신칸센</Link> 가이드에 있습니다.</p>
         </section>
 
         {/* Price */}

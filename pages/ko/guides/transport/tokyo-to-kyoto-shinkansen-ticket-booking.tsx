@@ -62,7 +62,7 @@ const related: RelatedItem[] = [
   { href: "/ko/guides/transport/kyoto-to-tokyo-shinkansen", title: "교토 도쿄 신칸센 2026: ¥13,970, 2시간 12분" },
   { href: "/guides/transport/how-to-book-shinkansen-tickets-online", title: "신칸센 온라인 예매: JR 사이트와 Japan Bullet Train 비교(영어)" },
   { href: "/guides/transport/shinkansen-seat-reservation-luggage", title: "신칸센 대형 수하물 좌석 예매: 좌석과 ¥1,000 규정(영어)" },
-  { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", title: "도쿄 오사카 신칸센 가격 2026: 14,720엔·2시간 27분" },
+  { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", title: "도쿄 오사카 신칸센 요금·가격 2026: 14,720엔·2시간 27분" },
   { href: "/guides/transport/kyoto-transportation", title: "교토 버스·지하철 요금 2026: 버스 ¥230, 지하철 ¥220~¥360(영어)" },
 ];
 
@@ -202,7 +202,9 @@ export default function KoTokyoKyotoTicketBookingPage({ updated }: { updated: Pa
           <Link href="/ko/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>교토 도쿄 신칸센</Link> 가이드에서
           다루고,{" "}
           <Link href="/guides/transport/how-to-book-shinkansen-tickets-online" style={linkStyle}>신칸센 온라인 예매 방법(영어)</Link>
-          에서 예매 사이트를 모두 비교합니다.
+          에서 예매 사이트를 모두 비교합니다. 교토를 지나 신오사카까지 간다면 같은 노조미의 요금과 소요 시간을{" "}
+          <Link href="/ko/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>도쿄 오사카 신칸센</Link> 가이드에서
+          확인하세요.
         </p>
       </section>
 

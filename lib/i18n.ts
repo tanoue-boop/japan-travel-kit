@@ -779,7 +779,7 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     zhCnTitle: "东京到大阪新干线 2026：票价、车程时间与购票方式",
     zhCnLabel: "东京到大阪新干线",
     ko: "/ko/guides/transport/tokyo-to-osaka-shinkansen",
-    koTitle: "도쿄 오사카 신칸센 가격 2026: 14,720엔·2시간 27분",
+    koTitle: "도쿄 오사카 신칸센 요금·가격 2026: 14,720엔·2시간 27분",
     koLabel: "도쿄 오사카 신칸센",
     th: "/th/guides/transport/tokyo-to-osaka-shinkansen",
     thTitle: "ชินคันเซ็น โตเกียว โอซาก้า 2026: ราคา",

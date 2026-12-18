@@ -1144,7 +1144,11 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
           </p>
           <p className={styles.bodyText}>
             <strong>패스를 사도 이득이 없는 경우.</strong> 패스 기간 중간에 쓰지 않는 날이 있는 여행, 나라는 긴테쓰로, 아라시야마는
-            한큐로 가는 여행, 도쿄까지 신칸센 구간이 있는 여행입니다. 세 경우 모두 패스로 교통비를 아낄 수 없습니다.
+            한큐로 가는 여행, 도쿄까지 신칸센 구간이 있는 여행입니다. 세 경우 모두 패스로 교통비를 아낄 수 없습니다. 도쿄 구간 요금은{" "}
+            <Link href="/ko/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>
+              도쿄 오사카 신칸센
+            </Link>{" "}
+            가이드에 있습니다.
             운임은 {CHECKED}에 확인했습니다. 하루만 다녀온다면{" "}
             <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka" style={linkStyle}>
               오사카 출발 교토·나라 당일 투어(영어)

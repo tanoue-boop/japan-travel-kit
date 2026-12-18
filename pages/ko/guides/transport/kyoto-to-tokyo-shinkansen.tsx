@@ -711,10 +711,10 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
               도쿄에서 교토 가는 법
             </Link>
             은 이 여정의 반대 방향으로 야간버스와 열차 요금을 비교합니다. 오사카에서 출발한다면{" "}
-            <Link href="/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>
-              도쿄–오사카 신칸센 가격과 시간 가이드(영어)
+            <Link href="/ko/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>
+              도쿄 오사카 신칸센 요금과 시간 가이드
             </Link>
-            에 신오사카 출발 요금이 좌석 등급별로 나와 있습니다.
+            에 신오사카 출발 요금이 좌석 등급별로 나와 있습니다(오사카 → 도쿄도 같은 요금).
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

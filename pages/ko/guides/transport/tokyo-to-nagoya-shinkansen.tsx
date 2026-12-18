@@ -848,7 +848,7 @@ export default function KoTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
         <Related
           items={[
             { href: "/guides/attractions/nagoya-2-day-itinerary", title: "나고야 2일 일정(2026): 지브리 파크 또는 레고랜드(영어)" },
-            { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", title: "도쿄 오사카 신칸센 가격 2026: 14,720엔·2시간 27분" },
+            { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", title: "도쿄 오사카 신칸센 요금·가격 2026: 14,720엔·2시간 27분" },
             { href: "/guides/attractions/ghibli-park-tickets", title: "지브리 파크 입장권 2026: 구매 방법, 가격, 판매 시작일(영어)" },
             { href: "/guides/attractions/legoland-japan-tickets", title: "레고랜드 재팬 티켓(2026): 날짜별 가격(영어)" },
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "다카야마, 시라카와고 투어(2026): 출발편과 비용(영어)" },

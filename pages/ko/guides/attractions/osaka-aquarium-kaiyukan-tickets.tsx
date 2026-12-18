@@ -571,7 +571,9 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
           footnote={
             <>
               오사카 주유패스로는 가이유칸에 입장할 수 없지만(osaka-amazing-pass.com 이용 시설 목록, 2026년 11월 23일 확인),
-              덴포잔 대관람차와 산타마리아호는 패스에 포함됩니다. 간사이 공항에 도착하거나 출발하면서 교토, 신오사카, 덴노지를
+              덴포잔 대관람차와 산타마리아호는 패스에 포함됩니다. 도쿄에서 신칸센으로 온다면{" "}
+              <Link href="/ko/guides/transport/tokyo-to-osaka-shinkansen">도쿄 오사카 신칸센</Link> 가이드에 신오사카까지의
+              요금과 소요 시간이 있습니다. 간사이 공항에 도착하거나 출발하면서 교토, 신오사카, 덴노지를
               지난다면{" "}
               <KlookLink href={HARUKA_URL} adPlacement="same-day-cards" target="_blank" rel={KLOOK_REL}>
                 클룩에서 JR 하루카 티켓 보기 →

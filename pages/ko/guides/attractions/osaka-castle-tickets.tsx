@@ -527,7 +527,9 @@ export default function KoOsakaCastleTicketsPage({ updated }: { updated: PageUpd
               <Link href="/guides/attractions/osaka-aquarium-kaiyukan-tickets" hrefLang="en">
                 가이유칸 입장권 가이드(영어)
               </Link>
-              를 보세요. 간사이 공항에 도착해 난바가 아니라 교토, 신오사카, 덴노지로 간다면{" "}
+              를 보세요. 도쿄에서 신칸센으로 온다면{" "}
+              <Link href="/ko/guides/transport/tokyo-to-osaka-shinkansen">도쿄 오사카 신칸센</Link> 가이드에 신오사카까지의
+              요금과 소요 시간이 있습니다. 간사이 공항에 도착해 난바가 아니라 교토, 신오사카, 덴노지로 간다면{" "}
               <KlookLink href={HARUKA_URL} target="_blank" rel={KLOOK_REL}>
                 클룩에서 JR 하루카 티켓 보기 →
               </KlookLink>

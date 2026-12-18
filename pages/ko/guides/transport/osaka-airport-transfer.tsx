@@ -493,7 +493,8 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           </h3>
           <p className={styles.bodyText}>
             출국 전에 준비할 것은 지정석 승차권과 모바일 데이터 두 가지입니다. HARUKA 편도 티켓은 일본 국내에서 판매하지 않고, 출국 전에 eSIM을 설치하면 버스 승차장에서 바로 쓸 수 있습니다. 일행이 많거나 늦게 도착한다면 전용 차량을 고려하세요. 아직 호텔을 정하지 않았다면 열차 기준으로 고르세요.{" "}
-            <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>오사카 숙소 위치(영어)</Link>에서 난바(라피트)와 우메다, 신오사카(하루카)를 비교했습니다.
+            <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>오사카 숙소 위치(영어)</Link>에서 난바(라피트)와 우메다, 신오사카(하루카)를 비교했습니다. 오사카 다음에 도쿄로 간다면 신오사카에서 타는{" "}
+            <Link href="/ko/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>도쿄 오사카 신칸센</Link> 요금(오사카 → 도쿄도 같은 요금)을 확인하세요.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
             <KlookLink href={NAMBA_HOTELS_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
