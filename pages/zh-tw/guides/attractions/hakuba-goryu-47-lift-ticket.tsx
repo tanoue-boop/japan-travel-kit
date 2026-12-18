@@ -41,10 +41,10 @@ export default function ZhTwHakubaGoryu47LiftTicketPage({ updated }: { updated: 
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>ABLE 白馬五龍滑雪場（Hakuba Goryu）與白馬47（Hakuba47）共通一日纜車票，成人（23～64 歲）在售票櫃檯為 ¥10,000、線上購票 ¥9,500</strong>，一張票可用於兩個相連的區域。<strong>2026 年 12 月 15 日前，線上早鳥一日票為 ¥7,500</strong>（售票櫃檯 ¥9,000）；2027 年 3 月 10 日以後，春季一日票線上為 ¥8,500。13～22 歲青少年 ¥6,500（僅在售票櫃檯販售，須出示證件），6～12 歲兒童 ¥4,500，65～79 歲 ¥9,500。5 歲以下兒童與 80 歲以上免費。
+            <strong>ABLE 白馬五龍滑雪場（Hakuba Goryu）與白馬47（Hakuba47）共通一日纜車票，成人（23～64 歲）在售票櫃檯為 ¥10,000、線上購票 ¥9,500</strong>，一張票即可使用兩座相連的滑雪場。<strong>2026 年 12 月 15 日前，線上早鳥一日票為 ¥7,500</strong>（售票櫃檯 ¥9,000）；2027 年 3 月 10 日以後，春季一日票線上為 ¥8,500。13～22 歲青少年 ¥6,500（僅在售票櫃檯販售，須出示證件），6～12 歲兒童 ¥4,500，65～79 歲 ¥9,500。5 歲以下兒童與 80 歲以上免費。
           </p>
           <p className={styles.bodyText}>
-            所有票價都含 ¥500 IC 卡押金，可在雪場的機器退還。在白馬，可以夜間滑雪的是五龍（上一季 18:00～21:30，白馬山谷共通票不適用）。Klook 販售共通纜車票加雙板或單板雪具租借組合。資料出自白馬47官方纜車票頁面，確認日：{CHECKED}。
+            所有票價都含 ¥500 IC 卡押金，可在滑雪場的押金退還機退還。在白馬，提供夜間滑雪的是五龍（上一季 18:00～21:30，白馬山谷共通票不適用）。Klook 販售共通纜車票加雙板或單板雪具租借組合。資料出自白馬47官方纜車票頁面，確認日：{CHECKED}。
           </p>
         </>
       }
@@ -84,7 +84,7 @@ export default function ZhTwHakubaGoryu47LiftTicketPage({ updated }: { updated: 
               <>
                 確認日：{CHECKED}。{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>hakuba47.co.jp/en/lift-tickets/</a>。{" "}
-                線上兩日票與三日票成人為 ¥17,500 與 ¥25,000。票價含可退還的 ¥500 IC 卡押金。Klook 的纜車票加雪具租借組合採平台自訂價格。
+                成人兩日票與三日票的線上售價分別為 ¥17,500 與 ¥25,000。票價含可退還的 ¥500 IC 卡押金。Klook 的纜車票與雪具租借套票售價由平台自行訂定。
               </>
             ),
           },
@@ -106,7 +106,7 @@ export default function ZhTwHakubaGoryu47LiftTicketPage({ updated }: { updated: 
           stay22: "goryu",
           body: (
             <p className={styles.bodyText}>
-              雪季初期票價適用到 2026 年 12 月 15 日，春季票價適用於 2027 年 3 月 10 日以後（日文版售票櫃檯公告寫的是 3 月 15 日起）；半日票可從開放到 13:00，或從 12:00 到結束營運使用。纜車 IC 卡可線上儲值，用於之後的日期與白馬山谷的其他雪場。{" "}
+              雪季初期票價適用至 2026 年 12 月 15 日，春季票價適用於 2027 年 3 月 10 日以後（日文版現場票價公告則標示為 3 月 15 日起）；半日票可從開放到 13:00，或從 12:00 到結束營運使用。纜車 IC 卡可線上儲值，用於之後的日期與白馬山谷的其他雪場。{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>官方行事曆</a>。
             </p>
           ),
@@ -115,11 +115,11 @@ export default function ZhTwHakubaGoryu47LiftTicketPage({ updated }: { updated: 
       ]}
       sameDay={{
         heading: "同一趟旅程：白馬山谷的其他雪場",
-        intro: "白馬其他大型雪場與東京出發的巴士，也可以用同樣方式預訂。",
+        intro: "白馬其他大型滑雪場的票券與東京出發的巴士，也可以用同樣方式預訂。",
         tours: [
           withKlookLocale(hakubaHapponeBusLiftRental, LOCALE, {
             title: "白馬八方尾根：東京來回巴士＋纜車票＋雪具租借",
-            desc: "八方尾根的纜車與吊椅共通票與雙板或單板雪具組，加上東京來回巴士",
+            desc: "八方尾根的纜車與吊椅共通票、雙板或單板雪具組，以及東京出發的來回巴士",
           }),
           withKlookLocale(tsugaikeLiftTicketRental, LOCALE, {
             title: "栂池高原纜車票（可加購雪具租借）",
@@ -147,7 +147,7 @@ export default function ZhTwHakubaGoryu47LiftTicketPage({ updated }: { updated: 
         },
         {
           q: "五龍有早鳥纜車票嗎？",
-          a: `有，2026 年 12 月 15 日前在白馬47官方網路商店線上販售：早鳥一日票成人 ¥7,500、兒童 ¥3,800。確認日：${CHECKED}。`,
+          a: `有，2026 年 12 月 15 日前於白馬47官方網路商店販售：早鳥一日票成人 ¥7,500、兒童 ¥3,800。確認日：${CHECKED}。`,
         },
         {
           q: "白馬五龍可以夜間滑雪嗎？",
@@ -155,7 +155,7 @@ export default function ZhTwHakubaGoryu47LiftTicketPage({ updated }: { updated: 
         },
         {
           q: "有五龍與白馬47共用的纜車票嗎？",
-          a: "有。白馬47與白馬五龍販售同一種共通纜車票，可用於兩個相連的區域；兩日票與三日票可在雪季中不連續的日期使用。如果也要滑白馬的其他雪場，需要白馬山谷共通票。",
+          a: "有。白馬47與白馬五龍販售同一種共通纜車票，可用於兩個相連的區域；兩日票與三日票可在雪季中不連續的日期使用。如果還想去白馬的其他滑雪場，需要白馬山谷共通票。",
         },
         {
           q: "有青少年優惠嗎？",
@@ -169,7 +169,7 @@ export default function ZhTwHakubaGoryu47LiftTicketPage({ updated }: { updated: 
         { href: "/guides/attractions/japan-ski-trip-itinerary", title: "日本滑雪行程（英文）" },
       ]}
       banner={{
-        title: "帶著雪具去白馬47與五龍",
+        title: "白馬47與五龍纜車票＋雪具租借",
         desc: "共通纜車票加雪具租借組合。",
         label: "查看白馬47與五龍纜車票 →",
       }}

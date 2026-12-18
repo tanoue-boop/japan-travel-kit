@@ -73,8 +73,8 @@ const placeRows = [
   [
     "富士山 Yeti 滑雪场（Fujiyama Snow Resort Yeti）",
     "静冈县富士山二合目（海拔 1,300–1,450 米）",
-    "从新宿坐 Yeti 直达巴士 2 小时 30 分（12 月 5 日起，车费含 1 日吊椅票），或参加一日游",
-    "雪橇专用滑道（预计 12 月上旬）与玩雪区（预计 12 月下旬），旁边有儿童室",
+    "从新宿坐 Yeti 直达巴士 2 小时 30 分（12 月 5 日起，车费含 1 日缆车票），或参加一日游",
+    "雪橇专用滑道（预计 12 月上旬）与玩雪区（预计 12 月下旬），旁边设有儿童活动室",
     "确认时 2026–27 雪季已开放；11 月 16 日 9:00–22:00，15:30 起夜间滑雪",
   ],
   [
@@ -82,7 +82,7 @@ const placeRows = [
     "山梨县鸣泽村，富士山北侧",
     "坐火车到河口湖站，再坐出租车约 20 分钟或雪季收费接驳车；或参加一日游",
     "儿童玩雪区 Chibikko Ai Land，可租雪橇",
-    "预计 2026 年 12 月中旬开放，至 2027 年 4 月上旬；吊椅 9:00–16:30",
+    "预计 2026 年 12 月中旬开放，至 2027 年 4 月上旬；缆车 9:00–16:30",
   ],
   [
     "GALA汤泽（GALA Yuzawa）",
@@ -96,17 +96,17 @@ const placeRows = [
 const tourRows = [
   { kind: "玩雪＋富士山观光", tour: "富士天＆大石公园", from: "东京", length: "11 小时", note: "先在大石公园看河口湖对岸的富士山，再到富士天玩雪", url: FUJITEN_URL },
   { kind: "玩雪或滑雪（选择套餐）", tour: "Yeti 一日游", from: "东京站、新宿", length: "11 小时", note: "可选双板滑雪、单板滑雪、雪橇或只含接送的套餐；下雨不取消", url: YETI_URL },
-  { kind: "初学者滑雪体验", tour: "Yeti 初学者课程＆玩雪", from: "东京（请看产品页面）", length: "一整天", note: "含交通、含滑雪服上衣和裤子的装备租赁与教练；初学者套餐不含吊椅票；不含头盔和护目镜", url: YETI_LESSON_URL },
-  { kind: "玩雪＋温泉", tour: "Yeti＆温泉", from: "东京", length: "07:30–18:30", note: "玩雪或滑雪后泡 Konohana no Yu 温泉；3 至 69 岁；24 小时前可免费取消", url: YETI_ONSEN_URL },
-  { kind: "滑雪一日", tour: "Yeti 滑雪一日游", from: "东京", length: "一整天", note: "含吊椅票和滑雪装备；只有团体滑雪课，没有单板滑雪课", url: YETI_SKI_URL },
+  { kind: "初学者滑雪体验", tour: "Yeti 初学者课程＆玩雪", from: "东京（请看产品页面）", length: "一整天", note: "含交通、含滑雪服上衣和裤子的装备租赁与教练；初学者套餐不含缆车票；不含头盔和护目镜", url: YETI_LESSON_URL },
+  { kind: "玩雪＋温泉", tour: "Yeti＆温泉", from: "东京", length: "07:30–18:30", note: "玩雪或滑雪后泡 木之花之汤（Konohana no Yu）温泉；3 至 69 岁；24 小时前可免费取消", url: YETI_ONSEN_URL },
+  { kind: "滑雪一日", tour: "Yeti 滑雪一日游", from: "东京", length: "一整天", note: "含缆车票和滑雪装备；只有团体滑雪课，没有单板滑雪课", url: YETI_SKI_URL },
 ];
 
 const gearRows = [
-  ["滑雪服（上衣和裤子）", "可租赁：成人 S–5L、儿童 80–160；人多的日子尺码可能租完", "可租赁：1 日套装成人 ¥5,000、儿童 ¥3,000；80 厘米至 4L", "Yeti 初学者一日游的租赁已包含"],
+  ["滑雪服（上衣和裤子）", "可租赁：成人 S–5L、儿童 80–160；游客较多时，部分尺码可能已被租完", "可租赁：1 日套装成人 ¥5,000、儿童 ¥3,000；80 厘米至 4L", "Yeti 初学者一日游的租赁已包含"],
   ["手套和帽子", "不出租（商店有售）", "不出租", "请给每个孩子准备防水手套；毛线手套湿了就很难继续玩雪橇"],
   ["护目镜或太阳镜", "不出租（商店有售）", "太阳镜不出租", "晴天时雪地反光很强"],
   ["雪橇", "只能用塑料雪橇，限雪橇专用滑道；滑雪道禁止使用", "Chibikko Ai Land 每个 ¥800；不可使用金属或木制雪橇", "Yeti 一日游有雪橇套餐"],
-  ["鞋子", "双板和单板套装含雪鞋", "双板和单板套装含雪鞋", "只玩雪的话，从住处穿防水靴出发"],
+  ["鞋子", "双板和单板套装含滑雪靴", "双板和单板套装含滑雪靴", "只玩雪的话，从住处穿防水靴出发"],
   ["身份证件", "—", "租赁需要证件（驾照或电话号码）", "请携带护照"],
 ];
 
@@ -176,15 +176,15 @@ const tourPicks = [
   }),
   withKlookLocale(yetiBeginnerLessonSnowFunTour, LOCALE, {
     title: "东京出发 Yeti 初学者课程＆玩雪",
-    desc: "第一次上雪地的一日套餐，含交通、含滑雪服上衣和裤子的双板或单板租赁与教练；初学者套餐不含吊椅票",
+    desc: "适合初次体验雪地的一日套餐，含交通、含滑雪服上衣和裤子的双板或单板租赁与教练；初学者套餐不含缆车票",
   }),
   withKlookLocale(yetiOnsenFullDayTour, LOCALE, {
     title: "富士 Yeti 滑雪场＆温泉一日游",
-    desc: "在 Yeti 玩雪或滑雪后泡 Konohana no Yu 温泉，东京出发 07:30–18:30，3 至 69 岁可参加",
+    desc: "在 Yeti 玩雪或滑雪后泡 木之花之汤温泉，东京出发 07:30–18:30，3 至 69 岁可参加",
   }),
   withKlookLocale(yetiSkiDayTrip, LOCALE, {
     title: "富士山二合目 Yeti 滑雪一日游",
-    desc: "吊椅票、滑雪装备和东京出发的巴士一次预订，含团体滑雪课（没有单板滑雪课）",
+    desc: "缆车票、滑雪装备和东京出发的巴士一次预订，含团体滑雪课（没有单板滑雪课）",
   }),
 ];
 
@@ -245,7 +245,7 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
           <p className={styles.eyebrow}>{updatedLabel}更新</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            写给想看雪多过想滑雪的人的东京出发一日游：雪橇、第一次尝试滑雪、带小朋友，以及富士山景色。
+            适合想看雪、玩雪多于滑雪的人的东京出发一日游：雪橇、第一次尝试滑雪、带小朋友，以及富士山景色。
           </p>
           <div className={styles.heroBadges}>
             {[`${updatedLabel}更新`, "2026–27 开放日期", "不滑雪也能玩", "孩子与穿着"].map((t) => (
@@ -266,8 +266,8 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
             <strong>富士山 Yeti 滑雪场（Fujiyama Snow Resort Yeti）已经开放</strong>（2026 年 11 月 16 日营业 9:00–22:00），12 月 5
             日起从新宿坐 Yeti 直达巴士 2 小时 30 分；<strong>富士天滑雪场（Fujiten Snow Resort）预计 2026 年 12 月下旬开放</strong>；
             <strong>GALA汤泽（GALA Yuzawa）的滑雪道 2026 年 12 月 19 日开放</strong>，从东京站坐最快的新干线 71 分钟（GALA 官网 11 月
-            1 日的数据；官网页首则写 77 分钟）。不滑雪只想玩雪橇的话，Yeti 的雪橇滑道预计 12 月上旬开放，富士天有 Chibikko Ai Land
-            玩雪区，因此玩雪一日游最适合 12 月下旬以后参加。开放日期依各滑雪场官网，{RECHECKED}确认。
+            1 日的数据；官网首页则标注为 77 分钟）。不滑雪只想玩雪橇的话，Yeti 的雪橇滑道预计 12 月上旬开放，富士天有 Chibikko Ai Land
+            玩雪区，因此玩雪一日游最适合 12 月下旬以后参加。开放日期以各滑雪场官网为准，{RECHECKED}确认。
           </p>
         </section>
 
@@ -325,8 +325,8 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>去哪里</span>
           <h2 className={styles.sectionTitle}>从东京出发，一日游可以去哪里看雪？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>富士山的 Yeti 或富士天，或新潟的 GALA汤泽。</strong>Yeti 和富士天是东京出发一日游去的玩雪地点，两处都有可以玩雪橇的区域。GALA
-            汤泽则是有自己新干线车站的滑雪场。
+            <strong>富士山的 Yeti 或富士天，或新潟的 GALA汤泽。</strong>Yeti 和富士天都是东京出发玩雪一日游的目的地，两处都有可以玩雪橇的区域。GALA
+            汤泽则是设有专用新干线车站的滑雪场。
           </p>
           <Table head={["地点", "位置", "从东京怎么去", "玩雪区", "2026–27 雪季"]} rows={placeRows} />
           <p className={styles.bodyText} style={noteStyle}>
@@ -343,7 +343,7 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>不滑雪也可以</span>
           <h2 className={styles.sectionTitle}>不滑雪也可以玩雪吗？</h2>
           <p className={styles.bodyText}>
-            <strong>可以，三处都可以。</strong>Yeti 有雪橇专用滑道和独立的玩雪区，旁边有儿童室；那里只能使用普通塑料雪橇，滑雪道禁止使用雪橇。富士天的儿童玩雪区
+            <strong>可以，三处都可以。</strong>Yeti 有雪橇专用滑道和独立的玩雪区，旁边设有儿童活动室；那里只能使用普通塑料雪橇，滑雪道禁止使用雪橇。富士天的儿童玩雪区
             Chibikko Ai Land 雪橇租赁每个 ¥800。GALA汤泽位于中央区山脚的 Yukiasobi Park 玩雪公园，有雪橇滑道和免费玩雪区。
           </p>
           <p className={styles.bodyText}>
@@ -363,16 +363,16 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>怎么选</span>
           <h2 className={styles.sectionTitle}>第一次去，Yeti 和富士天哪个更适合？</h2>
           <p className={styles.bodyText}>
-            <strong>想要最简单的一天选 Yeti，想看富士山景色并顺道观光选富士天。</strong>Yeti 最早开放，位于富士山山腰海拔 1,300–1,450
-            米，有从新宿出发的自营直达巴士，也有东京站和新宿出发的一日游。4 条滑道（A 至 D）加上雪橇滑道，范围不大，第一次去也不容易迷路。富士天从北侧面对富士山，有观景吊椅；Klook
-            一日游会搭配河口湖的大石公园，那是隔着湖面看富士山的经典景色。
+            <strong>想让行程最简单，就选 Yeti，想看富士山景色并顺道观光选富士天。</strong>Yeti 最早开放，位于富士山山腰海拔 1,300–1,450
+            米，有从新宿出发的自营直达巴士，也有东京站和新宿出发的一日游。设有 4 条滑雪道（A 至 D）及雪橇专用滑道，范围不大，第一次去也不容易迷路。富士天从北侧面对富士山，有观景吊椅；Klook
+            一日游会搭配河口湖的大石公园，在那里可以欣赏隔湖远眺富士山的经典景色。
           </p>
           <p className={styles.bodyText}>
-            山顶能否看清楚无法保证：无论哪个滑雪场、哪一天，都可能被云遮住。如果目的是滑雪而不是看雪，请看{" "}
+            山顶能否看清楚无法保证：无论在哪个滑雪场、哪一天，富士山山顶都可能被云层遮挡。如果目的是滑雪而不是看雪，请看{" "}
             <Link href="/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={linkStyle}>
               东京到 GALA汤泽攻略
             </Link>
-            ，内容包括东京站出发的直达新干线、JR Pass 使用规则，以及 GALA 的吊椅票和装备租赁价格。
+            ，内容包括东京站出发的直达新干线、JR Pass 使用规则，以及 GALA 的缆车票和装备租赁价格。
           </p>
         </section>
 
@@ -380,7 +380,7 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>一日游</span>
           <h2 className={styles.sectionTitle}>富士天玩雪一日游还是 Yeti 一日游：东京出发该订哪一个？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>按你想怎么过这一天来选：</strong>只玩雪、第一次上滑雪课、结束后泡温泉，或在路上顺道观光富士山。
+            <strong>根据自己的游玩计划选择：</strong>只玩雪、第一次上滑雪课、结束后泡温泉，或在路上顺道观光富士山。
           </p>
           <Table
             head={["类型", "行程", "出发地", "时长", "产品页面说明", ""]}
@@ -409,12 +409,12 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>什么时候去</span>
           <h2 className={styles.sectionTitle}>东京近郊的雪季什么时候开始？</h2>
           <p className={styles.bodyText}>
-            <strong>Yeti 秋天就开放，但玩雪要等到 12 月。</strong>{OWN}确认时，Yeti 已经以雪季初期的滑道营业（当天 9:00–18:00）。雪橇专用滑道预计 12
+            <strong>Yeti 秋天就开放，但玩雪要等到 12 月。</strong>{OWN}确认时，Yeti 已开放雪季初期的滑雪道（当天 9:00–18:00）。雪橇专用滑道预计 12
             月上旬开放，玩雪区预计 12 月下旬。富士天预计 2026 年 12 月下旬开放，至 2027 年 4 月上旬。GALA汤泽的滑雪道 2026 年 12 月 19 日开放。
           </p>
           <p className={styles.bodyText}>
             <strong>最佳时期：</strong>想玩雪橇的话，是所有玩雪区预计都已开放的 12 月下旬至 2 月。新宿出发的 Yeti 直达巴士 12 月 5
-            日起运行。如果行程固定在周末或新年假期，日期一确定就预订一日游，不要等天气预报，预订时也请确认产品的取消期限。
+            日起运行。如果行程固定在周末或日本年末年初假期，日期一确定就预订一日游，不要等天气预报，预订时也请确认产品的取消期限。
           </p>
         </section>
 
@@ -422,7 +422,7 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>自由行</span>
           <h2 className={styles.sectionTitle}>不参加一日游要怎么去？</h2>
           <p className={styles.bodyText}>
-            <strong>Yeti：</strong>从新宿站坐滑雪场的直达巴士（2 小时 30 分，12 月 5 日起，车费含 1 日吊椅票），或从御殿场站、三岛站、裾野站坐线路巴士。
+            <strong>Yeti：</strong>从新宿站坐滑雪场的直达巴士（2 小时 30 分，12 月 5 日起，车费含 1 日缆车票），或从御殿场站、三岛站、裾野站坐公共巴士。
             <strong>富士天：</strong>坐火车到河口湖站，再坐出租车约 20 分钟，或坐雪季运行的收费接驳车。带孩子的话参加一日游更简单，因为装备在滑雪场就能准备好，巴士也会等你。
           </p>
         </section>
@@ -431,11 +431,11 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>穿什么</span>
           <h2 className={styles.sectionTitle}>玩雪一日游要穿什么？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>滑雪服用租的，手套和帽子自己带。</strong>两个滑雪场都出租成人和儿童尺码的外套和裤子，但都不出租手套和帽子。
+            <strong>滑雪服可以租借，手套和帽子需要自备。</strong>两个滑雪场都出租成人和儿童尺码的外套和裤子，但都不出租手套和帽子。
           </p>
           <Table head={["物品", "Yeti", "富士天", "建议"]} rows={gearRows} />
           <p className={styles.bodyText} style={noteStyle}>
-            信息来自 yeti-resort.com（常见问题、园区介绍）和 fujiten.net（租赁页面），{OWN}确认。富士天的 1 日租赁价格为富士天自己的价格；Yeti
+            信息来自 yeti-resort.com（常见问题、园区介绍）和 fujiten.net（租赁页面），{OWN}确认。富士天的 1 日租赁价格以滑雪场公布的价格为准；Yeti
             的价格请看 Yeti 的租赁页面。两处在人多的日子租赁数量都有限。
           </p>
         </section>
@@ -444,7 +444,7 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>带孩子</span>
           <h2 className={styles.sectionTitle}>玩雪一日游适合带孩子吗？</h2>
           <p className={styles.bodyText}>
-            <strong>适合，玩雪区本来就是为孩子设计的。</strong>Yeti 3 岁起收儿童费用，玩雪区旁有儿童室，租赁楼内有尿布台；免费儿童活动已结束，预计推出面向幼儿的收费课程。富士天的
+            <strong>适合，玩雪区本来就是为孩子设计的。</strong>Yeti 3 岁起收儿童费用，玩雪区旁有儿童室，装备租赁中心内设有尿布更换台；免费儿童活动已结束，预计推出面向幼儿的付费课程。富士天的
             Chibikko Ai Land 是儿童玩雪区。Klook 的 Yeti＆温泉一日游接受 3 至 69 岁参加。11 小时对小朋友来说很长，请准备零食和替换衣物。更多亲子行程请看{" "}
             <Link href="/guides/attractions/tokyo-itinerary-with-kids" hrefLang="en" style={linkStyle}>
               东京亲子行程（英文）
@@ -478,7 +478,7 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>规划冬季旅行</span>
           <h2 className={styles.sectionTitle}>玩雪一日游怎么安排进冬季行程？</h2>
           <p className={styles.bodyText}>
-            这是以东京为据点的一天行程；如果想看一天去不了的深雪，{" "}
+            这是以东京为出发地的一日游行程；如果想去一天内无法往返的地区看厚厚的积雪，{" "}
             <Link href="/guides/attractions/tohoku-winter-itinerary" hrefLang="en" style={linkStyle}>
               东北冬季行程（英文）
             </Link>{" "}
@@ -498,7 +498,7 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={GALA_LIFT_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              GALA汤泽吊椅票 →
+              GALA汤泽缆车票 →
             </KlookLink>
           </div>
         </section>
@@ -524,7 +524,7 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            2026–27 年东京近郊成人吊椅票价格：{" "}
+            2026–27 年东京近郊成人缆车票价格：{" "}
             <Link href="/guides/attractions/fujiten-lift-ticket" hrefLang="en" style={linkStyle}>
               富士天滑雪场（英文）
             </Link>{" "}
@@ -534,7 +534,7 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
             </Link>{" "}
             目前 ¥8,000，12 月 19 日起 ¥10,000；{" "}
             <Link href="/guides/attractions/naeba-lift-ticket" hrefLang="en" style={linkStyle}>
-              苗场吊椅票（英文）
+              苗场缆车票（英文）
             </Link>{" "}
             ¥9,800。轻井泽王子就在轻井泽站旁，滑雪场和奥特莱斯可以安排进同一趟{" "}
             <Link href="/guides/attractions/karuizawa-day-trip-from-tokyo" hrefLang="en" style={linkStyle}>
@@ -567,7 +567,7 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>在富士山玩雪，回东京吃晚餐</h2>
-            <p className={styles.ctaBannerDesc}>在富士天边看富士山边玩雪，或参加有雪橇套餐的 Yeti 一日游。</p>
+            <p className={styles.ctaBannerDesc}>在富士天一边欣赏富士山一边玩雪，或参加有雪橇套餐的 Yeti 一日游。</p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
               <KlookLink href={FUJITEN_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
                 富士天玩雪一日游 →

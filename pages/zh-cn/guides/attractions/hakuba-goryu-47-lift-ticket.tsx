@@ -41,10 +41,10 @@ export default function ZhCnHakubaGoryu47LiftTicketPage({ updated }: { updated: 
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>ABLE 白马五龙滑雪场（Hakuba Goryu）与白马47（Hakuba47）通用一日缆车票，成人（23～64 岁）在售票处为 ¥10,000、网上购票 ¥9,500</strong>，一张票可用于两个相连的区域。<strong>2026 年 12 月 15 日前，网上早鸟一日票为 ¥7,500</strong>（售票处 ¥9,000）；2027 年 3 月 10 日以后，春季一日票网上为 ¥8,500。13～22 岁青少年 ¥6,500（仅在售票处销售，须出示证件），6～12 岁儿童 ¥4,500，65～79 岁老年人 ¥9,500。5 岁及以下儿童和 80 岁以上免费。
+            <strong>ABLE 白马五龙滑雪场（Hakuba Goryu）与白马47（Hakuba47）通用一日缆车票，成人（23～64 岁）在售票处为 ¥10,000、网上购票 ¥9,500</strong>，一张票即可在两个相连的滑雪场通用。<strong>2026 年 12 月 15 日前，网上早鸟一日票为 ¥7,500</strong>（售票处 ¥9,000）；2027 年 3 月 10 日以后，春季一日票网上为 ¥8,500。13～22 岁青少年 ¥6,500（仅在售票处销售，须出示证件），6～12 岁儿童 ¥4,500，65～79 岁老年人 ¥9,500。5 岁及以下儿童和 80 岁以上免费。
           </p>
           <p className={styles.bodyText}>
-            所有票价都含 ¥500 IC 卡押金，可在雪场的机器退还。在白马，可以夜间滑雪的是五龙（上一季 18:00～21:30，白马山谷通用票不适用）。Klook 销售通用缆车票加双板或单板滑雪装备租赁的组合。资料来自白马47官方缆车票页面，核实日期：{CHECKED}。
+            所有票价均包含 ¥500 IC 卡押金，可在滑雪场内的押金退还机退还。在白马，提供夜间滑雪的是五龙（上一季 18:00～21:30，白马山谷通用票不适用）。Klook 提供包含通用缆车票及双板或单板滑雪装备租赁的套餐。资料来自白马47官方缆车票页面，核实日期：{CHECKED}。
           </p>
         </>
       }
@@ -57,7 +57,7 @@ export default function ZhCnHakubaGoryu47LiftTicketPage({ updated }: { updated: 
       ]}
       verdict={
         <>
-          <strong>重点：</strong>最该注意的是适用到 22 岁的青少年票价；未满 23 岁的话，不要在网上买，带上护照到售票处购买。
+          <strong>重点：</strong>最该注意的是适用到 22 岁的青少年票价；未满 23 岁的游客，请勿在网上购票，带上护照到售票处购买。
         </>
       }
       sections={[
@@ -66,7 +66,7 @@ export default function ZhCnHakubaGoryu47LiftTicketPage({ updated }: { updated: 
           title: "白马五龙与 47 一日票多少钱？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              成人一日票在售票处为 ¥10,000，网上购票 ¥9,500。两日票和三日票可在雪季中不连续的日期使用。押金退还机设在白马47、五龙 Escal Plaza 和饭森。
+              成人一日票在售票处为 ¥10,000，网上购票 ¥9,500。两日票和三日票可在同一雪季内分开使用，无需连续使用。押金退还机设在白马47、五龙 Escal Plaza 和饭森。
             </p>
           ),
           table: {
@@ -84,7 +84,7 @@ export default function ZhCnHakubaGoryu47LiftTicketPage({ updated }: { updated: 
               <>
                 核实日期：{CHECKED}。{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>hakuba47.co.jp/en/lift-tickets/</a>。{" "}
-                网上两日票和三日票成人为 ¥17,500 和 ¥25,000。票价含可退还的 ¥500 IC 卡押金。Klook 的缆车票加装备租赁组合采用平台价格。
+                成人两日票和三日票的网上购票价格分别为 ¥17,500 和 ¥25,000。票价含可退还的 ¥500 IC 卡押金。Klook 的缆车票及装备租赁套餐按平台定价销售。
               </>
             ),
           },
@@ -106,7 +106,7 @@ export default function ZhCnHakubaGoryu47LiftTicketPage({ updated }: { updated: 
           stay22: "goryu",
           body: (
             <p className={styles.bodyText}>
-              雪季初期票价适用到 2026 年 12 月 15 日，春季票价适用于 2027 年 3 月 10 日以后（日文版售票处公告写的是 3 月 15 日起）；半日票可从开放到 13:00，或从 12:00 到结束运营使用。缆车 IC 卡可在线充值，用于之后的日期和白马山谷的其他雪场。{" "}
+              雪季初期票价适用至 2026 年 12 月 15 日，春季票价适用于 2027 年 3 月 10 日以后（日文版现场售票公告标注的起始日期为 3 月 15 日）；半日票可从开放到 13:00，或从 12:00 到结束运营使用。缆车 IC 卡可在线充值，用于之后的日期和白马山谷的其他雪场。{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>官方日历</a>。
             </p>
           ),
@@ -119,7 +119,7 @@ export default function ZhCnHakubaGoryu47LiftTicketPage({ updated }: { updated: 
         tours: [
           withKlookLocale(hakubaHapponeBusLiftRental, LOCALE, {
             title: "白马八方尾根：东京往返巴士＋缆车票＋滑雪装备租赁",
-            desc: "包含八方尾根缆车及吊椅通用票、双板或单板装备套组，以及东京往返巴士",
+            desc: "包含八方尾根缆车及吊椅式缆车的通用票、双板或单板装备套装，以及东京往返巴士",
           }),
           withKlookLocale(tsugaikeLiftTicketRental, LOCALE, {
             title: "栂池高原缆车票（可加购装备租赁）",
@@ -127,7 +127,7 @@ export default function ZhCnHakubaGoryu47LiftTicketPage({ updated }: { updated: 
           }),
           withKlookLocale(hakubaExpressBusTokyo, LOCALE, {
             title: "白马高速巴士（东京、横滨⇔白马）",
-            desc: "连接东京站（锻冶桥停车场）或横滨与白马各雪场车站的直达巴士，也有夜间巴士班次",
+            desc: "往返东京站（锻冶桥停车场）或横滨与白马各滑雪场巴士站的直达巴士，也有夜间巴士班次",
           }),
         ],
       }}
@@ -155,7 +155,7 @@ export default function ZhCnHakubaGoryu47LiftTicketPage({ updated }: { updated: 
         },
         {
           q: "有五龙和白马47通用的缆车票吗？",
-          a: "有。白马47与白马五龙销售同一种通用缆车票，可用于两个相连的区域；两日票和三日票可在雪季中不连续的日期使用。如果还要去白马的其他雪场，需要白马山谷通用票。",
+          a: "有。白马47与白马五龙销售同一种通用缆车票，可用于两个相连的区域；两日票和三日票可在同一雪季内分开使用，无需连续使用。如果还要去白马的其他雪场，需要白马山谷通用票。",
         },
         {
           q: "有青少年优惠吗？",
@@ -169,7 +169,7 @@ export default function ZhCnHakubaGoryu47LiftTicketPage({ updated }: { updated: 
         { href: "/guides/attractions/japan-ski-trip-itinerary", title: "日本滑雪行程（英文）" },
       ]}
       banner={{
-        title: "带上滑雪装备去白马47与五龙",
+        title: "白马47与五龙缆车票＋滑雪装备租赁",
         desc: "通用缆车票加装备租赁组合。",
         label: "查看白马47与五龙缆车票 →",
       }}

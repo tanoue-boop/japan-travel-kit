@@ -52,7 +52,7 @@ export default function ZhCnSapporoFuranoAreaPassPage({ updated }: { updated: Pa
       title="札幌-富良野区域铁路周游券价格 ¥11,000：4 天，冬季是否划算？"
       description="JR 札幌-富良野区域铁路周游券价格：提前购买 4 天 ¥11,000（车站购买 ¥12,000），全年发售。经由旭川的札幌–富良野往返 ¥13,520。"
       h1={<>JR 札幌-富良野区域铁路周游券 2026 价格：<br />4 天 ¥11,000，冬季是否划算？</>}
-      subtitle="在新千岁机场、札幌、小樽、旭川、美瑛、富良野之间乘坐 JR 北海道 4 天的周游券：价格、回本计算、兑换地点，以及不能乘坐的交通工具。"
+      subtitle="在新千岁机场、札幌、小樽、旭川、美瑛、富良野之间乘坐 JR 北海道 4 天的周游券：价格、是否划算、兑换地点，以及不能乘坐的交通工具。"
       badges={[`${CHECKED} 确认`, "¥11,000，4 天", "外国护照持有人"]}
       updated={updated}
       answer={
@@ -61,7 +61,7 @@ export default function ZhCnSapporoFuranoAreaPassPage({ updated }: { updated: Pa
             札幌-富良野区域铁路周游券<strong>入境前购买为成人 ¥11,000</strong>（向日本以外的旅行社购买兑换券，或在 JR-EAST Train Reservation 网上购票），<strong>在 JR 北海道车站购买为 ¥12,000</strong>；6～11 岁儿童分别为 ¥5,500 和 ¥6,000。可<strong>连续使用 4 天</strong>，全年发售。以上是 JR 北海道官方价格（{CHECKED} 确认），其他网站上看到的 ¥10,000 等较低价格并不是现行价格。
           </p>
           <p className={styles.bodyText}>
-            经由旭川的札幌–富良野往返按普通票价计算为 ¥13,520，所以只要去一天富良野和美瑛就能回本；再加上机场列车往返（单程 ¥1,230），可节省 <strong>¥4,980</strong>。兑换或购买只能在新千岁机场站、札幌站或旭川站办理，需出示护照。周游券只能乘坐 JR 列车，不能乘坐 JR 北海道巴士、札幌地铁和路面电车。
+            经由旭川的札幌–富良野往返按普通票价计算为 ¥13,520，因此只要安排一次富良野和美瑛一日游，购买周游券就更划算；再加上机场列车往返（单程 ¥1,230），可节省 <strong>¥4,980</strong>。兑换或购买只能在新千岁机场站、札幌站或旭川站办理，需出示护照。周游券只能乘坐 JR 列车，不能乘坐 JR 北海道巴士、札幌地铁和路面电车。
           </p>
         </>
       }
@@ -70,11 +70,11 @@ export default function ZhCnSapporoFuranoAreaPassPage({ updated }: { updated: Pa
         { label: "成人，提前购买／车站购买", value: "¥11,000／¥12,000" },
         { label: "儿童（6～11 岁）", value: "¥5,500／¥6,000" },
         { label: "有效期", value: "连续 4 天" },
-        { label: "回本条件", value: "札幌–富良野往返一趟（¥13,520）" },
+        { label: "划算条件", value: "札幌–富良野往返一趟（¥13,520）" },
       ]}
       verdict={
         <>
-          <strong>重点：</strong>只要 4 天内有一趟富良野或美瑛往返就划算，因为这一趟的票价就比周游券贵。如果行程还要去函馆或北海道东部，请改看北海道铁路周游券；如果目的地是登别和小樽，对应的是札幌-登别区域铁路周游券。
+          <strong>重点：</strong>只要 4 天内有一趟富良野或美瑛往返就划算，因为这一趟的票价就比周游券贵。如果行程还要去函馆或北海道东部，请改看北海道铁路周游券；如果计划前往登别和小樽，可选择札幌-登别区域铁路周游券。
         </>
       }
       sections={[
@@ -95,7 +95,7 @@ export default function ZhCnSapporoFuranoAreaPassPage({ updated }: { updated: Pa
             ],
             note: (
               <>
-                最近确认：2026-12-15。{ext(JRH_PASS_URL, "JR 北海道铁路周游券")}。JR 北海道说明，在海外购买的兑换券价格可能随汇率变动。Klook 以自定价格销售周游券，请选择使用日期查看价格。
+                最近确认：2026-12-15。{ext(JRH_PASS_URL, "JR 北海道铁路周游券")}。JR 北海道说明，在海外购买的兑换券价格可能随汇率变动。Klook 自行制定周游券的销售价格，请选择使用日期查看价格。
               </>
             ),
           },
@@ -111,16 +111,16 @@ export default function ZhCnSapporoFuranoAreaPassPage({ updated }: { updated: Pa
           table: {
             head: ["4 天内的行程（成人）", "普通票价", "使用周游券（提前购买 ¥11,000）"],
             rows: [
-              ["结论：富良野和美瑛往返一趟即可回本", "¥13,520", "节省 ¥2,520"],
+              ["结论：富良野和美瑛往返一趟即可划算", "¥13,520", "节省 ¥2,520"],
               ["富良野和美瑛往返 + 新千岁机场 ⇔ 札幌往返", "¥15,980", "节省 ¥4,980"],
-              ["仅札幌 ⇔ 旭川往返（特急 Lilac／Kamui）", "¥10,880", "多花 ¥120"],
+              ["仅札幌 ⇔ 旭川往返（特急丁香号（Lilac）／神威号（Kamui））", "¥10,880", "多花 ¥120"],
               ["札幌 ⇔ 旭川往返 + 机场往返", "¥13,340", "节省 ¥2,340"],
               ["JR 北海道官方 4 天夏季行程：机场、富良野和美瑛、旭川、小樽", "¥29,270", "节省 ¥18,270"],
               ["使用的票价：机场 ⇔ 札幌 ¥1,230；札幌 ⇔ 小樽 ¥800；旭川 ⇔ 美瑛 ¥680；旭川 ⇔ 富良野 ¥1,380（单程）", "—", "全部包含"],
             ],
             note: (
               <>
-                最近确认：2026-12-15。{ext(JRH_FURANO_URL, "JR 北海道，富良野和美瑛（经由旭川往返 ¥13,520）")}；{ext(JRH_FARE_URL, "JR 北海道，主要区间票价表")}；{ext(JRH_MODEL_URL, "JR 北海道，推荐 4 天路线（¥29,270）")}。机场票价为自由席票价；夏季行程使用富良野薰衣草特快（Furano Lavender Express）和指定席。
+                最近确认：2026-12-15。{ext(JRH_FURANO_URL, "JR 北海道，富良野和美瑛（经由旭川往返 ¥13,520）")}；{ext(JRH_FARE_URL, "JR 北海道，主要区间票价表")}；{ext(JRH_MODEL_URL, "JR 北海道，推荐 4 天路线（¥29,270）")}。机场票价为自由席票价；夏季行程使用富良野薰衣草特急（Furano Lavender Express）和指定席。
               </>
             ),
           },
@@ -135,14 +135,14 @@ export default function ZhCnSapporoFuranoAreaPassPage({ updated }: { updated: Pa
                 </KlookLink>
               </div>
               <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-                住在沿线可以免去一早出发：住富良野方便去滑雪场和森林精灵露台（Ningle Terrace），住旭川方便去动物园和坐富良野线前往美瑛。
+                住在沿线就不用一大早出发：住富良野方便去滑雪场和森林精灵露台（Ningle Terrace），住旭川方便去动物园和坐富良野线前往美瑛。
               </p>
               <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
                 <KlookLink href={HOTELS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
                   在 Klook 查看富良野酒店 →
                 </KlookLink>
                 <KlookLink href={ESIM_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-                  查列车时刻、订座位用的日本 eSIM →
+                  方便查询列车时刻和预订座位的日本 eSIM →
                 </KlookLink>
               </div>
               <Stay22Map address="Asahikawa Station, Asahikawa, Japan" label="旭川站" locale={LOCALE} />
@@ -154,22 +154,22 @@ export default function ZhCnSapporoFuranoAreaPassPage({ updated }: { updated: Pa
           title: "札幌-富良野区域铁路周游券在哪里兑换？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              <strong>只能在新千岁机场站、札幌站或旭川站兑换。</strong>请带上每位旅客的护照（不接受复印件或在留卡），以及兑换券或 JR-EAST Train Reservation 的预订号码。机场和札幌站的护照读取售票机在窗口营业时间以外也能使用，但不受理纸质兑换券。
+              <strong>只能在新千岁机场站、札幌站或旭川站兑换。</strong>请带上每位旅客的护照（不接受护照复印件或在留卡），以及兑换券或 JR-EAST Train Reservation 的预订号码。机场和札幌站的护照读取售票机在窗口营业时间以外也能使用，但不受理纸质兑换券。
             </p>
           ),
           table: {
             head: ["地点", "营业时间", "可办理"],
             rows: [
               ["结论：只能在新千岁机场站、札幌站或旭川站", "—", "其他车站都不能兑换或购买这张周游券"],
-              ["新千岁机场站 JR 服务中心（JR Information Desk）", "8:30–19:00", "兑换券兑换、JR-EAST Train Reservation 领取、购买"],
+              ["新千岁机场站 JR 服务中心（JR Information Desk）", "8:30–19:00", "凭兑换券换领、JR-EAST Train Reservation 领取、购买"],
               ["新千岁机场站 护照读取售票机（1 台，位于 JR 服务中心旁）", "7:00–22:00", "购买、JR-EAST Train Reservation 领取、2026 年 10 月 20 日起签发的日本旅行（Nippon Travel Agency）电子票"],
-              ["札幌站 JR 服务中心（JR Information Desk）", "8:30–19:00", "兑换券兑换、JR-EAST Train Reservation 领取、购买"],
+              ["札幌站 JR 服务中心（JR Information Desk）", "8:30–19:00", "凭兑换券换领、JR-EAST Train Reservation 领取、购买"],
               ["札幌站 护照读取售票机（西通道 2 台、东通道 1 台）", "5:30–23:50（JR-EAST 领取至 23:30）", "与机场的售票机相同"],
-              ["旭川站 售票窗口", "9:30–17:30", "兑换券兑换、购买"],
+              ["旭川站 售票窗口", "9:30–17:30", "凭兑换券换领、购买"],
             ],
             note: (
               <>
-                最近确认：2026-12-15。{ext(JRH_COUNTERS_PDF, "JR 北海道，周游券兑换／购买地点（PDF）")}；{ext(JRH_PASS_URL, "JR 北海道，购买方式")}。兑换券自签发起 3 个月内有效（电子票兑换券为 90 天），券上姓名必须与护照完全一致。售票机不受理纸质兑换券和 JTRweb 电子票。
+                最近确认：2026-12-15。{ext(JRH_COUNTERS_PDF, "JR 北海道，周游券兑换／购买地点（PDF）")}；{ext(JRH_PASS_URL, "JR 北海道，购买方式")}。兑换券自签发起 3 个月内有效（电子兑换券为 90 天），券上姓名必须与护照完全一致。售票机不受理纸质兑换券和 JTRweb 电子票。
               </>
             ),
           },
@@ -177,20 +177,20 @@ export default function ZhCnSapporoFuranoAreaPassPage({ updated }: { updated: Pa
         },
         {
           label: "适用范围",
-          title: "能坐巴士、地铁和富良野薰衣草特快吗？",
+          title: "能坐巴士、地铁和富良野薰衣草特急吗？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              <strong>富良野薰衣草特快运行时可以坐；巴士、地铁和路面电车不行。</strong>周游券只能乘坐 JR 列车。直达的薰衣草特快在 JR 北海道票价表上只在夏季运行，所以 12 月到 3 月要坐特急 Lilac 或 Kamui 到旭川，再换乘富良野线普通列车。
+              <strong>富良野薰衣草特急运行时可以坐；巴士、地铁和路面电车不行。</strong>周游券只能乘坐 JR 列车。直达的薰衣草特急在 JR 北海道票价表上只在夏季运行，所以 12 月到 3 月要坐特急丁香号或神威号 到旭川，再换乘富良野线普通列车。
             </p>
           ),
           table: {
             head: ["交通工具", "周游券能否乘坐？"],
             rows: [
               ["结论：仅限范围内的 JR 列车", "特急、快速和普通列车；普通车厢指定席与自由席"],
-              ["富良野薰衣草特快（Furano Lavender Express），札幌 ⇔ 富良野直达", "可以，运行时——仅限夏季"],
-              ["特急 Lilac／Kamui，札幌 ⇔ 旭川（冬季路线）", "可以；全车指定席，请在上车前取得座位券"],
+              ["富良野薰衣草特急（Furano Lavender Express），札幌 ⇔ 富良野直达", "可以，运行时——仅限夏季"],
+              ["特急丁香号／神威号，札幌 ⇔ 旭川（冬季路线）", "可以；全车均为指定席，请在上车前领取指定席车票"],
               ["富良野线普通列车，旭川 ⇔ 美瑛 ⇔ 富良野", "可以"],
-              ["快速 Airport，新千岁机场 ⇔ 札幌 ⇔ 小樽", "可以"],
+              ["机场快速列车（Rapid Airport），新千岁机场 ⇔ 札幌 ⇔ 小樽", "可以"],
               ["JR 北海道巴士", "不可以（只有北海道铁路周游券可以乘坐部分 JR 北海道巴士）"],
               ["札幌地铁和路面电车", "不可以"],
               ["当地巴士，例如旭川站 ⇔ 旭山动物园", "不可以——需另付车费"],
@@ -199,7 +199,7 @@ export default function ZhCnSapporoFuranoAreaPassPage({ updated }: { updated: Pa
             ],
             note: (
               <>
-                最近确认：2026-12-15。{ext(JRH_PASS_URL, "JR 北海道铁路周游券")}；{ext(JRH_FARE_URL, "JR 北海道票价表（薰衣草特快“仅限夏季”）")}；{ext(JRH_MODEL_URL, "JR 北海道推荐路线（不含当地巴士）")}。
+                最近确认：2026-12-15。{ext(JRH_PASS_URL, "JR 北海道铁路周游券")}；{ext(JRH_FARE_URL, "JR 北海道票价表（薰衣草特急“仅限夏季”）")}；{ext(JRH_MODEL_URL, "JR 北海道推荐路线（不含当地巴士）")}。
               </>
             ),
           },
@@ -219,7 +219,7 @@ export default function ZhCnSapporoFuranoAreaPassPage({ updated }: { updated: Pa
               ["札幌-富良野区域铁路周游券，4 天", "提前购买 ¥11,000／车站购买 ¥12,000", "JR 经由旭川，到富良野约 2 小时 45 分钟", "仅限 JR 列车"],
               ["中央巴士高速富良野号，札幌 ⇔ 富良野", "单程 ¥2,700／往返 ¥5,100", "3 小时（冬季时刻表，每天 6 班）", "下车时付款或使用 IC 卡；周游券不适用"],
               ["中央巴士高速旭川号，札幌 ⇔ 旭川", "单程 ¥2,500／往返 ¥4,700", "冬季约 2 小时 25 分钟（夏季 2 小时 05 分钟）", "周游券不适用"],
-              ["JR 单程票经由旭川，札幌 ⇔ 富良野", "单程 ¥6,760／往返 ¥13,520", "约 2 小时 45 分钟", "—"],
+              ["JR 普通车票（途经旭川），札幌 ⇔ 富良野", "单程 ¥6,760／往返 ¥13,520", "约 2 小时 45 分钟", "—"],
               ["北海道铁路周游券，5 天", "提前购买 ¥22,000", "—", "JR 北海道全线及部分 JR 北海道巴士"],
             ],
             note: (
@@ -233,11 +233,11 @@ export default function ZhCnSapporoFuranoAreaPassPage({ updated }: { updated: Pa
       ]}
       sameDay={{
         heading: "同一张周游券沿线可预订的行程",
-        intro: "从札幌出发、前往周游券沿线富良野和美瑛、旭川、小樽的导览行程。",
+        intro: "从札幌出发、前往周游券沿线富良野和美瑛、旭川、小樽的导游带领的行程。",
         tours: [
           withKlookLocale(furanoBieiBluePondDayTour, LOCALE, {
             title: "札幌出发富良野、美瑛青池、四季彩之丘一日游",
-            desc: "包含白金青池和四季彩之丘花田的一日游，行程内含乘坐拖拉机和薰衣草枕头手作体验",
+            desc: "包含白金青池和四季彩之丘花田的一日游，行程内含乘坐拖拉机和亲手制作薰衣草枕头的体验",
           }),
           withKlookLocale(asahiyamaZooWinterDayTour, LOCALE, {
             title: "札幌出发旭山动物园冬季一日游",
@@ -245,7 +245,7 @@ export default function ZhCnSapporoFuranoAreaPassPage({ updated }: { updated: Pa
           }),
           withKlookLocale(otaruCanalCruiseSealCarving, LOCALE, {
             title: "小樽运河游船 + 印章雕刻体验",
-            desc: "40 分钟运河游船搭配印章雕刻体验，是小樽下午行程中在室内进行的部分",
+            desc: "40 分钟运河游船搭配印章雕刻体验，可作为小樽下午行程中的室内活动",
           }),
         ],
       }}
@@ -268,8 +268,8 @@ export default function ZhCnSapporoFuranoAreaPassPage({ updated }: { updated: Pa
           a: "只能在新千岁机场站或札幌站（JR 服务中心 8:30–19:00，护照读取售票机 7:00–22:00 和 5:30–23:50），或旭川站（9:30–17:30）兑换。需要出示每位旅客的护照。",
         },
         {
-          q: "札幌-富良野区域铁路周游券能坐巴士、地铁和薰衣草特快吗？",
-          a: "富良野薰衣草特快运行时（仅限夏季）可以乘坐，范围内的 JR 列车也可以；但不能乘坐 JR 北海道巴士、当地巴士、札幌地铁和路面电车。冬季请坐特急 Lilac 或 Kamui 到旭川，再换乘富良野线普通列车。",
+          q: "札幌-富良野区域铁路周游券能坐巴士、地铁和薰衣草特急吗？",
+          a: "富良野薰衣草特急运行时（仅限夏季）可以乘坐，范围内的 JR 列车也可以；但不能乘坐 JR 北海道巴士、当地巴士、札幌地铁和路面电车。冬季请坐特急丁香号或神威号 到旭川，再换乘富良野线普通列车。",
         },
         {
           q: "札幌-富良野区域铁路周游券可以预订座位吗？",
