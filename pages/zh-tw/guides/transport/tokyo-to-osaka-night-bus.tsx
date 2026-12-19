@@ -563,7 +563,8 @@ export default function ZhTwTokyoToOsakaNightBusPage({ updated }: { updated: Pag
           <p className={styles.bodyText}>
             <strong>主要是 Busta 新宿與東京車站。</strong>JR 的 Dream 號從東京車站八重洲南口，以及新宿車站新南口的高速巴士總站 Busta 新宿出發；WILLER EXPRESS 在新宿車站、池袋與東京迪士尼樂園、迪士尼海洋的站牌上車；部分低價巴士使用東京八重洲巴士總站。在大阪，JR 巴士抵達大阪車站 JR 高速巴士總站，WILLER 的巴士抵達其自營的梅田巴士總站，其他巴士則抵達難波。從下車地點到飯店的交通方式請見
             <Link href="/guides/transport/osaka-transportation" style={linkStyle}>大阪交通指南（英文）</Link>。若要前往京都，其中許多巴士也會先停靠京都車站，請見
-            <Link href="/zh-tw/guides/transport/tokyo-to-kyoto" style={linkStyle}>東京到京都交通</Link>。
+            <Link href="/zh-tw/guides/transport/tokyo-to-kyoto" style={linkStyle}>東京到京都交通</Link>；從京都回東京的夜行巴士與新幹線比較，請見
+            <Link href="/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>京都到東京新幹線</Link>。
           </p>
           <p className={styles.bodyText} style={note}>
             最後確認：2026-12-04。{ext(JRBUS_TT_URL, "JR 巴士關東 Dream 號時刻表")}；{ext(WILLER_SEARCH_URL, "WILLER TRAVEL 東京 → 大阪")}（各班次的上下車地點）。

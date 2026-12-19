@@ -589,7 +589,7 @@ export default function ZhTwTeamlabKyotoTicketsPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>比較</span>
           <h2 className={styles.sectionTitle}>teamLab 京都和 teamLab 東京，哪個比較好？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            多數情況下，依您旅途中住宿的城市選擇即可。這四間是不同的美術館，不是同一個展覽在四個地方展出。京都館的明顯優勢在於規模與交通便利性：四間中最大，也是唯一距新幹線車站步行 7 分鐘以內的一間。
+            多數情況下，依您旅途中住宿的城市選擇即可。這四間是不同的美術館，不是同一個展覽在四個地方展出。京都館的明顯優勢在於規模與交通便利性：四間中最大，也是唯一距新幹線車站步行 7 分鐘以內的一間，看完可以直接走回京都車站搭車；回東京的票價與車程請看<Link href="/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen">京都到東京新幹線</Link>。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

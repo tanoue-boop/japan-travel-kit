@@ -613,7 +613,11 @@ export default function ZhTwSaganoRomanticTrainTicketsPage({ updated }: { update
             <Link href="/zh-tw/guides/attractions/japan-winter-itinerary" style={linkStyle}>
               日本冬季行程
             </Link>
-            （7 天：東京 3 晚、金澤 2 晚、京都 1 晚）。冬天的嵐山依然值得一去。
+            （7 天：東京 3 晚、金澤 2 晚、京都 1 晚），從京都回東京的票價與車程請看
+            <Link href="/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>
+              京都到東京新幹線
+            </Link>
+            。冬天的嵐山依然值得一去。
             <Link href="/guides/attractions/arashiyama-bamboo-forest-tour" style={linkStyle}>
               嵐山竹林（英文）
             </Link>

@@ -590,7 +590,11 @@ export default function ZhTwTokyoToNagoyaShinkansenPage({ updated }: { updated: 
             <Link href="/zh-tw/guides/transport/tokyo-to-kyoto" style={linkStyle}>
               東京到京都交通
             </Link>
-            是沿同一條路線再搭乘 40 分鐘的路段；
+            是沿同一條路線再搭乘 40 分鐘的路段，回程的票價與車程請看
+            <Link href="/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>
+              京都到東京新幹線
+            </Link>
+            ；
             <Link href="/guides/transport/tokyo-to-hiroshima-shinkansen" style={linkStyle}>
               東京到廣島新幹線（英文）
             </Link>

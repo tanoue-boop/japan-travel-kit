@@ -39,6 +39,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import ShinkansenWhereToBuy, { JbtButton } from "../../../../components/ShinkansenWhereToBuy";
+import { JBT_FEE, jbtSources } from "../../../../lib/inbound-partners";
 
 // Mirrors the English page (/guides/transport/kyoto-to-tokyo-shinkansen) section by section as of
 // 2026-11-27 (task jtk-20261127-TR01): same sections, tables, FAQ (5) and Klook CTAs in the same
@@ -53,26 +54,32 @@ const ROUTE = "/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen";
 const TITLE = "京都到東京新幹線 2026：¥13,970、2小時12分";
 const H1 = "京都到東京新幹線 2026：希望號 ¥13,970、2 小時 12 分，購票方式與 JR Pass";
 const DESC =
-  "京都到東京新幹線：希望號 2 小時 12 分、每小時 8–12 班，指定席 ¥13,970、自由席 ¥13,320，JR Pass 另付 ¥4,960。";
+  "京都到東京新幹線：希望號約 2 小時 12 分，指定席 ¥13,970、自由席 ¥13,320，1 個月前 10:00 開賣；JR Pass 另付 ¥4,960，夜行巴士 ¥3,300 起。";
 
 const OWN_ISO = "2026-10-29";
 const OWN = dateLabel(OWN_ISO, LOCALE);
 const NOW = dateLabel("2026-11-11", LOCALE);
-const TODAY_ISO = "2026-11-27";
-const TODAY = dateLabel(TODAY_ISO, LOCALE);
 
-const FARE_SOURCES = [
-  { label: "smartEX 票價（JR東海）", href: "https://smart-ex.jp/en/product/plan/service/" },
-  { label: "JR東海列車運行資訊", href: "https://traininfo.jr-central.co.jp/shinkansen/sp/en/" },
-  { label: "JR東海票價調整新聞稿", href: "https://jr-central.co.jp/news/release/_pdf/000046069.pdf" },
-  { label: "JAPAN RAIL PASS 希望號、瑞穗號車票", href: "https://japanrailpass.net/en/use/special-ticket/" },
-  { label: "JR東海超大件行李說明", href: "https://global.jr-central.co.jp/en/info/oversized-baggage/" },
-];
-
+// jtk-20261219-R06: every number below re-read on 19 Dec 2026 — smartEX fare PDFs (reserved / green /
+// non_reserved, "As of April 1, 2025": Kyoto–Tokyo Nozomi ¥13,970 / Green ¥18,840, Hikari·Kodama ¥13,650 /
+// Green ¥18,520, unreserved ¥13,320), JR Central traininfo departure_info_13_1.json for Sat 19 Dec
+// (Nozomi 129 to Tokyo, 127–135 min, median 132; Hikari 30, 144–171; Kodama 12, 218; first 06:03, last
+// 21:38 → 23:45), JR Central release 000046069.pdf (Tokyo–Kyoto reserved express fee ¥6,510 after the
+// +¥700 revision → ¥5,810 now; ¥14,170 − ¥5,810 = ¥8,360 basic fare), global.jr-central.co.jp/en/nozomi/
+// (reserved seats from 10:00 one month ahead), japanrailpass.net special-ticket (Kyoto ¥4,960),
+// West JR Bus faretable 1-2-N + timeline 1-2-N-1Tokyo (Kyoto Sta. Karasuma 22:10–23:50 → Tokyo Sta.
+// Nihombashi 5:26–7:29; 4-across ¥3,300–¥12,500, Super Tokuwari ¥2,500–¥2,900; 3-across ¥5,000–¥14,500),
+// ANA domestic timetable 25 Oct 2026–31 Jan 2027 (Itami → Haneda 1h05–1h15, e.g. NH986 07:05–08:10),
+// westjr.co.jp/global/en/howto/train-reservation/ (condition + receive).
+const CHECKED_ISO = "2026-12-19";
+const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const STATION_NOZOMI = "¥14,170";
 const NOZOMI_RESERVED = "¥13,970";
 const HIKARI_RESERVED = "¥13,650";
 const NON_RESERVED = "¥13,320";
+const NOZOMI_GREEN = "¥18,840";
+const HIKARI_GREEN = "¥18,520";
+const BASIC_FARE = "¥8,360";
 const NOZOMI_TICKET = "¥4,960";
 const JR_PASS_7 = "¥50,000";
 const BAGGAGE_FEE = "¥1,000";
@@ -99,7 +106,7 @@ const trainTypeRows = [
   {
     train: "結論：搭希望號",
     time: "多數班次 2 小時 12 分，不用轉車",
-    count: "白天每小時 8–12 班",
+    count: "06:03–21:38 每小時 5–12 班",
     reserved: `${NOZOMI_RESERVED}（車站購票 ${STATION_NOZOMI}）`,
     nonReserved: NON_RESERVED,
     pass: `光號不必另付費用；希望號需另購 ${NOZOMI_TICKET} 車票`,
@@ -107,7 +114,7 @@ const trainTypeRows = [
   {
     train: "希望號",
     time: "2 小時 7 分–2 小時 15 分",
-    count: "每天 151 班；07:00–21:00 每小時 8–12 班",
+    count: "12 月 19 日（六）129 班；06:03–21:38，每小時 5–12 班",
     reserved: NOZOMI_RESERVED,
     nonReserved: `${NON_RESERVED}（全車指定席的旺季日期沒有自由席）`,
     pass: `需另付費用：每次搭乘皆須另購 ${NOZOMI_TICKET} 的希望號、瑞穗號專用車票`,
@@ -115,7 +122,7 @@ const trainTypeRows = [
   {
     train: "光號",
     time: "2 小時 24 分–2 小時 51 分",
-    count: "每天 30 班；每小時 2 班",
+    count: "30 班；每小時 1–3 班（06:25–20:59）",
     reserved: HIKARI_RESERVED,
     nonReserved: NON_RESERVED,
     pass: "可搭乘，劃位免費",
@@ -123,10 +130,85 @@ const trainTypeRows = [
   {
     train: "回聲號",
     time: "3 小時 38 分",
-    count: "每天 12 班；每小時 1 班（08:10–19:10）",
+    count: "12 班；每小時 1 班（08:10–19:10）",
     reserved: HIKARI_RESERVED,
     nonReserved: NON_RESERVED,
     pass: "可搭乘，劃位免費；每站皆停",
+  },
+];
+
+/** R06: fare × time × seat class, conclusion row first (smartEX PDFs + JR Central traininfo, 19 Dec 2026). */
+const fareRows = [
+  {
+    train: "結論：希望號指定席",
+    time: "約 2 小時 12 分",
+    reserved: `smartEX ${NOZOMI_RESERVED}／車站 ${STATION_NOZOMI}`,
+    nonReserved: NON_RESERVED,
+    green: NOZOMI_GREEN,
+    pass: `可搭，但每次另購 ${NOZOMI_TICKET}`,
+  },
+  {
+    train: "希望號（Nozomi）",
+    time: "2 小時 7 分–2 小時 15 分",
+    reserved: `smartEX ${NOZOMI_RESERVED}／車站 ${STATION_NOZOMI}`,
+    nonReserved: `${NON_RESERVED}（旺季全車指定席時沒有）`,
+    green: NOZOMI_GREEN,
+    pass: `另購 ${NOZOMI_TICKET} 專用車票`,
+  },
+  {
+    train: "光號（Hikari）",
+    time: "2 小時 24 分–2 小時 51 分",
+    reserved: `smartEX ${HIKARI_RESERVED}`,
+    nonReserved: NON_RESERVED,
+    green: HIKARI_GREEN,
+    pass: "可搭，劃位免費",
+  },
+  {
+    train: "回聲號（Kodama）",
+    time: "3 小時 38 分",
+    reserved: `smartEX ${HIKARI_RESERVED}`,
+    nonReserved: NON_RESERVED,
+    green: HIKARI_GREEN,
+    pass: "可搭，劃位免費",
+  },
+];
+
+/** R06: answer to "京都到東京火車" — shinkansen vs local trains vs night bus vs flight, official figures only. */
+const modeRows = [
+  {
+    mode: "結論：新幹線希望號",
+    time: "約 2 小時 12 分，京都車站直達東京車站",
+    fare: `指定席 ${NOZOMI_RESERVED}（smartEX），自由席 ${NON_RESERVED}`,
+    note: "06:03–21:38 發車，班次最多；行李多、要趕飛機時最穩",
+    source: `smartEX 票價 PDF、JR東海列車資訊，${CHECKED}`,
+  },
+  {
+    mode: "JR 在來線（普通、快速列車）",
+    time: "需多次轉乘；JR 未公布整段的所要時間",
+    fare: `乘車券 ${BASIC_FARE}（不含特急券）`,
+    note: "比新幹線少付特急券的費用，但要花一整天換車，攜帶行李不實際",
+    source: `JR東海 2026 年 10 月 16 日新聞稿的特急費用表推算（車站希望號 ${STATION_NOZOMI} − 指定席特急費用 ¥5,810），${CHECKED}`,
+  },
+  {
+    mode: "JR 夜行巴士（青春 Eco Dream，4 列座位）",
+    time: "京都車站烏丸口 22:10–23:50 發車 → 東京車站日本橋口 5:26–7:29（約 7 小時 6 分–7 小時 39 分）",
+    fare: "¥3,300–¥12,500（依日期；限量「超得割」¥2,500–¥2,900）",
+    note: "最便宜；部分班次只在特定日或臨時行駛（主要是週五、六、日、假日與旺季）。超得割不能變更",
+    source: `西日本JRバス 時刻表與運賃表，${CHECKED}`,
+  },
+  {
+    mode: "JR 夜行巴士（Grand Dream，3 列座位）",
+    time: "與上列相同的時段與車站",
+    fare: "¥5,000–¥14,500（依日期；「得割」¥4,400 起）",
+    note: "獨立座位較寬，價格仍可能低於新幹線",
+    source: `西日本JRバス 運賃表，${CHECKED}`,
+  },
+  {
+    mode: "飛機（大阪伊丹 → 東京羽田）",
+    time: "表定 1 小時 5 分–1 小時 15 分，另加往返機場與報到時間",
+    fare: "依航空公司與日期（本頁不列出）",
+    note: "京都沒有機場，要先到大阪伊丹機場；市中心到市中心通常不比新幹線快",
+    source: `ANA 國內線時刻表（2026/10/25–2027/1/31），${CHECKED}`,
   },
 ];
 
@@ -208,22 +290,22 @@ const routeRows = [
     item: "京都 → 東京最短車程",
     value: "2 小時 7 分；多數希望號為 2 小時 12 分",
     detail:
-      "JR東海 2026 年 11 月 27 日的列車運行資訊中，京都往東京的希望號車程都在 2 小時 7 分到 2 小時 15 分之間，不用轉車；當天最快的是末班車希望號 64 號，21:38 → 23:45",
-    source: `traininfo.jr-central.co.jp，${TODAY}`,
+      "JR東海 2026 年 12 月 19 日的列車運行資訊中，京都往東京的希望號車程都在 2 小時 7 分到 2 小時 15 分之間（中位數 2 小時 12 分），不用轉車；當天最快的是末班車希望號 64 號，21:38 → 23:45",
+    source: `traininfo.jr-central.co.jp，${CHECKED}`,
   },
   {
     item: "京都往東京每天的班次",
-    value: "193 班：希望號 151、光號 30、回聲號 12",
+    value: "12 月 19 日（六）171 班：希望號 129、光號 30、回聲號 12",
     detail:
-      "依 JR東海 2026 年 11 月 27 日的列表，只計算開到東京的列車。07:00 到 21:00 每小時有 8 到 12 班希望號，光號每小時 2 班，回聲號每小時 1 班；回聲號每站皆停，比希望號慢約 1 個半小時",
-    source: `traininfo.jr-central.co.jp，${TODAY}`,
+      "依 JR東海當天的京都發車列表，只計算開到東京的列車。希望號每小時 5 到 12 班（上午最多），光號每小時 1 到 3 班，回聲號每小時 1 班；回聲號每站皆停，比希望號慢約 1 個半小時。11 月 27 日（五）的列表為希望號 151 班，班次依日期不同",
+    source: `traininfo.jr-central.co.jp，${CHECKED}`,
   },
   {
     item: "往東京的首班車與末班車",
-    value: "06:14 與 21:38（23:45 抵達）",
+    value: "06:03 與 21:38（23:45 抵達）",
     detail:
-      "往東京的首班車是 06:14 的希望號 230 號，末班車是 21:38 的希望號 64 號，23:45 抵達東京。當晚更晚往東的班次只開到名古屋",
-    source: `traininfo.jr-central.co.jp，${TODAY}；timetable.jr-odekake.net，${NOW}`,
+      "12 月 19 日往東京的首班車是 06:03 的希望號，末班車是 21:38 的希望號 64 號，23:45 抵達東京。當晚更晚往東的班次只開到名古屋",
+    source: `traininfo.jr-central.co.jp，${CHECKED}；timetable.jr-odekake.net，${NOW}`,
   },
   {
     item: "這條路線提供的座位等級",
@@ -254,14 +336,14 @@ const priceRows = [
     price: NOZOMI_RESERVED,
     covers:
       "JR東海 smartEX 的成人 1 名、單程、平常期票價。依 smartEX 的季節規則，離峰期便宜 ¥200，旺季更貴",
-    source: `smart-ex.jp 價目表 "As of April 1, 2025"，${TODAY}`,
+    source: `smart-ex.jp 價目表 "As of April 1, 2025"，${CHECKED}`,
   },
   {
     item: "希望號普通車指定席（車站購票）",
     price: STATION_NOZOMI,
     covers:
       "JR東海公布的東京、品川–京都希望號平常期標準票價，在售票機或 JR 售票櫃檯購票的價格。JR東海與 JR西日本已宣布，2027 年 7 月 1 日起購買的車票，這段希望號指定席費用調漲 ¥700；自由席費用不變",
-    source: `jr-central.co.jp 2023 年 5 月 30 日與 2026 年 10 月 16 日新聞稿，${TODAY}`,
+    source: `jr-central.co.jp 2023 年 5 月 30 日與 2026 年 10 月 16 日新聞稿，${CHECKED}`,
   },
   {
     item: "光號或回聲號普通車指定席",
@@ -279,10 +361,10 @@ const priceRows = [
   },
   {
     item: "綠色車廂指定席",
-    price: "高於普通車指定席；作為不同座位等級另行販售",
+    price: `希望號 ${NOZOMI_GREEN}、光號或回聲號 ${HIKARI_GREEN}（smartEX）`,
     covers:
-      "Klook 京都往東京路線頁三種等級都有販售。綠色車廂更安靜、座位更寬；看富士山的靠窗座位代號也會改變，JR東海建議綠色車廂選 D 座，而不是 E 座",
-    source: `klook.com 鐵路頁面與 JR東海 Shinkansen Perfect Guide，${OWN}`,
+      "比普通車指定席貴 ¥4,870。綠色車廂更安靜、座位更寬；看富士山的靠窗座位代號也會改變，JR東海建議綠色車廂選 D 座，而不是 E 座",
+    source: `smart-ex.jp 綠色車廂價目表 "As of April 1, 2025"，${CHECKED}；JR東海 Shinkansen Perfect Guide，${OWN}`,
   },
   {
     item: "JR Pass 持有者專用的希望號、瑞穗號車票",
@@ -333,10 +415,10 @@ const compareRows = [
     pick: "要趕飛機，或在東京有指定時間的行程時，值得為這段車程加購希望號專用車票。不論之後坐綠色車廂、指定席或自由席，JR 定的價格都一樣。",
   },
   {
-    option: "夜行巴士",
-    cost: "新幹線票價的一小部分，車程約 7 到 8 小時",
-    gets: "兩座城市之間最便宜的交通方式，在車上過一夜。",
-    pick: "攜帶大型行李箱前往東京的旅客通常不適合搭乘。東京往京都的頁面有完整比較，本頁不再重複那張表。",
+    option: "JR 夜行巴士",
+    cost: "4 列座位 ¥3,300–¥12,500、3 列座位 ¥5,000–¥14,500（依日期）",
+    gets: "兩座城市之間最便宜的交通方式，京都車站 22:10–23:50 發車，隔天清晨抵達東京車站。",
+    pick: "想省錢、不介意在車上過夜時才適合。時間與票價請見上方「京都到東京搭火車、巴士還是飛機？」的表格。",
   },
 ];
 
@@ -352,6 +434,18 @@ const buyRows = [
     price: `希望號 ${NOZOMI_RESERVED}、光號或回聲號 ${HIKARI_RESERVED}、自由席 ${NON_RESERVED}`,
     when: "乘車日 1 年前早上 5:30 起（車次與座位於 1 個月前確認），到發車前 4 分鐘為止。發車前變更免費；退票手續費 ¥320",
     board: "以 QR Code 電子車票或 IC 卡直接通過新幹線驗票閘門",
+  },
+  {
+    way: "JR西日本 JR-WEST ONLINE TRAIN RESERVATION（e5489，有繁體中文）",
+    price: "JR 票價，不另收手續費（本頁不列出網站限定的折扣商品）",
+    when: "乘車日 1 個月前 10:00 起，到發車前 6 分鐘為止；取票前可在線上變更",
+    board: "上車前在京都車站等 JR西日本車站的指定席售票機或綠色窗口取紙本車票，需出示付款用的實體信用卡",
+  },
+  {
+    way: "Japan Bullet Train（英文代訂）",
+    price: `JR 票價另加每人每趟單程 ${JBT_FEE} 手續費`,
+    when: "英文下單與客服，一次處理整筆訂單；適合信用卡無法在 smartEX 註冊時",
+    board: "在剪票口掃描電子郵件收到的 QR 碼",
   },
   {
     way: "車站售票機或 JR 售票櫃檯",
@@ -401,23 +495,23 @@ const arrivalRows = [
 const faqItems: FaqItem[] = [
   {
     q: "京都到東京新幹線要多久？",
-    a: `車程最短的列車種類為希望號，約需 2 小時 12 分，無須轉車。JR東海 2026 年 11 月 27 日的京都發車列表中，每班希望號都在 2 小時 7 分到 2 小時 15 分之間。光號需 2 小時 24 分到 2 小時 51 分，每站皆停的回聲號需 3 小時 38 分。白天每小時有 8 到 12 班希望號，另有光號 2 班與回聲號 1 班；往東京的首班車 06:14 發車，末班車 21:38 發車、23:45 抵達。查詢於 ${TODAY}，車程依班次與日期略有不同。`,
+    a: `希望號約 2 小時 12 分，無須轉車。JR東海 2026 年 12 月 19 日的京都發車列表中，往東京的 129 班希望號都在 2 小時 7 分到 2 小時 15 分之間。光號需 2 小時 24 分到 2 小時 51 分，每站皆停的回聲號需 3 小時 38 分。往東京的首班車 06:03 發車，末班車 21:38 發車、23:45 抵達。查詢於 ${CHECKED}，班次與車程依日期略有不同。`,
   },
   {
-    q: "京都到東京新幹線票價多少？",
-    a: `在 JR東海的 smartEX，單程希望號指定席 ${NOZOMI_RESERVED}、光號或回聲號指定席 ${HIKARI_RESERVED}、自由席 ${NON_RESERVED}。以上為成人 1 名、平常期，取自 smartEX 價目表 "As of April 1, 2025"，查詢於 ${TODAY}。在車站售票機或售票櫃檯，希望號指定席為 JR東海標準票價 ${STATION_NOZOMI}。指定席在離峰期便宜 ¥200，旺季貴 ¥200–¥400。JR東海已宣布，2027 年 7 月 1 日起購買的車票，東京–京都希望號指定席費用調漲 ¥700；自由席不變。`,
+    q: "京都到東京新幹線多少錢？",
+    a: `在 JR東海的 smartEX，單程希望號指定席 ${NOZOMI_RESERVED}、自由席 ${NON_RESERVED}、綠色車廂 ${NOZOMI_GREEN}；光號或回聲號指定席 ${HIKARI_RESERVED}、綠色車廂 ${HIKARI_GREEN}。以上為成人 1 名、平常期，取自 smartEX 價目表 "As of April 1, 2025"，查詢於 ${CHECKED}。在車站售票機或售票櫃檯，希望號指定席為 ${STATION_NOZOMI}。指定席於乘車 1 個月前 10:00 開賣，離峰期便宜 ¥200，旺季貴 ¥200–¥400。JR東海已宣布，2027 年 7 月 1 日起購買的車票，東京–京都希望號指定席費用調漲 ¥700；自由席不變。`,
   },
   {
     q: "從京都搭希望號可以用 JR Pass 嗎？",
-    a: `可以，但需另付費用：JAPAN RAIL PASS 持有者在京都與東京之間每次搭希望號，都要購買 ${NOZOMI_TICKET} 的希望號、瑞穗號車票；光號與回聲號不必另付費用，劃位也免費。希望號車票於乘車日 1 個月前開賣，綠色車廂、指定席與自由席價格相同（japanrailpass.net，查詢於 ${TODAY}）。只為了這一段，買周遊卡並不划算：7 天普通車周遊卡線上 ${JR_PASS_7}、兌換券 ¥53,000，而 smartEX 單程是 ${NOZOMI_RESERVED}。同一週還有廣島、金澤或東北行程時，才開始划算。`,
+    a: `可以，但需另付費用：JAPAN RAIL PASS 持有者在京都與東京之間每次搭希望號，都要購買 ${NOZOMI_TICKET} 的希望號、瑞穗號車票；光號與回聲號不必另付費用，劃位也免費。希望號車票於乘車日 1 個月前開賣，綠色車廂、指定席與自由席價格相同（japanrailpass.net，查詢於 ${CHECKED}）。只為了這一段，買周遊卡並不划算：7 天普通車周遊卡線上 ${JR_PASS_7}、兌換券 ¥53,000，而 smartEX 單程是 ${NOZOMI_RESERVED}。同一週還有廣島、金澤或東北行程時，才開始划算。`,
   },
   {
-    q: "京都到東京新幹線需要提前購票嗎？",
-    a: `旺季日期、帶大行李，或在東京有航班、已訂好的住宿時，建議提前購票；其他日子京都每小時有 8 到 12 班希望號，買 ${NON_RESERVED} 的自由席就可以。JR東海的旺季日期希望號全車為指定席（2026–27 年剩下的日期：2026 年 12 月 25 日至 2027 年 1 月 5 日；2027 年 1 月 9 日至 11 日；2027 年 3 月 20 日至 22 日），三邊合計 161–250 公分的行李需要附超大件行李放置區的指定席，預約這類座位無須額外付費，沒劃位就上車需付 ${BAGGAGE_FEE}。車站的指定席於乘車日 1 個月前開賣；smartEX 最早 1 年前就能申請，發車前變更免費。查詢於 ${TODAY}。`,
+    q: "京都到東京新幹線怎麼買？什麼時候開賣？",
+    a: `指定席於乘車日 1 個月前（前一個月的同一天）10:00 起在車站與線上同時開賣。自己訂票用 JR東海的 smartEX（希望號指定席 ${NOZOMI_RESERVED}，無手續費，以 QR 車票進站），或 JR西日本的 JR-WEST ONLINE TRAIN RESERVATION（到發車前 6 分鐘，需在 JR西日本車站取票）；想用英文一次委託可用 Japan Bullet Train（每人每趟加收 ${JBT_FEE}）；持 JR Pass 則在車站售票機或櫃檯劃位。旺季日期（2026 年 12 月 25 日至 2027 年 1 月 5 日、2027 年 1 月 9 日至 11 日、3 月 20 日至 22 日）希望號全車為指定席，日期一確定就訂。查詢於 ${CHECKED}。`,
   },
   {
-    q: "京都到東京看富士山要坐哪一側？",
-    a: `行進方向的左側：普通車選 E 座，綠色車廂選 D 座。JR東海的 Shinkansen Perfect Guide 寫道「想看富士山的最佳景色，普通車請選 E 座，綠色車廂請選 D 座」。車廂內的座位代號是固定的，所以從京都往東走，那一側的窗戶在您的左手邊。這個方向富士山出現得較晚，在全程最後三分之一的靜岡–新富士–三島一帶，而且常被雲遮住。查詢於 ${OWN}。`,
+    q: "京都到東京有比新幹線便宜的方法嗎？",
+    a: `有，JR 夜行巴士：西日本JRバス的 4 列座位青春 Eco Dream 依日期 ¥3,300–¥12,500（限量超得割 ¥2,500–¥2,900），3 列座位 Grand Dream ¥5,000–¥14,500。京都車站烏丸口 22:10–23:50 發車，東京車站日本橋口 5:26–7:29 抵達，約 7 小時 6 分到 7 小時 39 分。只搭普通、快速列車的乘車券為 ${BASIC_FARE}，但要多次轉乘、花上一整天。京都沒有機場，飛機要從大阪伊丹飛羽田（表定 1 小時 5 分–1 小時 15 分）。查詢於 ${CHECKED}。`,
   },
 ];
 
@@ -449,11 +543,11 @@ const tripPrepItems = [
   }),
 ];
 
-/** jtk-20261203-04: same-day cards under the first Klook button — Tokyo Station hotels (6.5%), Tokyo Subway Ticket (5%), luggage delivery (5%). */
+/** jtk-20261219-R06: same-day cards under the fare table + JBT/Klook buttons — Tokyo Station hotels (6.5%), Tokyo Subway Ticket (5%), eSIM (20%). */
 const sameDayCards: KlookSameDayCard[] = [
   { ...tripPrepItems[2], kind: "飯店", why: "東海道新幹線的終點就在東京站內，住丸之內的飯店，帶著行李從月台走過去就到。" },
   { ...tripPrepItems[0], kind: "交通券", why: "新幹線車票在出站閘口就結束了。這張票 24、48 或 72 小時內可搭乘東京地鐵與都營地下鐵全線，不含 JR 線。" },
-  { ...tripPrepItems[4], kind: "行李", why: "一兩天後搭機回國時，把行李從東京飯店送到成田或羽田，按件預訂。" },
+  { ...tripPrepItems[3], kind: "eSIM", why: "smartEX 的 QR 車票與訂位紀錄都在手機上，在京都車站找月台、在車上決定品川或東京下車，都需要行動數據。" },
 ];
 
 const stayAreas = [
@@ -498,19 +592,38 @@ const trail: Crumb[] = [...TRAIL_BASE["zh-tw"], { label: "京都到東京新幹�
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
-function SourcesLine({ what }: { what: string }) {
+function LastChecked({ sources }: { sources: { label: string; href: string }[] }) {
   return (
     <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-      <strong>最後查詢：{TODAY_ISO}</strong>（{what}）。官方頁面：
-      {FARE_SOURCES.map((s, i) => (
+      <strong>最後查核：{CHECKED_ISO}</strong>。官方頁面：
+      {sources.map((s, i) => (
         <span key={s.href}>
           <a href={s.href} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)" }}>{s.label}</a>
-          {i < FARE_SOURCES.length - 1 ? "、" : "。"}
+          {i < sources.length - 1 ? "、" : "。"}
         </span>
       ))}
     </p>
   );
 }
+
+const FARE_TABLE_SOURCES = [
+  { label: "smartEX 指定席票價（PDF）", href: "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_reserved.pdf" },
+  { label: "smartEX 綠色車廂票價（PDF）", href: "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_green.pdf" },
+  { label: "smartEX 自由席票價（PDF）", href: "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_non_reserved.pdf" },
+  { label: "JR東海票價調整新聞稿（車站票價）", href: "https://jr-central.co.jp/news/release/_pdf/000046069.pdf" },
+  { label: "JR東海列車運行資訊", href: "https://traininfo.jr-central.co.jp/shinkansen/sp/en/" },
+  { label: "JR東海希望號說明（1 個月前 10:00 開賣）", href: "https://global.jr-central.co.jp/en/nozomi/" },
+  { label: "JAPAN RAIL PASS 希望號、瑞穗號車票", href: "https://japanrailpass.net/en/use/special-ticket/" },
+  { label: "JR東海超大件行李說明", href: "https://global.jr-central.co.jp/en/info/oversized-baggage/" },
+];
+
+const MODE_TABLE_SOURCES = [
+  { label: "西日本JRバス 京都→東京時刻表", href: "https://timetable.nishinihonjrbus.co.jp/timeline/1-2-N-1Tokyo.html" },
+  { label: "西日本JRバス 運賃表", href: "https://timetable.nishinihonjrbus.co.jp/faretable/1-2-N.html" },
+  { label: "ANA 國內線時刻表（大阪伊丹，PDF）", href: "https://www.ana.co.jp/guide/plan/airinfo/dom-timetable/pdf/timetable_osaka_20261025_20270131.pdf" },
+  { label: "smartEX 票價（PDF）", href: "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_reserved.pdf" },
+  { label: "JR東海票價調整新聞稿", href: "https://jr-central.co.jp/news/release/_pdf/000046069.pdf" },
+];
 
 function Table({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
@@ -609,15 +722,14 @@ export default function ZhTwKyotoToTokyoShinkansenPage({ updated }: { updated: P
               </div>
             </div>
             <p className={styles.verdictText}>
-              從<strong>京都到東京</strong>可搭乘東海道新幹線希望號（Nozomi），依 JR東海 {TODAY} 的列車運行資訊，車程
-              <strong>約 2 小時 12 分</strong>（最快 2 小時 7 分），不用轉車。在 JR東海的 smartEX，希望號單程
-              <strong>指定席 {NOZOMI_RESERVED}</strong>、<strong>自由席 {NON_RESERVED}</strong>（大人、平常期；在車站購買指定席為{" "}
-              {STATION_NOZOMI}）。京都車站於 07:00 到 21:00 <strong>每小時有 8 到 12 班希望號開往東京</strong>，每天 151 班，另有每小時
-              2 班光號（Hikari）與 1 班回聲號（Kodama）。
+              <strong>京都到東京新幹線</strong>搭希望號（Nozomi）<strong>約 2 小時 12 分</strong>（{CHECKED} JR東海列車資訊：2 小時 7 分–2 小時
+              15 分），不用轉車。單程<strong>指定席 {NOZOMI_RESERVED}</strong>（JR東海 smartEX；車站購票 {STATION_NOZOMI}）、
+              <strong>自由席 {NON_RESERVED}</strong>、綠色車廂 {NOZOMI_GREEN}（大人、平常期）。指定席於<strong>乘車 1 個月前 10:00 開賣</strong>
+              ；往東京的末班車 21:38 發車、23:45 抵達，光號 2 小時 24 分起、回聲號 3 小時 38 分。
             </p>
             <p className={styles.verdictText}>
               持 <strong>JAPAN RAIL PASS</strong> 搭光號與回聲號不必另付費用，搭希望號則每次搭乘皆須另購{" "}
-              <strong>{NOZOMI_TICKET}</strong> 的希望號、瑞穗號專用車票（japanrailpass.net，{TODAY}）。列車從京都車站八條口（南側）的
+              <strong>{NOZOMI_TICKET}</strong> 的希望號、瑞穗號專用車票（japanrailpass.net，{CHECKED}）。列車從京都車站八條口（南側）的
               11 號與 12 號月台發車，往東京的末班車是 21:38。本頁介紹往東京方向；反方向請見{" "}
               <Link href="/zh-tw/guides/transport/tokyo-to-kyoto" style={linkStyle}>
                 東京到京都交通
@@ -636,8 +748,33 @@ export default function ZhTwKyotoToTokyoShinkansenPage({ updated }: { updated: P
           </div>
         </div>
 
-        {/* jtk-20261203-04: same-day cards under the first Klook button. */}
-        <KlookSameDayCards heading="抵達東京這一端：飯店、地鐵券、行李配送" cards={sameDayCards} locale={LOCALE} />
+        {/* jtk-20261219-R06: fare × time × seat-class table with a conclusion row, moved to the top. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>票價</span>
+          <h2 className={styles.sectionTitle}>京都到東京新幹線多少錢？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            希望號指定席 <strong>{NOZOMI_RESERVED}</strong>（smartEX，車站 {STATION_NOZOMI}），自由席 <strong>{NON_RESERVED}</strong>，綠色車廂{" "}
+            <strong>{NOZOMI_GREEN}</strong>；光號、回聲號指定席 {HIKARI_RESERVED}、綠色車廂 {HIKARI_GREEN}。以上為成人 1 名、單程、平常期，自由席不分車種、不隨季節變動。
+          </p>
+          <Table
+            head={["列車", "京都 → 東京", "指定席", "自由席", "綠色車廂（smartEX）", "持 JR Pass"]}
+            rows={fareRows.map((r) => [r.train, r.time, r.reserved, r.nonReserved, r.green, r.pass])}
+          />
+          <LastChecked sources={FARE_TABLE_SOURCES} />
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            車程為 JR東海 {CHECKED}（六）京都發車列表中往東京各車種最快與最慢的班次。車站的希望號指定席價格取自 JR東海新聞稿的費用表；指定席離峰期便宜 ¥200，旺季貴
+            ¥200–¥400。Klook 的價格依日期變動，因此本頁不列出。
+          </p>
+          <ShinkansenWhereToBuy route="kyotoTokyo" locale="zh-tw" />
+          {/* Japan Bullet Train (¥1,000 per booking) as the main button, Klook beside it, same-day cards under them. */}
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <JbtButton route="kyotoTokyo" locale="zh-tw" />
+            <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              Klook 京都 → 東京車票 →
+            </KlookLink>
+          </div>
+          <KlookSameDayCards heading="抵達東京這一端：飯店、地鐵券、eSIM" cards={sameDayCards} locale={LOCALE} />
+        </section>
 
         <KlookTripPrep
           headingLevel={3}
@@ -674,8 +811,8 @@ export default function ZhTwKyotoToTokyoShinkansenPage({ updated }: { updated: P
           <h2 className={styles.sectionTitle}>京都到東京新幹線要多久？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             希望號約 2 小時 12 分，光號 2 小時 24 分到 2 小時 51 分，回聲號 3 小時 38 分，全部直達、不用轉車。下表的車程與班次涵蓋
-            JR東海 2026 年 11 月 27 日京都發車列表中所有往東京的列車，票價為 JR東海 smartEX 成人 1 名的平常期票價，兩者都在{" "}
-            {TODAY} 查詢。
+            JR東海 2026 年 12 月 19 日（六）京都發車列表中所有往東京的列車，票價為 JR東海 smartEX 成人 1 名的平常期票價，兩者都在{" "}
+            {CHECKED} 查詢。
           </p>
           <Table
             head={["列車", "京都 → 東京", "京都發車班次", "指定席（smartEX）", "自由席（smartEX）", "持 JR Pass"]}
@@ -685,7 +822,7 @@ export default function ZhTwKyotoToTokyoShinkansenPage({ updated }: { updated: P
             <strong>大型行李：</strong>長、寬、高合計 161–250 公分的行李箱，需要在購票時一併劃「附超大件行李放置區的座位」，不另收費；未預約該座位便搭車，JR東海收取{" "}
             {BAGGAGE_FEE}（含稅）。160 公分以內無須預約行李放置區，超過 250 公分不能帶上車。
           </p>
-          <SourcesLine what="JR東海京都發車列表的車程與班次、smartEX 票價、JR Pass 專用車票與 JR東海行李規定" />
+          <LastChecked sources={FARE_TABLE_SOURCES} />
           <p className={styles.bodyText} style={{ margin: "1rem 0" }}>
             路線的其他資訊，包括首末班車與東京之前的停靠站：
           </p>
@@ -715,13 +852,46 @@ export default function ZhTwKyotoToTokyoShinkansenPage({ updated }: { updated: P
           </div>
         </section>
 
+        {/* jtk-20261219-R06: answer to "京都到東京火車" — shinkansen vs local trains vs night bus vs flight. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>比較</span>
+          <h2 className={styles.sectionTitle}>京都到東京搭火車、巴士還是飛機？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            多數人搭<strong>新幹線</strong>：約 2 小時 12 分、指定席 {NOZOMI_RESERVED}，車站到車站最快。最便宜的是 <strong>JR 夜行巴士</strong>（4 列座位
+            ¥3,300 起，京都 22:10–23:50 發車、東京 5:26–7:29 抵達）；只搭在來線（普通、快速列車）乘車券為 {BASIC_FARE}，但要多次轉乘；京都沒有機場，飛機要從大阪伊丹出發。
+          </p>
+          <Table
+            head={["交通方式", "時間", "票價（成人單程）", "適合誰", "來源與查詢日"]}
+            rows={modeRows.map((r) => [r.mode, r.time, r.fare, r.note, r.source])}
+          />
+          <LastChecked sources={MODE_TABLE_SOURCES} />
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            巴士票價依乘車日與購買日而不同，限量的超得割、得割不能變更；時刻為西日本JRバス公布的京都車站烏丸口與東京車站日本橋口時刻，可能因交通狀況延誤。飛行時間是 ANA
+            時刻表上伊丹 → 羽田的表定時間，不含前往機場與報到。反方向的夜行巴士比較請見{" "}
+            <Link href="/zh-tw/guides/transport/tokyo-to-kyoto" style={linkStyle}>
+              東京到京都交通
+            </Link>
+            與
+            <Link href="/zh-tw/guides/transport/tokyo-to-osaka-night-bus" style={linkStyle}>
+              東京到大阪夜行巴士
+            </Link>
+            。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <JbtButton route="kyotoTokyo" locale="zh-tw" />
+            <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              Klook 京都 → 東京新幹線 →
+            </KlookLink>
+          </div>
+        </section>
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>票價</span>
-          <h2 className={styles.sectionTitle}>京都到東京新幹線票價多少？</h2>
+          <h2 className={styles.sectionTitle}>還有哪些車票與費用？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             單程希望號普通車指定席 <strong>{NOZOMI_RESERVED}</strong>，光號或回聲號 <strong>{HIKARI_RESERVED}</strong>，自由席{" "}
             <strong>{NON_RESERVED}</strong>。以上為 JR東海 smartEX 成人 1 名的平常期票價，取自標示 &ldquo;As of April 1,
-            2025&rdquo; 的官方價目表，並於 {TODAY} 再次查詢。在車站售票機或售票櫃檯，希望號指定席為{" "}
+            2025&rdquo; 的官方價目表，並於 {CHECKED} 再次查詢。在車站售票機或售票櫃檯，希望號指定席為{" "}
             <strong>{STATION_NOZOMI}</strong>。JR Pass 持有者適用的票價以 japanrailpass.net 公布的金額為準。
           </p>
           <Table
@@ -732,22 +902,30 @@ export default function ZhTwKyotoToTokyoShinkansenPage({ updated }: { updated: P
             價格可能變動，購票前請再確認。smartEX 價格為成人 1 名單程；依 smartEX 的季節規則，離峰期指定席便宜 ¥200，旺季更貴。本頁不列出
             Klook 價格：Klook 的價格依日期不同，請在商品頁面選擇您的出發日期並確認價格。
           </p>
-          <SourcesLine what="smartEX 價目表、JR東海票價新聞稿與 japanrailpass.net" />
-          <ShinkansenWhereToBuy route="kyotoTokyo" locale="zh-tw" />
+          <LastChecked sources={FARE_TABLE_SOURCES} />
         </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>購票</span>
-          <h2 className={styles.sectionTitle}>京都到東京新幹線車票在哪裡買？</h2>
+          <h2 className={styles.sectionTitle}>京都到東京新幹線怎麼買？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            平常期票價最便宜的購票管道是 JR東海的 smartEX：同等級的希望號座位，車站 {STATION_NOZOMI}，smartEX {NOZOMI_RESERVED}。若想在出發前完成付款，也可透過
-            Klook 購票。JR Pass 持有者可在車站售票機或售票櫃檯劃位；當天購票的旅客也可使用這些管道。
+            自己訂票用 JR東海的 smartEX 最便宜：希望號指定席 {NOZOMI_RESERVED}，比車站 {STATION_NOZOMI} 便宜 ¥200，沒有手續費。指定席於乘車 1 個月前 10:00
+            開賣；JR西日本的 JR-WEST ONLINE TRAIN RESERVATION 也從同一時間開放。想用英文一次委託可用 Japan Bullet Train（每人每趟加收 {JBT_FEE}），想在出發前用
+            Klook 付款也可以；JR Pass 持有者在車站售票機或售票櫃檯劃位。
           </p>
           <Table
             head={["購票管道", "價格（大人、平常期）", "購票期間與變更", "通過驗票閘門的方式"]}
             rows={buyRows.map((r) => [r.way, r.price, r.when, r.board])}
           />
-          <SourcesLine what="smartEX 購票規則、車站票價與 JR Pass 專用車票；Klook 座位等級依 2026 年 10 月 29 日的鐵路頁面" />
+          <LastChecked
+            sources={[
+              { label: "smartEX 服務說明", href: "https://smart-ex.jp/en/product/plan/service/" },
+              { label: "JR西日本 線上訂票條件（1 個月前 10:00 起）", href: "https://www.westjr.co.jp/global/en/howto/train-reservation/condition/" },
+              { label: "JR西日本 取票方式", href: "https://www.westjr.co.jp/global/en/howto/train-reservation/receive/" },
+              { label: "Japan Bullet Train 條款（手續費）", href: jbtSources.terms },
+              { label: "JR東海希望號說明", href: "https://global.jr-central.co.jp/en/nozomi/" },
+            ]}
+          />
           <p className={styles.bodyText}>
             其他購票注意事項：下方的旺季日期希望號全車為指定席，日期一確定就購票；smartEX 發車前變更免費，發車前退票收 ¥320；超過 160
             公分的行李需要附超大件行李放置區的座位，JR東海在售票櫃檯、指定席售票機與線上販售。各種車票的使用方式，請見{" "}
@@ -757,6 +935,7 @@ export default function ZhTwKyotoToTokyoShinkansenPage({ updated }: { updated: P
             。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <JbtButton route="kyotoTokyo" locale="zh-tw" />
             <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
               在 Klook 查看京都 → 東京座位 →
             </KlookLink>
@@ -904,7 +1083,7 @@ export default function ZhTwKyotoToTokyoShinkansenPage({ updated }: { updated: P
           <span className={styles.sectionLabel}>購票時機</span>
           <h2 className={styles.sectionTitle}>京都到東京新幹線需要提前購票嗎？</h2>
           <p className={styles.bodyText}>
-            下方的旺季日期、行李超過 160 公分，或在東京要趕飛機時，請提前購票；其他日子每小時有 8 到 12 班希望號，買 {NON_RESERVED}{" "}
+            下方的旺季日期、行李超過 160 公分，或在東京要趕飛機時，請提前購票；其他日子每小時有 5 到 12 班希望號，買 {NON_RESERVED}{" "}
             的自由席就可以。車站的指定席於乘車日 1 個月前開賣，smartEX 最早 1 年前就能申請。
           </p>
           <div style={{ margin: "1rem 0" }}>

@@ -830,7 +830,7 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
             <strong>關西 4 天，4 日券（{QR_4_DAY}）。</strong>從關西機場入境及出境：關西機場前往京都 ¥2,700、從大阪返回關西機場 ¥1,900，兩段機場交通合計 ¥4,600，與 {QR_4_DAY} 的周遊券相差 ¥2,100。其餘 ¥2,100 的價差，可由 4 天內的城市間 JR 車資抵銷，例如京都到奈良、大阪到神戶、大阪到姬路；如果這些都搭 JR，很容易超過。但如果那幾天都在同一座城市搭地鐵，就 <em>無法抵銷價差</em>，因為那些都不在周遊券範圍內。只在大阪的那一天，<Link href="/zh-tw/guides/transport/osaka-metro-pass" style={linkStyle}>大阪地鐵一日券（Enjoy Eco Card）</Link>可在同一使用日內搭乘地鐵與市區公車。5 天行程中有一天待在大阪時，最後 3 天用 3 日券比 4 日券便宜，逐日計算請看 <Link href="/guides/attractions/kansai-5-day-itinerary" style={linkStyle}>關西 5 天行程（英文）</Link>。
           </p>
           <p className={styles.bodyText}>
-            <strong>不划算的情況。</strong>周遊券有效期間內有一天不搭乘列車、搭近鐵去奈良且搭阪急去嵐山，或行程中有往東京的新幹線路段。在這三種情況下，購買周遊券都不划算。車資於{CHECKED}確認。如果只想安排一天，<Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka" style={linkStyle}>大阪出發京都奈良一日遊（英文）</Link>含巴士接送，那一天就不需要鐵路周遊券。
+            <strong>不划算的情況。</strong>周遊券有效期間內有一天不搭乘列車、搭近鐵去奈良且搭阪急去嵐山，或行程中有往東京的新幹線路段（票價與車程請看<Link href="/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>京都到東京新幹線</Link>）。在這三種情況下，購買周遊券都不划算。車資於{CHECKED}確認。如果只想安排一天，<Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka" style={linkStyle}>大阪出發京都奈良一日遊（英文）</Link>含巴士接送，那一天就不需要鐵路周遊券。
           </p>
         </section>
 

@@ -404,7 +404,7 @@ export default function KyotoTeaCeremonyZhTwPage({ updated }: { updated: PageUpd
               <strong>京都茶道體驗成人每人 ¥3,300 至 ¥7,000</strong>，併桌場次 45 至 90 分鐘：金閣寺附近的 Tea Ceremony Koto ¥3,300，二年坂的 Camellia Flower Teahouse <strong>¥4,000</strong>（3、4、10、11 月及新年期間 ¥5,000），Jotoku-ji 寺內的 Ju-An ¥4,800，祇園的 Maikoya 含和服約 ¥7,000。包場每人 ¥7,700 起。如果要排在清水寺與傍晚的祇園之間，推薦<strong>東山或祇園</strong>；想要最便宜的併桌或包場茶室，選<strong>金閣寺</strong>附近；想用 ¥1,500 喝一碗薄茶，就去距京都站 16 分鐘的<strong>宇治</strong>。價格來自各業者官網，{CHECKED} 確認。
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
-              如果在東京體驗，淺草、銀座、新宿或原宿 45 至 90 分鐘 ¥3,500 至 ¥5,720，比較請看<Link href="/zh-tw/guides/attractions/tea-ceremony-japan">東京茶道體驗</Link>；本頁只介紹京都。宇治的茶園與石臼體驗請看<Link href="/guides/attractions/japan-matcha-experiences" hrefLang="en">日本抹茶體驗（英文）</Link>。
+              如果在東京體驗，淺草、銀座、新宿或原宿 45 至 90 分鐘 ¥3,500 至 ¥5,720，比較請看<Link href="/zh-tw/guides/attractions/tea-ceremony-japan">東京茶道體驗</Link>；本頁只介紹京都。宇治的茶園與石臼體驗請看<Link href="/guides/attractions/japan-matcha-experiences" hrefLang="en">日本抹茶體驗（英文）</Link>。從京都回東京的票價與車程請看<Link href="/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen">京都到東京新幹線</Link>。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={gionKimonoTea} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
