@@ -136,26 +136,26 @@ const COPY: Record<Locale, Copy> = {
   "zh-tw": {
     topLabel: "日本行動上網",
     topLine: "首選 Simbye：{plan} {price} 起，輸入折扣碼 {code} 享 {percent}% 折扣，為 {discounted}。",
-    topLowest: "這是我們查詢的方案中價格最低的。",
-    networks: "Simbye 標示的日本電信網路：{networks}。",
+    topLowest: "這是我們查詢過的方案中價格最低的一款。",
+    networks: "Simbye 公布的日本電信網路：{networks}。",
     others: "其他選擇：",
     bottomHeading: "出發前的準備：日本行動上網",
     bottomIntro: "出發前掃描 QR Code 設定 eSIM，抵達後馬上就能上網。以下依推薦順序介紹四種選擇及推薦理由。",
     simbyeFrom: "{price} 起（{plan}）。",
     simbyeCode: "輸入折扣碼 {code} 享 {percent}% 折扣：{discounted}。",
-    lowest: "在我們確認過價格的方案中最便宜。",
+    lowest: "在我們查詢過的方案中，價格最低。",
     hotspot: "所有日本上網方案皆支援熱點分享。",
     from: "{price} 起（{plan}）。",
     orderNote:
-      "排序理由：{simbye}；Klook eSIM 可以和其他 Klook 訂單使用同一個帳號管理；Airalo 可透過官方 App 安裝，並提供線上客服；Sakura Mobile 提供包含日本門號的方案。價格來自每日價格查核，最近一次查核日期為 {date}。",
-    orderLowest: "Simbye 是我們已查核的方案中價格最低的選擇",
+      "推薦順序說明：{simbye}；Klook eSIM 與其他 Klook 訂單可透過同一個帳號管理；Airalo 可透過官方 App 安裝，並提供線上客服；Sakura Mobile 提供附有日本門號的方案。以上價格均經每日確認，最近一次確認日期為 {date}。",
+    orderLowest: "Simbye 是我們已確認的方案中價格最低的選擇",
     orderNetworks: "Simbye 標示涵蓋日本四家電信線路",
     insuranceName: "旅遊保險",
     insuranceText: "SafetyWing Nomad Insurance 採訂閱制，出發前或旅途中都能開始投保，兩種方案都沒有自負額。",
     insuranceSki: "在正規雪道並配戴安全帽進行雙板或單板滑雪，屬於保障範圍；雪道外滑雪（off-piste）不在保障範圍內。",
     insuranceCta: "查看 SafetyWing 報價 →",
     insuranceMore: { href: "/zh-tw/guides/money/best-travel-insurance-japan", label: "比較保險公司" },
-    note: "以上為聯盟連結，您支付的價格不變，我們可能獲得分潤。購買前請至各業者的網站確認方案內容及相關條款。",
+    note: "以上為聯盟行銷連結，您支付的價格不變，我們可能獲得分潤。購買前請至各業者的網站確認方案內容及相關條款。",
     swNote: "SafetyWing 條款確認日：{swdate}。",
     days: "{n} 天",
     sep: "：",
@@ -164,18 +164,18 @@ const COPY: Record<Locale, Copy> = {
     topLabel: "日本手机上网",
     topLine: "首选 Simbye：{plan} {price} 起，输入优惠码 {code} 可享 {percent}% 折扣，折后价为 {discounted}。",
     topLowest: "在我们已核实的套餐中，这款套餐价格最低。",
-    networks: "Simbye 标注的日本网络：{networks}。",
+    networks: "Simbye 公布的日本移动网络：{networks}。",
     others: "其他选择：",
-    bottomHeading: "出发前需要准备：手机上网",
-    bottomIntro: "出发前扫描二维码设置 eSIM，抵达日本后马上就能上网。以下按推荐顺序列出四个选择及理由。",
+    bottomHeading: "出发前准备：日本手机上网",
+    bottomIntro: "出发前扫描二维码安装 eSIM，抵达日本后马上就能上网。以下按推荐顺序列出四个选择及理由。",
     simbyeFrom: "{price} 起（{plan}）。",
     simbyeCode: "输入优惠码 {code} 可享受 {percent}% 折扣：{discounted}。",
     lowest: "已核实的套餐中价格最低。",
-    hotspot: "所有日本套餐均可共享热点。",
+    hotspot: "所有日本套餐均支持热点共享。",
     from: "{price} 起（{plan}）。",
     orderNote:
-      "推荐理由及排序依据：{simbye}；Klook eSIM 可以和其他 Klook 订单在同一个账户中管理；Airalo 可通过官方 App 安装，并提供在线客服支持；Sakura Mobile 提供包含日本手机号码的套餐。价格数据每日核实，最近一次为 {date}。",
-    orderLowest: "在我们核实的套餐中，Simbye 的价格最低",
+      "推荐理由及排序依据：{simbye}；Klook eSIM 可以和其他 Klook 订单在同一个账户中管理；Airalo 可通过官方 App 安装，并提供在线客服支持；Sakura Mobile 提供包含日本手机号码的套餐。价格信息每日核实，最近一次核实日期为 {date}。",
+    orderLowest: "在我们已核实的套餐中，Simbye 的价格最低",
     orderNetworks: "Simbye 标注覆盖日本四家运营商网络",
     insuranceName: "旅行保险",
     insuranceText: "SafetyWing Nomad Insurance 为订阅制，出发前或旅途中都可以开始投保，两种方案均无免赔额。",
@@ -345,7 +345,7 @@ export function EsimCtaBottom({ insurance }: { insurance?: boolean }) {
           <div>
             <p className={styles.name}>2. Klook eSIM</p>
             <p className={styles.text}>
-              <strong>{picks.rows.klook.need}{copy.sep}</strong> {KLOOK_ESIM_FACTS[locale]}
+              <strong>{picks.rows.klook.need}{locale === "zh-tw" || locale === "zh-cn" ? "。" : copy.sep}</strong> {KLOOK_ESIM_FACTS[locale]}
             </p>
           </div>
           <OutLink href={href.klook} className={styles.buySecondary} klook>

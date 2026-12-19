@@ -65,7 +65,7 @@ const COPY: Record<Locale, Copy> = {
     intro: "出發前掃描 QR Code 完成設定，抵達後馬上就能上網。抵達機場後，就能用手機查詢門票、地圖與電車時刻表。",
     guideEyebrow: "日本行動上網",
     guideIntro: "出發前掃描 QR Code 完成設定，抵達後馬上就能上網。從抵達機場開始，就能用手機查地圖和電車時刻表。",
-    lowest: "在我們確認過價格的方案中最便宜",
+    lowest: "在我們查詢過的方案中，價格最低",
     simbyeFrom: "{price} 起（{plan}）",
     simbyeCode: "輸入折扣碼 {code} 享 {percent}% 折扣：{discounted}",
     simbyeCta: "查看 Simbye，{price} 起 →",

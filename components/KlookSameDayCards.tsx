@@ -35,12 +35,12 @@ const COPY: Record<Locale, { label: string; note: string }> = {
     note: "Links go to Klook, which pays us a commission at no extra cost to you. Check the listing for your date.",
   },
   "zh-tw": {
-    label: "同一天一起預訂",
+    label: "同時預訂其他旅遊服務",
     note: "連結將導向 Klook，若透過連結預訂，我們會獲得分潤，您支付的價格不變。請於商品頁面選擇出發日期，查看實際價格。",
   },
   "zh-cn": {
-    label: "同一天一起预订",
-    note: "链接前往 Klook，为推广联盟链接，你无需支付额外费用。请查看出行日期对应的商品页面。",
+    label: "同时预订",
+    note: "以上链接均跳转至 Klook，为推广联盟链接，你无需支付额外费用。请查看出行日期对应的商品页面。",
   },
   ko: {
     label: "함께 예약하기",

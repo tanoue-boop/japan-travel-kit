@@ -18,20 +18,20 @@ const COPY: Record<JwCouponProduct, Record<Locale, Copy>> = {
   wifi: {
     en: { label: "Reader coupon:", off: (p) => `— ${p}% off Japan Wireless Pocket WiFi`, short: (p) => `${p}% off` },
     ko: { label: "독자 쿠폰:", off: (p) => `— Japan Wireless 포켓와이파이 ${p}% 할인`, short: (p) => `${p}% 할인` },
-    "zh-tw": { label: "讀者優惠碼：", off: (p) => `— Japan Wireless 分享器 ${p}% 折扣`, short: (p) => `${p}% 折扣` },
+    "zh-tw": { label: "讀者優惠碼：", off: (p) => `— Japan Wireless 分享器 ${p}% 折扣`, short: (p) => `享 ${p}% 折扣` },
     "zh-cn": { label: "读者优惠码：", off: (p) => `— Japan Wireless 随身 WiFi 立减 ${p}%`, short: (p) => `立减 ${p}%` },
     th: { label: "คูปองสำหรับผู้อ่าน:", off: (p) => `— รับส่วนลด ${p}% สำหรับการเช่า Pocket WiFi ของ Japan Wireless`, short: (p) => `ลด ${p}%` },
   },
   esim: {
     en: { label: "Reader coupon:", off: (p) => `— ${p}% off Japan Wireless eSIM`, short: (p) => `${p}% off` },
     ko: { label: "독자 쿠폰:", off: (p) => `— Japan Wireless eSIM ${p}% 할인`, short: (p) => `${p}% 할인` },
-    "zh-tw": { label: "讀者優惠碼：", off: (p) => `— Japan Wireless eSIM ${p}% 折扣`, short: (p) => `${p}% 折扣` },
+    "zh-tw": { label: "讀者優惠碼：", off: (p) => `— Japan Wireless eSIM ${p}% 折扣`, short: (p) => `享 ${p}% 折扣` },
     "zh-cn": { label: "读者优惠码：", off: (p) => `— Japan Wireless eSIM 立减 ${p}%`, short: (p) => `立减 ${p}%` },
     th: { label: "คูปองสำหรับผู้อ่าน:", off: (p) => `— รับส่วนลด ${p}% สำหรับ eSIM ของ Japan Wireless`, short: (p) => `ลด ${p}%` },
   },
 };
 
-const INLINE_LABEL: Record<Locale, string> = { en: "Code", ko: "코드", "zh-tw": "優惠碼", "zh-cn": "优惠码", th: "โค้ด" };
+const INLINE_LABEL: Record<Locale, string> = { en: "Code", ko: "코드", "zh-tw": "輸入優惠碼", "zh-cn": "优惠码", th: "โค้ด" };
 
 export default function JwCouponNote({
   locale = "en",

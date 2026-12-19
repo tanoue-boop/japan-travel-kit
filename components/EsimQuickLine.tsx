@@ -52,7 +52,7 @@ const COPY: Record<Locale, Copy> = {
     note: "（聯盟行銷連結）",
   },
   "zh-cn": {
-    lead: "日本移动数据：",
+    lead: "日本手机上网：",
     line: "Simbye eSIM {price} 起（{plan}），输入优惠码 {code} 可享 {percent}% 折扣，折后价为 {discounted}。",
     get: "查看 Simbye →",
     or: "或",

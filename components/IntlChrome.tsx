@@ -48,7 +48,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
   "zh-tw": {
     disclosureLabel: "聯盟行銷聲明：",
     disclosureText:
-      "本頁部分連結為聯盟行銷連結。若您透過這些連結預訂，我們可能獲得少許分潤，您支付的價格不會因此增加。",
+      "本頁部分連結為聯盟行銷連結。若您透過這些連結預訂，我們可能獲得少額佣金，您支付的價格不會因此增加。",
     disclosureLink: "完整聲明（英文）→",
     faqHeading: "常見問題",
     relatedLabel: "延伸閱讀",

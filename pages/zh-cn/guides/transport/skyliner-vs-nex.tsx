@@ -38,6 +38,7 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 // limousinebus.co.jp); nothing added. Title terms: Skyliner 和成田特快（N'EX）哪个好 and
 // 成田机场到东京市区交通, as Singapore and Malaysia results write them.
 // Klook ad id: data/klook-adids.json had no spare on 14 Dec 2026, so the page publishes on ?aid=119070.
+// 2026-12-20 (jtk-20261220-T02): ChatGPT review #38 wording applied; title/H1, facts, links and ids unchanged.
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/transport/skyliner-vs-nex";
@@ -64,28 +65,28 @@ const linkStyle = { color: "var(--accent)", fontWeight: 600 } as const;
 
 const compareRows = [
   {
-    feature: "酒店在这附近就乘",
-    skyliner: "上野、日暮里无需换乘；浅草和东京东部其他地区再换乘一小段",
+    feature: "适合入住酒店的区域",
+    skyliner: "上野、日暮里无需换乘；前往浅草及东京东部其他地区，只需短距离换乘",
     nex: "东京站、品川、涩谷、新宿、横滨无需换乘，持 JR Pass 可免费乘坐",
   },
-  { feature: "运营商", skyliner: "京成电铁（私营铁路）", nex: "JR 东日本" },
+  { feature: "运营商", skyliner: "京成电铁（私铁）", nex: "JR 东日本" },
   {
     feature: "成人单程票价",
-    skyliner: "¥2,580（票价 ¥1,280＋Liner 券 ¥1,300）；使用 IC 卡 ¥2,567",
+    skyliner: "¥2,580（基本车费 ¥1,280＋Skyliner 特急券 ¥1,300）；使用 IC 卡支付时为 ¥2,567",
     nex: "东京 ¥3,140；品川、涩谷、新宿 ¥3,330；横滨 ¥4,480（普通车厢）",
   },
   {
     feature: "外国游客优惠",
-    skyliner: "网上购票的 Skyliner 优惠票：单程 ¥2,310，往返 ¥4,500",
+    skyliner: "Skyliner 网上优惠车票：单程 ¥2,310，往返 ¥4,500",
     nex: "N'EX 东京往返车票：14 天内乘坐 2 次 ¥5,200（持外国护照者）",
   },
   {
-    feature: "官方公布的最短时间",
-    skyliner: "第 2·3 航站楼 → 日暮里 36 分钟；到上野 41 分钟",
+    feature: "官方公布的最短乘车时间",
+    skyliner: "第 2、3 航站楼 → 日暮里 36 分钟；到上野 41 分钟",
     nex: "成田机场 → 东京站 53 分钟",
   },
   {
-    feature: "无需换乘可到",
+    feature: "直达车站",
     skyliner: "只有日暮里和京成上野",
     nex: "东京、品川、涩谷、新宿；开往大船的班次另停武藏小杉、横滨、户冢、大船",
   },
@@ -97,21 +98,21 @@ const compareRows = [
   {
     feature: "座位",
     skyliner: "全车指定席",
-    nex: "指定席，另有同价的自由席车票，可坐普通车厢的任何空位",
+    nex: "指定席，另有同价的不指定座位车票，可乘坐普通车厢内的任意空位",
   },
   {
     feature: "大件行李",
-    skyliner: "每节车厢都有行李区（宽 1.52 米），装有摄像头",
-    nex: "大件行李区，无需预约、先到先用；另有行李架",
+    skyliner: "每节车厢均设有行李存放区（宽 1.52 米），并配有监控摄像头",
+    nex: "设有大件行李存放区，无需预约，先到先用；另有行李架",
   },
   { feature: "免费 Wi-Fi", skyliner: "有（KEISEI FREE Wi-Fi）", nex: "有" },
   { feature: "电源插座", skyliner: "每个座位", nex: "每个座位" },
   {
     feature: "JR Pass",
-    skyliner: "不能乘坐，私营铁路需付全价",
-    nex: "可以乘坐，普通车厢指定席无需另付费用",
+    skyliner: "不适用，搭乘私铁需支付全额票价",
+    nex: "可以搭乘，普通车厢指定席无需另付费用",
   },
-  { feature: "开始售票", skyliner: "乘车日前 1 个月", nex: "乘车日前 1 个月" },
+  { feature: "车票开售时间", skyliner: "乘车日期前 1 个月", nex: "乘车日期前 1 个月" },
 ];
 
 const alternativeRows = [
@@ -119,7 +120,7 @@ const alternativeRows = [
     option: "京成 Skyliner",
     time: "日暮里 36 分钟，上野 41 分钟",
     fare: "¥2,580（网上优惠 ¥2,310）",
-    note: "到东京东部最快，保证有座位",
+    note: "前往东京东部速度最快，保证有座位",
     checked: CHECKED,
   },
   {
@@ -132,41 +133,41 @@ const alternativeRows = [
   {
     option: "京成 Access 特急",
     time: "到浅草 50 分钟",
-    fare: "只需基本票价，无需 ¥1,300 Liner 券",
-    note: "与 Skyliner 同为成田 Sky Access 线，普通通勤车厢座位",
+    fare: "只需支付基本车费，无需另购 ¥1,300 的 Skyliner 特急券",
+    note: "与 Skyliner 同样经由成田 Sky Access 线运行，采用普通通勤列车座席",
     checked: CHECKED,
   },
   {
     option: "机场利木津巴士",
-    time: "时刻表上到东京站 1 小时 40 分钟",
+    time: "根据时刻表，前往东京站需 1 小时 40 分钟",
     fare: "东京站 ¥3,100；新宿、涩谷 ¥3,600",
-    note: "行李舱可放 2 件行李，停靠酒店；受交通状况影响",
+    note: "行李舱可存放 2 件行李，停靠酒店；受交通状况影响",
     checked: BUS_CHECKED,
   },
 ];
 
 const destinationRows = [
-  { dest: "上野", pick: "Skyliner", note: "终点站：从第 2·3 航站楼 41 分钟，无需换乘。" },
+  { dest: "上野", pick: "Skyliner", note: "终点站：从第 2、3 航站楼出发，41 分钟直达。" },
   {
     dest: "浅草",
     pick: "Access 特急（或 Skyliner＋地铁）",
-    note: "京成 Access 特急无需换乘 50 分钟到浅草，也不用付 Liner 券。",
+    note: "搭乘京成 Access 特急，50 分钟直达浅草，无需另购 Skyliner 特急券。",
   },
   {
     dest: "东京站",
     pick: "N'EX",
-    note: "53 分钟，无需换乘。京成标注 Skyliner＋JR 为 47 分钟，但不含在日暮里换乘的时间。",
+    note: "53 分钟，无需换乘。京成公布的 Skyliner＋JR 乘车时间为 47 分钟，但不含在日暮里换乘的时间。",
   },
-  { dest: "新宿", pick: "N'EX", note: "直达停靠，¥3,330；Skyliner 需在日暮里换乘 JR。" },
+  { dest: "新宿", pick: "N'EX", note: "无需换乘，票价 ¥3,330；Skyliner 需在日暮里换乘 JR。" },
   {
     dest: "涩谷",
     pick: "N'EX",
-    note: "直达停靠，¥3,330。按京成的数字，Skyliner＋JR 为 64 分钟，不含换乘时间。",
+    note: "无需换乘，票价 ¥3,330。根据京成公布的数据，Skyliner＋JR 为 64 分钟，不含换乘时间。",
   },
   {
     dest: "池袋",
     pick: "Skyliner＋JR",
-    note: "N'EX 不停池袋；京成标注 Skyliner＋JR 为 48 分钟，不含换乘时间。",
+    note: "N'EX 不停靠池袋站；京成公布的 Skyliner＋JR 乘车时间为 48 分钟，不含换乘时间。",
   },
   {
     dest: "横滨",
@@ -178,39 +179,39 @@ const destinationRows = [
 const faqItems: FaqItem[] = [
   {
     q: "Skyliner 和 N'EX 哪个更快？",
-    a: `到 Skyliner 自己的停靠站是 Skyliner 更快：京成标注从成田机场第 2·3 航站楼到日暮里最快 36 分钟、到京成上野 41 分钟，每小时 3 班。JR 东日本最快的成田特快（N'EX）从成田机场到东京站 53 分钟。去东京站、新宿、涩谷或横滨，N'EX 无需换乘就能到达，而 Skyliner 需在日暮里换乘 JR，节省的时间可能在换乘时就没有了。于 ${NEX_CHECKED} 在 keisei.co.jp 和 jreast.co.jp 核实。`,
+    a: `前往 Skyliner 停靠的车站时，搭乘 Skyliner 更快：京成标注从成田机场第 2、3 航站楼到日暮里最快 36 分钟、到京成上野 41 分钟，每小时 3 班。JR 东日本的成田特快（N'EX）从成田机场到东京站最快需 53 分钟。去东京站、新宿、涩谷或横滨，N'EX 无需换乘就能到达，而 Skyliner 需在日暮里换乘 JR，换乘所需的时间可能抵消原本节省的乘车时间。于 ${NEX_CHECKED} 在 keisei.co.jp 和 jreast.co.jp 核实。`,
   },
   {
     q: "从成田机场出发，N'EX 和 Skyliner 哪个好？",
-    a: `取决于你要去的车站：上野和日暮里乘 Skyliner，东京站、新宿、涩谷和横滨乘 N'EX。到 Skyliner 的两个停靠站，Skyliner 更快：京成标注从成田第 2·3 航站楼到日暮里 36 分钟、到京成上野 41 分钟；JR 东日本标注成田特快（N'EX，常写作 NEX）从成田机场到东京站 53 分钟。去东京站、新宿、涩谷或横滨，N'EX 无需换乘就能到达，而 Skyliner 需在日暮里换乘 JR。京成自己标注的 Skyliner＋JR 到东京站为 47 分钟，不含换乘时间。JR 东日本没有公布 N'EX 到新宿或涩谷的单一时间。36、41、53 分钟的数字于 ${NEX_CHECKED} 在 keisei.co.jp 和 jreast.co.jp 核实；Skyliner＋JR 的数字于 ${CHECKED} 在京成的线路页面核实。`,
+    a: `取决于你要去的车站：上野和日暮里乘 Skyliner，东京站、新宿、涩谷和横滨乘 N'EX。前往 Skyliner 停靠的这两个车站时，搭乘 Skyliner 更快：京成标注从成田第 2、3 航站楼到日暮里 36 分钟、到京成上野 41 分钟；JR 东日本标注成田特快（N'EX，常写作 NEX）从成田机场到东京站 53 分钟。去东京站、新宿、涩谷或横滨，N'EX 无需换乘就能到达，而 Skyliner 需在日暮里换乘 JR。根据京成公布的信息，搭乘 Skyliner＋JR 前往东京站需 47 分钟，不含换乘时间。JR 东日本未公布 N'EX 前往新宿或涩谷的统一乘车时间。36、41、53 分钟的乘车时间数据于 ${NEX_CHECKED} 在 keisei.co.jp 和 jreast.co.jp 核实；Skyliner＋JR 的数据于 ${CHECKED} 在京成的线路页面核实。`,
   },
   {
     q: "Skyliner 和 N'EX 哪个更便宜？",
-    a: `单程是 Skyliner 更便宜：到上野或日暮里 ¥2,580，用京成的网上优惠为 ¥2,310；N'EX 到东京站 ¥3,140，到新宿或涩谷 ¥3,330。持外国护照买往返，差距会缩小：京成网上往返 ¥4,500，JR 东日本的 N'EX 东京往返车票 ¥5,200，可在 14 天内去程和回程各乘一次，往返其东京区域内的任何 JR 车站。如果酒店在东京西部，Skyliner 还要加上从日暮里乘 JR 或地铁的票价，而这段票价已经包含在 N'EX 车票里。票价于 ${NEX_CHECKED} 在 keisei.co.jp 和 jreast.co.jp 核实。`,
+    a: `单程票价方面，Skyliner 更便宜：到上野或日暮里 ¥2,580，通过京成的网上优惠购票，票价为 ¥2,310；N'EX 到东京站 ¥3,140，到新宿或涩谷 ¥3,330。持外国护照购买往返车票时，票价差距会缩小：京成网上往返票价为 ¥4,500，JR 东日本的 N'EX 东京往返车票 ¥5,200，可在 14 天内往返成田机场与指定东京区域内的任意 JR 车站，去程和返程各可乘坐一次。如果酒店在东京西部，Skyliner 还要加上从日暮里乘 JR 或地铁的车费，而这段 JR 车费已包含在 N'EX 车票内。票价于 ${NEX_CHECKED} 在 keisei.co.jp 和 jreast.co.jp 核实。`,
   },
   {
-    q: "JR Pass 可以乘坐 N'EX 吗？",
-    a: `可以。JAPAN RAIL PASS 的适用范围页面列出 JR 集团所有特急列车，成田特快是 JR 东日本的特急列车，不在例外之列。JR 东日本表示持通票者可免费使用普通车厢指定席；绿色车厢不包含在内。Skyliner 是私营铁路京成的列车，仅凭 JR Pass 无法乘坐。自 2026 年 10 月 1 日起，7 日普通车厢 JR Pass 在官网购买为 ¥50,000，通过海外代理商购买为 ¥53,000。于 ${CHECKED} 在 japanrailpass.net 和 jreast.co.jp 核实。`,
+    q: "持 JR Pass 可以搭乘 N'EX 吗？",
+    a: `可以。根据 JAPAN RAIL PASS 官方适用范围说明，JR 集团的所有特急列车均在适用范围内，成田特快是 JR 东日本的特急列车，不在例外之列。JR 东日本表示持通票者可使用普通车厢指定席，无需额外付费；不包含绿色车厢（Green Car）。Skyliner 是由私铁京成电铁运营的列车，仅凭 JR Pass 无法乘坐。自 2026 年 10 月 1 日起，普通车厢 7 日 JR Pass 在官网购买为 ¥50,000，通过海外代理商购买为 ¥53,000。于 ${CHECKED} 在 japanrailpass.net 和 jreast.co.jp 核实。`,
   },
   {
     q: "Skyliner 需要提前购票吗？",
-    a: `上车前需要座位车票，因为京成的 Skyliner 是全车指定席，但不必在出发前就买。座位在乘车日前 1 个月开售，当天京成也在机场车站的 Skyliner 售票柜台出售。提前购票可以用网上价 ¥2,310 代替 ¥2,580，也不用在柜台排队。Skyliner 每小时 3 班，某班售罄通常只需等下一班。于 ${CHECKED} 核实。`,
+    a: `乘车前必须持有指定席车票，因为京成 Skyliner 全车均为指定席，但不必在出发前就买。车票于乘车日期前 1 个月开售，乘车当天也可在机场车站的 Skyliner 售票柜台购买。提前在网上购票只需 ¥2,310，而非柜台票价 ¥2,580，也不用在柜台排队。Skyliner 每小时 3 班，如果某班列车的车票售罄，通常只需等待下一班。于 ${CHECKED} 核实。`,
   },
   {
     q: "去新宿乘 Skyliner 还是 N'EX？",
-    a: `N'EX。新宿是 N'EX 的停靠站，普通车厢无需换乘 ¥3,330。Skyliner 的终点是上野，去新宿就要带着行李在日暮里换乘 JR。如果你持有 N'EX 东京往返车票（¥5,200），回成田的那一程可以从不同车站出发，例如从东京站而不是新宿。JR 东日本的 N'EX 页面没有公布成田到新宿的单一时间，请查看你那班列车的时刻表。于 ${CHECKED} 核实。`,
+    a: `N'EX。新宿是 N'EX 的停靠站，普通车厢票价为 ¥3,330，无需换乘。Skyliner 的终点是上野，去新宿就要带着行李在日暮里换乘 JR。如果你持有 N'EX 东京往返车票（¥5,200），返回成田机场时，可以从与去程到达站不同的车站出发，例如从东京站而不是新宿。JR 东日本的 N'EX 页面没有公布成田到新宿的统一乘车时间，请查看所选班次的时刻表。于 ${CHECKED} 核实。`,
   },
   {
     q: "从成田机场到东京最便宜的方式是什么？",
-    a: `铁路是京成 Access 特急：它与 Skyliner 走同一条成田 Sky Access 线，但不用付 ¥1,300 的 Liner 券，无需换乘 50 分钟到浅草。代价是普通通勤车厢座位，不保证有座位，也没有专用行李区。如果要保证有座位，最便宜的是用京成网上优惠 ¥2,310 的 Skyliner。机场利木津巴士到东京站 ¥3,100、到新宿 ¥3,600（于 ${BUS_CHECKED} 核实），比两种列车都贵，但行李可以放在行李舱。`,
+    a: `铁路交通中，票价最低的是京成 Access 特急：它与 Skyliner 同样经由成田 Sky Access 线运行，但无需另购 ¥1,300 的 Skyliner 特急券，50 分钟直达浅草。缺点是采用普通通勤列车座席，不保证有座位，也没有专用行李存放区。如果希望确保有座位，票价最低的是 Skyliner，京成网上优惠票价为 ¥2,310。机场利木津巴士到东京站 ¥3,100、到新宿 ¥3,600（于 ${BUS_CHECKED} 核实），比两种列车都贵，但行李可以放在行李舱。`,
   },
   {
-    q: "N'EX 东京往返车票可以先乘东京 → 成田吗？",
-    a: `不可以。JR 东日本规定第一程必须是成田机场 → 东京区域，第二程是东京区域 → 成田机场，并在 14 天内使用；不能反过来。两个车站不必相同，所以可以在新宿下车、从东京站出发回程，也可以在区域内不出检票口换乘其他 JR 列车。只能在成田机场第 1 航站楼站或第 2·3 航站楼站出示护照领取。于 ${CHECKED} 核实。`,
+    q: "N'EX 东京往返车票可以先用于东京 → 成田机场的行程吗？",
+    a: `不可以。JR 东日本规定去程必须为成田机场 → 指定东京区域，返程为指定东京区域 → 成田机场，并在 14 天内使用；不可颠倒去程和返程的使用顺序。去程的到达站与返程的出发站可以不同，所以可以在新宿下车、从东京站搭乘返程列车，也可以在指定区域内无需出站即可换乘其他 JR 列车。只能在成田机场第 1 航站楼站或第 2、3 航站楼站出示护照领取。于 ${CHECKED} 核实。`,
   },
   {
-    q: "航班延误、错过预订的列车怎么办？",
-    a: `N'EX 方面，JR 东日本表示可在发车前在网上取消并重新预订座位；如果错过预订的列车，当天仍可乘坐之后的 N'EX 坐任何空位，该座位的持票人到来时需让座。Skyliner 方面，查阅的京成页面没有说明错过列车的规定，请在上车前向机场车站的 Skyliner 柜台询问。两条线路的指定席都对应特定班次，因此航班可能延误是订座时预留一些时间的主要原因。于 ${CHECKED} 核实。`,
+    q: "如果因航班延误而错过已预订的列车，该怎么办？",
+    a: `N'EX 方面，JR 东日本表示可在发车前在线取消原有座位预订并重新预订；如果错过预订的列车，当天仍可搭乘后续班次的 N'EX，并使用任意空位，该座位的预订乘客上车后，需将座位让给对方。Skyliner 方面，查阅的京成页面没有说明错过列车的规定，请在乘车前向机场车站的 Skyliner 售票柜台咨询。两种列车的指定席均对应特定班次，因此，预订座位时应考虑航班延误的可能性，预留一些时间。于 ${CHECKED} 核实。`,
   },
 ];
 
@@ -219,19 +220,19 @@ const sameDayCards = [
     kind: "酒店",
     label: "上野、浅草周边酒店",
     ctaLabel: "查看上野酒店价格 →",
-    why: "如果你乘 Skyliner，它通往的就是东京这一侧：京成标注从成田机场第 2·3 航站楼到上野 41 分钟。",
+    why: "如果搭乘 Skyliner，可直接抵达东京东部：根据京成公布的信息，从成田机场第 2、3 航站楼到上野需 41 分钟。",
   }),
   withKlookLocale(skylinerVsNexSameDayCards[1], LOCALE, {
     kind: "通票",
     label: "东京地铁通票（24／48／72 小时）",
     ctaLabel: "查看地铁通票 →",
-    why: "两种机场车票都不能乘坐东京 Metro 或都营地铁；这张通票可以，有效期 24、48 或 72 小时。",
+    why: "这两种机场列车车票均不适用于东京 Metro 或都营地铁；这张通票适用于上述地铁线路，有效期为 24、48 或 72 小时。",
   }),
   withKlookLocale(skylinerVsNexSameDayCards[2], LOCALE, {
     kind: "eSIM",
     label: "Klook 日本 eSIM",
     ctaLabel: "在 Klook 查看 eSIM →",
-    why: "航班延误时，需要在到达大厅更改已订的座位，而在网上更改需要在上车前就有上网套餐。",
+    why: "航班延误时，需要在到达大厅更改已订的座位，若要在线办理更改，需在乘车前能够使用手机上网。",
   }),
 ];
 
@@ -239,17 +240,17 @@ const tripPrep = [
   withKlookLocale(skylinerVsNexSameDayPrep[0], LOCALE, {
     label: "东京站、丸之内周边酒店",
     ctaLabel: "在 Klook 查看酒店价格 →",
-    why: "如果你乘 N'EX，这是它的第一个停靠站：JR 东日本标注从成田机场到东京站最快 53 分钟，无需换乘。",
+    why: "如果搭乘 N'EX，东京站是列车在市区的第一个停靠站：JR 东日本标注从成田机场到东京站最快 53 分钟，无需换乘。",
   }),
   withKlookLocale(luggageDeliveryCards.skylinerVsNex, LOCALE, {
-    label: "行李配送（东京酒店 ⇔ 成田／羽田）",
+    label: "行李配送（东京酒店 ⇔ 成田机场／羽田机场）",
     ctaLabel: "查看酒店 ⇔ 机场配送 →",
-    why: "两种列车都有行李区，但起点和终点的楼梯与换乘还得自己搬行李。从酒店寄出，行李箱会在成田或羽田等你；酒店的收件截止时间请在商品页确认。",
+    why: "两种列车都有行李区，但在出发站和到达站上下楼梯以及换乘时，仍需自行搬运行李。从酒店寄出行李后，即可在成田机场或羽田机场领取；酒店行李收取截止时间请在商品页确认。",
     guide: { href: "/guides/transport/japan-luggage-delivery", label: "日本行李配送指南（英文）→" },
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE["zh-cn"], { label: "Skyliner 和 N'EX 比较" }];
+const trail: Crumb[] = [...TRAIL_BASE["zh-cn"], { label: "Skyliner 与 N'EX 对比" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -280,10 +281,10 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
             {H1_REST}
           </h1>
           <p className={styles.heroSubtitle}>
-            京成 Skyliner 开往上野，成田特快 N&apos;EX 开往东京站、新宿、涩谷和横滨。按酒店最近的车站来选即可；票价、时间和车票规定都取自两家运营商的官网。
+            京成 Skyliner 开往上野，成田特快 N&apos;EX 开往东京站、新宿、涩谷和横滨。根据距离酒店最近的车站选择即可；票价、乘车时间和车票使用规则都取自两家运营商的官网。
           </p>
           <div className={styles.heroBadges}>
-            {[`${updatedLabel}更新`, "官方票价，标注核实日期", "按目的地比较"].map((t) => (
+            {[`${updatedLabel}更新`, "官方票价，附核实日期", "按目的地比较"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -297,23 +298,23 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>Skyliner 和 N&apos;EX 哪个好：到京成 Skyliner 自己的停靠站，Skyliner 又快又便宜，从成田第 2·3 航站楼到上野 41 分钟、¥2,580（网上购票 ¥2,310）；成田特快（N&apos;EX）到东京站则是 53 分钟、¥3,140。</strong>去东京站、新宿或涩谷（无需换乘 ¥3,330，Skyliner 需在日暮里换乘 JR）、横滨（¥4,480），或者持有 JR Pass 时，请乘 N&apos;EX；JR Pass 可以乘坐 N&apos;EX，但不能乘坐 Skyliner。持外国护照买往返，Skyliner 网上往返 ¥4,500，N&apos;EX 东京往返车票 ¥5,200。
+            <strong>Skyliner 和 N&apos;EX 哪个好：前往京成 Skyliner 停靠的车站，搭乘 Skyliner 更快、更便宜，从成田第 2、3 航站楼到上野 41 分钟、¥2,580（网上购票 ¥2,310）；成田特快（N&apos;EX）到东京站则是 53 分钟、¥3,140。</strong>去东京站、新宿或涩谷（无需换乘 ¥3,330，Skyliner 需在日暮里换乘 JR）、横滨（¥4,480）请乘 N&apos;EX；如果持有 JR Pass，也请选择 N&apos;EX。持 JR Pass 可以搭乘 N&apos;EX，但不能搭乘 Skyliner。持外国护照购买往返车票，Skyliner 网上往返 ¥4,500，N&apos;EX 东京往返车票 ¥5,200。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["成田 → 东京", "成人单程票价", "最短时间", "无需换乘可到", "JR Pass"].map((h) => (
+                    {["成田 → 东京", "成人单程票价", "最短乘车时间", "直达车站", "JR Pass"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {[
-                    ["结论", "Skyliner，到东京比 N'EX 便宜 ¥560", "到自己的停靠站是 Skyliner（41 分钟 vs 53 分钟）", "上野一带：Skyliner；东京站、新宿、涩谷、横滨：N'EX", "只有 N'EX"],
-                    ["京成 Skyliner", "¥2,580（网上 ¥2,310）", "到上野 41 分钟；到日暮里 36 分钟", "日暮里、京成上野", "不能乘坐"],
-                    ["成田特快（N'EX）", "东京 ¥3,140；新宿、涩谷 ¥3,330；横滨 ¥4,480", "到东京站 53 分钟", "东京、品川、涩谷、新宿、横滨", "可以乘坐，指定席免费"],
+                    ["结论", "Skyliner，到东京比 N'EX 便宜 ¥560", "分别前往各自的停靠站时，Skyliner 更快（41 分钟 vs 53 分钟）", "上野一带：Skyliner；东京站、新宿、涩谷、横滨：N'EX", "只有 N'EX"],
+                    ["京成 Skyliner", "¥2,580（网上 ¥2,310）", "到上野 41 分钟；到日暮里 36 分钟", "日暮里、京成上野", "不适用"],
+                    ["成田特快（N'EX）", "东京 ¥3,140；新宿、涩谷 ¥3,330；横滨 ¥4,480", "到东京站 53 分钟", "东京、品川、涩谷、新宿、横滨", "可以搭乘，指定席无需额外付费"],
                   ].map((r, i) => (
                     <tr key={r[0]} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
                       {r.map((c, j) => (
@@ -342,7 +343,7 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
           </div>
         </section>
 
-        <KlookSameDayCards heading="抵达当天一起预订" cards={sameDayCards} locale={LOCALE} />
+        <KlookSameDayCards heading="抵达当天所需的预订项目" cards={sameDayCards} locale={LOCALE} />
 
         <ArrivalQuickBlock simbye airportTaxi />
 
@@ -352,8 +353,8 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText}>
-              <strong>京成 Skyliner ¥2,580（网上购票 ¥2,310），从成田第 2·3 航站楼到上野最快 41 分钟；JR 成田特快（N&apos;EX，常写作 NEX）到东京站 ¥3,140、53 分钟</strong>，到新宿和涩谷无需换乘 ¥3,330。{" "}
-              <strong>上野、日暮里 → Skyliner；东京站、新宿、涩谷 → N&apos;EX</strong>，JR Pass 可以乘坐 N&apos;EX，但不能乘坐 Skyliner。Skyliner 的数字取自 keisei.co.jp，N&apos;EX 的数字取自 jreast.co.jp，均于 {NEX_CHECKED} 核实。
+              <strong>京成 Skyliner ¥2,580（网上购票 ¥2,310），从成田第 2、3 航站楼到上野最快 41 分钟；JR 成田特快（N&apos;EX，常写作 NEX）到东京站 ¥3,140、53 分钟</strong>，到新宿和涩谷无需换乘 ¥3,330。{" "}
+              <strong>上野、日暮里 → Skyliner；东京站、新宿、涩谷 → N&apos;EX</strong>，持 JR Pass 可以搭乘 N&apos;EX，但不能搭乘 Skyliner。Skyliner 的相关数据来自 keisei.co.jp，N&apos;EX 的相关数据来自 jreast.co.jp，均于 {NEX_CHECKED} 核实。
             </p>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)", marginTop: "1rem" }}>
               <div className={styles.verdictStat}>
@@ -365,16 +366,16 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
                 <p className={styles.verdictStatValue}>N&apos;EX，¥3,140–4,480</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>往返，持外国护照</p>
+                <p className={styles.verdictStatLabel}>持外国护照者的往返票价</p>
                 <p className={styles.verdictStatValue}>N&apos;EX ¥5,200／Skyliner ¥4,500</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>持 JR Pass</p>
-                <p className={styles.verdictStatValue}>N&apos;EX，免费订座</p>
+                <p className={styles.verdictStatValue}>N&apos;EX，无需额外支付订座费用</p>
               </div>
             </div>
             <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem" }}>
-              知道要去哪个车站，就能决定乘哪一班。两种车票都是特定班次的座位车票，如果提前购买，请选择与你的车站对应的那一种：
+              确定目的地车站后，就可以选择适合的列车。两种车票均为指定班次的指定席车票，如果提前购买，请选择适合目的地车站的车票：
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
               <KlookLink href={SKYLINER_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -385,9 +386,9 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
               </KlookLink>
             </div>
             <p className={styles.bodyText} style={{ fontSize: "0.82rem", marginTop: "0.75rem", color: "var(--text-muted)" }}>
-              本页不列 Klook 价格，请在商品页查看所选日期的金额和取消规定。也想比较巴士和出租车？{" "}
-              <Link href="/zh-cn/guides/transport/tokyo-airport-transfer" style={linkStyle}>成田机场到东京市区交通</Link>比较了成田和羽田的所有交通方式。要从羽田出发离开？两种列车都不到羽田，请看{" "}
-              <Link href="/guides/transport/narita-to-haneda-transfer" style={linkStyle}>成田到羽田交通指南（英文）</Link>中的直达巴士和直通列车。
+              本页不列 Klook 价格，请在商品页面查看所选日期的价格及取消政策。也想比较巴士和出租车？{" "}
+              <Link href="/zh-cn/guides/transport/tokyo-airport-transfer" style={linkStyle}>成田机场到东京市区交通</Link>比较了成田和羽田的所有交通方式。计划从羽田机场离境？两种列车都不到羽田，请看{" "}
+              <Link href="/guides/transport/narita-to-haneda-transfer" style={linkStyle}>成田到羽田交通指南（英文）</Link>中的直达巴士和直达列车。
             </p>
           </div>
         </div>
@@ -396,8 +397,8 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            上车前就需要上网？成田每个航站楼都有 SIM 卡自动售卖机，大多数 SIM 卡柜台营业时间为 07:00–21:00：请看{" "}
-            <Link href="/zh-cn/guides/esim/japan-airport-sim-cards#narita" style={linkStyle}>成田机场 SIM 卡</Link>表格中各航站楼的柜台、楼层和营业时间。
+            上车前就需要上网？成田每个航站楼都有 SIM 卡自动售货机，大多数 SIM 卡柜台营业时间为 07:00–21:00：请看{" "}
+            <Link href="/zh-cn/guides/esim/japan-airport-sim-cards#narita" style={linkStyle}>成田机场 SIM 卡</Link>购买信息表中各航站楼的柜台、楼层和营业时间。
           </p>
         </section>
 
@@ -405,10 +406,10 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
           <span className={styles.sectionLabel}>怎么选</span>
           <h2 className={styles.sectionTitle}>从成田出发，Skyliner 和 N&apos;EX 哪个好？</h2>
           <p className={styles.bodyText}>
-            <strong>东京东部选 Skyliner，西部和横滨选 N&apos;EX；没有哪一种在所有地方都更好。</strong>两条线路几乎不重叠。Skyliner 在京成自己的线路上直达日暮里和京成上野，不去其他地方；N&apos;EX 走 JR 线路到东京、品川、涩谷和新宿，开往大船的班次继续到武藏小杉、横滨、户冢和大船。
+            <strong>东京东部选 Skyliner，西部和横滨选 N&apos;EX；没有哪一种列车适合所有目的地。</strong>两条线路几乎不重叠。Skyliner 沿京成电铁线路直达日暮里和京成上野，不停靠其他市区车站；N&apos;EX 经 JR 线路前往东京、品川、涩谷和新宿，开往大船的班次还会停靠武藏小杉、横滨、户冢和大船。
           </p>
           <p className={styles.bodyText}>
-            所以要问的不是“哪班车更快”，而是“哪班车无需换乘就到我的车站”。住新宿却乘 Skyliner，票价较低，但要拖着大行李箱在日暮里换乘；住上野却乘 N&apos;EX，到东京站要多付 ¥560。如果你持有 JR Pass，乘 N&apos;EX 无需另付费用，乘 Skyliner 则要付全价，通常这样就能决定。
+            所以要问的不是“哪种列车更快”，而是“哪种列车可以直达目的地车站”。如果住在新宿却选择 Skyliner，票价较低，但要拖着大行李箱在日暮里换乘；如果住在上野却选择 N&apos;EX，到东京站要多付 ¥560。如果你持有 JR Pass，乘 N&apos;EX 无需另付费用，乘 Skyliner 则要付全价，通常仅凭这一点就可以作出选择。
           </p>
         </section>
 
@@ -416,7 +417,7 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
           <span className={styles.sectionLabel}>逐项比较</span>
           <h2 className={styles.sectionTitle}>Skyliner 和 N&apos;EX 逐项比较</h2>
           <p className={styles.bodyText}>
-            到上野为止，Skyliner 在时间和票价上都更有优势：41 分钟 ¥2,580，N&apos;EX 到东京站则是 53 分钟 ¥3,140。N&apos;EX 更有优势的只有 Skyliner 无法无需换乘直达的地方：东京站、新宿、涩谷和横滨。
+            前往上野时，Skyliner 在乘车时间和票价方面均有优势：41 分钟 ¥2,580，N&apos;EX 到东京站则是 53 分钟 ¥3,140。N&apos;EX 的优势仅体现在 Skyliner 无法直达的目的地：东京站、新宿、涩谷和横滨。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -441,13 +442,13 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem" }}>
-            最后核实：{SKYLINER_CHECKED_ISO}（Skyliner）和 {NEX_CHECKED_ISO}（N&apos;EX 票价与时间）。资料来源：{" "}
+            最后核实：{SKYLINER_CHECKED_ISO}（Skyliner）和 {NEX_CHECKED_ISO}（N&apos;EX 票价与乘车时间）。资料来源：{" "}
             <a href={KEISEI_TICKET_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>京成 Skyliner 票价</a>、
             <a href={KEISEI_DISCOUNT_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Skyliner 优惠票</a>、
             <a href={JR_NEX_TICKETS_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>JR 东日本 N&apos;EX 车票</a>。
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            于 {CHECKED} 核实，两种列车的票价和时间于 {NEX_CHECKED} 再次核实：Skyliner 的票价、座位和开售时间取自京成的日文车票页面和英文 FAQ，优惠和 36 分钟取自 Skyliner 优惠票页面，班次和到上野 41 分钟取自 Skyliner 介绍页面，Wi-Fi 取自 KEISEI FREE Wi-Fi 页面。N&apos;EX 票价取自 JR 东日本的 N&apos;EX 车票页面，该页面说明全年同价；儿童的票价和指定席费用为半价。53 分钟、停靠站、行李区和插座取自 N&apos;EX 介绍页面，往返车票和 Wi-Fi 取自 N&apos;EX 东京往返车票页面。JR Pass 的适用范围取自 japanrailpass.net。价格可能变动，购票时请再确认。
+            于 {CHECKED} 核实，两种列车的票价和乘车时间于 {NEX_CHECKED} 再次核实：Skyliner 的票价、座位和开售时间取自京成的日文车票页面和英文 FAQ，优惠票价及 36 分钟的乘车时间来自 Skyliner 优惠票页面，班次和到上野 41 分钟取自 Skyliner 介绍页面，Wi-Fi 取自 KEISEI FREE Wi-Fi 页面。N&apos;EX 票价取自 JR 东日本的 N&apos;EX 车票页面，该页面说明全年同价；儿童车费和指定席费用均为半价。53 分钟、停靠站、行李区和插座取自 N&apos;EX 介绍页面，往返车票和 Wi-Fi 取自 N&apos;EX 东京往返车票页面。JR Pass 的适用范围取自 japanrailpass.net。价格可能变动，购票时请再确认。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
             <KlookLink href={SKYLINER_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -461,23 +462,23 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
 
         <KlookTripPrep
           label="同一天预订"
-          heading="乘机场列车时还要预订什么？"
-          intro="列车只把你送到车站；抵达当天剩下的是车站附近的住宿，以及寄送行李箱的方式。上野酒店、地铁通票和 eSIM 在页面上方的卡片中。这些都可以用购买车票的同一个 Klook 账号预订。本页不列价格，请在各商品页查看当前金额。"
+          heading="预订机场列车车票时，还需要预订什么？"
+          intro="列车只能将你送到车站，抵达当天还需要安排车站附近的住宿和行李配送。页面上方的卡片已列出上野酒店、地铁通票和 eSIM。这些都可以用购买车票的同一个 Klook 账号预订。本页不列价格，请在各商品页面查看最新价格。"
           items={tripPrep}
         />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>按目的地</span>
-          <h2 className={styles.sectionTitle}>按酒店位置应该乘哪一班？</h2>
+          <h2 className={styles.sectionTitle}>根据酒店位置，应该搭乘哪种列车？</h2>
           <p className={styles.bodyText}>
-            上野和日暮里乘 Skyliner；东京站、新宿、涩谷和横滨乘 N&apos;EX。池袋和浅草两种列车都不停，但更便宜的京成选项更划算。
+            上野和日暮里乘 Skyliner；东京站、新宿、涩谷和横滨乘 N&apos;EX。两种列车均不停靠池袋和浅草，但选择京成电铁的其他列车更划算。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["住在附近", "乘坐", "原因"].map((h) => (
+                    {["住宿区域", "乘坐", "原因"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -495,7 +496,7 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Skyliner＋JR 的时间和 Access 特急的时间取自京成的线路页面，从成田机场第 2·3 航站楼出发计算，于 {CHECKED} 核实；京成注明不含换乘时间。JR 东日本的 N&apos;EX 页面只公布到东京站 53 分钟，因此新宿、涩谷和横滨不列 N&apos;EX 时间。还没决定住哪个区域？{" "}
+            Skyliner＋JR 的时间和 Access 特急的时间取自京成的线路页面，均以成田机场第 2、3 航站楼为出发点计算，于 {CHECKED} 核实；京成注明不含换乘时间。JR 东日本的 N&apos;EX 页面只公布到东京站 53 分钟，因此本文未列出 N&apos;EX 前往新宿、涩谷和横滨的乘车时间。还没决定住在哪个区域？{" "}
             <Link href="/guides/attractions/where-to-stay-in-tokyo" style={linkStyle}>东京住宿区域指南（英文）</Link>比较了各个区域。
           </p>
         </section>
@@ -504,9 +505,9 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>其他选择</span>
-          <h2 className={styles.sectionTitle}>成田还有哪些交通方式：Access 特急还是利木津巴士？</h2>
+          <h2 className={styles.sectionTitle}>从成田机场出发，还有哪些交通选择？Access 特急还是利木津巴士？</h2>
           <p className={styles.bodyText}>
-            Access 特急是最便宜的列车（无需 ¥1,300 Liner 券，到浅草 50 分钟）；利木津巴士是唯一能把行李箱放进行李舱的选择（东京站 ¥3,100）。
+            Access 特急是票价最低的列车（无需另购 ¥1,300 的 Skyliner 特急券，到浅草 50 分钟）；利木津巴士是唯一设有行李舱供乘客存放行李箱的交通选择（东京站 ¥3,100）。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -533,8 +534,8 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            列车各行取自 keisei.co.jp 和 jreast.co.jp。巴士一行取自运营商 limousinebus.co.jp 的线路页面，是为{" "}
-            <Link href="/guides/transport/tokyo-airport-limousine-bus" style={linkStyle}>成田和羽田机场利木津巴士票价指南（英文）</Link>于 {BUS_CHECKED} 核实的数字，该指南列出所有线路和 2 件行李的规定。
+            表中列车信息来自 keisei.co.jp 和 jreast.co.jp。表中的巴士信息来自运营商 limousinebus.co.jp 的线路页面，相关数据已于 {BUS_CHECKED} 核实，并收录于{" "}
+            <Link href="/guides/transport/tokyo-airport-limousine-bus" style={linkStyle}>成田和羽田机场利木津巴士票价指南（英文）</Link>，该指南列出所有线路和 2 件行李的规定。
           </p>
         </section>
 
@@ -542,10 +543,10 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
           <span className={styles.sectionLabel}>票价</span>
           <h2 className={styles.sectionTitle}>Skyliner 和 N&apos;EX 哪个更便宜？</h2>
           <p className={styles.bodyText}>
-            <strong>单程是 Skyliner：¥2,580，网上购票 ¥2,310；N&apos;EX 到东京站 ¥3,140。</strong>Skyliner 票价是基本票价 ¥1,280 加 ¥1,300 的 Liner 券（基本票价用 IC 卡支付为 ¥2,567），儿童 ¥1,290。N&apos;EX 普通车厢到东京 ¥3,140，到品川、涩谷或新宿 ¥3,330，到横滨 ¥4,480。
+            <strong>单程票价方面，Skyliner 更便宜：¥2,580，网上购票 ¥2,310；N&apos;EX 到东京站 ¥3,140。</strong>Skyliner 票价是基本车费 ¥1,280 加 ¥1,300 的 Skyliner 特急券（使用 IC 卡支付时合计为 ¥2,567），儿童票价为 ¥1,290。N&apos;EX 普通车厢到东京 ¥3,140，到品川、涩谷或新宿 ¥3,330，到横滨 ¥4,480。
           </p>
           <p className={styles.bodyText}>
-            买往返差距会缩小。京成网上往返 ¥4,500（儿童 ¥2,240），只能在两个机场车站兑换。JR 东日本的 N&apos;EX 东京往返车票限持外国护照者购买，¥5,200（儿童 ¥2,600）：去程和回程各一次，14 天内有效；普通往返票价为东京 ¥6,280、新宿或涩谷 ¥6,660、横滨 ¥8,960。由于这张票在其东京区域内不出检票口就能到任何 JR 车站，酒店在西部时，加上 Skyliner 从日暮里起的票价后，¥5,200 的 N&apos;EX 车票到酒店的总花费可能更便宜。于 {CHECKED} 核实。
+            购买往返车票时，两者的票价差距会缩小。京成网上往返票价为 ¥4,500（儿童 ¥2,240），只能在成田机场的两个车站兑换。JR 东日本的 N&apos;EX 东京往返车票限持外国护照者购买，¥5,200（儿童 ¥2,600）：去程和返程各可乘坐一次，14 天内有效；普通往返票价为东京 ¥6,280、新宿或涩谷 ¥6,660、横滨 ¥8,960。持此车票，在指定的东京区域内无需出站即可换乘至任意 JR 车站，因此如果酒店位于东京西部，若计入搭乘 Skyliner 后从日暮里继续前往目的地的车费，使用 ¥5,200 的 N&apos;EX 车票前往酒店，总交通费用可能更低。于 {CHECKED} 核实。
           </p>
         </section>
 
@@ -553,10 +554,10 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
           <span className={styles.sectionLabel}>JR Pass</span>
           <h2 className={styles.sectionTitle}>JR Pass 可以乘坐 N&apos;EX 吗？</h2>
           <p className={styles.bodyText}>
-            <strong>可以。N&apos;EX 是 JR 东日本的特急列车，JAPAN RAIL PASS 可以乘坐 JR 集团所有特急列车；Skyliner 不能乘坐。</strong>通票自己的适用范围页面列出了例外（NOZOMI 和 MIZUHO、GranClass，以及直通列车的非 JR 区段），成田特快不在其中。JR 东日本表示持通票者可在售票处、指定席售票机或网上免费预订普通车厢指定席；绿色车厢不包含在内。
+            <strong>可以。N&apos;EX 是 JR 东日本的特急列车，JAPAN RAIL PASS 可以乘坐 JR 集团所有特急列车，但不能凭此通票搭乘 Skyliner。</strong>JR Pass 官方适用范围说明页面列出了例外（NOZOMI 和 MIZUHO、GranClass，以及直通运行列车的非 JR 线路区段），成田特快不属于上述例外情况。JR 东日本表示持通票者可在售票处、指定席售票机或网上预订普通车厢指定席，无需额外付费；不包含绿色车厢（Green Car）。
           </p>
           <p className={styles.bodyText}>
-            自 2026 年 10 月 1 日起，通过代理商购买的价格上调：7 日普通车厢 JR Pass 在官网为 ¥50,000，海外代理商为 ¥53,000。是否划算要看整个行程，而不只是机场这一段。{" "}
+            自 2026 年 10 月 1 日起，通过代理商购买的价格上调：普通车厢 7 日 JR Pass 在官网为 ¥50,000，海外代理商为 ¥53,000。是否划算取决于整个旅行行程，而不仅是机场交通这一段。{" "}
             <Link href="/zh-cn/guides/transport/jr-pass-guide" style={linkStyle}>JR Pass 指南</Link>有计算工具。于 {CHECKED} 在 japanrailpass.net 和 jreast.co.jp 核实。
           </p>
         </section>
@@ -565,10 +566,10 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
           <span className={styles.sectionLabel}>购票</span>
           <h2 className={styles.sectionTitle}>Skyliner 需要提前购票吗？</h2>
           <p className={styles.bodyText}>
-            <strong>上车前需要座位车票，但不必在出发前就买。</strong>京成的 Skyliner 是全车指定席，座位在乘车日前 1 个月开售，当天也在机场车站的 Skyliner 售票柜台出售。每小时 3 班，某班售罄通常只需等下一班，不必放弃 Skyliner。
+            <strong>乘车前必须持有指定席车票，但不必在出发前就买。</strong>京成 Skyliner 全车均为指定席，车票于乘车日期前 1 个月开售，乘车当天也可在机场车站的 Skyliner 售票柜台购买。每小时 3 班，如果某班列车的车票售罄，通常只需等待下一班，不必放弃 Skyliner。
           </p>
           <p className={styles.bodyText}>
-            提前购票实际换来的是价格和排队时间：网上 ¥2,310 而不是柜台的 ¥2,580，用电子票而不用在到达车站排队。N&apos;EX 也一样，座位 1 个月前开售；如果不想固定班次，也有同价的自由席车票。两者的往返车票都必须在成田机场车站领取。于 {CHECKED} 核实。
+            提前购票既能节省车费，也能减少排队时间：网上购票为 ¥2,310，而柜台购票为 ¥2,580，使用电子票即可免去在机场车站排队购票。N&apos;EX 也一样，车票于 1 个月前开售；如果不想提前选定班次，也可以购买同价的不指定座位车票。两者的往返车票都必须在成田机场车站领取。于 {CHECKED} 核实。
           </p>
         </section>
 
@@ -576,8 +577,8 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
           <span className={styles.sectionLabel}>新宿</span>
           <h2 className={styles.sectionTitle}>去新宿乘 Skyliner 还是 N&apos;EX？</h2>
           <p className={styles.bodyText}>
-            <strong>N&apos;EX：新宿是它的停靠站，无需换乘 ¥3,330。</strong>{" "}
-            Skyliner 的终点是上野，去新宿要在日暮里换乘 JR：车票更便宜，但要多乘一班车，还要带着行李换乘。涩谷也是同样的道理，N&apos;EX 同样直达，¥3,330。如果你持外国护照、14 天内会从成田离开，请先比较 ¥5,200 的往返车票。于 {CHECKED} 核实。
+            <strong>N&apos;EX：N&apos;EX 停靠新宿站，无需换乘，票价为 ¥3,330。</strong>{" "}
+            Skyliner 的终点是上野，去新宿要在日暮里换乘 JR：车票更便宜，但需要额外换乘一次列车，还要带着行李换乘。涩谷也是同样的道理，N&apos;EX 同样直达，¥3,330。如果你持有外国护照，并计划在 14 天内从成田机场离境，请先比较 ¥5,200 的往返车票。于 {CHECKED} 核实。
           </p>
         </section>
 
@@ -585,13 +586,13 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
           <span className={styles.sectionLabel}>省钱</span>
           <h2 className={styles.sectionTitle}>从成田机场到东京最便宜的方式是什么？</h2>
           <p className={styles.bodyText}>
-            <strong>铁路是京成 Access 特急：与 Skyliner 同一条线路但不用付 ¥1,300 的 Liner 券，无需换乘 50 分钟到浅草。</strong>代价是没有保证座位和行李区，高峰时段的通勤列车带着大行李箱确实不方便。如果要保证有座位，最便宜的是网上购票 ¥2,310 的 Skyliner。机场利木津巴士到东京站 ¥3,100、到新宿 ¥3,600，比两种列车都贵，但它是唯一能把行李交出去的选择；{" "}
-            <Link href="/guides/transport/tokyo-airport-limousine-bus" style={linkStyle}>利木津巴士指南（英文）</Link>列出所有线路。列车数字于 {CHECKED} 核实，巴士数字于 {BUS_CHECKED} 核实。
+            <strong>铁路交通中，票价最低的是京成 Access 特急：与 Skyliner 同一条线路，但无需另购 ¥1,300 的 Skyliner 特急券，50 分钟直达浅草。</strong>缺点是不保证有座位，也没有专用行李存放区，在高峰时段携带大件行李箱搭乘通勤列车确实不方便。如果希望确保有座位，票价最低的是网上购票 ¥2,310 的 Skyliner。机场利木津巴士到东京站 ¥3,100、到新宿 ¥3,600，比两种列车都贵，但利木津巴士是唯一可以将行李箱存放在行李舱内的交通选择；{" "}
+            <Link href="/guides/transport/tokyo-airport-limousine-bus" style={linkStyle}>利木津巴士指南（英文）</Link>列出所有线路。列车相关数据于 {CHECKED} 核实，巴士相关数据于 {BUS_CHECKED} 核实。
           </p>
           <p className={styles.bodyText}>
-            进入市区后，两种机场车票都不能乘坐东京 Metro 或都营地铁。{" "}
-            <Link href="/zh-cn/guides/attractions/tokyo-subway-ticket" style={linkStyle}>东京地铁通票指南</Link>算出 24／48／72 小时通票什么时候划算，{" "}
-            <Link href="/guides/attractions/tokyo-3-day-itinerary" style={linkStyle}>东京 3 天行程（英文）</Link>从东京东部或西部出发都适用。市区内该坐地铁、JR 还是用交通卡，以及每天的交通费，请看
+            进入市区后，这两种机场列车车票均不适用于东京 Metro 或都营地铁。{" "}
+            <Link href="/zh-cn/guides/attractions/tokyo-subway-ticket" style={linkStyle}>东京地铁通票指南</Link>详细说明 24／48／72 小时通票在什么情况下更划算，无论从东京东部还是西部出发，{" "}
+            <Link href="/guides/attractions/tokyo-3-day-itinerary" style={linkStyle}>东京 3 天行程（英文）</Link>都适用。市区内该坐地铁、JR 还是用交通卡，以及每天的交通费，请看
             <Link href="/zh-cn/guides/transport/tokyo-transportation" style={linkStyle}>东京交通攻略</Link>。
           </p>
         </section>
@@ -602,22 +603,22 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
 
         <Related
           items={[
-            { href: "/guides/transport/narita-airport-taxi-fixed-fare", title: "成田机场出租车：到东京的定额车费（英文）" },
+            { href: "/guides/transport/narita-airport-taxi-fixed-fare", title: "成田机场出租车：前往东京的固定车费（英文）" },
             { href: "/guides/transport/airport-taxi-vs-limousine-bus-vs-train-tokyo", title: "东京机场出租车、利木津巴士和列车比较（英文）" },
             { href: "/zh-cn/guides/transport/tokyo-airport-transfer", title: "成田机场到东京市区交通（2026）：Skyliner、N'EX 与利木津巴士比较" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "东京机场利木津巴士：成田和羽田票价 2026（英文）" },
             { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：日本旅行是否划算" },
             { href: "/guides/attractions/where-to-stay-in-tokyo", title: "东京住宿区域比较 2026（英文）" },
-            { href: "/guides/attractions/tokyo-3-day-itinerary", title: "东京 3 天行程 2026：预订什么、按什么顺序（英文）" },
+            { href: "/guides/attractions/tokyo-3-day-itinerary", title: "东京 3 天行程 2026：预订项目及顺序（英文）" },
             { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24/48/72小时价格 ¥1,000起" },
           ]}
         />
 
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
-            <h2 className={styles.ctaBannerTitle}>按你的车站购买对应的列车车票</h2>
+            <h2 className={styles.ctaBannerTitle}>根据目的地车站选择并购买车票</h2>
             <p className={styles.ctaBannerDesc}>
-              上野、日暮里或浅草：Skyliner。东京站、新宿、涩谷或横滨：N&apos;EX。两种都是特定班次的座位车票，付款前请确认所选日期的取消规定。
+              上野、日暮里或浅草：Skyliner。东京站、新宿、涩谷或横滨：N&apos;EX。两种车票均为指定班次的指定席车票，付款前请确认所选日期对应的取消政策。
             </p>
             <div className={styles.pickCtaRow}>
               <KlookLink href={SKYLINER_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>

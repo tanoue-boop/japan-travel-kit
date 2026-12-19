@@ -243,7 +243,7 @@ const COPY: Record<Locale, Copy> = {
     desc: "為外國旅客整理的日本旅遊實用資訊，出發前先看一遍。",
     followLabel: "追蹤我們",
     rights: "版權所有。",
-    affiliate: "本站包含聯盟行銷連結。透過連結預訂，我們可能獲得少許分潤，不影響您支付的價格。",
+    affiliate: "本站包含聯盟行銷連結。透過連結預訂，我們可能獲得少額佣金，不影響您支付的價格。",
     homeHref: LOCALE_HOME["zh-tw"],
     langLabel: "語言",
     cols: zhCols,

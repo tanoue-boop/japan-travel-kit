@@ -122,7 +122,7 @@ const LABELS: Record<TranslatedLocale, Labels> = {
   },
   "zh-tw": {
     updated: (m) => `${m}更新`,
-    quickAnswer: "快速解答",
+    quickAnswer: "重點整理",
     sameDayLabel: "周邊景點與行程推薦",
     sameDayArrow: (d) => `${d}。在 Klook 查看 →`,
     faqHeading: "常見問題",
@@ -132,7 +132,7 @@ const LABELS: Record<TranslatedLocale, Labels> = {
   },
   "zh-cn": {
     updated: (m) => `${m}更新`,
-    quickAnswer: "快速解答",
+    quickAnswer: "价格速览",
     sameDayLabel: "周边行程推荐",
     sameDayArrow: (d) => `${d}。在 Klook 查看 →`,
     faqHeading: "常见问题",
