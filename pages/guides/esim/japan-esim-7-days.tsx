@@ -370,7 +370,10 @@ export default function JapanEsim7DaysPage({ updated }: { updated: PageUpdated }
             and <Link href="/guides/esim/japan-esim-2-weeks" className={tools.inlineLink}>2 weeks</Link> pages filter
             plans by those lengths, and{" "}
             <Link href="/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>Japan eSIM data plans</Link>{" "}
-            compares every size by price per GB.
+            compares every size by price per GB. For the network, daily speed cap, tethering and phone-number
+            differences between providers, see the{" "}
+            <Link href="/guides/esim/best-esim-japan" className={tools.inlineLink}>best eSIM for Japan 2026</Link>{" "}
+            comparison.
           </p>
         </section>
 

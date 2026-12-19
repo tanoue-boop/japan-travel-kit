@@ -305,7 +305,7 @@ const itineraryPicks = [
     trip: "일본 지방, 산간 지역, 섬",
     pick: "Docomo를 쓰는 요금제, 또는 네 통신사를 모두 쓰는 요금제",
     detail: () =>
-      "Sakura Mobile의 하루 3 GB 요금제는 Docomo 5G이고, Simbye와 eSIM Go는 자동 선택되는 다중 통신사입니다. Airalo의 일본 페이지는 SoftBank를 주 통신망으로, 그 밖에 이름을 밝히지 않은 통신망 두 곳을 표시하며(2026년 11월 1일 확인), 클룩 상품은 1일 단위 요금제가 SoftBank 5G, 총량형 요금제가 docomo 4G LTE입니다.",
+      "Sakura Mobile의 하루 3 GB 요금제는 Docomo 5G이고, Simbye와 eSIM Go는 자동 선택되는 다중 통신사입니다. Airalo의 일본 페이지는 SoftBank를 주 통신망으로, 통신망 목록에 KDDI와 Rakuten을 함께 표시하며(2026년 12월 19일 확인), 클룩 상품은 1일 단위 요금제가 SoftBank 5G, 총량형 요금제가 docomo 4G LTE입니다.",
   },
   {
     trip: "무제한 데이터 — 원격 근무, 스트리밍, 노트북 테더링",
@@ -344,9 +344,9 @@ const networkRows = [
   {
     provider: "Airalo(Moshi Moshi Japan)",
     fit: "도쿄·오사카·교토 등 도시 위주",
-    carriers: "SoftBank(주 통신망), 그 밖에 페이지에 이름이 없는 2곳",
-    how: "일본 상품 페이지는 SoftBank를 주 통신망으로 명시하고 “+2 others”를 표시하지만 그 이름은 밝히지 않습니다. 데이터 전용.",
-    checked: dateLabel("2026-11-01", LOCALE),
+    carriers: "SoftBank(주 통신망), KDDI, Rakuten Mobile",
+    how: "일본 상품 페이지는 SoftBank를 주 통신망으로 표시하고 통신망 목록에 KDDI와 Rakuten을 함께 올립니다. 데이터 전용.",
+    checked: dateLabel("2026-12-19", LOCALE),
   },
   {
     provider: "eSIM Go(Breeze)",

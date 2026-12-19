@@ -495,7 +495,7 @@ export default function JapanEsimIphonePage({ updated }: { updated: PageUpdated 
             </a>{" "}
             The full ranking for every phone is in{" "}
             <Link href="/guides/esim/best-esim-japan" style={linkStyle}>
-              best eSIM for Japan
+              best eSIM for Japan 2026
             </Link>
             ; what each plan costs per GB and per day is in{" "}
             <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>
@@ -691,7 +691,7 @@ export default function JapanEsimIphonePage({ updated }: { updated: PageUpdated 
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
             <EsimRelatedCard href="/guides/esim/best-esim-japan">
-              Best eSIM for Japan 2026: Top 4 Picks Compared
+              Best eSIM for Japan 2026: 7 Plans by Price &amp; Network
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-android">
               Japan eSIM Android 2026: Pixel &amp; Galaxy

@@ -645,7 +645,7 @@ export default function JapanEsimTokyoPage({ updated }: { updated: PageUpdated }
             <strong>Yes: there is no city-only eSIM; the same Japan plan covers Tokyo, the shinkansen, Kyoto, Osaka and
             the Fuji Five Lakes.</strong> Arriving through Kansai instead? The KIX setup and Osaka&apos;s free Wi-Fi are in{" "}
             <Link href="/guides/esim/japan-esim-osaka" style={linkStyle}>eSIM Osaka</Link>; every provider at the same
-            sizes is in the <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan</Link> comparison.
+            sizes is in the <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan 2026</Link> comparison.
           </p>
         </section>
 
@@ -671,7 +671,7 @@ export default function JapanEsimTokyoPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>Related guides</span>
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
-            <EsimRelatedCard href="/guides/esim/best-esim-japan">Best eSIM for Japan 2026: 6 Japan eSIMs Compared by Price</EsimRelatedCard>
+            <EsimRelatedCard href="/guides/esim/best-esim-japan">Best eSIM for Japan 2026: 7 Plans by Price &amp; Network</EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-airport-sim-cards">Narita &amp; Haneda Airport SIM Card 2026: Where to Buy &amp; Prices</EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-osaka">eSIM Osaka 2026: Best Plans for KIX, USJ &amp; Kyoto</EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-unlimited">Unlimited Data eSIM for Japan 2026</EsimRelatedCard>

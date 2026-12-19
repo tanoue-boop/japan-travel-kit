@@ -540,7 +540,7 @@ export default function JapanAirportSimCardsPage({ updated }: { updated: PageUpd
             travel eSIM can be bought online in the arrivals hall over the free WiFi that Haneda and Kansai list. Both
             take longer than installing it at home, where a QR code and your own WiFi are all it needs; which one to
             install is in the{" "}
-            <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan</Link> comparison of six
+            <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan 2026</Link> comparison of seven
             providers. Our{" "}
             <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>how to get an eSIM for Japan</Link> guide walks through
             it, and{" "}
@@ -641,7 +641,7 @@ export default function JapanAirportSimCardsPage({ updated }: { updated: PageUpd
           </div>
           <p className={styles.bodyText} style={noteStyle}>
             Comparing eSIM providers on data, network and price rather than where to collect? That is our{" "}
-            <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan guide</Link>; if you want
+            <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan 2026 guide</Link>; if you want
             no hard stop on data, the{" "}
             <Link href="/guides/esim/japan-esim-unlimited" style={linkStyle}>unlimited data eSIM for Japan</Link>{" "}
             page compares each plan&apos;s daily speed cap, network and hotspot limit.

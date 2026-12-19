@@ -387,7 +387,7 @@ const itineraryPicks = [
     trip: "日本鄉間、山區、離島",
     pick: "使用 Docomo 網路的方案，或支援四家電信網路的方案",
     detail: () =>
-      "Sakura Mobile 的每日 3 GB 方案使用 Docomo 5G 網路，Simbye 與 eSIM Go 則是多家電信自動選擇。Airalo 的日本頁面顯示 SoftBank 為主要網路，另有兩家頁面未列名稱（查核日 2026年11月1日）；Klook 的商品頁上，按天數計費的方案使用 SoftBank 5G 網路，總流量方案使用 docomo 4G LTE 網路。",
+      "Sakura Mobile 的每日 3 GB 方案使用 Docomo 5G 網路，Simbye 與 eSIM Go 則是多家電信自動選擇。Airalo 的日本頁面顯示 SoftBank 為主要網路，網路清單另列 KDDI 與樂天行動（查核日 2026年12月19日）；Klook 的商品頁上，按天數計費的方案使用 SoftBank 5G 網路，總流量方案使用 docomo 4G LTE 網路。",
   },
   {
     trip: "吃到飽——遠端工作、看影音、筆電分享網路",
@@ -425,9 +425,9 @@ const networkRows = [
   },
   {
     provider: "Airalo（Moshi Moshi Japan）",
-    carriers: "SoftBank（主要網路），另有 2 家頁面未列名稱",
-    how: "日本產品頁把 SoftBank 列為主要網路，並顯示「+2 others」但未列出名稱。純數據。",
-    checked: enDate("1 Nov 2026"),
+    carriers: "SoftBank（主要網路）、KDDI、樂天行動",
+    how: "日本產品頁把 SoftBank 列為主要網路，網路清單另列 KDDI 與樂天行動。純數據。",
+    checked: enDate("19 Dec 2026"),
   },
   {
     provider: "eSIM Go（Breeze）",
@@ -693,7 +693,7 @@ const lineRows: { name: string; line: string; data: () => string; unlimited: () 
   },
   {
     name: "Airalo",
-    line: "SoftBank（主要），另有 2 家未列名稱",
+    line: "SoftBank（主要）、KDDI、樂天行動",
     data: () => gbRange("airalo"),
     unlimited: () => `可（${unlimitedDays("airalo")}，每天前 3 GB 全速，之後 1 Mbps）`,
     hotspot: "可（吃到飽方案寫明不限分享）",

@@ -561,7 +561,7 @@ export default function DoesEsimWorkInJapanPage({ updated }: { updated: PageUpda
             Which leaves your handset as the only real variable — and the rest of this page is
             about checking it. Once your phone passes, see our{" "}
             <Link href="/guides/esim/best-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              best eSIM for Japan: six providers compared
+              best eSIM for Japan 2026: seven providers compared
             </Link>{" "}
             for which plan to buy, and{" "}
             <Link href="/guides/esim/how-to-set-up-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
@@ -668,7 +668,7 @@ export default function DoesEsimWorkInJapanPage({ updated }: { updated: PageUpda
             Unlimited eSIM on au by KDDI, and it also sells a Voice + Data eSIM with a Japanese
             number. How they compare on price, data and tethering is in the{" "}
             <Link href="/guides/esim/best-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              best eSIM for Japan comparison
+              best eSIM for Japan 2026 comparison
             </Link>.
           </p>
           <a

@@ -471,7 +471,7 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
             type. Every eSIM here installs on Android by QR code; what differs is the network, whether
             hotspot is allowed, and whether you may have to enter an APN. For the full ranking across
             phones, see the{" "}
-            <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan</Link> comparison, and what each plan
+            <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan 2026</Link> comparison (network, daily cap, tethering and phone number side by side), and what each plan
             costs per GB and per day in{" "}
             <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>how much is an eSIM in Japan</Link>.
           </p>
@@ -706,7 +706,7 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
             <EsimRelatedCard href="/guides/esim/best-esim-japan">
-              Best eSIM for Japan 2026: Top 4 Picks Compared
+              Best eSIM for Japan 2026: 7 Plans by Price &amp; Network
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-iphone">
               Best eSIM for Japan on iPhone (2026): Setup in 5 Steps
