@@ -63,7 +63,7 @@ const related: RelatedItem[] = [
   { href: "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen", title: "京都到东京新干线 2026：票价、车程时间与购票方式" },
   { href: "/guides/transport/how-to-book-shinkansen-tickets-online", title: "新干线网上购票：JR 官方网站与 Japan Bullet Train 比较（英文）" },
   { href: "/guides/transport/shinkansen-seat-reservation-luggage", title: "新干线大件行李座位预约：座位与 ¥1,000 规定（英文）" },
-  { href: "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen", title: "东京到大阪新干线 2026：票价、车程时间与购票方式" },
+  { href: "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen", title: "东京到大阪新干线要多久？2小时27分・票价14,720日元" },
   { href: "/guides/transport/kyoto-transportation", title: "京都公交与地铁票价 2026：公交 ¥230、地铁 ¥220–¥360（英文）" },
 ];
 

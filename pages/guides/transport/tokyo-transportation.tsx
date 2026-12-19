@@ -48,9 +48,9 @@ import { hreflangLinks } from "../../../components/Hreflang";
  * Route fares below are the band for each pair's JR / Metro distance (Shibuya–Harajuku 1.2 km,
  * Shinjuku–Shibuya 3.4 km, Tokyo–Ueno 3.6 km, Ginza Line Asakusa–Shibuya 14.2 km).
  */
-const METRO_CHECKED = "27 November 2026";
-const LAST_CHECKED = "2026-11-27";
-const BUS_CHECKED = "2026-11-23";
+const METRO_CHECKED = "19 December 2026";
+const LAST_CHECKED = "2026-12-19";
+const BUS_CHECKED = "2026-12-19";
 const JR_CHECKED = "2026-11-16";
 const JR_FARES = "https://www.jreast.co.jp/press/2025/20250801_ho03.pdf";
 const JR_PASSES = "https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/pamphlet2.pdf";
@@ -62,9 +62,12 @@ const TAXI_FARES = "https://www.taxi-tokyo.or.jp/call/pricelist.html";
 
 const TITLE = "How to Get Around Tokyo: Subway vs JR vs Pass, Cost per Day";
 const H1_LINE1 = "How to Get Around Tokyo:";
-const H1_LINE2 = "Subway vs JR vs IC Card vs Pass, Cost per Day";
+const H1_LINE2 = "Subway vs JR vs Pass, Cost per Day";
+// Dec 19 C01: meta leads with the fare answer ("how much is the train / bus in Tokyo"); title kept
+// (changed 5 times already). Tokyo Metro fares re-read on tokyometro.jp and the Toei Bus fare in
+// Toei's own pages (search index) on 19 Dec 2026.
 const DESCRIPTION =
-  "Getting around Tokyo costs about ¥620–¥840 a day for 4 rides on Suica: subway from ¥178, JR from ¥155, a 72-hour pass ¥667 a day, taxis from ¥500.";
+  "Tokyo train and bus fares 2026: a subway ride is ¥178 on IC (¥180 ticket), JR from ¥155, a Toei bus a flat ¥210. A day of 4 rides costs about ¥620–¥840.";
 
 // Row 1 is the answer; the rest are the options in the order a first visit uses them.
 const modeRows = [
@@ -157,16 +160,16 @@ const trainTips = [
 
 const faqItems = [
   {
-    q: "How much does transport cost per day in Tokyo?",
-    a: "About ¥620 to ¥840 for a typical day of four train rides paid by IC card, and roughly ¥930 to ¥1,250 for a busy day of six. If you will ride mostly the subway for three days or more, the 72-hour Tokyo Subway Ticket (¥2,000) works out at ¥667 a day, but it does not cover JR lines.",
-  },
-  {
-    q: "What is the cheapest way to get around Tokyo?",
-    a: "The subway plus the JR Yamanote Line, paid with a Suica or PASMO IC card, plus walking between neighbouring areas. IC fares are the cheaper ones (¥155 against ¥160 for the shortest JR ride), the same card works on JR East, Tokyo Metro, Toei Subway and Toei buses, buses cost a flat ¥210, and taxis (from ¥500) only pay off after the last train or for a group of three or four.",
-  },
-  {
     q: "How much is a train ride in Tokyo?",
-    a: `¥155 to ¥209 on an IC card for most central hops. JR East charges ¥155 for 1–3 km, ¥199 for 4–6 km and ¥209 for 7–10 km since 14 March 2026 (¥160 / ¥200 / ¥210 on a paper ticket), and Tokyo Metro ¥178 for 1–6 km and ¥209 for 7–11 km. Fares from jreast.co.jp and tokyometro.jp.`,
+    a: `¥155 to ¥209 on an IC card for most central hops. JR East charges ¥155 for 1–3 km, ¥199 for 4–6 km and ¥209 for 7–10 km since 14 March 2026 (¥160 / ¥200 / ¥210 on a paper ticket), and Tokyo Metro ¥178 for 1–6 km, ¥209 for 7–11 km and ¥252 for 12–19 km (¥180 / ¥210 / ¥260 on a paper ticket). Fares from jreast.co.jp and tokyometro.jp.`,
+  },
+  {
+    q: "How much is the bus in Tokyo?",
+    a: "A flat ¥210 for an adult on a Toei Bus anywhere inside the 23 wards, whether you pay by IC card or in cash; a child pays ¥110 (¥105 on IC). Drivers take coins and ¥1,000 notes only, so a Suica or PASMO is simpler. Fare from Toei Transportation (kotsu.metro.tokyo.jp).",
+  },
+  {
+    q: "How much does public transport in Tokyo cost per day?",
+    a: "About ¥620 to ¥840 for a typical day of four train rides paid by IC card, and roughly ¥930 to ¥1,250 for a busy day of six. If you will ride mostly the subway for three days or more, the 72-hour Tokyo Subway Ticket (¥2,000) works out at ¥667 a day, but it does not cover JR lines.",
   },
   {
     q: "How much is a taxi in Tokyo?",
@@ -291,11 +294,12 @@ export default function TokyoTransportationPage({ updated }: { updated: PageUpda
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText} style={{ marginTop: 0 }}>
-              Getting around Tokyo by subway and JR on a Suica or PASMO card costs about{" "}
-              <strong>¥620–¥840 a day</strong> for four rides: a JR ride starts at <strong>¥155</strong> and a
-              Tokyo Metro ride at <strong>¥178</strong>. A pass only beats the IC card on subway-heavy days: the
-              72-hour Tokyo Subway Ticket (<strong>¥2,000</strong>) works out at ¥667 a day but does not cover JR,
-              while a Toei bus is a flat <strong>¥210</strong> and a taxi starts at <strong>¥500</strong>.
+              A train ride in Tokyo costs <strong>¥155–¥252</strong> on a Suica or PASMO card: Tokyo Metro starts
+              at <strong>¥178</strong> (¥180 paper ticket) and JR at <strong>¥155</strong>, and a Toei bus is a
+              flat <strong>¥210</strong> anywhere in the 23 wards. A day of four rides costs about{" "}
+              <strong>¥620–¥840</strong>; the 72-hour Tokyo Subway Ticket (<strong>¥2,000</strong>, ¥667 a day)
+              only beats the IC card on subway-heavy days because it does not cover JR, and a taxi starts at{" "}
+              <strong>¥500</strong>.
             </p>
             <div className={styles.verdictGrid} style={{ marginTop: "1rem" }}>
               <div className={styles.verdictStat}>
@@ -526,10 +530,11 @@ export default function TokyoTransportationPage({ updated }: { updated: PageUpda
         {/* Bus */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Bus</span>
-          <h2 className={styles.sectionTitle}>When Should You Take a Bus in Tokyo?</h2>
+          <h2 className={styles.sectionTitle}>How Much Is the Bus in Tokyo?</h2>
           <p className={styles.bodyText}>
-            When the rail lines leave a gap, or you would rather sit and see the street: a Toei Bus costs a flat{" "}
-            <strong>¥210</strong> for an adult anywhere inside the 23 wards, on an IC card or in cash. You board at
+            A Toei Bus costs a flat <strong>¥210</strong> for an adult (¥110 for a child, ¥105 on IC) anywhere
+            inside the 23 wards, on an IC card or in cash, however far you ride. Take one when the rail lines leave
+            a gap, or when you would rather sit and see the street. You board at
             the front door, pay as you get on and leave by the rear door; drivers take coins and ¥1,000 notes only,
             so an IC card is simpler. For most sightseeing the train is faster, because buses share the road with
             Tokyo&apos;s traffic.

@@ -220,7 +220,8 @@ const SEARCH_TERMS = {
     "zh-tw": "梅田藍天大廈",
     "zh-cn": "梅田蓝天大厦",
     ko: "우메다 스카이 빌딩",
-    th: "ตั๋ว Umeda Sky Building",
+    // 2026-12-19 (C01): the Thai title leads with the landed words "umeda sky building ค่าเข้า".
+    th: "Umeda Sky Building ค่าเข้า",
   },
   // Added 2026-11-25 (TR02): JR West's own name for the pass in Korean, Traditional and
   // Simplified Chinese; Thai results keep the English name.

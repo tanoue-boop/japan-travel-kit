@@ -34,13 +34,19 @@ const HOLAFLY_REVIEW = "/guides/esim/holafly-japan-review";
 // intent. Holafly review / price / "does it work" queries belong to holafly-japan-review, which
 // the old holafly-vs-esim-go-japan URL now 301s to. Title and H1 share the same word order.
 const TITLE = "Airalo vs Holafly Japan 2026: Which eSIM Is Better?";
-const H1 = "Airalo vs Holafly Japan 2026: Which eSIM Is Better for Your Trip?";
+// 2026-12-19 (jtk-20261219-C01): title kept (changed twice already); H1 and description now
+// lead with the price per GB, the question behind "airalo esim for japan" / "holafly japan".
+const H1 = "Airalo vs Holafly Japan 2026: Which eSIM Is Better? Price per GB Compared";
 const weekUsd = (id: EsimProviderId) => {
   const p = plansFor(id).find((x) => x.unlimited && x.days >= 7);
   return p ? formatUsd(p.priceUsd) : "—";
 };
+const airalo7 = (gb: number) => plansFor("airalo").find((x) => !x.unlimited && x.days === 7 && x.gb === gb) ?? null;
+const AIRALO_7D_5GB = airalo7(5);
+const AIRALO_7D_10GB = airalo7(10);
+const perGb = (p: EsimPlan | null) => (p && p.gb ? formatUsd(p.priceUsd / p.gb) : "—");
 // Meta description: the answer, then where the buttons are. 120–155 characters.
-const DESC = `Airalo vs Holafly for Japan: Airalo wins most trips, ${weekUsd("airalo")} vs ${weekUsd("holafly")} for 7 days unlimited, plus small plans. Holafly caps hotspot at 1 GB/day.`;
+const DESC = `Airalo vs Holafly Japan eSIM: Airalo 10 GB for 7 days is ${AIRALO_7D_10GB ? formatUsd(AIRALO_7D_10GB.priceUsd) : "—"} (${perGb(AIRALO_7D_10GB)}/GB), unlimited ${weekUsd("airalo")}; Holafly 7 days unlimited is ${weekUsd("holafly")}, hotspot 1 GB/day.`;
 
 // Cheapest plan that covers each scenario (enough data AND enough days), and who wins on price.
 const cheapestCovering = (id: EsimProviderId, gb: number | null, days: number): EsimPlan | null =>
@@ -80,20 +86,20 @@ const faqItems = [
     a: "For most travellers, Airalo offers better value. If you use 1–10 GB during your trip, Airalo's data plans cost significantly less than Holafly's unlimited plans. Holafly is the better choice only if you're a heavy data user who streams video, uses a hotspot constantly, or simply doesn't want to think about data limits.",
   },
   {
+    q: "How much is the Airalo eSIM for Japan?",
+    a: `Airalo's Japan eSIM starts at ${AIRALO_FROM}. For a week it is ${AIRALO_7D_5GB ? formatUsd(AIRALO_7D_5GB.priceUsd) : "—"} for 5 GB (${perGb(AIRALO_7D_5GB)} per GB), ${AIRALO_7D_10GB ? formatUsd(AIRALO_7D_10GB.priceUsd) : "—"} for 10 GB (${perGb(AIRALO_7D_10GB)} per GB) or ${weekUsd("airalo")} for 7 days unlimited, on airalo.com/japan-esim (checked ${pricesCheckedAt}).`,
+  },
+  {
+    q: "How much is the Holafly eSIM for Japan?",
+    a: `Holafly sells only unlimited data for Japan: ${weekUsd("holafly")} for 7 days, ${HOLAFLY_10} for 10 days and ${HOLAFLY_30} for 30 days on esim.holafly.com/esim-japan (checked ${pricesCheckedAt}). Hotspot sharing is limited to 1 GB a day.`,
+  },
+  {
     q: "Is Holafly worth the extra cost in Japan?",
     a: "Holafly is worth the extra cost if you genuinely need unlimited data — for example, if you stream Netflix, upload lots of video, or share your connection with others. For light to moderate usage (maps, social media, messaging), the extra cost rarely justifies itself. Airalo's 3GB or 10GB plans cover most typical tourist usage at a fraction of the price.",
   },
   {
     q: "Which has better coverage, Airalo or Holafly?",
     a: "Neither can be called better on the providers' own pages. Airalo's Japan page lists SoftBank as the primary network, with KDDI and Rakuten as the other two (checked 15 December 2026); Holafly's Japan page lists KDDI and SoftBank (checked 15 November 2026). Both cover major cities, tourist routes, and popular areas well.",
-  },
-  {
-    q: "Can I switch from Airalo to Holafly mid-trip?",
-    a: "Yes, if your phone supports multiple eSIM profiles. You can install both eSIMs on your device (most modern iPhones and many Android phones support this), then switch between them as needed. Install both before you depart to make the process easier.",
-  },
-  {
-    q: "Which is cheaper for a 2-week Japan trip?",
-    a: `Airalo is cheaper for a 2-week trip unless you're a very heavy data user. Airalo's 10 GB plan is ${AIRALO_10}, compared to Holafly's ${HOLAFLY_10} or ${HOLAFLY_30} (checked ${pricesCheckedAt}). Even the heaviest typical tourist usage (constant maps, social media, some streaming) rarely exceeds 10GB in two weeks.`,
   },
 ];
 
@@ -257,7 +263,13 @@ export default function AiraloVsHolaflyJapanPage({ updated }: { updated: PageUpd
         {/* Side-by-Side Comparison */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Comparison</span>
-          <h2 className={styles.sectionTitle}>Side-by-Side Comparison</h2>
+          <h2 className={styles.sectionTitle}>How Much Is Airalo vs Holafly for 7 Days in Japan?</h2>
+          <p className={styles.bodyText}>
+            Airalo&apos;s Japan eSIM is {AIRALO_7D_5GB ? formatUsd(AIRALO_7D_5GB.priceUsd) : "—"} for 5 GB over 7 days
+            ({perGb(AIRALO_7D_5GB)} per GB), {AIRALO_7D_10GB ? formatUsd(AIRALO_7D_10GB.priceUsd) : "—"} for 10 GB
+            ({perGb(AIRALO_7D_10GB)} per GB) and {weekUsd("airalo")} for 7 days unlimited; Holafly sells only
+            unlimited, at {weekUsd("holafly")} for 7 days.
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -280,6 +292,13 @@ export default function AiraloVsHolaflyJapanPage({ updated }: { updated: PageUpd
               </table>
             </div>
           </div>
+          <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.6rem", lineHeight: 1.6 }}>
+            Last checked: 2026-12-19 on{" "}
+            <a href="https://www.airalo.com/japan-esim" target="_blank" rel="noopener noreferrer">airalo.com/japan-esim</a>{" "}
+            and{" "}
+            <a href="https://esim.holafly.com/esim-japan/" target="_blank" rel="noopener noreferrer">esim.holafly.com/esim-japan</a>{" "}
+            (USD list prices).
+          </p>
         </section>
 
         {/* Airalo Key Strengths */}
@@ -314,7 +333,7 @@ export default function AiraloVsHolaflyJapanPage({ updated }: { updated: PageUpd
             Airalo&apos;s biggest advantage is value. From {AIRALO_FROM}, it&apos;s one of the cheapest
             eSIM options for Japan. The tiered data plans let you buy only what you need, so
             you&apos;re never paying for unused data. Its Japan page shows SoftBank as the primary network,
-            plus two others it does not name (checked 1 November 2026). How the{" "}
+            with KDDI and Rakuten as the other two (checked 15 December 2026). How the{" "}
             <Link href="/guides/esim/airalo-japan-review" style={{ color: "var(--accent)", fontWeight: 600 }}>
               Airalo Japan eSIM
             </Link>{" "}

@@ -945,7 +945,7 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             { href: "/ko/guides/attractions/tokyo-go-kart", title: "도쿄 고카트 2026: 가격, 국제운전면허증, 코스" },
             { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비" },
             { href: "/ko/guides/attractions/tokyo-skytree-tickets", title: "도쿄 스카이트리 티켓(2026): 요금과 플로어 350·450 선택" },
-            { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 2026: Suica, PASMO, ICOCA, TOICA 차이와 추천" },
+            { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 추천 2026: 스이카·파스모·이코카" },
             { href: "/ko/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "도쿄 해리포터 스튜디오 티켓 2026: 가격, 예매 방법, 패키지" },
             { href: "/ko/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 1일 투어(2026): 어떤 투어를 고를까" },
             { href: "/ko/guides/attractions/shibuya-sky-tickets", title: "시부야 스카이 예약(2026): 티켓 가격, 추천 시간대, 예약 방법" },

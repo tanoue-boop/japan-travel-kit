@@ -50,9 +50,13 @@ const ROUTE = "/ko/guides/attractions/umeda-sky-building-tickets";
 // breadcrumb start with it.
 const NAME = "우메다 스카이 빌딩 전망대 입장권 가격";
 const TITLE = `${NAME} 2026: ¥2,000`;
-const H1 = `${NAME}: 성인 ¥2,000, 운영 시간, 야경 시간대`;
+// 19 Dec 2026 (jtk-20261219-C01): TITLE stays (changed twice already: 285b9b3e, d7fc37b1). The landed words
+// 우메다 스카이빌딩 입장료 / 우메다 공중정원 시간 go into the H1 (after NAME, so title = H1 = breadcrumb still start
+// alike), the description, the first sentence and the hours H2. Price and hours re-read on skybldg.co.jp on 19 Dec.
+const H1 = `${NAME}: 입장료 성인 ¥2,000, 공중정원 시간 9:30~22:30`;
 const DESC =
-  "우메다 스카이 빌딩 전망대 입장권 가격은 성인 ¥2,000, 4~12세 ¥500. 9:30~22:30 운영, 12월 야경은 16:15쯤 입장.";
+  "우메다 스카이빌딩 입장료는 성인 ¥2,000, 4~12세 ¥500. 공중정원 시간은 9:30~22:30(입장 마감 22:00), 12월 야경은 16:15쯤.";
+const C01_ISO = "2026-12-19";
 
 const LAST_CHECKED_ISO = "2026-12-09";
 const LAST_CHECKED = dateLabel(LAST_CHECKED_ISO, LOCALE);
@@ -235,11 +239,11 @@ const steps = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "우메다 스카이 빌딩 전망대 입장권 가격은 얼마인가요?",
-    a: `우메다 스카이 빌딩 전망대(공중정원) 입장권 가격은 성인 ¥2,000, 4~12세 어린이 ¥500이고 4세 미만은 무료입니다. 장애인 수첩 소지자 요금은 ¥1,000 / ¥250, 10명 이상 단체 요금은 ¥1,800 / ¥450입니다. 오사카 주유패스가 있으면 9:30부터 15:00까지 무료이고, 15:00부터 22:00까지는 10% 할인됩니다. skybldg.co.jp 공식 요금이며 ${LAST_CHECKED}에 확인했습니다.`,
+    q: "우메다 스카이빌딩 입장료는 얼마인가요?",
+    a: `우메다 스카이빌딩 전망대(공중정원) 입장료는 성인 ¥2,000, 4~12세 어린이 ¥500이고 4세 미만은 무료입니다. 장애인 수첩 소지자 요금은 ¥1,000 / ¥250, 10명 이상 단체 요금은 ¥1,800 / ¥450입니다. 오사카 주유패스가 있으면 9:30부터 15:00까지 무료이고, 15:00부터 22:00까지는 10% 할인됩니다. skybldg.co.jp 공식 요금이며 ${LAST_CHECKED}에 확인했습니다.`,
   },
   {
-    q: "우메다 스카이 빌딩 운영 시간과 관람 소요 시간은 어떻게 되나요?",
+    q: "우메다 공중정원 시간(운영 시간)과 관람 소요 시간은 어떻게 되나요?",
     a: `공중정원 전망대는 9:30부터 22:30까지 운영하고 입장 마감은 22:00이며, 운영사 사이트에 정기 휴무일은 적혀 있지 않습니다. 관람 시간은 1~2시간 정도로 잡으세요(클룩 상품 페이지 기준). 요도가와 불꽃축제 같은 특별 영업일은 별도의 운영 시간이 적용되며 특별 입장권이 필요하고, 폭우 시 야외 옥상은 폐쇄될 수 있습니다. 운영 시간은 ${LAST_CHECKED}에 확인했습니다.`,
   },
   {
@@ -377,8 +381,8 @@ export default function KoUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
         {/* Answer first (9 Dec 2026, I01): price, hours and the night-view window in the first two sentences. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            우메다 스카이 빌딩 전망대(공중정원) 입장권 가격은 <strong>성인 ¥2,000, 4~12세 어린이 ¥500</strong>이고 4세
-            미만은 무료이며, 운영 시간은 <strong>9:30~22:30(입장 마감 22:00)</strong>입니다. 12월 오사카의 일몰은
+            우메다 스카이빌딩 입장료(공중정원 전망대)는 <strong>성인 ¥2,000, 4~12세 어린이 ¥500</strong>이고 4세
+            미만은 무료이며, 공중정원 시간은 <strong>9:30~22:30(입장 마감 22:00)</strong>입니다(skybldg.co.jp, {C01_ISO} 확인). 12월 오사카의 일몰은
             16:47~16:57이므로 <strong>16:15쯤 입장</strong>하면 입장권 1장으로 낮 풍경, 노을, 야경을 모두 볼 수 있습니다.
             입장 시간 지정이 없어 당일 39층 매표소에서 살 수 있고, 오사카 주유패스 무료 입장은 15:00 전까지만입니다.
           </p>
@@ -517,7 +521,7 @@ export default function KoUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>요금</span>
-          <h2 className={styles.sectionTitle}>우메다 스카이 빌딩 전망대 입장권 가격은 얼마인가요?</h2>
+          <h2 className={styles.sectionTitle}>우메다 스카이빌딩 입장료는 얼마인가요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             운영사가 안내하는 공식 현장 입장료는 <strong>성인 ¥2,000</strong>, <strong>4~12세 어린이 ¥500</strong>입니다.
             연령대별로 요금이 하나로 정해져 있으며 시간대별 할증도 없습니다. 달라지는 것은 패스 이용 시의 조건뿐이며, 패스
@@ -549,9 +553,9 @@ export default function KoUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>운영 시간</span>
-          <h2 className={styles.sectionTitle}>우메다 스카이 빌딩 운영 시간은 어떻게 되나요?</h2>
+          <h2 className={styles.sectionTitle}>우메다 공중정원 시간은 몇 시부터 몇 시까지인가요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            전망대는 <strong>9:30부터 22:30까지 운영하고 입장 마감은 22:00</strong>이며, 운영사 안내에는 정기 휴무일이
+            우메다 공중정원 전망대는 <strong>9:30부터 22:30까지 운영하고 입장 마감은 22:00</strong>이며, 운영사 안내에는 정기 휴무일이
             따로 명시되어 있지 않습니다. 관람 시간은 1~2시간 정도로 잡으세요.
           </p>
           <Table head={["", "시간"]} rows={hoursRows.map((r) => [r.what, r.when])} />

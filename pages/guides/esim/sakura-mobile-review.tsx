@@ -1430,7 +1430,7 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Japan SIM Card for Long Term Stay: 90+ Day Plans</p>
+                <p className={styles.relatedTitle}>Long Term SIM Japan 2026: Monthly Plans from ¥2,980</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

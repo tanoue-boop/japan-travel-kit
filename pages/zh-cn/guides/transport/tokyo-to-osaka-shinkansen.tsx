@@ -54,10 +54,16 @@ import ShinkansenWhereToBuy, { JbtButton } from "../../../../components/Shinkans
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen";
-const TITLE = "东京到大阪新干线 2026：票价、车程时间与购票方式";
-const H1 = "东京到大阪新干线 2026：票价、车程时间与购票方式";
+// jtk-20261219-C01 (19 Dec 2026): first title change — the landed question 东京到大阪新干线要多久 leads, with the time
+// and the fare. Re-read 19 Dec: JR Central traininfo (Tokyo departure list of Sat 19 Dec, every train to Shin-Osaka:
+// Nozomi 129 trains, 141–150 min, 147 min for 73 of them, first 06:00, last 21:24; Hikari 168–186; Kodama 222–234) and
+// the smartEX reserved / non-reserved PDFs (Nozomi ¥14,520, unreserved ¥13,870; station ¥14,720 = smartEX + ¥200, as on
+// the zh-tw edition).
+const TITLE = "东京到大阪新干线要多久？2小时27分・票价14,720日元";
+const H1 = "东京到大阪新干线要多久？2小时27分・票价14,720日元";
 const DESC =
-  "东京到大阪新干线希望号 2 小时 27 分，指定席 ¥14,720、自由席 ¥13,870，提前预订 ¥12,490 起。购票方式与 JR Pass 比较。";
+  "东京到大阪新干线要多久？希望号约 2 小时 27 分（最快 2 小时 21 分），指定席 14,720 日元，自由席 13,870 日元，附购票方式。";
+const C01_ISO = "2026-12-19";
 
 const OWN_ISO = "2026-11-30";
 const OWN = dateLabel(OWN_ISO, LOCALE);
@@ -242,7 +248,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "东京到大阪新干线要多久？",
-    a: `从东京站到新大阪，乘坐希望号通常需要 2 小时 27 分，最快为 2 小时 21 分，无需换乘。JR东海的时刻表数据显示，2026 年 11 月 30 日（星期一）共有 103 班希望号列车在该区间运行，首班车 06:00，末班车 21:24。光号需 2 小时 48 分至 3 小时 06 分，各站停靠的回声号需 3 小时 42 分至 3 小时 54 分。${OWN} 核对。`,
+    a: `从东京站到新大阪，乘坐希望号通常需要 2 小时 27 分，最快为 2 小时 21 分，无需换乘。JR东海的列车信息显示，2026 年 12 月 19 日（星期六）共有 129 班希望号列车在该区间运行，首班车 06:00，末班车 21:24。光号需 2 小时 48 分至 3 小时 06 分，各站停靠的回声号需 3 小时 42 分至 3 小时 54 分。${C01_ISO} 核对。`,
   },
   {
     q: "东京到大阪新干线需要提前订座吗？",
@@ -366,7 +372,7 @@ const tourPicks = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE["zh-cn"], { label: "东京到大阪新干线" }];
+const trail: Crumb[] = [...TRAIL_BASE["zh-cn"], { label: "东京到大阪新干线要多久" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -464,10 +470,10 @@ export default function ZhCnTokyoToOsakaShinkansenPage({ updated }: { updated: P
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-从<strong>东京前往大阪</strong>，乘坐新干线希望号从东京站到新大阪站需 <strong>2 小时 27 分</strong>，指定席单程{" "}
-            <strong>{WINDOW_NOZOMI}</strong>（在 JR 的 smartEX 购买 {SMART_NOZOMI}），最快的班次 2 小时 21 分。最便宜的官方车票是 smartEX
-            的 EX 早特 7：提前 7 天以上预订光号、回声号 <strong>{HAYATOKU7}</strong>（希望号可选 EX 早特 21，{HAYATOKU21}）。任何车次的自由席都是{" "}
-            {NON_RESERVED}。JR Pass 可以乘坐光号，但乘坐希望号要另购 {NOZOMI_TICKET} 的车票，所以只往返一次的话，分别购买去程和返程的单程票更便宜。
+            <strong>东京到大阪新干线要多久？</strong>希望号从东京站到新大阪站一般 <strong>2 小时 27 分</strong>，最快 2 小时 21 分，无需换乘；
+            指定席单程 <strong>{WINDOW_NOZOMI}</strong>（在 JR 的 smartEX 购买 {SMART_NOZOMI}），自由席 {NON_RESERVED}。2026 年 12 月 19 日（星期六）JR东海的东京站发车列表中，开往新大阪的希望号共
+            129 班，首班 06:00、末班 21:24（{C01_ISO} 在 JR东海列车信息与 smartEX 票价表核对）。最便宜的官方车票是 smartEX
+            的 EX 早特 7：提前 7 天以上预订光号、回声号 <strong>{HAYATOKU7}</strong>（希望号可选 EX 早特 21，{HAYATOKU21}）。JR Pass 可以乘坐光号，但乘坐希望号要另购 {NOZOMI_TICKET} 的车票，所以只往返一次的话，分别购买去程和返程的单程票更便宜。
           </p>
         </section>
 

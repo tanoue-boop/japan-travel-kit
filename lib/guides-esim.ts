@@ -144,7 +144,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/japan-wireless-review",
     badge: "Review",
-    title: "Japan Wireless Review 2026: Pocket WiFi Prices & Pickup",
+    title: "Japan Wireless Review 2026: Legit? Prices & JTK10 Code",
     desc: "Japan Wireless pocket WiFi for 5 to 14 days in yen, delivery included; no daily cap, up to 8 devices, airport or hotel pickup and post-box return, against Sakura Mobile and Klook WiFi.",
     group: "reviews",
     city: "other",
@@ -170,7 +170,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/japan-sim-card-long-term-stay",
     badge: "Guide",
-    title: "Japan SIM Card for Long Term Stay: 90+ Day Plans",
+    title: "Long Term SIM Japan 2026: Monthly Plans from ¥2,980",
     desc: "Every travel SIM and eSIM in Japan stops at 90 days and carries no phone number. Sakura Mobile's resident plans from ¥2,980 a month with a Japanese number, the residence-card rule, the one-month minimum and the 25th-of-the-month cancellation.",
     group: "reviews",
     city: "other",

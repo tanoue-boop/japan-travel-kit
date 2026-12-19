@@ -27,6 +27,11 @@ const simbyeDeal = (plan: EsimPlan | null) =>
 
 const price = (plan: EsimPlan | null) => (plan ? formatUsd(plan.priceUsd) : "—");
 const week = (id: EsimProviderId) => cheapestUnlimited(id, 7);
+/** "$9 for 5 GB over 7 days ($1.80 per GB)" — Airalo's fixed-data 7-day plan of exactly `gb`. */
+const airaloWeekGb = (gb: number) => {
+  const p = plansFor("airalo").find((x) => !x.unlimited && x.days === 7 && x.gb === gb);
+  return p ? `${formatUsd(p.priceUsd)} for ${gb} GB over 7 days (${formatUsd(p.priceUsd / gb)} per GB)` : `priced by data size for ${gb} GB`;
+};
 
 const S1 = cheapestPlan("simbye");
 const S5 = cheapestAtLeastGb("simbye", 5);
@@ -44,7 +49,7 @@ const holaflyMax = holaflyPlans[holaflyPlans.length - 1] ?? null;
 export const esimPageAnswers: Record<string, string> = {
   "/guides/esim": `Most trips need one data eSIM bought before you fly. ${simbyeDeal(S10)}.`,
   "/guides/esim/airalo-japan-review": `Airalo is worth paying for if you want its app and support: ${price(cheapestAtLeastGb("airalo", 5))} for 5 GB over 7 days. On price alone, ${simbyeDeal(S5)}.`,
-  "/guides/esim/airalo-vs-holafly-japan": `Airalo vs Holafly for Japan: Airalo is the better fit for most trips, at ${price(week("airalo"))} for a week of unlimited against ${price(week("holafly"))} on Holafly, plus fixed-data plans from ${price(cheapestPlan("airalo"))}. Holafly suits one phone that streams all day, with no published daily threshold but only 1 GB of hotspot data per day purchased. Neither is the cheapest: ${simbyeDeal(S_UNL)}, with 2 GB a day at full speed.`,
+  "/guides/esim/airalo-vs-holafly-japan": `Airalo vs Holafly for Japan: Airalo's Japan eSIM is ${airaloWeekGb(5)} and ${airaloWeekGb(10)}, or ${price(week("airalo"))} for 7 days unlimited, while Holafly's Japan eSIM is ${price(week("holafly"))} for 7 days unlimited with only 1 GB of hotspot data a day. Airalo is the better fit for most trips; Holafly suits one phone that streams all day. Cheaper than both: ${simbyeDeal(S_UNL)}, with 2 GB a day at full speed, and Klook's Japan eSIM is the other low-cost option below.`,
   "/guides/esim/best-pocket-wifi-japan": `Rent a router if several devices will share it; the rentals are compared below. For one phone an eSIM is simpler and cheaper: ${simbyeDeal(S10)}.`,
   "/guides/esim/does-esim-work-in-japan": `Yes. A travel eSIM works in Japan if your phone supports eSIM and is carrier-unlocked. Once that is checked, ${simbyeDeal(S10)}.`,
   "/guides/esim/esim-go-japan-review": `eSIM Go is a good budget eSIM at ${price(cheapestAtLeastGb("esimgo", 10))} for 10 GB, and it sells the largest allowances here. For that same 10 GB, ${simbyeDeal(S10)}.`,
@@ -63,7 +68,7 @@ export const esimPageAnswers: Record<string, string> = {
   "/guides/esim/japan-home-internet-for-foreigners": `Fibre can take weeks to install, so sort out mobile data for the wait. ${simbyeDeal(S20)}.`,
   "/guides/esim/japan-phone-number-for-foreigners": `A tourist in Japan can get a 070/080/090 number on Sakura Mobile's prepaid Voice + Data travel eSIM, ¥10,340 for 7 days (tax incl.), after a passport check in person at a Narita, Haneda, Kansai or Fukuoka airport counter or its Shinjuku office. A resident with a residence card showing their address signs a monthly Voice + Data plan instead, from ¥2,980 (¥3,278 tax incl.) plus a ¥5,500 activation fee (both checked 14 Nov 2026). Travel data eSIMs include no number; for data alone, ${simbyeDeal(S20)}.`,
   "/guides/esim/japan-sim-card-for-students": `An international student in Japan needs a residence card showing a registered address and an international credit or debit card, not a Japanese bank account, to get a monthly SIM. Sakura Mobile's resident plans cost from ¥2,480 a month for data only, or ¥2,980 (¥3,278 tax incl.) with a 070/080/090 number, plus a ¥5,500 activation fee that students cut by ¥1,100 (checked 14 Nov 2026). For data on arrival, before that plan starts, ${simbyeDeal(S20)}.`,
-  "/guides/esim/japan-sim-card-long-term-stay": `Stays over 90 days belong on a resident monthly plan, compared below. For data on arrival, before that plan starts, ${simbyeDeal(S20)}.`,
+  "/guides/esim/japan-sim-card-long-term-stay": `A long term SIM in Japan is a monthly plan: Sakura Mobile's Voice + Data SIM is ¥2,980 a month (¥3,278 with tax) with a Japanese number and a one-month minimum, and can be collected on a passport at its airport counters (sakuramobile.jp, 19 Dec 2026). For data on arrival, before that plan starts, ${simbyeDeal(S20)}.`,
   "/guides/esim/japan-sim-card-vs-esim-2026": `A Japan eSIM is the cheaper option, from ${siteCheapestFrom()} against ${priceFrom("sakura")} for the cheapest physical travel SIM compared here (prices checked ${pricesCheckedLabel()}). An eSIM installs from a QR code before you fly, while a SIM card is collected at an airport counter or delivered inside Japan. Data-only plans, eSIM or card, include no Japanese phone number; only a voice plan such as Sakura Mobile's Voice + Data adds one. ${simbyeDeal(S10)}.`,
   "/guides/esim/japan-sim-card-working-holiday": `Working holiday visitors should get a resident voice plan once they have an address, as below. For data on arrival, ${simbyeDeal(S20)}.`,
   // Dec 2 R06: the conclusion is per head for a week of unlimited data (the table below works it out).

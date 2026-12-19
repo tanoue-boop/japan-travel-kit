@@ -4,6 +4,14 @@ import ProductTicketGuide from "../../../components/ProductTicketGuide";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { shurijoCastleTicket, okinawaWorldTicket, dmmKariyushiAquariumTicket, ryukyuMuraTicket } from "../../../lib/klook-links-a35";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import {
+  klookEsim,
+  kokusaiStreetHotelsUrl,
+  nahaAirportLimousineBus,
+  shuriCastlePeaceWalkingTour,
+  type KlookSameDayCard,
+} from "../../../lib/klook-links";
 
 // Task jtk-20261210-A35 (day 14, run 28 Nov 2026). Every figure is from the park's own pages, read by node fetch on 28 Nov 2026:
 // oki-park.jp/shurijo/info/14 (new fees from 23 Nov 2026 with the start of public viewing inside the Seiden: individual
@@ -15,10 +23,49 @@ import { shurijoCastleTicket, okinawaWorldTicket, dmmKariyushiAquariumTicket, ry
 // without-Seiden tickets change or refund until the day) and /shurijo/info/15/ (paid area December-March 8:30-18:00,
 // last entry 17:30; April-November 8:30-19:00, last entry 18:30; park 8:00-18:30 / 8:00-19:30).
 // Whether the Klook voucher carries a Seiden slot is not known, so the page says so.
+// jtk-20261219-C01 (19 Dec 2026): re-read by node fetch on 19 Dec — info/14 (¥1,000 / ¥760 / ¥370, from 23 Nov), info/15/
+// (December–March 8:30–18:00, last entry 17:30) and ticket_guide/ (same-day with-Seiden tickets on the web up to 15 minutes
+// before a slot and at the Kofukumon ticket office if slots are left; without-Seiden tickets from one month ahead to the day,
+// web or window; busiest 8:30–11:00, quieter 12:00–14:00 and after 17:00; Nov 2026–Jan 2027 on sale, Feb 2027 from 1 Dec
+// 13:00). Title leads with the landed words ("shuri castle tickets", "shurijo castle park ticket", "entrance fee"); first
+// title change for this page.
 const ROUTE = "/guides/attractions/shuri-castle-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-19");
 const OFFICIAL = "https://oki-park.jp/shurijo/info/14";
 const HOURS = "https://oki-park.jp/shurijo/info/15/";
+const TICKET_GUIDE = "https://oki-park.jp/shurijo/ticket_guide/";
+
+// Same-day cards under the first answer: a 6.5% tour and hotel search, the 5% airport bus and the 20% eSIM. No prices.
+const SAME_DAY_CARDS: KlookSameDayCard[] = [
+  {
+    kind: "Tour",
+    label: shuriCastlePeaceWalkingTour.title,
+    why: "About 4 hours on foot with a local guide around Shurijo Castle and Tamaudun, both World Heritage sites — the listing says whether the castle admission is included.",
+    ctaLabel: "Check the Shuri walking tour →",
+    url: shuriCastlePeaceWalkingTour.url,
+  },
+  {
+    kind: "Hotel",
+    label: "Hotels on Kokusai Street, Naha",
+    why: "Kokusai Street sits on the Yui Rail line that also serves Shuri Station, the nearest station to the castle — an easy base for an 8:30 start.",
+    ctaLabel: "Check Kokusai Street hotels →",
+    url: kokusaiStreetHotelsUrl,
+  },
+  {
+    kind: "Airport bus",
+    label: nahaAirportLimousineBus.title,
+    why: "The airport coach to hotel zones from Naha out to the west-coast resorts, with the bus and time chosen at checkout.",
+    ctaLabel: "Check the Naha airport bus →",
+    url: nahaAirportLimousineBus.url,
+  },
+  {
+    kind: "eSIM",
+    label: "Klook Japan eSIM",
+    why: "Official Seiden tickets are QR codes bought on the web and shown at the Hoshinmon gate; same-day slots are sold online until 15 minutes before they start.",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+  },
+];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -29,25 +76,29 @@ export default function ShuriCastleTicketsPage({ updated }: { updated: PageUpdat
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Shuri Castle tickets"
-      title="Shuri Castle Tickets 2026: Price, Hours & Seiden Booking"
-      description="Shuri Castle 2026: the paid area is ¥1,000 for adults from 23 Nov 2026, when the rebuilt Seiden opened inside. Dated tickets; 8:30–18:00 in winter."
-      h1={<>Shuri Castle Tickets 2026: <br />Price, Hours &amp; Seiden Booking</>}
-      subtitle="The new prices since the rebuilt main hall opened, how the timed Seiden tickets work, and the winter hours."
+      crumb="Shuri Castle Tickets 2026"
+      title="Shuri Castle Tickets 2026: Shurijo Entrance Fee & Seiden"
+      description="Shuri Castle tickets: Shurijo Castle Park entrance fee is ¥1,000 for adults from 23 Nov 2026. Seiden entry needs a free dated booking; winter 8:30–18:00."
+      h1={<>Shuri Castle Tickets 2026: <br />Shurijo Entrance Fee &amp; Seiden</>}
+      subtitle="The Shurijo Castle Park entrance fee since the rebuilt main hall opened, how the timed Seiden reservation works, and the winter hours."
       badges={[`Checked ${CHECKED}`, "Adults ¥1,000", "Seiden open"]}
       updated={updated}
+      underMainCta={
+        <KlookSameDayCards heading="What else to book for a Shuri Castle day" cards={SAME_DAY_CARDS} />
+      }
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>The paid area of Shurijo Castle Park is ¥1,000 for adults</strong> from 23 November 2026, the day the
-            rebuilt Seiden (main hall) opened to visitors inside. High school students pay ¥760, elementary and junior high
-            school students ¥370, and children under 6 enter free. The price is the same with or without the Seiden.
+            <strong>The Shurijo Castle Park entrance fee is ¥1,000 for adults</strong> from 23 November 2026 (¥760 high
+            school, ¥370 elementary and junior high, free under 6), the same with or without the Seiden. To see inside the
+            rebuilt Seiden (main hall) you need a <strong>dated Seiden reservation</strong>, at no extra charge, released at
+            13:00 on the 1st of the month two months ahead. Without it you can still buy entry to the rest of the paid area
+            on the day at the Kofukumon ticket office.
           </p>
           <p className={styles.bodyText}>
-            To go inside the Seiden you need the dated <strong>admission with a Seiden reservation</strong>, which costs no
-            extra. From December to March the paid area is open <strong>8:30 a.m. to 6 p.m.</strong> (last entry 5:30 p.m.).
-            Klook sells a paid-area admission; check on Klook whether it includes a Seiden time slot. Shurijo Castle Park,
-            checked {CHECKED}.
+            From December to March the paid area is open <strong>8:30 a.m. to 6 p.m.</strong> (last entry 5:30 p.m.); same-day
+            Seiden slots, if any are left, are sold online up to 15 minutes before they start and at the window. Klook sells a
+            paid-area admission; check on Klook whether it includes a Seiden time slot. Shurijo Castle Park, checked {CHECKED}.
           </p>
         </>
       }
@@ -67,10 +118,11 @@ export default function ShuriCastleTicketsPage({ updated }: { updated: PageUpdat
       sections={[
         {
           label: "Price",
-          title: "How much is it?",
+          title: "How much is the Shuri Castle entrance fee?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              Until 21 November 2026 adult entry was ¥400; the new prices came with the opening of the Seiden. Group tickets
+              The Shurijo Castle Park entrance fee is ¥1,000 for adults, ¥760 for high school students and ¥370 for
+              elementary and junior high school students; the castle grounds outside the paid area are free. Until 21 November 2026 adult entry was ¥400; the new prices came with the opening of the Seiden. Group tickets
               (20 or more) are sold only at the window, and showing a Yui Rail one- or two-day pass at the ticket window gets
               the group price. A one-year pass is ¥2,000 for adults.
             </p>
@@ -93,9 +145,13 @@ export default function ShuriCastleTicketsPage({ updated }: { updated: PageUpdat
         },
         {
           label: "Hours and access",
-          title: "When is Shuri Castle open, and how do Seiden slots work?",
+          title: "Do you need a reservation for Shuri Castle?",
           body: (
             <p className={styles.bodyText}>
+              Only to go inside the Seiden: that needs the dated admission with a Seiden reservation, while entry to the rest of
+              the paid area can be bought on the day at the Kofukumon ticket office or online from one month ahead. The park
+              lists 8:30–11:00 as the busiest time and 12:00–14:00 and after 17:00 as quieter.{" "}
+              <a href={TICKET_GUIDE} target="_blank" rel="noopener" style={linkStyle}>Official ticket guide</a>, checked {CHECKED}.
               From December to March the paid area is open 8:30 a.m. to 6 p.m. (last entry 5:30 p.m.); from April to November
               8:30 a.m. to 7 p.m. (last entry 6:30 p.m.). The park around it opens from 8 a.m. Seiden tickets go on sale at 1
               p.m. on the first day of the month two months ahead: February 2027 from 1 December 2026. Allow 90 to 120 minutes
@@ -120,12 +176,12 @@ export default function ShuriCastleTicketsPage({ updated }: { updated: PageUpdat
       }
       faq={[
         {
-          q: "How much is Shuri Castle?",
-          a: `From 23 November 2026 the paid area is ¥1,000 for adults, ¥760 for high school students and ¥370 for elementary and junior high school students; under 6 is free. Checked ${CHECKED}.`,
+          q: "How much is the Shuri Castle entrance fee?",
+          a: `From 23 November 2026 the Shurijo Castle Park paid area is ¥1,000 for adults, ¥760 for high school students and ¥370 for elementary and junior high school students; under 6 is free. Checked ${CHECKED}.`,
         },
         {
-          q: "Can I go inside the new Seiden?",
-          a: "Yes, since 23 November 2026, with the dated admission that includes a Seiden reservation. There is no extra charge for the slot.",
+          q: "Do you need a reservation for Shuri Castle?",
+          a: "Only for the inside of the Seiden, which needs the dated admission with a Seiden reservation at no extra charge. Entry to the rest of the paid area can be bought on the day at the Kofukumon ticket office.",
         },
         {
           q: "When do Seiden tickets go on sale?",

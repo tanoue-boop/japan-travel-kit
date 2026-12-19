@@ -583,7 +583,7 @@ const copy: TravelCardCopy = {
     { href: "/guides/money/wise-card-japan", title: "일본에서 Wise 카드 2026: ATM 수수료와 무료 한도(영어)" },
     { href: "/guides/money/cash-vs-card-japan", title: "일본 현금 vs 카드 2026(영어)" },
     { href: "/guides/money/atms-in-japan", title: "일본 ATM: 해외 발급 카드와 수수료 2026(영어)" },
-    { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 2026: Suica, PASMO, ICOCA, TOICA 차이와 추천" },
+    { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 추천 2026: 스이카·파스모·이코카" },
     { href: "/guides/money", title: "일본 돈·결제 가이드 전체(영어)" },
     { href: "/guides/money/contactless-payment-japan", title: "일본의 비접촉식 결제: 지하철, JR, 매장(영어)" },
   ],

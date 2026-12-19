@@ -16,9 +16,17 @@ import { rusutsuLiftPassBusSapporo } from "../../../../lib/klook-links-a35";
 // 二世谷 as in /zh-tw/guides/attractions/niseko-ski-tours and gltjp.com/zh-hant "二世谷(新雪谷)",
 // 纜車票 as livejapan.com/zh-tw writes the four-area ticket ("全山共通纜車票"). Area names stay in
 // Latin as on the niseko-ski-tours edition.
+// Task jtk-20261219-C01 (19 Dec 2026): title led by 二世谷纜車票價格 (second title change); answer, the new
+// "Hirafu 和 Hanazono 纜車票怎麼買？" section and FAQ re-read that day on niseko.ne.jp/en/lift/ (All Mountain
+// peak 1 day 13,500 / 4-12 8,100 / 6 days 78,500; regular 12,600; early & spring 8,800; early season not
+// sold online) and hanazononiseko.com/en/winter/resort/lift-tickets (Hirafu+Hanazono, counter / online:
+// peak 1 day 12,500 / 11,800, 2 days 24,500 / 23,200, 6 days 72,500 / 68,800, night 6,900 / 6,200; regular
+// 1 day 11,600 / 11,000; online first purchase +500 yen per keycard; sold online or at the Hanazono 308
+// counter, 8:00 until 30 min before the gondola closes; multi-day consecutive only; ~60% of the terrain).
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/attractions/niseko-lift-ticket";
-const CHECKED = dateLabel("2026-12-11", LOCALE);
+const CHECKED = dateLabel("2026-12-19", LOCALE);
+const TITLE = "二世谷纜車票價格 2026-27：全山通用票 ¥13,500";
 const OFFICIAL = "https://www.niseko.ne.jp/en/lift/";
 const HANAZONO = "https://hanazononiseko.com/en/winter/resort/lift-tickets";
 const ANNUPURI = "https://annupuri.info/en/lift-tickets/";
@@ -48,17 +56,17 @@ export default function ZhTwNisekoLiftTicketPage({ updated }: { updated: PageUpd
       locale={LOCALE}
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="二世谷纜車票 2026-27"
-      title="二世谷纜車票 2026-27：全山通用票、單區票與夜間票"
-      description="二世谷纜車票 2026-27：全山通用票旺季一日 ¥13,500、六日 ¥78,500，Hirafu＋Hanazono ¥12,500，夜滑 ¥6,900。"
-      h1={<>二世谷纜車票 2026-27：<br />全山通用票、單區票與夜間票</>}
+      crumb={TITLE}
+      title={TITLE}
+      description="二世谷纜車票價格 2026-27：全山通用票旺季一日 ¥13,500；Hirafu＋Hanazono 櫃檯 ¥12,500、線上 ¥11,800，附購買方式。"
+      h1={<>二世谷纜車票價格 2026-27：<br />全山通用票 ¥13,500</>}
       subtitle="2026-27 雪季所有二世谷（新雪谷）纜車票價格：四區通用的 All Mountain Pass、Hirafu＋Hanazono 與 Annupuri 纜車票、夜間滑雪、季票，以及兩種新推出的快速通行票。"
       badges={[`${CHECKED} 查核`, "旺季一日票 ¥13,500", "四大雪場相連"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            Niseko United 全山通用 All Mountain Pass 一日票，售票櫃檯價格為<strong>旺季（2026 年 12 月 24 日至 2027 年 2 月 28 日）成人 ¥13,500</strong>、<strong>一般季 ¥12,600</strong>；All Mountain Pass 六日票旺季為 ¥78,500。單一雪場的 Grand Hirafu＋Hanazono 纜車票旺季一日 ¥12,500，夜滑專用票（16:00–19:00）為 ¥6,900。線上購買 All Mountain Pass，旺季一日票降為 ¥12,800。
+            2026-27 二世谷纜車票價格：Niseko United 全山通用 All Mountain Pass 成人一日票，售票櫃檯價格為<strong>旺季（2026 年 12 月 24 日至 2027 年 2 月 28 日）¥13,500</strong>、<strong>一般季 ¥12,600</strong>，旺季六日票 ¥78,500。只滑 Grand Hirafu 與 Hanazono 的 Hirafu＋Hanazono 纜車票旺季一日櫃檯 ¥12,500、官方線上商店 ¥11,800，夜滑專用票（16:00–19:00）櫃檯 ¥6,900。
           </p>
           <p className={styles.bodyText}>
             4～12 歲兒童的 All Mountain Pass 旺季一日票 ¥8,100，未滿 4 歲免費。雪季初期（2026 年 11 月 28 日至 12 月 11 日）纜車票只在雪場現場販售。Klook 販售 Hirafu 與 Hanazono 的纜車票套裝方案，包含雪具租借及飯店配送服務。資料來源為 Niseko United 與各雪場的官方網站，查核日：{CHECKED}。
@@ -107,6 +115,32 @@ export default function ZhTwNisekoLiftTicketPage({ updated }: { updated: PageUpd
             ),
           },
           afterTable: <WinterSkiSameDayCards page="nisekoLiftTable" />,
+        },
+        {
+          label: "Hirafu＋Hanazono",
+          title: "Hirafu 和 Hanazono 纜車票怎麼買？",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              Grand Hirafu 與 Hanazono 共用同一張纜車票，可在 Hanazono–Hirafu 官方線上商店或 Hanazono 308 售票櫃檯（8:00 起至吊廂停駛前 30 分鐘）購買；線上比櫃檯便宜約 5%，旺季成人一日 ¥11,800（櫃檯 ¥12,500）。線上首次購買每張 IC 卡另加 ¥500，多日票須連續使用。這張票約涵蓋二世谷 60% 的雪場範圍，不含 Niseko Village 與 Annupuri。{" "}
+              <a href={HANAZONO} target="_blank" rel="noopener" style={linkStyle}>Hanazono 官方纜車票頁面</a>。
+            </p>
+          ),
+          table: {
+            head: ["Hirafu＋Hanazono 成人", "櫃檯", "線上"],
+            rows: [
+              ["最便宜：線上購買旺季一日", "¥12,500", "¥11,800"],
+              ["旺季二日", "¥24,500", "¥23,200"],
+              ["旺季六日", "¥72,500", "¥68,800"],
+              ["一般季一日", "¥11,600", "¥11,000"],
+              ["夜滑票（16:00–19:00，旺季）", "¥6,900", "¥6,200"],
+            ],
+            note: (
+              <>
+                最後查核：2026-12-19。旺季為 2026 年 12 月 24 日至 2027 年 2 月 28 日，3 歲以下免費。資料來源：{ext(HANAZONO, "hanazononiseko.com/en/winter/resort/lift-tickets")}。
+              </>
+            ),
+          },
+          ctas: [{ href: TICKET_URL, label: "在 Klook 查看 Hirafu＋Hanazono 纜車票＋雪具租借 →" }],
         },
         {
           label: "雪季",
@@ -280,8 +314,12 @@ export default function ZhTwNisekoLiftTicketPage({ updated }: { updated: PageUpd
       }
       faq={[
         {
-          q: "2026-27 二世谷纜車票多少錢？",
-          a: `Niseko United 全山通用 All Mountain Pass 成人一日票，櫃檯價格旺季（2026 年 12 月 24 日至 2027 年 2 月 28 日）¥13,500、一般季 ¥12,600、雪季初期與春季 ¥8,800；旺季六日票 ¥78,500。線上購買約便宜 5%。查核日：${CHECKED}。`,
+          q: "2026-27 二世谷纜車票價格是多少？",
+          a: `Niseko United 全山通用 All Mountain Pass 成人一日票，櫃檯價格旺季（2026 年 12 月 24 日至 2027 年 2 月 28 日）¥13,500、一般季 ¥12,600、雪季初期與春季 ¥8,800；旺季六日票 ¥78,500。Hirafu＋Hanazono 纜車票旺季一日櫃檯 ¥12,500。查核日：${CHECKED}。`,
+        },
+        {
+          q: "Hirafu 和 Hanazono 纜車票怎麼買？",
+          a: "在 Hanazono–Hirafu 官方線上商店或 Hanazono 308 售票櫃檯購買；旺季成人一日線上 ¥11,800、櫃檯 ¥12,500，線上首次購買每張 IC 卡加 ¥500，多日票須連續使用。",
         },
         {
           q: "二世谷 All Mountain Pass 值得買嗎？",
@@ -290,10 +328,6 @@ export default function ZhTwNisekoLiftTicketPage({ updated }: { updated: PageUpd
         {
           q: "二世谷纜車票在哪裡買最便宜？",
           a: "Niseko United 官方線上商店，比櫃檯便宜約 5%（All Mountain 旺季一日 ¥12,800），首次購買加收 ¥500 IC 卡費用。雪季初期纜車票只在櫃檯販售；持 Mountain Collective 通行證者可免費滑兩天 All Mountain。",
-        },
-        {
-          q: "二世谷有快速通行票嗎？",
-          a: "有。HIRAFU FAST PASS 最多 4 人 ¥300,000，2026 年 12 月 18 日至 2027 年 3 月 22 日每天限 10 組；Hanazono Black Pass 旺季成人 ¥150,000，每天前 20 張。兩者都附 All Mountain Pass 一日票。",
         },
         {
           q: "二世谷可以夜間滑雪嗎？",

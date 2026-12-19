@@ -16,8 +16,11 @@ import {
   jwPocketWifiUrl,
   jwPrice,
   JW_ESIM_CHECKED,
+  JW_ESIM_PLANS_URL,
   jwEsim5g,
 } from "../../../lib/japan-wireless";
+import { PARTNERS } from "../../../lib/partners";
+import JwCouponNote from "../../../components/JwCouponNote";
 
 /**
  * A46 (9 Dec 2026): "japan wireless review", "japan wireless pocket wifi". Japan Wireless is the
@@ -31,13 +34,23 @@ import {
  * are per locale and drift; Klook product pages answer automated reads with HTTP 403).
  */
 const ROUTE = "/guides/esim/japan-wireless-review";
-const TITLE = "Japan Wireless Review 2026: Pocket WiFi Prices & Pickup";
+// jtk-20261219-C01: first title change — "is japan wireless legit" and the JTK10 reader code up front.
+// Totals and the JTK10 discount re-read on /api/booking-info (airport pickup, 1 router) on 19 Dec 2026:
+// 7 days ¥9,960 → ¥9,014 with JTK10, 14 days ¥13,623 → ¥12,311 (10% off the rental, not the ¥500 fee).
+const TITLE = "Japan Wireless Review 2026: Legit? Prices & JTK10 Code";
 const DESCRIPTION =
-  "Japan Wireless pocket WiFi review: ¥9,960 for 7 days incl. delivery, no daily data cap, 8 devices, airport or hotel pickup and post-box return.";
+  "Japan Wireless review: a legit Tokyo pocket WiFi rental, ¥9,960 for 7 days or ¥9,014 with code JTK10, no daily cap, airport pickup and post-box return.";
+const CHECKED_TODAY = "2026-12-19";
 
 const yen = (n: number) => `¥${n.toLocaleString("en-US")}`;
 const W7 = jwPrice(7);
 const W14 = jwPrice(14);
+const COUPON = PARTNERS.japanwireless.coupon;
+const COUPON_PCT = PARTNERS.japanwireless.couponPercent;
+/** The booking-info total with the reader code: the % comes off the rental, not the delivery fee. */
+const withCoupon = (total: number) => Math.round((total - JW_DELIVERY_FEE) * (1 - COUPON_PCT / 100)) + JW_DELIVERY_FEE;
+const W7C = withCoupon(W7);
+const W14C = withCoupon(W14);
 const JW_URL = jwPocketWifiUrl("en");
 const JW_ORDER = jwOrderUrl("en");
 
@@ -60,11 +73,15 @@ const JW_SRC = {
 const faq: FaqItem[] = [
   {
     q: "Is Japan Wireless legit?",
-    a: "Yes. Japan Wireless is a Tokyo-based rental service run since 2012 by Inbound Platform Corp., a company listed on the Tokyo Stock Exchange (code 5587), as its own site states. Orders are collected at airport counters (Narita, Haneda, Kansai, New Chitose, Fukuoka) or delivered to a hotel, and returned in a prepaid envelope through any Japanese post box.",
+    a: "Yes. Japan Wireless is a Tokyo-based rental service run since 2012 by Inbound Platform Corp., a company listed on the Tokyo Stock Exchange (code 5587), as its own site states. Orders are collected at counters at six airports (Narita, Haneda, Kansai, Chubu Centrair, Fukuoka, New Chitose) or delivered to a hotel, and returned in a prepaid envelope through any Japanese post box by noon the day after the rental ends.",
   },
   {
     q: "How much is Japan Wireless pocket WiFi?",
-    a: `For one router with airport pickup, tax and the ¥${JW_DELIVERY_FEE} delivery fee included: ${JW_PRICES.map((p) => `${p.days} days ${yen(p.yen)}`).join(", ")} (its order page, checked ${JW_CHECKED}). The price is per router, so four people sharing a week pay ${yen(Math.round(W7 / 4))} each. Rentals of three months or more are on a separate Long Term plan, from US$1.42 a day.`,
+    a: `For one router with airport pickup, tax and the ¥${JW_DELIVERY_FEE} delivery fee included: ${JW_PRICES.map((p) => `${p.days} days ${yen(p.yen)}`).join(", ")} (its order page, checked ${CHECKED_TODAY}). The price is per router, so four people sharing a week pay ${yen(Math.round(W7 / 4))} each. Rentals of three months or more are on a separate Long Term plan, from US$1.41 a day.`,
+  },
+  {
+    q: "Is there a Japan Wireless coupon code?",
+    a: `Yes: reader code ${COUPON} takes ${COUPON_PCT}% off the rental on Japan Wireless pocket WiFi and its eSIM. Entered on the order page, it brings 7 days with airport pickup from ${yen(W7)} to ${yen(W7C)} and 14 days from ${yen(W14)} to ${yen(W14C)}; the ¥${JW_DELIVERY_FEE} delivery fee is not discounted (order page, checked ${CHECKED_TODAY}).`,
   },
   {
     q: "Is Japan Wireless pocket WiFi really unlimited?",
@@ -73,14 +90,6 @@ const faq: FaqItem[] = [
   {
     q: "How do I return Japan Wireless pocket WiFi?",
     a: "Put the router back in the prepaid return envelope and drop it in any post box or post office in Japan by noon the day after the rental ends; a late return is charged. At the airport, post it before you pass through security.",
-  },
-  {
-    q: "How many devices can connect to Japan Wireless pocket WiFi?",
-    a: `Up to ${JW_MAX_DEVICES} at once (phones, laptops, tablets). The battery lasts around 8–10 hours, and a power bank is included free.`,
-  },
-  {
-    q: "Can Japan Wireless deliver to my hotel?",
-    a: "Yes, usually the day before check-in. Use the name exactly as on the hotel booking. Ordered by 10:00, same-day delivery is possible to hotels in Tokyo and the surrounding prefectures; other areas take at least a day, and Kyushu, Okinawa and Hokkaido 2–3 days. It does not deliver to Airbnb.",
   },
 ];
 
@@ -102,7 +111,7 @@ export default function JapanWirelessReviewPage({ updated }: { updated: PageUpda
       title={TITLE}
       description={DESCRIPTION}
       crumb="Japan Wireless Review"
-      eyebrow={`Prices read ${JW_CHECKED}`}
+      eyebrow={`Prices read ${CHECKED_TODAY}`}
       subtitle="What Japan Wireless pocket WiFi costs for 5 to 14 days, how unlimited its data is, where you collect it and how it goes back — and how it compares with Sakura Mobile and the Klook rentals."
       badges={[`7 days ${yen(W7)} incl. delivery`, `Up to ${JW_MAX_DEVICES} devices`, "No daily data cap"]}
       faq={faq}
@@ -123,15 +132,23 @@ export default function JapanWirelessReviewPage({ updated }: { updated: PageUpda
         <div className={styles.verdictBody}>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             <strong>
-              Japan Wireless is the pocket WiFi to rent when a family or group shares one router and uses a lot of
-              data: it states no daily cap and no fair-usage policy, connects up to {JW_MAX_DEVICES} devices, and
-              costs {yen(W7)} for 7 days including delivery.
+              Yes, Japan Wireless is legit: a Tokyo pocket WiFi rental run by Inbound Platform Corp. (Tokyo Stock
+              Exchange, code 5587), at {yen(W7)} for 7 days with airport pickup, or {yen(W7C)} with reader code{" "}
+              {COUPON} ({COUPON_PCT}% off the rental), tax and the ¥{JW_DELIVERY_FEE} delivery fee included.
             </strong>{" "}
-            You collect it at Narita, Haneda or Kansai (or have it sent to your hotel) and post it back in the prepaid
-            envelope. Sakura Mobile is cheaper for a week ({yen(SAKURA_7)}) and connects more devices, but guarantees
-            full speed only for the first 10GB a day. Prices checked on each company&apos;s own site.
+            You collect it at a counter at one of six airports — Narita, Haneda, Kansai, Chubu Centrair, Fukuoka or New
+            Chitose — or have it delivered to your hotel, and return it in the prepaid envelope through any post box in
+            Japan by noon the day after the rental ends. It states no daily cap and no fair-usage policy and connects up
+            to {JW_MAX_DEVICES} devices; Sakura Mobile is cheaper for a week ({yen(SAKURA_7)}) but guarantees full speed
+            only for the first 10GB a day. Japan Wireless figures read on japan-wireless.com on {CHECKED_TODAY}.
           </p>
           <JapanWirelessPick placement="jw-review-answer" />
+          <div className={styles.pickCtaRow} style={{ marginTop: "-0.75rem" }} data-placement="jw-review-answer-esim">
+            <a href={JW_ESIM_PLANS_URL} target="_blank" rel={JW_REL} className={styles.pickCta}>
+              Japan Wireless eSIM: 5G unlimited, US${jwEsim5g(7)?.usd.toFixed(2)} for 7 days →
+            </a>
+            <JwCouponNote product="esim" inline />
+          </div>
         </div>
       </div>
 
@@ -143,10 +160,11 @@ export default function JapanWirelessReviewPage({ updated }: { updated: PageUpda
           included. The price does not change with the number of people, so the per-person cost falls as the group grows.
         </p>
         <SilkTable
-          head={["Rental", "Total (1 router)", "Per day", "Per person, 2 sharing", "Per person, 4 sharing", ""]}
+          head={["Rental", "Total (1 router)", `With ${COUPON}`, "Per day", "Per person, 2 sharing", "Per person, 4 sharing", ""]}
           rows={JW_PRICES.map((p) => [
             `${p.days} days`,
             <strong key="t">{yen(p.yen)}</strong>,
+            yen(withCoupon(p.yen)),
             yen(Math.round(p.yen / p.days)),
             yen(Math.round(p.yen / 2)),
             yen(Math.round(p.yen / 4)),
@@ -154,10 +172,11 @@ export default function JapanWirelessReviewPage({ updated }: { updated: PageUpda
           ])}
           note={
             <>
-              Last checked: {JW_CHECKED}. Totals are what Japan Wireless&apos;s own order page quotes for one router with
+              Last checked: {CHECKED_TODAY}. Totals are what Japan Wireless&apos;s own order page quotes for one router with
               airport pickup, tax and the ¥{JW_DELIVERY_FEE} delivery fee included, without the optional device
-              protection. Per-day and per-person figures are those totals divided. Rentals of three months or more are on
-              its Long Term plan, from US$1.42 a day (
+              protection; the {COUPON} column is the same quote with the code entered ({COUPON_PCT}% off the rental, 5 and
+              10 days worked out the same way). Per-day and per-person figures are those totals divided. Rentals of three
+              months or more are on its Long Term plan, from US$1.41 a day (
               <a href={JW_SRC.wifi} className={tools.inlineLink} target="_blank" rel="noopener noreferrer nofollow">japan-wireless.com/en/pocket-wifi</a>).
             </>
           }

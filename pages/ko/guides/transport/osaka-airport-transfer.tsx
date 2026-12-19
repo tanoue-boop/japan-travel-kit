@@ -895,7 +895,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "오사카, 교토 3일 일정(영어)" },
             { href: "/guides/transport/tokyo-airport-transfer", title: "도쿄 공항 교통 가이드(2026): 나리타, 하네다에서 시내까지(영어)" },
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 살 만할까(영어)" },
-            { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 2026: Suica, PASMO, ICOCA, TOICA 차이와 추천" },
+            { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 추천 2026: 스이카·파스모·이코카" },
             { href: "/ko", title: "한국어 가이드 전체 보기 →" },
           ]}
         />

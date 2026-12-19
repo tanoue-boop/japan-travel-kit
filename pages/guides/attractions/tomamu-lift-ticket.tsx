@@ -23,9 +23,15 @@ import { tripcomHotelListUrl } from "../../../lib/tripcom-links";
 //   JR East Train Reservation, at a staffed station or the machine in The Tower); free pick-up bus from Tomamu
 //   Station: about 5 min to The Tower, about 10 min to RISONARE. Tomamu has limited expresses only.
 // jrhokkaido.co.jp/global/english/ticket/regular/: Sapporo-Tomamu, Ltd. Exp. Tokachi / Ozora, 5,880 yen.
+// Task jtk-20261219-C01 (19 Dec 2026): snowtomamu.jp/winter/en/ski/ticket/ rendered with Playwright that day;
+//   every lift price above unchanged (online 1 day 9,200 / 7,200; counter 9,500 / 7,500 / 9,000; hotel guest
+//   9,000 / 7,000 / 8,500). Online tickets are sold on asoview (asoview.com/channel/tickets/vaERmpDu22/).
+//   Counters: The Tower Adventure Base 3F (12/1-12/25 8:30-16:00, 12/26-3/31 8:30-18:00, 4/1-4/5
+//   8:30-15:30) and the Resort Center (12/1-4/5 8:30-16:00).
 const ROUTE = "/guides/attractions/tomamu-lift-ticket";
-const CHECKED = checkedLabel("2026-12-08");
-const OFFICIAL = "https://www.snowtomamu.jp/winter/ski/ticket/";
+const CHECKED = checkedLabel("2026-12-19");
+const TITLE = "Tomamu Lift Ticket Price 2026-27: ¥9,500 / ¥9,200 Online";
+const OFFICIAL = "https://www.snowtomamu.jp/winter/en/ski/ticket/";
 const ACCESS = "https://www.snowtomamu.jp/winter/access/";
 const JR = "https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html";
 const TRIPCOM = tripcomHotelListUrl("shimukappu", "tomamu-lift-ticket");
@@ -40,24 +46,25 @@ export default function TomamuLiftTicketPage({ updated }: { updated: PageUpdated
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Tomamu lift ticket"
-      title="Tomamu Lift Ticket Price 2026-27: Window vs Online"
-      description="Tomamu lift ticket 2026-27: ¥9,500 a day at the window or ¥9,200 online for adults, ¥5,000 early and spring, under-7s free. Train from Sapporo ¥5,880."
-      h1={<>Tomamu Lift Ticket Price 2026-27: <br />Window vs Online</>}
-      subtitle="What a day at Hoshino Resorts Tomamu costs in 2026-27, the web and hotel-guest prices, and how to get there by train or bus."
-      badges={[`Checked ${CHECKED}`, "¥9,200 online", "Under 7 free"]}
+      crumb={TITLE}
+      title={TITLE}
+      description="Tomamu lift ticket price 2026-27: ¥9,500 a day at the window or ¥9,200 online for adults, ¥9,000 for hotel guests, ¥5,000 early and spring, under-7s free."
+      h1={<>Tomamu Lift Ticket Price 2026-27: <br />¥9,500 / ¥9,200 Online</>}
+      subtitle="What a day at Hoshino Resorts Tomamu costs in 2026-27, the web and hotel-guest prices, where to buy, and how to get there by train or bus."
+      badges={[`Checked ${CHECKED}`, "¥9,500 window", "¥9,200 online", "Under 7 free"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            A <strong>Tomamu one-day ticket is ¥9,500 for adults at the window</strong> and ¥9,200 online. Children
-            aged 7-11 pay ¥7,500 at the window (¥7,200 online), seniors 60+ pay ¥9,000, and children 6 and under ski
-            free. Guests at The Tower or RISONARE Tomamu get ¥500 off at the window.
+            A <strong>Tomamu one-day lift ticket is ¥9,500 for adults at the window and ¥9,200 online</strong> in
+            2026-27. Children aged 7-11 pay ¥7,500 at the window (¥7,200 online), seniors 60+ pay ¥9,000, and children 6
+            and under ski free. Guests at Tomamu The Tower or RISONARE Tomamu pay ¥9,000 at the window, ¥500 off.
           </p>
           <p className={styles.bodyText}>
             The early-season (1-20 December 2026) and spring (29 March-5 April 2027) day tickets are ¥5,000 for adults.
-            Online tickets cannot be refunded or changed. Klook sells a Sapporo ski bus with the lift ticket included.
-            Hoshino Resorts Tomamu, checked {CHECKED}.
+            Online tickets are sold on asoview and cannot be refunded or changed; the window is on the 3rd floor of The
+            Tower&apos;s Adventure Base. Klook sells a Sapporo ski bus with the lift ticket included. Hoshino Resorts
+            Tomamu, checked {CHECKED}.
           </p>
         </>
       }
@@ -88,8 +95,8 @@ export default function TomamuLiftTicketPage({ updated }: { updated: PageUpdated
           table: {
             head: ["Ticket", "Adult", "Child (7-11)", "Senior 60+"],
             rows: [
+              ["Cheapest without a resort stay: 1 day, web", "¥9,200", "¥7,200", "—"],
               ["1 day, window", "¥9,500", "¥7,500", "¥9,000"],
-              ["1 day, web", "¥9,200", "¥7,200", "—"],
               ["1 day, hotel guest (window)", "¥9,000", "¥7,000", "¥8,500"],
               ["4 hours, window (21 Dec-28 Mar)", "¥7,500", "¥5,700", "¥7,000"],
               ["After 15:00 (26 Dec-28 Mar)", "¥5,500", "¥4,000", "¥5,000"],
@@ -97,8 +104,8 @@ export default function TomamuLiftTicketPage({ updated }: { updated: PageUpdated
             ],
             note: (
               <>
-                Official prices, checked {CHECKED}. Web adult is 12 and over.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.{" "}
+                Last checked: 2026-12-19. Web adult is 12 and over.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source (snowtomamu.jp)</a>.{" "}
                 Klook sells the bus and lift package at its own price.
               </>
             ),
@@ -137,7 +144,7 @@ export default function TomamuLiftTicketPage({ updated }: { updated: PageUpdated
             ],
             note: (
               <>
-                Checked {CHECKED}.{" "}
+                Checked 8 December 2026.{" "}
                 <a href={JR} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>JR Hokkaido fares</a>{" · "}
                 <a href={ACCESS} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Tomamu access</a>.
               </>
@@ -184,12 +191,12 @@ export default function TomamuLiftTicketPage({ updated }: { updated: PageUpdated
       }
       faq={[
         {
-          q: "How much is a Tomamu lift ticket?",
-          a: `A one-day adult ticket is ¥9,500 at the window and ¥9,200 online in 2026-27. Children aged 7-11 pay ¥7,500 at the window. Checked ${CHECKED}.`,
+          q: "How much is a Tomamu lift ticket in 2026-27?",
+          a: `A one-day adult ticket is ¥9,500 at the window and ¥9,200 online; children aged 7-11 pay ¥7,500 at the window (¥7,200 online) and seniors 60+ ¥9,000. Checked ${CHECKED}.`,
         },
         {
           q: "Is it cheaper to buy Tomamu lift tickets online?",
-          a: "Yes, by ¥300 a day for adults (¥9,200 against ¥9,500). Online tickets cannot be refunded or changed, and Tomamu says the web price does not change, so it suggests buying on the day.",
+          a: "Yes, by ¥300 a day for adults (¥9,200 against ¥9,500), on Tomamu's asoview shop. Online tickets cannot be refunded or changed, and Tomamu says the web price does not change, so it suggests buying on the day.",
         },
         {
           q: "Do children ski free at Tomamu?",

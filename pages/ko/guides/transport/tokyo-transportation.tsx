@@ -400,7 +400,7 @@ const copy: TokyoTransportationCopy = {
     { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24/48/72시간 가격 ¥1,000~" },
     { href: "/ko/guides/attractions/tokyo-skytree-tickets", title: "도쿄 스카이트리 티켓(2026): 요금과 플로어 350·450 선택" },
     { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "도쿄 출발 하코네 당일치기(2026): 시간별 일정, 비용, 투어(영어)" },
-    { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 2026: Suica, PASMO, ICOCA, TOICA 차이와 추천" },
+    { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 추천 2026: 스이카·파스모·이코카" },
     { href: "/guides/transport/tokyo-airport-transfer", title: "도쿄 공항 이동 가이드(2026): 나리타·하네다에서 시내까지(영어)" },
     { href: "/guides/money/japan-travel-budget", title: "일본 여행 예산 2026: 도쿄 여행 경비와 물가(영어)" },
     { href: "/ko", title: "한국어 가이드 전체 보기 →" },

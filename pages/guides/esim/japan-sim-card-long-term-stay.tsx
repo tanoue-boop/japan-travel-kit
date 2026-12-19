@@ -8,7 +8,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { klookEsim, longStaySimPrep } from "../../../lib/klook-links";
 import { pocketWifi, ratesCheckedAt, specsCheckedAt } from "../../../lib/pocket-wifi";
-import { priceFrom, pricesCheckedLabel, siteCheapestFrom } from "../../../lib/esim-prices";
+import { pricesCheckedLabel, siteCheapestFrom } from "../../../lib/esim-prices";
 import { esimSpec, SPECS_CHECKED_AT } from "../../../lib/esim-specs";
 import { EsimCtaTop } from "../../../components/EsimCta";
 import { JW_REL, jwPocketWifiUrl, jwPrice } from "../../../lib/japan-wireless";
@@ -69,6 +69,8 @@ const yen = (n: number) => `¥${n.toLocaleString("en-US")}`;
 
 /** The date every Sakura Mobile figure and rule on this page was read. */
 const SAKURA_CHECKED = "28 Oct 2026";
+/** sakuramobile.jp/monthly/ and /monthly/voice/ re-read for prices and passport pickup (jtk-20261219-C01). */
+const MONTHLY_CHECKED = "19 Dec 2026";
 
 /** Sakura Mobile's own affiliate link — the same one the review page uses. */
 const SAKURA_AFFILIATE = "https://p.sakuramobile.jp/idevaffiliate.php?id=486";
@@ -84,7 +86,6 @@ const HOME_MONTH_TAX = "¥7,678";
 const WIFI_MONTH = "¥4,980";
 
 const AIRPORT_WIFI = pocketWifi("ninja-wifi");
-const SAKURA_ESIM_FROM = priceFrom("sakura");
 const CHEAPEST_ESIM_FROM = siteCheapestFrom();
 const PRICES_CHECKED = pricesCheckedLabel();
 
@@ -99,7 +100,7 @@ const compareRows = [
     price: `From ${VOICE_MONTH}/month (${VOICE_MONTH_TAX} tax incl.)`,
     number: "Yes — a Japanese 070, 080 or 090 number",
     term: "One month minimum, then rolling",
-    needs: "Residence Card, Japanese driver's licence or My Number Card, registered to your current address — or a passport if you collect in person",
+    needs: "Residence Card, Japanese driver's licence or My Number Card registered to your address for online sign-up — or a passport if you collect in person at an airport counter or the Shinjuku office",
     exit: "Submit the termination form by the 25th to end that month",
   },
   {
@@ -123,7 +124,7 @@ const compareRows = [
     price: `From ${WIFI_MONTH}/month (¥5,478 tax incl.)`,
     number: "No",
     term: "Monthly",
-    needs: "A Japanese address for delivery",
+    needs: "A passport at an airport counter, or a Japanese address for delivery",
     exit: "Monthly, same termination process",
   },
   {
@@ -154,7 +155,7 @@ const compareRows = [
   // (Long Term plan "3 months and over" from US$1.42/day; Short Term up to 30 days; totals in lib/japan-wireless.ts).
   {
     product: "Japan Wireless Pocket WiFi (short or long term)",
-    price: `Long Term (3 months and over) from US$1.42/day; Short Term ${yen(jwPrice(7))} for 7 days incl. delivery`,
+    price: `Long Term (3 months and over) from US$1.41/day (japan-wireless.com/en/pocket-wifi, 19 Dec 2026); Short Term ${yen(jwPrice(7))} for 7 days incl. delivery`,
     number: "No",
     term: "Short Term up to 30 days, or Long Term for 3 months and over",
     needs: "Airport counter pickup, or delivery to a hotel, post office or home in Japan",
@@ -202,14 +203,14 @@ const documentRows = [
     catch: "Whichever you use must be registered with your current address. A card still showing the address you left is the most common reason an application stalls.",
   },
   {
-    route: "Collecting in person at an airport or office",
+    route: "Collecting in person at an airport counter or the Shinjuku office",
     documents: "A passport",
-    catch: "This is the route that works on the day you land, before any card exists — but it is the travel product, not the resident plan.",
+    catch: "Sakura Mobile's monthly Voice + Data page says to verify with a passport if you have no document with a registered Japanese address, and to collect at its airport counters or Shinjuku office (read 19 Dec 2026). This is the route that works on the day you land, before any card exists.",
   },
   {
     route: "No residence card at all",
     documents: "Passport only",
-    catch: "You are limited to travel products: a travel SIM, a travel eSIM or a pocket WiFi rental. None of them is a resident plan and all of them stop at 90 days.",
+    catch: "Collect the monthly SIM in person as above, or rent the monthly Pocket WiFi (passport at the airport counter) or a Japan Wireless long-term pocket WiFi. Online sign-up with delivery or an eSIM QR is the part that waits for a registered address.",
   },
 ];
 
@@ -242,50 +243,32 @@ const steps = [
 
 const faqItems = [
   {
-    q: "What is the best SIM card for a long stay in Japan?",
+    q: "What is the best long term SIM in Japan?",
     a: `A resident monthly plan rather than a tourist SIM, and of the English-language options the one we link is Sakura Mobile: its Voice + Data resident SIM or eSIM is published from ${VOICE_MONTH}/month (${VOICE_MONTH_TAX} tax included) with a Japanese 070, 080 or 090 number, data tiers from 5 GB to 100 GB, and a minimum use of just one month. The data-only version is from ${DATA_MONTH}/month (${DATA_MONTH_TAX} tax included). The reason it is not simply "buy the cheapest eSIM" is that every travel product in Japan — including Sakura Mobile's own — is sold up to 90 days and, on the plans compared here, carries no phone number. For three months or more you are not buying data, you are buying a line that institutions can call. Prices and rules read off sakuramobile.jp on ${SAKURA_CHECKED}.`,
   },
   {
-    q: "Can foreigners get a phone number in Japan?",
-    a: `Yes, and it is more straightforward than its reputation — but it needs a resident plan rather than a travel one. Sakura Mobile's resident Voice + Data product issues a Japanese 070, 080 or 090 number on the docomo network, and its own page states no Japanese bank account is needed, with an international credit or debit card accepted. What you do need is one of a Residence Card (Zairyu Card), a Japanese driver's licence or a My Number Card, registered to your current address. The historical obstacle with the big carriers was a requirement for a visa with a long time left to run; a one-month minimum sidesteps it. Read on ${SAKURA_CHECKED}.`,
+    q: "How much is a long term SIM in Japan per month?",
+    a: `Sakura Mobile's monthly Voice + Data SIM or eSIM is from ${VOICE_MONTH}/month (${VOICE_MONTH_TAX} tax included) with a Japanese number, Data Only from ${DATA_MONTH}/month (${DATA_MONTH_TAX}), the monthly Pocket WiFi from ${WIFI_MONTH}/month (¥5,478) and Home Internet from ${HOME_MONTH}/month (${HOME_MONTH_TAX}), on sakuramobile.jp/monthly/ read ${MONTHLY_CHECKED}. Each is a "from" price that rises with the data tier, with a one-month minimum.`,
   },
   {
     q: "Do I need a residence card to get a SIM in Japan?",
-    a: `For a resident monthly plan, effectively yes — for a travel plan, no. Sakura Mobile lists the accepted documents for its resident plan as a Residence Card (Zairyu Card), a Japanese driver's licence or a My Number Card, each of which "must be registered with your current address"; a passport is accepted where you collect the SIM in person at an airport or office. So the sequence matters more than the paperwork: a mid- or long-term status usually gets the card at the airport, but the address is registered at the ward office after you find somewhere to live, and until the card shows it, the resident application is the one thing you cannot finish. Plan to bridge that with a travel eSIM. Read on ${SAKURA_CHECKED}.`,
+    a: `Not if you collect it in person. Sakura Mobile's monthly Voice + Data page says to verify with your passport if you have no document with a registered Japanese address, and to pick the SIM up at its airport counters or Shinjuku office; its monthly Pocket WiFi is also handed over on a passport at an airport counter. Online sign-up with delivery or an eSIM QR needs a Residence Card (Zairyu Card), a Japanese driver's licence or a My Number Card registered to your current address. Read on ${MONTHLY_CHECKED}.`,
   },
   {
     q: "Is a tourist eSIM enough for 3 months?",
     a: `For data alone, just about — and for a life in Japan, no. The ceiling is the first problem: Sakura Mobile sells its travel products as "Up to 90 Days", which is the same 90-day line the immigration categories use, so a stay of "three months or more" runs out of travel product at exactly the point it becomes a long stay. The second is the number. Every tourist eSIM compared here is data only — Sakura Mobile's own position is that a Japanese number comes only on its separate Voice + Data product — which rules out most of what a resident has to do: a bank, a lease, a delivery slot, a clinic, a two-factor code from a Japanese service. The third is cost. On a strict data basis a tourist eSIM can be cheaper for a single month, but renewing one three times is not cheaper than ${DATA_MONTH}/month with no cap on how long you keep it. Use the eSIM for the first fortnight; move to a resident plan for the rest. eSIM prices checked ${PRICES_CHECKED}; phone-number clauses ${SPECS_CHECKED_AT}.`,
   },
   {
-    q: "What is the minimum contract for a Japanese SIM?",
-    a: `On Sakura Mobile's resident plans, one month. Its own guide to the Voice + Data plan says "The minimum use is just one month", after which the contract rolls monthly and renews automatically until a termination form is received. That is the specification to compare any alternative against, because it is the clause that historically made Japanese mobile plans unusable for a six-month placement — a two-year tie-in with a cancellation fee attached to it. Home Internet is published separately as "No Annual Contract". Read on ${SAKURA_CHECKED}.`,
-  },
-  {
     q: "How do I cancel a Japanese SIM when I leave?",
     a: `By submitting the termination form, and the date is the thing to get right. Sakura Mobile publishes the rule in one line: "Submit by the 25th to cancel that month. Submit on the 26th or later and your contract runs one more month." Because the contract renews automatically each month, missing the 25th does not cost you a penalty, it costs you one more month's fee — which is the sort of thing that is easy to forget in the week you are packing and closing a bank account. Set the reminder on the day you sign up. Read on ${SAKURA_CHECKED}.`,
   },
-  {
-    q: "Which is cheaper over six months — a resident plan or renewing travel eSIMs?",
-    a: `The resident plan, in almost every shape of that question. Data-only resident service is published from ${DATA_MONTH}/month (${DATA_MONTH_TAX} tax included), which is ¥14,880 over six months before tax; the cheapest tourist eSIM compared here starts at ${CHEAPEST_ESIM_FROM} but that is an entry tier measured in days, and Sakura Mobile's own travel eSIM — ${SAKURA_ESIM_FROM} at its cheapest in our feed — stops at 90 days whatever you pay. There is one case where the arithmetic flips: a stay of three months or less where you genuinely need nothing but data and will tolerate renewing. Outside that, the comparison is not really about price, it is about whether the line can receive a call. eSIM prices checked ${PRICES_CHECKED}.`,
-  },
-  {
-    q: "Can I get home internet for a short lease?",
-    a: `Sakura Mobile publishes Home Internet from ${HOME_MONTH}/month (${HOME_MONTH_TAX} tax included), with speeds up to 10 Gbps and, explicitly, "No Annual Contract" — which is the clause that matters on a six- or nine-month lease, because the usual Japanese fixed-line offer is a two-year tie-in. The alternative for a short let is the monthly Pocket WiFi, from ${WIFI_MONTH}/month (¥5,478 tax included): no installation, no landlord permission, and it moves with you. The deciding question is usually whether you work from the flat — a router shared between a laptop, a TV stick and two phones is a different load from a phone in a pocket. Read on ${SAKURA_CHECKED}.`,
-  },
-  {
-    q: "Can I keep my home number while on a Japanese plan?",
-    a: "On a dual-SIM handset, yes, and it is the arrangement most long-stay residents end up with. Your home SIM — or its eSIM profile — stays in the phone for the number your family and your home bank already know, with data roaming switched off so it cannot connect by accident, while the Japanese plan carries the data and the Japanese number. Set the Japanese line as the default for data and for outgoing calls inside Japan. If your handset takes only one SIM, you are choosing, and the Japanese number is usually the one worth having on it for a stay of several months.",
-  },
-  {
-    q: "What should I sort before I fly?",
-    a: `Two things, and neither takes long. Install a travel eSIM profile at home with the line switched off, so you land with working data instead of hunting for airport wifi — that is what carries you through the ward-office gap before a resident application is possible. And if you are travelling with hold luggage and a family, an airport pocket WiFi rental covers up to ${AIRPORT_WIFI.maxDevices} devices and is collected and returned at a counter; its listing covers all of Japan's international airports. Rental specs read ${specsCheckedAt}, daily rates ${ratesCheckedAt}.`,
-  },
 ];
 
-const TITLE = "Japan SIM Card for Long Term Stay: 90+ Day Plans";
+// 2026-12-19 (jtk-20261219-C01): first title change, to the landed wording "long term sim japan".
+// Title = H1 = og:title = headline = breadcrumb. Monthly prices re-read on sakuramobile.jp/monthly/ that day.
+const TITLE = "Long Term SIM Japan 2026: Monthly Plans from ¥2,980";
 const DESCRIPTION =
-  "Japan SIM Card for Long Term Stay: Sakura Mobile's resident plans from ¥2,980/month with a Japanese number, a one-month minimum and a residence card.";
+  "Long term SIM Japan 2026: Sakura Mobile monthly plans from ¥2,980 (¥3,278 incl. tax) with a Japanese number, one-month minimum, passport pickup at airport.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/esim/japan-sim-card-long-term-stay") },
@@ -350,7 +333,7 @@ export default function JapanSimCardLongTermStayPage({ updated }: { updated: Pag
                 {
                   "@type": "ListItem",
                   position: 4,
-                  name: "Japan SIM Card for Long Term Stay",
+                  name: TITLE,
                   item: "https://www.japan-travel-kit.com/guides/esim/japan-sim-card-long-term-stay",
                 },
               ],
@@ -374,7 +357,7 @@ export default function JapanSimCardLongTermStayPage({ updated }: { updated: Pag
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>SIM for a Long Stay</span>
+          <span className={styles.breadCurrent}>{TITLE}</span>
         </div>
       </div>
 
@@ -382,9 +365,7 @@ export default function JapanSimCardLongTermStayPage({ updated }: { updated: Pag
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>
-            Japan SIM Card for Long Term Stay: <br />Plans Beyond 90 Days
-          </h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
             Every travel SIM and eSIM in Japan stops at 90 days and carries no phone number. For a working
             holiday, a placement or a posting, that is the wrong product entirely.
@@ -415,21 +396,30 @@ export default function JapanSimCardLongTermStayPage({ updated }: { updated: Pag
         {/* Lead paragraph — the whole answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            A <strong>Japan SIM card for long term stay</strong> means a resident monthly plan, not a travel
-            one — and the English-language option we link is{" "}
-            <strong>Sakura Mobile</strong>, whose resident <strong>Voice + Data</strong> SIM or eSIM is
-            published from <strong>{VOICE_MONTH}/month</strong> ({VOICE_MONTH_TAX} tax included) with a
-            Japanese <strong>070, 080 or 090 number</strong>, data tiers from{" "}
-            <strong>5 GB to 100 GB</strong>, and a <strong>minimum use of one month</strong>; data-only is from{" "}
-            <strong>{DATA_MONTH}/month</strong> ({DATA_MONTH_TAX} tax included) and{" "}
-            <strong>Home Internet</strong> from {HOME_MONTH}/month ({HOME_MONTH_TAX} tax included) with{" "}
-            &ldquo;No Annual Contract&rdquo;. What a resident plan needs and a travel one does not is a{" "}
-            <strong>Residence Card, Japanese driver&apos;s licence or My Number Card registered to your
-            current address</strong> — no Japanese bank account, though: an international card is accepted.
-            Cancelling is a form, and the deadline is the <strong>25th of the month</strong>. The reason none
-            of this can be solved with a tourist eSIM: every travel product in Japan, Sakura Mobile&apos;s own
-            included, is sold <strong>&ldquo;Up to 90 Days&rdquo;</strong> and the ones compared here carry no
-            number at all. All Sakura Mobile figures read off sakuramobile.jp on {SAKURA_CHECKED}.
+            A <strong>long term SIM in Japan</strong> is a monthly plan, not a travel one: Sakura Mobile&apos;s{" "}
+            <strong>Voice + Data</strong> SIM or eSIM is <strong>{VOICE_MONTH}/month</strong> ({VOICE_MONTH_TAX}{" "}
+            tax included) with a Japanese <strong>070, 080 or 090 number</strong>, Data Only is{" "}
+            <strong>{DATA_MONTH}/month</strong> ({DATA_MONTH_TAX}) and the monthly Pocket WiFi{" "}
+            {WIFI_MONTH}/month (¥5,478), each with a <strong>one-month minimum</strong> and no Japanese bank
+            account needed. <strong>No residence card yet?</strong> Sakura Mobile verifies the monthly Voice +
+            Data plan with your <strong>passport</strong> when you collect it at its airport counters or
+            Shinjuku office, and the monthly Pocket WiFi is handed over on a passport at an airport counter; a
+            Residence Card, Japanese driver&apos;s licence or My Number Card registered to your address is needed
+            only to verify online and receive it by delivery or as an eSIM QR (sakuramobile.jp/monthly/ and
+            /monthly/voice/, read {MONTHLY_CHECKED}).
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.8rem" }}>
+            <a href={SAKURA_AFFILIATE} target="_blank" rel={SAKURA_REL} className={styles.pickCta}>
+              Get Sakura Mobile monthly SIM — from {VOICE_MONTH}/month →
+            </a>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            Data tiers run from <strong>5 GB to 100 GB</strong>, and <strong>Home Internet</strong> is from{" "}
+            {HOME_MONTH}/month ({HOME_MONTH_TAX} tax included) with &ldquo;No Annual Contract&rdquo;. Cancelling
+            is a form, and the deadline is the <strong>25th of the month</strong>. A tourist eSIM does not
+            replace any of this: every travel product in Japan, Sakura Mobile&apos;s own included, is sold{" "}
+            <strong>&ldquo;Up to 90 Days&rdquo;</strong> and the ones compared here carry no number at all.
+            Plan rules read off sakuramobile.jp on {SAKURA_CHECKED}.
           </p>
         </section>
 
@@ -453,15 +443,15 @@ export default function JapanSimCardLongTermStayPage({ updated }: { updated: Pag
                 <p className={styles.verdictStatValue}>One month, then rolling</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>What you must have</p>
-                <p className={styles.verdictStatValue}>Card with current address</p>
+                <p className={styles.verdictStatLabel}>No residence card yet</p>
+                <p className={styles.verdictStatValue}>Passport at an airport counter</p>
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>In short:</strong> fly in on a travel eSIM, because the resident application needs a card
-              showing an address you do not have yet. Switch to a resident plan once the ward office has
-              registered it — Voice + Data if anything in your life will ask for a phone number, which almost
-              everything administrative in Japan does, and Data Only if it genuinely will not.
+              <strong>In short:</strong> collect a monthly SIM on your passport at the airport, or fly in on a
+              travel eSIM and sign up online once the ward office has registered your address — Voice + Data if
+              anything in your life will ask for a phone number, which almost everything administrative in Japan
+              does, and Data Only if it genuinely will not.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <a href={SAKURA_AFFILIATE} target="_blank" rel={SAKURA_REL} className={styles.verdictBtn}>
@@ -479,7 +469,7 @@ export default function JapanSimCardLongTermStayPage({ updated }: { updated: Pag
         {/* Q1 — the comparison */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare</span>
-          <h2 className={styles.sectionTitle}>What Is the Best SIM Card for a Long Stay in Japan?</h2>
+          <h2 className={styles.sectionTitle}>What Is the Best Long Term SIM in Japan?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             A resident monthly plan. The table below is the whole argument: the four columns on the right are
             the ones that separate a product you can live on from a product you can travel on, and the travel
@@ -593,8 +583,10 @@ export default function JapanSimCardLongTermStayPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>Documents</span>
           <h2 className={styles.sectionTitle}>Do I Need a Residence Card to Get a SIM in Japan?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            For a resident plan, effectively yes. For a travel plan, no — a passport is enough. The detail
-            that catches people out is not the card itself but the address on it.
+            Not if you collect in person: Sakura Mobile&apos;s monthly Voice + Data plan can be verified with a
+            passport at its airport counters or Shinjuku office. Online sign-up with delivery or an eSIM QR needs
+            a Residence Card, driver&apos;s licence or My Number Card — and the detail that catches people out is
+            not the card itself but the address on it.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

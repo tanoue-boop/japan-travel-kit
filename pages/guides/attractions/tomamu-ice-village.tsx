@@ -276,7 +276,7 @@ export default function TomamuIceVillagePage({ updated }: { updated: PageUpdated
         },
       ]}
       related={[
-        { href: "/guides/attractions/tomamu-lift-ticket", title: "Tomamu Lift Ticket Price 2026-27: Window vs Online" },
+        { href: "/guides/attractions/tomamu-lift-ticket", title: "Tomamu Lift Ticket Price 2026-27: ¥9,500 / ¥9,200 Online" },
         { href: "/guides/attractions/hokkaido-winter-tours", title: "Hokkaido Winter Tours" },
         { href: "/guides/attractions/hokkaido-5-day-winter-itinerary", title: "Hokkaido 5-Day Winter Itinerary" },
         { href: "/guides/transport/sapporo-to-furano", title: "Sapporo to Furano: Bus, JR & Winter Tours (2026-27)" },

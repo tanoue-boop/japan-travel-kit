@@ -200,7 +200,7 @@ const BLURBS: Record<string, string> = {
   "/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets":
     "東京哈利波特影城（華納兄弟東京影城）：成人 ¥6,600–¥7,300、青少年 ¥5,500–¥6,000、兒童 ¥4,000–¥4,400，依日期浮動，須指定日期與入場時段、不可退款。官網與 Klook 比較、導覽與下午茶套票、售罄情況，以及從新宿搭都營大江戶線 20 分鐘到豐島園站。",
   "/zh-tw/guides/attractions/niseko-lift-ticket":
-    "二世谷纜車票 2026-27：Niseko United 全山通用 All Mountain Pass 成人一日票旺季 ¥13,500、一般季 ¥12,600，Hirafu＋Hanazono 纜車票 ¥12,500、Annupuri 單區 ¥7,800；4～12 歲旺季 ¥8,100。線上購票約便宜 5%（首次加 ¥500 IC 卡），一日票含夜間滑雪，以及各區開放到 2027 年 4～5 月。",
+    "二世谷纜車票價格 2026-27：Niseko United 全山通用 All Mountain Pass 成人一日票旺季 ¥13,500、一般季 ¥12,600，Hirafu＋Hanazono 纜車票 ¥12,500、Annupuri 單區 ¥7,800；4～12 歲旺季 ¥8,100。線上購票約便宜 5%（首次加 ¥500 IC 卡），一日票含夜間滑雪，以及各區開放到 2027 年 4～5 月。",
   "/zh-tw/guides/attractions/furano-lift-ticket":
     "富良野滑雪場纜車票 2026-27：成人一日票一般季（12 月 5 日至 3 月 22 日）¥9,000，雪季初期與春季 ¥7,500，60 歲以上便宜 ¥500，小學生以下兒童免費。4 小時票 ¥8,200、夜間票 ¥3,100／¥3,900，SEIBU PRINCE CLUB 會員 ¥7,500，以及含纜車票的札幌出發滑雪巴士。",
   "/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket":

@@ -53,10 +53,16 @@ import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/transport/ic-cards-japan";
-const TITLE = "일본 교통카드 2026: Suica, PASMO, ICOCA, TOICA 차이와 추천";
-const H1 = "일본 교통카드 2026: Suica(스이카), PASMO, ICOCA, TOICA 차이와 여행자 추천";
+// jtk-20261219-C01 (19 Dec 2026): first title change — the landed words 일본 교통카드 / 일본 교통카드 추천 lead, then the
+// three card names in Korean (스이카·파스모·이코카). Opening re-read 19 Dec on jreast.co.jp/multi/en/welcomesuica/purchase.html
+// (Narita T1 / T2·3 and Haneda T3 monorail stations, ¥1,000–¥10,000, no deposit), pasmo.co.jp/en/tourist-pasmo/ (Keikyu
+// Haneda T1·2 / T3 ¥1,000–¥10,000, Keisei Narita T1 / T2 ¥2,000, no deposit, 28 days) and tokyometro.jp news 223896
+// (11 Kanto operators, Tap to Ride from 25 Mar 2026, 54 lines, 729 stations).
+const TITLE = "일본 교통카드 추천 2026: 스이카·파스모·이코카";
+const H1 = "일본 교통카드 추천 2026: 스이카·파스모·이코카·TOICA 차이와 구매처";
 const DESC =
-  "일본 교통카드 Suica(스이카), PASMO(파스모), ICOCA(이코카), TOICA는 전국 어디서나 사용 가능. 웰컴 스이카, TOURIST PASMO, 보증금 ¥500, 아이폰 등록까지 비교.";
+  "일본 교통카드 추천: 웰컴 스이카·TOURIST PASMO는 공항역에서 ¥1,000부터, 보증금 없음. 간토 11개사는 신용카드 터치 승차 가능.";
+const C01_CHECKED = dateLabel("2026-12-19", LOCALE);
 
 const LAST_CHECKED_ISO = "2026-12-04";
 const TODAY = dateLabel(LAST_CHECKED_ISO, LOCALE);
@@ -439,7 +445,7 @@ const faqItems: FaqItem[] = [
     a: `네. ICOCA는 상호 이용하는 10종의 교통카드 중 하나이므로, 간사이 공항에서 산 ICOCA로 JR 동일본, 도쿄 메트로, 도에이, 도쿄의 버스를 탈 수 있고, Suica나 PASMO도 오사카와 교토에서 같은 방식으로 쓸 수 있습니다. 다만 한 번의 승차로 한 교통카드 이용 지역에서 다른 지역으로 넘어갈 수 없으므로 도쿄에서 오사카까지는 신칸센 승차권을 사야 합니다. 또 ICOCA 카드는 JR 서일본 매표소에서 환불하므로 ¥500을 돌려받으려면 간사이를 떠나기 전에 반납하세요. ${CHECKED} 확인, ICOCA는 ${TODAY} 확인.`,
   },
   {
-    q: "2026년에 여행자는 어떤 교통카드를 사야 하나요?",
+    q: "일본 교통카드 추천: 2026년에 여행자는 어떤 카드를 사야 하나요?",
     a: `아이폰이 있다면 지갑 앱에 Suica, PASMO 또는 ICOCA를 추가하세요. 실물 카드도 보증금도 필요 없습니다. 실물 카드로 4주 미만 여행한다면 Welcome Suica(나리타 공항과 하네다 공항 제3터미널의 역, ¥1,000~¥10,000)나 TOURIST PASMO(나리타 ¥2,000, 하네다 ¥1,000~¥10,000)를 사세요. 보증금이 없고 28일 동안 유효하며 남은 잔액은 환불되지 않습니다. 간사이 공항에 도착하거나 나중에 다시 일본에 올 예정이라면 돌려받을 수 있는 보증금 ¥500을 포함해 ¥2,000인 ICOCA를 사세요. PASMO PASSPORT는 더 이상 판매하지 않습니다. 모든 카드는 같은 전국 네트워크에서 사용할 수 있습니다. ${TODAY} 확인.`,
   },
   {
@@ -452,7 +458,7 @@ const faqItems: FaqItem[] = [
   },
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE.ko, { label: "일본 교통카드" }];
+const trail: Crumb[] = [...TRAIL_BASE.ko, { label: "일본 교통카드 추천" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -543,6 +549,18 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
         <Disclosure />
 
         <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            <strong>
+              일본 교통카드 추천은 도쿄 도착이면 웰컴 스이카(Welcome Suica) 또는 TOURIST PASMO입니다. 웰컴 스이카는 나리타
+              공항 제1·제2·3터미널역과 하네다 공항 제3터미널(도쿄 모노레일)역에서 ¥1,000~¥10,000에, TOURIST PASMO는
+              하네다 게이큐역(¥1,000~¥10,000)과 나리타 게이세이역(¥2,000)에서 팔며, 둘 다 보증금이 없고 28일 동안 씁니다.
+            </strong>{" "}
+            <strong>
+              2026년 3월 25일부터는 간토 11개 철도 사업자(54개 노선, 729개 역)에서 신용카드 터치 승차도 되지만 JR 동일본은
+              대상이 아니므로, 교통카드를 기본으로 두세요.
+            </strong>{" "}
+            JR 동일본·PASMO·도쿄 메트로 공식 페이지에서 {C01_CHECKED}에 확인했습니다.
+          </p>
           <p className={styles.bodyText}>
             <strong>
               Suica(스이카), PASMO(파스모), ICOCA(이코카), TOICA(토이카)는 모두 같은 전국 네트워크에서 사용할 수
@@ -786,7 +804,7 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>비교</span>
-          <h2 className={styles.sectionTitle}>2026년에 여행자는 어떤 교통카드를 사야 하나요?</h2>
+          <h2 className={styles.sectionTitle}>일본 교통카드 추천: 2026년에 여행자는 어떤 카드를 사야 하나요?</h2>
           <p className={styles.bodyText}>
             아이폰이라면 지갑 앱의 Suica, PASMO 또는 ICOCA(보증금 없음)를 쓰세요. 그렇지 않다면 나리타나 하네다로 한 번
             여행할 때는 Welcome Suica나 TOURIST PASMO를, 간사이 공항으로 도착하거나 다시 올 예정이라면 보증금 ¥500을 포함해

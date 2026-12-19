@@ -2003,8 +2003,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/shiga-kogen-lift-ticket",
     badge: "Ski",
-    title: "Shiga Kogen Lift Ticket Price 2026-27: All 18 Areas",
-    desc: "One ticket for all 18 areas: ¥9,500 a day for adults, ¥4,000 for children, ¥7,500 early and spring; multi-day passes need not be consecutive.",
+    title: "Shiga Kogen Lift Pass Price 2026-27: ¥9,500, ¥8,500 Online",
+    desc: "One pass for all 18 areas: ¥9,500 a day for adults at the window, ¥8,500 online, ¥4,000 for children, ¥7,500 early and spring; multi-day passes need not be consecutive.",
     group: "daytrips",
     city: "other",
   },
@@ -2019,7 +2019,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/tomamu-lift-ticket",
     badge: "Ski",
-    title: "Tomamu Lift Ticket Price 2026-27: Window vs Online",
+    title: "Tomamu Lift Ticket Price 2026-27: ¥9,500 / ¥9,200 Online",
     desc: "¥9,500 a day at the window or ¥9,200 online for adults, ¥5,000 early and spring, under-7s free; ¥500 off for resort hotel guests.",
     group: "daytrips",
     city: "other",
@@ -2295,7 +2295,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/shuri-castle-tickets",
     badge: "Castle",
-    title: "Shuri Castle Tickets 2026: Price, Hours & Seiden Booking",
+    title: "Shuri Castle Tickets 2026: Shurijo Entrance Fee & Seiden",
     desc: "Naha: paid area ¥1,000 for adults from 23 Nov 2026, when the rebuilt Seiden opened inside; dated tickets, 8:30–18:00 in winter.",
     group: "tickets",
     city: "other",

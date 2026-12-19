@@ -119,7 +119,7 @@ const faq: FaqItem[] = [
 ];
 
 const related = [
-  { href: "/guides/esim/japan-wireless-review", label: "Japan Wireless Review 2026: Pocket WiFi Prices & Pickup" },
+  { href: "/guides/esim/japan-wireless-review", label: "Japan Wireless Review 2026: Legit? Prices & JTK10 Code" },
   { href: "/guides/esim/best-pocket-wifi-japan", label: "Pocket WiFi Japan 2026: WiFi Rental from ¥830/Day Compared" },
   { href: "/guides/esim/pocket-wifi-vs-esim-japan", label: "eSIM vs Pocket WiFi in Japan (2026): Cost per Day Compared" },
   { href: "/guides/esim/japan-wireless-esim-review", label: "Japan Wireless eSIM Review 2026: Unlimited 5G Prices" },

@@ -150,7 +150,7 @@ export default function ZhTwFuranoLiftTicketPage({ updated }: { updated: PageUpd
         { href: "/guides/attractions/furano-biei-tour", title: "富良野與美瑛行程（英文）" },
         { href: "/zh-tw/guides/transport/sapporo-furano-area-pass", title: "札幌-富良野區域鐵路周遊券" },
         { href: "/zh-tw/guides/attractions/hokkaido-winter-tours", title: "北海道冬季一日遊" },
-        { href: "/zh-tw/guides/attractions/niseko-lift-ticket", title: "二世谷纜車票 2026-27：全山通用票、單區票與夜間票" },
+        { href: "/zh-tw/guides/attractions/niseko-lift-ticket", title: "二世谷纜車票價格 2026-27：全山通用票 ¥13,500" },
       ]}
       banner={{
         title: "從札幌搭滑雪巴士去富良野",

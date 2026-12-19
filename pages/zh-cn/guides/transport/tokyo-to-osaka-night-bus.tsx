@@ -646,7 +646,7 @@ export default function ZhCnTokyoToOsakaNightBusPage({ updated }: { updated: Pag
 
         <Related
           items={[
-            { href: "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen", title: "东京到大阪新干线 2026：票价、车程时间与购票方式" },
+            { href: "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen", title: "东京到大阪新干线要多久？2小时27分・票价14,720日元" },
             { href: "/zh-cn/guides/transport/tokyo-to-kyoto", title: "东京到京都新干线 2026：票价、车程时间与最便宜的方式" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通 2026：地铁、JR 列车与 IC 卡（英文）" },
             { href: "/guides/transport/japan-luggage-delivery", title: "日本行李配送 2026：宅急便价格与截止时间（英文）" },

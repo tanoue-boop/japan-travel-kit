@@ -97,7 +97,7 @@ const faq: FaqItem[] = [
 ];
 
 const related = [
-  { href: "/guides/esim/japan-wireless-review", label: "Japan Wireless Review 2026: Pocket WiFi Prices & Pickup" },
+  { href: "/guides/esim/japan-wireless-review", label: "Japan Wireless Review 2026: Legit? Prices & JTK10 Code" },
   { href: "/guides/esim/japan-esim-unlimited", label: "Japan eSIM Unlimited Data (2026): Price per Day and Real Speed Caps" },
   { href: "/guides/esim/best-esim-japan", label: "Best eSIM for Japan 2026: 7 Plans by Price & Network" },
   { href: "/guides/esim/sakura-mobile-review", label: "Sakura Mobile Review 2026: eSIM & SIM Card Prices, Legit?" },

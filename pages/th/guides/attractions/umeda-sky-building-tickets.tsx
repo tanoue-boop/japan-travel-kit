@@ -46,10 +46,14 @@ const LOCALE = "th" as const;
 const ROUTE = "/th/guides/attractions/umeda-sky-building-tickets";
 // 1 Dec 2026 (C01, same direction as the English page): the official price leads; the check-i18n
 // term "ตั๋ว Umeda Sky Building" stays at the front.
-const TITLE = "ตั๋ว Umeda Sky Building ¥2,000";
-const H1 = "ตั๋ว Umeda Sky Building: จุดชมวิว Floating Garden (Kuchu Teien) ¥2,000 เวลาเปิด และช่วงวิวกลางคืน";
+// 19 Dec 2026 (jtk-20261219-C01, second title change): the landed words "umeda sky building ค่าเข้า" and
+// "ปิดกี่โมง" lead; price and hours re-read on skybldg.co.jp/en/observatory/ on 19 Dec (adults ¥2,000, 4–12 ¥500,
+// 9:30–22:30, last entry 22:00). check-i18n term moves to "Umeda Sky Building ค่าเข้า".
+const TITLE = "Umeda Sky Building ค่าเข้า 2026: ¥2,000・เวลาเปิด";
+const H1 = "Umeda Sky Building ค่าเข้า 2026: ¥2,000・เวลาเปิด 9:30–22:30 และช่วงวิวกลางคืน";
 const DESC =
-  "Umeda Sky Building ผู้ใหญ่ ¥2,000 เด็ก ¥500 เปิด 9:30–22:30 ธ.ค. อาทิตย์ตก 16:47";
+  "Umeda Sky Building ค่าเข้า ผู้ใหญ่ ¥2,000 เด็ก ¥500 เปิด 9:30 ปิด 22:30 (เข้าได้ถึง 22:00) ธ.ค. อาทิตย์ตก 16:47";
+const C01_ISO = "2026-12-19";
 
 const LAST_CHECKED_ISO = "2026-12-09";
 const LAST_CHECKED = dateLabel(LAST_CHECKED_ISO, LOCALE);
@@ -236,8 +240,8 @@ const faqItems: FaqItem[] = [
     a: `ค่าเข้า Umeda Sky Building ผู้ใหญ่ ¥2,000 เด็กอายุ 4–12 ปี ¥500 และเด็กอายุต่ำกว่า 4 ปีเข้าฟรี ผู้ถือบัตรประจำตัวคนพิการจ่าย ¥1,000 / ¥250 และกลุ่ม 10 คนขึ้นไป ¥1,800 / ¥450 Osaka Amazing Pass ใช้เข้าฟรีได้ตั้งแต่ 9:30 ถึง 15:00 น. และลด 10% ตั้งแต่ 15:00 ถึง 22:00 น. ราคาทางการจาก skybldg.co.jp ตรวจสอบล่าสุดเมื่อ ${LAST_CHECKED}`,
   },
   {
-    q: "Umeda Sky Building เปิดกี่โมง และควรเผื่อเวลาเที่ยวชมเท่าไหร่?",
-    a: `จุดชมวิว Kuchu Teien เปิด 9:30 ถึง 22:30 น. เข้าชมได้ถึง 22:00 น. และเว็บไซต์ผู้ให้บริการไม่ได้ระบุวันหยุดประจำ ควรเผื่อเวลาหนึ่งถึงสองชั่วโมง (อ้างอิงระยะเวลาโดยประมาณที่ระบุบน Klook) วันที่เปิดให้เข้าชมเป็นกรณีพิเศษ เช่น เทศกาลดอกไม้ไฟโยโดกาวะ ต้องใช้ตั๋วพิเศษและมีเวลาเปิดทำการเฉพาะ และดาดฟ้ากลางแจ้งอาจปิดเมื่อฝนตกหนัก ตรวจสอบเวลาเปิดล่าสุดเมื่อ ${LAST_CHECKED}`,
+    q: "Umeda Sky Building เปิดกี่โมง ปิดกี่โมง และควรเผื่อเวลาเที่ยวชมเท่าไหร่?",
+    a: `จุดชมวิว Kuchu Teien เปิด 9:30 น. ปิด 22:30 น. เข้าชมได้ถึง 22:00 น. และเว็บไซต์ผู้ให้บริการไม่ได้ระบุวันหยุดประจำ ควรเผื่อเวลาหนึ่งถึงสองชั่วโมง (อ้างอิงระยะเวลาโดยประมาณที่ระบุบน Klook) วันที่เปิดให้เข้าชมเป็นกรณีพิเศษ เช่น เทศกาลดอกไม้ไฟโยโดกาวะ ต้องใช้ตั๋วพิเศษและมีเวลาเปิดทำการเฉพาะ และดาดฟ้ากลางแจ้งอาจปิดเมื่อฝนตกหนัก ตรวจสอบเวลาเปิดล่าสุดเมื่อ ${LAST_CHECKED}`,
   },
   {
     q: "ตั๋วเข้าชม Umeda Sky Building เริ่มจำหน่ายเมื่อไหร่?",
@@ -290,7 +294,7 @@ const tourPicks = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE.th, { label: "ตั๋ว Umeda Sky Building" }];
+const trail: Crumb[] = [...TRAIL_BASE.th, { label: "Umeda Sky Building ค่าเข้า" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -371,7 +375,7 @@ export default function ThUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
         {/* Answer first (9 Dec 2026, I01, same structure as ko / zh-tw / zh-cn). */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            ตั๋วจุดชมวิว Floating Garden (Kuchu Teien) ของ Umeda Sky Building ราคา<strong>ผู้ใหญ่ ¥2,000 เด็กอายุ 4–12 ปี ¥500</strong> เด็กต่ำกว่า 4 ปีเข้าฟรี และเปิด<strong>ทุกวัน 9:30–22:30 น. (เข้าได้ถึง 22:00 น.)</strong> ในเดือนธันวาคมพระอาทิตย์ตกที่โอซาก้าเวลา 16:47–16:57 น. จึงควร<strong>เข้าประมาณ 16:15 น.</strong> เพื่อดูทั้งวิวกลางวัน พระอาทิตย์ตก และวิวกลางคืนด้วยตั๋วใบเดียว ไม่ต้องจองรอบเข้าชม ซื้อตั๋ววันเดียวกันได้ที่เคาน์เตอร์ชั้น 39 และ Osaka Amazing Pass เข้าฟรีเฉพาะก่อน 15:00 น.
+            Umeda Sky Building ค่าเข้าจุดชมวิว Floating Garden (Kuchu Teien) <strong>ผู้ใหญ่ ¥2,000 เด็กอายุ 4–12 ปี ¥500</strong> เด็กต่ำกว่า 4 ปีเข้าฟรี เปิด 9:30 น. และ<strong>ปิด 22:30 น. (เข้าได้ถึง 22:00 น.)</strong> ทุกวัน (ตรวจสอบบน skybldg.co.jp เมื่อ {C01_ISO}) ในเดือนธันวาคมพระอาทิตย์ตกที่โอซาก้าเวลา 16:47–16:57 น. จึงควร<strong>เข้าประมาณ 16:15 น.</strong> เพื่อดูทั้งวิวกลางวัน พระอาทิตย์ตก และวิวกลางคืนด้วยตั๋วใบเดียว ไม่ต้องจองรอบเข้าชม ซื้อตั๋ววันเดียวกันได้ที่เคาน์เตอร์ชั้น 39 และ Osaka Amazing Pass เข้าฟรีเฉพาะก่อน 15:00 น.
           </p>
           <LastChecked url={OFFICIAL_URL} label="skybldg.co.jp/en/observatory/ (ราคาและเวลาเปิดทางการ)" />
           <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
@@ -507,9 +511,9 @@ export default function ThUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>เวลาเปิดทำการ</span>
-          <h2 className={styles.sectionTitle}>Umeda Sky Building เปิดกี่โมง?</h2>
+          <h2 className={styles.sectionTitle}>Umeda Sky Building เปิดกี่โมง ปิดกี่โมง?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            จุดชมวิวเปิด <strong>9:30 ถึง 22:30 น. เข้าชมได้ถึง 22:00 น.</strong> และผู้ให้บริการไม่ได้ระบุวันหยุดประจำ ควรเผื่อเวลาหนึ่งถึงสองชั่วโมง
+            จุดชมวิวเปิด 9:30 น. และ<strong>ปิด 22:30 น. เข้าชมได้ถึง 22:00 น.</strong> และผู้ให้บริการไม่ได้ระบุวันหยุดประจำ ควรเผื่อเวลาหนึ่งถึงสองชั่วโมง
           </p>
           <Table head={["", "เวลา"]} rows={hoursRows.map((r) => [r.what, r.when])} />
           <LastChecked url={OFFICIAL_URL} label="skybldg.co.jp/en/observatory/ (ทางการ)" />

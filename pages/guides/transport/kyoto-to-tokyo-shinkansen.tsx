@@ -526,6 +526,8 @@ const arrivalRows = [
   },
 ];
 
+const FARES_RECHECKED_ISO = "2026-12-19";
+
 const faqItems = [
   {
     q: "How long is the train from Kyoto to Tokyo?",
@@ -540,8 +542,8 @@ const faqItems = [
     a: `Only with a special charge: a JAPAN RAIL PASS holder buys the ${NOZOMI_TICKET} NOZOMI MIZUHO Ticket for each Nozomi ride between Kyoto and Tokyo, while the Hikari and Kodama are covered at no extra charge, with free seat reservations. The Nozomi ticket is sold from one month before the day of travel and costs the same price for Green, reserved or non-reserved seats (japanrailpass.net, checked on ${TODAY}). For this one leg the pass does not pay: a 7-day Ordinary pass is ${JR_PASS_7} online or ¥53,000 as an Exchange Order, against a one-way smartEX fare of ${NOZOMI_RESERVED}. It starts to make sense when the same week includes Hiroshima, Kanazawa or Tohoku.`,
   },
   {
-    q: "Should I book Kyoto to Tokyo Shinkansen tickets in advance?",
-    a: `Yes on the peak dates, with a big case, or when a flight or a booked Tokyo night is waiting; otherwise a non-reserved ticket at ${NON_RESERVED} works, with 8 to 12 Nozomi an hour from Kyoto. On JR Central's peak dates every Nozomi car is reserved (remaining 2026–27 dates: 25 Dec 2026 – 5 Jan 2027; 9–11 Jan 2027; 20–22 Mar 2027), and a case of 161–250 cm needs a reserved seat with an oversized baggage area — free with the ticket, or a ${BAGGAGE_FEE} fee if you board without one. Reserved seats go on sale one month before the day of travel at stations; smartEX takes requests up to a year ahead and changes are free before departure. Checked on ${TODAY}.`,
+    q: "How do you book Kyoto to Tokyo Shinkansen tickets, and how far in advance?",
+    a: `Reserved seats go on sale at 10:00 one month before the travel date, on JR Central's smartEX (${NOZOMI_RESERVED} for a Nozomi, QR ticket, changes free before departure), at Kyoto Station's ticket offices and machines (${STATION_NOZOMI}), or in English through Japan Bullet Train. Book ahead on the peak dates, with a big case, or when a flight or a booked Tokyo night is waiting; otherwise a non-reserved ticket at ${NON_RESERVED} works, with 8 to 12 Nozomi an hour from Kyoto. On JR Central's peak dates every Nozomi car is reserved (remaining 2026–27 dates: 25 Dec 2026 – 5 Jan 2027; 9–11 Jan 2027; 20–22 Mar 2027), and a case of 161–250 cm needs a reserved seat with an oversized baggage area — free with the ticket, or a ${BAGGAGE_FEE} fee if you board without one. smartEX also takes requests up to a year ahead. Checked on ${FARES_RECHECKED_ISO}.`,
   },
   {
     q: "Which side to sit for Mt Fuji from Kyoto to Tokyo?",
@@ -559,9 +561,12 @@ const faqItems = [
  * (NOZOMI MIZUHO Ticket Tokyo–Kyoto ¥4,960) were re-read on FARES_RECHECKED_ISO.
  */
 const TITLE = "Kyoto to Tokyo Shinkansen 2026: ¥13,970, 2h12m & JR Pass";
-const FARES_RECHECKED_ISO = "2026-12-04";
+// Dec 19 C01: title kept (changed 4 times). Meta and the first paragraph now answer price, time and
+// how to book; smartEX reserved / non-reserved PDFs ("As of April 1, 2025": Kyoto ¥13,970 / ¥13,650 /
+// ¥13,320) and JR Central's Nozomi page ("from 10:00 AM one month before the boarding date") re-read
+// on 19 Dec 2026. FARES_RECHECKED_ISO is declared above faqItems, which uses it.
 const DESCRIPTION =
-  "Kyoto to Tokyo train: the Nozomi shinkansen takes 2h12 (fastest 2h07), 8–12 an hour, ¥13,970 reserved or ¥13,320 non-reserved. JR Pass: Nozomi +¥4,960.";
+  "Kyoto to Tokyo shinkansen 2026: Nozomi about 2h12m, ¥13,970 reserved on smartEX (¥14,170 at stations), ¥13,320 unreserved; on sale 10:00 one month ahead.";
 
 /** "Last checked … Official pages: …" under each table. */
 function SourcesLine({ what }: { what: string }) {
@@ -729,9 +734,11 @@ export default function KyotoToTokyoShinkansenPage({ updated }: { updated: PageU
               Central&apos;s own train information for {TODAY}. A Nozomi seat costs{" "}
               <strong>{NOZOMI_RESERVED} reserved</strong> or <strong>{NON_RESERVED} non-reserved</strong> one way
               on JR Central&apos;s smartEX (adult, regular season; {STATION_NOZOMI} reserved at the station). A{" "}
-              <strong>Hikari</strong> takes 2h 24m to 2h 51m for <strong>{HIKARI_RESERVED}</strong> reserved. Kyoto
-              has <strong>8 to 12 Nozomi to Tokyo every hour</strong> from 07:00 to 21:00 — 151 a day — plus two
-              Hikari and one Kodama an hour. Fares Last checked: {FARES_RECHECKED_ISO}.
+              <strong>Hikari</strong> takes 2h 24m to 2h 51m for <strong>{HIKARI_RESERVED}</strong> reserved.
+              Reserved seats go on sale at <strong>10:00 one month before the travel date</strong>; book them on
+              smartEX, at a JR ticket office or machine at Kyoto Station, or in English through Japan Bullet Train
+              (button below). Kyoto has 8 to 12 Nozomi to Tokyo every hour from 07:00 to 21:00 on the {TODAY}{" "}
+              timetable, plus two Hikari and one Kodama an hour. Fares Last checked: {FARES_RECHECKED_ISO}.
             </p>
             <p className={styles.verdictText}>
               With a <strong>JAPAN RAIL PASS</strong> the Hikari and Kodama cost nothing extra, while the Nozomi
