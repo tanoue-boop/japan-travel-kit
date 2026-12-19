@@ -155,7 +155,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
           以每天價格來說是的；以總額來說，要停留夠久才划算。30 天吃到飽方案的中位數是 {f.day30MedUnl}（每天 {f.day30MedUnlPerDay}），7 天則是{" "}
           {f.day7MedUnl}（每天 {f.day7MedUnlPerDay}），所以 1 到 2 週的行程，選擇與旅遊日期相符的方案比較便宜。這裡的 30 天方案都是只提供數據服務的旅遊方案；長期停留需要日本門號的合約，請看{" "}
           <Link href="/guides/esim/japan-sim-card-long-term-stay" className={linkCls}>長期停留 SIM 卡指南{EN}</Link>。哪個 7 天方案適合哪種用途、為何經常被推薦，整理在{" "}
-          <Link href="/guides/esim/best-esim-japan-reddit" className={linkCls}>日本 eSIM Reddit 推薦整理{EN}</Link>。
+          <Link href="/zh-tw/guides/esim/best-esim-japan-reddit" className={linkCls}>日本 eSIM Reddit 推薦整理</Link>。
         </>
       ),
     },
@@ -301,7 +301,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
           <Link href="/guides/esim/cheapest-esim-japan" className={linkCls}>最便宜的日本 eSIM{EN}</Link>；行程需要多少流量請看{" "}
           <Link href="/guides/esim/japan-esim-data-plans" className={linkCls}>日本 eSIM 流量方案指南{EN}</Link>；合理使用限制請看{" "}
           <Link href="/zh-tw/guides/esim/japan-esim-unlimited" className={linkCls}>日本 eSIM 吃到飽</Link>比較。想把論壇上的建議和這些價格對照，請看{" "}
-          <Link href="/guides/esim/best-esim-japan-reddit" className={linkCls}>日本 eSIM Reddit 推薦{EN}</Link>。若要和成田、羽田或關西的{" "}
+          <Link href="/zh-tw/guides/esim/best-esim-japan-reddit" className={linkCls}>日本 eSIM Reddit 推薦</Link>。若要和成田、羽田或關西的{" "}
           <Link href="/zh-tw/guides/esim/japan-airport-sim-cards" className={linkCls}>日本機場 SIM 卡</Link>比較，該指南整理了各航廈的櫃檯、自動販賣機與營業時間。
         </>
       ),

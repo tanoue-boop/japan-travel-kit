@@ -1871,8 +1871,8 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
             </li>
             <li>
               <span className={styles.proIcon}>▸</span>
-              <Link href="/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)", fontWeight: 600 }}>
-                Reddit 推薦什麼（英文）
+              <Link href="/zh-tw/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)", fontWeight: 600 }}>
+                Reddit 推薦什麼
               </Link>
               ——r/JapanTravel 的常見建議，並與本月查詢的價格進行比較。
             </li>

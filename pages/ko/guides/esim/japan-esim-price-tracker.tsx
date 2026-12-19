@@ -158,7 +158,7 @@ const ko = (f: TrackerFigures): TrackerCopy => {
           저렴합니다. 여기 있는 30일 요금제는 데이터 전용 여행 요금제입니다. 장기 체류용 일본 전화번호 계약은{" "}
           <Link href="/guides/esim/japan-sim-card-long-term-stay" className={linkCls}>장기 체류 SIM 가이드{EN}</Link>를 보세요. 어떤 7일
           요금제가 어떤 용도에 맞는지, 각 요금제가 왜 자주 추천되는지는{" "}
-          <Link href="/guides/esim/best-esim-japan-reddit" className={linkCls}>일본 eSIM 레딧 추천 정리{EN}</Link>에 있습니다.
+          <Link href="/ko/guides/esim/best-esim-japan-reddit" className={linkCls}>일본 eSIM 레딧 추천 정리</Link>에 있습니다.
         </>
       ),
     },
@@ -307,7 +307,7 @@ const ko = (f: TrackerFigures): TrackerCopy => {
           데이터 용량은 <Link href="/guides/esim/japan-esim-data-plans" className={linkCls}>일본 eSIM 데이터 요금제 가이드{EN}</Link>, 공정
           사용 제한은 <Link href="/ko/guides/esim/japan-esim-unlimited" className={linkCls}>일본 eSIM 무제한</Link> 비교에 있습니다.
           커뮤니티의 조언을 이 가격과 비교하려면{" "}
-          <Link href="/guides/esim/best-esim-japan-reddit" className={linkCls}>일본 eSIM 레딧 추천{EN}</Link>을 보세요. 나리타, 하네다, 간사이
+          <Link href="/ko/guides/esim/best-esim-japan-reddit" className={linkCls}>일본 eSIM 레딧 추천</Link>을 보세요. 나리타, 하네다, 간사이
           공항에서 사는{" "}
           <Link href="/ko/guides/esim/japan-airport-sim-cards" className={linkCls}>일본 공항 SIM 카드</Link>와 비교한다면 그 가이드에
           터미널별 카운터, 자판기, 영업시간이 있습니다.

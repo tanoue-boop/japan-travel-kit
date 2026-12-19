@@ -1103,7 +1103,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
             對以下四類旅客而言，Sakura Mobile 值得購買，因為只提供數據服務的 eSIM 平台並未提供這些旅客所需的服務。如果您的旅程是在大城市一到兩週、手機支援 eSIM、只需要行動數據，
             就不需要它：{" "}
             <Link href="/zh-tw/guides/esim/best-esim-japan" className={tools.inlineLink}>日本網卡推薦</Link>與{" "}
-            <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>Reddit eSIM 建議查證（英文）</Link>都列出這類旅程更便宜的選擇，{" "}
+            <Link href="/zh-tw/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>Reddit eSIM 建議查證</Link>都列出這類旅程更便宜的選擇，{" "}
             <Link href="/guides/esim" className={tools.inlineLink}>日本 eSIM 指南（英文）</Link>則說明如何在出發前準備好日本 eSIM。
           </p>
           <div className={styles.whoForGrid}>

@@ -726,8 +726,8 @@ export default function ZhCnBestPocketWifiJapanPage({ updated }: { updated: Page
               外国人在日本办理家庭宽带（英文）
             </Link>
             ；常见 eSIM 建议按当前价格核实的内容请看{" "}
-            <Link href="/guides/esim/best-esim-japan-reddit" style={linkStyle}>
-              Reddit 推荐的日本 eSIM 核实（英文）
+            <Link href="/zh-cn/guides/esim/best-esim-japan-reddit" style={linkStyle}>
+              Reddit 推荐的日本 eSIM 核实
             </Link>
             ，我们的{" "}
             <Link href="/guides/attractions/japan-10-day-itinerary" style={linkStyle}>

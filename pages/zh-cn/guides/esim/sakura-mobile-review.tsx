@@ -1103,7 +1103,7 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
             对下面四类旅客来说值得，因为他们需要纯上网 eSIM 平台无法提供的服务。如果你的行程是在大城市玩一两周、手机支持 eSIM、只需要
             上网，就不需要它：{" "}
             <Link href="/zh-cn/guides/esim/best-esim-japan" className={tools.inlineLink}>日本eSIM推荐</Link>与{" "}
-            <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>Reddit eSIM 建议核对（英文）</Link>
+            <Link href="/zh-cn/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>Reddit eSIM 建议核对</Link>
             都列出了更便宜的选择，{" "}
             <Link href="/guides/esim" className={tools.inlineLink}>日本 eSIM 指南（英文）</Link>则说明怎么在出发前准备好日本 eSIM。
           </p>

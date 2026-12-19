@@ -1138,7 +1138,7 @@ export default function ThSakuraMobileReviewPage({ updated }: { updated: PageUpd
             ไม่จำเป็นต้องเลือก Sakura Mobile หากเที่ยวในเมืองใหญ่เป็นเวลา 1–2 สัปดาห์ มือถือใช้ eSIM ได้ และต้องการแค่อินเทอร์เน็ต{" "}
             <Link href="/th/guides/esim/best-esim-japan" className={tools.inlineLink}>เทียบ eSIM ญี่ปุ่น</Link>{" "}
             และ{" "}
-            <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>ตรวจสอบคำแนะนำ eSIM จาก Reddit (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>ตรวจสอบคำแนะนำ eSIM จาก Reddit</Link>{" "}
             มีตัวเลือกที่ถูกกว่าสำหรับทริปแบบนั้น และ{" "}
             <Link href="/guides/esim" className={tools.inlineLink}>คู่มือ eSIM ญี่ปุ่น (ภาษาอังกฤษ)</Link> อธิบายวิธีเตรียม eSIM ญี่ปุ่นก่อนเดินทาง
           </p>

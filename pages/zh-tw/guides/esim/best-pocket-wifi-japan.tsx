@@ -728,8 +728,8 @@ export default function ZhTwBestPocketWifiJapanPage({ updated }: { updated: Page
               外國人在日本申辦家用網路（英文）
             </Link>
             ；常見的 eSIM 建議以目前價格驗證的內容請見{" "}
-            <Link href="/guides/esim/best-esim-japan-reddit" style={linkStyle}>
-              Reddit 推薦的日本 eSIM 驗證（英文）
+            <Link href="/zh-tw/guides/esim/best-esim-japan-reddit" style={linkStyle}>
+              Reddit 推薦的日本 eSIM 驗證
             </Link>
             ，而我們的{" "}
             <Link href="/guides/attractions/japan-10-day-itinerary" style={linkStyle}>

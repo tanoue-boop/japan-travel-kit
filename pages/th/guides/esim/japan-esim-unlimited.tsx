@@ -128,7 +128,7 @@ const th = (f: Figures): EsimUnlimitedCopy => ({
         ราคาต่อวันคำนวณจากราคาปกติเป็นดอลลาร์สหรัฐของแต่ละแพ็กเกจหารด้วยจำนวนวัน แถว Sakura Mobile คือแพ็กเกจไม่จำกัดบน au
         ในข้อมูลราคาดอลลาร์สหรัฐ Ubigi ไม่มีแพ็กเกจไม่จำกัด 7 วันสำหรับญี่ปุ่นและไม่อยู่ในข้อมูลราคาที่ตรวจสอบทุกวัน จึงไม่แสดงราคา
         ราคา 7 และ 8 วันของ Ubigi และ Saily ที่ตรวจสอบจากหน้าของแต่ละเจ้าอยู่ในคู่มือ{" "}
-        <Link href="/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)" }}>eSIM ญี่ปุ่นที่ Reddit แนะนำ (ภาษาอังกฤษ)</Link>
+        <Link href="/th/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)" }}>eSIM ญี่ปุ่นที่ Reddit แนะนำ</Link>
       </>
     ),
     moreNote: (
@@ -148,7 +148,7 @@ const th = (f: Figures): EsimUnlimitedCopy => ({
         <Link href="/guides/esim/japan-esim-students" style={linkStyle}>eSIM ญี่ปุ่นสำหรับนักเรียน (ภาษาอังกฤษ)</Link> การเปรียบเทียบรวมแพ็กเกจปริมาณคงที่อยู่ใน{" "}
         <Link href="/th/guides/esim/best-esim-japan" style={linkStyle}>eSIM ญี่ปุ่น</Link> คำแนะนำในฟอรัมที่ว่า &ldquo;ซื้อแบบไม่จำกัดไปเลย&rdquo;
         ใช้ได้จริงไหม ตรวจสอบไว้ใน{" "}
-        <Link href="/guides/esim/best-esim-japan-reddit" style={linkStyle}>eSIM ญี่ปุ่นที่ Reddit แนะนำ (ภาษาอังกฤษ)</Link> ถ้าแพ็กเกจปริมาณคงที่ก็พอ{" "}
+        <Link href="/th/guides/esim/best-esim-japan-reddit" style={linkStyle}>eSIM ญี่ปุ่นที่ Reddit แนะนำ</Link> ถ้าแพ็กเกจปริมาณคงที่ก็พอ{" "}
         <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>eSIM ญี่ปุ่นที่ถูกที่สุด (ภาษาอังกฤษ)</Link> เรียงตามราคาต่อ GB
         และแสดงราคาที่ 1 GB, 10 GB และไม่จำกัด ส่วน{" "}
         <Link href="/guides/esim/japan-esim-data-plans" style={linkStyle}>คู่มือแพ็กเกจ eSIM ญี่ปุ่น (ภาษาอังกฤษ)</Link> คำนวณว่าต้องใช้กี่ GB

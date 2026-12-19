@@ -1350,6 +1350,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "eSIM ญี่ปุ่น เปรียบเทียบราคา 2026: ราคาต่อ GB และต่อวัน",
     thLabel: "eSIM ญี่ปุ่น เปรียบเทียบราคา",
   },
+  // Added 2026-12-20 (task jtk-20261220-TR02): "best eSIM for Japan Reddit" (GSC 2,187 impressions, 10
+  // clicks, position 8.6 in 28 days — the most-shown untranslated eSIM page), next to each language's
+  // best-esim-japan and japan-esim-unlimited. Titles lead with each market's phrasing: 일본 eSIM 추천 후기
+  // (Naver / Google Korea), 日本 eSIM 推薦 心得 (Taiwan / Hong Kong), 日本 eSIM 推荐 评价 (Singapore /
+  // Malaysia) and eSIM ญี่ปุ่น ยี่ห้อไหนดี (Thailand).
+  {
+    en: "/guides/esim/best-esim-japan-reddit",
+    zhTw: "/zh-tw/guides/esim/best-esim-japan-reddit",
+    zhTitle: "日本 eSIM 推薦 心得 2026：Reddit 網友評價 8 家價格比較",
+    zhLabel: "日本 eSIM Reddit 網友評價",
+    zhCn: "/zh-cn/guides/esim/best-esim-japan-reddit",
+    zhCnTitle: "日本 eSIM 推荐 评价 2026：Reddit 网友常提的 8 家价格对比",
+    zhCnLabel: "日本 eSIM Reddit 网友评价",
+    ko: "/ko/guides/esim/best-esim-japan-reddit",
+    koTitle: "일본 eSIM 추천 후기 2026: 레딧(Reddit)에서 꼽는 8곳 가격 비교",
+    koLabel: "일본 eSIM 레딧 추천 후기",
+    th: "/th/guides/esim/best-esim-japan-reddit",
+    thTitle: "eSIM ญี่ปุ่น ยี่ห้อไหนดี 2026: รีวิวจาก Reddit เปรียบเทียบราคา 8 ราย",
+    thLabel: "eSIM ญี่ปุ่น รีวิวจาก Reddit",
+  },
   // Added 2026-12-17 (task jtk-20261217-TR03): the Sapporo ski day trip (Teine 40 min, Kiroro, Rusutsu;
   // Klook ski day packages from Sapporo). Titles lead with each market's phrasing: 삿포로 스키장 당일치기
   // (Naver / Google Korea), 札幌 滑雪一日遊 (Taiwan / Hong Kong), 札幌 滑雪一日游 (Singapore / Malaysia) and

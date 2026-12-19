@@ -1290,8 +1290,8 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
             </li>
             <li>
               <span className={styles.proIcon}>▸</span>
-              <Link href="/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)", fontWeight: 600 }}>
-                Reddit 推荐什么（英文）
+              <Link href="/zh-cn/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)", fontWeight: 600 }}>
+                Reddit 推荐什么
               </Link>
               ——r/JapanTravel 的常见建议，对照本月的价格核查。
             </li>

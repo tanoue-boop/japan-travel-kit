@@ -131,7 +131,7 @@ const ko = (f: Figures): EsimUnlimitedCopy => ({
         하루 가격은 각 요금제의 미국 달러 정가를 일수로 나눈 값입니다. Sakura Mobile 행은 미국 달러 가격 정보의 au 무제한
         요금제입니다. Ubigi는 일본 7일 무제한 요금제를 팔지 않고 매일 확인하는 가격 정보에도 없어 가격을 싣지 않았습니다. 각 업체
         페이지에서 확인한 Ubigi와 Saily의 7일, 8일 가격은{" "}
-        <Link href="/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)" }}>일본 eSIM 레딧 추천 정리(영어)</Link>
+        <Link href="/ko/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)" }}>일본 eSIM 레딧 추천 정리</Link>
         에 있습니다.
       </>
     ),
@@ -153,7 +153,7 @@ const ko = (f: Figures): EsimUnlimitedCopy => ({
         <Link href="/guides/esim/japan-esim-students" style={linkStyle}>유학생용 일본 eSIM(영어)</Link>에 있습니다. 고정 용량 요금제를
         포함한 전체 비교는 <Link href="/ko/guides/esim/best-esim-japan" style={linkStyle}>일본 이심 추천</Link>, 커뮤니티에서 흔한
         &ldquo;무제한을 사라&rdquo;는 조언이 맞는지는{" "}
-        <Link href="/guides/esim/best-esim-japan-reddit" style={linkStyle}>일본 eSIM 레딧 추천(영어)</Link>에서 확인했습니다. 고정
+        <Link href="/ko/guides/esim/best-esim-japan-reddit" style={linkStyle}>일본 eSIM 레딧 추천</Link>에서 확인했습니다. 고정
         용량으로 충분하다면{" "}
         <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>가장 싼 일본 eSIM(영어)</Link>에서 1 GB당 가격순으로 정리하고
         1 GB, 10 GB, 무제한 가격을 보여 주며,{" "}

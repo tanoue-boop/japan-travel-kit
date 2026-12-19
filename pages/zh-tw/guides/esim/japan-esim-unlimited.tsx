@@ -120,7 +120,7 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
       <>
         每天價格是各方案的美元定價除以天數。Sakura Mobile 一列是美元價格資料中的 au 吃到飽方案；Ubigi 沒有日本 7 天吃到飽方案，也不在每天更新的價格資料中，因此不列價格。各自官網上的
         Ubigi 與 Saily 7 天、8 天價格，整理在{" "}
-        <Link href="/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)" }}>日本 eSIM Reddit 推薦整理（英文）</Link>。
+        <Link href="/zh-tw/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)" }}>日本 eSIM Reddit 推薦整理</Link>。
       </>
     ),
     moreNote: (
@@ -136,7 +136,7 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
         <Link href="/zh-tw/guides/esim/sakura-mobile-review" style={linkStyle}>Sakura Mobile 評價</Link>。留學一個月或一學期的學生很少需要吃到飽，實際需要的流量級距與價格在{" "}
         <Link href="/guides/esim/japan-esim-students" style={linkStyle}>學生用日本 eSIM（英文）</Link>。包含固定流量方案的整體比較在{" "}
         <Link href="/zh-tw/guides/esim/best-esim-japan" style={linkStyle}>日本網卡推薦</Link>；論壇常見的「買吃到飽就對了」建議是否成立，在{" "}
-        <Link href="/guides/esim/best-esim-japan-reddit" style={linkStyle}>日本 eSIM Reddit 推薦（英文）</Link>中檢視；如果固定流量就夠，{" "}
+        <Link href="/zh-tw/guides/esim/best-esim-japan-reddit" style={linkStyle}>日本 eSIM Reddit 推薦</Link>中檢視；如果固定流量就夠，{" "}
         <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>最便宜的日本 eSIM（英文）</Link>依每 GB 價格排序，並列出 1 GB、10 GB 與吃到飽的價格，
         <Link href="/guides/esim/japan-esim-data-plans" style={linkStyle}>日本 eSIM 流量方案指南（英文）</Link>則依旅行天數計算固定方案需要幾 GB。以所有業者的中位數比較吃到飽每天價格與固定方案每
         GB 價格，在{" "}

@@ -155,7 +155,7 @@ const th = (f: TrackerFigures): TrackerCopy => {
           วันในหน้านี้เป็นแพ็กเกจท่องเที่ยวที่ใช้อินเทอร์เน็ตอย่างเดียว หากต้องการสัญญาที่มีเบอร์ญี่ปุ่นสำหรับพำนักระยะยาว ดูคู่มือ{" "}
           <Link href="/guides/esim/japan-sim-card-long-term-stay" className={linkCls}>ซิมการ์ดสำหรับพำนักระยะยาว{EN}</Link> แพ็กเกจ 7
           วันแบบไหนเหมาะกับการใช้งานแบบไหน และทำไมจึงถูกแนะนำบ่อย อยู่ในคู่มือ{" "}
-          <Link href="/guides/esim/best-esim-japan-reddit" className={linkCls}>สรุป eSIM ญี่ปุ่นจาก Reddit{EN}</Link>
+          <Link href="/th/guides/esim/best-esim-japan-reddit" className={linkCls}>สรุป eSIM ญี่ปุ่นจาก Reddit</Link>
         </>
       ),
     },
@@ -304,7 +304,7 @@ const th = (f: TrackerFigures): TrackerCopy => {
           ทริปหนึ่งต้องใช้เน็ตเท่าไรอยู่ในคู่มือ{" "}
           <Link href="/guides/esim/japan-esim-data-plans" className={linkCls}>แพ็กเกจเน็ต eSIM ญี่ปุ่น{EN}</Link> และเกณฑ์การใช้งานที่เป็นธรรมอยู่ในคู่มือ{" "}
           <Link href="/th/guides/esim/japan-esim-unlimited" className={linkCls}>eSIM ญี่ปุ่น ไม่จำกัด</Link> หากต้องการเทียบคำแนะนำจากฟอรัมกับราคาเหล่านี้ ดูคู่มือ{" "}
-          <Link href="/guides/esim/best-esim-japan-reddit" className={linkCls}>eSIM ญี่ปุ่นจาก Reddit{EN}</Link> หากกำลังเทียบราคาเหล่านี้กับ{" "}
+          <Link href="/th/guides/esim/best-esim-japan-reddit" className={linkCls}>eSIM ญี่ปุ่นจาก Reddit</Link> หากกำลังเทียบราคาเหล่านี้กับ{" "}
           <Link href="/th/guides/esim/japan-airport-sim-cards" className={linkCls}>ซิมการ์ดที่สนามบินญี่ปุ่น</Link> ที่นาริตะ ฮาเนดะ หรือคันไซ
           คู่มือนั้นมีเคาน์เตอร์ ตู้ขาย และเวลาเปิดของแต่ละอาคารผู้โดยสาร
         </>

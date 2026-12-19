@@ -725,8 +725,8 @@ export default function ThBestPocketWifiJapanPage({ updated }: { updated: PageUp
               อินเทอร์เน็ตบ้านในญี่ปุ่นสำหรับชาวต่างชาติ (ภาษาอังกฤษ)
             </Link>{" "}
             เราได้ตรวจสอบคำแนะนำเกี่ยวกับ eSIM ที่มีการกล่าวถึงบ่อย โดยเปรียบเทียบกับราคาปัจจุบันไว้ใน{" "}
-            <Link href="/guides/esim/best-esim-japan-reddit" style={linkStyle}>
-              eSIM ญี่ปุ่นที่ Reddit แนะนำ (ภาษาอังกฤษ)
+            <Link href="/th/guides/esim/best-esim-japan-reddit" style={linkStyle}>
+              eSIM ญี่ปุ่นที่ Reddit แนะนำ
             </Link>{" "}
             และสามารถใช้{" "}
             <Link href="/guides/attractions/japan-10-day-itinerary" style={linkStyle}>

@@ -32,6 +32,7 @@ import BookingEsimCard from "../../../components/BookingEsimCard";
 import EsimVerdictBox from "../../../components/EsimVerdictBox";
 import { JW_ESIM_5G_FIXED, JW_ESIM_PLANS_URL, JW_ESIM_RECHECKED, JW_ESIM_SRC, JW_REL, jwEsim5g } from "../../../lib/japan-wireless";
 import { AIRALO_UNLIMITED_RULE, SIMBYE_UNLIMITED_RULE } from "../../../lib/a40-esim-snapshot";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 // Every price quoted on this page is read from data/esim-prices.json (refreshed daily),
 // so the figures the threads argue over are always checked against today's catalogue.
@@ -557,6 +558,7 @@ export default function BestEsimJapanRedditPage({ updated }: { updated: PageUpda
         <title>{TITLE}</title>
         <meta name="description" content={META_DESCRIPTION} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/esim/best-esim-japan-reddit" />
+        {hreflangLinks("/guides/esim/best-esim-japan-reddit")}
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/esim/best-esim-japan-reddit" />
         <meta property="og:description" content={META_DESCRIPTION} />

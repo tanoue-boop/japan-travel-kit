@@ -1358,7 +1358,7 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
           <h2 className={styles.sectionTitle}>상황이 더 구체적이라면</h2>
           <p className={styles.bodyText}>
             이 페이지는 일반적인 여행을 기준으로 다섯 사업자의 순위를 매깁니다. 흔한 몇몇 상황에서는 답이 달라지며,
-            각각 별도 가이드가 있습니다(모두 영어).
+            각각 별도 가이드가 있습니다(레딧 추천 후기 외에는 영어).
           </p>
           <ul className={styles.pickList}>
             <li>
@@ -1419,8 +1419,8 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
             </li>
             <li>
               <span className={styles.proIcon}>▸</span>
-              <Link href="/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)", fontWeight: 600 }}>
-                레딧 이용자들의 추천(영어)
+              <Link href="/ko/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)", fontWeight: 600 }}>
+                레딧 이용자들의 추천
               </Link>{" "}
               — r/JapanTravel의 단골 조언을 이번 달 가격과 대조.
             </li>

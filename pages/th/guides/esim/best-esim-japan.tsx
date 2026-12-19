@@ -1229,8 +1229,8 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
             </li>
             <li>
               <span className={styles.proIcon}>▸</span>
-              <Link href="/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)", fontWeight: 600 }}>
-                Reddit แนะนำอะไร (ภาษาอังกฤษ)
+              <Link href="/th/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)", fontWeight: 600 }}>
+                Reddit แนะนำอะไร
               </Link>{" "}
               — คำแนะนำประจำของ r/JapanTravel เทียบกับราคาเดือนนี้
             </li>

@@ -243,6 +243,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/esim/best-pocket-wifi-japan",
           "/zh-tw/guides/esim/japan-esim-unlimited",
           "/zh-tw/guides/esim/japan-esim-price-tracker",
+          "/zh-tw/guides/esim/best-esim-japan-reddit",
           "/zh-tw/guides/esim/sakura-mobile-review",
           "/zh-tw/guides/money/japan-ski-travel-insurance",
           "/zh-tw/guides/money/best-travel-insurance-japan",
@@ -429,6 +430,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "日本 eSIM 吃到飽每天 $2.33–$5.42（7 天、15 天方案），Simbye 7 天 $19.99 最便宜，但多數在每天 1～3 GB 後降速：eSIM Go 1 GB、Simbye 2 GB、Airalo 3 GB、Klook eSIM 10 GB。比較網路、熱點分享上限與每天 3 GB 方案。",
       "/zh-tw/guides/esim/japan-esim-price-tracker":
         "日本 eSIM（日本網卡）價格比較：各業者官網價格每天或每月重新確認，列出 1 週 3–10 GB 與吃到飽的價格區間、每 GB 與每天價格、各旅遊天數最便宜的方案，以及機場門市價格。",
+      "/zh-tw/guides/esim/best-esim-japan-reddit":
+        "Reddit 網友評價常提到的 Airalo、Holafly、eSIM Go 等 8 家日本 eSIM，以官網 7 天價格比較推薦理由、網路、吃到飽每日高速流量與注意事項，並列出 docomo、SoftBank、KDDI 網路的差別。",
     },
     englishTitle: "還沒翻譯的部分",
     englishIntro:
@@ -585,6 +588,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/esim/best-pocket-wifi-japan",
           "/zh-cn/guides/esim/japan-esim-unlimited",
           "/zh-cn/guides/esim/japan-esim-price-tracker",
+          "/zh-cn/guides/esim/best-esim-japan-reddit",
           "/zh-cn/guides/esim/sakura-mobile-review",
           "/zh-cn/guides/money/japan-ski-travel-insurance",
           "/zh-cn/guides/money/best-travel-insurance-japan",
@@ -771,6 +775,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "日本 eSIM 无限流量每天 $2.33–$5.42（7 天、15 天套餐），Simbye 7 天 $19.99 最便宜，但多数在每天 1～3 GB 后降速：eSIM Go 1 GB、Simbye 2 GB、Airalo 3 GB、Klook eSIM 10 GB。比较网络、热点共享上限与每天 3 GB 套餐。",
       "/zh-cn/guides/esim/japan-esim-price-tracker":
         "日本 eSIM 价格比较：各服务商官网价格每天或每月重新核对，列出 1 周 3–10 GB 和无限流量的价格区间、每 GB 和每天价格、各行程天数最便宜的套餐，以及机场门店价格。",
+      "/zh-cn/guides/esim/best-esim-japan-reddit":
+        "Reddit 网友常提的 Airalo、Holafly、eSIM Go 等 8 家日本 eSIM 上网卡，按官网 7 天价格对比推荐理由、网络、无限流量每天的高速流量和注意事项，并说明 docomo、SoftBank、KDDI 网络的区别。",
     },
     englishTitle: "尚未推出中文版的内容",
     englishIntro:
@@ -901,6 +907,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/esim/best-pocket-wifi-japan",
           "/ko/guides/esim/japan-esim-unlimited",
           "/ko/guides/esim/japan-esim-price-tracker",
+          "/ko/guides/esim/best-esim-japan-reddit",
           "/ko/guides/esim/sakura-mobile-review",
           "/ko/guides/money/japan-ski-travel-insurance",
           "/ko/guides/money/best-travel-insurance-japan",
@@ -1110,6 +1117,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "일본 eSIM 무제한은 7일, 15일 요금제 기준 하루 $2.33~$5.42이며 Simbye 7일 $19.99가 가장 저렴합니다. 대부분 하루 1~3 GB 이후 속도가 느려지며 eSIM Go는 1 GB, Simbye는 2 GB, Airalo는 3 GB, 클룩 eSIM은 10 GB입니다. 통신망, 핫스팟 한도, 하루 3 GB 요금제도 비교했습니다.",
       "/ko/guides/esim/japan-esim-price-tracker":
         "일본 eSIM 가격 비교: 각 업체 공식 사이트 가격을 매일 또는 매월 다시 확인해 1주일 3~10 GB와 무제한의 가격 범위, 1 GB당 가격과 하루 가격, 여행 기간별 최저 요금제, 공항 매장 가격을 정리했습니다.",
+      "/ko/guides/esim/best-esim-japan-reddit":
+        "레딧(Reddit)에서 자주 거론되는 Airalo·Holafly·eSIM Go 등 일본 eSIM 8곳을 공식 7일 가격으로 비교했습니다. 추천 이유, 통신망, 무제한의 하루 고속 데이터, 주의할 점과 docomo·SoftBank·KDDI의 차이를 정리했습니다.",
     },
     englishTitle: "아직 번역되지 않은 부분",
     englishIntro:
@@ -1230,6 +1239,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/esim/best-pocket-wifi-japan",
           "/th/guides/esim/japan-esim-unlimited",
           "/th/guides/esim/japan-esim-price-tracker",
+          "/th/guides/esim/best-esim-japan-reddit",
           "/th/guides/esim/sakura-mobile-review",
           "/th/guides/money/japan-ski-travel-insurance",
           "/th/guides/money/best-travel-insurance-japan",
@@ -1435,6 +1445,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "eSIM ญี่ปุ่นไม่จำกัดราคาวันละ $2.33–$5.42 (แพ็กเกจ 7 และ 15 วัน) Simbye 7 วัน $19.99 ถูกที่สุด แต่ส่วนใหญ่ลดความเร็วหลังวันละ 1–3 GB: eSIM Go 1 GB, Simbye 2 GB, Airalo 3 GB, Klook eSIM 10 GB เทียบเครือข่าย การแชร์เน็ต และแพ็กเกจวันละ 3 GB",
       "/th/guides/esim/japan-esim-price-tracker":
         "eSIM ญี่ปุ่น เปรียบเทียบราคา: ราคาจากเว็บไซต์ทางการของผู้ให้บริการแต่ละราย ตรวจซ้ำทุกวันหรือทุกเดือน ช่วงราคา 1 สัปดาห์ 3–10 GB และแบบไม่จำกัด ราคาต่อ GB และต่อวัน แพ็กเกจที่ถูกที่สุดตามจำนวนวัน และราคาร้านในสนามบิน",
+      "/th/guides/esim/best-esim-japan-reddit":
+        "รีวิวจาก Reddit: eSIM ญี่ปุ่น 8 ราย เช่น Airalo, Holafly, eSIM Go เปรียบเทียบด้วยราคา 7 วันจากเว็บไซต์ทางการ พร้อมเหตุผลที่ถูกแนะนำ เครือข่าย ความเร็วสูงต่อวันของแพ็กเกจไม่จำกัด ข้อควรระวัง และความต่างของ docomo, SoftBank, KDDI",
     },
     englishTitle: "ส่วนที่ยังไม่ได้แปล",
     englishIntro:

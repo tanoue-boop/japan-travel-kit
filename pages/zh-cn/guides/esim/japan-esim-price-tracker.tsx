@@ -155,7 +155,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
           按每天价格算是的；按总价算，要停留足够久才划算。30 天无限流量套餐的中位数是 {f.day30MedUnl}（每天 {f.day30MedUnlPerDay}），7 天则是{" "}
           {f.day7MedUnl}（每天 {f.day7MedUnlPerDay}），所以 1 到 2 周的行程，选择与出行日期相符的套餐更便宜。这里的 30 天套餐都是纯数据旅游套餐；长期停留需要日本手机号码的合约，请看{" "}
           <Link href="/guides/esim/japan-sim-card-long-term-stay" className={linkCls}>长期停留 SIM 卡指南{EN}</Link>。哪个 7 天套餐适合哪种用途、为什么经常被推荐，整理在{" "}
-          <Link href="/guides/esim/best-esim-japan-reddit" className={linkCls}>日本 eSIM Reddit 推荐整理{EN}</Link>。
+          <Link href="/zh-cn/guides/esim/best-esim-japan-reddit" className={linkCls}>日本 eSIM Reddit 推荐整理</Link>。
         </>
       ),
     },
@@ -301,7 +301,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
           <Link href="/guides/esim/cheapest-esim-japan" className={linkCls}>最便宜的日本 eSIM{EN}</Link>；行程需要多少流量请看{" "}
           <Link href="/guides/esim/japan-esim-data-plans" className={linkCls}>日本 eSIM 流量套餐指南{EN}</Link>；合理使用限制请看{" "}
           <Link href="/zh-cn/guides/esim/japan-esim-unlimited" className={linkCls}>日本 eSIM 无限流量</Link>比较。想把论坛上的建议和这些价格对照，请看{" "}
-          <Link href="/guides/esim/best-esim-japan-reddit" className={linkCls}>日本 eSIM Reddit 推荐{EN}</Link>。如果要和成田、羽田或关西的{" "}
+          <Link href="/zh-cn/guides/esim/best-esim-japan-reddit" className={linkCls}>日本 eSIM Reddit 推荐</Link>。如果要和成田、羽田或关西的{" "}
           <Link href="/zh-cn/guides/esim/japan-airport-sim-cards" className={linkCls}>日本机场 SIM 卡</Link>比较，该指南整理了各航站楼的柜台、自动售货机和营业时间。
         </>
       ),

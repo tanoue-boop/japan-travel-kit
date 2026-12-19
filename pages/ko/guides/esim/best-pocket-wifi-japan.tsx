@@ -800,8 +800,8 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
               외국인을 위한 일본 인터넷(영어)
             </Link>
             에 있습니다. 흔히 듣는 eSIM 조언을 현재 가격으로 확인한{" "}
-            <Link href="/guides/esim/best-esim-japan-reddit" style={linkStyle}>
-              레딧 추천 일본 eSIM 확인(영어)
+            <Link href="/ko/guides/esim/best-esim-japan-reddit" style={linkStyle}>
+              레딧 추천 일본 eSIM 확인
             </Link>
             과, 인터넷이 필요한 날을 일정으로 정리한{" "}
             <Link href="/guides/attractions/japan-10-day-itinerary" style={linkStyle}>

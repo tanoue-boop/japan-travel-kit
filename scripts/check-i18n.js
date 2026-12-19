@@ -339,6 +339,15 @@ const SEARCH_TERMS = {
   // Malaysia) and eSIM ญี่ปุ่น เปรียบเทียบราคา (Thailand).
   // R03 (2026-12-17): zh-tw / zh-cn move to 日本 eSIM 網卡價格 / 网卡价格, the words of the Chinese
   // queries that landed on the English page (日本esim 網卡 價格 / cost / pricing).
+  // Added 2026-12-20 (TR02): "best eSIM for Japan Reddit" as each market searches it — 일본 eSIM 추천
+  // 후기 (Naver / Google Korea), 日本 eSIM 推薦 心得 (Taiwan / Hong Kong), 日本 eSIM 推荐 评价 (Singapore /
+  // Malaysia) and eSIM ญี่ปุ่น ยี่ห้อไหนดี (Thailand).
+  "/guides/esim/best-esim-japan-reddit": {
+    "zh-tw": "日本 eSIM 推薦 心得",
+    "zh-cn": "日本 eSIM 推荐 评价",
+    ko: "일본 eSIM 추천 후기",
+    th: "eSIM ญี่ปุ่น ยี่ห้อไหนดี",
+  },
   "/guides/esim/japan-esim-price-tracker": {
     "zh-tw": "日本 eSIM 網卡價格",
     "zh-cn": "日本 eSIM 网卡价格",

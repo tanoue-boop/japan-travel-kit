@@ -1145,7 +1145,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
             아래 네 유형의 여행자에게는 살 만합니다. 데이터 전용 eSIM 업체에서는 제공하지 않는 서비스가 필요하기 때문입니다. 대도시를
             1~2주 여행하고, 휴대폰이 eSIM을 지원하며, 모바일 데이터만 필요하다면 필요 없습니다.{" "}
             <Link href="/ko/guides/esim/best-esim-japan" className={tools.inlineLink}>일본 이심 추천</Link>과{" "}
-            <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>Reddit eSIM 조언 검증(영어)</Link>에 그런
+            <Link href="/ko/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>Reddit eSIM 조언 검증</Link>에 그런
             여행에 더 저렴한 선택지가 있고,{" "}
             <Link href="/guides/esim" className={tools.inlineLink}>일본 eSIM 가이드(영어)</Link>에 출국 전에 일본 eSIM을 준비하는
             방법이 있습니다.
