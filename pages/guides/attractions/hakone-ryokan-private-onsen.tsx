@@ -32,7 +32,6 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import Stay22Map from "../../../components/Stay22Map";
-import PartnerPrimaryCta from "../../../components/PartnerPrimaryCta";
 import type { KlookTour } from "../../../lib/klook-links";
 import { tripcomHotelListUrl } from "../../../lib/tripcom-links";
 import { agodaCityUrl } from "../../../lib/agoda-links";
@@ -875,17 +874,22 @@ export default function HakoneRyokanPrivateOnsenPage({ updated }: { updated: Pag
           </div>
         </section>
 
-        <PartnerPrimaryCta
-          partner="tripcom"
-          position="top"
-          href={TRIPCOM}
-          second={{ href: AGODA, label: "Compare Hakone hotels on Agoda", partnerName: "Agoda" }}
-          label="Compare Hakone ryokan on Trip.com"
-          heading="Compare the Same Dates on Trip.com and Agoda"
-        >
-          Open the Hakone list with your dates and check that the room type itself says open-air bath or private
-          onsen. Prices are each site&apos;s own and change by date.
-        </PartnerPrimaryCta>
+        {/* Trip.com and Agoda beside Klook (plain links, the same attributes as components/HotelStayBlock.tsx). */}
+        <section className={styles.bodySection} data-placement="hotel-compare" data-product-type="hotel">
+          <h2 className={styles.sectionTitle}>Compare the Same Dates on Trip.com and Agoda</h2>
+          <p className={styles.bodyText}>
+            Open the Hakone list with your dates and check that the room type itself says open-air bath or private
+            onsen. Prices are each site&apos;s own and change by date.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <a href={TRIPCOM} target="_blank" rel="sponsored nofollow noopener" data-partner="tripcom" className={styles.verdictBtn}>
+              Compare Hakone ryokan on Trip.com →
+            </a>
+            <a href={AGODA} target="_blank" rel="sponsored nofollow noopener" data-partner="agoda" className={styles.verdictBtn}>
+              Compare Hakone hotels on Agoda →
+            </a>
+          </div>
+        </section>
 
         <EsimCtaTop />
 
