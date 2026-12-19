@@ -387,7 +387,7 @@ export default function CnMtFujiDayTourPage({ updated }: { updated: PageUpdated 
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             铁路方面——周游券到底值不值得买，以及部分行程的新干线返程怎么搭配——请看我们的{" "}
-            <Link href="/guides/transport/jr-pass-guide">JR Pass 攻略（英文）</Link>和{" "}
+            <Link href="/zh-cn/guides/transport/jr-pass-guide">JR Pass 攻略</Link>和{" "}
             <Link href="/zh-cn/guides/transport/tokyo-transportation">东京交通攻略</Link>。
           </p>
         </section>
@@ -417,7 +417,7 @@ export default function CnMtFujiDayTourPage({ updated }: { updated: PageUpdated 
             { href: "/zh-cn/guides/attractions/tokyo-skytree-tickets", title: "东京晴空塔门票（2026）：票价、350 米与 450 米观景台怎么选" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "富士山自助一日游（东京出发·2026）：自己怎么去（英文）" },
             { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24/48/72小时价格 ¥1,000起" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略（2026）：价格、值不值得与购买方式（英文）" },
+            { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 攻略（2026）：价格、值不值得与购买方式" },
             { href: "/zh-cn/guides/attractions/shibuya-sky-tickets", title: "SHIBUYA SKY（涩谷天空）门票（2026）：票价、最佳时段与预约方式" },
             { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },
           ]}

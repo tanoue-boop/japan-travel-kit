@@ -423,6 +423,13 @@ const SEARCH_TERMS = {
   },
   // Added 2026-11-27 (TR02): the route as Korean, Taiwan / Hong Kong, Simplified Chinese and
   // Thai results write it.
+  // Added 2026-12-20 (TR03): the JR Pass price page, in each market's phrasing.
+  "/guides/transport/jr-pass-guide": {
+    "zh-tw": "JR Pass 全國版 划算嗎",
+    "zh-cn": "JR Pass 全国版 攻略",
+    ko: "JR 패스 구매 방법",
+    th: "JR Pass วิธีซื้อ คุ้มไหม",
+  },
   "/guides/transport/tokyo-to-osaka-shinkansen": {
     "zh-tw": "東京到大阪新幹線",
     "zh-cn": "东京到大阪新干线",

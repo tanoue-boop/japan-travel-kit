@@ -858,8 +858,8 @@ export default function ThIcCardsJapanPage({ updated }: { updated: PageUpdated }
           </p>
           <p className={styles.bodyText}>
             เมื่อเปรียบเทียบค่าใช้จ่ายแล้ว จะเห็นความแตกต่างได้อย่างชัดเจน JAPAN RAIL PASS แบบ Ordinary สำหรับ 7 วันทั่วประเทศราคา ¥50,000 เมื่อซื้อออนไลน์ หรือ ¥53,000 ถ้าซื้อใบแลกพาส (Exchange Order) จากตัวแทนจำหน่ายในต่างประเทศ (ตรวจสอบเมื่อ {PASS_CHECKED}) ส่วนบัตร IC ที่ใช้ควบคู่กันมีเงินมัดจำเพียง ¥500 ซึ่งสามารถขอคืนได้{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
-              คู่มือ JR Pass (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/jr-pass-guide" style={linkStyle}>
+              คู่มือ JR Pass
             </Link>{" "}
             เปรียบเทียบราคาพาสกับค่าโดยสารตามเส้นทางที่คุณจะเดินทางจริง
           </p>
@@ -1112,7 +1112,7 @@ export default function ThIcCardsJapanPage({ updated }: { updated: PageUpdated }
             { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },
             { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: พาส 24/48/72 ชม. ราคา ¥1,000–¥2,000" },
             { href: "/th/guides/transport/osaka-metro-pass", title: "ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },
-            { href: "/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: คุ้มสำหรับทริปญี่ปุ่นไหม (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: คุ้มสำหรับทริปญี่ปุ่นไหม" },
             { href: "/th/guides/esim/best-esim-japan", title: "eSIM ญี่ปุ่น 2026: เปรียบเทียบแพ็กเกจ รวมถึง eSIM ญี่ปุ่นจาก Klook" },
             { href: "/th", title: "คู่มือภาษาไทยทั้งหมด →" },
           ]}

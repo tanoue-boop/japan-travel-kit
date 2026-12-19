@@ -420,8 +420,8 @@ export default function ZhTwHokkaidoRailPassPage({ updated }: { updated: PageUpd
           </p>
           <p className={styles.bodyText}>
             如果從東京搭乘鐵路前來，有兩種做法：只另購這一段新幹線車票，在函館開始使用北海道周遊券；或比較可跨越海峽的周遊券價格。全國版{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
-              JAPAN RAIL PASS（英文）
+            <Link href="/zh-tw/guides/transport/jr-pass-guide" style={linkStyle}>
+              JAPAN RAIL PASS
             </Link>
             可搭乘北海道新幹線，JR 東日本的部分請見{" "}
             <Link href="/zh-tw/guides/transport/jr-east-pass" style={linkStyle}>
@@ -496,8 +496,8 @@ export default function ZhTwHokkaidoRailPassPage({ updated }: { updated: PageUpd
           </Table>
           <p className={styles.bodyText} style={muted}>
             北海道周遊券價格於 {CHECKED} 在 jrhokkaido.co.jp 確認；區域周遊券在車站購買貴 ¥1,000，且只在特定車站（新千歲機場、札幌，以及旭川或登別）販售或兌換。JAPAN RAIL PASS 價格為 2026 年 10 月 1 日調價後的海外通路價格，出自{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={sourceLink}>
-              JR Pass 攻略（英文）
+            <Link href="/zh-tw/guides/transport/jr-pass-guide" style={sourceLink}>
+              JR Pass 攻略
             </Link>
             。
           </p>
@@ -623,7 +623,7 @@ export default function ZhTwHokkaidoRailPassPage({ updated }: { updated: PageUpd
             { href: "/zh-tw/guides/attractions/sapporo-snow-festival-tours", title: "札幌雪祭 2027：日期 2/4–11、交通、旅行團" },
             { href: "/zh-tw/guides/attractions/niseko-ski-tours", title: "二世谷滑雪（2027）：接送、教練課與四大區域" },
             { href: "/zh-tw/guides/transport/jr-east-pass", title: "JR東日本鐵路周遊券 2026：5 天 ¥35,000，東北與長野新潟地區是否划算" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 價格 2026：新價格與是否划算（英文）" },
+            { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 價格 2026：新價格與是否划算" },
             { href: "/zh-tw/guides/attractions/japan-winter-itinerary", title: "日本冬季自由行 2026-27：12月、1月 7天/10天行程與雪季" },
             { href: "/guides/transport", title: "更多交通攻略（英文）" },
           ]}

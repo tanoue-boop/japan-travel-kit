@@ -863,8 +863,8 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
               JR东京广域周游券攻略
             </Link>
             比较了关东各个一日游在什么条件下买周游券更划算，{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
-              JR Pass 攻略（英文）
+            <Link href="/zh-cn/guides/transport/jr-pass-guide" style={linkStyle}>
+              JR Pass 攻略
             </Link>
             则用同样方式分析全国版周游券是否划算。
           </p>

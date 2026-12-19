@@ -824,8 +824,8 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
             價格於{R06}在 JR 東日本周遊券頁面再次確認；有效期間與購買資格於{CHECKED}確認；¥15,000 調整為 {ADULT}{" "}
             出自 2026 年 1 月 28 日新推出與調整周遊券的新聞稿。未滿 6 歲的規定依 Klook 商品頁說明。全國版周遊券、2026 年 10
             月的漲價與是否划算的計算，請見
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>
-              JR Pass 價格攻略（英文）
+            <Link href="/zh-tw/guides/transport/jr-pass-guide" style={textLink}>
+              JR Pass 價格攻略
             </Link>
             。
           </p>
@@ -1264,8 +1264,8 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
             ¥50,000、海外代理商 ¥53,000（14 天 ¥80,000／¥84,000，21 天 ¥100,000／¥105,000）。最容易混淆的是表格中的第三列：
             <strong>JR EAST PASS（長野、新潟地區）</strong>與東北地區周遊券都已於 2026 年 3 月 13
             日停售，仍推薦這個冬天使用它們的攻略，介紹的是買不到的周遊券。全國版 JR Pass 是否划算的試算，請見
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>
-              JR Pass 攻略（英文）
+            <Link href="/zh-tw/guides/transport/jr-pass-guide" style={textLink}>
+              JR Pass 攻略
             </Link>
             ，過了輕井澤之後的北陸路線請見
             <Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={textLink}>
@@ -1387,7 +1387,7 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
           items={[
             { href: "/zh-tw/guides/transport/jr-east-pass", title: "JR東日本鐵路周遊券 2026：5 天 ¥35,000，東北與長野新潟地區是否划算" },
             { href: "/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "東京到GALA湯澤 2026-27：新幹線時間・票價・開放日" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：價格、是否划算與購買方式（英文）" },
+            { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：價格、是否划算與購買方式" },
             { href: "/zh-tw/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "河口湖一日遊 2026：東京到河口湖交通，巴士、富士回遊或一日遊行程" },
             { href: "/guides/attractions/nikko-day-trip", title: "東京出發日光一日遊（2026）：交通、費用與是否參加行程（英文）" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "東京出發輕井澤一日遊（2026）：新幹線時間與行程比較（英文）" },

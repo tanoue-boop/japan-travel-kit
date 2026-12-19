@@ -614,7 +614,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            JR東日本鐵路周遊券於 {CHECKED}確認；東京廣域周遊券依我們的<Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={textLink}>JR東京廣域周遊券攻略</Link>（{WIDE_CHECKED}）；2026 年 10 月 1 日起海外代理商的 JAPAN RAIL PASS 價格依<Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>JR Pass 攻略（英文）</Link>。
+            JR東日本鐵路周遊券於 {CHECKED}確認；東京廣域周遊券依我們的<Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={textLink}>JR東京廣域周遊券攻略</Link>（{WIDE_CHECKED}）；2026 年 10 月 1 日起海外代理商的 JAPAN RAIL PASS 價格依<Link href="/zh-tw/guides/transport/jr-pass-guide" style={textLink}>JR Pass 攻略</Link>。
           </p>
         </section>
 
@@ -711,7 +711,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
             { href: "/guides/attractions/zao-snow-monsters-tour", title: "藏王樹冰之旅（2026–27）：季節、纜車與一日遊（英文）" },
             { href: "/zh-tw/guides/transport/hokuriku-arch-pass", title: "JR 北陸拱型鐵路周遊券 2026：¥35,000 價格與是否划算" },
             { href: "/zh-tw/guides/transport/tokyo-wide-pass", title: "JR東京廣域周遊券 2026：價格 ¥16,000、適用範圍與是否划算" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 價格 2026：新價格與是否划算（英文）" },
+            { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 價格 2026：新價格與是否划算" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "東京到金澤新幹線（2026）：時間、價格與周遊券（英文）" },
             { href: "/zh-tw/guides/transport/hokkaido-rail-pass", title: "北海道鐵路周遊券（2026）：價格與是否划算" },
             { href: "/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "東京到GALA湯澤 2026-27：新幹線時間・票價・開放日" },

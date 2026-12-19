@@ -501,8 +501,8 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
           </p>
           <p className={styles.bodyText}>
             같은 주에 히로시마나 가나자와까지 가는 등 열차 이동이 훨씬 많아지면 패스가 더 저렴해지기 시작합니다.{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
-              JR 패스 가이드(영어)
+            <Link href="/ko/guides/transport/jr-pass-guide" style={linkStyle}>
+              JR 패스 가이드
             </Link>
             에서 내 일정으로 몇 회 이상 이용하면 더 저렴한지 계산할 수 있습니다.
           </p>
@@ -649,7 +649,7 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
             { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "도쿄·교토·오사카 7일 일정(2026)(영어)" },
             { href: "/guides/attractions/japan-14-day-itinerary", title: "일본 14일 일정(2026): 2주 날짜별 정리(영어)" },
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "오사카 출발 교토·나라 당일 투어(2026)(영어)" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 이득인 경우, 구매 방법(영어)" },
+            { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 이득인 경우, 구매 방법" },
             { href: "/guides/transport/shinkansen-guide", title: "신칸센 가이드 2026: 티켓, 패스, 팁(영어)" },
             { href: "/guides/transport/kyoto-transportation", title: "교토 교통 가이드(2026): 명소별 이동 방법과 요금(영어)" },
             { href: "/guides/transport", title: "일본 교통수단 비교(영어)" },
@@ -663,8 +663,8 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
             <p className={styles.ctaBannerDesc}>
               JR 패스와 개별 승차권을 비교하고, 2026년 가격과 실제 노선 예시로 내 일정에서 패스가 더 저렴한지 확인하세요.
             </p>
-            <Link href="/guides/transport/jr-pass-guide" className={styles.ctaBannerBtn}>
-              JR 패스 가이드 읽기(영어) →
+            <Link href="/ko/guides/transport/jr-pass-guide" className={styles.ctaBannerBtn}>
+              JR 패스 가이드 읽기 →
             </Link>
           </div>
         </div>

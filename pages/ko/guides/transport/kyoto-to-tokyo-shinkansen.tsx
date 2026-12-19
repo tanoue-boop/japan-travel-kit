@@ -794,8 +794,8 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             전용 티켓이 필요하고, &ldquo;그린카, 보통차 지정석, 보통차 자유석 모두 같은 가격&rdquo;입니다. 도쿄–교토 구간은{" "}
             <strong>{NOZOMI_TICKET}</strong>이며, &ldquo;승차일 1개월 전부터 승차 당일까지&rdquo; 지정석 발매기, JR 매표소,
             여행 센터에서 판매합니다.{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
-              JR 패스 가격 가이드(영어)
+            <Link href="/ko/guides/transport/jr-pass-guide" style={linkStyle}>
+              JR 패스 가격 가이드
             </Link>
             에서 2026년 10월 가격을 내 일정의 구간과 비교할 수 있고,{" "}
             <Link href="/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary" style={linkStyle}>
@@ -1048,7 +1048,7 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             { href: "/guides/attractions/kyoto-day-trip-from-tokyo", title: "도쿄에서 교토 당일치기: 열차, 비용, 일정(2026, 영어)" },
             { href: "/ko/guides/transport/tokyo-to-kyoto", title: "도쿄 교토 신칸센 2026: 가격, 소요 시간, 가장 싼 방법" },
             { href: "/guides/transport/shinkansen-guide", title: "신칸센 가이드 2026: 티켓, 패스, 처음 타는 사람을 위한 팁(영어)" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 이득인 경우, 구매 방법(영어)" },
+            { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 이득인 경우, 구매 방법" },
             { href: "/ko/guides/transport/tokyo-to-nagoya-shinkansen", title: "도쿄 나고야 신칸센 가격 2026: 11,100엔·1시간 33분" },
             { href: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "도쿄–히로시마 신칸센: 소요 시간, 요금, JR 패스(영어)" },
             { href: "/guides/transport/kyoto-transportation", title: "교토 교통 가이드(2026): 버스, 열차, 택시(영어)" },

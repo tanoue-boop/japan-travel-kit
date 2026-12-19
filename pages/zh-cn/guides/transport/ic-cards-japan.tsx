@@ -859,8 +859,8 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
           </p>
           <p className={styles.bodyText}>
             价格差距大到不用多想。全国普通车厢 7 日券在线购买 ¥50,000，向海外旅行社购买兑换券则为 ¥53,000（{PASS_CHECKED}核实）；搭配使用的交通卡只需要可退还的 ¥500 押金。我们的{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
-              JR Pass 指南（英文）
+            <Link href="/zh-cn/guides/transport/jr-pass-guide" style={linkStyle}>
+              JR Pass 指南
             </Link>{" "}
             用你实际要坐的路段计算通票是否划算。
           </p>
@@ -1113,7 +1113,7 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
             { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },
             { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24/48/72小时价格 ¥1,000起" },
             { href: "/zh-cn/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：¥820 划算吗？vs 大阪周游卡" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：日本旅行买 JR Pass 划算吗？（英文）" },
+            { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：日本旅行买 JR Pass 划算吗？" },
             { href: "/zh-cn/guides/esim/best-esim-japan", title: "日本eSIM推荐（2026）：上网卡方案比较与 Klook 日本 eSIM" },
             { href: "/zh-cn", title: "简体中文版所有攻略 →" },
           ]}

@@ -518,8 +518,8 @@ export default function KoKawaguchikoDayTripFromTokyoPage({ updated }: { updated
             신주쿠 버스와 후지카이유는 {LAST_CHECKED}에 최종 확인했고(후지큐 버스, 후지큐 철도), 다른 버스 터미널과 오쓰키–가와구치코
             요금은 {CHECKED}에 확인했습니다. 변경될 수 있으니 예매할 때 확인하세요. 후지큐코선은 사철이므로 JR 패스(Japan Rail
             Pass)는 오쓰키까지만 사용할 수 있습니다.{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>
-              JR 패스 가이드(영어)
+            <Link href="/ko/guides/transport/jr-pass-guide" style={textLink}>
+              JR 패스 가이드
             </Link>
             에서 여행 전체로 보았을 때 패스가 이득인지 계산했습니다. 예외는{" "}
             <Link href="/ko/guides/transport/tokyo-wide-pass" style={textLink}>
@@ -738,7 +738,7 @@ export default function KoKawaguchikoDayTripFromTokyoPage({ updated }: { updated
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "도쿄 출발 하코네 당일치기(2026): 시간대별 일정, 비용, 투어 (영어)" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "도쿄 3일 일정(2026): 무엇을 어떤 순서로 예약할까 (영어)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "도쿄에서 즐길 거리(2026): 미리 예매할 곳과 바로 방문할 수 있는 곳 (영어)" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 살 만할까, 구매 방법 (영어)" },
+            { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 살 만할까, 구매 방법" },
             { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비" },
             { href: "/ko", title: "일본 여행 준비 가이드 전체 보기" },
           ]}

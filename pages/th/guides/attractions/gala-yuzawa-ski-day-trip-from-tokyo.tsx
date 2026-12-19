@@ -853,8 +853,8 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
               คู่มือ JR Tokyo Wide Pass
             </Link>{" "}
             แสดงการคำนวณความคุ้มค่าของพาสสำหรับทุกทริปไปเช้าเย็นกลับในคันโต และ
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
-              คู่มือ JR Pass (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/jr-pass-guide" style={linkStyle}>
+              คู่มือ JR Pass
             </Link>{" "}
             แสดงการคำนวณแบบเดียวกันสำหรับพาสทั่วประเทศ
           </p>

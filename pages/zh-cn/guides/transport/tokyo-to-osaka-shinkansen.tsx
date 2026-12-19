@@ -610,8 +610,8 @@ export default function ZhCnTokyoToOsakaShinkansenPage({ updated }: { updated: P
           />
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
             14 日和 21 日普通车厢周游券的网上购买价格分别为 ¥80,000、¥100,000，旅行社 ¥84,000、¥105,000。
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
-              JR Pass 价格攻略（英文）
+            <Link href="/zh-cn/guides/transport/jr-pass-guide" style={linkStyle}>
+              JR Pass 价格攻略
             </Link>
             整理了 2026 年 10 月的涨价，并根据你的实际乘车区间计算是否划算。想经由金泽前往大阪吗？
             <Link href="/zh-cn/guides/transport/hokuriku-arch-pass" style={linkStyle}>
@@ -848,7 +848,7 @@ export default function ZhCnTokyoToOsakaShinkansenPage({ updated }: { updated: P
             { href: "/zh-cn/guides/transport/tokyo-to-kyoto", title: "东京到京都新干线 2026：票价、车程时间与最便宜的方式" },
             { href: "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen", title: "京都到东京新干线 2026：票价、车程时间与购票方式" },
             { href: "/zh-cn/guides/transport/tokyo-to-nagoya-shinkansen", title: "东京到名古屋新干线 2026：票价、车程时间与购票方式" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：10 月 1 日新价格与是否划算（英文）" },
+            { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：10 月 1 日新价格与是否划算" },
             { href: "/zh-cn", title: "简体中文版所有攻略 →" },
           ]}
         />

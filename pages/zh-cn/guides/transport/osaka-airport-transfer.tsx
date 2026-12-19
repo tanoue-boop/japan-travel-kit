@@ -886,7 +886,7 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪 2 日行程（英文）" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "大阪、京都 3 日行程（英文）" },
             { href: "/zh-cn/guides/transport/tokyo-airport-transfer", title: "成田机场到东京：成田、羽田机场交通比较" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：是否划算（英文）" },
+            { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：是否划算" },
             { href: "/zh-cn/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 区别与怎么选" },
             { href: "/zh-cn", title: "简体中文版全部攻略 →" },
           ]}
@@ -898,8 +898,8 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
             <p className={styles.ctaBannerDesc}>
               JR Pass 可以乘坐关西机场出发的 HARUKA，以及大阪、京都、东京之间的所有新干线。看看它对你的行程是否划算。
             </p>
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" className={styles.ctaBannerBtn}>
-              阅读 JR Pass 指南（英文）→
+            <Link href="/zh-cn/guides/transport/jr-pass-guide" className={styles.ctaBannerBtn}>
+              阅读 JR Pass 指南→
             </Link>
           </div>
         </div>

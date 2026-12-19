@@ -638,8 +638,8 @@ export default function ZhTwTokyoToNagoyaShinkansenPage({ updated }: { updated: 
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             JR 官方規定如下：持周遊卡搭希望號或瑞穗號，需要只賣給 JAPAN RAIL PASS 持有人的專用車票，而且「綠色車廂車票、普通車指定席車票與普通車自由席車票價格相同」。東京或品川到名古屋這張車票為{" "}
             <strong>{NOZOMI_TICKET}</strong>，是 JR 公布票價的六個區間中最便宜的，也是最沒有必要加購的區間。
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
-              JR Pass 指南（英文）
+            <Link href="/zh-tw/guides/transport/jr-pass-guide" style={linkStyle}>
+              JR Pass 指南
             </Link>
             可以用您自己的行程計算是否划算，
             <Link href="/guides/transport/tokyo-to-kanazawa" style={linkStyle}>
@@ -823,7 +823,7 @@ export default function ZhTwTokyoToNagoyaShinkansenPage({ updated }: { updated: 
             { href: "/guides/attractions/legoland-japan-tickets", title: "樂高樂園門票（2026）：依日期的價格（英文）" },
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "高山與白川鄉一日遊（2026）：出發班次與費用（英文）" },
             { href: "/guides/transport/shinkansen-guide", title: "新幹線指南 2026：車票、周遊卡與第一次搭乘的訣竅（英文）" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：價格、是否划算與購買方式（英文）" },
+            { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：價格、是否划算與購買方式" },
             { href: "/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen", title: "京都到東京新幹線 2026：票價、車程時間與購票方式" },
             { href: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "東京到廣島新幹線：車程、票價與 JR Pass（英文）" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "東京到金澤（2026）：光輝號車程、座位與周遊卡（英文）" },

@@ -496,8 +496,8 @@ export default function ThTokyoToKyotoPage({ updated }: { updated: PageUpdated }
           </p>
           <p className={styles.bodyText}>
             JR Pass จะเริ่มคุ้มค่าเมื่อมีการเดินทางด้วยรถไฟเพิ่มอีกหลายเที่ยวภายในสัปดาห์เดียวกัน เช่น ไปฮิโรชิม่าหรือคานาซาวะ{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
-              คู่มือ JR Pass (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/jr-pass-guide" style={linkStyle}>
+              คู่มือ JR Pass
             </Link>{" "}
             ช่วยคำนวณว่า JR Pass คุ้มค่ากับแผนการเดินทางของคุณหรือไม่
           </p>
@@ -638,7 +638,7 @@ export default function ThTokyoToKyotoPage({ updated }: { updated: PageUpdated }
             { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "แผนเที่ยวโตเกียว เกียวโต โอซาก้า 7 วัน (2026, ภาษาอังกฤษ)" },
             { href: "/guides/attractions/japan-14-day-itinerary", title: "แผนเที่ยวญี่ปุ่น 14 วัน (2026): 2 สัปดาห์รายวัน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "ทัวร์เกียวโตและนารา 1 วันจากโอซาก้า (2026, ภาษาอังกฤษ)" },
-            { href: "/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: คุ้มไหม (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: คุ้มไหม" },
             { href: "/guides/transport/shinkansen-guide", title: "คู่มือชินคันเซ็น 2026: ตั๋ว พาส และเคล็ดลับ (ภาษาอังกฤษ)" },
             { href: "/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต (2026): เส้นทางไปแต่ละที่และค่าโดยสาร (ภาษาอังกฤษ)" },
             { href: "/guides/transport", title: "เปรียบเทียบการเดินทางในญี่ปุ่น (ภาษาอังกฤษ)" },
@@ -652,8 +652,8 @@ export default function ThTokyoToKyotoPage({ updated }: { updated: PageUpdated }
             <p className={styles.ctaBannerDesc}>
               เปรียบเทียบ JR Pass กับการซื้อตั๋วแยกตามช่วงเส้นทาง และดูว่าพาสคุ้มค่ากับแผนการเดินทางของคุณหรือไม่ โดยอ้างอิงราคาปี 2026 พร้อมตัวอย่างเส้นทางการเดินทางจริง
             </p>
-            <Link href="/guides/transport/jr-pass-guide" className={styles.ctaBannerBtn}>
-              อ่านคู่มือ JR Pass (ภาษาอังกฤษ) →
+            <Link href="/th/guides/transport/jr-pass-guide" className={styles.ctaBannerBtn}>
+              อ่านคู่มือ JR Pass →
             </Link>
           </div>
         </div>

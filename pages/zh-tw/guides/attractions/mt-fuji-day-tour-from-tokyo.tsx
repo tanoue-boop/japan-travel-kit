@@ -365,7 +365,7 @@ export default function ZhMtFujiDayTourPage({ updated }: { updated: PageUpdated 
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             鐵路方面——周遊券到底值不值得買，以及部分行程的新幹線回程怎麼搭配——請看我們的{" "}
-            <Link href="/guides/transport/jr-pass-guide">JR Pass 攻略（英文）</Link>與{" "}
+            <Link href="/zh-tw/guides/transport/jr-pass-guide">JR Pass 攻略</Link>與{" "}
             <Link href="/zh-tw/guides/transport/tokyo-transportation">東京交通攻略</Link>。
           </p>
         </section>
@@ -395,7 +395,7 @@ export default function ZhMtFujiDayTourPage({ updated }: { updated: PageUpdated 
             { href: "/zh-tw/guides/attractions/tokyo-skytree-tickets", title: "東京晴空塔門票（2026）：票價、350 公尺與 450 公尺觀景台怎麼選" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "富士山自助一日遊（東京出發．2026）：自己怎麼去（英文）" },
             { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24小時 ¥1,000、48小時 ¥1,500、72小時 ¥2,000" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略（2026）：價格、值不值得與購買方式（英文）" },
+            { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 攻略（2026）：價格、值不值得與購買方式" },
             { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷SKY 門票（2026）：票價、最佳時段與預約方式" },
             { href: "/zh-tw/guides/transport/tokyo-transportation", title: "東京交通攻略 2026：地鐵、JR、交通卡與東京地鐵券，每天交通費比較" },
           ]}

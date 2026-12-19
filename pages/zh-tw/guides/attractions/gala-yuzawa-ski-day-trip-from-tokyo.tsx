@@ -861,8 +861,8 @@ export default function ZhTwGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
               JR東京廣域周遊券攻略
             </Link>
             比較了關東各一日遊在什麼條件下購買周遊卡較划算，{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
-              JR Pass 攻略（英文）
+            <Link href="/zh-tw/guides/transport/jr-pass-guide" style={linkStyle}>
+              JR Pass 攻略
             </Link>
             則以相同方式分析全國版周遊卡是否划算。
           </p>

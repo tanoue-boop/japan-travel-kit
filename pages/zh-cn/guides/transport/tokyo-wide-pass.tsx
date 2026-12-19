@@ -787,7 +787,7 @@ export default function ZhCnTokyoWidePassPage({ updated }: { updated: PageUpdate
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            最近核实日期：{R06_ISO}。依据：<a href={OFFICIAL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/tokyowidepass.html</a>。价格于{R06}在 JR 东日本周游券页面再次核实，有效期和购买资格于{CHECKED}核实；¥15,000 调整为 {ADULT} 出自 2026 年 1 月 28 日关于新设与调整周游券的新闻稿。6 岁以下的规定以 Klook 商品页为准。全国版周游券、2026 年 10 月涨价以及是否划算的计算，请看<Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>JR Pass 价格攻略（英文）</Link>。
+            最近核实日期：{R06_ISO}。依据：<a href={OFFICIAL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/tokyowidepass.html</a>。价格于{R06}在 JR 东日本周游券页面再次核实，有效期和购买资格于{CHECKED}核实；¥15,000 调整为 {ADULT} 出自 2026 年 1 月 28 日关于新设与调整周游券的新闻稿。6 岁以下的规定以 Klook 商品页为准。全国版周游券、2026 年 10 月涨价以及是否划算的计算，请看<Link href="/zh-cn/guides/transport/jr-pass-guide" style={textLink}>JR Pass 价格攻略</Link>。
           </p>
         </section>
 
@@ -1116,7 +1116,7 @@ export default function ZhCnTokyoWidePassPage({ updated }: { updated: PageUpdate
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            最近核实日期：{FARE_CHECKED_ISO}（东京广域周游券）。依据：<a href={JR_EAST_PASSES} target="_blank" rel="noopener noreferrer">JR 东日本周游券</a>与<a href={JRP} target="_blank" rel="noopener noreferrer">japanrailpass.net</a>。JR 东日本的金额于{CHECKED}从其周游券页面和 2026 年 1 月 28 日新闻稿核实；JAPAN RAIL PASS 价格于同一天从 japanrailpass.net 核实，7 天普通车厢网上购买 ¥50,000，通过海外代理商 ¥53,000（14 天 ¥80,000／¥84,000，21 天 ¥100,000／¥105,000）。最容易弄错的是第三行：<strong>JR EAST PASS（长野、新潟地区）</strong>和东北地区周游券都已于 2026 年 3 月 13 日停售，如果有攻略仍推荐在今年冬季使用这两款周游券，那么其中介绍的产品已经无法购买。全国版是否划算请看<Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>JR Pass 攻略（英文）</Link>，过了轻井泽的北陆路线请看<Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={textLink}>东京到金泽（英文）</Link>。
+            最近核实日期：{FARE_CHECKED_ISO}（东京广域周游券）。依据：<a href={JR_EAST_PASSES} target="_blank" rel="noopener noreferrer">JR 东日本周游券</a>与<a href={JRP} target="_blank" rel="noopener noreferrer">japanrailpass.net</a>。JR 东日本的金额于{CHECKED}从其周游券页面和 2026 年 1 月 28 日新闻稿核实；JAPAN RAIL PASS 价格于同一天从 japanrailpass.net 核实，7 天普通车厢网上购买 ¥50,000，通过海外代理商 ¥53,000（14 天 ¥80,000／¥84,000，21 天 ¥100,000／¥105,000）。最容易弄错的是第三行：<strong>JR EAST PASS（长野、新潟地区）</strong>和东北地区周游券都已于 2026 年 3 月 13 日停售，如果有攻略仍推荐在今年冬季使用这两款周游券，那么其中介绍的产品已经无法购买。全国版是否划算请看<Link href="/zh-cn/guides/transport/jr-pass-guide" style={textLink}>JR Pass 攻略</Link>，过了轻井泽的北陆路线请看<Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={textLink}>东京到金泽（英文）</Link>。
           </p>
         </section>
 
@@ -1210,7 +1210,7 @@ export default function ZhCnTokyoWidePassPage({ updated }: { updated: PageUpdate
           items={[
             { href: "/zh-cn/guides/transport/jr-east-pass", title: "JR东日本铁路周游券 2026：5 天 ¥35,000，东北与长野新潟地区是否划算" },
             { href: "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "东京到GALA汤泽 2026-27：新干线时间・票价・开放日" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：价格、是否划算与购买方式（英文）" },
+            { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：价格、是否划算与购买方式" },
             { href: "/zh-cn/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "河口湖一日游 2026：东京到河口湖怎么去，巴士、富士回游还是跟团" },
             { href: "/guides/attractions/nikko-day-trip", title: "东京出发日光一日游（2026）：交通、费用与要不要跟团（英文）" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "东京出发轻井泽一日游（2026）：新干线时间与跟团比较（英文）" },

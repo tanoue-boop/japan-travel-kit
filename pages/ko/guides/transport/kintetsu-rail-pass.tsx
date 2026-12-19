@@ -466,7 +466,7 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
           </p>
           <KintetsuJrTable locale="ko" />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            그래서 <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>JR 패스(영어)</Link>가 있다면 교토에서 나라까지는 JR로 충분하고, 나고야에서 이세까지는 쾌속 미에에 이세 철도 운임만 더하면 됩니다. 오사카에서 이세로 가는 직통 JR 노선은 없으므로, 이 구간은 약 1시간 45분 걸리는 긴테쓰 특급과 긴테쓰 레일 패스가 맞습니다.
+            그래서 <Link href="/ko/guides/transport/jr-pass-guide" style={linkStyle}>JR 패스</Link>가 있다면 교토에서 나라까지는 JR로 충분하고, 나고야에서 이세까지는 쾌속 미에에 이세 철도 운임만 더하면 됩니다. 오사카에서 이세로 가는 직통 JR 노선은 없으므로, 이 구간은 약 1시간 45분 걸리는 긴테쓰 특급과 긴테쓰 레일 패스가 맞습니다.
           </p>
         </section>
 

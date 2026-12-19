@@ -472,7 +472,7 @@ export default function ThKawaguchikoDayTripFromTokyoPage({ updated }: { updated
           <h2 className={styles.sectionTitle}>เดินทางจากโตเกียวไปคาวากุจิโกะอย่างไร</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>วิธีเดินทางตรงที่สุดคือรถบัสทางด่วนจากสถานีขนส่งชินจูกุ (Busta Shinjuku) หรือรถไฟฟูจิไคยูจากชินจูกุ ทั้งสองแบบไม่ต้องเปลี่ยนรถ ตารางด้านล่างแสดงทุกเส้นทางจากโตเกียว พร้อมเวลาเดินทางและค่าโดยสารเที่ยวเดียว</p>
           <Table head={["เส้นทาง", "เวลาเดินทาง", "ค่าโดยสารเที่ยวเดียว", "ข้อควรรู้"]} rows={routeRows} />
-          <p className={styles.bodyText} style={noteStyle}>รถบัสจากชินจูกุและรถไฟฟูจิไคยูตรวจสอบล่าสุด {LAST_CHECKED} (Fujikyu Bus และ Fujikyu Railway) สถานีรถบัสอื่นและค่าโดยสารโอสึกิ–คาวากุจิโกะตรวจสอบเมื่อ {CHECKED} ข้อมูลอาจเปลี่ยนแปลง โปรดตรวจสอบอีกครั้งตอนจอง สายฟูจิคิวโกะเป็นรถไฟของบริษัทเอกชน Japan Rail Pass จึงใช้ได้ถึงโอสึกิเท่านั้น <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>คู่มือ JR Pass (ภาษาอังกฤษ)</Link> ช่วยคำนวณว่าพาสคุ้มหรือไม่สำหรับทั้งทริป ข้อยกเว้นคือ <Link href="/th/guides/transport/tokyo-wide-pass" style={textLink}>JR Tokyo Wide Pass</Link> ซึ่งใช้กับสายฟูจิคิวโกะได้ทั้งสาย จึงนั่งรถไฟฟูจิไคยูจากชินจูกุถึงคาวากุจิโกะได้ด้วยพาสนี้ และจะคุ้มหากภายใน 3 วันนั้นมีทริปไปเช้าเย็นกลับอีกหนึ่งทริป</p>
+          <p className={styles.bodyText} style={noteStyle}>รถบัสจากชินจูกุและรถไฟฟูจิไคยูตรวจสอบล่าสุด {LAST_CHECKED} (Fujikyu Bus และ Fujikyu Railway) สถานีรถบัสอื่นและค่าโดยสารโอสึกิ–คาวากุจิโกะตรวจสอบเมื่อ {CHECKED} ข้อมูลอาจเปลี่ยนแปลง โปรดตรวจสอบอีกครั้งตอนจอง สายฟูจิคิวโกะเป็นรถไฟของบริษัทเอกชน Japan Rail Pass จึงใช้ได้ถึงโอสึกิเท่านั้น <Link href="/th/guides/transport/jr-pass-guide" style={textLink}>คู่มือ JR Pass</Link> ช่วยคำนวณว่าพาสคุ้มหรือไม่สำหรับทั้งทริป ข้อยกเว้นคือ <Link href="/th/guides/transport/tokyo-wide-pass" style={textLink}>JR Tokyo Wide Pass</Link> ซึ่งใช้กับสายฟูจิคิวโกะได้ทั้งสาย จึงนั่งรถไฟฟูจิไคยูจากชินจูกุถึงคาวากุจิโกะได้ด้วยพาสนี้ และจะคุ้มหากภายใน 3 วันนั้นมีทริปไปเช้าเย็นกลับอีกหนึ่งทริป</p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={BUS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
               รถบัสโตเกียว–คาวากุจิโกะบน Klook →
@@ -587,7 +587,7 @@ export default function ThKawaguchikoDayTripFromTokyoPage({ updated }: { updated
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "เที่ยวฮาโกเนะ 1 วันจากโตเกียว (2026): ตารางเที่ยว ค่าใช้จ่าย และทัวร์ (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "แผนเที่ยวโตเกียว 3 วัน (2026): ควรจองอะไรและจองตามลำดับใด (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "เที่ยวโตเกียว (2026): ที่ไหนควรจองล่วงหน้า ที่ไหนไปได้เลย (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ" },
             { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },
             { href: "/th", title: "ดูคู่มือเที่ยวญี่ปุ่นทั้งหมด" },
           ]}

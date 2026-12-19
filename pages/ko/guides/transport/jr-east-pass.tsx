@@ -668,8 +668,8 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
               JR 도쿄 와이드 패스 가이드
             </Link>
             ({WIDE_CHECKED}), 2026년 10월 1일 이후 해외 판매 대리점의 JAPAN RAIL PASS 가격은{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>
-              JR 패스 가이드(영어)
+            <Link href="/ko/guides/transport/jr-pass-guide" style={textLink}>
+              JR 패스 가이드
             </Link>
             기준입니다.
           </p>
@@ -810,7 +810,7 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
             { href: "/guides/attractions/zao-snow-monsters-tour", title: "자오 수빙 투어(2026–27): 시즌, 로프웨이, 투어(영어)" },
             { href: "/ko/guides/transport/hokuriku-arch-pass", title: "JR 호쿠리쿠 아치 패스 2026 가격 ¥35,000·살 만할까" },
             { href: "/ko/guides/transport/tokyo-wide-pass", title: "JR 도쿄 와이드 패스 2026: 가격 ¥16,000, 이용 범위, 살 만할까" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 새 가격과 살 만할까(영어)" },
+            { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 새 가격과 살 만할까" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "도쿄–가나자와 신칸센(2026): 시간, 가격, 패스(영어)" },
             { href: "/ko/guides/transport/hokkaido-rail-pass", title: "홋카이도 레일 패스(2026): 가격과 살 만할까" },
             { href: "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "도쿄→갈라유자와 2026-27: 신칸센 시간·요금·개장일" },

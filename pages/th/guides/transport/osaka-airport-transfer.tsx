@@ -891,7 +891,7 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "แผนเที่ยวโอซาก้า 2 วัน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "แผนเที่ยวโอซาก้าและเกียวโต 3 วัน (ภาษาอังกฤษ)" },
             { href: "/guides/transport/tokyo-airport-transfer", title: "คู่มือเดินทางจากสนามบินโตเกียว (2026): นาริตะและฮาเนดะเข้าเมือง (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: คุ้มไหมสำหรับทริปญี่ปุ่น (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: คุ้มไหมสำหรับทริปญี่ปุ่น" },
             { href: "/th/guides/transport/ic-cards-japan", title: "บัตร Suica, PASMO, ICOCA และ TOICA ต่างกันอย่างไร: บัตร IC ญี่ปุ่น 2026" },
             { href: "/th", title: "คู่มือภาษาไทยทั้งหมด →" },
           ]}
@@ -903,8 +903,8 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
             <p className={styles.ctaBannerDesc}>
               JR Pass ใช้กับ Haruka จากสนามบินคันไซและชินคันเซ็นทุกขบวนระหว่างโอซาก้า เกียวโต และโตเกียวได้ ดูว่าคุ้มกับแผนการเดินทางของคุณหรือไม่
             </p>
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" className={styles.ctaBannerBtn}>
-              อ่านคู่มือ JR Pass (ภาษาอังกฤษ) →
+            <Link href="/th/guides/transport/jr-pass-guide" className={styles.ctaBannerBtn}>
+              อ่านคู่มือ JR Pass →
             </Link>
           </div>
         </div>

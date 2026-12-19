@@ -1440,7 +1440,7 @@ export default function CnTokyoAirportTransferPage({ updated }: { updated: PageU
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "东京机场利木津巴士（2026）：成田与羽田的票价、时间与站点（英文）" },
             { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },
             { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24/48/72小时价格 ¥1,000起" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：去日本旅游值得买吗？（英文）" },
+            { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：去日本旅游值得买吗？" },
             { href: "/zh-cn/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 区别与怎么选" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "东京 3 天行程（2026）：要订什么、按什么顺序（英文）" },
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "东京 5 天行程（2026）：五天行程与每天要订的票（英文）" },

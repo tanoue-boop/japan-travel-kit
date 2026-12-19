@@ -791,7 +791,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {R06_ISO} จาก <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/tokyowidepass.html</a> ตรวจสอบราคาอีกครั้งที่หน้าพาสของ JR East เมื่อ {R06} ระยะเวลาใช้งานและผู้มีสิทธิ์ซื้อตรวจสอบเมื่อ {CHECKED} การเปลี่ยนจาก ¥15,000 เป็น {ADULT} มาจากข่าวประชาสัมพันธ์เกี่ยวกับพาสใหม่และการปรับปรุงพาสเดิมเมื่อ 28 มกราคม 2026 ส่วนเงื่อนไขเด็กอายุต่ำกว่า 6 ปีอ้างอิงจากหน้าจองของ Klook สำหรับพาสทั่วประเทศ การขึ้นราคาเดือนตุลาคม 2026 และการคำนวณความคุ้ม ดู <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>คู่มือราคา JR Pass (ภาษาอังกฤษ)</Link>
+            ตรวจสอบล่าสุด: {R06_ISO} จาก <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/tokyowidepass.html</a> ตรวจสอบราคาอีกครั้งที่หน้าพาสของ JR East เมื่อ {R06} ระยะเวลาใช้งานและผู้มีสิทธิ์ซื้อตรวจสอบเมื่อ {CHECKED} การเปลี่ยนจาก ¥15,000 เป็น {ADULT} มาจากข่าวประชาสัมพันธ์เกี่ยวกับพาสใหม่และการปรับปรุงพาสเดิมเมื่อ 28 มกราคม 2026 ส่วนเงื่อนไขเด็กอายุต่ำกว่า 6 ปีอ้างอิงจากหน้าจองของ Klook สำหรับพาสทั่วประเทศ การขึ้นราคาเดือนตุลาคม 2026 และการคำนวณความคุ้ม ดู <Link href="/th/guides/transport/jr-pass-guide" style={textLink}>คู่มือราคา JR Pass</Link>
           </p>
         </section>
 
@@ -1120,7 +1120,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {FARE_CHECKED_ISO} (Tokyo Wide Pass) จาก <a href={JR_EAST_PASSES} target="_blank" rel="noopener noreferrer">พาสของ JR East</a> และ <a href={JRP} target="_blank" rel="noopener noreferrer">japanrailpass.net</a> ข้อมูลราคาของ JR East ตรวจสอบเมื่อ {CHECKED} จากหน้าพาสและข่าวประชาสัมพันธ์ลงวันที่ 28 มกราคม 2026 ราคา JAPAN RAIL PASS ตรวจสอบจาก japanrailpass.net ในวันเดียวกัน พาส 7 วันชั้นปกติ ซื้อออนไลน์ ¥50,000 และผ่านตัวแทนต่างประเทศ ¥53,000 (14 วัน ¥80,000 / ¥84,000, 21 วัน ¥100,000 / ¥105,000) ข้อมูลที่นักเดินทางมักมองข้ามอยู่ในแถวที่ 3 <strong>JR EAST PASS (พื้นที่นากาโนะ นีงาตะ)</strong> และพาสพื้นที่โทโฮคุเลิกขายแล้วตั้งแต่ 13 มีนาคม 2026 คู่มือที่ยังแนะนำพาสนี้สำหรับฤดูหนาวนี้จึงเป็นข้อมูลของพาสที่ยุติการจำหน่ายแล้ว ดูการคำนวณความคุ้มของพาสทั่วประเทศใน <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>คู่มือ JR Pass (ภาษาอังกฤษ)</Link> และเส้นทางสายโฮคุริกุช่วงที่เลยคารุอิซาวะไปใน <Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={textLink}>โตเกียวไปคานาซาวะ (ภาษาอังกฤษ)</Link>
+            ตรวจสอบล่าสุด: {FARE_CHECKED_ISO} (Tokyo Wide Pass) จาก <a href={JR_EAST_PASSES} target="_blank" rel="noopener noreferrer">พาสของ JR East</a> และ <a href={JRP} target="_blank" rel="noopener noreferrer">japanrailpass.net</a> ข้อมูลราคาของ JR East ตรวจสอบเมื่อ {CHECKED} จากหน้าพาสและข่าวประชาสัมพันธ์ลงวันที่ 28 มกราคม 2026 ราคา JAPAN RAIL PASS ตรวจสอบจาก japanrailpass.net ในวันเดียวกัน พาส 7 วันชั้นปกติ ซื้อออนไลน์ ¥50,000 และผ่านตัวแทนต่างประเทศ ¥53,000 (14 วัน ¥80,000 / ¥84,000, 21 วัน ¥100,000 / ¥105,000) ข้อมูลที่นักเดินทางมักมองข้ามอยู่ในแถวที่ 3 <strong>JR EAST PASS (พื้นที่นากาโนะ นีงาตะ)</strong> และพาสพื้นที่โทโฮคุเลิกขายแล้วตั้งแต่ 13 มีนาคม 2026 คู่มือที่ยังแนะนำพาสนี้สำหรับฤดูหนาวนี้จึงเป็นข้อมูลของพาสที่ยุติการจำหน่ายแล้ว ดูการคำนวณความคุ้มของพาสทั่วประเทศใน <Link href="/th/guides/transport/jr-pass-guide" style={textLink}>คู่มือ JR Pass</Link> และเส้นทางสายโฮคุริกุช่วงที่เลยคารุอิซาวะไปใน <Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={textLink}>โตเกียวไปคานาซาวะ (ภาษาอังกฤษ)</Link>
           </p>
         </section>
 
@@ -1214,7 +1214,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
           items={[
             { href: "/th/guides/transport/jr-east-pass", title: "JR East Pass 2026: ราคา ¥35,000 โทโฮคุ นากาโนะ นีงาตะ คุ้มไหม" },
             { href: "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "GALA Yuzawa เปิดเดือนไหน 2026-27" },
-            { href: "/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ" },
             { href: "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "คาวากุจิโกะ เช้าเย็นกลับ 2026: รถบัส รถไฟ" },
             { href: "/guides/attractions/nikko-day-trip", title: "เที่ยวนิกโก้จากโตเกียว (2026): การเดินทาง ค่าใช้จ่าย และควรไปทัวร์ไหม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "เที่ยวคารุอิซาวะจากโตเกียว (2026): เวลาชินคันเซ็น และทัวร์หรือเที่ยวเอง (ภาษาอังกฤษ)" },

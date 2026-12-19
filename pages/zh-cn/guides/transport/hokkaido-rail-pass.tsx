@@ -420,8 +420,8 @@ export default function ZhCnHokkaidoRailPassPage({ updated }: { updated: PageUpd
           </p>
           <p className={styles.bodyText}>
             如果从东京经陆路前来，有两种做法：单独购买这段新干线车票，在函馆开始使用北海道周游券；或比较包含北海道新干线的其他周游券价格。全国版{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
-              JAPAN RAIL PASS（英文）
+            <Link href="/zh-cn/guides/transport/jr-pass-guide" style={linkStyle}>
+              JAPAN RAIL PASS
             </Link>
             可以乘坐北海道新干线，JR 东日本的部分请看{" "}
             <Link href="/zh-cn/guides/transport/jr-east-pass" style={linkStyle}>
@@ -496,8 +496,8 @@ export default function ZhCnHokkaidoRailPassPage({ updated }: { updated: PageUpd
           </Table>
           <p className={styles.bodyText} style={muted}>
             北海道周游券价格于 {CHECKED} 在 jrhokkaido.co.jp 核实；区域周游券在车站购买贵 ¥1,000，且只在特定车站（新千岁机场、札幌，以及旭川或登别）出售或兑换。JAPAN RAIL PASS 价格为 2026 年 10 月 1 日调价后的海外渠道价格，出自{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={sourceLink}>
-              JR Pass 攻略（英文）
+            <Link href="/zh-cn/guides/transport/jr-pass-guide" style={sourceLink}>
+              JR Pass 攻略
             </Link>
             。
           </p>
@@ -623,7 +623,7 @@ export default function ZhCnHokkaidoRailPassPage({ updated }: { updated: PageUpd
             { href: "/zh-cn/guides/attractions/sapporo-snow-festival-tours", title: "札幌雪祭（2027）：2/4–11 三会场免费，该订什么" },
             { href: "/zh-cn/guides/attractions/niseko-ski-tours", title: "二世谷滑雪（2027）：接送、教练课与四大区域" },
             { href: "/zh-cn/guides/transport/jr-east-pass", title: "JR东日本铁路周游券 2026：5 天 ¥35,000，东北与长野新潟地区是否划算" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：新价格与是否划算（英文）" },
+            { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：新价格与是否划算" },
             { href: "/zh-cn/guides/attractions/japan-winter-itinerary", title: "日本冬季行程 2026：7天路线、札幌雪祭2/4–11、滑雪温泉" },
             { href: "/guides/transport", title: "更多交通攻略（英文）" },
           ]}

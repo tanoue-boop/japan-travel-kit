@@ -552,7 +552,7 @@ export default function ThHakoneFreePassPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>สำหรับผู้ถือ JR Pass</span>
           <h2 className={styles.sectionTitle}>ใช้ Hakone Freepass คู่กับ JR Pass ได้ไหม?</h2>
           <p className={styles.bodyText}>
-            ใช้ร่วมกันได้ แต่พาสทั้งสองใช้กับการเดินทางคนละช่วง โอดะคิวระบุว่า JR Pass และ JR Tokyo Wide Pass ใช้ภายในพื้นที่ฮาโกเน่ไม่ได้ ใช้ได้เฉพาะการเดินทางด้วยรถไฟ JR ไปถึงสถานีโอดาวาระ จากโอดาวาระ <strong>Hakone Freepass แบบเริ่มต้นจากโอดาวาระ ({PASS_2_DAY_ODAWARA} สำหรับ 2 วัน {PASS_3_DAY_ODAWARA} สำหรับ 3 วัน)</strong> ใช้ได้ครบเส้นทางวงรอบ และไม่รวมค่าโดยสารรถไฟสายโอดะคิวที่คุณไม่ได้นั่ง ถ้าขากลับนั่ง Romancecar ไปชินจูกุ ต้องจ่ายค่าตั๋วที่นั่งและค่าโดยสารปกติระหว่างโอดาวาระกับชินจูกุเพิ่ม JR Pass คุ้มสำหรับทริปโตเกียวหรือไม่ อ่านได้ใน <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>คู่มือ JR Pass (ภาษาอังกฤษ)</Link> และ <Link href="/th/guides/transport/tokyo-wide-pass" style={linkStyle}>คู่มือ JR Tokyo Wide Pass</Link>
+            ใช้ร่วมกันได้ แต่พาสทั้งสองใช้กับการเดินทางคนละช่วง โอดะคิวระบุว่า JR Pass และ JR Tokyo Wide Pass ใช้ภายในพื้นที่ฮาโกเน่ไม่ได้ ใช้ได้เฉพาะการเดินทางด้วยรถไฟ JR ไปถึงสถานีโอดาวาระ จากโอดาวาระ <strong>Hakone Freepass แบบเริ่มต้นจากโอดาวาระ ({PASS_2_DAY_ODAWARA} สำหรับ 2 วัน {PASS_3_DAY_ODAWARA} สำหรับ 3 วัน)</strong> ใช้ได้ครบเส้นทางวงรอบ และไม่รวมค่าโดยสารรถไฟสายโอดะคิวที่คุณไม่ได้นั่ง ถ้าขากลับนั่ง Romancecar ไปชินจูกุ ต้องจ่ายค่าตั๋วที่นั่งและค่าโดยสารปกติระหว่างโอดาวาระกับชินจูกุเพิ่ม JR Pass คุ้มสำหรับทริปโตเกียวหรือไม่ อ่านได้ใน <Link href="/th/guides/transport/jr-pass-guide" style={linkStyle}>คู่มือ JR Pass</Link> และ <Link href="/th/guides/transport/tokyo-wide-pass" style={linkStyle}>คู่มือ JR Tokyo Wide Pass</Link>
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             ตรวจสอบล่าสุด: {CHECKED_ISO} — <a href={JR_URL} target="_blank" rel="noopener noreferrer">คำถามที่พบบ่อยเรื่อง Hakone Freepass ของโอดะคิว</a>, <a href={NAVI_URL} target="_blank" rel="noopener noreferrer">hakonenavi.jp (Hakone Freepass)</a>
@@ -581,7 +581,7 @@ export default function ThHakoneFreePassPage({ updated }: { updated: PageUpdated
         <Related
           items={[
             { href: "/th/guides/attractions/hakone-ryokan-private-onsen", title: "เรียวกังฮาโกเน่ ออนเซ็นส่วนตัว 2026: แนะนำ 15 แห่ง" },
-            { href: "/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่และความคุ้มค่า (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่และความคุ้มค่า" },
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "เที่ยวฮาโกเน่ 1 วันจากโตเกียว (2026): ราคา Freepass เทียบกับทัวร์ (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "เที่ยวภูเขาไฟฟูจิ 1 วันจากโตเกียว (2026): วิธีไปเอง (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว (2026): เลือกทัวร์อย่างไร และแต่ละทัวร์พาไปชมอะไร" },

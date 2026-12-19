@@ -741,7 +741,7 @@ export default function ThKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
           />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             เงื่อนไขที่ JR ระบุไว้อย่างเป็นทางการ: การนั่งโนโซมิหรือมิซุโฮด้วยพาสต้องใช้ตั๋วพิเศษที่ออกให้เฉพาะผู้ถือ JAPAN RAIL PASS และ &ldquo;ราคาเท่ากันทั้งตั๋วกรีนคาร์ ตั๋วที่นั่งแบบระบุที่นั่งในตู้โดยสารชั้นปกติ และตั๋วที่นั่งแบบไม่ระบุที่นั่งในตู้โดยสารชั้นปกติ&rdquo; สำหรับโตเกียว–เกียวโต ตั๋วนี้ราคา <strong>{NOZOMI_TICKET}</strong> และขาย &ldquo;ตั้งแต่ 1 เดือนก่อนวันขึ้นรถจนถึงวันขึ้นรถ&rdquo; ที่เครื่องจำหน่ายตั๋วที่นั่งแบบระบุที่นั่ง ห้องจำหน่ายตั๋ว JR และ Travel Center{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>คู่มือราคา JR Pass (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/transport/jr-pass-guide" style={linkStyle}>คู่มือราคา JR Pass</Link>{" "}
             ใช้ราคา ณ เดือนตุลาคม 2026 คำนวณความคุ้มค่าตามเส้นทางของคุณ และ{" "}
             <Link href="/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary" style={linkStyle}>แผนเที่ยว 7 วัน โตเกียว–เกียวโต–โอซาก้า (ภาษาอังกฤษ)</Link>{" "}
             เป็นรูปแบบการเดินทางที่มักใช้พาสได้คุ้มค่าที่สุด
@@ -933,7 +933,7 @@ export default function ThKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             { href: "/guides/attractions/kyoto-day-trip-from-tokyo", title: "เที่ยวเกียวโตไปกลับจากโตเกียว: รถไฟ ค่าใช้จ่าย แผนเที่ยว 2026 (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/tokyo-to-kyoto", title: "ชินคันเซ็น โตเกียว เกียวโต 2026: ราคา" },
             { href: "/guides/transport/shinkansen-guide", title: "คู่มือชินคันเซ็น 2026: ตั๋ว พาส และเคล็ดลับสำหรับมือใหม่ (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ" },
             { href: "/th/guides/transport/tokyo-to-nagoya-shinkansen", title: "ชินคันเซ็น โตเกียว นาโกย่า 2026: ราคา" },
             { href: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "ชินคันเซ็นโตเกียว–ฮิโรชิมะ: เวลา ค่าโดยสาร JR Pass (ภาษาอังกฤษ)" },
             { href: "/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต 2026: รถเมล์ รถไฟ แท็กซี่ (ภาษาอังกฤษ)" },

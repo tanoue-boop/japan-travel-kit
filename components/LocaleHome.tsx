@@ -219,6 +219,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/skyliner-vs-nex",
           "/zh-tw/guides/transport/tokyo-transportation",
           "/zh-tw/guides/transport/sapporo-to-niseko-transfer",
+          "/zh-tw/guides/transport/jr-pass-guide",
           "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen",
           "/zh-tw/guides/transport/tokyo-to-osaka-night-bus",
           "/zh-tw/guides/transport/tokyo-to-nagoya-shinkansen",
@@ -374,6 +375,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "東京交通攻略：用 Suica 交通卡每天搭 4 次約 ¥620～¥840，JR ¥155 起、東京Metro ¥178 起。72 小時東京地鐵券每天 ¥667 但不能搭 JR，都營巴士 ¥210，計程車 ¥500 起。",
       "/zh-tw/guides/transport/sapporo-to-niseko-transfer":
         "滑雪巴士從札幌站 ¥6,000、3 小時 6 分到 Hirafu 各飯店站，可載雪具；中央巴士高速二世谷號到俱知安 ¥2,320、免預約。JR 經小樽轉車、新千歲機場直達巴士與包車比較。",
+      "/zh-tw/guides/transport/jr-pass-guide":
+        "JR Pass 全國版 2026 年 10 月 1 日起 7 天 ¥53,000（官網仍 ¥50,000）、14 天 ¥84,000、21 天 ¥105,000。購買、兌換與劃位方式，以及東京、京都、大阪、廣島一圈是否划算。",
       "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen":
         "希望號最快 2 小時 21 分。指定席 ¥14,720（smartEX ¥14,520）、自由席 ¥13,870，JR Pass 搭希望號另付 ¥4,960。smartEX、Klook 與車站購票比較，以及 2027 年漲價。",
       "/zh-tw/guides/transport/tokyo-to-osaka-night-bus":
@@ -564,6 +567,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/skyliner-vs-nex",
           "/zh-cn/guides/transport/tokyo-transportation",
           "/zh-cn/guides/transport/sapporo-to-niseko-transfer",
+          "/zh-cn/guides/transport/jr-pass-guide",
           "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen",
           "/zh-cn/guides/transport/tokyo-to-osaka-night-bus",
           "/zh-cn/guides/transport/tokyo-to-nagoya-shinkansen",
@@ -719,6 +723,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "东京交通攻略：用 Suica 交通卡每天乘坐 4 次约 ¥620～¥840，JR ¥155 起、东京Metro ¥178 起。72 小时东京地铁通票每天 ¥667 但不能乘坐 JR，都营巴士 ¥210，出租车 ¥500 起。",
       "/zh-cn/guides/transport/sapporo-to-niseko-transfer":
         "滑雪巴士从札幌站 ¥6,000、3 小时 6 分到 Hirafu 各酒店站，可放滑雪装备；中央巴士高速二世谷号到俱知安 ¥2,320、无需预约。JR 经小樽换乘、新千岁机场直达巴士与包车比较。",
+      "/zh-cn/guides/transport/jr-pass-guide":
+        "JR Pass 全国版攻略：2026 年 10 月 1 日起 7 天 ¥53,000（官网仍 ¥50,000）、14 天 ¥84,000、21 天 ¥105,000。购买、兑换和订座方法，以及东京、京都、大阪、广岛一圈是否划算。",
       "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen":
         "希望号最快 2 小时 21 分。指定席 ¥14,720（smartEX ¥14,520）、自由席 ¥13,870，JR Pass 乘希望号另付 ¥4,960。smartEX、Klook 与车站购票比较，以及 2027 年涨价。",
       "/zh-cn/guides/transport/tokyo-to-osaka-night-bus":
@@ -918,6 +924,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/skyliner-vs-nex",
           "/ko/guides/transport/tokyo-transportation",
           "/ko/guides/transport/sapporo-to-niseko-transfer",
+          "/ko/guides/transport/jr-pass-guide",
           "/ko/guides/transport/tokyo-to-osaka-shinkansen",
           "/ko/guides/transport/tokyo-to-osaka-night-bus",
           "/ko/guides/transport/tokyo-to-nagoya-shinkansen",
@@ -961,6 +968,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "후라노 스키장 성인 1일권은 일반 시즌(12월 5일~3월 22일) ¥9,000, 시즌 초와 봄 ¥7,500이며 60세 이상은 ¥500 저렴하고 초등학생 이하 어린이는 무료입니다. 4시간권 ¥8,200, 야간권 ¥3,100/¥3,900, SEIBU PRINCE CLUB 회원 ¥7,500, 리프트권이 포함된 삿포로 출발 스키 버스도 정리했습니다.",
       "/ko/guides/attractions/hokkaido-7-day-itinerary":
         "7일 일정을 날짜별로 정리하고 교통패스 요금 비교와 겨울철 조정 방법을 담았습니다.",
+      "/ko/guides/transport/jr-pass-guide":
+        "JR 패스 구매 방법과 2026년 10월 1일 새 가격: 7일권 ¥53,000(공식 사이트는 ¥50,000), 14일권 ¥84,000, 21일권 ¥105,000. 교환권, 좌석 예약, 도쿄·교토·오사카·히로시마 일정에서 패스가 더 저렴한지 정리했습니다.",
       "/ko/guides/transport/tokyo-to-osaka-shinkansen":
         "노조미 최단 2시간 21분. 지정석 ¥14,720(smartEX ¥14,520), 자유석 ¥13,870, JR 패스는 노조미 ¥4,960 추가. smartEX, 클룩, 역 구매 비교와 2027년 요금 인상.",
       "/ko/guides/transport/tokyo-to-osaka-night-bus":
@@ -1250,6 +1259,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/skyliner-vs-nex",
           "/th/guides/transport/tokyo-transportation",
           "/th/guides/transport/sapporo-to-niseko-transfer",
+          "/th/guides/transport/jr-pass-guide",
           "/th/guides/transport/tokyo-to-osaka-shinkansen",
           "/th/guides/transport/tokyo-to-osaka-night-bus",
           "/th/guides/transport/tokyo-to-nagoya-shinkansen",
@@ -1293,6 +1303,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "บัตรลิฟต์สกีฟูราโนะ ผู้ใหญ่วันละ ¥9,000 ช่วงฤดูกาลปกติ (5 ธ.ค.–22 มี.ค.) ต้นฤดูกาลและฤดูใบไม้ผลิ ¥7,500 อายุ 60 ปีขึ้นไปจ่ายน้อยกว่า ¥500 เด็กไม่เกินชั้นประถมฟรี บัตร 4 ชั่วโมง ¥8,200 กลางคืน ¥3,100/¥3,900 สมาชิก SEIBU PRINCE CLUB ¥7,500 และรถบัสสกีจากซัปโปโรพร้อมบัตรลิฟต์สกี",
       "/th/guides/attractions/hokkaido-7-day-itinerary":
         "แผนเที่ยวรายวัน 7 วัน พร้อมวิธีคำนวณพาส และการปรับแผนในหน้าหนาว",
+      "/th/guides/transport/jr-pass-guide":
+        "JR Pass วิธีซื้อ คุ้มไหม: ราคาใหม่ตั้งแต่ 1 ต.ค. 2026 แบบ 7 วัน ¥53,000 (เว็บไซต์ทางการยัง ¥50,000), 14 วัน ¥84,000, 21 วัน ¥105,000 พร้อมวิธีแลกตั๋ว จองที่นั่ง และเส้นทางโตเกียว เกียวโต โอซาก้า ฮิโรชิม่าคุ้มไหม",
       "/th/guides/transport/tokyo-to-osaka-shinkansen":
         "โนโซมิเร็วสุด 2 ชม. 21 นาที ที่นั่งจอง ¥14,720 (smartEX ¥14,520) ที่นั่งไม่จอง ¥13,870 JR Pass ขึ้นโนโซมิจ่ายเพิ่ม ¥4,960 เทียบการจองผ่าน smartEX, Klook และสถานี พร้อมการขึ้นราคาปี 2027",
       "/th/guides/transport/tokyo-to-osaka-night-bus":

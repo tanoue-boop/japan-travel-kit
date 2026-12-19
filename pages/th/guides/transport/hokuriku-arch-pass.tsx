@@ -601,7 +601,7 @@ export default function ThHokurikuArchPassPage({ updated }: { updated: PageUpdat
               <strong>JR Hokuriku Arch Pass</strong> ราคา <strong>{ADULT}</strong> สำหรับผู้ใหญ่ และ <strong>{CHILD}</strong> สำหรับเด็กอายุ 6–11 ปี ใช้ได้ <strong>7 วันติดต่อกัน</strong> (JR West และ JR East ตรวจสอบเมื่อ {RECHECKED}) เป็น<strong>พาสสำหรับเดินทางระหว่างโตเกียวกับโอซาก้าผ่านเส้นทางทางเหนือ</strong> ใช้กับ<strong>ชินคันเซ็นโฮคุริคุจากโตเกียวผ่านคานาซาวะถึงสึรุกะ</strong> แล้วต่อ<strong>ธันเดอร์เบิร์ด (Thunderbird) ไปเกียวโตและโอซาก้า</strong> รวมถึงนาริตะเอ็กซ์เพรส โตเกียวโมโนเรลไปฮาเนดะ และ HARUKA ไปสนามบินคันไซ แต่ใช้กับชินคันเซ็นโทไกโดและซันโยไม่ได้ เที่ยวเดียวผ่านคานาซาวะจึงซื้อตั๋วแยกถูกกว่า (<strong>¥21,480</strong>) และพาสจะคุ้มเมื่อ<strong>ไป-กลับผ่านโฮคุริคุทั้งสองขา</strong> (ตั๋วแยกรวม ¥42,960 ประหยัด ¥7,960) หรือมีการเดินทางระยะไกลเพิ่ม
             </p>
             <p className={styles.verdictText}>
-              พาสนี้ใช้เดินทางโตเกียว ⇄ โอซาก้าโดยผ่านโฮคุริคุ ถ้าจะเที่ยวเฉพาะในภูมิภาคนี้ <Link href="/guides/transport/hokuriku-area-pass" hrefLang="en">JR Hokuriku Area Pass (ภาษาอังกฤษ)</Link> (โทยามะ อิชิกาวะ และฟุกุอิเท่านั้น) และ <Link href="/th/guides/transport/kansai-hokuriku-area-pass">Kansai-Hokuriku Area Pass</Link> (คันไซถึงคานาซาวะและโทยามะ ไม่รวมโตเกียว) เป็นพาสของ JR West ที่ถูกกว่า พาสนี้ถูกกว่า JR Pass 7 วัน (ออนไลน์ ¥50,000 หรือ ¥53,000 จากตัวแทน ดู<Link href="/guides/transport/jr-pass-guide" hrefLang="en">คู่มือราคา JR Pass (ภาษาอังกฤษ)</Link>) ¥15,000 ถึง ¥18,000 และจนถึง 5 พฤษภาคม 2027 ผู้ถือพาสยังได้รับส่วนลดจากแคมเปญของ JR East ณ สถานที่ท่องเที่ยวในโทยามะ อิชิกาวะ และฟุกุอิ ตรวจสอบข้อมูลจากหน้าเว็บของ JR West และ JR East เมื่อ {RECHECKED}
+              พาสนี้ใช้เดินทางโตเกียว ⇄ โอซาก้าโดยผ่านโฮคุริคุ ถ้าจะเที่ยวเฉพาะในภูมิภาคนี้ <Link href="/guides/transport/hokuriku-area-pass" hrefLang="en">JR Hokuriku Area Pass (ภาษาอังกฤษ)</Link> (โทยามะ อิชิกาวะ และฟุกุอิเท่านั้น) และ <Link href="/th/guides/transport/kansai-hokuriku-area-pass">Kansai-Hokuriku Area Pass</Link> (คันไซถึงคานาซาวะและโทยามะ ไม่รวมโตเกียว) เป็นพาสของ JR West ที่ถูกกว่า พาสนี้ถูกกว่า JR Pass 7 วัน (ออนไลน์ ¥50,000 หรือ ¥53,000 จากตัวแทน ดู<Link href="/th/guides/transport/jr-pass-guide">คู่มือราคา JR Pass</Link>) ¥15,000 ถึง ¥18,000 และจนถึง 5 พฤษภาคม 2027 ผู้ถือพาสยังได้รับส่วนลดจากแคมเปญของ JR East ณ สถานที่ท่องเที่ยวในโทยามะ อิชิกาวะ และฟุกุอิ ตรวจสอบข้อมูลจากหน้าเว็บของ JR West และ JR East เมื่อ {RECHECKED}
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -778,7 +778,7 @@ export default function ThHokurikuArchPassPage({ updated }: { updated: PageUpdat
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบ Arch Pass เมื่อ {CHECKED} ราคา JAPAN RAIL PASS ตรวจสอบข้อมูลจาก japanrailpass.net เมื่อ {JR_PASS_CHECKED} ราคา JR East Pass จากคู่มือของเรา ตรวจสอบเมื่อ {EAST_CHECKED} <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>คู่มือ JR Pass (ภาษาอังกฤษ)</Link> มีเครื่องคำนวณจุดที่เริ่มคุ้มของพาสทั่วประเทศ
+            ตรวจสอบ Arch Pass เมื่อ {CHECKED} ราคา JAPAN RAIL PASS ตรวจสอบข้อมูลจาก japanrailpass.net เมื่อ {JR_PASS_CHECKED} ราคา JR East Pass จากคู่มือของเรา ตรวจสอบเมื่อ {EAST_CHECKED} <Link href="/th/guides/transport/jr-pass-guide" style={textLink}>คู่มือ JR Pass</Link> มีเครื่องคำนวณจุดที่เริ่มคุ้มของพาสทั่วประเทศ
           </p>
         </section>
 
@@ -905,7 +905,7 @@ export default function ThHokurikuArchPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/transport/tokyo-to-kanazawa", title: "ชินคันเซ็นโตเกียว–คานาซาวะ (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/kanazawa-2-day-itinerary", title: "แผนเที่ยวคานาซาวะ 2 วัน: คานาซาวะและชิราคาวาโกะ (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/jr-east-pass", title: "JR East Pass 2026: ราคา ¥35,000 โทโฮคุ นากาโนะ นีงาตะ คุ้มไหม" },
-            { href: "/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่ตั้งแต่ 1 ต.ค. และคุ้มไหม (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่ตั้งแต่ 1 ต.ค. และคุ้มไหม" },
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "ทัวร์ทาคายามะและชิราคาวาโกะ (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "เที่ยวคารุอิซาวะแบบไปเช้าเย็นกลับจากโตเกียว (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/japan-14-day-itinerary", title: "แผนเที่ยวญี่ปุ่น 14 วัน (ภาษาอังกฤษ)" },

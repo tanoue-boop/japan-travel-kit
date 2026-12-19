@@ -368,7 +368,7 @@ export default function ThMtFujiDayTourPage({ updated }: { updated: PageUpdated 
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             เรื่องรถไฟ ทั้งว่าควรซื้อพาสหรือไม่ และตัวเลือกขากลับด้วยชินคันเซ็นของบางทัวร์ใช้ร่วมกันอย่างไร ดูได้ใน
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>คู่มือ JR Pass (ภาษาอังกฤษ)</Link> และ
+            <Link href="/th/guides/transport/jr-pass-guide" style={textLink}>คู่มือ JR Pass</Link> และ
             <Link href="/th/guides/transport/tokyo-transportation" style={textLink}>คู่มือการเดินทางในโตเกียว</Link>
           </p>
         </section>
@@ -407,7 +407,7 @@ export default function ThMtFujiDayTourPage({ updated }: { updated: PageUpdated 
             { href: "/th/guides/attractions/tokyo-skytree-tickets", title: "ตั๋ว Tokyo Skytree (2026): ราคา และเลือกชั้น 350 หรือ 450" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "เที่ยวภูเขาไฟฟูจิ 1 วันจากโตเกียวด้วยตัวเอง (2026) (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: ราคา 24/48/72 ชม. ¥1,000–¥2,000" },
-            { href: "/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ" },
             { href: "/th/guides/attractions/shibuya-sky-tickets", title: "ตั๋ว Shibuya Sky (2026): ราคา รอบเวลาที่ควรไป และวิธีจอง" },
             { href: "/th/guides/attractions/hakone-free-pass", title: "Hakone Free Pass ราคา 2026: คุ้มไหม" },
             { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },

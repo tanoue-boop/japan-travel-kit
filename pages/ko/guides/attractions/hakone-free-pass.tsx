@@ -698,8 +698,8 @@ export default function KoHakoneFreePassPage({ updated }: { updated: PageUpdated
             <strong>오다와라 출발 하코네 프리패스(2일권 {PASS_2_DAY_ODAWARA}, 3일권 {PASS_3_DAY_ODAWARA})</strong>로
             일주 코스 전체를 이용할 수 있고, 이용하지 않는 오다큐선 운임은 제외됩니다. 돌아갈 때 로망스카로 신주쿠까지
             간다면 특급권과 오다와라 ⇄ 신주쿠 기본 운임이 추가로 필요합니다. 도쿄 여행에서 JR 패스가 이득인지는{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
-              JR 패스 가이드(영어)
+            <Link href="/ko/guides/transport/jr-pass-guide" style={linkStyle}>
+              JR 패스 가이드
             </Link>
             와{" "}
             <Link href="/ko/guides/transport/tokyo-wide-pass" style={linkStyle}>
@@ -738,7 +738,7 @@ export default function KoHakoneFreePassPage({ updated }: { updated: PageUpdated
         <Related
           items={[
             { href: "/ko/guides/attractions/hakone-ryokan-private-onsen", title: "하코네 개인 온천 료칸 추천 2026: 지역·가격별 15곳" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가격 2026: 최신 요금과 구매할 가치가 있는지(영어)" },
+            { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가격 2026: 최신 요금과 구매할 가치가 있는지" },
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "도쿄에서 하코네 당일치기(2026): 프리패스와 당일 투어 비교(영어)" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "도쿄에서 후지산 당일치기(2026): 직접 가는 방법(영어)" },
             { href: "/ko/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 당일 투어(2026): 투어별 관광 명소" },

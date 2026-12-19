@@ -295,7 +295,7 @@ const copy: TokyoTransportationCopy = {
     ],
   },
   related: [
-    { href: "/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่ตั้งแต่ 1 ต.ค. (7 วัน ¥53,000) (ภาษาอังกฤษ)" },
+    { href: "/th/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่ตั้งแต่ 1 ต.ค. (7 วัน ¥53,000)" },
     { href: "/th/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: ราคา ¥16,000 ใช้ที่ไหนได้ คุ้มไหม" },
     { href: "/guides/attractions/where-to-stay-in-tokyo", title: "พักย่านไหนในโตเกียว (2026): เทียบตามสายรถไฟและสนามบิน (ภาษาอังกฤษ)" },
     { href: "/guides/attractions/tokyo-5-day-itinerary", title: "แผนเที่ยวโตเกียว 5 วัน (2026): รายวัน (ภาษาอังกฤษ)" },

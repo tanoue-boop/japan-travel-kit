@@ -558,7 +558,7 @@ export default function ThSkylinerVsNexPage({ updated }: { updated: PageUpdated 
           </p>
           <p className={styles.bodyText}>
             ราคาพาสเมื่อซื้อผ่านตัวแทนขึ้นราคาเมื่อ 1 ตุลาคม 2026: พาสชั้นปกติ 7 วันราคา ¥50,000 บนเว็บไซต์ทางการ และ ¥53,000 จากตัวแทนในต่างประเทศ พาสจะคุ้มหรือไม่ขึ้นกับทั้งทริป ไม่ใช่แค่การเดินทางจากสนามบิน{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>คู่มือ JR Pass (ภาษาอังกฤษ)</Link> มีเครื่องคำนวณว่าเริ่มคุ้มเมื่อไร ตรวจสอบที่ japanrailpass.net และ jreast.co.jp เมื่อ {CHECKED}
+            <Link href="/th/guides/transport/jr-pass-guide" style={linkStyle}>คู่มือ JR Pass</Link> มีเครื่องคำนวณว่าเริ่มคุ้มเมื่อไร ตรวจสอบที่ japanrailpass.net และ jreast.co.jp เมื่อ {CHECKED}
           </p>
         </section>
 
@@ -607,7 +607,7 @@ export default function ThSkylinerVsNexPage({ updated }: { updated: PageUpdated 
             { href: "/guides/transport/airport-taxi-vs-limousine-bus-vs-train-tokyo", title: "แท็กซี่ รถบัสลีมูซีน หรือรถไฟจากสนามบินโตเกียว (ภาษาอังกฤษ)" },
             { href: "/guides/transport/tokyo-airport-transfer", title: "คู่มือเดินทางจากสนามบินโตเกียว 2026: นาริตะและฮาเนดะเข้าเมือง (ภาษาอังกฤษ)" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "รถบัสลีมูซีนสนามบินโตเกียว: ค่าโดยสารนาริตะและฮาเนดะ 2026 (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: คุ้มสำหรับทริปญี่ปุ่นไหม (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: คุ้มสำหรับทริปญี่ปุ่นไหม" },
             { href: "/guides/attractions/where-to-stay-in-tokyo", title: "พักย่านไหนในโตเกียว 2026 (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "แผนเที่ยวโตเกียว 3 วัน 2026: จองอะไร ตามลำดับไหน (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: ราคา 24/48/72 ชม. ¥1,000–¥2,000" },

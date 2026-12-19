@@ -475,7 +475,7 @@ export default function ZhTwKawaguchikoDayTripFromTokyoPage({ updated }: { updat
           <h2 className={styles.sectionTitle}>東京到河口湖怎麼去？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>最直接的是從 Busta新宿出發的高速巴士，或從新宿出發的富士回遊火車，兩者都不用轉車。以下是從東京出發的所有路線、所需時間與單程票價。</p>
           <Table head={["路線", "所需時間", "單程票價", "須知"]} rows={routeRows} />
-          <p className={styles.bodyText} style={noteStyle}>新宿巴士與富士回遊於 {LAST_CHECKED} 最後確認（富士急巴士與富士急行），其他巴士總站與大月–河口湖的票價於{CHECKED}確認。資訊可能變動，請在購票時確認。富士急行線是私鐵，所以 JR Pass（Japan Rail Pass）只能用到大月；我們的<Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>JR Pass 攻略（英文）</Link>計算了整趟旅程買周遊券是否划算。<Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={textLink}>JR 東京廣域周遊券</Link>是例外：它適用於富士急行線全線，可以用它搭富士回遊從新宿到河口湖，如果同樣的三天內還有另一趟一日遊就划算。</p>
+          <p className={styles.bodyText} style={noteStyle}>新宿巴士與富士回遊於 {LAST_CHECKED} 最後確認（富士急巴士與富士急行），其他巴士總站與大月–河口湖的票價於{CHECKED}確認。資訊可能變動，請在購票時確認。富士急行線是私鐵，所以 JR Pass（Japan Rail Pass）只能用到大月；我們的<Link href="/zh-tw/guides/transport/jr-pass-guide" style={textLink}>JR Pass 攻略</Link>計算了整趟旅程買周遊券是否划算。<Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={textLink}>JR 東京廣域周遊券</Link>是例外：它適用於富士急行線全線，可以用它搭富士回遊從新宿到河口湖，如果同樣的三天內還有另一趟一日遊就划算。</p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={BUS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
               Klook 東京–河口湖巴士 →
@@ -590,7 +590,7 @@ export default function ZhTwKawaguchikoDayTripFromTokyoPage({ updated }: { updat
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "箱根一日遊（東京出發．2026）：依時間排的行程、費用與一日遊（英文）" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "東京三天行程（2026）：要訂什麼、照什麼順序（英文）" },
             { href: "/zh-tw/guides/attractions/things-to-do-tokyo", title: "東京自由行景點：哪些要先訂、哪些直接去" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略（2026）：價格、值不值得與購買方式（英文）" },
+            { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 攻略（2026）：價格、值不值得與購買方式" },
             { href: "/zh-tw/guides/transport/tokyo-transportation", title: "東京交通攻略 2026：地鐵、JR、交通卡與東京地鐵券，每天交通費比較" },
           ]}
         />

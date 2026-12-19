@@ -715,8 +715,8 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           />
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
             14일, 21일 보통차 패스는 온라인 ¥80,000, ¥100,000, 여행사 ¥84,000, ¥105,000입니다.{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
-              JR 패스 가격 가이드(영어)
+            <Link href="/ko/guides/transport/jr-pass-guide" style={linkStyle}>
+              JR 패스 가격 가이드
             </Link>
             에서 2026년 10월 가격 인상과 내 일정 구간별 손익분기점을 확인할 수 있습니다. 가나자와를 경유해 이동한다면{" "}
             <Link href="/ko/guides/transport/hokuriku-arch-pass" style={linkStyle}>
@@ -984,7 +984,7 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
             { href: "/ko/guides/transport/tokyo-to-kyoto", title: "도쿄 교토 신칸센 2026: 가격, 소요 시간, 가장 싼 방법" },
             { href: "/ko/guides/transport/kyoto-to-tokyo-shinkansen", title: "교토 도쿄 신칸센 2026: 가격, 소요 시간, 예매 방법" },
             { href: "/ko/guides/transport/tokyo-to-nagoya-shinkansen", title: "도쿄 나고야 신칸센 가격 2026: 11,100엔·1시간 33분" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가격 2026: 10월 1일 새 가격과 이득인 경우(영어)" },
+            { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가격 2026: 10월 1일 새 가격과 이득인 경우" },
             { href: "/ko", title: "한국어 가이드 전체 보기 →" },
           ]}
         />

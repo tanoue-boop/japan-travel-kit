@@ -557,7 +557,7 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
           </p>
           <p className={styles.bodyText}>
             自 2026 年 10 月 1 日起，通过代理商购买的价格上调：7 日普通车厢 JR Pass 在官网为 ¥50,000，海外代理商为 ¥53,000。是否划算要看整个行程，而不只是机场这一段。{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>JR Pass 指南（英文）</Link>有计算工具。于 {CHECKED} 在 japanrailpass.net 和 jreast.co.jp 核实。
+            <Link href="/zh-cn/guides/transport/jr-pass-guide" style={linkStyle}>JR Pass 指南</Link>有计算工具。于 {CHECKED} 在 japanrailpass.net 和 jreast.co.jp 核实。
           </p>
         </section>
 
@@ -606,7 +606,7 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
             { href: "/guides/transport/airport-taxi-vs-limousine-bus-vs-train-tokyo", title: "东京机场出租车、利木津巴士和列车比较（英文）" },
             { href: "/zh-cn/guides/transport/tokyo-airport-transfer", title: "成田机场到东京市区交通（2026）：Skyliner、N'EX 与利木津巴士比较" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "东京机场利木津巴士：成田和羽田票价 2026（英文）" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：日本旅行是否划算（英文）" },
+            { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：日本旅行是否划算" },
             { href: "/guides/attractions/where-to-stay-in-tokyo", title: "东京住宿区域比较 2026（英文）" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "东京 3 天行程 2026：预订什么、按什么顺序（英文）" },
             { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24/48/72小时价格 ¥1,000起" },

@@ -639,8 +639,8 @@ export default function ThTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
             ตามเงื่อนไขที่ JR ระบุไว้อย่างเป็นทางการ การขึ้นโนโซมิหรือมิซุโฮะด้วยพาสต้องใช้ตั๋วพิเศษที่ขายเฉพาะผู้ถือ JAPAN RAIL PASS และ &ldquo;ตั๋วกรีนคาร์
             ตั๋วที่นั่งแบบระบุที่นั่งในตู้โดยสารชั้นปกติ และตั๋วที่นั่งแบบไม่ระบุที่นั่งในตู้โดยสารชั้นปกติราคาเดียวกัน&rdquo; สำหรับโตเกียวหรือชินางาวะ–นาโกย่า ตั๋วนี้ราคา{" "}
             <strong>{NOZOMI_TICKET}</strong> ถูกที่สุดในหกช่วงที่ JR กำหนดราคา และเป็นช่วงเส้นทางที่มีความจำเป็นในการซื้อตั๋วเสริมนี้น้อยที่สุด{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
-              คู่มือ JR Pass (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/jr-pass-guide" style={linkStyle}>
+              คู่มือ JR Pass
             </Link>{" "}
             มีวิธีคำนวณจุดคุ้มทุนตามเส้นทางของคุณ และ{" "}
             <Link href="/guides/transport/tokyo-to-kanazawa" style={linkStyle}>
@@ -835,7 +835,7 @@ export default function ThTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
             { href: "/guides/attractions/legoland-japan-tickets", title: "ตั๋ว LEGOLAND Japan (2026): ราคาตามวัน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "ทัวร์ทาคายามะและชิราคาวาโกะ (2026): เที่ยวไหนและราคาเท่าไร (ภาษาอังกฤษ)" },
             { href: "/guides/transport/shinkansen-guide", title: "คู่มือชินคันเซ็น 2026: ตั๋ว พาส และเคล็ดลับสำหรับมือใหม่ (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ" },
             { href: "/th/guides/transport/kyoto-to-tokyo-shinkansen", title: "ชินคันเซ็น เกียวโต โตเกียว 2026: ราคา" },
             { href: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "ชินคันเซ็นโตเกียว–ฮิโรชิมะ: เวลา ค่าโดยสาร JR Pass (ภาษาอังกฤษ)" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "โตเกียวไปคานาซาวะ (2026): คากายากิ ที่นั่ง และพาส (ภาษาอังกฤษ)" },

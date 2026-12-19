@@ -616,7 +616,7 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            JR EAST PASS ตรวจสอบเมื่อ {CHECKED} Tokyo Wide Pass จาก<Link href="/th/guides/transport/tokyo-wide-pass" style={textLink}>คู่มือ JR Tokyo Wide Pass</Link> ({WIDE_CHECKED}) ราคา JAPAN RAIL PASS จากตัวแทนจำหน่ายต่างประเทศตั้งแต่ 1 ตุลาคม 2026 จาก<Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>คู่มือ JR Pass (ภาษาอังกฤษ)</Link>
+            JR EAST PASS ตรวจสอบเมื่อ {CHECKED} Tokyo Wide Pass จาก<Link href="/th/guides/transport/tokyo-wide-pass" style={textLink}>คู่มือ JR Tokyo Wide Pass</Link> ({WIDE_CHECKED}) ราคา JAPAN RAIL PASS จากตัวแทนจำหน่ายต่างประเทศตั้งแต่ 1 ตุลาคม 2026 จาก<Link href="/th/guides/transport/jr-pass-guide" style={textLink}>คู่มือ JR Pass</Link>
           </p>
         </section>
 
@@ -713,7 +713,7 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
             { href: "/guides/attractions/zao-snow-monsters-tour", title: "ทัวร์ปีศาจหิมะซาโอ (2026–27): ฤดูกาล กระเช้าลอยฟ้า และทัวร์ (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass ราคา ¥35,000" },
             { href: "/th/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: ราคา ¥16,000 ใช้ที่ไหนได้ คุ้มไหม" },
-            { href: "/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่ และคุ้มไหม (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่ และคุ้มไหม" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "ชินคันเซ็นโตเกียว–คานาซาวะ (2026): เวลา ราคา พาส (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): ราคา และคุ้มไหม" },
             { href: "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "GALA Yuzawa เปิดเดือนไหน 2026-27" },

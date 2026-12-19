@@ -1350,6 +1350,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "eSIM ญี่ปุ่น เปรียบเทียบราคา 2026: ราคาต่อ GB และต่อวัน",
     thLabel: "eSIM ญี่ปุ่น เปรียบเทียบราคา",
   },
+  // Added 2026-12-20 (task jtk-20261220-TR03): the JR Pass price page (GSC 920 impressions, position 28.9
+  // in 28 days), which every edition's shinkansen pages were sending to the English page. Titles lead with
+  // each market's phrasing: JR 패스 구매 방법 (Naver / Google Korea), JR Pass 全國版 划算嗎 (Taiwan / Hong
+  // Kong), JR Pass 全国版 攻略 (Singapore / Malaysia) and JR Pass วิธีซื้อ คุ้มไหม (Thailand).
+  {
+    en: "/guides/transport/jr-pass-guide",
+    zhTw: "/zh-tw/guides/transport/jr-pass-guide",
+    zhTitle: "JR Pass 全國版 划算嗎？2026 年 10 月新價格與購買兌換",
+    zhLabel: "JR Pass 全國版",
+    zhCn: "/zh-cn/guides/transport/jr-pass-guide",
+    zhCnTitle: "JR Pass 全国版 攻略 2026：10 月新价格、购买兑换与是否划算",
+    zhCnLabel: "JR Pass 全国版 攻略",
+    ko: "/ko/guides/transport/jr-pass-guide",
+    koTitle: "JR 패스 구매 방법 2026: 10월 1일 새 가격과 더 저렴한지",
+    koLabel: "JR 패스 구매 방법",
+    th: "/th/guides/transport/jr-pass-guide",
+    thTitle: "JR Pass วิธีซื้อ คุ้มไหม 2026: ราคาใหม่ 1 ต.ค. (7 วัน ¥53,000)",
+    thLabel: "JR Pass วิธีซื้อ คุ้มไหม",
+  },
   // Added 2026-12-20 (task jtk-20261220-TR02): "best eSIM for Japan Reddit" (GSC 2,187 impressions, 10
   // clicks, position 8.6 in 28 days — the most-shown untranslated eSIM page), next to each language's
   // best-esim-japan and japan-esim-unlimited. Titles lead with each market's phrasing: 일본 eSIM 추천 후기

@@ -901,8 +901,8 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
               JR 도쿄 와이드 패스 가이드
             </Link>
             에서 간토 지역 당일치기 여행에서 패스가 더 저렴해지는 기준을,{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
-              JR 패스 가이드(영어)
+            <Link href="/ko/guides/transport/jr-pass-guide" style={linkStyle}>
+              JR 패스 가이드
             </Link>
             에서 전국 패스를 같은 방식으로 정리했습니다.
           </p>

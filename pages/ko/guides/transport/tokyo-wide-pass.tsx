@@ -839,8 +839,8 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
             가격은 {R06}에 JR 동일본 패스 페이지에서 다시 확인했고, 이용 기간과 구매 자격은 {CHECKED}에 확인했습니다.
             ¥15,000에서 {ADULT}으로의 변경은 2026년 1월 28일 신규·개정 패스 보도자료에 따른 것입니다. 6세 미만 규정은 클룩 상품
             페이지의 안내입니다. 전국용 패스, 2026년 10월 가격 인상, 몇 번 이용해야 이득인지는{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>
-              JR 패스 가격 가이드(영어)
+            <Link href="/ko/guides/transport/jr-pass-guide" style={textLink}>
+              JR 패스 가격 가이드
             </Link>
             를 참고하세요.
           </p>
@@ -1315,8 +1315,8 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
             ¥105,000). 가장 헷갈리는 것은 표의 세 번째 항목입니다. <strong>JR EAST PASS(나가노, 니가타 지역)</strong>와 도호쿠 지역
             패스는 모두 2026년 3월 13일에 판매가 끝났으므로, 이번 겨울 여행에 이 패스를 추천하는 가이드는 이미 판매가 끝난
             패스를 소개하고 있습니다. 전국용 패스가 이득인지 계산하려면{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>
-              JR 패스 가이드(영어)
+            <Link href="/ko/guides/transport/jr-pass-guide" style={textLink}>
+              JR 패스 가이드
             </Link>
             , 가루이자와를 지나 호쿠리쿠 지역까지 가는 노선은{" "}
             <Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={textLink}>
@@ -1446,7 +1446,7 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
           items={[
             { href: "/ko/guides/transport/jr-east-pass", title: "JR 동일본 패스 2026: 5일 ¥35,000, 도호쿠·나가노·니가타 이용 범위" },
             { href: "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "도쿄→갈라유자와 2026-27: 신칸센 시간·요금·개장일" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 살 만할까, 구매 방법(영어)" },
+            { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 살 만할까, 구매 방법" },
             { href: "/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "가와구치코 당일치기 2026: 가는 법, 버스, 기차, 투어" },
             { href: "/guides/attractions/nikko-day-trip", title: "도쿄 출발 닛코 당일치기(2026): 가는 법, 비용, 투어 여부(영어)" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "도쿄 출발 가루이자와 당일치기(2026): 신칸센 시간과 투어 비교(영어)" },

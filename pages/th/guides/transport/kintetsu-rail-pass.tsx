@@ -468,7 +468,7 @@ export default function ThKintetsuRailPassPage({ updated }: { updated: PageUpdat
           </p>
           <KintetsuJrTable locale="th" />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            ดังนั้นถ้ามี <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>JR Pass (ภาษาอังกฤษ)</Link> ไปนาราจากเกียวโตด้วย JR ได้สะดวก และไปอิเซะจากนาโกย่าด้วย Rapid Mie โดยจ่ายค่าโดยสาร Ise Railway เพิ่ม ส่วนโอซาก้าไปอิเซะไม่มี JR สายตรง เส้นทางนี้จึงเหมาะกับรถด่วนพิเศษคินเท็ตสึประมาณ 1 ชม. 45 นาทีและ Kintetsu Rail Pass
+            ดังนั้นถ้ามี <Link href="/th/guides/transport/jr-pass-guide" style={linkStyle}>JR Pass</Link> ไปนาราจากเกียวโตด้วย JR ได้สะดวก และไปอิเซะจากนาโกย่าด้วย Rapid Mie โดยจ่ายค่าโดยสาร Ise Railway เพิ่ม ส่วนโอซาก้าไปอิเซะไม่มี JR สายตรง เส้นทางนี้จึงเหมาะกับรถด่วนพิเศษคินเท็ตสึประมาณ 1 ชม. 45 นาทีและ Kintetsu Rail Pass
           </p>
         </section>
 

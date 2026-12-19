@@ -602,7 +602,7 @@ export default function ZhCnHokurikuArchPassPage({ updated }: { updated: PageUpd
               <strong>JR 北陆拱型铁路周游券</strong>（Hokuriku Arch Pass）成人 <strong>{ADULT}</strong>，6 至 11 岁儿童 <strong>{CHILD}</strong>，<strong>连续 7 天</strong>有效（JR 西日本、JR 东日本，{RECHECKED}核实）。它是<strong>经北陆地区往返东京和大阪的周游券</strong>：可乘<strong>从东京经金泽到敦贺的北陆新干线</strong>与<strong>从敦贺到京都、大阪的雷鸟号</strong>，另含成田特快、往羽田的东京单轨电车与往关西机场的 HARUKA，但不能乘东海道与山阳新干线。因此经金泽的单程买单程票（<strong>¥21,480</strong>）更便宜，周游券要在<strong>往返都经北陆</strong>（单程票合计 ¥42,960，省 ¥7,960）或另有长途乘车时才划算。
             </p>
             <p className={styles.verdictText}>
-              这是一张经北陆往返东京与大阪的周游券；如果只在北陆地区内移动，<Link href="/guides/transport/hokuriku-area-pass" hrefLang="en">JR 北陆地区铁路周游券（英文）</Link>（只含富山、石川、福井）与<Link href="/zh-cn/guides/transport/kansai-hokuriku-area-pass">关西&北陆地区铁路周游券</Link>（关西到金泽与富山，不含东京）是更便宜的 JR 西日本周游券。它比 7 天 JR Pass（官网 ¥50,000，代理 ¥53,000；见 <Link href="/guides/transport/jr-pass-guide" hrefLang="en">JR Pass 价格攻略（英文）</Link>）便宜 ¥15,000 至 ¥18,000，而且到 2027 年 5 月 5 日为止，还能在富山、石川、福井的景点享受 JR 东日本的周游券持有者专享优惠。{RECHECKED}根据 JR 西日本与 JR 东日本页面核实。
+              这是一张经北陆往返东京与大阪的周游券；如果只在北陆地区内移动，<Link href="/guides/transport/hokuriku-area-pass" hrefLang="en">JR 北陆地区铁路周游券（英文）</Link>（只含富山、石川、福井）与<Link href="/zh-cn/guides/transport/kansai-hokuriku-area-pass">关西&北陆地区铁路周游券</Link>（关西到金泽与富山，不含东京）是更便宜的 JR 西日本周游券。它比 7 天 JR Pass（官网 ¥50,000，代理 ¥53,000；见 <Link href="/zh-cn/guides/transport/jr-pass-guide">JR Pass 价格攻略</Link>）便宜 ¥15,000 至 ¥18,000，而且到 2027 年 5 月 5 日为止，还能在富山、石川、福井的景点享受 JR 东日本的周游券持有者专享优惠。{RECHECKED}根据 JR 西日本与 JR 东日本页面核实。
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -779,7 +779,7 @@ export default function ZhCnHokurikuArchPassPage({ updated }: { updated: PageUpd
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            北陆拱型铁路周游券于{CHECKED}核实。JAPAN RAIL PASS 价格于{JR_PASS_CHECKED}根据 japanrailpass.net 核实。JR东日本铁路周游券价格依据本站攻略，{EAST_CHECKED}核实。全国版周游券的测算工具请看 <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>JR Pass 攻略（英文）</Link>。
+            北陆拱型铁路周游券于{CHECKED}核实。JAPAN RAIL PASS 价格于{JR_PASS_CHECKED}根据 japanrailpass.net 核实。JR东日本铁路周游券价格依据本站攻略，{EAST_CHECKED}核实。全国版周游券的测算工具请看 <Link href="/zh-cn/guides/transport/jr-pass-guide" style={textLink}>JR Pass 攻略</Link>。
           </p>
         </section>
 
@@ -906,7 +906,7 @@ export default function ZhCnHokurikuArchPassPage({ updated }: { updated: PageUpd
             { href: "/guides/transport/tokyo-to-kanazawa", title: "东京到金泽新干线（英文）" },
             { href: "/guides/attractions/kanazawa-2-day-itinerary", title: "金泽 2 天行程：金泽与白川乡（英文）" },
             { href: "/zh-cn/guides/transport/jr-east-pass", title: "JR东日本铁路周游券 2026：5 天 ¥35,000，东北与长野新潟地区是否划算" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：10 月 1 日新价格与是否划算（英文）" },
+            { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：10 月 1 日新价格与是否划算" },
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "高山与白川乡一日游（英文）" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "东京出发轻井泽一日游（英文）" },
             { href: "/guides/attractions/japan-14-day-itinerary", title: "日本 14 天行程（英文）" },

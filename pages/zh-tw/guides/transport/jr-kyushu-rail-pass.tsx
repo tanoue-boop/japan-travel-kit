@@ -835,7 +835,7 @@ export default function ZhTwJrKyushuRailPassPage({ updated }: { updated: PageUpd
           </p>
           <p className={styles.bodyText}>
             由於<strong>山陽新幹線博多–小倉區間</strong>屬於 JR 西日本，從大阪或廣島搭新幹線過來，到博多為止要另外買票（該路線的票價請看<Link href="/guides/transport/osaka-to-hiroshima-shinkansen" hrefLang="en" style={linkStyle}>大阪到廣島新幹線攻略（英文）</Link>）。如果行程大多在本州，可以比較 7 天 ¥53,000 起的{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>全國版 JR Pass（英文）</Link>
+            <Link href="/zh-tw/guides/transport/jr-pass-guide" style={linkStyle}>全國版 JR Pass</Link>
             。
           </p>
         </section>
@@ -1007,7 +1007,7 @@ export default function ZhTwJrKyushuRailPassPage({ updated }: { updated: PageUpd
             { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "福岡 2 天行程 2026：太宰府、柳川或由布院（英文）" },
             { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "福岡出發由布院與別府一日遊 2026：跟團與火車比較（英文）" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab 福岡森林門票 2026：價格與參觀時間（英文）" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 價格 2026：7、14、21 天費用與是否划算（英文）" },
+            { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 價格 2026：7、14、21 天費用與是否划算" },
             { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "大阪到廣島新幹線（英文）" },
             { href: "/zh-tw/guides/transport/hokkaido-rail-pass", title: "北海道鐵路周遊券 2026：價格與是否划算" },
             { href: "/guides/transport", title: "更多交通攻略（英文）" },

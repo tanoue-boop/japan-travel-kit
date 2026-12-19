@@ -607,7 +607,7 @@ export default function OtaruDayTripFromSapporoZhTwPage({ updated }: { updated: 
             不需要，光看票價就能看出差距。來回票價是 <strong>¥1,600</strong>。相比之下，JR 北海道官方周遊券價格（查核日期 {OWN}）：<strong>北海道鐵路周遊券</strong>連續 5 日 <strong>¥22,000</strong>、7 日 <strong>¥28,000</strong>、10 日 <strong>¥37,000</strong>（入境前購買），在車站購買貴 ¥1,000。三種都是連續使用的周遊券，沒有可自選日期的版本。
           </p>
           <p className={styles.bodyText}>
-            周遊券要到一整週的北海道行程才有意義，而且那時通常也不是全北海道周遊券最適合。JR 北海道的兩種 4 日區域周遊券都能在小樽使用：<strong>札幌–登別區域周遊券</strong>（<strong>¥10,000</strong>）可在新千歲、札幌、小樽、登別使用；<strong>札幌–富良野區域周遊券</strong>（<strong>¥11,000</strong>）可在新千歲、札幌、小樽、美瑛、富良野、旭川使用（內陸一日遊請看<Link href="/guides/attractions/furano-biei-tour" hrefLang="en">札幌出發富良野與美瑛一日遊（英文）</Link>，比較火車與巴士團）。以札幌為據點的一週，應該先比較這兩種，因為這一週實際會搭的就是這些路段。<Link href="/zh-tw/guides/attractions/hokkaido-7-day-itinerary">北海道 7 日行程</Link>用實際的 7 晚路線算過一次，<Link href="/guides/transport/jr-pass-guide" hrefLang="en">JR Pass 攻略（英文）</Link>也用同樣方法計算全國版。小樽一天的話：買 {JR_FARE} 的車票，或直接刷 IC 卡。
+            周遊券要到一整週的北海道行程才有意義，而且那時通常也不是全北海道周遊券最適合。JR 北海道的兩種 4 日區域周遊券都能在小樽使用：<strong>札幌–登別區域周遊券</strong>（<strong>¥10,000</strong>）可在新千歲、札幌、小樽、登別使用；<strong>札幌–富良野區域周遊券</strong>（<strong>¥11,000</strong>）可在新千歲、札幌、小樽、美瑛、富良野、旭川使用（內陸一日遊請看<Link href="/guides/attractions/furano-biei-tour" hrefLang="en">札幌出發富良野與美瑛一日遊（英文）</Link>，比較火車與巴士團）。以札幌為據點的一週，應該先比較這兩種，因為這一週實際會搭的就是這些路段。<Link href="/zh-tw/guides/attractions/hokkaido-7-day-itinerary">北海道 7 日行程</Link>用實際的 7 晚路線算過一次，<Link href="/zh-tw/guides/transport/jr-pass-guide">JR Pass 攻略</Link>也用同樣方法計算全國版。小樽一天的話：買 {JR_FARE} 的車票，或直接刷 IC 卡。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(jrHokkaidoRailPass.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -676,7 +676,7 @@ export default function OtaruDayTripFromSapporoZhTwPage({ updated }: { updated: 
             { href: "/zh-tw/guides/attractions/jigokudani-snow-monkey-tour", title: "地獄谷野猿公苑一日遊 2026｜冬季交通、門票 ¥1,000" },
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "白川鄉與高山一日遊 2026：3 個出發地與票價（英文）" },
             { href: "/guides/attractions/tokyo-illumination-tours", title: "東京燈飾 2026：日期、時間與免費景點（英文）" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略（2026）：價格、範圍與是否划算（英文）" },
+            { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 攻略（2026）：價格、範圍與是否划算" },
             { href: "/zh-tw/guides/esim/best-esim-japan", title: "日本網卡推薦（2026）：eSIM 方案比較與 Klook 日本 eSIM" },
             { href: "/guides/attractions", title: "日本其他景點 →（英文）" },
           ]}

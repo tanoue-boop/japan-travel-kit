@@ -24,6 +24,7 @@ import {
   shinkansenTokyoKyoto,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 // Merged 2026-10-09 with /guides/transport/jr-pass-worth-it. Both pages answered "is the JR
 // Pass worth it" — the same query, with the same break-even arithmetic — and both sat outside
@@ -540,6 +541,7 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
         <title>{TITLE}</title>
         <meta name="description" content={DESC} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/transport/jr-pass-guide" />
+        {hreflangLinks("/guides/transport/jr-pass-guide")}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/transport/jr-pass-guide" />

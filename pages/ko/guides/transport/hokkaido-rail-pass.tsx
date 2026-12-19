@@ -420,8 +420,8 @@ export default function KoHokkaidoRailPassPage({ updated }: { updated: PageUpdat
           </p>
           <p className={styles.bodyText}>
             도쿄에서 육로로 온다면 방법은 두 가지입니다. 신칸센 구간의 승차권만 따로 사고 하코다테에서 홋카이도 패스 사용을 시작하거나, 해협을 건너는 패스의 가격을 확인하는 것입니다. 전국판{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
-              재팬 레일 패스(영어)
+            <Link href="/ko/guides/transport/jr-pass-guide" style={linkStyle}>
+              재팬 레일 패스
             </Link>
             는 홋카이도 신칸센에도 사용할 수 있으며,{" "}
             <Link href="/ko/guides/transport/jr-east-pass" style={linkStyle}>
@@ -496,8 +496,8 @@ export default function KoHokkaidoRailPassPage({ updated }: { updated: PageUpdat
           </Table>
           <p className={styles.bodyText} style={muted}>
             홋카이도 패스 가격은 {CHECKED}에 jrhokkaido.co.jp에서 확인했습니다. 에리어 패스는 역에서 사면 ¥1,000 비싸며, 특정 역(신치토세 공항, 삿포로, 아사히카와 또는 노보리베쓰)에서만 판매·교환합니다. 재팬 레일 패스 가격은 2026년 10월 1일 개정 이후의 해외 판매 가격이며,{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={sourceLink}>
-              JR 패스 가이드(영어)
+            <Link href="/ko/guides/transport/jr-pass-guide" style={sourceLink}>
+              JR 패스 가이드
             </Link>
             에서 가져왔습니다.
           </p>
@@ -623,7 +623,7 @@ export default function KoHokkaidoRailPassPage({ updated }: { updated: PageUpdat
             { href: "/ko/guides/attractions/sapporo-snow-festival-tours", title: "삿포로 눈축제(2027): 2월 4~11일, 무료 행사장" },
             { href: "/ko/guides/attractions/niseko-ski-tours", title: "니세코 스키 투어 2026-27: 삿포로 출발, 렌털, 리프트권" },
             { href: "/ko/guides/transport/jr-east-pass", title: "JR 동일본 패스 2026: 5일 ¥35,000, 도호쿠·나가노·니가타 이용 범위" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가격 2026: 새 가격과 이득 여부(영어)" },
+            { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가격 2026: 새 가격과 이득 여부" },
             { href: "/ko/guides/attractions/japan-winter-itinerary", title: "일본 겨울 여행 일정 2026~27: 7일·10일 눈·온천 코스" },
             { href: "/guides/transport", title: "교통 가이드 더 보기(영어)" },
           ]}

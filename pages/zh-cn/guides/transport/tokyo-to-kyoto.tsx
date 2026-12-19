@@ -482,8 +482,8 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
           </p>
           <p className={styles.bodyText}>
             如果同一周内还计划乘坐列车前往广岛或金泽等地，购买 JR Pass 才划算。我们的{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
-              JR Pass 指南（英文）
+            <Link href="/zh-cn/guides/transport/jr-pass-guide" style={linkStyle}>
+              JR Pass 指南
             </Link>
             可以按你的路线测算是否划算。
           </p>
@@ -618,7 +618,7 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
             { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "东京、京都、大阪 7 日行程（2026，英文）" },
             { href: "/guides/attractions/japan-14-day-itinerary", title: "日本 14 日行程（2026）：两周逐日安排（英文）" },
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "大阪出发京都与奈良一日游（2026，英文）" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：是否划算（英文）" },
+            { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：是否划算" },
             { href: "/guides/transport/shinkansen-guide", title: "新干线指南 2026：车票、周游券与提示（英文）" },
             { href: "/guides/transport/kyoto-transportation", title: "京都交通（2026）：各景点路线与车费（英文）" },
             { href: "/guides/transport", title: "日本交通方式比较（英文）" },
@@ -632,8 +632,8 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
             <p className={styles.ctaBannerDesc}>
               比较 JR Pass 与按区间单独购票，用 2026 年价格和实际路线示例确认 JR Pass 对你的行程是否划算。
             </p>
-            <Link href="/guides/transport/jr-pass-guide" className={styles.ctaBannerBtn}>
-              阅读 JR Pass 指南（英文）→
+            <Link href="/zh-cn/guides/transport/jr-pass-guide" className={styles.ctaBannerBtn}>
+              阅读 JR Pass 指南→
             </Link>
           </div>
         </div>

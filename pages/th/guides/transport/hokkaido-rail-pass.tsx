@@ -419,8 +419,8 @@ export default function ThHokkaidoRailPassPage({ updated }: { updated: PageUpdat
           </p>
           <p className={styles.bodyText}>
             ถ้าเดินทางทางบกมาจากโตเกียว มีสองวิธี คือซื้อตั๋วชินคันเซ็นแยกเฉพาะช่วงนั้นแล้วเริ่มใช้พาสฮอกไกโดที่ฮาโกดาเตะ หรือเทียบราคาพาสที่ใช้ข้ามช่องแคบได้{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
-              JAPAN RAIL PASS (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/jr-pass-guide" style={linkStyle}>
+              JAPAN RAIL PASS
             </Link>{" "}
             แบบทั่วประเทศใช้กับฮอกไกโดชินคันเซ็นได้ สำหรับพาสของ JR East ดูได้ใน{" "}
             <Link href="/th/guides/transport/jr-east-pass" style={linkStyle}>
@@ -494,8 +494,8 @@ export default function ThHokkaidoRailPassPage({ updated }: { updated: PageUpdat
           </Table>
           <p className={styles.bodyText} style={muted}>
             ตรวจสอบข้อมูลราคาพาสฮอกไกโดจาก jrhokkaido.co.jp เมื่อ {CHECKED} Area Pass แพงกว่า ¥1,000 หากซื้อที่สถานี และซื้อหรือแลกรับพาสได้เฉพาะบางสถานี (สนามบินนิวชิโตเสะ ซัปโปโร และอาซาฮิคาวะหรือโนโบริเบ็ตสึ) ราคา JAPAN RAIL PASS เป็นราคาเมื่อซื้อนอกญี่ปุ่น หลังการปรับราคาเมื่อ 1 ตุลาคม 2026 จาก{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={sourceLink}>
-              คู่มือ JR Pass (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/jr-pass-guide" style={sourceLink}>
+              คู่มือ JR Pass
             </Link>
           </p>
         </section>
@@ -619,7 +619,7 @@ export default function ThHokkaidoRailPassPage({ updated }: { updated: PageUpdat
             { href: "/th/guides/attractions/sapporo-snow-festival-tours", title: "เทศกาลหิมะซัปโปโร 2027: 4–11 ก.พ." },
             { href: "/th/guides/attractions/niseko-ski-tours", title: "เล่นสกีที่นิเซโกะ 2027: รถรับส่ง คอร์สเรียนสกี และพื้นที่สกี 4 แห่ง" },
             { href: "/th/guides/transport/jr-east-pass", title: "JR East Pass 2026: ราคา ¥35,000 โทโฮคุ นากาโนะ นีงาตะ คุ้มไหม" },
-            { href: "/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่และคุ้มไหม (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่และคุ้มไหม" },
             { href: "/th/guides/attractions/japan-winter-itinerary", title: "เที่ยวญี่ปุ่นหน้าหนาว 2026-27: 7 และ 10 วัน หิมะ ออนเซ็น" },
             { href: "/guides/transport", title: "คู่มือการเดินทางอื่น ๆ (ภาษาอังกฤษ)" },
           ]}

@@ -468,7 +468,7 @@ export default function ZhTwKintetsuRailPassPage({ updated }: { updated: PageUpd
           </p>
           <KintetsuJrTable locale="zh-tw" />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            所以持 <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>JR Pass（英文）</Link> 時，京都到奈良搭 JR 就很方便；名古屋到伊勢搭快速 Mie，再加付伊勢鐵道車資即可。大阪到伊勢沒有 JR 直達路線，這一段就適合約 1 小時 45 分的近鐵特急與近鐵電車周遊券。
+            所以持 <Link href="/zh-tw/guides/transport/jr-pass-guide" style={linkStyle}>JR Pass</Link> 時，京都到奈良搭 JR 就很方便；名古屋到伊勢搭快速 Mie，再加付伊勢鐵道車資即可。大阪到伊勢沒有 JR 直達路線，這一段就適合約 1 小時 45 分的近鐵特急與近鐵電車周遊券。
           </p>
         </section>
 

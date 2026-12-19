@@ -559,7 +559,7 @@ export default function KoSkylinerVsNexPage({ updated }: { updated: PageUpdated 
           </p>
           <p className={styles.bodyText}>
             2026년 10월 1일에 판매 대리점 구매 가격이 올라, 7일권 일반실 패스는 공식 사이트에서 ¥50,000, 해외 판매 대리점에서 ¥53,000입니다. 패스가 이득인지는 공항 이동이 아니라 여행 전체로 따져야 하며,{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>JR 패스 가이드(영어)</Link>에 계산기가 있습니다. {CHECKED}에 japanrailpass.net과 jreast.co.jp에서 확인했습니다.
+            <Link href="/ko/guides/transport/jr-pass-guide" style={linkStyle}>JR 패스 가이드</Link>에 계산기가 있습니다. {CHECKED}에 japanrailpass.net과 jreast.co.jp에서 확인했습니다.
           </p>
         </section>
 
@@ -608,7 +608,7 @@ export default function KoSkylinerVsNexPage({ updated }: { updated: PageUpdated 
             { href: "/guides/transport/airport-taxi-vs-limousine-bus-vs-train-tokyo", title: "도쿄 공항 택시 vs 리무진 버스 vs 열차(영어)" },
             { href: "/guides/transport/tokyo-airport-transfer", title: "도쿄 공항 이동 가이드 2026: 나리타·하네다에서 시내로(영어)" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "도쿄 공항 리무진 버스: 나리타·하네다 요금 2026(영어)" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 일본 여행에 살 만할까(영어)" },
+            { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 일본 여행에 살 만할까" },
             { href: "/guides/attractions/where-to-stay-in-tokyo", title: "도쿄 숙소 지역 비교 2026(영어)" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "도쿄 3일 일정 2026: 무엇을 어떤 순서로 예약할까(영어)" },
             { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24/48/72시간 가격 ¥1,000~" },

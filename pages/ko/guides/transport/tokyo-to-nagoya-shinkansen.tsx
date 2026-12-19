@@ -653,8 +653,8 @@ export default function KoTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
             티켓이 필요하며, &ldquo;그린카 티켓, 일반실 지정석 티켓, 일반실 자유석 티켓 모두 같은 가격&rdquo;입니다. 도쿄 또는
             시나가와–나고야는 <strong>{NOZOMI_TICKET}</strong>으로, JR이 가격을 정한 6개 구간 중 가장 저렴하며 추가 승차권을 구매할 필요가 가장 낮은
             구간입니다.{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
-              JR 패스 가이드(영어)
+            <Link href="/ko/guides/transport/jr-pass-guide" style={linkStyle}>
+              JR 패스 가이드
             </Link>
             에서 자신의 여행 일정에 따라 구간별 손익분기점을 계산할 수 있고,{" "}
             <Link href="/guides/transport/tokyo-to-kanazawa" style={linkStyle}>
@@ -854,7 +854,7 @@ export default function KoTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
             { href: "/guides/attractions/legoland-japan-tickets", title: "레고랜드 재팬 티켓(2026): 날짜별 가격(영어)" },
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "다카야마, 시라카와고 투어(2026): 출발편과 비용(영어)" },
             { href: "/guides/transport/shinkansen-guide", title: "신칸센 가이드 2026: 티켓, 패스, 처음 타는 사람을 위한 팁(영어)" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 이득인 경우, 구매 방법(영어)" },
+            { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 이득인 경우, 구매 방법" },
             { href: "/ko/guides/transport/kyoto-to-tokyo-shinkansen", title: "교토 도쿄 신칸센 2026: 가격, 소요 시간, 예매 방법" },
             { href: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "도쿄–히로시마 신칸센: 소요 시간, 요금, JR 패스(영어)" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "도쿄–가나자와(2026): 가가야키 소요 시간, 좌석, 패스(영어)" },

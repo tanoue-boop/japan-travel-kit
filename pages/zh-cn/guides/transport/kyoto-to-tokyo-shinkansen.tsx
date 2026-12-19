@@ -782,8 +782,8 @@ export default function ZhCnKyotoToTokyoShinkansenPage({ updated }: { updated: P
             JR 官方明确规定：持周游券乘坐希望号或瑞穗号，须购买仅向 JAPAN RAIL PASS 持有人发售的专用附加票，并且
             &ldquo;绿色车厢、普通车厢指定席与普通车厢自由席价格相同&rdquo;。东京至京都这张车票为 <strong>{NOZOMI_TICKET}</strong>，
             &ldquo;从乘车日前 1 个月起至乘车当天&rdquo;在指定席售票机、JR 售票处与旅游服务中心发售。
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
-              JR Pass 价格攻略（英文）
+            <Link href="/zh-cn/guides/transport/jr-pass-guide" style={linkStyle}>
+              JR Pass 价格攻略
             </Link>
             可帮助你根据 2026 年 10 月的价格，结合自己的行程计算费用；
             <Link href="/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary" style={linkStyle}>
@@ -1017,7 +1017,7 @@ export default function ZhCnKyotoToTokyoShinkansenPage({ updated }: { updated: P
             { href: "/guides/attractions/kyoto-day-trip-from-tokyo", title: "东京出发京都一日游：交通、费用与行程（2026，英文）" },
             { href: "/zh-cn/guides/transport/tokyo-to-kyoto", title: "东京到京都新干线 2026：票价、车程时间与最便宜的方式" },
             { href: "/guides/transport/shinkansen-guide", title: "新干线攻略 2026：车票、周游券与新手须知（英文）" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：价格、是否划算与购买方式（英文）" },
+            { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：价格、是否划算与购买方式" },
             { href: "/zh-cn/guides/transport/tokyo-to-nagoya-shinkansen", title: "东京到名古屋新干线 2026：票价、车程时间与购票方式" },
             { href: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "东京到广岛新干线：车程、票价与 JR Pass（英文）" },
             { href: "/guides/transport/kyoto-transportation", title: "京都交通攻略（2026）：巴士、电车与出租车（英文）" },

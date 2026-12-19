@@ -837,7 +837,7 @@ export default function ThJrKyushuRailPassPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText}>
             พาสทั้ง 3 ประเภทไม่สามารถใช้โดยสาร<strong>ชินคันเซ็นซันโยช่วงฮากาตะ–โคคุระ</strong>ได้ เนื่องจากเป็นเส้นทางที่ให้บริการโดย JR West หากเดินทางด้วยชินคันเซ็นจากโอซาก้าหรือฮิโรชิมา ต้องซื้อตั๋วแยกสำหรับการเดินทางมาถึงฮากาตะ (ค่าโดยสารบนสายนี้ดูได้ใน{" "}
             <Link href="/guides/transport/osaka-to-hiroshima-shinkansen" hrefLang="en" style={linkStyle}>คู่มือชินคันเซ็นโอซาก้า–ฮิโรชิมา (ภาษาอังกฤษ)</Link>) ถ้าทริปส่วนใหญ่อยู่บนเกาะฮอนชู ให้เทียบกับ{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>JR Pass ทั่วประเทศ (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/transport/jr-pass-guide" style={linkStyle}>JR Pass ทั่วประเทศ</Link>{" "}
             ซึ่งเริ่มต้น ¥53,000 สำหรับ 7 วัน
           </p>
         </section>
@@ -1007,7 +1007,7 @@ export default function ThJrKyushuRailPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "แผนเที่ยวฟุกุโอกะ 2 วัน 2026: ดาไซฟุ ยานากาวะ หรือยูฟุอิน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "ทัวร์ยูฟุอินและเบปปุจากฟุกุโอกะ 2026: ทัวร์หรือรถไฟ (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "ตั๋ว teamLab Forest ฟุกุโอกะ 2026: ราคาและเวลาที่ใช้ (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: 7, 14 และ 21 วัน และคุ้มไหม (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: 7, 14 และ 21 วัน และคุ้มไหม" },
             { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "ชินคันเซ็นโอซาก้า–ฮิโรชิมา (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass 2026: ราคาและคุ้มไหม" },
             { href: "/guides/transport", title: "คู่มือการเดินทางเพิ่มเติม (ภาษาอังกฤษ)" },

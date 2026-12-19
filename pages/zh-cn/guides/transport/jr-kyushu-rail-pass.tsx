@@ -835,7 +835,7 @@ export default function ZhCnJrKyushuRailPassPage({ updated }: { updated: PageUpd
           </p>
           <p className={styles.bodyText}>
             由于<strong>山阳新干线博多至小仓区间</strong>属于 JR 西日本，从大阪或广岛乘新干线前往博多时，需要另行购票（该线路的票价请看{" "}<Link href="/guides/transport/osaka-to-hiroshima-shinkansen" hrefLang="en" style={linkStyle}>大阪到广岛新干线攻略（英文）</Link>）。如果行程大多在本州，可以比较 7 天 ¥53,000 起的{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>全国版 JR Pass（英文）</Link>
+            <Link href="/zh-cn/guides/transport/jr-pass-guide" style={linkStyle}>全国版 JR Pass</Link>
             。
           </p>
         </section>
@@ -1005,7 +1005,7 @@ export default function ZhCnJrKyushuRailPassPage({ updated }: { updated: PageUpd
             { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "福冈 2 天行程 2026：太宰府、柳川或由布院（英文）" },
             { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "福冈出发由布院与别府一日游 2026：跟团与火车对比（英文）" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab 福冈森林门票 2026：价格与参观时长（英文）" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：7、14、21 天费用与是否划算（英文）" },
+            { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：7、14、21 天费用与是否划算" },
             { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "大阪到广岛新干线（英文）" },
             { href: "/zh-cn/guides/transport/hokkaido-rail-pass", title: "北海道铁路周游券 2026：价格与是否划算" },
             { href: "/guides/transport", title: "更多交通攻略（英文）" },

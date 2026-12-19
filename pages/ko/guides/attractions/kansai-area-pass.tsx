@@ -1092,8 +1092,8 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             에 오사카에서 출발하는 특급 고노토리 운행 시간을 정리했습니다. 하루카 편도 티켓은 단기 체재로 입국하는 외국 여권
             소지자를 위한 할인 편도이며, 위 운임은 JR 서일본이 운임을 올린 2026년 11월 1일 이후 판매분에 적용됩니다.
             이제 교토행 편도와 1일권 가격이 같습니다. 전국 패스의 값을 회수하는 기준은{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
-              JR 패스 가이드(영어)
+            <Link href="/ko/guides/transport/jr-pass-guide" style={linkStyle}>
+              JR 패스 가이드
             </Link>
             에서 확인하세요. 도쿄에서 출발해 가나자와를 거쳐 간사이로 오는 여행이라면{" "}
             <Link href="/ko/guides/transport/hokuriku-arch-pass" style={linkStyle}>
@@ -1298,7 +1298,7 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             { href: "/ko/guides/transport/osaka-airport-transfer", title: "간사이 공항에서 오사카 가는 법 2026: 라피트, 하루카, 리무진 버스" },
             { href: "/guides/transport/kyoto-transportation", title: "교토 교통 가이드(2026): 버스, 열차, 택시(영어)" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, IC 카드(영어)" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 살 만한지, 구매 방법(영어)" },
+            { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 살 만한지, 구매 방법" },
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
             { href: "/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 2026: ¥3,500, 살 만할까, 1일 코스(영어)" },
             { href: "/guides/attractions/nara-day-trip", title: "나라 당일치기(2026): 오사카, 교토 출발과 도다이지 입장료(영어)" },

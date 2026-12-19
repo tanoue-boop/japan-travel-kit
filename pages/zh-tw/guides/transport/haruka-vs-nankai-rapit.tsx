@@ -390,7 +390,7 @@ export default function ZhTwHarukaVsNankaiRapitPage({ updated }: { updated: Page
           items={[
             { href: "/zh-tw/guides/attractions/kansai-area-pass", title: "JR關西地區鐵路周遊券 2026：價格與關西廣域比較" },
             { href: "/zh-tw/guides/transport/osaka-airport-transfer", title: "關西機場到大阪市區交通 2026：南海 Rapi:t、HARUKA、利木津巴士" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：日本旅行值得買嗎？（英文）" },
+            { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：日本旅行值得買嗎？" },
             { href: "/zh-tw/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 差別與推薦" },
             { href: "/zh-tw", title: "繁體中文版所有攻略 →" },
           ]}

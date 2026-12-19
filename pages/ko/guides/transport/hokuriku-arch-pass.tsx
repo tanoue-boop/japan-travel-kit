@@ -605,7 +605,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
               호쿠리쿠를 거쳐 도쿄와 오사카를 잇는 패스이며, 호쿠리쿠 지역 내에서만 이동한다면{" "}
               <Link href="/guides/transport/hokuriku-area-pass" hrefLang="en">JR 호쿠리쿠 지역 패스(영어)</Link>(도야마, 이시카와, 후쿠이만)와{" "}
               <Link href="/ko/guides/transport/kansai-hokuriku-area-pass">간사이 호쿠리쿠 패스</Link>(간사이에서 가나자와, 도야마까지, 도쿄 제외)가 더 저렴한 JR 서일본 패스입니다. 7일 JR 패스(온라인 ¥50,000, 판매처 ¥53,000,{" "}
-              <Link href="/guides/transport/jr-pass-guide" hrefLang="en">JR 패스 가격 가이드(영어)</Link> 참고)보다 ¥15,000~¥18,000 저렴하고, 2027년 5월 5일까지는 도야마, 이시카와, 후쿠이 관광지에서 JR 동일본의 패스 소지자 할인도 받을 수 있습니다. {RECHECKED}에 JR 서일본과 JR 동일본 페이지에서 확인했습니다.
+              <Link href="/ko/guides/transport/jr-pass-guide">JR 패스 가격 가이드</Link> 참고)보다 ¥15,000~¥18,000 저렴하고, 2027년 5월 5일까지는 도야마, 이시카와, 후쿠이 관광지에서 JR 동일본의 패스 소지자 할인도 받을 수 있습니다. {RECHECKED}에 JR 서일본과 JR 동일본 페이지에서 확인했습니다.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -801,8 +801,8 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
             아치 패스는 {CHECKED} 확인. JAPAN RAIL PASS 가격은 {JR_PASS_CHECKED}에 japanrailpass.net에서 확인했습니다. JR 동일본 패스 가격은 저희 가이드 기준이며 {EAST_CHECKED}에 확인했습니다. 전국 JR 패스의 계산기는{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>
-              JR 패스 가이드(영어)
+            <Link href="/ko/guides/transport/jr-pass-guide" style={textLink}>
+              JR 패스 가이드
             </Link>
             에 있습니다.
           </p>
@@ -964,7 +964,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/transport/tokyo-to-kanazawa", title: "도쿄–가나자와 신칸센(영어)" },
             { href: "/guides/attractions/kanazawa-2-day-itinerary", title: "가나자와 2일 일정: 가나자와와 시라카와고(영어)" },
             { href: "/ko/guides/transport/jr-east-pass", title: "JR 동일본 패스 2026: 5일 ¥35,000, 도호쿠·나가노·니가타 이용 범위" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가격 2026: 10월 1일 새 가격과 살 만할까(영어)" },
+            { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가격 2026: 10월 1일 새 가격과 살 만할까" },
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "다카야마, 시라카와고 투어(영어)" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "도쿄 출발 가루이자와 당일치기(영어)" },
             { href: "/guides/attractions/japan-14-day-itinerary", title: "일본 14일 여행 일정(영어)" },

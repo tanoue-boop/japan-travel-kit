@@ -894,7 +894,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "오사카 2일 일정(영어)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "오사카, 교토 3일 일정(영어)" },
             { href: "/guides/transport/tokyo-airport-transfer", title: "도쿄 공항 교통 가이드(2026): 나리타, 하네다에서 시내까지(영어)" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 살 만할까(영어)" },
+            { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 살 만할까" },
             { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 추천 2026: 스이카·파스모·이코카" },
             { href: "/ko", title: "한국어 가이드 전체 보기 →" },
           ]}
@@ -906,8 +906,8 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
             <p className={styles.ctaBannerDesc}>
               JR 패스로 간사이 공항에서 출발하는 하루카와 오사카, 교토, 도쿄 사이의 모든 신칸센을 탈 수 있습니다. 내 여행 일정에 JR 패스를 구매하는 것이 유리한지 확인해 보세요.
             </p>
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" className={styles.ctaBannerBtn}>
-              JR 패스 가이드 보기(영어) →
+            <Link href="/ko/guides/transport/jr-pass-guide" className={styles.ctaBannerBtn}>
+              JR 패스 가이드 보기 →
             </Link>
           </div>
         </div>

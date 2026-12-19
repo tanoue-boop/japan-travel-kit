@@ -834,7 +834,7 @@ export default function KoJrKyushuRailPassPage({ updated }: { updated: PageUpdat
             <strong>산요 신칸센 하카타–고쿠라 구간</strong>은 JR 서일본 노선이므로, 오사카나 히로시마에서 신칸센으로 이동해 온다면 하카타까지는 별도 승차권이 필요합니다(이 노선의 요금은{" "}
             <Link href="/guides/transport/osaka-to-hiroshima-shinkansen" hrefLang="en" style={linkStyle}>오사카–히로시마 신칸센 가이드(영어)</Link>
             참고). 여행 일정 대부분이 혼슈라면 7일권 ¥53,000부터인{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>전국 JR 패스(영어)</Link>
+            <Link href="/ko/guides/transport/jr-pass-guide" style={linkStyle}>전국 JR 패스</Link>
             와 비교해 보세요.
           </p>
         </section>
@@ -1006,7 +1006,7 @@ export default function KoJrKyushuRailPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "후쿠오카 2일 일정 2026: 다자이후, 야나가와, 유후인(영어)" },
             { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "후쿠오카 출발 유후인·벳푸 투어 2026: 투어와 열차 비교(영어)" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "팀랩 포레스트 후쿠오카 입장권 2026: 요금과 소요 시간(영어)" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가격 2026: 7일, 14일, 21일권과 이득 여부(영어)" },
+            { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가격 2026: 7일, 14일, 21일권과 이득 여부" },
             { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "오사카–히로시마 신칸센(영어)" },
             { href: "/ko/guides/transport/hokkaido-rail-pass", title: "홋카이도 레일패스 2026: 가격과 이득 여부" },
             { href: "/guides/transport", title: "교통 가이드 더 보기(영어)" },

@@ -590,7 +590,7 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
             ]}
           />
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            พาสตู้โดยสารชั้นปกติ 14 และ 21 วันราคา ¥80,000 / ¥100,000 ออนไลน์ และ ¥84,000 / ¥105,000 จากตัวแทน <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>คู่มือราคา JR Pass (ภาษาอังกฤษ)</Link> มีรายละเอียดการขึ้นราคาเดือนตุลาคม 2026 และคำนวณจุดคุ้มทุนตามเส้นทางของคุณ ถ้าจะไปทางอ้อมผ่านคานาซาวะ <Link href="/th/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass</Link> ใช้เดินทางจากโตเกียวไปโอซาก้าด้วยชินคันเซ็นสายโฮคุริคุและรถไฟด่วนพิเศษธันเดอร์เบิร์ด (Thunderbird) ได้ 7 วัน แต่ใช้กับชินคันเซ็นสายโทไกโดไม่ได้
+            พาสตู้โดยสารชั้นปกติ 14 และ 21 วันราคา ¥80,000 / ¥100,000 ออนไลน์ และ ¥84,000 / ¥105,000 จากตัวแทน <Link href="/th/guides/transport/jr-pass-guide" style={linkStyle}>คู่มือราคา JR Pass</Link> มีรายละเอียดการขึ้นราคาเดือนตุลาคม 2026 และคำนวณจุดคุ้มทุนตามเส้นทางของคุณ ถ้าจะไปทางอ้อมผ่านคานาซาวะ <Link href="/th/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass</Link> ใช้เดินทางจากโตเกียวไปโอซาก้าด้วยชินคันเซ็นสายโฮคุริคุและรถไฟด่วนพิเศษธันเดอร์เบิร์ด (Thunderbird) ได้ 7 วัน แต่ใช้กับชินคันเซ็นสายโทไกโดไม่ได้
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={JR_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -770,7 +770,7 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
             { href: "/th/guides/transport/tokyo-to-kyoto", title: "ชินคันเซ็น โตเกียว เกียวโต 2026: ราคา" },
             { href: "/th/guides/transport/kyoto-to-tokyo-shinkansen", title: "ชินคันเซ็น เกียวโต โตเกียว 2026: เวลาเดินทาง ราคา และวิธีจองตั๋ว" },
             { href: "/th/guides/transport/tokyo-to-nagoya-shinkansen", title: "ชินคันเซ็น โตเกียว นาโกย่า 2026: ราคา" },
-            { href: "/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่ตั้งแต่ 1 ต.ค. และคุ้มไหม (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่ตั้งแต่ 1 ต.ค. และคุ้มไหม" },
             { href: "/th", title: "คู่มือภาษาไทยทั้งหมด →" },
           ]}
         />

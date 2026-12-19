@@ -607,7 +607,7 @@ export default function OtaruDayTripFromSapporoKoPage({ updated }: { updated: Pa
             아니요. 계산기가 필요 없을 만큼 차이가 큽니다. 왕복 요금은 <strong>¥1,600</strong>입니다. JR 홋카이도 공식 패스 가격(확인일 {OWN})은 <strong>홋카이도 레일 패스</strong> 연속 5일 <strong>¥22,000</strong>, 7일 <strong>¥28,000</strong>, 10일 <strong>¥37,000</strong>이며(입국 전 구매 기준), 역에서 사면 ¥1,000이 더 비쌉니다. 세 가지 모두 연속 사용 패스이고 날짜를 골라 쓰는 패스는 없습니다.
           </p>
           <p className={styles.bodyText}>
-            패스가 의미 있는 것은 홋카이도 일주일 일정이고, 그때도 대개 홋카이도 전역 패스는 맞지 않습니다. JR 홋카이도의 4일권 에어리어 패스 두 가지 모두 오타루에서 사용할 수 있습니다. <strong>삿포로–노보리베쓰 에어리어 패스</strong>(<strong>¥10,000</strong>)는 신치토세, 삿포로, 오타루, 노보리베쓰에서, <strong>삿포로–후라노 에어리어 패스</strong>(<strong>¥11,000</strong>)는 신치토세, 삿포로, 오타루, 비에이, 후라노, 아사히카와에서 사용할 수 있습니다(내륙 일정은 <Link href="/guides/attractions/furano-biei-tour" hrefLang="en">삿포로 출발 후라노·비에이 당일 투어(영어)</Link>에서 열차와 버스 투어를 비교합니다). 삿포로에 머무는 일주일이라면 이 두 패스를 먼저 비교하세요. 삿포로 기준 일주일 일정에서 실제로 많이 쓰는 구간이기 때문입니다. <Link href="/ko/guides/attractions/hokkaido-7-day-itinerary">홋카이도 7일 일정</Link>에서 실제 7박 경로로 계산했고, <Link href="/guides/transport/jr-pass-guide" hrefLang="en">JR 패스 가이드(영어)</Link>도 전국 패스에 같은 방법을 씁니다. 오타루 하루라면 {JR_FARE} 승차권을 사거나 IC 카드를 찍고 타세요.
+            패스가 의미 있는 것은 홋카이도 일주일 일정이고, 그때도 대개 홋카이도 전역 패스는 맞지 않습니다. JR 홋카이도의 4일권 에어리어 패스 두 가지 모두 오타루에서 사용할 수 있습니다. <strong>삿포로–노보리베쓰 에어리어 패스</strong>(<strong>¥10,000</strong>)는 신치토세, 삿포로, 오타루, 노보리베쓰에서, <strong>삿포로–후라노 에어리어 패스</strong>(<strong>¥11,000</strong>)는 신치토세, 삿포로, 오타루, 비에이, 후라노, 아사히카와에서 사용할 수 있습니다(내륙 일정은 <Link href="/guides/attractions/furano-biei-tour" hrefLang="en">삿포로 출발 후라노·비에이 당일 투어(영어)</Link>에서 열차와 버스 투어를 비교합니다). 삿포로에 머무는 일주일이라면 이 두 패스를 먼저 비교하세요. 삿포로 기준 일주일 일정에서 실제로 많이 쓰는 구간이기 때문입니다. <Link href="/ko/guides/attractions/hokkaido-7-day-itinerary">홋카이도 7일 일정</Link>에서 실제 7박 경로로 계산했고, <Link href="/ko/guides/transport/jr-pass-guide">JR 패스 가이드</Link>도 전국 패스에 같은 방법을 씁니다. 오타루 하루라면 {JR_FARE} 승차권을 사거나 IC 카드를 찍고 타세요.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(jrHokkaidoRailPass.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -676,7 +676,7 @@ export default function OtaruDayTripFromSapporoKoPage({ updated }: { updated: Pa
             { href: "/ko/guides/attractions/jigokudani-snow-monkey-tour", title: "지고쿠다니 원숭이 공원(2027): 도쿄 출발 투어" },
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "시라카와고·다카야마 당일 투어 2026: 출발지 3곳과 요금 (영어)" },
             { href: "/guides/attractions/tokyo-illumination-tours", title: "도쿄 일루미네이션 2026: 일정, 시간, 무료 명소 (영어)" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드(2026): 가격, 범위, 이득 여부 (영어)" },
+            { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드(2026): 가격, 범위, 이득 여부" },
             { href: "/ko/guides/esim/best-esim-japan", title: "일본 이심 추천 2026: eSIM 7곳 비교·7일 가격" },
             { href: "/guides/attractions", title: "일본의 다른 볼거리 → (영어)" },
           ]}

@@ -366,7 +366,7 @@ const copy: TokyoTransportationCopy = {
     ],
   },
   related: [
-    { href: "/guides/transport/jr-pass-guide", title: "JR Pass 價格 2026：10 月 1 日起新價格（7 日券 ¥53,000）（英文）" },
+    { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 價格 2026：10 月 1 日起新價格（7 日券 ¥53,000）" },
     { href: "/zh-tw/guides/transport/tokyo-wide-pass", title: "JR東京廣域周遊券 2026：價格 ¥16,000、適用範圍與是否划算" },
     { href: "/guides/attractions/where-to-stay-in-tokyo", title: "東京住宿區域推薦（2026）：依路線與機場比較（英文）" },
     { href: "/guides/attractions/tokyo-5-day-itinerary", title: "東京 5 天行程（2026）：每日安排（英文）" },

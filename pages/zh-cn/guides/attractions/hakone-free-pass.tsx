@@ -589,8 +589,8 @@ export default function ZhCnHakoneFreePassPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>箱根周游券可以和 JR Pass 一起用吗？</h2>
           <p className={styles.bodyText}>
             可以，但两者的用途不同。小田急表示，JR Pass 和 JR 东京广域周游券不能在箱根地区内使用，只能用于乘坐 JR 列车前往小田原。从小田原开始，<strong>小田原出发的箱根周游券（2 日券 {PASS_2_DAY_ODAWARA}，3 日券 {PASS_3_DAY_ODAWARA}）</strong>即可游览完整条箱根环线，无需为不使用的小田急线车程付费。回程如果乘浪漫特快到新宿，需要另付特急券和小田原至新宿的基础车费。JR Pass 在东京行程中是否划算，请看
-            <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
-              JR Pass 攻略（英文）
+            <Link href="/zh-cn/guides/transport/jr-pass-guide" style={linkStyle}>
+              JR Pass 攻略
             </Link>
             和
             <Link href="/zh-cn/guides/transport/tokyo-wide-pass" style={linkStyle}>
@@ -625,7 +625,7 @@ export default function ZhCnHakoneFreePassPage({ updated }: { updated: PageUpdat
         <Related
           items={[
             { href: "/zh-cn/guides/attractions/hakone-ryokan-private-onsen", title: "箱根 私汤 温泉旅馆 推荐 2026：按地区与价格 15 家" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：新票价与是否划算（英文）" },
+            { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：新票价与是否划算" },
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "东京出发箱根一日游（2026）：周游券价格与一日游比较（英文）" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "东京出发富士山一日游（2026）：自助前往方式（英文）" },
             { href: "/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "富士山一日游（东京出发·2026）：行程怎么选、五合目看什么" },

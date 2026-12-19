@@ -414,7 +414,7 @@ export default function KoHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
           items={[
             { href: "/ko/guides/attractions/kansai-area-pass", title: "JR 간사이 패스 2026: 가격, 하루카, 와이드 패스 비교" },
             { href: "/ko/guides/transport/osaka-airport-transfer", title: "간사이 공항에서 오사카 가는 법 2026: 라피트, 하루카, 리무진 버스" },
-            { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 일본 여행에 살 만할까(영어)" },
+            { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 일본 여행에 살 만할까" },
             { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 추천 2026: 스이카·파스모·이코카" },
             { href: "/ko", title: "한국어 가이드 전체 보기 →" },
           ]}
