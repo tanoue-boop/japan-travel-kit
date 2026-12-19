@@ -686,7 +686,10 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
           <p className={styles.bodyText}>
             As soon as your dates are fixed, and first for the Fuji-facing and private-bath rooms, which are the
             reason to stay. Fufu is all suites, and Asafuji lists 13 rooms on Klook, so neither has many to sell.
-            No inn publishes a sell-out date, so treat this as planning advice rather than a rule.
+            No inn publishes a sell-out date, so treat this as planning advice rather than a rule. For the
+            New Year and the Lunar New Year weekend of 6 February 2027, the booking pages of four inns in our{" "}
+            <Link href="/guides/attractions/hakone-ryokan-private-onsen">Hakone ryokan with private onsen</Link>{" "}
+            guide, read on 19 December, show how early rooms with a bath go.
           </p>
           <p className={styles.bodyText}>
             Read the cancellation terms before you pay, because they change with where you book. On their own

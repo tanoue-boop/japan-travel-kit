@@ -477,7 +477,11 @@ export default function HakoneFreePassPage({ updated }: { updated: PageUpdated }
             <Link href="/guides/attractions/hakone-2-day-itinerary" style={linkStyle}>
               Hakone 2 day itinerary
             </Link>
-            .
+            . The pass gets you to the inn but does not include the room; for that night, our{" "}
+            <Link href="/guides/attractions/hakone-ryokan-private-onsen" style={linkStyle}>
+              Hakone ryokan with private onsen
+            </Link>{" "}
+            guide has the price for two by area, from ¥45,780 at Lake Ashi.
           </p>
         </section>
 
@@ -733,7 +737,7 @@ export default function HakoneFreePassPage({ updated }: { updated: PageUpdated }
             <Link href="/guides/attractions/hakone-ryokan-private-onsen" style={linkStyle}>
               Hakone ryokan with private onsen
             </Link>{" "}
-            guide covers the night: 10 inns by area, from Hakone-Yumoto to Lake Ashi, with the bus or train
+            guide covers the night: 15 stays by area, from Hakone-Yumoto to Lake Ashi, with the bus or train
             each one is reached by.
           </p>
         </section>

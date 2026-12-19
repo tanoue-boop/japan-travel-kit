@@ -32,7 +32,10 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import Stay22Map from "../../../components/Stay22Map";
+import PartnerPrimaryCta from "../../../components/PartnerPrimaryCta";
 import type { KlookTour } from "../../../lib/klook-links";
+import { tripcomHotelListUrl } from "../../../lib/tripcom-links";
+import { agodaCityUrl } from "../../../lib/agoda-links";
 
 /**
  * Staying the night in Hakone, for the reader searching for a private onsen. Added
@@ -107,6 +110,23 @@ import type { KlookTour } from "../../../lib/klook-links";
  * 2 adults, per-person "from" figures doubled: Setsugetsuka ¥33,100 (2 meals), Suiun ¥43,500
  * (standard, 2 meals), Sara ¥25,100 (breakfast; no 2-meal plan on sale that night).
  * Klook IDs from the www.klook.com search index on 11 Dec.
+ *
+ * 19 Dec 2026 (task-jtk-20261219-R03, GSC 20 Nov to 17 Dec: 18.6 average position). Title left
+ * as is: it has been changed twice (1 Dec R04, 11 Dec R08). Added, each read that day:
+ *   area × budget × time-from-Hakone-Yumoto table (conclusion row) moved up under the Quick
+ *   Answer, with the Stay22 map, Klook hotels, Trip.com (city 1165) and Agoda (hakone-jp) under it;
+ *   a bath-type table (room bath / some room types / kashikiri / family bath / day use);
+ *   hakoneyuryo.jp/spa/private/ and /price/: Kaden, 19 private open-air rooms, 120 min per room
+ *     ¥10,400 / ¥11,400 (up to 2), ¥12,400 / ¥13,400 and ¥14,400 / ¥15,400 (up to 4), weekday /
+ *     weekend, weekend rate 26 Dec to 3 Jan, online booking 1 month ahead to 15:00 the day before,
+ *     last entry 18:00 weekdays / 19:00 weekends, free shuttle 3 min from Hakone-Yumoto. The
+ *     English page still shows the old "8,600 yen" and an old tattoo rule; the Japanese pages
+ *     (tattoo limits lifted 1 Apr 2025) are the ones used;
+ *   go-ohr.reservation.jp and go-fujita-kanko.reservation.jp rendered with Playwright for 31 Dec,
+ *     2 Jan, 13 Jan, 6 Feb and 10 Feb (2 adults, non-member "合計", lowest room with its own bath,
+ *     dinner and breakfast; script .r03-1219tmp/pw.mjs). Mikawaya is given as on sale / sold out only;
+ *   gov.hk 2027 public holidays: Lunar New Year's Day Sat 6 Feb, holidays 8 and 9 Feb;
+ *   Hanaori access page: free Gora shuttle about 20 min, no time given for the J Line bus.
  */
 
 const CHECKED = "2026-11-23";
@@ -116,6 +136,16 @@ const PRICE_CHECKED = "2026-12-01";
 const OWN = checkedLabel(CHECKED);
 const FIRST_READ = checkedLabel("2026-11-07");
 const PASS_DATE = checkedLabel("2026-10-25");
+/** Area table, bath types, day-use bath and the January–February check (task jtk-20261219-R03). */
+const R03_CHECKED = "2026-12-19";
+const R03 = checkedLabel(R03_CHECKED);
+
+const SLUG = "hakone-ryokan-private-onsen";
+const TRIPCOM = tripcomHotelListUrl("hakone", SLUG);
+const AGODA = agodaCityUrl("hakone", "en", SLUG);
+const YURYO_PRICE_URL = "https://www.hakoneyuryo.jp/price/";
+const YURYO_PRIVATE_URL = "https://www.hakoneyuryo.jp/spa/private/";
+const HK_HOLIDAYS_URL = "https://www.gov.hk/en/about/abouthk/holiday/2027.htm";
 
 /** Not on Klook: the row links the inn's own site, and its Book button goes to Klook's Hakone hotels. */
 const saraOfficial: KlookTour = {
@@ -357,48 +387,89 @@ const officialSources = [
   ["Hotel Indigo Hakone Gora", "https://www.ihg.com/hotelindigo/hotels/us/en/hakone/hkhhg/hoteldetail"],
 ] as const;
 
+/**
+ * Area × budget × time from Hakone-Yumoto (task jtk-20261219-R03). Budget = the inns' own
+ * prices for two already on this page (16 Dec 2026, dinner and breakfast unless stated);
+ * times are the ones the inns and the area rows already gave. Lake Ashi via Gora is the
+ * train (40–45 min) plus Hanaori's free shuttle (about 20 min, its access page, 19 Dec);
+ * the inn gives no time for the Izu-Hakone Bus J Line.
+ */
 const areaRows = [
   {
-    area: "Hakone-Yumoto",
-    inns: "Yoshiike, Tsuki no Yado Sara",
-    getting: "Romancecar direct from Shinjuku: fastest 75 minutes, about 90 on some trains",
-    sights: "The start of the train and bus routes into the hills; the shortest trip with luggage",
-    colour: "Late November to early December",
-  },
-  {
-    area: "Miyanoshita",
-    inns: "Hakone Ginyu",
-    getting: "From Hakone-Yumoto, about 28 minutes on the Hakone Tozan Train",
-    sights: "Halfway up the train line, for Gora and for Yumoto",
-    colour: "Mid to late November",
+    area: "Gora",
+    inns: "Every room: Karaku, Setsugetsuka, Suiun. Some rooms: Gora Kadan, Tensui Saryo. In-room onsen: Hotel Indigo",
+    budget: "¥66,200 (Setsugetsuka) to ¥137,500 (Karaku)",
+    fromYumoto: "40 to 45 min, Hakone Tozan Train",
+    bestFor: "The Hakone loop: cable car, ropeway, Open-Air Museum",
   },
   {
     area: "Kowakudani and Ninotaira",
-    inns: "Mikawaya, Kyuan, Ten-yu",
-    getting: "From Hakone-Yumoto, about 20 minutes by bus",
-    sights: "Close to Hakone Kowakien Yunessun",
-    colour: "Mid to late November",
+    inns: "Every room: Kyuan, Ten-yu. Some rooms: Mikawaya",
+    budget: "¥73,920 (Mikawaya) to ¥106,000 (Kyuan)",
+    fromYumoto: "About 20 min by bus; Ten-yu and Mikawaya also run a shuttle from Gora",
+    bestFor: "A large inn where every room has a bath (Ten-yu, 150 rooms)",
   },
   {
-    area: "Gora",
-    inns: "Gora Kadan, Karaku, Setsugetsuka, Suiun, Tensui Saryo, Hotel Indigo",
-    getting: "From Hakone-Yumoto, about 40 to 45 minutes on the Hakone Tozan Train",
-    sights: "Cable car to Sounzan, then the ropeway. Gora Park and the Open-Air Museum nearby",
-    colour: "Mid to late November",
+    area: "Miyanoshita",
+    inns: "Every room: Hakone Ginyu",
+    budget: "¥85,000 to ¥133,400 (Ginyu rate table, by season)",
+    fromYumoto: "About 28 min, Hakone Tozan Train, then 3 min on foot",
+    bestFor: "Kaiseki served in the room, valley view",
+  },
+  {
+    area: "Hakone-Yumoto",
+    inns: "Every room: Tsuki no Yado Sara. Some rooms: Yoshiike",
+    budget: "¥50,200 with breakfast (Sara); Yoshiike in its calendar only",
+    fromYumoto: "7 to 10 min on foot from the station",
+    bestFor: "Late arrival or early departure; the Romancecar ends here",
   },
   {
     area: "Sengokuhara",
-    inns: "KAI Sengokuhara, Susukinohara Ichinoyu",
-    getting: "From Hakone-Yumoto, about 30 minutes by bus",
-    sights: "The pampas grass fields. Bus or car only",
-    colour: "Early November",
+    inns: "Every room: KAI Sengokuhara, Susukinohara Ichinoyu",
+    budget: "Booking calendar only",
+    fromYumoto: "About 30 min by Hakone Tozan Bus",
+    bestFor: "Quiet; bus or car only",
   },
   {
-    area: "Lake Ashi",
-    inns: "Hanaori",
-    getting: "From Hakone-Yumoto by bus, or from Gora by cable car and ropeway to Togendai",
-    sights: "Lake cruise, ropeway and Hakone Shrine",
-    colour: "Early to mid November",
+    area: "Lake Ashi (Togendai)",
+    inns: "Some rooms: Hanaori",
+    budget: "¥45,780 (lowest of the 15)",
+    fromYumoto: "About 60 to 65 min via Gora (train, then the inn's free shuttle, about 20 min)",
+    bestFor: "Lake cruise and ropeway on the doorstep",
+  },
+];
+
+/** Private onsen types (task jtk-20261219-R03): one row per kind, from the inns' own pages. */
+const bathTypeRows = [
+  {
+    kind: "Open-air bath in every room",
+    what: "On your terrace or balcony, yours all night",
+    cost: "In the room price: ¥45,200 to ¥137,500 for two",
+    stays: "Sara, Hakone Ginyu, Kyuan, Ten-yu, Karaku, Setsugetsuka, Suiun, KAI Sengokuhara, Susukinohara Ichinoyu (9)",
+  },
+  {
+    kind: "Open-air bath in some room types",
+    what: "The same, only if you book that room type",
+    cost: "Hanaori ¥45,780 vs ¥43,060 without; Mikawaya ¥73,920 vs ¥42,240 without",
+    stays: "Yoshiike, Mikawaya, Gora Kadan, Tensui Saryo, Hanaori (5)",
+  },
+  {
+    kind: "Kashikiri bath you reserve at the inn",
+    what: "A separate bath, locked for one session, guests only",
+    cost: "Hanaori ¥3,000 for 40 min; Kyuan 40 min, paid; Yoshiike paid",
+    stays: "Hanaori (2), Karaku (3), Setsugetsuka (3), Sara (2), Yoshiike (2, indoor), Kyuan (1), Ginyu spa 21:00–23:00",
+  },
+  {
+    kind: "Free family bath, first come",
+    what: "Semi-open-air, no booking, about 60 min",
+    cost: "Free for guests",
+    stays: "Mikawaya",
+  },
+  {
+    kind: "Day-use private bath, no stay",
+    what: "Private open-air room with a rest area, 120 min",
+    cost: "¥10,400 to ¥15,400 per room (weekday ¥10,400 for up to 2)",
+    stays: "Hakone Yuryo, Hakone-Yumoto (19 rooms; a day spa, not a ryokan)",
   },
 ];
 
@@ -414,7 +485,7 @@ const priceSources = [
 
 const faqItems = [
   {
-    q: "Which Hakone ryokan have private open-air baths?",
+    q: "Which Hakone ryokan have a private onsen in the room?",
     a: `Of the 15 stays in this guide, 9 put an open-air bath in every room: Tsuki no Yado Sara in Hakone-Yumoto, Hakone Ginyu in Miyanoshita, Kyuan and Ten-yu in Ninotaira, Karaku, Setsugetsuka and Suiun in Gora, and KAI Sengokuhara and Susukinohara Ichinoyu in Sengokuhara. Yoshiike, Mikawaya, Gora Kadan, Hanaori and Tensui Saryo sell some room types with one. At Sara and Setsugetsuka the room bath is not onsen water. Each is stated on the inn's own site, read ${OWN} and ${NEW_OWN}.`,
   },
   {
@@ -422,16 +493,16 @@ const faqItems = [
     a: `From ¥45,780 to ¥137,500 a night for two with dinner and breakfast, at the 8 of these 15 stays whose own booking pages show a price for Wednesday 16 December 2026: Hanaori by Lake Ashi ¥45,780, Setsugetsuka in Gora ¥66,200, Suiun in Gora ¥87,000 and Karaku in Gora ¥137,500. Hakone Ginyu's rate table runs from ¥85,000 to ¥133,400 for two by season. Weekends, November and the New Year cost more.`,
   },
   {
-    q: "Gora or Hakone-Yumoto: where should you stay?",
-    a: "Gora if the trip is the Hakone loop: 6 of these 15 stays are there, the cable car up to the ropeway leaves from Gora Station, and the train from Hakone-Yumoto takes about 40 to 45 minutes. Hakone-Yumoto if you arrive late or leave early: the Romancecar from Shinjuku ends there, 75 to about 90 minutes, and Yoshiike is 7 minutes on foot and Sara 10.",
+    q: "Which area of Hakone should you stay in for a private onsen?",
+    a: "Gora for a first visit: 6 of these 15 stays are there, the cable car up to the ropeway leaves from Gora Station, and it is 40 to 45 minutes from Hakone-Yumoto on the Hakone Tozan Train. Lake Ashi has the lowest price with a room bath (Hanaori, ¥45,780 for two with dinner). Hakone-Yumoto is the shortest trip: the Romancecar from Shinjuku ends there in 75 to about 90 minutes, and Sara is 10 minutes on foot. Sengokuhara is the quiet choice, by bus or car only.",
   },
   {
-    q: "Are tattoos OK in a private onsen?",
-    a: `Yes in a bath in your own room: it is yours alone. Public-bath rules differ by inn: Mikawaya sends guests with tattoos to the room bath or family bath, Gora Kadan asks guests with tattoos larger than about A4 to use the private bath, and Yoshiike allows tattoos that two 10 × 14 cm cover seals can hide. Read ${FIRST_READ}.`,
+    q: "Can you use a private onsen in Hakone without staying the night?",
+    a: `Yes, at Hakone Yuryo, a day-use hot spring 3 minutes by free shuttle from Hakone-Yumoto Station. It has 19 private open-air bath rooms: ¥10,400 on weekdays and ¥11,400 on weekends for 120 minutes in a room for up to 2, and ¥12,400 to ¥15,400 for the rooms for up to 4. Book online from one month ahead. The ryokan's own kashikiri baths are for staying guests. Read ${R03}.`,
   },
   {
-    q: "Can you book a Hakone ryokan with the Hakone Freepass?",
-    a: `No. The Hakone Freepass is a transport ticket, ¥7,100 for 2 days from Shinjuku, and the room is booked separately. What it does cover is the way to most of these inns: the Hakone Tozan Train to Hakone-Yumoto, Miyanoshita and Gora, the cable car and ropeway to Togendai for Hanaori, and Hakone Tozan Bus to Sengokuhara. Izu-Hakone Bus is not included. Pass price read ${PASS_DATE}.`,
+    q: "How far ahead should you book a Hakone ryokan for January–February 2027?",
+    a: `For 31 December to 3 January and the Lunar New Year weekend of 6 February, now: on 19 December Karaku was sold out for 31 December and Hanaori's rooms with a bath were sold out for 6 February. Weekdays in mid-January and February were still open at about the December weekday price, for example Hanaori ¥42,720 and Ten-yu ¥91,960 for two on 10 February.`,
   },
 ];
 
@@ -561,19 +632,21 @@ export default function HakoneRyokanPrivateOnsenPage({ updated }: { updated: Pag
         {/* Lead paragraph: the whole answer, in the body rather than the hero. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            A <strong>Hakone ryokan with a private onsen</strong> costs <strong>¥45,780 to ¥137,500 a night for
-            two with dinner and breakfast</strong> at the 8 of these 15 stays whose own booking pages show a price
-            for 16 December 2026: Hanaori at Lake Ashi ¥45,780, Setsugetsuka in Gora ¥66,200, Suiun in Gora
-            ¥87,000 and Karaku in Gora ¥137,500. Stay in <strong>Gora or Miyanoshita</strong> for the Hakone loop
-            (7 of the 15 are there, on the Hakone Tozan Train line), <strong>Hakone-Yumoto</strong> for the
-            shortest trip from Shinjuku, <strong>Sengokuhara</strong> for quiet, and <strong>Lake Ashi</strong>{" "}
-            for the ropeway and the cruise. Nine of the 15 put an open-air bath in every room.
+            Most <strong>Hakone ryokan with a private onsen in the room are in Gora</strong>: 6 of the 15 stays in
+            this guide, with 3 more in Kowakudani and Ninotaira next door. A night for two with dinner and
+            breakfast costs <strong>¥45,780 to ¥137,500</strong> on the inns&apos; own booking pages for a
+            Wednesday in December (Hanaori at Lake Ashi ¥45,780, Setsugetsuka in Gora ¥66,200, Karaku in Gora
+            ¥137,500); New Year nights cost more and sell out first (Hanaori ¥120,920 on 31 December; Karaku
+            already full that night). From Shinjuku, the
+            Romancecar reaches Hakone-Yumoto in <strong>75 to about 90 minutes</strong>, and Gora is 40 to 45
+            minutes further on the Hakone Tozan Train.
           </p>
           <p className={styles.bodyText}>
-            From Shinjuku, the Romancecar reaches Hakone-Yumoto in 75 to about 90 minutes. If you only want a
-            private bath for one session, Mikawaya&apos;s family bath in Kowakudani is free and Hanaori&apos;s two
-            semi-open-air baths cost ¥3,000 for 40 minutes. Every bath here is stated on the inn&apos;s own site,
-            read {OWN} and {NEW_OWN}; prices were read {checkedLabel(PRICE_CHECKED)} and {NEW_OWN}.
+            Nine of the 15 put an open-air bath in every room. If you only want a private bath for one session,
+            Mikawaya&apos;s family bath in Kowakudani is free for guests, Hanaori&apos;s two semi-open-air baths cost
+            ¥3,000 for 40 minutes, and without staying the night Hakone Yuryo in Hakone-Yumoto rents 19 private
+            open-air bath rooms from ¥10,400 for 120 minutes. Every bath here is stated on the inn&apos;s own site,
+            read {OWN}, {NEW_OWN} and {R03}; prices were read {checkedLabel(PRICE_CHECKED)}, {NEW_OWN} and {R03}.
           </p>
         </section>
 
@@ -735,12 +808,91 @@ export default function HakoneRyokanPrivateOnsenPage({ updated }: { updated: Pag
           </div>
         </div>
 
+        {/* Areas (task jtk-20261219-R03): area × budget × time from Hakone-Yumoto, conclusion row first,
+            then the Stay22 map, Klook hotels (6.5%), Trip.com and Agoda directly under the table. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Areas</span>
+          <h2 className={styles.sectionTitle}>Which Area of Hakone Should You Stay In?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Gora, if the trip is the Hakone loop: 6 of these 15 stays are there, the cable car up to the ropeway
+            leaves from Gora Station, and it is 40 to 45 minutes from Hakone-Yumoto. Stay in Hakone-Yumoto if you
+            arrive late or leave early, Sengokuhara for quiet, and Lake Ashi for the lowest price with a room bath
+            (Hanaori, ¥45,780 for two).
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Area", "Stays with a private onsen", "For 2, dinner and breakfast", "From Hakone-Yumoto", "Best for"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>Our pick</td>
+                    <td colSpan={4} style={cellStyle}>
+                      <strong>First visit:</strong> Gora (most room-bath stays, the loop starts here).{" "}
+                      <strong>Lowest price:</strong> Lake Ashi, Hanaori ¥45,780.{" "}
+                      <strong>Shortest trip:</strong> Hakone-Yumoto, 7 to 10 minutes on foot.{" "}
+                      <strong>Quiet:</strong> Sengokuhara.
+                    </td>
+                  </tr>
+                  {areaRows.map((row) => (
+                    <tr key={row.area}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.area}</td>
+                      <td style={cellStyle}>{row.inns}</td>
+                      <td style={cellStyle}>{row.budget}</td>
+                      <td style={cellStyle}>{row.fromYumoto}</td>
+                      <td style={cellStyle}>{row.bestFor}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R03_CHECKED}. Prices are the inns&apos; own for Wednesday 16 December 2026 (read{" "}
+            {checkedLabel(PRICE_CHECKED)} and {NEW_OWN}); times from the inns&apos; access pages and Hakone Navi. Lake
+            Ashi via Gora adds Hanaori&apos;s free shuttle, about 20 minutes, to the train (
+            <a href="https://ashinoko-hanaori.orixhotelsandresorts.com/access/" target="_blank" rel="noopener noreferrer">ashinoko-hanaori.orixhotelsandresorts.com/access/</a>
+            ). From Shinjuku add the Romancecar to Hakone-Yumoto: 75 minutes on the fastest train, about 90 on
+            others. The Hakone Tozan Train, cable car, ropeway and Hakone Tozan Bus are covered by the 2-day{" "}
+            <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass</Link>; Izu-Hakone Bus is not.
+          </p>
+          <Stay22Map place="hakoneOnsen" />
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={hakoneHotels.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Hakone ryokan on Klook →
+            </KlookLink>
+            <KlookLink href={hakoneTokinoyuSetsugetsuka.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Gora: Setsugetsuka →
+            </KlookLink>
+            <KlookLink href={hakoneAshinokoHanaori.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Lake Ashi: Hanaori →
+            </KlookLink>
+          </div>
+        </section>
+
+        <PartnerPrimaryCta
+          partner="tripcom"
+          position="top"
+          href={TRIPCOM}
+          second={{ href: AGODA, label: "Compare Hakone hotels on Agoda", partnerName: "Agoda" }}
+          label="Compare Hakone ryokan on Trip.com"
+          heading="Compare the Same Dates on Trip.com and Agoda"
+        >
+          Open the Hakone list with your dates and check that the room type itself says open-air bath or private
+          onsen. Prices are each site&apos;s own and change by date.
+        </PartnerPrimaryCta>
+
         <EsimCtaTop />
 
         {/* Inns */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare inns</span>
-          <h2 className={styles.sectionTitle}>Which Hakone Ryokan Have Private Open-Air Baths?</h2>
+          <h2 className={styles.sectionTitle}>Which Hakone Ryokan Have a Private Onsen in the Room?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Nine of these 15 have an open-air bath in every room: Tsuki no Yado Sara, Hakone Ginyu, Kyuan,
             Ten-yu, Karaku, Setsugetsuka, Suiun, KAI Sengokuhara and Susukinohara Ichinoyu. At Yoshiike,
@@ -844,13 +996,67 @@ export default function HakoneRyokanPrivateOnsenPage({ updated }: { updated: Pag
             <KlookLink href={hakoneChisujiListing.url} target="_blank" rel="sponsored nofollow noopener">Chisuji Ryokan</KlookLink>
             , so they are not in the table. Read the room type on Klook to see what bath you are booking.
           </p>
-          <Stay22Map place="hakoneOnsen" />
         </section>
 
         {/* Types */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Bath types</span>
-          <h2 className={styles.sectionTitle}>Private Onsen vs Private Bath (Kashikiri): What&apos;s the Difference?</h2>
+          <h2 className={styles.sectionTitle}>Private Open-Air Bath vs Private (Kashikiri) Bath: What Is the Difference?</h2>
+          <p className={styles.bodyText}>
+            A private open-air bath comes with the room and is yours all night; a kashikiri bath is a separate bath
+            you lock for one session of 40 to 60 minutes, usually for guests only. Of these 15 stays, 9 have a room
+            bath in every room and 9 offer a kashikiri, family or reservable spa bath; Hakone Yuryo is the place to get a private bath
+            without staying.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Type", "What you get", "Cost", "Where (from this guide)"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>Our pick</td>
+                    <td colSpan={3} style={cellStyle}>
+                      <strong>Couples, families or tattoos:</strong> a room bath (from ¥45,780 for two at Hanaori).{" "}
+                      <strong>One private soak is enough:</strong> a standard room plus the kashikiri bath.{" "}
+                      <strong>Day trip:</strong> Hakone Yuryo, ¥10,400 for 120 minutes on a weekday.
+                    </td>
+                  </tr>
+                  {bathTypeRows.map((row) => (
+                    <tr key={row.kind}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.kind}</td>
+                      <td style={cellStyle}>{row.what}</td>
+                      <td style={cellStyle}>{row.cost}</td>
+                      <td style={cellStyle}>{row.stays}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R03_CHECKED} for Hakone Yuryo ({" "}
+            <a href={YURYO_PRIVATE_URL} target="_blank" rel="noopener noreferrer">hakoneyuryo.jp/spa/private/</a>,{" "}
+            <a href={YURYO_PRICE_URL} target="_blank" rel="noopener noreferrer">hakoneyuryo.jp/price/</a>); the inns as in
+            the tables above ({OWN} and {NEW_OWN}), from each inn&apos;s official site listed there.
+          </p>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
+            Can You Use a Private Onsen in Hakone Without Staying the Night?
+          </h3>
+          <p className={styles.bodyText}>
+            Yes, at Hakone Yuryo, a day-use hot spring 3 minutes by free shuttle bus from Hakone-Yumoto Station (it
+            has no rooms to stay in). Its Kaden wing has 19 private open-air bath rooms with a rest room: 7 for up to
+            2 people at ¥10,400 on weekdays and ¥11,400 on weekends and holidays, 8 for up to 4 at ¥12,400 / ¥13,400,
+            and 4 larger ones at ¥14,400 / ¥15,400, each per room for 120 minutes, towels included. Extra time is
+            sold in 30-minute blocks. Weekend rates apply every day from 26 December 2026 to 3 January 2027. Book online
+            from one month ahead until 15:00 the day before; last entry is 18:00 on weekdays and 19:00 on weekends.
+            The inns&apos; own kashikiri baths above are for staying guests.
+          </p>
           <p className={styles.bodyText}>
             A room with a private onsen has the open-air bath on its own terrace or balcony, and it is yours for the
             whole stay, at any hour. A kashikiri (reservable private) bath is a separate bath you lock for one
@@ -909,57 +1115,6 @@ export default function HakoneRyokanPrivateOnsenPage({ updated }: { updated: Pag
           </div>
         </section>
 
-        {/* Areas */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Areas</span>
-          <h2 className={styles.sectionTitle}>Gora or Hakone-Yumoto: Where Should You Stay?</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Gora if the trip is the Hakone loop: 6 of these 15 stays are there, the cable car up to the ropeway
-            leaves from Gora Station, and the train from Hakone-Yumoto takes about 40 to 45 minutes.
-            Hakone-Yumoto if you arrive late or leave early: the Romancecar from Shinjuku ends there, and Yoshiike
-            is 7 minutes on foot and Sara 10. Miyanoshita and Kowakudani sit between the two; Sengokuhara is
-            quieter and reached by bus or car, and Lake Ashi puts you by the ropeway and the cruise.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Area", "Inns here", "Getting there", "For sightseeing", "Autumn colour, usual timing"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {areaRows.map((row) => (
-                    <tr key={row.area}>
-                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.area}</td>
-                      <td style={cellStyle}>{row.inns}</td>
-                      <td style={cellStyle}>{row.getting}</td>
-                      <td style={cellStyle}>{row.sights}</td>
-                      <td style={cellStyle}>{row.colour}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {CHECKED} for the inns; train, bus and colour timings from Hakone Navi, Odakyu and the
-            Hakone tourism association, read {FIRST_READ}. Add the Shinjuku to Hakone-Yumoto time to each leg: the
-            fastest Romancecar is 75 minutes, and the inns quote about 90. The Hakone Tozan Train, the cable car,
-            the ropeway and Hakone Tozan Bus are covered by the 2-day{" "}
-            <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass</Link>, which runs to the last
-            service on the day after you buy it. Izu-Hakone Bus is not, and its J Line is the bus that Ten-yu
-            and Hanaori both give from Hakone-Yumoto Station.
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={hakoneHotels.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              All Hakone hotels on Klook →
-            </KlookLink>
-          </div>
-        </section>
-
         {/* Tattoos */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Tattoos</span>
@@ -1004,12 +1159,67 @@ export default function HakoneRyokanPrivateOnsenPage({ updated }: { updated: Pag
         {/* Booking */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Booking</span>
-          <h2 className={styles.sectionTitle}>How Far in Advance Should I Book?</h2>
+          <h2 className={styles.sectionTitle}>How Far Ahead Should You Book for January–February 2027?</h2>
           <p className={styles.bodyText}>
-            As soon as your dates are fixed, and earliest for weekends and November. Rooms with a bath are a limited
-            part of several inns: 10 of 25 at Mikawaya, and Kyuan has only 10 rooms in total and KAI Sengokuhara
-            16. Gora Kadan opens each month six months ahead, on the 1st at 12:30 Japan time. No inn publishes a
-            sell-out date, so treat this as planning advice rather than a rule.
+            Now, if your night is 31 December to 3 January or the weekend of 6 February. On 19 December the inns&apos;
+            own booking pages already showed Karaku sold out for 31 December, Mikawaya sold out and Ten-yu down
+            to a 2-night package for 2 January, and Hanaori&apos;s rooms with a bath sold out for Saturday 6 February,
+            which is Lunar New Year&apos;s Day 2027 (a public holiday in Hong Kong from 6 to 9 February). Weekdays in
+            mid-January and February were still open, at about the December weekday price.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Night (for 2, dinner and breakfast)", "Hanaori (Lake Ashi)", "Karaku (Gora)", "Ten-yu (Ninotaira)", "Mikawaya (Kowakudani)"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>Conclusion</td>
+                    <td colSpan={4} style={cellStyle}>
+                      <strong>31 Dec to 3 Jan and 6 Feb:</strong> book now; some inns are already full and New Year
+                      nights cost up to 2.6 times a December weekday. <strong>Weekdays in January and February:</strong>{" "}
+                      rooms are open at about the December weekday price, and Ten-yu takes 5% off 30 days ahead.
+                    </td>
+                  </tr>
+                  {[
+                    ["Wed 16 Dec 2026 (for comparison)", "¥45,780", "¥137,500", "¥92,400", "¥73,920"],
+                    ["Thu 31 Dec 2026", "¥120,920, 3 rooms left", "Sold out", "¥125,400", "Bath rooms gone (rooms without a bath and an annex suite left)"],
+                    ["Sat 2 Jan 2027", "¥95,260", "¥138,500, 1 room of that type left", "Sold out except a 2-night package", "Sold out"],
+                    ["Wed 13 Jan 2027", "No plan on sale", "No plan on sale", "¥90,200", "Bath rooms on sale"],
+                    ["Sat 6 Feb 2027 (Lunar New Year)", "Bath rooms sold out (¥53,100 without a bath)", "From ¥122,000", "Standard bath rooms with dinner sold out", "Bath rooms on sale"],
+                    ["Wed 10 Feb 2027", "¥42,720", "¥128,000", "¥91,960 (book 30 days ahead)", "Bath rooms on sale"],
+                  ].map((row) => (
+                    <tr key={row[0]}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row[0]}</td>
+                      {row.slice(1).map((c, i) => (
+                        <td key={i} style={cellStyle}>{c}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R03_CHECKED}. The lowest room with its own open-air bath on each inn&apos;s own booking
+            page, two adults, tax included, non-member price: Hanaori and Karaku on go-ohr.reservation.jp, Ten-yu
+            (fkg026) and Mikawaya (fkg027) on go-fujita-kanko.reservation.jp (links under the first table).
+            &quot;No plan on sale&quot; means the page listed nothing for that night, without saying why. Lunar New
+            Year 2027:{" "}
+            <a href={HK_HOLIDAYS_URL} target="_blank" rel="noopener noreferrer">gov.hk/en/about/abouthk/holiday/2027.htm</a>.
+            Availability changes by the hour; this is a snapshot, not a forecast.
+          </p>
+          <p className={styles.bodyText}>
+            Two more official signals: Hakone Ginyu charges its C rate plus ¥14,300 per person from 31 December to 3
+            January, and Hakone Yuryo&apos;s private baths cost the weekend rate every day from 26 December to 3
+            January. Rooms with a bath are a limited part of several inns: 10 of 25 at Mikawaya, and Kyuan has only
+            10 rooms in total and KAI Sengokuhara 16. Gora Kadan opens each month six months ahead, on the 1st at
+            12:30 Japan time.
           </p>
           <p className={styles.bodyText}>
             Read the cancellation terms before you pay, because they change with where you book. At Gora Kadan,

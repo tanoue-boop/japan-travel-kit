@@ -590,6 +590,9 @@ export default function HakoneDayTripFromTokyoPage({ updated }: { updated: PageU
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             For a swimsuit spa or onsen stop, see <Link href="/guides/attractions/yunessun-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Hakone Kowakien Yunessun</Link> (from ¥2,500 for adults, date-based prices).
+            For a bath of your own on a day trip, Hakone Yuryo, 3 minutes by free shuttle from Hakone-Yumoto, rents
+            private open-air bath rooms from ¥10,400 for 120 minutes; it and the overnight options are compared in
+            our <Link href="/guides/attractions/hakone-ryokan-private-onsen">Hakone ryokan with private onsen</Link> guide.
           </p>
         </section>
         <section className={styles.bodySection}>

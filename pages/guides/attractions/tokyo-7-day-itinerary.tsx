@@ -555,7 +555,11 @@ export default function Tokyo7DayItineraryPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>Which Day Trips From Tokyo Are Worth It?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Hakone and Nikko, plus Kamakura or Kawaguchiko. Hakone is the most varied day, Nikko the most
-            impressive and the longest, Kamakura the easiest, and Kawaguchiko the one for Mt. Fuji.
+            impressive and the longest, Kamakura the easiest, and Kawaguchiko the one for Mt. Fuji. Hakone is
+            also the easiest to turn into a night away: a{" "}
+            <Link href="/guides/attractions/hakone-ryokan-private-onsen">Hakone ryokan with private onsen</Link>{" "}
+            costs from ¥45,780 for two with dinner on a December weekday, and Gora, where most of them are, is 40
+            to 45 minutes past Hakone-Yumoto.
           </p>
           <SimpleTable
             head={["Day trip", "Leaves from", "Journey time", "Official fare / pass (adult)", "Tour or on your own?", "Source & date checked"]}

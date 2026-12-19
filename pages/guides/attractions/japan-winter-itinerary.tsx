@@ -1249,7 +1249,10 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               Arriving for the New Year holiday itself (30 December to 3 January), when banks and many museums
               close? Use the <Link href="/guides/attractions/japan-new-year-itinerary">Japan New Year itinerary</Link>{" "}
-              for those five days. For 23–25 December in Tokyo, the{" "}
+              for those five days, and book any onsen night now: on 19 December some Hakone inns were already
+              full for 31 December, as our{" "}
+              <Link href="/guides/attractions/hakone-ryokan-private-onsen">Hakone ryokan with private onsen</Link>{" "}
+              guide shows night by night. For 23–25 December in Tokyo, the{" "}
               <Link href="/guides/attractions/tokyo-christmas-itinerary">Tokyo Christmas itinerary</Link> has the
               lights, the markets and Christmas Eve day by day.
             </p>

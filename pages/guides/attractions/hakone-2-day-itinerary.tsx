@@ -482,7 +482,12 @@ export default function Hakone2DayItineraryPage({ updated }: { updated: PageUpda
             second. Stay in <strong>Hakone-Yumoto</strong> for the easiest arrival and departure with bags (the
             Romancecar stops here), or in <strong>Gora</strong> for a short ride to the ropeway on Day 1 and one stop
             to the Open-Air Museum on Day 2. Send the bags ahead with the luggage service at Hakone-Yumoto Station
-            and you ride the loop with nothing but a day pack.
+            and you ride the loop with nothing but a day pack. Gora also has the most rooms with their own bath:
+            6 of the 15 stays in our{" "}
+            <Link href="/guides/attractions/hakone-ryokan-private-onsen" style={linkStyle}>
+              Hakone ryokan with private onsen
+            </Link>{" "}
+            area table, from ¥66,200 for two with dinner.
           </p>
           <p className={styles.bodyText}>
             A room with its own open-air bath is a room type rather than a hotel feature, and weekend and autumn
