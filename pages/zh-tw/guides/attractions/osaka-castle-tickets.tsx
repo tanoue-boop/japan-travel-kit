@@ -524,7 +524,9 @@ export default function ZhTwOsakaCastleTicketsPage({ updated }: { updated: PageU
               </Link>
               。從東京搭新幹線過來的話，到新大阪的票價與車程請看{" "}
               <Link href="/zh-tw/guides/transport/tokyo-to-osaka-shinkansen">東京到大阪新幹線</Link>
-              攻略。從關西機場要去的是京都、新大阪或天王寺，而不是難波？{" "}
+              攻略。同一天要搭大阪城公園站（大阪環狀線）和關西機場的 HARUKA 的話，{" "}
+              <Link href="/zh-tw/guides/attractions/kansai-area-pass">JR關西地區鐵路周遊券</Link>
+              （1 日 ¥2,700）兩段都能搭。從關西機場要去的是京都、新大阪或天王寺，而不是難波？{" "}
               <KlookLink href={klookFor(jrHarukaUrl, LOCALE)} target="_blank" rel={KLOOK_REL}>
                 在 Klook 查看 JR HARUKA 車票 →
               </KlookLink>

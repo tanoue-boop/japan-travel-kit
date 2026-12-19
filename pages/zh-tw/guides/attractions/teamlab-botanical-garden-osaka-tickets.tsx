@@ -503,7 +503,9 @@ export default function ZhTwTeamlabBotanicalGardenOsakaPage({ updated }: { updat
           <span className={styles.sectionLabel}>交通</span>
           <h2 className={styles.sectionTitle}>怎麼去 teamLab 長居植物園？</h2>
           <p className={styles.bodyText}>
-            搭御堂筋線到長居站（M26），從 3 號出口步行約 10 分鐘，以上步行時間為 Osaka Metro 官網公布的資訊；teamLab 官網另列出 JR 阪和線長居站步行 12 分鐘（{CHECKED_ISO} 查核）。展覽位於大阪市區南端的長居公園內，地址為東住吉區長居公園 1-23，展出地點為長居植物園。
+            搭御堂筋線到長居站（M26），從 3 號出口步行約 10 分鐘，以上步行時間為 Osaka Metro 官網公布的資訊；teamLab 官網另列出 JR 阪和線長居站步行 12 分鐘（{CHECKED_ISO} 查核）。JR 阪和線在{" "}
+            <Link href="/zh-tw/guides/attractions/kansai-area-pass" style={linkStyle}>JR關西地區鐵路周遊券</Link>
+            的範圍內，從關西機場搭 HARUKA 到天王寺的那天，可以在周遊券有效期間順路過來。展覽位於大阪市區南端的長居公園內，地址為東住吉區長居公園 1-23，展出地點為長居植物園。
           </p>
           <p className={styles.bodyText}>
             搭乘御堂筋線往返，夜間行程也很方便：難波、心齋橋、梅田都在這條線上，去程與回程皆可直達，不用轉車，夜間回程也很方便。

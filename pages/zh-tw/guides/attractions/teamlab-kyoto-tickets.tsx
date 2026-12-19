@@ -489,7 +489,9 @@ export default function ZhTwTeamlabKyotoTicketsPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>位置</span>
           <h2 className={styles.sectionTitle}>teamLab Biovortex 京都在哪裡？</h2>
           <p className={styles.bodyText}>
-            地址是<strong>京都市南區東九條東岩本町 21-5</strong>；交通上最重要的是步行只要<strong>7 分鐘</strong>，這是 teamLab 公布從京都站<strong>八條東口</strong>出發的步行時間。八條口在車站南側，和新幹線驗票閘門在同一側。搭京阪線的話，從七條站步行約 11 分鐘。
+            地址是<strong>京都市南區東九條東岩本町 21-5</strong>；交通上最重要的是步行只要<strong>7 分鐘</strong>，這是 teamLab 公布從京都站<strong>八條東口</strong>出發的步行時間。八條口在車站南側，和新幹線驗票閘門在同一側。搭京阪線的話，從七條站步行約 11 分鐘。從關西機場搭 HARUKA 到京都站的話，用{" "}
+            <Link href="/zh-tw/guides/attractions/kansai-area-pass" style={linkStyle}>JR關西地區鐵路周遊券</Link>
+            （1 日 ¥2,700，含 HARUKA）抵達當天寄放行李後就能直接過來。
           </p>
           <p className={styles.bodyText}>
             因此這座美術館很容易安排進京都行程。大多數京都景點都要搭公車或轉乘地鐵才能到，這裡則可以在抵達當天入住前的下午，或離開當天早上把行李放在車站置物櫃後步行前往。也因此，對這個景點來說，<strong>住在京都站周邊</strong>尤其方便：選擇 19:00 的入場時段，參觀結束後也不必趕搭交通工具。其他景點的公車與兩條地鐵路線，請看{" "}

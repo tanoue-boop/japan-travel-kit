@@ -605,7 +605,11 @@ export default function ZhTwUmedaSkyBuildingTicketsPage({ updated }: { updated: 
             <Link href="/zh-tw/guides/attractions/usj-tickets-express-pass" style={linkStyle}>
               環球影城快速通關
             </Link>
-            。
+            。從大阪站搭 JR 新快速到京都（¥580）、神戶三之宮（¥420）或姬路（¥1,460）一日遊時，先算算
+            <Link href="/zh-tw/guides/attractions/kansai-area-pass" style={linkStyle}>
+              JR關西地區鐵路周遊券
+            </Link>
+            （1 日 ¥2,700）和單程票哪個便宜。
           </p>
         </section>
 

@@ -458,7 +458,9 @@ export default function KyotoTeaCeremonyZhTwPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>京都或宇治</span>
           <h2 className={styles.sectionTitle}>京都與宇治：抹茶體驗選哪裡？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            想在寺院之間的町家體驗茶道，選京都；想認識茶本身，選宇治。宇治從京都站搭 JR 奈良線快速約 16 分鐘，當地的店家就是種茶與拼配茶葉的業者。
+            想在寺院之間的町家體驗茶道，選京都；想認識茶本身，選宇治。宇治從京都站搭 JR 奈良線快速約 16 分鐘，當地的店家就是種茶與拼配茶葉的業者。往宇治的 JR 奈良線在{" "}
+            <Link href="/zh-tw/guides/attractions/kansai-area-pass">JR關西地區鐵路周遊券</Link>
+            的範圍內，同一天繼續搭 JR 到奈良的話，可以用周遊券一起搭。
           </p>
           <SimpleTable
             head={["", "京都市區（東山、祇園、西北部）", "宇治"]}

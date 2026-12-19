@@ -691,10 +691,10 @@ export default function ZhTwSaganoRomanticTrainTicketsPage({ updated }: { update
               京都交通指南（英文）
             </Link>
             整理了 JR、地鐵、嵐電與公車；如果同一週要在關西各城市之間移動，
-            <Link href="/guides/attractions/kansai-area-pass" style={linkStyle}>
-              關西廣域鐵路周遊券（英文）
+            <Link href="/zh-tw/guides/attractions/kansai-area-pass" style={linkStyle}>
+              JR關西地區鐵路周遊券
             </Link>
-            可用於 JR 路段，但小火車由私營鐵路公司營運，不適用。
+            （1 日 ¥2,700–4 日 ¥6,700）可用於嵯峨野線等 JR 路段，但小火車由私營鐵路公司營運，不適用。
           </p>
         </section>
 
@@ -767,7 +767,7 @@ export default function ZhTwSaganoRomanticTrainTicketsPage({ updated }: { update
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "大阪出發京都奈良一日遊（2026）：該訂哪一種行程（英文）" },
             { href: "/guides/attractions/arima-onsen-day-trip", title: "有馬溫泉一日遊（2026）：從大阪或神戶出發與泡湯費用（英文）" },
             { href: "/guides/transport/kyoto-transportation", title: "京都交通指南（2026）：公車、電車與計程車（英文）" },
-            { href: "/guides/attractions/kansai-area-pass", title: "關西廣域鐵路周遊券（2026）：價格、適用範圍與是否划算（英文）" },
+            { href: "/zh-tw/guides/attractions/kansai-area-pass", title: "JR關西地區鐵路周遊券 2026：1–4日價格、地圖與是否划算" },
             { href: "/guides/attractions/nara-day-trip", title: "奈良一日遊（2026）：從大阪或京都出發與東大寺門票（英文）" },
             { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "東京京都大阪 7 天行程（2026）：逐日安排（英文）" },
             { href: "/zh-tw/guides/attractions", title: "更多日本景點門票攻略 →" },
