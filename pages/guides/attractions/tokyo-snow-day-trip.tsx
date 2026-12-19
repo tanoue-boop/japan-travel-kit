@@ -589,7 +589,12 @@ export default function TokyoSnowDayTripPage({ updated }: { updated: PageUpdated
             <Link href="/guides/attractions/tohoku-winter-itinerary" style={{ color: "var(--red)", fontWeight: 600 }}>
               Tohoku winter itinerary
             </Link>{" "}
-            spends 4 days on Sendai, the Zao snow monsters and Ginzan Onsen. Our{" "}
+            spends 4 days on Sendai, the Zao snow monsters and Ginzan Onsen. For snow and hot springs in one
+            town,{" "}
+            <Link href="/guides/attractions/kusatsu-onsen-day-trip" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Kusatsu Onsen from Tokyo
+            </Link>{" "}
+            is about 4 hours by JR highway bus, with a ski area above the town. Our{" "}
             <Link href="/guides/attractions/japan-winter-itinerary" style={{ color: "var(--red)", fontWeight: 600 }}>
               Japan winter itinerary
             </Link>{" "}

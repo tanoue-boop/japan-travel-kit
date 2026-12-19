@@ -1291,8 +1291,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/kusatsu-onsen-day-trip",
     badge: "Day trip",
-    title: "Kusatsu Onsen Day Trip from Tokyo: Bus, Baths & Winter",
-    desc: "About 4 hours from Shinjuku on the Joshu Yumeguri bus (from ¥3,700 from 1 Dec 2026) or 2h20m by Kusatsu-Shima plus a 25-minute bus; Sainokawara ¥800, Goza-no-yu ¥900, three free public baths, a timed day trip and the winter Yubatake illumination.",
+    title: "Kusatsu Onsen from Tokyo: Bus, Train, Day Trip & Skiing",
+    desc: "About 4 hours by JR highway bus from Shinjuku or Tokyo Station (¥3,700–¥4,300), or about 2h53m by Kusatsu-Shima plus a 25-minute bus (¥6,380); about 5h20m in town on a bus day trip, a ¥6,000 ski lift day, bath prices and where to stay.",
     group: "daytrips",
     // Sold as a day out of Tokyo (task definition: city tokyo).
     city: "tokyo",

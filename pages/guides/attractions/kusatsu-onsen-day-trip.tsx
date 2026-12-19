@@ -8,6 +8,9 @@ import KlookLink from "../../../components/KlookLink";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { checkedLabel } from "../../../lib/attraction-prices";
+import { gygLink, GYG_REL } from "../../../lib/gyg-links";
+import { tripcomHotelListUrl } from "../../../lib/tripcom-links";
+import { agodaCityUrl } from "../../../lib/agoda-links";
 import {
   jrTokyoWidePass,
   klookEsim,
@@ -18,56 +21,78 @@ import {
   kusatsuTripPrep,
   kusatsuYoshinoyaKlook,
 } from "../../../lib/klook-links";
-import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { EsimCtaBottom } from "../../../components/EsimCta";
 
 /**
- * Kusatsu Onsen as a day trip from Tokyo. Added 18 Nov 2026 (task-jtk-20261118-02).
+ * Kusatsu Onsen from Tokyo — getting there, the day trip, skiing and a night in town.
+ * Added 18 Nov 2026 (task-jtk-20261118-02); rebuilt around "kusatsu onsen from tokyo"
+ * on 19 Dec 2026 (task jtk-20261219-R04).
  *
  * Next to its neighbours: hakone-day-trip-from-tokyo is the 90-minute loop by train;
  * ginzan-onsen-tour is the Yamagata gas-lamp street, a shinkansen plus a bus away;
  * kinosaki-onsen-day-trip is the walk between baths out of Osaka. This page is the
  * Yubatake town from Tokyo — four hours by highway bus, so the question is day or night.
+ * No other page on the site targets "Kusatsu Onsen from Tokyo"; tokyo-snow-day-trip and
+ * japan-winter-itinerary only mention it and link here.
  *
- * Official reads on 18 Nov 2026:
- *   time.jrbuskanto.co.jp/bk03010.html  Joshu Yumeguri (timetable revised 15 Dec 2025):
- *                                       Basta Shinjuku 8:05 → Kusatsu Onsen BT 12:08,
- *                                       9:05 → 13:10, 10:05 → 14:13; back 14:00 → 18:08,
- *                                       16:00 → 20:08, 17:30 → 21:35 (Shinjuku). Also
- *                                       Tokyo Stn Yaesu South departures. Fares to Kusatsu
- *                                       Onsen BT from 1 Dec 2026: C ¥3,700, B ¥3,800,
- *                                       A ¥4,000, S ¥4,300, on board ¥4,500, Tokuwari
- *                                       ¥2,800–¥3,900 (limited seats); child half
- *   jrbuskanto.co.jp (fare PDF)         Naganohara-Kusatsuguchi → Kusatsu Onsen BT ¥900
- *                                       from 1 Dec 2026
- *   jreast.co.jp kusatsu_shima           Ueno → Naganohara-Kusatsuguchi 2h20m, all reserved
- *   timetables.jreast.co.jp/2611         Kusatsu-Shima 1: Ueno 10:00 → 12:18;
- *                                       Kusatsu-Shima 4: 15:43 → Ueno 18:09
- *   kusatsu-onsen.ne.jp/access/train.php JR bus 25 min; Tokyo → Karuizawa Hokuriku
- *                                       Shinkansen about 1h10m, then Kusakaru / Seibu bus
- *                                       1h18m–1h55m
- *   kusatsu-onsen.ne.jp/kankou/          Otaki-no-yu ¥1,200 / ¥600, 9:00–21:00;
- *                                       Goza-no-yu ¥900 / ¥450, 8:00–21:00 Dec–Mar;
- *                                       Shirahata-no-yu 8:00–23:00, Chiyo-no-yu 6:00–23:00,
- *                                       Jizo-no-yu 8:00–22:00, all free
- *   onsen-kusatsu.com                    Sainokawara ¥800 / ¥400, 9:00–20:00 Dec–Mar,
- *                                       2nd Wednesday closes 17:00; three-bath pass
- *                                       ¥2,100 / ¥1,050, no expiry; maintenance closures
- *                                       7–9 Dec (Sainokawara), 10–11 Dec (Goza-no-yu),
- *                                       14–18 Dec (Otaki-no-yu) 2026
- *   kusatsu-onsen.ne.jp/netsunoyu        Yumomi show ¥700 / ¥350, 15:30 16:00 16:30 all
- *                                       year; mornings 10:00–11:00 in winter (2025-26:
- *                                       1 Dec – 28 Feb)
- *   kusatsu-onsen.ne.jp/event/2029.php   Yubatake tree and illumination 21 Nov 2026 –
- *                                       23 Feb 2027, 17:00–24:00
- *   kusatsu-onsen.ne.jp (portal)         Route 292 Shiga-Kusatsu road closed for winter
+ * Official reads on 19 Dec 2026:
+ *   time.jrbuskanto.co.jp/bk03010.html  Joshu Yumeguri / Tokyo Yumeguri, timetable revised
+ *                                       1 Dec 2026: 9 buses a day to Kusatsu Onsen BT —
+ *                                       Basta Shinjuku 8:05 → 12:08, 9:05 → 13:10,
+ *                                       10:05, 11:05, 12:05, 16:05, 18:05; Tokyo Station
+ *                                       Yaesu South 8:00 → 12:02, 9:10 → 13:12, 10:20; Ueno
+ *                                       Iriyaguchi 7:25. Back: 6:00 (specific days), 10:00,
+ *                                       11:30, 12:30, 13:30, 14:00, 14:30, 15:00, 16:00,
+ *                                       17:30 → Shinjuku 21:35 / Tokyo Nihonbashi exit 22:00.
+ *                                       Distance 199 km from Tokyo Station, 185 km from
+ *                                       Shinjuku. Fares to Kusatsu Onsen BT from 1 Dec 2026:
+ *                                       C ¥3,700, B ¥3,800, A ¥4,000, S ¥4,300 (¥3,520–¥4,090
+ *                                       on Kosoku Bus Net), on board ¥4,500, Tokuwari
+ *                                       ¥2,800–¥3,900; child half. All seats reserved, on sale
+ *                                       one month and one day ahead from 10:00.
+ *   jrbuskanto.co.jp 202701_fare_yumeguri.pdf  January 2027 fare calendar: the 8:05 down and
+ *                                       17:30 up are S on weekends/holidays, A on weekdays
+ *   kusatsu-onsen.ne.jp ef69498f….pdf   December 2026 Ueno ⇄ Kusatsu timetable: Kusatsu-Shima
+ *                                       daily Ueno 10:00 → Naganohara-Kusatsuguchi 12:18 (bus
+ *                                       12:31 → 12:53) and 12:10 → 14:34; back 13:07 and 15:43
+ *                                       (→ Ueno 18:09; express bus 14:40 → 15:02 connects);
+ *                                       extra trains on weekends and set dates. Fares: Ueno –
+ *                                       Naganohara-Kusatsuguchi Kusatsu-Shima ¥5,480 (fare +
+ *                                       reserved express, seasonal), local via Takasaki ¥3,190,
+ *                                       JR bus ¥900
+ *   kusatsu-onsen.ne.jp fb1de85e….pdf   Tokyo ⇄ Karuizawa ⇄ Kusatsu from 1 Oct 2026: Asama 601
+ *                                       Tokyo 6:52 → Karuizawa 8:05, Kusakaru 8:40 → 10:05;
+ *                                       back Kusakaru express 16:40 → Karuizawa 17:58,
+ *                                       Hakutaka 572 18:57 → Tokyo 20:00. Shinkansen ¥5,600
+ *                                       non-reserved / ¥6,130 reserved; bus ¥2,240
+ *   kusatsu-onsen.ne.jp/access/train.php Kusatsu-Shima about 2h33m; local trains Ueno–Takasaki
+ *                                       1h45m + Takasaki–Naganohara 1h30m; JR bus 25 min
+ *   932-onsen.com/winter/ryokin/         Kusatsu Onsen Ski Resort 2026-27: adult 1-day ¥6,000,
+ *                                       junior ¥2,000, senior/teen ¥5,200; 4-hour ¥5,300; night
+ *                                       ¥2,000 (16:30–20:00); 18–25 Dec and 23 Mar – 4 Apr
+ *                                       1-day ¥3,500; web-only rental set with 1-day ticket
+ *                                       ¥14,300
+ *   932-onsen.com/winter/news/840.php    16 Dec 2026: the 18 Dec slope opening is postponed
+ *                                       for lack of snow; gondola, centre house and shuttle run
+ *   932-onsen.com/winter/news/310.php    Free shuttle bus terminal ⇄ centre house 18 Dec 2026 –
+ *                                       4 Apr 2027
+ *   932-onsen.com/winter/news/515.php    Shiga-Kusatsu road (Route 292) closed 11 Nov 2026
+ *                                       13:00 – 21 Apr 2027 10:00
+ * Read on 18 Nov 2026 and unchanged in the 19 Dec reads above: bath prices and winter hours
+ * (kusatsu-onsen.ne.jp/kankou, onsen-kusatsu.com), yumomi show, Yubatake illumination
+ * 21 Nov 2026 – 23 Feb 2027.
  *
- * Not printed: the JR fare and limited-express charge, any Klook price.
+ * Trip.com city 35713 and Agoda kusatsu-jp checked 19 Dec 2026 (see lib/tripcom-links.ts and
+ * lib/agoda-links.ts). GetYourGuide's Kusatsu location page (l152475) was confirmed in its
+ * search index on 19 Dec 2026; no price from it. Not printed: any Klook price.
  */
 
 const ROUTE = "/guides/attractions/kusatsu-onsen-day-trip";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
+const SLUG = "kusatsu-onsen-day-trip";
 
 const OWN = checkedLabel("2026-11-18");
+const CHECKED = "2026-12-19";
 
 const BUS_FROM = "¥3,700";
 const SAINO = "¥800";
@@ -75,40 +100,87 @@ const OTAKI = "¥1,200";
 const GOZA = "¥900";
 const TEGATA = "¥2,100";
 const LOCAL_BUS = "¥900";
+const KS_FARE = "¥5,480";
+const TRAIN_BUS = "¥6,380";
+const KARUIZAWA_TOTAL = "¥7,840";
 
-/** Table 1: getting there — first row is the answer. */
+const TRIPCOM = tripcomHotelListUrl("kusatsu", SLUG);
+const AGODA = agodaCityUrl("kusatsu", "en", SLUG);
+const GYG_KUSATSU = gygLink("https://www.getyourguide.com/kusatsu-l152475/", SLUG);
+
+/** Table 1: Tokyo → Kusatsu by route — the first row is the answer. */
 const accessRows = [
   {
-    route: "Highway bus (JR Bus Joshu Yumeguri): Basta Shinjuku → Kusatsu Onsen Bus Terminal",
-    time: "About 4 hours (e.g. 8:05 → 12:08)",
-    fare: `${BUS_FROM}–¥4,300 adult by fare class from 1 Dec 2026; ¥4,500 paid on board; child half`,
-    note: "No change of vehicle — it stops at the terminal in the middle of town. Also leaves from Tokyo Station (Yaesu South)",
-    source: "time.jrbuskanto.co.jp",
+    route: "Best for most: JR highway bus (Joshu Yumeguri) — Basta Shinjuku or Tokyo Station → Kusatsu Onsen Bus Terminal",
+    time: "About 4 hours (Shinjuku 8:05 → 12:08; Tokyo Station 8:00 → 12:02)",
+    fare: `${BUS_FROM}–¥4,300 by date and bus (¥3,520–¥4,090 booked on Kosoku Bus Net); ¥4,500 paid on board; child half`,
+    runs: "9 a day: 7 from Shinjuku (8:05–18:05), 3 from Tokyo Station (8:00, 9:10, 10:20, one via Shinjuku), 1 from Ueno (7:25)",
+    booking: "All seats reserved; on sale one month and one day ahead from 10:00",
+    winter: "No change of vehicle. Rest stops and times can change with traffic and road conditions",
   },
   {
-    route: "Train + bus: Ueno → Naganohara-Kusatsuguchi (Ltd. Exp. Kusatsu-Shima), then JR bus",
-    time: "2h20m train + 25 min bus (e.g. Ueno 10:00 → 12:18)",
-    fare: `JR fare + limited express charge; bus ${LOCAL_BUS} from 1 Dec 2026`,
-    note: "All seats reserved. Faster on the rails, but a change to the bus at the station",
-    source: "jreast.co.jp; kusatsu-onsen.ne.jp",
+    route: "Train + bus: Ltd. Exp. Kusatsu-Shima, Ueno → Naganohara-Kusatsuguchi, then JR bus",
+    time: "About 2h53m (Ueno 10:00 → 12:18; bus 12:31 → 12:53)",
+    fare: `${TRAIN_BUS}: ${KS_FARE} train (fare + reserved seat, regular season) + ${LOCAL_BUS} bus`,
+    runs: "2 a day each way in December 2026 (Ueno 10:00, 12:10; back 13:07, 15:43), more on weekends and set dates",
+    booking: "Train all-reserved — book the seat; the connecting JR bus is a local route bus",
+    winter: "Fastest on the rails, but the last limited express back (15:43) leaves little time in town",
   },
   {
-    route: "Shinkansen + bus: Tokyo → Karuizawa (Hokuriku Shinkansen), then Kusakaru / Seibu bus",
-    time: "About 1h10m + 1h18m–1h55m by bus",
-    fare: "Shinkansen fare + bus fare (see each operator)",
-    note: "Most trains of the three; pairs with a Karuizawa stop on the way",
-    source: "kusatsu-onsen.ne.jp",
+    route: "Shinkansen + bus: Hokuriku Shinkansen to Karuizawa, then Kusakaru / Seibu bus",
+    time: "About 3h15m (Tokyo 6:52 → Karuizawa 8:05; bus 8:40 → 10:05)",
+    fare: `${KARUIZAWA_TOTAL}: ¥5,600 non-reserved shinkansen + ¥2,240 bus (¥8,370 with a reserved seat)`,
+    runs: "About 10 buses a day each way between Karuizawa and Kusatsu; one Seibu bus weekdays only",
+    booking: "Shinkansen reserved or non-reserved; bus times on the tourism association's timetable",
+    winter: "The timetable from 1 Oct 2026 runs through winter; latest useful bus back 16:40",
+  },
+  {
+    route: "Cheapest by rail: local trains via Takasaki, then JR bus",
+    time: "About 3h40m plus changes (1h45m to Takasaki + 1h30m on the Agatsuma Line + 25 min bus)",
+    fare: "¥4,090: ¥3,190 train + ¥900 bus",
+    runs: "Local trains through the day; change at Takasaki or Shin-Maebashi",
+    booking: "No reservation",
+    winter: "Two changes; check the bus connection at Naganohara-Kusatsuguchi",
   },
   {
     route: "Join-in coach tour from Ikebukuro (Klook)",
     time: "Full day, as listed",
     fare: "On the listing — bath ticket included",
-    note: "One booking for the bus both ways and a bath",
-    source: "Klook listing",
+    runs: "Dates on the listing",
+    booking: "One booking for the bus both ways and a bath",
+    winter: "Check the snow and cancellation terms on the listing",
   },
 ];
 
-/** Table 2: a timed day trip on the highway bus. */
+/** Table 2: the same day by each route. */
+const dayCompareRows = [
+  {
+    route: "JR highway bus (best day trip)",
+    leave: "Shinjuku 8:05",
+    arrive: "12:08",
+    back: "17:30 → Shinjuku 21:35",
+    stay: "About 5h20m",
+    cost: "¥8,000 weekdays / ¥8,600 weekends in January 2027 (A / S fares on these two buses)",
+  },
+  {
+    route: "Shinkansen + Karuizawa bus",
+    leave: "Tokyo 6:52",
+    arrive: "10:05",
+    back: "16:40 → Tokyo 20:00",
+    stay: "About 6h35m",
+    cost: "¥15,680 (non-reserved shinkansen both ways)",
+  },
+  {
+    route: "Kusatsu-Shima + JR bus",
+    leave: "Ueno 10:00",
+    arrive: "12:53",
+    back: "Bus 14:40, train 15:43 → Ueno 18:09",
+    stay: "About 1h45m",
+    cost: "¥12,760",
+  },
+];
+
+/** Table 3: a timed day trip on the highway bus. */
 const dayRows = [
   { time: "8:05", what: "Joshu Yumeguri leaves Basta Shinjuku (seat reserved)", note: "Rest stop at Kamisato SA on the way" },
   { time: "12:08", what: "Arrive at Kusatsu Onsen Bus Terminal; walk down to Yubatake", note: "Lunch in the streets around the square" },
@@ -116,58 +188,61 @@ const dayRows = [
   { time: "14:00", what: `Sainokawara Park and the open-air bath (${SAINO})`, note: "On foot from Yubatake; 9:00–20:00 in winter" },
   { time: "15:30", what: "Yumomi show at Netsu-no-yu (¥700)", note: "Shows at 15:30, 16:00 and 16:30; tickets sold 30 min before, cash or PayPay" },
   { time: "16:30", what: "Yubatake at dusk — the illumination is lit from 17:00", note: "21 Nov 2026 – 23 Feb 2027" },
-  { time: "17:30", what: "Joshu Yumeguri 18 leaves the Bus Terminal", note: "Basta Shinjuku 21:35. Earlier: 14:00 → 18:08, 16:00 → 20:08" },
+  { time: "17:30", what: "Joshu Yumeguri 18 leaves the Bus Terminal", note: "Basta Shinjuku 21:35, Tokyo Station (Nihonbashi exit) 22:00" },
 ];
 
-/** Table 3: the day-use baths. */
+/** Table 4: the day-use baths. */
 const bathRows = [
   { bath: "Three-bath pass (Chotto Santo-meguri tegata)", hours: "Each bath's own hours", price: `${TEGATA} adult, ¥1,050 child`, note: "One entry each to Otaki-no-yu, Goza-no-yu and Sainokawara; no expiry; sold at all three" },
-  { bath: "Sainokawara open-air bath", hours: "9:00–20:00 (1 Dec – 31 Mar), last entry 19:30", price: `${SAINO} / ¥400`, note: "Closes 17:00 on the 2nd Wednesday (9 Dec, 13 Jan, 10 Feb, 10 Mar). Closed 7–9 Dec 2026" },
-  { bath: "Otaki-no-yu", hours: "9:00–21:00, last entry 20:00", price: `${OTAKI} / ¥600`, note: "Restaurant, café and rest rooms; private baths by reservation. Closed 14–18 Dec 2026" },
-  { bath: "Goza-no-yu", hours: "8:00–21:00 (1 Dec – 31 Mar), last entry 20:30", price: `${GOZA} / ¥450`, note: "On Yubatake. Closed 10–11 Dec 2026" },
+  { bath: "Sainokawara open-air bath", hours: "9:00–20:00 (1 Dec – 31 Mar), last entry 19:30", price: `${SAINO} / ¥400`, note: "Closes 17:00 on the 2nd Wednesday (13 Jan, 10 Feb, 10 Mar)" },
+  { bath: "Otaki-no-yu", hours: "9:00–21:00, last entry 20:00", price: `${OTAKI} / ¥600`, note: "Restaurant, café and rest rooms; private baths by reservation" },
+  { bath: "Goza-no-yu", hours: "8:00–21:00 (1 Dec – 31 Mar), last entry 20:30", price: `${GOZA} / ¥450`, note: "On Yubatake" },
   { bath: "Shirahata-no-yu", hours: "8:00–23:00", price: "Free", note: "Free public bath; closed for cleaning at times, mostly mornings" },
   { bath: "Chiyo-no-yu", hours: "6:00–23:00", price: "Free", note: "Free public bath; cleaning times mostly mornings" },
   { bath: "Jizo-no-yu", hours: "8:00–22:00", price: "Free", note: "Free public bath in the Ura-Kusatsu area; cleaning times mostly mornings" },
 ];
 
+/** Table 5: skiing at Kusatsu, 2026–27 — the first row is the answer. */
+const skiRows = [
+  {
+    item: "Can you ski? (Kusatsu Onsen Ski Resort)",
+    detail: "Yes, once the slopes open — the season runs to 4 April 2027, but the 18 December opening was postponed for lack of snow (notice of 16 December 2026). The Pulse Gondola Tengu, centre house and shuttle are running meanwhile",
+  },
+  { item: "1-day lift ticket", detail: "¥6,000 adult, ¥5,200 senior (60+) and junior-high/high-school, ¥2,000 junior (4 to primary school); under 4 free" },
+  { item: "4-hour ticket", detail: "¥5,300 adult, valid 4 hours from purchase — fits a bus day trip (arrive 12:08, bus back 17:30)" },
+  { item: "Discount days", detail: "¥3,500 adult 1-day on 18–25 Dec 2026 and 23 Mar – 4 Apr 2027" },
+  { item: "Night skiing", detail: "16:30–20:00, ¥2,000 adult; Saturdays 29 Dec – 21 Mar, plus 29 Dec – 3 Jan, 10 Jan and 21 Mar" },
+  { item: "Hands-free set", detail: "1-day ticket + ski or board + wear + gloves/goggles/hat, ¥14,300 adult (web booking only)" },
+  { item: "Getting to the slopes", detail: "Free shuttle bus from Kusatsu Onsen Bus Terminal to the centre house, 18 Dec 2026 – 4 Apr 2027" },
+];
+
 const faqItems = [
   {
-    q: "Can you do Kusatsu Onsen as a day trip from Tokyo?",
-    a: `Yes, with about five hours in town. The JR Bus Joshu Yumeguri leaves Basta Shinjuku at 8:05 and reaches Kusatsu Onsen Bus Terminal at 12:08; the 17:30 back gets to Shinjuku at 21:35. That is enough for two baths, Yubatake and the yumomi show. Read on JR Bus Kanto's timetable ${OWN}.`,
-  },
-  {
     q: "How do you get from Tokyo to Kusatsu Onsen?",
-    a: `By the Joshu Yumeguri highway bus from Basta Shinjuku or Tokyo Station, about 4 hours to the middle of town, ${BUS_FROM}–¥4,300 from 1 December 2026. Or the all-reserved Limited Express Kusatsu-Shima from Ueno to Naganohara-Kusatsuguchi (2h20m) and a 25-minute JR bus (${LOCAL_BUS}). A third route is the Hokuriku Shinkansen to Karuizawa and a bus of 1h18m–1h55m.`,
+    a: `The JR highway bus is the direct way: about 4 hours from Basta Shinjuku (8:05 → 12:08) or Tokyo Station to Kusatsu Onsen Bus Terminal, ${BUS_FROM}–¥4,300. By rail, the Limited Express Kusatsu-Shima from Ueno and a 25-minute JR bus take about 2 hours 53 minutes for ${TRAIN_BUS}. The Hokuriku Shinkansen to Karuizawa and a bus take about 3 hours 15 minutes for ${KARUIZAWA_TOTAL}. Checked on the official timetables ${CHECKED}.`,
   },
   {
-    q: "How much is the Kusatsu Onsen bus from Tokyo?",
-    a: `From 1 December 2026, JR Bus Kanto's fares from Tokyo or Shinjuku to Kusatsu Onsen Bus Terminal are ${BUS_FROM} (C fare), ¥3,800 (B), ¥4,000 (A) and ¥4,300 (S), depending on the departure; ¥4,500 if you pay on board. Limited Tokuwari seats are ¥2,800–¥3,900. Children pay half.`,
+    q: "How far is Kusatsu Onsen from Tokyo?",
+    a: "199 km by road from Tokyo Station and 185 km from Shinjuku, on JR Bus Kanto's timetable — about 4 hours on the highway bus. By train it is about 2 hours 20 minutes from Ueno to Naganohara-Kusatsuguchi, then 25 minutes by bus.",
+  },
+  {
+    q: "Can you do Kusatsu Onsen as a day trip from Tokyo?",
+    a: "Yes. The 8:05 bus from Shinjuku arrives at 12:08 and the 17:30 bus back reaches Shinjuku at 21:35 — about 5 hours 20 minutes in town, enough for two baths, Yubatake and the yumomi show. Via Karuizawa you get about 6 hours 35 minutes (Tokyo 6:52 to Tokyo 20:00) for more money. On the limited express, the stay is under 2 hours.",
+  },
+  {
+    q: "Can you ski at Kusatsu Onsen in winter?",
+    a: "Yes, at Kusatsu Onsen Ski Resort above the town, reached by a free shuttle from the bus terminal. A 1-day ticket is ¥6,000 for adults and a 4-hour ticket ¥5,300 in 2026–27. The 18 December 2026 opening was postponed for lack of snow, so check the resort's site for the opening date.",
   },
   {
     q: "How much are the baths in Kusatsu?",
-    a: `Sainokawara open-air bath is ${SAINO}, Goza-no-yu ${GOZA} and Otaki-no-yu ${OTAKI} for adults. The three-bath pass is ${TEGATA} with no expiry. Shirahata-no-yu, Chiyo-no-yu and Jizo-no-yu are free public baths. Read on the official sites ${OWN}.`,
-  },
-  {
-    q: "Is Kusatsu worth it in winter?",
-    a: "Yes, if you plan for snow. Yubatake is lit from 17:00 to midnight between 21 November 2026 and 23 February 2027, and the open-air bath stays open to 20:00. The trade-offs: the baths open later from 1 December (Sainokawara 9:00, Goza-no-yu 8:00), the Shiga-Kusatsu road over the mountains is closed for winter, and buses can run late on snowy roads.",
-  },
-  {
-    q: "Bus or train to Kusatsu for a day trip?",
-    a: "The bus. It leaves Shinjuku at 8:05 and stops in the middle of Kusatsu at 12:08, with returns until 17:30. On the train, Kusatsu-Shima 1 (Ueno 10:00 → 12:18) and Kusatsu-Shima 4 (Naganohara-Kusatsuguchi 15:43 → Ueno 18:09) leave only a couple of hours in town once the 25-minute bus each way is counted.",
-  },
-  {
-    q: "Are any baths closed in December 2026?",
-    a: "Yes, for maintenance: Sainokawara 7–9 December, Goza-no-yu 10–11 December and Otaki-no-yu 14–18 December 2026. Sainokawara also closes at 17:00 on the second Wednesday of each month. The three free public baths close for cleaning at times, mostly in the morning.",
-  },
-  {
-    q: "Kusatsu or Hakone for an onsen day trip from Tokyo?",
-    a: "Hakone is the easy day: about 80 minutes from Shinjuku by Romancecar and a loop of ropeways and boats. Kusatsu is about four hours each way, but it is the hot-spring town itself — Yubatake, free public baths and the yumomi show. For Kusatsu, a night is the better trip if you can give it one.",
+    a: `Sainokawara open-air bath is ${SAINO}, Goza-no-yu ${GOZA} and Otaki-no-yu ${OTAKI} for adults. The three-bath pass is ${TEGATA} with no expiry. Shirahata-no-yu, Chiyo-no-yu and Jizo-no-yu are free public baths.`,
   },
 ];
 
-const TITLE = "Kusatsu Onsen Day Trip from Tokyo: Bus, Baths & Winter";
+const TITLE = "Kusatsu Onsen from Tokyo: Bus, Train, Day Trip & Skiing";
+const H1_LEAD = "Kusatsu Onsen from Tokyo";
 const DESCRIPTION =
-  "Kusatsu Onsen Day Trip from Tokyo: Tokyo to Kusatsu Onsen is 4 hours on the Kusatsu Onsen bus from Shinjuku, from ¥3,700, plus bath prices and a day plan.";
+  "Kusatsu Onsen from Tokyo: the JR bus takes about 4 hours from ¥3,700, the train and bus about 3 hours for ¥6,380. Day trip times, skiing and where to stay.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -175,6 +250,7 @@ export const getStaticProps = () => ({
 
 const thStyle = { fontSize: "0.88rem" } as const;
 const noteStyle = { marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
+const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 
 export default function KusatsuOnsenDayTripPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -222,7 +298,7 @@ export default function KusatsuOnsenDayTripPage({ updated }: { updated: PageUpda
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Things to Do", item: "https://www.japan-travel-kit.com/guides/attractions" },
-                { "@type": "ListItem", position: 4, name: "Kusatsu Onsen Day Trip", item: URL },
+                { "@type": "ListItem", position: 4, name: H1_LEAD, item: URL },
               ],
             }),
           }}
@@ -244,7 +320,7 @@ export default function KusatsuOnsenDayTripPage({ updated }: { updated: PageUpda
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Kusatsu Onsen Day Trip</span>
+          <span className={styles.breadCurrent}>{H1_LEAD}</span>
         </div>
       </div>
 
@@ -253,14 +329,14 @@ export default function KusatsuOnsenDayTripPage({ updated }: { updated: PageUpda
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Kusatsu Onsen Day Trip from Tokyo (2026–27): <br />Kusatsu Onsen Bus, Baths and Winter
+            {H1_LEAD} (2026–27): <br />Bus, Train, Day Trip and Skiing
           </h1>
           <p className={styles.heroSubtitle}>
             The hot-spring town built around Yubatake, the steaming field of spring water in its main square —
             four hours from Shinjuku by bus, so the real question is a long day or one night.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "Official bus times & fares", "Bath prices and hours", "Timed day trip"].map((t) => (
+            {[`Updated ${updated.label}`, "Every route with official fares", "Day trip timings", "Winter skiing"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -287,32 +363,31 @@ export default function KusatsuOnsenDayTripPage({ updated }: { updated: PageUpda
           <div className={styles.verdictBody}>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Highway bus from Shinjuku</p>
-                <p className={styles.verdictStatValue}>About 4 hours, from {BUS_FROM}</p>
+                <p className={styles.verdictStatLabel}>JR highway bus from Shinjuku</p>
+                <p className={styles.verdictStatValue}>About 4 hours, {BUS_FROM}–¥4,300</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Train + bus from Ueno</p>
-                <p className={styles.verdictStatValue}>2h20m + 25 min bus</p>
+                <p className={styles.verdictStatValue}>About 2h53m, {TRAIN_BUS}</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Time in town on a day trip</p>
-                <p className={styles.verdictStatValue}>About 5 hours by bus</p>
+                <p className={styles.verdictStatLabel}>Time in town on a bus day trip</p>
+                <p className={styles.verdictStatValue}>About 5h20m (12:08–17:30)</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Open-air bath</p>
-                <p className={styles.verdictStatValue}>Sainokawara, {SAINO}</p>
+                <p className={styles.verdictStatLabel}>Ski lift 1-day ticket</p>
+                <p className={styles.verdictStatValue}>¥6,000 adult</p>
               </div>
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              A <strong>Kusatsu Onsen day trip from Tokyo</strong> works by bus: the JR Bus{" "}
-              <strong>Joshu Yumeguri</strong> takes about <strong>4 hours</strong> from Basta Shinjuku to Kusatsu
-              Onsen Bus Terminal (8:05 → 12:08) for <strong>{BUS_FROM}–¥4,300</strong> from 1 December 2026. By rail,
-              the Limited Express Kusatsu-Shima takes <strong>2h20m</strong> from Ueno to Naganohara-Kusatsuguchi,
-              then a 25-minute bus. In town: <strong>Yubatake</strong>, the <strong>Sainokawara</strong> open-air bath
-              ({SAINO}), Goza-no-yu ({GOZA}), three free public baths and the yumomi show. A day trip is possible, with
-              about five hours there — but with eight hours on the road, one night is the better trip. Read on
-              official sites {OWN}.
+              <strong>Kusatsu Onsen from Tokyo</strong> is about <strong>4 hours by JR highway bus</strong> (Basta
+              Shinjuku 8:05 → Kusatsu Onsen Bus Terminal 12:08) for <strong>{BUS_FROM}–¥4,300</strong>, or about{" "}
+              <strong>2 hours 53 minutes by train and bus</strong> — the Limited Express Kusatsu-Shima from Ueno to
+              Naganohara-Kusatsuguchi plus a 25-minute JR bus — for <strong>{TRAIN_BUS}</strong> ({KS_FARE} + {LOCAL_BUS}).
+              A day trip on the bus gives about <strong>5 hours 20 minutes in town</strong>: the 17:30 bus back reaches
+              Shinjuku at 21:35. Read on JR Bus Kanto&apos;s timetable and the Kusatsu tourism association&apos;s
+              December 2026 timetable on {CHECKED}.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={kusatsuDayBusTourTokyo.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -325,25 +400,151 @@ export default function KusatsuOnsenDayTripPage({ updated }: { updated: PageUpda
           </div>
         </div>
 
-        <KlookTripPrep
-          label="Book on the same trip"
-          heading="What to Book for Kusatsu Onsen"
-          intro="The day tour or the ryokan, a pass if Kusatsu is one of several JR days, and data. Klook prices change by date, so open a listing for the figure on your dates."
-          items={kusatsuTripPrep}
-        />
+        {/* Access */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Getting there</span>
+          <h2 className={styles.sectionTitle}>How Do You Get From Tokyo to Kusatsu Onsen?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Take the JR highway bus: it runs from Basta Shinjuku and Tokyo Station straight to the bus terminal in
+            the middle of town in about four hours, with no change. The train is faster but needs a bus at the end
+            and runs only a few times a day; the shinkansen via Karuizawa costs the most but gives the longest day.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Route", "Time", "One-way fare (adult)", "Departures", "Booking", "Winter / notes"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {accessRows.map((row) => (
+                    <tr key={row.route}>
+                      <td className={styles.tdProvider} style={thStyle}>{row.route}</td>
+                      <td style={thStyle}>{row.time}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.86rem" }}>{row.fare}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.runs}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.booking}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.winter}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {CHECKED}.{" "}
+            <a href="http://time.jrbuskanto.co.jp/bk03010.html" target="_blank" rel="noopener">JR Bus Kanto timetable and fares</a>{" "}
+            (revised 1 December 2026),{" "}
+            <a href="https://www.kusatsu-onsen.ne.jp/ef69498f6741149544c867be64fd805656481386.pdf" target="_blank" rel="noopener">Ueno ⇄ Kusatsu timetable and fares, December 2026</a>{" "}
+            and{" "}
+            <a href="https://www.kusatsu-onsen.ne.jp/fb1de85ead5bdfe14a59b5bdb2121a996b39740d.pdf" target="_blank" rel="noopener">Tokyo ⇄ Karuizawa ⇄ Kusatsu timetable</a>{" "}
+            (Kusatsu Onsen Tourism Association),{" "}
+            <a href="https://www.kusatsu-onsen.ne.jp/access/train.php" target="_blank" rel="noopener">kusatsu-onsen.ne.jp/access</a>,{" "}
+            <a href="https://www.jreast.co.jp/en/multi/traininformation/kusatsu_shima/" target="_blank" rel="noopener">JR East Kusatsu-Shima</a>.
+            The limited express charge is seasonal, so {KS_FARE} is the regular-season figure. Highway bus fares (C to S)
+            change by date and departure; the fare calendar is on JR Bus Kanto&apos;s page.
+          </p>
 
-        <EsimCtaTop />
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            <strong>Booking the bus.</strong> Seats on the Joshu Yumeguri go on sale one month and one day before
+            travel, from 10:00, on JR Bus&apos;s Kosoku Bus Net (about 5% cheaper than the window fare), at Basta
+            Shinjuku and JR Bus Tokyo Station, or at Lawson and Ministop. The 8:05 and 17:30 buses are the ones a day
+            trip needs. If you would rather book the bus and a bath in one go, the Ikebukuro coach tour does both;
+            GetYourGuide lists private day tours to Kusatsu from Tokyo.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={kusatsuDayBusTourTokyo.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Tokyo–Kusatsu day bus tour (Klook) →
+            </KlookLink>
+            <a href={GYG_KUSATSU} target="_blank" rel={GYG_REL} className={styles.verdictBtn}>
+              Kusatsu tours from Tokyo (GetYourGuide) →
+            </a>
+          </div>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.25rem" }}>
+            How Far Is Kusatsu Onsen From Tokyo?
+          </h3>
+          <p className={styles.bodyText}>
+            199 km by road from Tokyo Station and 185 km from Shinjuku, on JR Bus Kanto&apos;s timetable. From Tokyo
+            Station the bus leaves Yaesu South Exit at 8:00 and reaches Kusatsu at 12:02; it comes back to the
+            Nihonbashi Exit (the 17:30 from Kusatsu arrives at 22:00).
+          </p>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.25rem" }}>
+            Does the JR TOKYO Wide Pass Help?
+          </h3>
+          <p className={styles.bodyText}>
+            Only on the train legs, and only if Kusatsu is one of several JR days. JR East sells the pass at
+            ¥16,000 for three days, and the{" "}
+            <Link href="/guides/transport/tokyo-wide-pass" style={linkStyle}>
+              Tokyo Wide Pass map
+            </Link>{" "}
+            runs out along the Agatsuma Line to Ōmae, so the Limited Express Kusatsu-Shima to Naganohara-Kusatsuguchi
+            is inside the area, as is the Hokuriku Shinkansen to Karuizawa. The last leg is not: JR East&apos;s terms
+            exclude JR buses, the bus from Karuizawa is not JR, and the highway bus is not covered at all (JR East
+            pass page and terms, checked 2026-12-15). Which other day trips make up the difference is worked out in
+            our{" "}
+            <Link href="/guides/transport/tokyo-wide-pass" style={linkStyle}>
+              JR Tokyo Wide Pass
+            </Link>{" "}
+            guide.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={jrTokyoWidePass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check the JR TOKYO Wide Pass →
+            </KlookLink>
+          </div>
+        </section>
 
         {/* Day trip */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Day or night</span>
-          <h2 className={styles.sectionTitle}>Can You Do Kusatsu Onsen as a Day Trip From Tokyo?</h2>
+          <h2 className={styles.sectionTitle}>Is a Kusatsu Onsen Day Trip From Tokyo Worth It?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Yes, by the highway bus: 8:05 from Basta Shinjuku arrives at 12:08, and the last bus back leaves Kusatsu at
-            17:30 for Shinjuku at 21:35. That gives about five hours — two paid baths, a free one, Yubatake and the
-            yumomi show. The train is worse for a day: Kusatsu-Shima 1 leaves Ueno at 10:00, and Kusatsu-Shima 4 back
-            leaves Naganohara-Kusatsuguchi at 15:43.
+            Yes, if two baths, Yubatake and the yumomi show are enough: the bus gives about 5 hours 20 minutes in town
+            for eight hours on the road. The shinkansen via Karuizawa stretches the stay to about 6½ hours for roughly
+            twice the fare; the limited express leaves under two hours, so it suits an overnight trip better.
           </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Route", "Leave Tokyo", "Arrive Kusatsu", "Last useful return", "Time in Kusatsu", "Round trip (adult)"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {dayCompareRows.map((row) => (
+                    <tr key={row.route}>
+                      <td className={styles.tdProvider} style={thStyle}>{row.route}</td>
+                      <td style={thStyle}>{row.leave}</td>
+                      <td style={thStyle}>{row.arrive}</td>
+                      <td style={thStyle}>{row.back}</td>
+                      <td style={thStyle}>{row.stay}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.86rem" }}>{row.cost}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {CHECKED}.{" "}
+            <a href="http://time.jrbuskanto.co.jp/bk03010.html" target="_blank" rel="noopener">JR Bus Kanto</a>{" "}
+            (times; January 2027 fare calendar),{" "}
+            <a href="https://www.kusatsu-onsen.ne.jp/fb1de85ead5bdfe14a59b5bdb2121a996b39740d.pdf" target="_blank" rel="noopener">Karuizawa route timetable</a>,{" "}
+            <a href="https://www.kusatsu-onsen.ne.jp/ef69498f6741149544c867be64fd805656481386.pdf" target="_blank" rel="noopener">Ueno route timetable</a>.
+            Time in Kusatsu is arrival to the last useful departure, worked out from these timetables.
+          </p>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.25rem" }}>
+            A Timed Day Trip on the Bus
+          </h3>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -367,20 +568,13 @@ export default function KusatsuOnsenDayTripPage({ updated }: { updated: PageUpda
             </div>
           </div>
           <p className={styles.bodyText} style={noteStyle}>
-            Last checked {OWN}: bus times from{" "}
-            <a href="http://time.jrbuskanto.co.jp/bk03010.html" target="_blank" rel="noopener">JR Bus Kanto&apos;s timetable</a>{" "}
-            (revised 15 December 2025); bath hours from{" "}
+            Bus times from JR Bus Kanto ({CHECKED}); bath hours from{" "}
             <a href="https://onsen-kusatsu.com/sainokawara/guide/" target="_blank" rel="noopener">onsen-kusatsu.com</a>{" "}
             and{" "}
             <a href="https://www.kusatsu-onsen.ne.jp/kankou/1090.php" target="_blank" rel="noopener">kusatsu-onsen.ne.jp</a>;
             show times from{" "}
-            <a href="https://www.kusatsu-onsen.ne.jp/netsunoyu/show.html" target="_blank" rel="noopener">Netsu-no-yu</a>.
+            <a href="https://www.kusatsu-onsen.ne.jp/netsunoyu/show.html" target="_blank" rel="noopener">Netsu-no-yu</a> ({OWN}).
             The clock times between arrival and the bus home are a plan, not an official schedule.
-          </p>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>Tour or bus on your own?</strong> The join-in tour from Ikebukuro puts the coach both ways and a
-            bath ticket on one booking. On your own, the bus seat is the thing to fix first — Tokuwari fares are limited
-            seats on some departures. Check the snow and cancellation terms on either before paying.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kusatsuDayBusTourTokyo.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -388,86 +582,6 @@ export default function KusatsuOnsenDayTripPage({ updated }: { updated: PageUpda
             </KlookLink>
             <KlookLink href={kusatsuOvernightBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Bus tour with one night →
-            </KlookLink>
-          </div>
-        </section>
-
-        {/* Access */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Getting there</span>
-          <h2 className={styles.sectionTitle}>How Do You Get From Tokyo to Kusatsu Onsen?</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            The Kusatsu Onsen bus is the direct way: the Joshu Yumeguri runs from Basta Shinjuku and Tokyo Station to
-            the bus terminal in the middle of town in about four hours. By rail, the Kusatsu-Shima limited express takes
-            2h20m from Ueno to Naganohara-Kusatsuguchi, then a 25-minute JR bus. A third route goes by Hokuriku
-            Shinkansen to Karuizawa and a 1h18m–1h55m bus.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Route", "Time", "Fare", "Notes", "Source"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {accessRows.map((row) => (
-                    <tr key={row.route}>
-                      <td className={styles.tdProvider} style={thStyle}>{row.route}</td>
-                      <td style={thStyle}>{row.time}</td>
-                      <td className={styles.tdPrice} style={{ fontSize: "0.86rem" }}>{row.fare}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.note}</td>
-                      <td style={{ fontSize: "0.82rem" }}>{row.source}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={noteStyle}>
-            Last checked {OWN}:{" "}
-            <a href="http://time.jrbuskanto.co.jp/bk03010.html" target="_blank" rel="noopener">time.jrbuskanto.co.jp</a>,{" "}
-            <a href="https://www.jrbuskanto.co.jp/jwp/topics/topics01/naganohara.html" target="_blank" rel="noopener">jrbuskanto.co.jp</a>{" "}
-            (local bus fare from 1 December 2026),{" "}
-            <a href="https://www.jreast.co.jp/en/multi/traininformation/kusatsu_shima/" target="_blank" rel="noopener">jreast.co.jp</a>,{" "}
-            <a href="https://www.kusatsu-onsen.ne.jp/access/train.php" target="_blank" rel="noopener">kusatsu-onsen.ne.jp/access</a>.
-            The JR fare is not printed here. Until 30 November 2026 the bus fares to Kusatsu are ¥3,700–¥4,100.
-          </p>
-
-          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.25rem" }}>
-            How Much Is the Kusatsu Onsen Bus From Tokyo?
-          </h3>
-          <p className={styles.bodyText}>
-            From 1 December 2026: {BUS_FROM} (C fare), ¥3,800 (B), ¥4,000 (A) or ¥4,300 (S) from Tokyo, Shinjuku,
-            Nakano-sakaue or Nerima to Kusatsu Onsen Bus Terminal — which fare applies depends on the departure — or
-            ¥4,500 if you pay on board. Tokuwari fares of ¥2,800–¥3,900 are limited seats on some buses, sold online or
-            at a ticket office only. Children pay half. Book on JR Bus&apos;s Kosoku Bus Net.
-          </p>
-
-          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.25rem" }}>
-            Does the JR TOKYO Wide Pass Help?
-          </h3>
-          <p className={styles.bodyText}>
-            Only on the train legs, and only if Kusatsu is one of several JR days. JR East sells the pass at
-            ¥16,000 for three days, and the{" "}
-            <Link href="/guides/transport/tokyo-wide-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
-              Tokyo Wide Pass map
-            </Link>{" "}
-            runs out along the Agatsuma Line to Ōmae, so the Limited Express Kusatsu-Shima to Naganohara-Kusatsuguchi
-            is inside the area, as is the Hokuriku Shinkansen to Karuizawa. The last leg is not: JR East&apos;s terms
-            exclude JR buses, the bus from Karuizawa is not JR, and the highway bus is not covered at all (JR East
-            pass page and terms, checked 2026-12-15). Which other day trips make up the difference is worked out in
-            our{" "}
-            <Link href="/guides/transport/tokyo-wide-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
-              JR Tokyo Wide Pass
-            </Link>{" "}
-            guide.
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={jrTokyoWidePass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Check the JR TOKYO Wide Pass →
             </KlookLink>
           </div>
         </section>
@@ -523,35 +637,102 @@ export default function KusatsuOnsenDayTripPage({ updated }: { updated: PageUpda
           </p>
         </section>
 
-        {/* Winter */}
-        <section className={styles.bodySection}>
+        {/* Winter and skiing */}
+        <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Winter</span>
-          <h2 className={styles.sectionTitle}>Is Kusatsu Worth It in Winter?</h2>
-          <p className={styles.bodyText}>
-            Yes — with snow on the roofs and the open-air bath steaming, winter is when Kusatsu looks most like its
-            pictures. Yubatake has a tree and illumination from <strong>21 November 2026 to 23 February 2027</strong>,
-            lit 17:00 to midnight, so a day visitor on the 17:30 bus sees only the first half hour. From 1 December the
-            baths open later (Sainokawara 9:00, Goza-no-yu 8:00), and Route 292 over the Shiga-Kusatsu pass is closed
-            for winter, so Kusatsu cannot be combined with Shiga Kogen by road. Read on{" "}
-            <a href="https://www.kusatsu-onsen.ne.jp/event/2029.php" target="_blank" rel="noopener">kusatsu-onsen.ne.jp</a>, {OWN}.
+          <h2 className={styles.sectionTitle}>Can You Ski at Kusatsu in Winter?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Yes — Kusatsu Onsen Ski Resort sits just above the town, with a free shuttle from the bus terminal and a
+            1-day ticket of ¥6,000 for adults in 2026–27. The planned 18 December opening was put back for lack of
+            snow, so check the resort&apos;s site for the first ski day before you book around it.
           </p>
-          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.25rem" }}>
-            What Should You Wear in Kusatsu in Winter?
-          </h3>
-          <p className={styles.bodyText}>
-            Warm layers you can take off fast and shoes with grip — you change in and out at every bath, and the walks
-            between them are outdoors in snow season. Bring a small towel; Sainokawara sells its own if you forget.
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Kusatsu Onsen Ski Resort 2026–27", "Details"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {skiRows.map((row) => (
+                    <tr key={row.item}>
+                      <td className={styles.tdProvider} style={thStyle}>{row.item}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.detail}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {CHECKED}.{" "}
+            <a href="https://www.932-onsen.com/winter/ryokin/" target="_blank" rel="noopener">932-onsen.com (tickets and rental)</a>,{" "}
+            <a href="https://www.932-onsen.com/winter/news/840.php" target="_blank" rel="noopener">opening postponed, 16 Dec 2026</a>,{" "}
+            <a href="https://www.932-onsen.com/winter/news/310.php" target="_blank" rel="noopener">free shuttle bus</a>.
           </p>
-          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.25rem" }}>
-            When Is the Yumomi Show?
-          </h3>
-          <p className={styles.bodyText}>
-            At Netsu-no-yu on Yubatake, six times a day: 15:30, 16:00 and 16:30 all year, plus three morning shows that
-            move to 10:00, 10:30 and 11:00 in winter (the 2025–26 winter timetable ran 1 December to 28 February). ¥700
-            for adults, ¥350 for primary-school children; tickets go on sale 30 minutes before each show, cash or PayPay,
-            no reservations.
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            <strong>The rest of winter in Kusatsu.</strong> Yubatake has a tree and illumination from{" "}
+            <strong>21 November 2026 to 23 February 2027</strong>, lit 17:00 to midnight, so a day visitor on the
+            17:30 bus sees only the first half hour. From 1 December the baths open later (Sainokawara 9:00,
+            Goza-no-yu 8:00), and the morning yumomi shows move to 10:00, 10:30 and 11:00 (¥700; the 15:30, 16:00
+            and 16:30 shows run all year). The
+            Shiga-Kusatsu road (Route 292) over to Shiga Kogen is closed from 11 November 2026 to 21 April 2027
+            (Kusatsu Onsen Ski Resort notice), so Kusatsu cannot be combined with Shiga Kogen by road. Bring layers
+            you can take off fast and shoes with grip — the walks between baths are outdoors in the snow.
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            More snow days within reach of Tokyo are in our{" "}
+            <Link href="/guides/attractions/tokyo-snow-day-trip" style={linkStyle}>snow day trips from Tokyo</Link>{" "}
+            guide; for a ski week, see the{" "}
+            <Link href="/guides/attractions/japan-ski-trip-itinerary" style={linkStyle}>Japan ski trip itinerary</Link>.
           </p>
         </section>
+
+        {/* Ryokan */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Where to stay</span>
+          <h2 className={styles.sectionTitle}>Where Should You Stay Overnight in Kusatsu?</h2>
+          <p className={styles.bodyText}>
+            Stay around Yubatake, within walking distance of the bus terminal, Goza-no-yu and the lit square. A night
+            takes eight hours of bus off a single day and adds the illumination (to midnight), an evening at the baths
+            (open to 20:00–21:00, the free ones later), the morning yumomi show and, once it opens, a full ski day.
+            Fix the room first, then the bus seat for the same dates. Hotel prices change by date, so open a listing
+            for the figure on yours.
+          </p>
+        </section>
+
+        <KlookStayAreas
+          heading="Kusatsu Onsen Ryokan on Klook"
+          intro="The town-wide hotel search, a small ryokan, and a bus tour that includes the night."
+          areas={kusatsuStayAreas}
+          mapPlace="kusatsu"
+        />
+
+        {/* Trip.com and Agoda beside Klook (plain links, the same attributes as components/HotelStayBlock.tsx). */}
+        <section className={styles.bodySection} data-placement="hotel-compare" data-product-type="hotel">
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem" }}>Compare the Same Dates on Trip.com and Agoda</h3>
+          <p className={styles.bodyText}>
+            Both list the Kusatsu Onsen ryokan around Yubatake. Prices are each site&apos;s own and change by date.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <a href={TRIPCOM} target="_blank" rel="sponsored nofollow noopener" data-partner="tripcom" className={styles.verdictBtn}>
+              Compare Kusatsu ryokan on Trip.com →
+            </a>
+            <a href={AGODA} target="_blank" rel="sponsored nofollow noopener" data-partner="agoda" className={styles.verdictBtn}>
+              Compare Kusatsu hotels on Agoda →
+            </a>
+          </div>
+        </section>
+
+        <KlookTripPrep
+          label="Book on the same trip"
+          heading="What to Book for Kusatsu Onsen"
+          intro="The day tour or the ryokan, a pass if Kusatsu is one of several JR days, and data. Klook prices change by date, so open a listing for the figure on your dates."
+          items={kusatsuTripPrep}
+        />
 
         {/* Which onsen */}
         <section className={styles.bodySection}>
@@ -567,24 +748,6 @@ export default function KusatsuOnsenDayTripPage({ updated }: { updated: PageUpda
           </p>
         </section>
 
-        {/* Ryokan */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Where to stay</span>
-          <h2 className={styles.sectionTitle}>Should You Stay a Night in Kusatsu?</h2>
-          <p className={styles.bodyText}>
-            If you can, yes. A night takes eight hours of bus off a single day and gives you the lit Yubatake and an
-            evening at the baths, which stay open to 20:00–21:00 (the free ones later). Fix the room first, then the
-            bus seat for the same dates. Klook prices change by date, so open a listing for the figure on yours.
-          </p>
-        </section>
-
-        <KlookStayAreas
-          heading="Kusatsu Onsen Ryokan on Klook"
-          intro="The town-wide hotel search, a small ryokan, and a bus tour that includes the night."
-          areas={kusatsuStayAreas}
-          mapPlace="kusatsu"
-        />
-
         {/* Kids */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Families</span>
@@ -593,7 +756,7 @@ export default function KusatsuOnsenDayTripPage({ updated }: { updated: PageUpda
             Yes at the big baths, which all sell child tickets (ages 3 to primary school): ¥400 at Sainokawara, ¥450 at
             Goza-no-yu, ¥600 at Otaki-no-yu. Check each ryokan&apos;s age
             rules — the Yoshinoya listing on Klook, for one, does not accept children. Highway bus fares for children are
-            half.
+            half, and the ski resort&apos;s junior 1-day ticket is ¥2,000.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             Bus QR tickets, return times and snow notices all reach you on your phone.{" "}
@@ -603,8 +766,6 @@ export default function KusatsuOnsenDayTripPage({ updated }: { updated: PageUpda
             Our <Link href="/guides/esim/best-esim-japan">best eSIM for Japan guide</Link> compares the alternatives.
           </p>
         </section>
-
-        <EsimCtaBottom />
 
         {/* FAQ */}
         <section className={styles.faqSection}>
@@ -659,6 +820,8 @@ export default function KusatsuOnsenDayTripPage({ updated }: { updated: PageUpda
             ))}
           </div>
         </section>
+
+        <EsimCtaBottom />
 
         {/* CTA Banner */}
         <div className={styles.ctaBanner}>

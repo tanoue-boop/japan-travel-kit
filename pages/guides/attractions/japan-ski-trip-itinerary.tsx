@@ -812,7 +812,10 @@ export default function JapanSkiTripItineraryPage({ updated }: { updated: PageUp
                 The <Link href="/guides/attractions/japan-winter-itinerary">Japan winter itinerary</Link>: 12
                 days of cities, onsen and festivals, with snow as one stop. Or the{" "}
                 <Link href="/guides/attractions/tohoku-winter-itinerary">Tohoku winter itinerary</Link>: 4
-                days of Sendai, the Zao snow monsters and Ginzan Onsen.
+                days of Sendai, the Zao snow monsters and Ginzan Onsen. For an onsen town with its own ski area,
+                see{" "}
+                <Link href="/guides/attractions/kusatsu-onsen-day-trip">Kusatsu Onsen from Tokyo</Link> — about 4
+                hours by JR highway bus.
               </p>
             </div>
             <div className={styles.whoForCard}>

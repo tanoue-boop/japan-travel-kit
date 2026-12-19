@@ -45,6 +45,9 @@ export const AGODA_CITY = {
   yufu: "yufu-jp", // 106058, Yufuin (yufuin-jp redirects here)
   // Checked 16 Dec 2026 with .a45tmp/cities.mjs in all five languages (task jtk-20261216-R01).
   kagoshima: "kagoshima-jp", // 6263
+  // Checked 19 Dec 2026 with .a45tmp/cities.mjs in all five languages (task jtk-20261219-R04): breadcrumb
+  // "Gunma Hotels", so Kusatsu Onsen in Gunma (kusatsu-onsen-jp is a 404).
+  kusatsu: "kusatsu-jp", // 23034
 } as const;
 
 export type AgodaCity = keyof typeof AGODA_CITY;

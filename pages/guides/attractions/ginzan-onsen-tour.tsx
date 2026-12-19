@@ -332,7 +332,9 @@ export default function GinzanOnsenTourPage({ updated }: { updated: PageUpdated 
             12-day 20 December – 1 January route with Ginzan, skiing in Nagano and Kanazawa. For Ginzan with the
             Zao snow monsters and Sendai instead, the{" "}
             <Link href="/guides/attractions/tohoku-winter-itinerary">Tohoku winter itinerary</Link> is the
-            4-day version on your own.
+            4-day version on your own. Closer to Tokyo,{" "}
+            <Link href="/guides/attractions/kusatsu-onsen-day-trip">Kusatsu Onsen from Tokyo</Link> is about 4
+            hours by highway bus with no change, or about 3 hours by limited express and bus.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -660,7 +662,7 @@ export default function GinzanOnsenTourPage({ updated }: { updated: PageUpdated 
               { href: "/guides/attractions/zao-snow-monsters-tour", title: "Zao Snow Monsters Tour (2026–27): Season, Ropeway and Tours" },
               { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary" },
               { href: "/guides/attractions/jigokudani-snow-monkey-tour", title: "Jigokudani Snow Monkey Tour" },
-              { href: "/guides/attractions/kusatsu-onsen-day-trip", title: "Kusatsu Onsen Day Trip from Tokyo: Bus, Baths & Winter" },
+              { href: "/guides/attractions/kusatsu-onsen-day-trip", title: "Kusatsu Onsen from Tokyo: Bus, Train, Day Trip & Skiing" },
               { href: "/guides/transport/jr-east-pass", title: "JR East Pass 2026: New ¥35,000 Price, Area Map & Worth It?" },
               { href: "/guides/attractions", title: "More Things to Do in Japan →" },
             ].map((r) => (

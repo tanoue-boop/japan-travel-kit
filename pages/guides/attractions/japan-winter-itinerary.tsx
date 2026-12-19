@@ -358,7 +358,10 @@ const days: Day[] = [
         <Link href="/guides/attractions/hakone-ryokan-private-onsen">Hakone ryokan with private onsen</Link>{" "}
         guide compares 10 inns by area, six with an open-air bath in every room, and the 2-day{" "}
         <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass</Link>{" "}
-        (¥7,100 from Shinjuku) covers the Odakyu Line, the ropeway and the lake cruise on both days. If the snow part of the trip
+        (¥7,100 from Shinjuku) covers the Odakyu Line, the ropeway and the lake cruise on both days. For snow and an onsen town in one
+        stop, see{" "}
+        <Link href="/guides/attractions/kusatsu-onsen-day-trip">Kusatsu Onsen from Tokyo</Link>: about 4 hours on
+        the JR highway bus, with a ski area above the town. If the snow part of the trip
         goes further — Yuzawa and Niigata on the Joetsu Shinkansen, Nagano on the Hokuriku Shinkansen, or Zao and
         Ginzan Onsen off the Yamagata Shinkansen — the{" "}
         <Link href="/guides/transport/jr-east-pass">JR East Pass</Link>{" "}
@@ -1902,7 +1905,7 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Kusatsu Onsen Day Trip from Tokyo: Bus, Baths &amp; Winter</p>
+                <p className={styles.relatedTitle}>Kusatsu Onsen from Tokyo: Bus, Train, Day Trip &amp; Skiing</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

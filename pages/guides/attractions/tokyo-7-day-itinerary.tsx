@@ -559,7 +559,9 @@ export default function Tokyo7DayItineraryPage({ updated }: { updated: PageUpdat
             also the easiest to turn into a night away: a{" "}
             <Link href="/guides/attractions/hakone-ryokan-private-onsen">Hakone ryokan with private onsen</Link>{" "}
             costs from ¥45,780 for two with dinner on a December weekday, and Gora, where most of them are, is 40
-            to 45 minutes past Hakone-Yumoto.
+            to 45 minutes past Hakone-Yumoto. For a bigger onsen town,{" "}
+            <Link href="/guides/attractions/kusatsu-onsen-day-trip">Kusatsu Onsen from Tokyo</Link> is a long
+            day — about 4 hours each way by JR highway bus — and works better as a night away.
           </p>
           <SimpleTable
             head={["Day trip", "Leaves from", "Journey time", "Official fare / pass (adult)", "Tour or on your own?", "Source & date checked"]}

@@ -48,6 +48,9 @@ export const TRIPCOM_CITY = {
   myoko: 50127, // Lotte Arai Resort, Akakura
   // Checked 16 Dec 2026 with .a36tmp/verify-cities.mjs (task jtk-20261216-R01): 11 hotels, all cityId 735 "Kagoshima City".
   kagoshima: 735,
+  // Checked 19 Dec 2026 with .a36tmp/verify-cities.mjs (task jtk-20261219-R04): 11 hotels, all cityId 35713
+  // "Kusatsu", positions "Near Kusatsu Onsen | Yubatake" — Kusatsu Onsen in Gunma, not Kusatsu City in Shiga.
+  kusatsu: 35713,
 } as const;
 
 export type TripcomCity = keyof typeof TRIPCOM_CITY;

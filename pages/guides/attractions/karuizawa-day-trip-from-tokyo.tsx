@@ -765,7 +765,11 @@ export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: Pa
             Summer is what the town was built for and is correspondingly busy; spring is quiet and the
             fresh green is genuinely good. The one thing that holds in every season is temperature —
             Karuizawa is noticeably cooler than Tokyo, and the Kumoba Pond path and the walk at
-            Shiraito Falls are both exposed. Dress a layer up from whatever Tokyo asks for.
+            Shiraito Falls are both exposed. Dress a layer up from whatever Tokyo asks for. Karuizawa is also one
+            of the ways to reach{" "}
+            <Link href="/guides/attractions/kusatsu-onsen-day-trip" style={{ color: "var(--red)", fontWeight: 600 }}>Kusatsu Onsen from Tokyo</Link>:
+            Kusakaru and Seibu buses run from Karuizawa Station to Kusatsu in 1 hour 18 minutes to 1 hour 55
+            minutes for ¥2,240 (Kusatsu Onsen Tourism Association, checked 2026-12-19).
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={karuizawaSkiSnowDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
