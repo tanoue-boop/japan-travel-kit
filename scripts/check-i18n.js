@@ -196,6 +196,15 @@ const SEARCH_TERMS = {
     ko: "하코네 프리패스",
     th: "Hakone Free Pass",
   },
+  // Added 2026-12-20 (TR01): the private-onsen ryokan query as each market searches it — 하코네 개인 온천
+  // 료칸 (Naver / Google Korea), 箱根 私人湯屋 溫泉旅館 (Taiwan / Hong Kong), 箱根 私汤 温泉旅馆
+  // (Singapore / Malaysia) and เรียวกังฮาโกเน่ ออนเซ็นส่วนตัว (Thailand).
+  "/guides/attractions/hakone-ryokan-private-onsen": {
+    "zh-tw": "箱根 私人湯屋 溫泉旅館",
+    "zh-cn": "箱根 私汤 温泉旅馆",
+    ko: "하코네 개인 온천 료칸",
+    th: "เรียวกังฮาโกเน่ ออนเซ็นส่วนตัว",
+  },
   // Added 2026-11-24 (TR02): the names local guides use for the Sagano Romantic Train.
   "/guides/attractions/sagano-romantic-train-tickets": {
     "zh-tw": "嵯峨野小火車",

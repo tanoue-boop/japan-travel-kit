@@ -578,6 +578,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Hakone Free Pass ราคา 2026: คุ้มไหม",
     thLabel: "Hakone Free Pass",
   },
+  // Added 2026-12-20 (task jtk-20261220-TR01): Hakone ryokan with a private onsen (Klook ad id 1550188:
+  // 68 clicks in 7 days, 91 in 30, among the site's top pages; GSC 966 impressions in 28 days), next to
+  // each language's Hakone Freepass. Titles lead with each market's term: 하코네 개인 온천 료칸 (Naver /
+  // Google Korea), 箱根 私人湯屋 溫泉旅館 (Taiwan / Hong Kong), 箱根 私汤 温泉旅馆 (Singapore / Malaysia)
+  // and เรียวกังฮาโกเน่ ออนเซ็นส่วนตัว (Thailand).
+  {
+    en: "/guides/attractions/hakone-ryokan-private-onsen",
+    zhTw: "/zh-tw/guides/attractions/hakone-ryokan-private-onsen",
+    zhTitle: "箱根 私人湯屋 溫泉旅館 推薦 2026：依地區與價格 15 間",
+    zhLabel: "箱根私人湯屋溫泉旅館",
+    zhCn: "/zh-cn/guides/attractions/hakone-ryokan-private-onsen",
+    zhCnTitle: "箱根 私汤 温泉旅馆 推荐 2026：按地区与价格 15 家",
+    zhCnLabel: "箱根私汤温泉旅馆",
+    ko: "/ko/guides/attractions/hakone-ryokan-private-onsen",
+    koTitle: "하코네 개인 온천 료칸 추천 2026: 지역·가격별 15곳",
+    koLabel: "하코네 개인 온천 료칸",
+    th: "/th/guides/attractions/hakone-ryokan-private-onsen",
+    thTitle: "เรียวกังฮาโกเน่ ออนเซ็นส่วนตัว 2026: แนะนำ 15 แห่ง",
+    thLabel: "เรียวกังฮาโกเน่ ออนเซ็นส่วนตัว",
+  },
   // Added 2026-11-24 (task jtk-20261124-TR02): Klook 30 days, 2 bookings on the English page and
   // the line runs only to 29 Dec 2026. Titles lead with the name readers search: 사가노 토롯코 열차
   // (Korean guides and the operator's Korean page), 嵯峨野小火車 / 嵯峨野小火车 (Taiwan, Hong Kong and

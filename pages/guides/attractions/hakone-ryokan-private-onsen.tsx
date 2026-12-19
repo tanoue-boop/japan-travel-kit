@@ -35,6 +35,7 @@ import Stay22Map from "../../../components/Stay22Map";
 import type { KlookTour } from "../../../lib/klook-links";
 import { tripcomHotelListUrl } from "../../../lib/tripcom-links";
 import { agodaCityUrl } from "../../../lib/agoda-links";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Staying the night in Hakone, for the reader searching for a private onsen. Added
@@ -534,6 +535,7 @@ export default function HakoneRyokanPrivateOnsenPage({ updated }: { updated: Pag
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={URL} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={URL} />

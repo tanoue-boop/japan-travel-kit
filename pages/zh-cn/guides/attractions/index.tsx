@@ -116,6 +116,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo",
       "/zh-cn/guides/attractions/kawaguchiko-day-trip-from-tokyo",
       "/zh-cn/guides/attractions/hakone-free-pass",
+      "/zh-cn/guides/attractions/hakone-ryokan-private-onsen",
       "/zh-cn/guides/attractions/sagano-romantic-train-tickets",
       "/zh-cn/guides/attractions/kansai-area-pass",
       "/zh-cn/guides/attractions/amanohashidate-ine-day-trip",
@@ -250,6 +251,8 @@ const BLURBS: Record<string, string> = {
     "河口湖一日游（东京出发）：Busta 新宿高速巴士 ¥2,200、约 1 小时 45 分钟，特急富士回游 ¥4,200、1 小时 53 分钟，以及东京站、涩谷与羽田的巴士。附工作日按时间排的一天行程、忠灵塔、大石公园、富士山全景缆车、游湖船与忍野八海的票价，周游巴士一日券 ¥1,500 是否划算，以及冬季日落时间与缆车停运日。",
   "/zh-cn/guides/attractions/hakone-free-pass":
     "新宿出发 2 日券 ¥7,100，包含小田急线往返和箱根内 8 种交通工具。一天绕完一圈就划算，浪漫特快另计。",
+  "/zh-cn/guides/attractions/hakone-ryokan-private-onsen":
+    "箱根私汤温泉旅馆 15 家，按强罗、箱根汤本、仙石原、芦之湖比较。9 家所有客房带露天浴池，2 人含晚餐和早餐 ¥45,780～¥137,500，也整理了包场温泉。",
   "/zh-cn/guides/attractions/sagano-romantic-train-tickets":
     "京都岚山的嵯峨野小火车：乘车日 1 个月前的日本时间 00:00 开放网上购票，单程 ¥880。2026 年 11、12 月运行日、冬季停运与 2027 年新列车。",
   "/zh-cn/guides/attractions/things-to-do-tokyo":

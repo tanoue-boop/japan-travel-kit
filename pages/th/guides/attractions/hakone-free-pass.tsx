@@ -544,7 +544,7 @@ export default function ThHakoneFreePassPage({ updated }: { updated: PageUpdated
             ไม่รวม พาสแบบเริ่มต้นจากชินจูกุรวมค่าโดยสารรถไฟสายโอดะคิวไปกลับ 1 ครั้ง แต่รถไฟด่วนพิเศษ Romancecar ต้องซื้อตั๋วที่นั่งรถไฟด่วนพิเศษแยกต่างหาก <strong>ผู้ใหญ่ {ROMANCECAR} เด็ก ¥600 ต่อเที่ยว</strong> จากชินจูกุไปฮาโกเน่ยุโมโตะ ใช้เวลา<strong>ประมาณ 80 นาทีแบบไม่ต้องเปลี่ยนขบวน</strong> เป็นรถไฟแบบสำรองที่นั่งทุกที่นั่ง และจองที่นั่งผ่าน EMot Online Tickets ถูกกว่าซื้อที่สถานี ¥50 ตัวอย่างการคำนวณของโอดะคิวเองสำหรับการไปกลับจากชินจูกุ คือพาส {PASS_2_DAY_SHINJUKU} บวก Romancecar ไปกลับ ¥2,400 รวม ¥9,500 รถไฟสายโอดะคิวแบบปกติที่ใช้พาสได้จะใช้เวลานานกว่า และมักต้องเปลี่ยนขบวนที่โอดาวาระ
           </p>
           <p className={styles.bodyText}>
-            นักท่องเที่ยวมักเที่ยวฮาโกเน่คู่กับทะเลสาบทั้งห้าของฟูจิ ซึ่งเป็นคนละพื้นที่และใช้พาสแยกกัน อ่านได้ใน <Link href="/guides/attractions/mt-fuji-day-trip-tokyo" style={linkStyle}>คู่มือเที่ยวภูเขาไฟฟูจิ 1 วัน (ภาษาอังกฤษ)</Link> หากพักฮาโกเน่หนึ่งคืนระหว่างทริปที่ยาวกว่านั้น <Link href="/guides/attractions/tokyo-7-day-itinerary" style={linkStyle}>แผนเที่ยวโตเกียว 7 วัน (ภาษาอังกฤษ)</Link>, <Link href="/guides/attractions/tokyo-5-day-itinerary" style={linkStyle}>แผนเที่ยวโตเกียว 5 วัน (ภาษาอังกฤษ)</Link> และ <Link href="/guides/attractions/japan-14-day-itinerary" style={linkStyle}>แผนเที่ยวญี่ปุ่น 14 วัน (ภาษาอังกฤษ)</Link> แสดงวิธีจัดวันเที่ยวฮาโกเน่ในแผนการเดินทาง ส่วน <Link href="/guides/attractions/hakone-ryokan-private-onsen" style={linkStyle}>เรียวกังฮาโกเน่ที่มีออนเซ็นส่วนตัว (ภาษาอังกฤษ)</Link> รวบรวมเรียวกัง 10 แห่งแยกตามพื้นที่ ตั้งแต่ฮาโกเน่ยุโมโตะถึงทะเลสาบอาชิ พร้อมข้อมูลการเดินทางไปแต่ละแห่งด้วยรถบัสหรือรถไฟ
+            นักท่องเที่ยวมักเที่ยวฮาโกเน่คู่กับทะเลสาบทั้งห้าของฟูจิ ซึ่งเป็นคนละพื้นที่และใช้พาสแยกกัน อ่านได้ใน <Link href="/guides/attractions/mt-fuji-day-trip-tokyo" style={linkStyle}>คู่มือเที่ยวภูเขาไฟฟูจิ 1 วัน (ภาษาอังกฤษ)</Link> หากพักฮาโกเน่หนึ่งคืนระหว่างทริปที่ยาวกว่านั้น <Link href="/guides/attractions/tokyo-7-day-itinerary" style={linkStyle}>แผนเที่ยวโตเกียว 7 วัน (ภาษาอังกฤษ)</Link>, <Link href="/guides/attractions/tokyo-5-day-itinerary" style={linkStyle}>แผนเที่ยวโตเกียว 5 วัน (ภาษาอังกฤษ)</Link> และ <Link href="/guides/attractions/japan-14-day-itinerary" style={linkStyle}>แผนเที่ยวญี่ปุ่น 14 วัน (ภาษาอังกฤษ)</Link> แสดงวิธีจัดวันเที่ยวฮาโกเน่ในแผนการเดินทาง ส่วน <Link href="/th/guides/attractions/hakone-ryokan-private-onsen" style={linkStyle}>เรียวกังฮาโกเน่ ออนเซ็นส่วนตัว</Link> รวบรวมเรียวกัง 15 แห่งแยกตามพื้นที่ ตั้งแต่ฮาโกเน่ยุโมโตะถึงทะเลสาบอาชิ พร้อมข้อมูลการเดินทางไปแต่ละแห่งด้วยรถบัสหรือรถไฟ
           </p>
         </section>
 
@@ -580,7 +580,7 @@ export default function ThHakoneFreePassPage({ updated }: { updated: PageUpdated
 
         <Related
           items={[
-            { href: "/guides/attractions/hakone-ryokan-private-onsen", title: "เรียวกังฮาโกเน่ที่มีออนเซ็นส่วนตัว: 10 แห่งแยกตามพื้นที่ (2026) (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/hakone-ryokan-private-onsen", title: "เรียวกังฮาโกเน่ ออนเซ็นส่วนตัว 2026: แนะนำ 15 แห่ง" },
             { href: "/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่และความคุ้มค่า (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "เที่ยวฮาโกเน่ 1 วันจากโตเกียว (2026): ราคา Freepass เทียบกับทัวร์ (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "เที่ยวภูเขาไฟฟูจิ 1 วันจากโตเกียว (2026): วิธีไปเอง (ภาษาอังกฤษ)" },

@@ -506,8 +506,8 @@ export default function KoHakoneFreePassPage({ updated }: { updated: PageUpdated
           />
           <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
             하코네에서 1박하면 2일권의 둘째 날까지 씁니다. 객실 전용 노천탕이 있는 료칸은{" "}
-            <Link href="/guides/attractions/hakone-ryokan-private-onsen" hrefLang="en" style={linkStyle}>
-              하코네 프라이빗 온천 료칸 10곳(영어)
+            <Link href="/ko/guides/attractions/hakone-ryokan-private-onsen" style={linkStyle}>
+              하코네 개인 온천 료칸 15곳
             </Link>
             에서 지역별 가는 방법과 함께 비교했습니다.
           </p>
@@ -682,10 +682,10 @@ export default function KoHakoneFreePassPage({ updated }: { updated: PageUpdated
               일본 14일 일정(영어)
             </Link>
             에서 전체 일정에 하코네를 어떻게 넣을지 확인할 수 있고,{" "}
-            <Link href="/guides/attractions/hakone-ryokan-private-onsen" style={linkStyle}>
-              프라이빗 온천이 있는 하코네 료칸(영어)
+            <Link href="/ko/guides/attractions/hakone-ryokan-private-onsen" style={linkStyle}>
+              하코네 개인 온천 료칸 추천
             </Link>{" "}
-            가이드는 하코네유모토부터 아시노코까지 지역별 료칸 10곳과 각 료칸으로 가는 버스나 열차를 정리했습니다.
+            가이드는 하코네유모토부터 아시노코 호수까지 지역별 료칸 15곳과 각 료칸으로 가는 버스나 열차를 정리했습니다.
           </p>
         </section>
 
@@ -737,7 +737,7 @@ export default function KoHakoneFreePassPage({ updated }: { updated: PageUpdated
 
         <Related
           items={[
-            { href: "/guides/attractions/hakone-ryokan-private-onsen", title: "프라이빗 온천이 있는 하코네 료칸: 지역별 10곳(2026)(영어)" },
+            { href: "/ko/guides/attractions/hakone-ryokan-private-onsen", title: "하코네 개인 온천 료칸 추천 2026: 지역·가격별 15곳" },
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가격 2026: 최신 요금과 구매할 가치가 있는지(영어)" },
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "도쿄에서 하코네 당일치기(2026): 프리패스와 당일 투어 비교(영어)" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "도쿄에서 후지산 당일치기(2026): 직접 가는 방법(영어)" },

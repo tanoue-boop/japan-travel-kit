@@ -577,10 +577,10 @@ export default function ZhCnHakoneFreePassPage({ updated }: { updated: PageUpdat
               日本 14 天行程（英文）
             </Link>
             参考箱根安排在哪一天；
-            <Link href="/guides/attractions/hakone-ryokan-private-onsen" style={linkStyle}>
-              箱根设有私人温泉的旅馆（英文）
+            <Link href="/zh-cn/guides/attractions/hakone-ryokan-private-onsen" style={linkStyle}>
+              箱根私汤温泉旅馆推荐
             </Link>
-            则按地区整理从箱根汤本到芦之湖的 10 家旅馆，以及前往各家旅馆的巴士及电车交通方式。
+            则按地区整理从箱根汤本到芦之湖的 15 家旅馆，以及前往各家旅馆的巴士及电车交通方式。
           </p>
         </section>
 
@@ -624,7 +624,7 @@ export default function ZhCnHakoneFreePassPage({ updated }: { updated: PageUpdat
 
         <Related
           items={[
-            { href: "/guides/attractions/hakone-ryokan-private-onsen", title: "箱根设有私人温泉的旅馆：按地区精选 10 家（2026）（英文）" },
+            { href: "/zh-cn/guides/attractions/hakone-ryokan-private-onsen", title: "箱根 私汤 温泉旅馆 推荐 2026：按地区与价格 15 家" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：新票价与是否划算（英文）" },
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "东京出发箱根一日游（2026）：周游券价格与一日游比较（英文）" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "东京出发富士山一日游（2026）：自助前往方式（英文）" },

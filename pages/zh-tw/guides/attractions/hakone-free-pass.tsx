@@ -577,10 +577,10 @@ export default function ZhTwHakoneFreePassPage({ updated }: { updated: PageUpdat
               日本 14 天行程（英文）
             </Link>
             查看箱根排在哪一天；
-            <Link href="/guides/attractions/hakone-ryokan-private-onsen" style={linkStyle}>
-              箱根設有私人湯池的溫泉旅館（英文）
+            <Link href="/zh-tw/guides/attractions/hakone-ryokan-private-onsen" style={linkStyle}>
+              箱根私人湯屋溫泉旅館推薦
             </Link>
-            則依區域整理從箱根湯本到蘆之湖的 10 間旅館，以及前往每間旅館的巴士或電車。
+            則依區域整理從箱根湯本到蘆之湖的 15 間旅館，以及前往每間旅館的巴士或電車。
           </p>
         </section>
 
@@ -624,7 +624,7 @@ export default function ZhTwHakoneFreePassPage({ updated }: { updated: PageUpdat
 
         <Related
           items={[
-            { href: "/guides/attractions/hakone-ryokan-private-onsen", title: "箱根設有私人湯池的溫泉旅館：依區域精選 10 間（2026）（英文）" },
+            { href: "/zh-tw/guides/attractions/hakone-ryokan-private-onsen", title: "箱根 私人湯屋 溫泉旅館 推薦 2026：依地區與價格 15 間" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 價格 2026：新票價與是否划算（英文）" },
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "東京出發箱根一日遊（2026）：周遊券價格與一日遊比較（英文）" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "東京出發富士山一日遊（2026）：自由行交通方式（英文）" },

@@ -499,6 +499,7 @@ A trial edition of 36 guides in Taiwanese Traditional Chinese, under /zh-tw/, wi
 - [北海道7天行程 2026：札幌・小樽・富良野・冬季雪祭](https://www.japan-travel-kit.com/zh-tw/guides/attractions/hokkaido-7-day-itinerary): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/hokkaido-7-day-itinerary
 - [日本冬季自由行 2026-27：12月・1月 7天/10天行程＋雪季](https://www.japan-travel-kit.com/zh-tw/guides/attractions/japan-winter-itinerary): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/japan-winter-itinerary
 - [箱根周遊券價格 2026：新宿出發2日、3日券，划算嗎？](https://www.japan-travel-kit.com/zh-tw/guides/attractions/hakone-free-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/hakone-free-pass
+- [箱根 私人湯屋 溫泉旅館 推薦 2026：依地區與價格 15 間](https://www.japan-travel-kit.com/zh-tw/guides/attractions/hakone-ryokan-private-onsen): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/hakone-ryokan-private-onsen
 - [嵯峨野小火車車票：12/30～2/28 冬季停駛](https://www.japan-travel-kit.com/zh-tw/guides/attractions/sagano-romantic-train-tickets): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/sagano-romantic-train-tickets
 - [東京卡丁車價格 2026：各店費用與台灣駕照譯本](https://www.japan-travel-kit.com/zh-tw/guides/attractions/tokyo-go-kart): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-go-kart
 - [梅田藍天大廈空中庭園展望台 2026：門票 ¥2,000・營業時間](https://www.japan-travel-kit.com/zh-tw/guides/attractions/umeda-sky-building-tickets): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/umeda-sky-building-tickets
@@ -594,6 +595,7 @@ The same 36 guides in Simplified Chinese, under /zh-cn/, with its own entry page
 - [北海道7日游（2027）：每日路线与周游券算法](https://www.japan-travel-kit.com/zh-cn/guides/attractions/hokkaido-7-day-itinerary): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/hokkaido-7-day-itinerary
 - [日本冬季行程 7天/10天 2026-27｜东京・金泽・京都・札幌雪祭](https://www.japan-travel-kit.com/zh-cn/guides/attractions/japan-winter-itinerary): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/japan-winter-itinerary
 - [箱根周游券价格 2026：新宿2日·3日券，划算吗？](https://www.japan-travel-kit.com/zh-cn/guides/attractions/hakone-free-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/hakone-free-pass
+- [箱根 私汤 温泉旅馆 推荐 2026：按地区与价格 15 家](https://www.japan-travel-kit.com/zh-cn/guides/attractions/hakone-ryokan-private-onsen): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/hakone-ryokan-private-onsen
 - [嵯峨野小火车车票：12/30～2/28 冬季停运](https://www.japan-travel-kit.com/zh-cn/guides/attractions/sagano-romantic-train-tickets): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/sagano-romantic-train-tickets
 - [东京卡丁车 2026：价格、国际驾照与路线](https://www.japan-travel-kit.com/zh-cn/guides/attractions/tokyo-go-kart): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-go-kart
 - [梅田蓝天大厦空中庭园观景台 2026：门票 ¥2,000・开放时间](https://www.japan-travel-kit.com/zh-cn/guides/attractions/umeda-sky-building-tickets): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/umeda-sky-building-tickets
@@ -687,6 +689,7 @@ A trial edition of 32 guides in Korean, under /ko/ (hreflang ko-KR), with its ow
 - [홋카이도 7일 여행(2027): 일자별 일정과 패스 계산](https://www.japan-travel-kit.com/ko/guides/attractions/hokkaido-7-day-itinerary): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/hokkaido-7-day-itinerary
 - [일본 겨울 여행 일정 2026~27: 7일·10일 눈·온천 코스](https://www.japan-travel-kit.com/ko/guides/attractions/japan-winter-itinerary): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/japan-winter-itinerary
 - [하코네 프리패스 가격 2026: 신주쿠 2·3일권, 살 만할까?](https://www.japan-travel-kit.com/ko/guides/attractions/hakone-free-pass): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/hakone-free-pass
+- [하코네 개인 온천 료칸 추천 2026: 지역·가격별 15곳](https://www.japan-travel-kit.com/ko/guides/attractions/hakone-ryokan-private-onsen): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/hakone-ryokan-private-onsen
 - [사가노 토롯코 열차 티켓: 12/30~2/28 겨울 운휴](https://www.japan-travel-kit.com/ko/guides/attractions/sagano-romantic-train-tickets): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/sagano-romantic-train-tickets
 - [도쿄 고카트 2026: 가격, 국제운전면허증, 코스](https://www.japan-travel-kit.com/ko/guides/attractions/tokyo-go-kart): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-go-kart
 - [오사카 고카트 2026: 아키바 예약·가격·국제면허](https://www.japan-travel-kit.com/ko/guides/attractions/osaka-go-kart): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/osaka-go-kart
@@ -780,6 +783,7 @@ The same 32 guides in Thai, under /th/ (hreflang th-TH), with its own entry page
 - [เที่ยวฮอกไกโด 7 วัน 2027: แผนรายวัน](https://www.japan-travel-kit.com/th/guides/attractions/hokkaido-7-day-itinerary): ไทย version of https://www.japan-travel-kit.com/guides/attractions/hokkaido-7-day-itinerary
 - [เที่ยวญี่ปุ่นหน้าหนาว 2026-27: 7 และ 10 วัน หิมะ ออนเซ็น](https://www.japan-travel-kit.com/th/guides/attractions/japan-winter-itinerary): ไทย version of https://www.japan-travel-kit.com/guides/attractions/japan-winter-itinerary
 - [Hakone Free Pass ราคา 2026: คุ้มไหม](https://www.japan-travel-kit.com/th/guides/attractions/hakone-free-pass): ไทย version of https://www.japan-travel-kit.com/guides/attractions/hakone-free-pass
+- [เรียวกังฮาโกเน่ ออนเซ็นส่วนตัว 2026: แนะนำ 15 แห่ง](https://www.japan-travel-kit.com/th/guides/attractions/hakone-ryokan-private-onsen): ไทย version of https://www.japan-travel-kit.com/guides/attractions/hakone-ryokan-private-onsen
 - [ตั๋วรถไฟสายโรแมนติกซากาโนะ ปิด 30 ธ.ค.–28 ก.พ.](https://www.japan-travel-kit.com/th/guides/attractions/sagano-romantic-train-tickets): ไทย version of https://www.japan-travel-kit.com/guides/attractions/sagano-romantic-train-tickets
 - [โกคาร์ทโตเกียว 2026: ราคา ใบขับขี่สากล](https://www.japan-travel-kit.com/th/guides/attractions/tokyo-go-kart): ไทย version of https://www.japan-travel-kit.com/guides/attractions/tokyo-go-kart
 - [ตั๋ว Umeda Sky Building ¥2,000](https://www.japan-travel-kit.com/th/guides/attractions/umeda-sky-building-tickets): ไทย version of https://www.japan-travel-kit.com/guides/attractions/umeda-sky-building-tickets

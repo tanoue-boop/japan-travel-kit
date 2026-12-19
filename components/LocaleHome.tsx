@@ -188,6 +188,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/mt-fuji-day-tour-from-tokyo",
           "/zh-tw/guides/attractions/kawaguchiko-day-trip-from-tokyo",
           "/zh-tw/guides/attractions/hakone-free-pass",
+          "/zh-tw/guides/attractions/hakone-ryokan-private-onsen",
           "/zh-tw/guides/attractions/sagano-romantic-train-tickets",
           "/zh-tw/guides/attractions/kansai-area-pass",
           "/zh-tw/guides/attractions/amanohashidate-ine-day-trip",
@@ -338,6 +339,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Busta新宿高速巴士 ¥2,200、約 1 小時 45 分，特急富士回遊 ¥4,200、1 小時 53 分。附依時間排的一天行程、忠靈塔與大石公園等 5 個景點，以及冬季日落時間。",
       "/zh-tw/guides/attractions/hakone-free-pass":
         "新宿出發 2 日券 ¥7,100，一天繞完箱根一圈就划算。浪漫特快另計，以及電子票與實體票怎麼選。",
+      "/zh-tw/guides/attractions/hakone-ryokan-private-onsen":
+        "箱根私人湯屋溫泉旅館 15 間，依強羅、箱根湯本、仙石原、蘆之湖比較。9 間所有客房附露天風呂，2 人附晚餐與早餐 ¥45,780～¥137,500，也整理包場溫泉。",
       "/zh-tw/guides/attractions/kansai-area-pass":
         "1 日 ¥2,700 起，含關西機場 HARUKA，不含新幹線。與關西廣域鐵路周遊券、ICOCA 比較，以及哪些行程划算。",
       "/zh-tw/guides/attractions/amanohashidate-ine-day-trip":
@@ -527,6 +530,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo",
           "/zh-cn/guides/attractions/kawaguchiko-day-trip-from-tokyo",
           "/zh-cn/guides/attractions/hakone-free-pass",
+          "/zh-cn/guides/attractions/hakone-ryokan-private-onsen",
           "/zh-cn/guides/attractions/sagano-romantic-train-tickets",
           "/zh-cn/guides/attractions/kansai-area-pass",
           "/zh-cn/guides/attractions/amanohashidate-ine-day-trip",
@@ -677,6 +681,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Busta 新宿高速巴士 ¥2,200、约 1 小时 45 分钟，特急富士回游 ¥4,200、1 小时 53 分钟。附按时间排的一天行程、忠灵塔与大石公园等 5 个景点，以及冬季日落时间。",
       "/zh-cn/guides/attractions/hakone-free-pass":
         "新宿出发 2 日券 ¥7,100，一天绕完箱根一圈就划算。浪漫特快另计，以及电子票和纸质票怎么选。",
+      "/zh-cn/guides/attractions/hakone-ryokan-private-onsen":
+        "箱根私汤温泉旅馆 15 家，按强罗、箱根汤本、仙石原、芦之湖比较。9 家所有客房带露天浴池，2 人含晚餐和早餐 ¥45,780～¥137,500，也整理了包场温泉。",
       "/zh-cn/guides/attractions/kansai-area-pass":
         "1 日 ¥2,700 起，含关西机场 HARUKA，不含新干线。与关西广域铁路周游券、ICOCA 比较，以及哪些行程划算。",
       "/zh-cn/guides/attractions/amanohashidate-ine-day-trip":
@@ -878,6 +884,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         desc: "도쿄에서 다녀오는 하코네, 교토 아라시야마의 토롯코 열차, 간사이를 JR로 다니는 패스 — 티켓 가격과 예매 시기.",
         routes: [
           "/ko/guides/attractions/hakone-free-pass",
+          "/ko/guides/attractions/hakone-ryokan-private-onsen",
           "/ko/guides/attractions/sagano-romantic-train-tickets",
           "/ko/guides/attractions/kansai-area-pass",
           "/ko/guides/attractions/amanohashidate-ine-day-trip",
@@ -1067,6 +1074,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "성인 1일 패스포트 현장 ¥3,900~¥6,900(날짜별), 온라인 e-Passport는 ¥100 저렴하고 입장 예약 포함. 우선 입장 PUROPASS ¥1,500, 신주쿠에서 게이오선 약 30분.",
       "/ko/guides/attractions/hakone-free-pass":
         "신주쿠 출발 2일권 ¥7,100, 하코네를 하루에 일주해도 이득입니다. 로망스카 별도, 디지털과 종이 티켓 비교.",
+      "/ko/guides/attractions/hakone-ryokan-private-onsen":
+        "하코네 개인 온천 료칸 15곳을 고라·하코네유모토·센고쿠하라·아시노코 호수별로 비교했습니다. 9곳은 모든 객실에 노천탕이 있고, 2인 석식·조식 포함 ¥45,780~¥137,500이며 전세탕도 정리했습니다.",
       "/ko/guides/attractions/kansai-area-pass":
         "1일권 ¥2,700부터, 간사이 공항 하루카 포함, 신칸센 제외. 간사이 와이드 패스와 ICOCA 비교, 이득인 일정 정리.",
       "/ko/guides/attractions/amanohashidate-ine-day-trip":
@@ -1204,6 +1213,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         desc: "ฮาโกเน่จากโตเกียว รถไฟโทรกโกะที่อาราชิยามะ เกียวโต และพาส JR สำหรับเที่ยวคันไซ — ราคาตั๋ว และควรจองเมื่อไร",
         routes: [
           "/th/guides/attractions/hakone-free-pass",
+          "/th/guides/attractions/hakone-ryokan-private-onsen",
           "/th/guides/attractions/sagano-romantic-train-tickets",
           "/th/guides/attractions/kansai-area-pass",
           "/th/guides/attractions/amanohashidate-ine-day-trip",
@@ -1391,6 +1401,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Day Passport ผู้ใหญ่ที่หน้างาน ¥3,900–¥6,900 ตามวัน e-Passport ออนไลน์ถูกกว่า ¥100 และรวมการจองเวลาเข้าชม PUROPASS เข้าก่อน ¥1,500 จากชินจูกุสาย Keio ประมาณ 30 นาที",
       "/th/guides/attractions/hakone-free-pass":
         "2 วันจากชินจูกุ ¥7,100 เที่ยวฮาโกเน่ครบวงในวันเดียวก็คุ้ม Romancecar จ่ายแยก และเทียบตั๋วดิจิทัลกับกระดาษ",
+      "/th/guides/attractions/hakone-ryokan-private-onsen":
+        "เรียวกังฮาโกเน่ ออนเซ็นส่วนตัว 15 แห่ง เทียบตามโกระ ฮาโกเน่ยูโมโตะ เซ็นโกกุฮาระ และทะเลสาบอาชิ 9 แห่งมีบ่อแช่กลางแจ้งทุกห้อง 2 คนพร้อมอาหารเย็นและอาหารเช้า ¥45,780–¥137,500 พร้อมบ่อส่วนตัวแบบจอง",
       "/th/guides/attractions/kansai-area-pass":
         "เริ่มต้น ¥2,700 ต่อวัน รวม HARUKA จากสนามบินคันไซ ไม่รวมชินคันเซ็น เทียบกับ Kansai Wide Area Pass และ ICOCA และแผนเที่ยวที่คุ้ม",
       "/th/guides/attractions/amanohashidate-ine-day-trip":
