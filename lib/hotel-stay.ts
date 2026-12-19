@@ -67,7 +67,7 @@ export const HOTEL_AREAS = {
     station: { en: "Shinjuku Station", ko: "신주쿠역", "zh-tw": "新宿站", "zh-cn": "新宿站", th: "สถานีชินจูกุ" },
     feature: {
       en: "Yamanote Line hub; the Odakyu Romancecar to Hakone and the highway buses to Kawaguchiko leave from here.",
-      ko: "야마노테선 거점역. 하코네행 오다큐 로망스카와 가와구치코행 고속버스가 여기서 출발합니다.",
+      ko: "야마노테선의 주요 역. 하코네행 오다큐 로망스카와 가와구치코행 고속버스가 여기서 출발합니다.",
       "zh-tw": "山手線大站，往箱根的小田急浪漫特快與往河口湖的高速巴士都從這裡出發。",
       "zh-cn": "山手线大站，去箱根的小田急浪漫特快和去河口湖的高速巴士都从这里出发。",
       th: "สถานีหลักของสาย Yamanote รถไฟ Odakyu Romancecar ไปฮาโกเน่และรถบัสทางด่วนไปคาวากุจิโกะออกจากที่นี่",

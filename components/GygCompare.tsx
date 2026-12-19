@@ -49,8 +49,8 @@ const LISTING_COPY: Partial<Record<Locale, Record<string, ListingCopy>>> = {
     "https://www.getyourguide.com/tokyo-disney-resort-l104703/entry-tickets-tc123/": { title: "도쿄 디즈니 리조트", what: "도쿄 디즈니랜드와 디즈니씨 입장권을 한 페이지에서, 모두 방문 날짜와 파크 지정" },
     "https://www.getyourguide.com/tokyo-disneysea-l4082/entry-tickets-tc123/": { title: "도쿄 디즈니씨", what: "디즈니랜드와 분리된 디즈니씨 입장권 전용 페이지" },
     "https://www.getyourguide.com/universal-studios-japan-l80971/entry-tickets-tc123/": { title: "유니버설 스튜디오 재팬", what: "GetYourGuide의 USJ 스튜디오 패스 입장권. 같은 페이지에 교통 포함 상품도 있습니다" },
-    "https://www.getyourguide.com/tokyo-l193/day-trips-tc360/mount-fuji-tl7924/": { title: "도쿄 출발 후지산 당일 투어", what: "GetYourGuide의 도쿄 출발 후지산 당일 투어를 한 목록에, 버스투어와 프라이빗 투어 모두" },
-    "https://www.getyourguide.com/mount-fuji-l7924/bus-minivan-tours-tc4/": { title: "후지산 버스와 미니밴 투어", what: "후지산 주변을 도는 합승 버스와 미니밴 투어를 한 페이지에 모았습니다" },
+    "https://www.getyourguide.com/tokyo-l193/day-trips-tc360/mount-fuji-tl7924/": { title: "도쿄 출발 후지산 당일 투어", what: "GetYourGuide의 도쿄 출발 후지산 당일 투어를 한눈에 비교할 수 있습니다. 버스 투어와 프라이빗 투어가 모두 포함되어 있습니다." },
+    "https://www.getyourguide.com/mount-fuji-l7924/bus-minivan-tours-tc4/": { title: "후지산 버스·미니밴 투어", what: "후지산 주변을 도는 합승 버스와 미니밴 투어를 한 페이지에 모았습니다" },
     "https://www.getyourguide.com/osaka-l1204/osaka-universal-studios-japan-express-pass-only-t883811/": { title: "USJ 익스프레스 패스", what: "GetYourGuide가 단독으로 파는 익스프레스 패스 — 입장은 스튜디오 패스가 따로 필요합니다" },
   },
   th: {
