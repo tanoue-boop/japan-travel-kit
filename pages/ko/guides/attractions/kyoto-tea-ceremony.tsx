@@ -466,7 +466,10 @@ export default function KyotoTeaCeremonyKoPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>교토 또는 우지</span>
           <h2 className={styles.sectionTitle}>교토와 우지, 어느 말차 체험이 좋을까요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            사찰 사이를 걷다가 마치야에서 다도를 하려면 교토, 차를 보려면 우지입니다. 우지는 교토역에서 JR 나라선 쾌속으로 약 16분이며, 그곳의 가게는 차를 재배하고 블렌딩하는 회사들입니다.
+            사찰 사이를 걷다가 마치야에서 다도를 하려면 교토, 차를 보려면 우지입니다. 우지는 교토역에서 JR 나라선 쾌속으로 약 16분이며, 그곳의 가게는 차를 재배하고 블렌딩하는 회사들입니다. 우지행 JR
+            나라선은{" "}
+            <Link href="/ko/guides/attractions/kansai-area-pass">JR 간사이 패스</Link> 이용 구역 안이라, 같은 날 나라까지
+            JR로 간다면 패스로 함께 다닐 수 있습니다.
           </p>
           <SimpleTable
             head={["", "교토 시내(히가시야마, 기온, 북서쪽)", "우지"]}

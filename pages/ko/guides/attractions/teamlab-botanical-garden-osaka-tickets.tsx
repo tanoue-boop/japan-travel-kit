@@ -501,7 +501,9 @@ export default function KoTeamlabBotanicalGardenOsakaPage({ updated }: { updated
           <span className={styles.sectionLabel}>가는 방법</span>
           <h2 className={styles.sectionTitle}>팀랩 보태니컬 가든 오사카는 어떻게 가나요?</h2>
           <p className={styles.bodyText}>
-            미도스지선 나가이역(M26)에서 내려 3번 출구에서 걸어서 약 10분이며, 오사카 메트로가 공개한 도보 시간입니다. teamLab은 JR 한와선 나가이역에서 도보 12분도 안내합니다({CHECKED_ISO} 확인). 전시는 시내 남쪽 끝 히가시스미요시구 나가이코엔 1-23, 나가이 공원 안의 나가이 식물원에 있습니다.
+            미도스지선 나가이역(M26)에서 내려 3번 출구에서 걸어서 약 10분이며, 오사카 메트로가 공개한 도보 시간입니다. teamLab은 JR 한와선 나가이역에서 도보 12분도 안내합니다({CHECKED_ISO} 확인). JR 한와선은{" "}
+            <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>JR 간사이 패스</Link> 이용 구역에
+            들어가므로, 간사이 공항에서 하루카로 덴노지에 온 날 패스 유효 기간 안에 들를 수 있습니다. 전시는 시내 남쪽 끝 히가시스미요시구 나가이코엔 1-23, 나가이 공원 안의 나가이 식물원에 있습니다.
           </p>
           <p className={styles.bodyText}>
             미도스지선을 이용하면 저녁에도 편하게 이동할 수 있습니다. 난바, 신사이바시, 우메다가 모두 이 노선에 있어서, 오가는 길 모두 갈아타지 않고 열차 한 번으로 이동할 수 있습니다.{" "}

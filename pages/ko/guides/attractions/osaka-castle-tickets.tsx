@@ -529,7 +529,9 @@ export default function KoOsakaCastleTicketsPage({ updated }: { updated: PageUpd
               </Link>
               를 보세요. 도쿄에서 신칸센으로 온다면{" "}
               <Link href="/ko/guides/transport/tokyo-to-osaka-shinkansen">도쿄 오사카 신칸센</Link> 가이드에 신오사카까지의
-              요금과 소요 시간이 있습니다. 간사이 공항에 도착해 난바가 아니라 교토, 신오사카, 덴노지로 간다면{" "}
+              요금과 소요 시간이 있습니다. 오사카조코엔역(오사카 순환선)과 간사이 공항의 하루카를 같은 날 탄다면{" "}
+              <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>JR 간사이 패스</Link>(1일 ¥2,700)로
+              둘 다 탈 수 있습니다. 간사이 공항에 도착해 난바가 아니라 교토, 신오사카, 덴노지로 간다면{" "}
               <KlookLink href={HARUKA_URL} target="_blank" rel={KLOOK_REL}>
                 클룩에서 JR 하루카 티켓 보기 →
               </KlookLink>

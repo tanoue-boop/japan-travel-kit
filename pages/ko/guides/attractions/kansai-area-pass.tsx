@@ -57,7 +57,31 @@ const ROUTE = "/ko/guides/attractions/kansai-area-pass";
 const TITLE = "JR 간사이 패스 2026: 1~4일 가격·지도·살 만할까";
 const H1 = TITLE;
 const DESC =
-  "JR 간사이 패스 2026: 1일 ¥2,700~4일 ¥6,700. 간사이공항→교토 하루카 포함, 신칸센 불가. 이용 구역 지도와 본전 일정.";
+  "JR 간사이 패스 가격은 1일 ¥2,700~4일 ¥6,700(어린이 반값). 하루카 포함·신칸센 불가, 간사이공항–교토 왕복 본전 계산과 간사이 패스 구매·QR 사용법.";
+
+// 2026-12-19 (task-jtk-20261219-R01, ko only — the English page is frozen until 21 Dec): answer-first
+// opening with the KIX–Kyoto HARUKA round-trip maths, question H2s for price / HARUKA·Shinkansen /
+// vs WIDE / where to buy, the WIDE section cut to one Area vs WIDE vs Mini table with a "간사이 와이드
+// 패스" anchor to the dedicated ko page (same split as the English W21), an Osaka round-trip table
+// (Kyoto / Nara / Kobe / KIX) and FAQ reset to five. Prices re-read on the Korean JR West pages and
+// the Keihanshin fare PDF on 19 Dec 2026. Title unchanged (one past change; this keeps the last one).
+const R19_ISO = "2026-12-19";
+const R19_CHECKED = dateLabel(R19_ISO, LOCALE);
+const KR_OFFICIAL_URL = "https://www.westjr.co.jp/global/kr/ticket/westqr/kansaiarea/";
+const KR_HARUKA_URL = "https://www.westjr.co.jp/global/kr/ticket/westqr/haruka/";
+const KR_WIDE_URL = "https://www.westjr.co.jp/global/kr/ticket/pass/kansai_wide/";
+const KR_MINI_URL = "https://www.westjr.co.jp/travel-information/kr/tickets-passes/jrwest-rail-pass/kansaimini/";
+const WIDE_KO_ROUTE = "/ko/guides/transport/kansai-wide-area-pass";
+
+// R19: round trips from Osaka priced against the passes (JR West specific fares, HARUKA One-way).
+const osakaRoundRows = [
+  { route: "오사카 ↔ 교토(JR 교토선 신쾌속)", single: "¥580", round: "¥1,160", verdict: "✗ 왕복만으로는 1일권(¥2,700)보다 ¥1,540 쌈" },
+  { route: "오사카(덴노지) ↔ 나라(JR 야마토지선)", single: "¥510", round: "¥1,020", verdict: "✗ 왕복만으로는 1일권보다 ¥1,680 쌈" },
+  { route: "오사카 ↔ 고베 산노미야(JR 고베선)", single: "¥420", round: "¥840", verdict: "✗ 왕복만으로는 1일권보다 ¥1,860 쌈" },
+  { route: "오사카 ↔ 히메지(JR 고베선 신쾌속)", single: "¥1,460", round: "¥2,920", verdict: "✓ 1일권이 ¥220 이득" },
+  { route: "오사카 ↔ 간사이 공항(하루카 편도 티켓)", single: "¥1,900", round: "¥3,800(도착일·출국일)", verdict: "도착·출국일이 2일 연속이면 2일권 ¥4,700으로 ¥900 손해. 4일권이면 남은 ¥2,900을 교토·나라 왕복으로 채움" },
+  { route: "간사이 공항 ↔ 교토(하루카 편도 티켓)", single: "¥2,700", round: "¥5,400", verdict: "✓ 같은 날 왕복이면 1일권이 ¥2,700 이득, 다음 날 출국이면 2일권이 ¥700 이득" },
+];
 
 // 2026-12-14 (task-jtk-20261214-R01): aligned with the English R01 rewrite — "paper pass ended,
 // WEST QR on sale" opening, "Is it discontinued?" and "Which Kansai pass in 2026?" H2s with the
@@ -72,8 +96,6 @@ const R04_CHECKED = dateLabel("2026-11-13", LOCALE);
 const PREV_CHECKED = dateLabel("2026-11-03", LOCALE);
 const OFFICIAL_URL = "https://www.westjr.co.jp/global/en/ticket/westqr/kansaiarea/";
 const HARUKA_OFFICIAL_URL = "https://www.westjr.co.jp/global/en/ticket/westqr/haruka/";
-const WIDE_OFFICIAL_URL = "https://www.westjr.co.jp/global/en/ticket/pass/kansai_wide/";
-const ICOCA_OFFICIAL_URL = "https://www.westjr.co.jp/global/en/howto/icoca/";
 const FARE_PDF_URL = "https://www.westjr.co.jp/press/article/items/240515_00_press_keihanshin_unchin.pdf";
 const HIMEJI_FARE_URL = "https://www.westjr.co.jp/press/article/items/260225_00_press_JRWESTQR2daypass_1.pdf";
 const KOP_NOTICE_URL = "https://www.hanshin.co.jp/press/docs/20241223-toshikotsu-wanpasssyuryo2.pdf";
@@ -129,34 +151,34 @@ const QR_4_DAY = "¥6,700";
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const noteStyle = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
 
+// R19: the only WIDE content left on this page — Area vs WIDE vs Mini in one table (detail on the ko WIDE page).
 const vsWideRows = [
   {
-    option: "결론",
-    area: "JR로 교토, 오사카, 나라, 고베, 히메지, 간사이 공항 → 간사이 패스",
-    shinkansen: "오카야마까지 신칸센, 또는 기노사키 온천, 아마노하시다테, 시라하마 → 와이드 패스",
-    price: "한 도시 안에서 지하철로 이동 → ICOCA",
-    who: "",
+    option: "JR 간사이 패스(WEST QR)",
+    price: "1일 ¥2,700 · 2일 ¥4,700 · 3일 ¥5,500 · 4일 ¥6,700",
+    days: "연속 1~4일",
+    area: "간사이 공항, 오사카, 교토, 나라, 고베, 히메지, 와카야마",
+    haruka: "✓ 자유석 무제한, 지정석 2회",
+    shinkansen: "✗",
+    who: "간사이 공항으로 오가며 교토·나라·고베를 JR로 도는 1~4일",
   },
   {
-    option: "JR 서일본 간사이 패스(WEST QR)",
-    area: "교토, 오사카, 나라, 고베, 히메지, 와카야마, 오쓰, 쓰루가, 이가우에노 일대의 JR 서일본 일반 열차. 하루카 자유석 무제한, 지정석 2회",
-    shinkansen: "✗ 신칸센 불가. 하루카 외 특급 불가",
-    price: "¥2,700(1일), ¥4,700(2일), ¥5,500(3일), ¥6,700(4일), 성인",
-    who: "간사이 공항에서 시작하거나 끝나는 1~4일 간사이 여행",
+    option: "간사이 와이드 패스",
+    price: "¥12,000",
+    days: "연속 5일",
+    area: "간사이 패스 범위 + 오카야마, 기노사키 온천, 아마노하시다테, 시라하마 등",
+    haruka: "✓ 지정석",
+    shinkansen: "✓ 산요 신칸센 신오사카⇔오카야마만",
+    who: "히메지보다 먼 곳으로 당일치기를 하는 5일 일정",
   },
   {
-    option: "JR 서일본 간사이 와이드 패스",
-    area: "간사이 패스의 범위에 오카야마, 다카마쓰, 기노사키 온천, 아마노하시다테, 돗토리, 시라하마 추가. 하루카, 구로시오, 고노토리, 슈퍼 하쿠토 등 특급 열차의 지정석",
-    shinkansen: "✓ 산요 신칸센 지정석, 신오사카 ⇔ 오카야마만(도쿄행 도카이도 신칸센 불가)",
-    price: "연속 5일 ¥12,000, 성인(어린이 ¥6,000)",
-    who: "히메지보다 먼 곳으로 당일치기를 1회 이상 하는 5일 일정",
-  },
-  {
-    option: "ICOCA(JR 서일본 IC 카드)",
-    area: "일본 전국 교통 IC 카드 이용 구역에서 JR, 지하철, 사철, 버스를 탈 때마다 결제",
-    shinkansen: "패스가 아닌 충전식 교통카드: 탈 때마다 잔액에서 운임 차감",
-    price: "외국인 관광객용 디자인 ICOCA ¥2,000(보증금 ¥500 포함, 간사이공항역 JR 매표소)",
-    who: "한 도시 위주의 여행, 지하철·사철 이용일, 패스 이용 구간 밖의 운임 결제",
+    option: "JR 간사이 미니 패스",
+    price: "¥3,000",
+    days: "연속 3일",
+    area: "오사카, 교토, 고베, 나라 일대의 JR 쾌속·보통 열차",
+    haruka: "✗ 별도 특급권 필요(간사이 공항 쾌속은 가능)",
+    shinkansen: "✗",
+    who: "하루카 대신 간사이 공항 쾌속을 타는 3일",
   },
 ];
 
@@ -309,12 +331,6 @@ const compareRows = [
     pick: "철도 패스를 대신할 수 없습니다. 탈 때마다 결제하는 방식이라면 ICOCA 등 다른 교통 IC 카드도 같은 역할을 합니다",
   },
   {
-    option: "간사이 와이드 패스",
-    price: "연속 5일 ¥12,000, 성인(어린이 ¥6,000)",
-    covers: "간사이 패스 범위에 산요 신칸센 지정석(신오사카 ⇄ 오카야마), 다카마쓰, 기노사키 온천, 아마노하시다테, 돗토리, 시라하마 추가",
-    pick: "히메지보다 멀리 간다면. 간사이 밖으로 당일치기를 한다면 맞는 패스가 달라집니다",
-  },
-  {
     option: "오사카 주유패스(OSAKA AMAZING PASS)",
     price: `1일권 ¥3,500, 2일권 ¥5,000(${PREV_CHECKED} 확인)`,
     covers: "오사카 주유패스 지정 노선의 버스와 열차 무료 이용, 지정 관광지 입장. 지역 철도 패스가 아니라 시내 교통·관광 패스",
@@ -363,24 +379,24 @@ const worthRows = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "JR 간사이 패스는 판매가 끝났나요?",
-    a: `종이형만 끝났습니다. JR 서일본은 2026년 9월 30일에 종이형 간사이 패스 판매를 마쳤고, 같은 1~4일 패스를 지금은 스마트폰 QR 코드로 쓰는 WEST QR 간사이 패스로 판매합니다. 성인 1일 ${QR_1_DAY}, 2일 ¥4,700, 3일 ¥5,500, 4일 ${QR_4_DAY}이며 해외 여행사에서 바우처로 삽니다. 9월 30일 전에 산 종이형 패스는 계속 쓸 수 있습니다. westjr.co.jp에서 ${R01_CHECKED}에 확인했습니다.`,
+    q: "JR 간사이 패스 가격은 얼마인가요?",
+    a: `성인 기준 연속 1일 ${QR_1_DAY}, 2일 ¥4,700, 3일 ¥5,500, 4일 ${QR_4_DAY}이며, 6~11세 어린이는 절반(¥1,350 / ¥2,350 / ¥2,750 / ¥3,350)입니다. 현재 판매 중인 JR 서일본 WEST QR 간사이 패스의 가격이며, 종이형 간사이 패스(¥2,800~¥7,000)는 2026년 9월 30일에 판매가 끝났습니다. JR 서일본 한국어 공식 페이지에서 ${R19_CHECKED}에 확인했습니다.`,
   },
   {
-    q: "JR 간사이 패스는 얼마인가요?",
-    a: `성인 기준 요금은 연속 1일 ${QR_1_DAY}, 2일 ¥4,700, 3일 ¥5,500, 4일 ${QR_4_DAY}이며, 6~11세 어린이는 절반(¥1,350 / ¥2,350 / ¥2,750 / ¥3,350)입니다. 현재 판매 중인 JR 서일본 WEST QR 간사이 패스의 가격입니다. 기존 종이형 간사이 패스(¥2,800 / ¥4,800 / ¥5,800 / ¥7,000)는 2026년 9월 30일에 판매가 끝났습니다. westjr.co.jp에서 ${CHECKED}에 확인했습니다.`,
+    q: "하루카로 간사이 공항–교토를 왕복하면 1일권으로 본전을 뽑나요?",
+    a: `네. 하루카 편도 티켓(간사이 공항–교토)이 ¥2,700으로 1일권과 같은 가격이므로, 같은 날 왕복(¥5,400)이면 1일권이 ¥2,700 이득이고 편도만 타도 손해가 없습니다. 도착 다음 날 출국한다면 2일권 ¥4,700이 편도 두 장(¥5,400)보다 ¥700 저렴합니다. 오사카–교토(¥580) 왕복만 하는 날은 1일권보다 개별 승차권이 ¥1,540 저렴합니다. ${R19_CHECKED} 확인.`,
   },
   {
-    q: "2026년에는 어떤 간사이 패스를 사야 하나요?",
-    a: `간사이 공항과 교토·오사카·나라 사이를 JR로 다닌다면 JR 간사이 패스(1~4일 ${QR_1_DAY}~${QR_4_DAY}, 하루카 포함)입니다. 오카야마, 기노사키 온천, 아마노하시다테에 간다면 5일 간사이 와이드 패스(¥12,000)입니다. 사철과 오사카 메트로라면 2023 회계연도 이후 간사이 스루 패스를 대신하는 KANSAI RAILWAY PASS LITE(2일 ¥5,200, 3일 ¥6,500, 온라인 전용, JR 불가)입니다. KANSAI ONE PASS는 패스가 아닌 충전식 IC 카드이며 2027년 3월까지 판매가 끝납니다. ${R01_CHECKED} 확인.`,
+    q: "간사이 패스로 하루카·신칸센을 탈 수 있나요?",
+    a: `하루카는 됩니다. 간사이 공항, 덴노지, 신오사카, 교토 사이의 하루카 자유석은 무제한, 일반실 지정석은 2회이며 지정석은 WEST QR 이용 사이트에서 승차 30일 전부터 예약합니다. 신칸센은 추가 요금을 내도 탈 수 없고, 하루카 외 특급, 지하철, 긴테쓰·한큐·게이한·난카이도 이용할 수 없습니다. ${R19_CHECKED} 확인.`,
   },
   {
-    q: "간사이 패스로 하루카와 나라에 갈 수 있나요?",
-    a: `네. 간사이 공항, 덴노지, 신오사카, 교토 사이의 하루카 자유석을 무제한으로 타고, 일반차 지정석을 2회 이용할 수 있습니다(WEST-QR 사이트에서 승차 30일 전부터 예약). 나라는 교토에서 JR 나라선, 덴노지에서 야마토지선으로 JR 나라역까지 갑니다. 긴테쓰나라역으로 가는 긴테쓰, 신칸센, 지하철은 이용할 수 없습니다. ${R01_CHECKED} 확인.`,
+    q: "간사이 패스와 와이드 패스, 미니 패스는 무엇이 다른가요?",
+    a: `간사이 패스는 1~4일 ${QR_1_DAY}~${QR_4_DAY}로 하루카가 포함되고 신칸센은 불가입니다. 간사이 와이드 패스는 연속 5일 ¥12,000으로 신오사카–오카야마 산요 신칸센과 기노사키 온천·아마노하시다테 방면 특급까지 포함합니다. 간사이 미니 패스는 연속 3일 ¥3,000으로 쾌속·보통 열차만 탈 수 있고 하루카는 별도 특급권이 필요합니다. ${R19_CHECKED} 확인.`,
   },
   {
-    q: "교토와 오사카 여행에 간사이 패스를 사는 게 이득인가요?",
-    a: `간사이 공항에 도착해 도시 사이를 JR로 이동한다면 이득이고, 오사카–교토 왕복 일정만 있다면 이득이 없습니다. JR 서일본 운임으로 간사이 공항–교토 하루카 편도(¥2,700)와 교토–나라 왕복(¥1,440)을 더하면 ¥4,140이고 1일권은 ¥2,700입니다. 간사이 공항 → 교토 → 나라 → 오사카 → 간사이 공항 3일 일정의 개별 승차권 합계는 ¥6,620, 패스 3일권은 ¥5,500입니다. 오사카–교토 왕복은 ¥1,160(편도 ¥580)이므로 그것만으로는 ¥2,700인 1일권을 살 이유가 없습니다. 오사카 메트로, 교토 지하철, 시내버스, 긴테쓰, 한큐, 게이한, 난카이 노선에는 쓸 수 없습니다. 운임은 westjr.co.jp에서 ${CHECKED}에 확인했습니다.`,
+    q: "간사이 패스는 어디서 사나요?",
+    a: `해외 여행사에서 WEST QR 바우처를 사고, 바우처에 적힌 WEST QR 이용 사이트에 등록한 뒤 이용 첫날 04:00 이후 '사용 시작'을 누르면 개찰구용 QR 코드가 나옵니다. 종이 티켓으로 바꿀 필요가 없고, 일본 국내 여행사, JR-WEST ONLINE TRAIN RESERVATION, 역에서는 살 수 없습니다. 외국 여권과 단기체재 자격이 필요하며 일본 국적자는 이용할 수 없습니다. ${R19_CHECKED} 확인.`,
   },
 ];
 
@@ -497,7 +513,6 @@ function Table({ head, rows, lead }: { head: string[]; rows: ReactNode[][]; lead
 
 export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated }) {
   const updatedLabel = monthLabel(updated.iso, LOCALE);
-  const [vsLead, ...vsRest] = vsWideRows;
   const [cmpLead, ...cmpRest] = compareRows;
 
   return (
@@ -536,8 +551,8 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
           <p className={styles.eyebrow}>{updatedLabel} 업데이트</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            1~4일권 가격, 이용 구역 지도, 간사이 공항 하루카 이용 범위, 그리고 간사이 스루 패스, 간사이 와이드 패스,
-            KANSAI ONE PASS 중 어느 쪽이 나은지를 정리합니다.
+            JR 간사이 패스 1~4일권 가격, 하루카·신칸센 이용 범위, 간사이 공항–교토 왕복 본전 계산, 간사이 패스 구매와 QR
+            사용법을 정리합니다.
           </p>
           <div className={styles.heroBadges}>
             {[`${updatedLabel} 업데이트`, "JR 서일본 공식 요금", "일정별 본전 계산"].map((t) => (
@@ -554,13 +569,12 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            판매가 끝난 것은 <strong>종이형 JR 간사이 패스(2026년 9월 30일 판매 종료)</strong>뿐이며, 지금 사는 것은
-            스마트폰 QR 코드로 쓰는 JR 서일본 <strong>WEST QR 간사이 패스</strong>입니다. 성인 기준{" "}
-            <strong>1일 {QR_1_DAY}, 2일 ¥4,700, 3일 ¥5,500, 4일 {QR_4_DAY}</strong>이고 6~11세 어린이는
-            절반입니다(westjr.co.jp, {R01_CHECKED} 확인). <strong>간사이 공항의 하루카</strong>(자유석 무제한, 지정석
-            2회)와 교토, 오사카, 나라, 고베의 JR 열차를 탈 수 있지만, <strong>신칸센</strong>, 지하철, 긴테쓰, 한큐,
-            게이한, 난카이 노선은 탈 수 없습니다. 사철용 간사이 스루 패스는 2023 회계연도 판매분으로 끝났고, 뒤를 이은
-            KANSAI RAILWAY PASS LITE(2일 ¥5,200, 3일 ¥6,500)에는 JR과 하루카가 포함되지 않습니다.
+            <strong>JR 간사이 패스</strong>는 성인 <strong>1일 {QR_1_DAY}, 2일 ¥4,700, 3일 ¥5,500, 4일 {QR_4_DAY}</strong>
+            (6~11세 어린이 반값)입니다(JR 서일본 한국어 공식 페이지, {R19_CHECKED} 확인). 하루카 편도 티켓으로 간사이
+            공항–교토가 ¥2,700이므로 <strong>같은 날 왕복(¥5,400)이면 1일권이 ¥2,700 이득</strong>이고, 도착 다음 날 출국하는
+            일정이면 2일권 ¥4,700이 편도 두 장보다 ¥700 저렴합니다. 하루카(자유석 무제한, 지정석 2회)와 교토, 오사카, 나라,
+            고베의 JR 열차는 탈 수 있지만 <strong>신칸센</strong>, 지하철, 긴테쓰, 한큐, 게이한, 난카이는 탈 수 없고, 지금은
+            종이형(2026년 9월 30일 판매 종료) 대신 스마트폰 QR 코드로 쓰는 WEST QR 간사이 패스로 판매됩니다.
           </p>
         </section>
 
@@ -655,13 +669,13 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
                   <tr>
                     <td className={styles.tdProvider}>결론</td>
                     <td colSpan={5} className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>
-                      간사이 공항 + 교토·오사카·나라의 JR만 → 간사이 패스. 오카야마·기노사키 → 와이드 패스. 사철 → KANSAI
+                      간사이 공항 + 교토·오사카·나라의 JR만 → 간사이 패스. 하루카 없이 쾌속만 → 미니 패스. 사철 → KANSAI
                       RAILWAY PASS LITE. KANSAI ONE PASS는 패스가 아닙니다
                     </td>
                   </tr>
                   {[
                     ["JR 간사이 패스(WEST QR)", "간사이 공항, 오사카, 교토, 나라, 고베, 히메지, 와카야마 일대의 JR 서일본 일반 열차", "연속 1·2·3·4일", `${QR_1_DAY} · ¥4,700 · ¥5,500 · ${QR_4_DAY}`, "✓ 자유석 무제한, 지정석 2회", "간사이 공항으로 오가는 간사이 JR 여행"],
-                    ["간사이 와이드 패스(JR 서일본)", "더 넓은 JR 구역 + 산요 신칸센 신오사카⇔오카야마, 특급", "연속 5일", "¥12,000", "✓ 지정석", "오카야마, 기노사키 온천, 아마노하시다테, 시라하마에 갈 때만"],
+                    ["JR 간사이 미니 패스", "오사카, 교토, 고베, 나라 일대의 JR 쾌속·보통 열차", "연속 3일", "¥3,000", "✗ 별도 특급권 필요", "간사이 공항 쾌속으로 공항을 오가는 3일"],
                     ["KANSAI RAILWAY PASS LITE(간사이 스루 패스 후속)", "오사카 메트로와 사철(한큐, 한신, 게이한, 긴테쓰, 난카이). JR 불가", "연속 2·3일", "¥5,200 · ¥6,500(2027년 3월 31일까지, 온라인 전용)", "✗ JR 불가", "긴테쓰로 나라, 한큐로 아라시야마, 난카이로 난바"],
                     ["KANSAI ONE PASS", "패스가 아닌 충전식 IC 카드(운임을 그때그때 결제)", "—", "탈 때마다 결제. 2027년 3월까지 판매 종료", "하루카 승차권 아님", "구매 불필요 — ICOCA로 충분"],
                   ].map((r) => (
@@ -681,10 +695,10 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText} style={noteStyle}>
             최종 확인: {R01_ISO} — 공식 출처:{" "}
             <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 서일본, WEST QR 간사이 패스</a>,{" "}
-            <a href={WIDE_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 서일본, 간사이 와이드 패스</a>,{" "}
+            <a href={KR_MINI_URL} target="_blank" rel="noopener noreferrer">JR 서일본, JR간사이 미니 패스</a>,{" "}
             <a href={KRP_LITE_URL} target="_blank" rel="noopener noreferrer">스룻토 간사이, KANSAI RAILWAY PASS LITE</a>,{" "}
             <a href={KOP_NOTICE_URL} target="_blank" rel="noopener noreferrer">KANSAI ONE PASS 판매 종료 공지(2024년 12월 23일)</a>.
-            JR 패스의 어린이(6~11세) 요금은 절반입니다.
+            JR 패스의 어린이(6~11세) 요금은 절반입니다. 미니 패스는 {R19_CHECKED}에 확인했습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={KANSAI_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -694,21 +708,6 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
               하루카 편도 티켓 보기 →
             </KlookLink>
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem" }}>
-            다음은 하루카 노선의 숙소와 QR 코드용 데이터입니다. 오사카역(교토·고베·히메지행 JR 신쾌속) 또는 교토역(하루카
-            종착역, JR 나라선) 주변 호텔, 그리고 도착하자마자 &apos;Use ticket&apos;을 누를 수 있는 eSIM입니다.
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
-            <KlookLink href={klookFor(osakaStayAreas[0].url, LOCALE)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              오사카역 주변 호텔 →
-            </KlookLink>
-            <KlookLink href={klookFor(kyotoStayAreas[0].url, LOCALE)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              교토역 주변 호텔 →
-            </KlookLink>
-            <KlookLink href={klookFor(klookEsim.url, LOCALE)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              클룩 일본 eSIM →
-            </KlookLink>
-          </div>
         </section>
 
         {/* R18: the 6.5% tour and hotel and the 20% eSIM, directly under the main pass CTA. */}
@@ -716,7 +715,7 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>가격</span>
-          <h2 className={styles.sectionTitle}>JR 간사이 패스는 얼마인가요?</h2>
+          <h2 className={styles.sectionTitle}>JR 간사이 패스 가격은 얼마인가요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             성인 기준 연속 1일 {QR_1_DAY}, 2일 ¥4,700, 3일 ¥5,500, 4일 {QR_4_DAY}이고, 6~11세 어린이는 정확히
             절반입니다. JR 서일본은 WEST QR 패스의 가격표를 하나만 공개하며, 판매처별 공식 가격은 따로 정하지 않습니다.
@@ -730,15 +729,18 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             rows={priceRows.map((r) => [r.days, r.qrAdult, r.qrChild, r.perDay, r.oldAdult])}
           />
           <p className={styles.bodyText} style={noteStyle}>
-            최종 확인: {CHECKED_ISO} — 공식 출처:{" "}
-            <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 서일본, WEST QR 간사이 패스</a>. 기존
+            최종 확인: {R19_ISO} — 공식 출처:{" "}
+            <a href={KR_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 서일본, WEST QR간사이 패스(한국어)</a>. 기존
             패스 가격 항목(JR 서일본: &quot;2026년 9월 30일 판매 종료&quot;)은 기존 가격과 구별할 수 있도록 함께 적었습니다.
             1일 평균 요금은 성인 패스 가격을 이용 일수로 나눈 금액입니다. 패스는 일본 시간으로 시작일 04:00부터 마지막 날 24:00까지,
             연속된 기간 동안 이용할 수 있습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem", marginBottom: "1.5rem" }}>
             <KlookLink href={KANSAI_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              클룩에서 간사이 패스 보기 →
+              클룩에서 JR 간사이 패스 보기 →
+            </KlookLink>
+            <KlookLink href={HARUKA_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              하루카 편도 티켓 보기 →
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ fontSize: "0.88rem" }}>
@@ -792,6 +794,31 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             오사카역–나라 구간은 특정 운임 목록에 없어 나라행 운임은 덴노지 출발 기준으로 적었습니다. 운임은 성인 일반 승차권
             기준이며 어린이는 절반입니다.
           </p>
+          {/* R19 (19 Dec 2026): round trips from Osaka vs the 1-day pass. */}
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
+            오사카에서 교토·나라·고베·간사이 공항을 왕복하면 며칠권이 이득인가요?
+          </h3>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            오사카에서 교토(¥580), 나라(¥510), 고베(¥420)를 왕복하는 것만으로는 1일권 {QR_1_DAY}을 넘지 않습니다. 1일권은
+            히메지 왕복(¥2,920)이나 하루카로 간사이 공항–교토를 오가는 날, 또는 공항 이동과 도시 간 왕복이 겹치는 날에
+            이득입니다(예: 간사이 공항 → 오사카 ¥1,900 + 오사카–교토 왕복 ¥1,160 = ¥3,060으로 1일권보다 ¥360 비쌈).
+          </p>
+          <Table
+            head={["구간", "성인 편도", "왕복", "1일권(¥2,700)과 비교"]}
+            lead={{
+              label: "결론",
+              text: "오사카 기점 교토·나라·고베 왕복 하나로는 개별 승차권이 쌉니다. 히메지까지 가거나 하루카 공항 구간이 들어가는 날에 패스를 쓰세요",
+            }}
+            rows={osakaRoundRows.map((r) => [r.route, r.single, r.round, r.verdict])}
+          />
+          <p className={styles.bodyText} style={noteStyle}>
+            최종 확인: {R19_ISO} — 공식 출처:{" "}
+            <a href={FARE_PDF_URL} target="_blank" rel="noopener noreferrer">JR 서일본, 게이한신 지역 특정 운임표(별지 4)</a>,{" "}
+            <a href={HIMEJI_FARE_URL} target="_blank" rel="noopener noreferrer">JR 서일본 보도자료(오사카–히메지 ¥1,460)</a>,{" "}
+            <a href={KR_HARUKA_URL} target="_blank" rel="noopener noreferrer">JR 서일본, WEST QR HARUKA 편도 티켓(한국어)</a>,{" "}
+            <a href={KR_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">WEST QR간사이 패스(한국어)</a>. 같은 날
+            오사카 → 교토 → 나라 → 덴노지(¥580 + ¥720 + ¥510 = ¥1,810)처럼 돌아도 1일권보다 ¥890 저렴합니다.
+          </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={KANSAI_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               클룩에서 간사이 패스 보기 →
@@ -842,32 +869,50 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
         </section>
 
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>간사이 패스, 와이드 패스, ICOCA</span>
-          <h2 className={styles.sectionTitle}>간사이 에어리어 패스 vs 간사이 WIDE 에어리어 패스: 어느 쪽을 사야 하나요?</h2>
+          <span className={styles.sectionLabel}>간사이 패스 vs 와이드 패스 vs 미니 패스</span>
+          <h2 className={styles.sectionTitle}>간사이 패스와 와이드 패스는 무엇이 다른가요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            교토, 오사카, 나라, 고베, 히메지 사이에서만 이동한다면 간사이 패스가 맞습니다. 4일권({QR_4_DAY})이
-            간사이 와이드 패스 5일권(¥12,000)보다 ¥5,300 저렴합니다. 와이드 패스는 오카야마까지 산요 신칸센을 타거나,
-            특급 열차 지정석으로 기노사키 온천, 아마노하시다테, 시라하마까지 가는 장거리 당일 일정이 있어야 패스 가격만큼 쓸 수
-            있습니다. ICOCA는 패스가 아니라 탈 때마다 운임을 내는 카드이므로, 한 도시 위주로 관광하는 일정에 맞습니다.
+            범위와 신칸센이 다릅니다. 간사이 패스(1~4일 {QR_1_DAY}~{QR_4_DAY})는 간사이 공항·오사카·교토·나라·고베·히메지의
+            JR과 하루카만 타고, 와이드 패스(연속 5일 ¥12,000)는 오카야마까지 산요 신칸센과 기노사키 온천·아마노하시다테
+            방면 특급까지 탑니다. 와이드 패스의 이용 구역과 본전 계산은{" "}
+            <Link href={WIDE_KO_ROUTE} style={linkStyle}>
+              간사이 와이드 패스
+            </Link>{" "}
+            가이드에 따로 정리했습니다.
           </p>
           <Table
-            head={["", "이용 구역", "신칸센", "가격(성인)", "추천 대상"]}
-            lead={{ label: vsLead.option, text: `${vsLead.area} / ${vsLead.shinkansen} / ${vsLead.price}` }}
-            rows={vsRest.map((r) => [r.option, r.area, r.shinkansen, r.price, r.who])}
+            head={["패스", "가격(성인)", "일수", "이용 범위", "하루카", "신칸센", "이럴 때"]}
+            lead={{
+              label: "결론",
+              text: "교토·오사카·나라·고베·히메지와 간사이 공항만 → 간사이 패스. 오카야마·기노사키 온천·아마노하시다테 → 와이드 패스. 하루카를 안 타는 3일 → 미니 패스",
+            }}
+            rows={vsWideRows.map((r) => [r.option, r.price, r.days, r.area, r.haruka, r.shinkansen, r.who])}
           />
           <p className={styles.bodyText} style={noteStyle}>
-            최종 확인: {CHECKED_ISO} — 공식 출처:{" "}
-            <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 서일본, WEST QR 간사이 패스</a>,{" "}
-            <a href={WIDE_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 서일본, 간사이 와이드 패스</a>,{" "}
-            <a href={ICOCA_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 서일본, ICOCA 안내</a>. 구매
-            방법은 각각 다릅니다. 간사이 패스는 해외 여행사에서만 판매하는 WEST QR 바우처이며 교환 절차가 없습니다.
-            와이드 패스는 해외 여행사에서 교환권을 사거나, JR-WEST ONLINE TRAIN RESERVATION으로 예약한 뒤 JR 서일본
-            역에서 여권을 제시하고 패스를 받습니다. 외국인 관광객용 디자인 ICOCA는 간사이공항역 JR 매표소에서 삽니다. 와이드 패스는
-            첫날 00:00부터, 간사이 패스는 04:00부터 유효합니다. 두 패스 모두 도쿄행 도카이도 신칸센은 이용할 수
-            없습니다.
+            최종 확인: {R19_ISO} — 공식 출처:{" "}
+            <a href={KR_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 서일본, WEST QR간사이 패스</a>,{" "}
+            <a href={KR_WIDE_URL} target="_blank" rel="noopener noreferrer">JR 서일본, 간사이 와이드 패스</a>,{" "}
+            <a href={KR_MINI_URL} target="_blank" rel="noopener noreferrer">JR 서일본, JR간사이 미니 패스</a>. 어린이(6~11세)는
+            모두 반값입니다. 간사이 패스는 QR 코드라 교환이 없고 04:00부터, 와이드·미니 패스는 교환권을 여권과 함께 실물
+            패스로 바꾸며 00:00부터 유효합니다.
           </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem" }}>
+            간사이 패스로 고른다면 숙소는 하루카가 서는 역 가까이가 편합니다. 오사카역(교토·고베·히메지행 JR 신쾌속) 또는
+            교토역(하루카 종착역, JR 나라선) 주변 호텔, 그리고 도착하자마자 QR 코드를 띄울 eSIM입니다.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
+            <KlookLink href={klookFor(osakaStayAreas[0].url, LOCALE)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              오사카역 주변 호텔 →
+            </KlookLink>
+            <KlookLink href={klookFor(kyotoStayAreas[0].url, LOCALE)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              교토역 주변 호텔 →
+            </KlookLink>
+            <KlookLink href={klookFor(klookEsim.url, LOCALE)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              클룩 일본 eSIM →
+            </KlookLink>
+          </div>
+          <Stay22Map place="kyotoStation" />
           <p className={styles.bodyText} style={{ fontSize: "0.88rem" }}>
-            어느 패스를 고르든 패스 가격만큼 쓰게 되는 날은 당일치기 일정입니다.{" "}
             <Link href="/guides/attractions/himeji-castle-day-trip" style={linkStyle}>
               히메지성 당일치기(영어)
             </Link>
@@ -875,15 +920,19 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             <Link href="/ko/guides/attractions/amanohashidate-ine-day-trip" style={linkStyle}>
               아마노하시다테 이네 후나야 당일치기
             </Link>
-            에는 와이드 패스가 필요합니다.
+            는 간사이 패스 구역 밖입니다.
           </p>
         </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>이용 가능 여부</span>
-          <h2 className={styles.sectionTitle}>간사이 패스로 하루카와 나라에 갈 수 있나요?</h2>
+          <h2 className={styles.sectionTitle}>간사이 패스로 하루카·신칸센을 탈 수 있나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            둘 다 됩니다. 간사이 공항의 하루카(자유석 무제한, 지정석 2회)와, 교토에서 JR 나라선(편도 ¥720) 또는
+            하루카는 탈 수 있고 신칸센은 탈 수 없습니다. JR 서일본 한국어 페이지는 하루카 자유석 무제한·일반실 지정석 2회를
+            안내하면서 &quot;추가 요금을 결제해도 신칸센에 승차할 수 없다&quot;고 적고 있습니다({R19_CHECKED} 확인).
+          </p>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            나라도 갈 수 있습니다. 간사이 공항의 하루카와, 교토에서 JR 나라선(편도 ¥720) 또는
             덴노지에서 야마토지선(¥510)으로 가는 JR 나라역까지 이용할 수 있습니다. 긴테쓰나라로 가는 긴테쓰, 신칸센,
             지하철은 탈 수 없습니다. 하루카 외에는 JR 교토선,
             고베선, 나라선, 야마토지선, 간사이 공항선의 JR 서일본 일반 열차(신쾌속, 쾌속, 보통)만 이용할 수 있고, 그 밖의
@@ -896,9 +945,9 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             rows={lineRows.map((r) => [r.service, r.allowed, r.note])}
           />
           <p className={styles.bodyText} style={noteStyle}>
-            최종 확인: {CHECKED_ISO} — 공식 출처:{" "}
-            <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 서일본, WEST QR 간사이 패스</a>
-            (이용 가능 열차 표). 패스로 이용할 수 없는 시내 교통수단은{" "}
+            최종 확인: {R19_ISO} — 공식 출처:{" "}
+            <a href={KR_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 서일본, WEST QR간사이 패스(한국어)</a>
+            (이용 열차/좌석 타입 표). 패스로 이용할 수 없는 시내 교통수단은{" "}
             <Link href="/guides/transport/osaka-transportation" style={linkStyle}>
               오사카 교통 가이드(영어)
             </Link>
@@ -966,7 +1015,6 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
               하루카 편도 티켓 보기 →
             </KlookLink>
           </div>
-          <Stay22Map place="kyotoStation" />
         </section>
 
         {/* R04 (4 Dec 2026): Kansai Thru Pass status, read off Surutto KANSAI. */}
@@ -1185,10 +1233,12 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>구매 방법</span>
-          <h2 className={styles.sectionTitle}>간사이 패스는 어디서 사고 교환하나요?</h2>
+          <h2 className={styles.sectionTitle}>간사이 패스는 어디서 사나요?</h2>
           <p className={styles.bodyText}>
-            출발 전에 해외 여행사에서 WEST-QR 바우처를 구매하며, 일본에서 따로 교환할 필요는 없습니다. JR 서일본은 이 패스를 일본
-            국내 여행사나 JR-WEST ONLINE TRAIN RESERVATION에서 살 수 없다고 안내하고, 역에서도 판매하지 않습니다.
+            출발 전에 해외 여행사에서 WEST QR 바우처를 사며, 종이 티켓으로 교환할 필요는 없습니다. JR 서일본 한국어 페이지는
+            일본 국내 여행사와 JR-WEST ONLINE TRAIN RESERVATION에서는 살 수 없다고 안내합니다({R19_CHECKED} 확인). 간사이
+            미니 패스와 와이드 패스는 방식이 달라, 해외에서 산 전자 교환권을 일본에서 여권과 함께 제시해 실물 패스로 바꿉니다(미니
+            패스는 발행 후 3개월 이내 교환, 와이드 패스는 JR-WEST ONLINE TRAIN RESERVATION 예약 후 역 수령도 가능).
           </p>
           <ol className={styles.bodyText} style={{ paddingLeft: "1.25rem" }}>
             <li>클룩 등 해외 여행사에서 바우처를 삽니다.</li>
@@ -1202,7 +1252,7 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             인터넷에 연결된 스마트폰이 필요합니다(동행자의 스마트폰에 QR 코드를 표시해도 됩니다). 외국 정부가 발급한 여권과
             단기체재 자격이 있어야 하며, 일본 국적자는 이용할 수 없습니다. 2026년 9월 30일까지 판매된 구 종이 패스는
             JR 서일본 역에서 교환권을 실물 패스로 바꾸는 방식이었습니다.{" "}
-            <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">westjr.co.jp</a>에서 {CHECKED}에
+            <a href={KR_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 서일본 한국어 페이지</a>에서 {R19_CHECKED}에
             확인했습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>

@@ -673,7 +673,12 @@ export default function KoUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
             <Link href="/ko/guides/attractions/usj-tickets-express-pass" style={linkStyle}>
               유니버설 스튜디오 재팬 익스프레스 패스 가이드
             </Link>
-            에서 익스프레스 패스 4와 7의 차이 및 매진 시기를 확인하세요.
+            에서 익스프레스 패스 4와 7의 차이 및 매진 시기를 확인하세요. 오사카역에서 JR 신쾌속으로 교토(¥580), 고베
+            산노미야(¥420), 히메지(¥1,460)까지 당일치기를 한다면{" "}
+            <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>
+              JR 간사이 패스
+            </Link>
+            (1일 ¥2,700)와 개별 승차권 중 어느 쪽이 싼지 먼저 계산해 보세요.
           </p>
         </section>
 

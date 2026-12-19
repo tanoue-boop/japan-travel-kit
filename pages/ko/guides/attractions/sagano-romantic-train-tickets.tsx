@@ -752,10 +752,10 @@ export default function KoSaganoRomanticTrainTicketsPage({ updated }: { updated:
               교토 교통 가이드(영어)
             </Link>
             에서 JR, 지하철, 란덴, 버스를 정리했고, 같은 주에 간사이 지역의 여러 도시를 오간다면{" "}
-            <Link href="/guides/attractions/kansai-area-pass" style={linkStyle}>
-              간사이 에어리어 패스(영어)
+            <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>
+              JR 간사이 패스
             </Link>
-            로 JR 구간을 이용할 수 있습니다. 다만 JR이 아닌 토롯코 열차에는 사용할 수 없습니다.
+            (1일 ¥2,700~4일 ¥6,700)로 사가노선을 포함한 JR 구간을 이용할 수 있습니다. 다만 JR이 아닌 토롯코 열차에는 사용할 수 없습니다.
           </p>
         </section>
 
@@ -830,7 +830,7 @@ export default function KoSaganoRomanticTrainTicketsPage({ updated }: { updated:
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "오사카 출발 교토·나라 당일 투어(2026): 어떤 일정을 예약할까(영어)" },
             { href: "/guides/attractions/arima-onsen-day-trip", title: "아리마 온천 당일치기(2026): 오사카·고베 출발과 온천 요금(영어)" },
             { href: "/guides/transport/kyoto-transportation", title: "교토 교통 가이드(2026): 버스, 열차, 택시(영어)" },
-            { href: "/guides/attractions/kansai-area-pass", title: "간사이 에어리어 패스(2026): 요금, 이용 범위, 구매할 가치가 있을까(영어)" },
+            { href: "/ko/guides/attractions/kansai-area-pass", title: "JR 간사이 패스 2026: 1~4일 가격·지도·살 만할까" },
             { href: "/guides/attractions/nara-day-trip", title: "나라 당일치기(2026): 오사카·교토 출발과 도다이지 요금(영어)" },
             { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "도쿄·교토·오사카 7일 일정(2026): 날짜별 코스(영어)" },
             { href: "/ko", title: "일본 여행 준비 가이드 더 보기 →" },

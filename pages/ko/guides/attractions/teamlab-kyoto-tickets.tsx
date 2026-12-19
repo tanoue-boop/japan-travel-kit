@@ -490,7 +490,9 @@ export default function KoTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>위치</span>
           <h2 className={styles.sectionTitle}>팀랩 바이오보텍스 교토는 어디에 있나요?</h2>
           <p className={styles.bodyText}>
-            주소는 <strong>교토시 미나미구 히가시쿠조 히가시이와모토초 21-5</strong>입니다. 핵심은 <strong>7분</strong>입니다. teamLab이 공개한 교토역 <strong>하치조히가시구치</strong>에서의 도보 시간입니다. 하치조 출구는 교토역 남쪽의 신칸센 개찰구 방면에 있습니다. 게이한선을 이용하면 시치조역에서 걸어서 약 11분입니다.
+            주소는 <strong>교토시 미나미구 히가시쿠조 히가시이와모토초 21-5</strong>입니다. 핵심은 <strong>7분</strong>입니다. teamLab이 공개한 교토역 <strong>하치조히가시구치</strong>에서의 도보 시간입니다. 하치조 출구는 교토역 남쪽의 신칸센 개찰구 방면에 있습니다. 게이한선을 이용하면 시치조역에서 걸어서 약 11분입니다. 교토역은 간사이 공항에서 오는 하루카의 종착역이라,{" "}
+            <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>JR 간사이 패스</Link>(1일 ¥2,700, 하루카
+            포함)로 도착한 날 짐을 맡기고 바로 들를 수 있습니다.
           </p>
           <p className={styles.bodyText}>
             그래서 이 미술관은 교토 여행 일정에 넣기가 쉽습니다. 교토의 주요 관광지는 대부분 버스를 타거나 지하철을 갈아타야 하지만, 이곳은 도착하는 날 체크인 전 오후나 떠나는 날 아침에 짐을 역 코인 로커에 맡기고 걸어서 다녀올 수 있습니다. 이 미술관에 갈 때는 <strong>교토역 주변 숙소</strong>가 평소보다 더 편리합니다. 19:00에 입장해도 폐관 후 교통편 때문에 서두를 필요가 없습니다. 그 밖의 관광지로 가는 버스와 지하철 두 노선의 이용 방법은{" "}
