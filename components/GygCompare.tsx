@@ -14,7 +14,7 @@ const COPY: Record<Locale, { label: string; cta: string }> = {
   "zh-tw": { label: "其他購買管道", cta: "到 GetYourGuide 比較 →" },
   "zh-cn": { label: "其他购买渠道", cta: "到 GetYourGuide 比较 →" },
   ko: { label: "다른 판매처", cta: "GetYourGuide에서 비교 →" },
-  th: { label: "ช่องทางซื้ออื่น", cta: "เทียบราคาบน GetYourGuide →" },
+  th: { label: "ช่องทางจองอื่น ๆ", cta: "เทียบราคาบน GetYourGuide →" },
 };
 
 /**
@@ -57,8 +57,8 @@ const LISTING_COPY: Partial<Record<Locale, Record<string, ListingCopy>>> = {
     "https://www.getyourguide.com/tokyo-disney-resort-l104703/entry-tickets-tc123/": { title: "โตเกียวดิสนีย์รีสอร์ท", what: "ตั๋วเข้าโตเกียวดิสนีย์แลนด์และดิสนีย์ซีในหน้าเดียว ทุกใบระบุวันและสวน" },
     "https://www.getyourguide.com/tokyo-disneysea-l4082/entry-tickets-tc123/": { title: "โตเกียวดิสนีย์ซี", what: "หน้าตั๋วดิสนีย์ซีโดยเฉพาะ แยกจากดิสนีย์แลนด์" },
     "https://www.getyourguide.com/universal-studios-japan-l80971/entry-tickets-tc123/": { title: "ยูนิเวอร์แซล สตูดิโอ เจแปน", what: "ตั๋ว Studio Pass ของ USJ บน GetYourGuide พร้อมแพ็กเกจรวมรถรับส่งในหน้าเดียวกัน" },
-    "https://www.getyourguide.com/tokyo-l193/day-trips-tc360/mount-fuji-tl7924/": { title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว", what: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียวบน GetYourGuide ในรายการเดียว ทั้งรถบัสและทัวร์ส่วนตัว" },
-    "https://www.getyourguide.com/mount-fuji-l7924/bus-minivan-tours-tc4/": { title: "ทัวร์รถบัสและรถตู้ภูเขาไฟฟูจิ", what: "ทัวร์รถบัสแบบจอยและรถตู้รอบภูเขาไฟฟูจิ รวมไว้ในหน้าเดียว" },
+    "https://www.getyourguide.com/tokyo-l193/day-trips-tc360/mount-fuji-tl7924/": { title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว", what: "รวมทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียวบน GetYourGuide ทั้งทัวร์รถบัสและทัวร์ส่วนตัวไว้ในหน้าเดียว" },
+    "https://www.getyourguide.com/mount-fuji-l7924/bus-minivan-tours-tc4/": { title: "ทัวร์ภูเขาไฟฟูจิโดยรถบัสและรถตู้", what: "ทัวร์รถบัสแบบกลุ่มและรถตู้รอบภูเขาไฟฟูจิ รวมไว้ในหน้าเดียว" },
     "https://www.getyourguide.com/osaka-l1204/osaka-universal-studios-japan-express-pass-only-t883811/": { title: "Express Pass USJ", what: "Express Pass ที่ GetYourGuide ขายแยก — ต้องซื้อ Studio Pass สำหรับเข้าสวนต่างหาก" },
   },
 };
