@@ -1757,6 +1757,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ซัปโปโร ไป ฟุราโนะ 2026-27: วิธีเดินทางด้วยรถบัส รถไฟ JR และรถบัสสกี",
     thLabel: "ซัปโปโร ไป ฟุราโนะ",
   },
+  // Added 2026-12-21 (task jtk-20261221-TR03): Zao snow monsters tour (English page 143 GSC impressions in 28
+  // days; peak January–February, 36 Klook tour buttons, Stay22). Titles lead with the task's search terms:
+  // 자오 수빙 투어 (Naver / Google Korea), 藏王樹冰 一日遊 (Taiwan / Hong Kong), 藏王树冰 一日游 with 攻略
+  // (Singapore / Malaysia) and ซาโอะ จูเฮียว สโนว์มอนสเตอร์ (Thailand).
+  {
+    en: "/guides/attractions/zao-snow-monsters-tour",
+    zhTw: "/zh-tw/guides/attractions/zao-snow-monsters-tour",
+    zhTitle: "藏王樹冰 一日遊 2026-27：最佳季節、纜車、交通與推薦行程",
+    zhLabel: "藏王樹冰一日遊",
+    zhCn: "/zh-cn/guides/attractions/zao-snow-monsters-tour",
+    zhCnTitle: "藏王树冰 一日游攻略 2026-27：最佳季节、缆车、交通与夜间亮灯",
+    zhCnLabel: "藏王树冰一日游",
+    ko: "/ko/guides/attractions/zao-snow-monsters-tour",
+    koTitle: "자오 수빙 투어(스노우 몬스터) 2026-27: 시즌·로프웨이·당일 투어",
+    koLabel: "자오 수빙 투어",
+    th: "/th/guides/attractions/zao-snow-monsters-tour",
+    thTitle: "ทัวร์ซาโอะ จูเฮียว สโนว์มอนสเตอร์ 2026-27: ฤดูกาล กระเช้าลอยฟ้า และวิธีเดินทาง",
+    thLabel: "ทัวร์ซาโอะ จูเฮียว สโนว์มอนสเตอร์",
+  },
   // Added 2026-12-14 (task jtk-20261214-TR03): Furano Ski Resort lift tickets (English page 235 GSC impressions
   // in 28 days), linked with the Sapporo-Furano Area Pass and Otaru editions for the Hokkaido winter. Titles lead
   // with the task's search terms: 후라노 스키장 리프트권 가격 (Naver / Google Korea), 富良野滑雪場纜車票價格 (Prince

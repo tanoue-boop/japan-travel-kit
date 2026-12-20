@@ -710,7 +710,7 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
         <Related
           items={[
             { href: "/guides/attractions/ginzan-onsen-tour", title: "ทัวร์กินซังออนเซ็น (2026–27): ไปกลับ ฤดูหนาว และตะเกียงแก๊ส (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/zao-snow-monsters-tour", title: "ทัวร์ปีศาจหิมะซาโอ (2026–27): ฤดูกาล กระเช้าลอยฟ้า และทัวร์ (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/zao-snow-monsters-tour", title: "ทัวร์ซาโอะ จูเฮียว สโนว์มอนสเตอร์ 2026-27: ฤดูกาล กระเช้าลอยฟ้า และวิธีเดินทาง" },
             { href: "/th/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass ราคา ¥35,000" },
             { href: "/th/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: ราคา ¥16,000 ใช้ที่ไหนได้ คุ้มไหม" },
             { href: "/th/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่ และคุ้มไหม" },

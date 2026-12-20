@@ -97,7 +97,7 @@ export const STAY22_PLACES = {
   shizukuishi: { address: "Shizukuishi, Iwate, Japan", name: { en: "Shizukuishi", ko: "시즈쿠이시", "zh-tw": "雫石", "zh-cn": "雫石", th: "ชิซุกุอิชิ" } },
   tomamu: { address: "Tomamu Station, Shimukappu, Hokkaido, Japan", name: { en: "Tomamu", ko: "토마무", "zh-tw": "星野 TOMAMU", "zh-cn": "星野 TOMAMU", th: "โทมามุ" } },
   tsugaike: { address: "Tsugaike Kogen, Otari, Japan", name: { en: "Tsugaike Kogen", ko: "쓰가이케 고원", "zh-tw": "栂池高原", "zh-cn": "栂池高原", th: "สึงะอิเกะโคเง็น" } },
-  zao: { address: "Zao Onsen, Yamagata, Japan", name: { en: "Zao Onsen", ko: "자오 온천", "zh-tw": "藏王溫泉", "zh-cn": "藏王温泉", th: "ซาโอออนเซ็น" } },
+  zao: { address: "Zao Onsen, Yamagata, Japan", name: { en: "Zao Onsen", ko: "자오 온천", "zh-tw": "藏王溫泉", "zh-cn": "藏王温泉", th: "ซาโอะออนเซ็น" } },
   yudanaka: { address: "Yudanaka Onsen, Yamanouchi, Japan", name: { en: "Yudanaka and Shibu Onsen", ko: "유다나카・시부 온천", "zh-tw": "湯田中・澀溫泉", "zh-cn": "汤田中・涩温泉", th: "ยุดานากะและชิบุออนเซ็น" } },
   ginzan: { address: "Ginzan Onsen, Obanazawa, Japan", name: { en: "Ginzan Onsen", ko: "긴잔 온천", "zh-tw": "銀山溫泉", "zh-cn": "银山温泉", th: "กินซังออนเซ็น" } },
   kinosaki: { address: "Kinosaki Onsen, Toyooka, Japan", name: { en: "Kinosaki Onsen", ko: "기노사키 온천", "zh-tw": "城崎溫泉", "zh-cn": "城崎温泉", th: "คิโนะซากิออนเซ็น" } },

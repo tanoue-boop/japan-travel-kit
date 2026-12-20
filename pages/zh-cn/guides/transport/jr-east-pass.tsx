@@ -699,7 +699,7 @@ export default function ZhCnJrEastPassPage({ updated }: { updated: PageUpdated }
         <Related
           items={[
             { href: "/guides/attractions/ginzan-onsen-tour", title: "银山温泉之旅（2026–27）：一日游、冬季风光与煤气灯（英文）" },
-            { href: "/guides/attractions/zao-snow-monsters-tour", title: "藏王树冰之旅（2026–27）：季节、缆车与一日游（英文）" },
+            { href: "/zh-cn/guides/attractions/zao-snow-monsters-tour", title: "藏王树冰 一日游攻略 2026-27：最佳季节、缆车、交通与夜间亮灯" },
             { href: "/zh-cn/guides/transport/hokuriku-arch-pass", title: "JR 北陆拱型铁路周游券 2026 价格 ¥35,000 是否划算" },
             { href: "/zh-cn/guides/transport/tokyo-wide-pass", title: "JR东京广域周游券 2026：价格 ¥16,000、适用范围与是否划算" },
             { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：新价格与是否划算" },

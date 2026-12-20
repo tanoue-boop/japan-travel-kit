@@ -88,6 +88,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/niseko-lift-ticket",
       "/zh-cn/guides/attractions/furano-lift-ticket",
       "/zh-cn/guides/attractions/tomamu-ice-village",
+      "/zh-cn/guides/attractions/zao-snow-monsters-tour",
       "/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket",
       "/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket",
       "/zh-cn/guides/attractions/hakuba-goryu-47-lift-ticket",
@@ -207,6 +208,8 @@ const BLURBS: Record<string, string> = {
     "富良野滑雪场缆车票 2026-27：成人一日票常规季（12 月 5 日至 3 月 22 日）¥9,000，雪季初期和春季 ¥7,500，60 岁及以上便宜 ¥500，小学生及以下儿童免费。4 小时票 ¥8,200、夜场票 ¥3,100／¥3,900，SEIBU PRINCE CLUB 会员 ¥7,500，以及含缆车票的札幌出发滑雪巴士。",
   "/zh-cn/guides/attractions/tomamu-ice-village":
     "星野 TOMAMU 冰之村攻略 2026-27：12 月 20 日至 3 月 10 日，每晚 17:00 至 22:00（最晚入场 21:30），非住客 ¥600，Tomamu The Tower、RISONARE Tomamu 住客免费。冰之酒店、冰之教堂 1 月 20 日起，以及从札幌（JR 约 100 分钟，¥5,880）和新千岁机场出发的交通。",
+  "/zh-cn/guides/attractions/zao-snow-monsters-tour":
+    "藏王树冰一日游攻略 2026-27：树冰 12 月至 3 月初、2 月最盛，藏王缆车往返山顶成人 ¥4,400（最后上行 16:00），从东京（山形新干线约 2.5 小时＋巴士 ¥1,200）和仙台出发的交通，夜间亮灯之旅，以及仙台出发一日游与东京出发二日游的比较。",
   "/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket":
     "白马栂池高原滑雪场缆车票 2026-27：成人一日票 ¥9,800、小学生 ¥7,000、60 岁以上 ¥8,000，两日票（连续两天）¥17,400，上午票或下午票 ¥7,800，初学者区域一日票 ¥5,900；季初与春季一日票 ¥8,000。每位成人可带 1 名学龄前儿童免费乘坐，本季无夜间滑雪，线上票只能给以前领取的 IC 卡充值。",
   "/zh-cn/guides/attractions/hakuba-goryu-47-lift-ticket":

@@ -18,6 +18,7 @@ import {
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import Stay22Map from "../../../components/Stay22Map";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Zao snow monsters tour. Added 9 Nov 2026 (task-jtk-20261109-02), a winter page
@@ -179,6 +180,7 @@ export default function ZaoSnowMonstersTourPage({ updated }: { updated: PageUpda
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={URL} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={URL} />

@@ -667,6 +667,15 @@ const SEARCH_TERMS = {
     ko: "삿포로 후라노 가는법",
     th: "ซัปโปโร ไป ฟุราโนะ",
   },
+  // Added 2026-12-21 (TR03): Zao snow monsters as each market searches it — 자오 수빙 투어 (Naver / Google
+  // Korea), 藏王樹冰 一日遊 (Taiwan / Hong Kong), 藏王树冰 一日游 (Singapore / Malaysia) and ซาโอะ จูเฮียว
+  // สโนว์มอนสเตอร์ (Thailand).
+  "/guides/attractions/zao-snow-monsters-tour": {
+    "zh-tw": "藏王樹冰 一日遊",
+    "zh-cn": "藏王树冰 一日游",
+    ko: "자오 수빙 투어",
+    th: "ซาโอะ จูเฮียว สโนว์มอนสเตอร์",
+  },
   // Added 2026-12-14 (TR03): Furano lift tickets as the task's local searches write them — 후라노 스키장 리프트권
   // (Naver / Google Korea), 富良野滑雪場 (Prince Hotels' Traditional Chinese page), 富良野滑雪场 (Singapore /
   // Malaysia) and ลานสกีฟูราโนะ (Thai).

@@ -807,7 +807,7 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
         <Related
           items={[
             { href: "/guides/attractions/ginzan-onsen-tour", title: "긴잔 온천 투어(2026–27): 당일치기, 겨울, 가스등(영어)" },
-            { href: "/guides/attractions/zao-snow-monsters-tour", title: "자오 수빙 투어(2026–27): 시즌, 로프웨이, 투어(영어)" },
+            { href: "/ko/guides/attractions/zao-snow-monsters-tour", title: "자오 수빙 투어(스노우 몬스터) 2026-27: 시즌·로프웨이·당일 투어" },
             { href: "/ko/guides/transport/hokuriku-arch-pass", title: "JR 호쿠리쿠 아치 패스 2026 가격 ¥35,000·살 만할까" },
             { href: "/ko/guides/transport/tokyo-wide-pass", title: "JR 도쿄 와이드 패스 2026: 가격 ¥16,000, 이용 범위, 살 만할까" },
             { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 새 가격과 살 만할까" },
