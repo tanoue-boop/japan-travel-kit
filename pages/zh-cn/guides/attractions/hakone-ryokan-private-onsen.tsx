@@ -606,6 +606,11 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
           </p>
         </section>
 
+        {/* Stay22 hotel map and button right after the answer (task jtk-20261221-A50). */}
+        <div className={styles.bodySection}>
+          <Stay22Map place="hakoneOnsen" locale={LOCALE} withButton />
+        </div>
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>旅馆清单</span>
           <h2 className={styles.sectionTitle}>按预算推荐的箱根私汤温泉旅馆</h2>
@@ -773,7 +778,6 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
             ）。从新宿出发请再加上到箱根汤本的浪漫特快时间：最快 75 分钟，其他班次约 90 分钟。箱根登山电车、登山缆车、空中缆车和箱根登山巴士都可以使用 2 日券{" "}
             <Link href="/zh-cn/guides/attractions/hakone-free-pass" style={linkStyle}>箱根周游券</Link>；伊豆箱根巴士不能使用。
           </p>
-          <Stay22Map place="hakoneOnsen" locale={LOCALE} />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={HOTELS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               Klook 箱根温泉旅馆 →

@@ -1,5 +1,6 @@
 import { useRouter } from "next/router";
 import { useComponentLocale } from "./componentLocale";
+import Stay22Button from "./Stay22Button";
 import { stay22Campaign, stay22MapUrl, stay22Place, type Stay22Place } from "../lib/stay22";
 import type { Locale } from "../lib/i18n";
 
@@ -22,6 +23,11 @@ type Props = {
   locale?: Locale;
   /** Hide the one-line caption, e.g. when a block already carries a disclosure. */
   bare?: boolean;
+  /**
+   * Put the Stay22 "Compare hotel prices near …" button above the map (task
+   * jtk-20261221-A50, the maps that open the hotel-topic pages).
+   */
+  withButton?: boolean;
 };
 
 const COPY: Record<Locale, { title: (a: string) => string; caption: string }> = {
@@ -56,13 +62,14 @@ export const STAY22_CAPTION: Record<Locale, string> = {
   th: COPY.th.caption,
 };
 
-export default function Stay22Map({ address, label, place, locale, bare }: Props) {
+export default function Stay22Map({ address, label, place, locale, bare, withButton }: Props) {
   const loc = useComponentLocale(locale);
   const { pathname } = useRouter();
   const copy = COPY[loc];
   const resolved = place ? stay22Place(place, loc) : { address: address ?? "", label: label ?? "" };
   return (
     <div data-placement="stay22-map" data-product-type="hotel" style={{ marginTop: "1rem" }}>
+      {withButton && <Stay22Button address={resolved.address} label={resolved.label} locale={loc} style={{ marginBottom: "0.6rem" }} />}
       <iframe
         src={stay22MapUrl(resolved.address, stay22Campaign(pathname, loc))}
         title={copy.title(resolved.label)}

@@ -1,9 +1,10 @@
 import styles from "../styles/BestEsimJapan.module.css";
 import KlookLink from "./KlookLink";
 import Stay22Map, { STAY22_CAPTION } from "./Stay22Map";
+import Stay22Button from "./Stay22Button";
 import { useComponentLocale } from "./componentLocale";
 import type { KlookStayArea } from "../lib/klook-links";
-import type { Stay22Place } from "../lib/stay22";
+import { STAY22_AREA_ADDRESSES, type Stay22Place } from "../lib/stay22";
 import type { Locale } from "../lib/i18n";
 
 /**
@@ -65,17 +66,31 @@ const COPY: Record<Locale, { label: string; cta: string; note: string }> = {
 export default function KlookStayAreas({ heading, intro, areas, locale, maps, mapPlace }: Props) {
   const loc = useComponentLocale(locale);
   const copy = COPY[loc];
+  // Task jtk-20261221-A50: Stay22 leads the hotel links — one button for the page's map
+  // place above the list, and a "Compare hotel prices" link before each Klook link where the
+  // area has a checked address. Klook hotels stay as the second link.
+  // "Shinjuku, Tokyo" on the between-city pages is the "Shinjuku" area of the where-to-stay lists.
+  const stay22Address = (area: string) => maps?.[area] ?? STAY22_AREA_ADDRESSES[area] ?? STAY22_AREA_ADDRESSES[area.split(",")[0]];
+  const leadPlace = !maps ? mapPlace : undefined;
+  const anyStay22 = !!leadPlace || areas.some((a) => stay22Address(a.area));
   return (
     <section className={styles.bodySection}>
       <span className={styles.sectionLabel}>{copy.label}</span>
       <h2 className={styles.sectionTitle}>{heading}</h2>
       <p className={styles.bodyText}>{intro}</p>
+      {leadPlace && <Stay22Button place={leadPlace} locale={loc} style={{ margin: "0.75rem 0 0.5rem" }} />}
       <ul className={styles.pickList}>
         {areas.map((a) => (
           <li key={a.area} style={maps?.[a.area] ? { flexWrap: "wrap" } : undefined}>
             <span className={styles.proIcon}>▸</span>
             <span>
               <strong>{a.area}</strong> — {a.why}{" "}
+              {stay22Address(a.area) && (
+                <>
+                  <Stay22Button address={stay22Address(a.area)} label={a.area} locale={loc} variant="inline" />
+                  {" · "}
+                </>
+              )}
               <KlookLink
                 href={a.url}
                 target="_blank"
@@ -94,7 +109,7 @@ export default function KlookStayAreas({ heading, intro, areas, locale, maps, ma
         ))}
       </ul>
       {!maps && mapPlace && <Stay22Map place={mapPlace} locale={loc} />}
-      {maps && (
+      {(maps || (anyStay22 && !leadPlace)) && (
         <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.78rem", color: "var(--text-muted)" }}>
           {STAY22_CAPTION[loc]}
         </p>

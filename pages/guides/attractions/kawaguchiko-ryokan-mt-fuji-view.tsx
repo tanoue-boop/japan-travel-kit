@@ -423,6 +423,11 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
 
         <EsimCtaTop />
 
+        {/* Stay22 hotel map and button right after the answer (task jtk-20261221-A50). */}
+        <div className={styles.bodySection}>
+          <Stay22Map place="lakeKawaguchi" withButton />
+        </div>
+
         {/* Prices */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Price per night</span>
@@ -478,7 +483,6 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
               All Fujikawaguchiko hotels →
             </KlookLink>
           </div>
-          <Stay22Map place="lakeKawaguchi" />
         </section>
 
         {/* Inns */}

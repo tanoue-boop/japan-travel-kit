@@ -1,7 +1,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import KlookStayAreas from "../../../components/KlookStayAreas";
-import { STAY22_KYOTO_MAPS } from "../../../lib/stay22";
+import { STAY22_KYOTO_MAPS, stay22MapsWithout } from "../../../lib/stay22";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
@@ -11,6 +11,7 @@ import { hreflangLinks } from "../../../components/Hreflang";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { whereToStayKyotoAreas, whereToStayKyotoTripPrep } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Where to Stay in Kyoto — four areas compared on the lines that serve them and
@@ -345,6 +346,11 @@ export default function WhereToStayInKyotoPage({ updated }: { updated: PageUpdat
 
         <EsimCtaTop />
 
+        {/* Stay22 hotel map and button right after the answer (task jtk-20261221-A50). */}
+        <div className={styles.bodySection}>
+          <Stay22Map address={STAY22_KYOTO_MAPS["Kyoto Station"]} label="Kyoto Station" withButton />
+        </div>
+
         {/* Answer-first intro */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>The short answer</span>
@@ -459,7 +465,7 @@ export default function WhereToStayInKyotoPage({ updated }: { updated: PageUpdat
           heading="Where to Stay in Kyoto: Hotel Search by Area"
           intro="This is the step the comparison above cannot finish for you. Which rooms are left, and at what price, is a per-date question — so each area below links straight into Klook's own hotel search for that district. Set your dates and your party size, and compare two or three of them against each other."
           areas={whereToStayKyotoAreas}
-          maps={STAY22_KYOTO_MAPS}
+          maps={stay22MapsWithout(STAY22_KYOTO_MAPS, "Kyoto Station")}
         />
 
         {/* Question headings */}

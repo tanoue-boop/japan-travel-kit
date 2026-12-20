@@ -20,6 +20,7 @@ import {
   whereToStayNisekoTripPrep,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 import EsimQuickLine from "../../../components/EsimQuickLine";
 import WinterSkiSameDayCards from "../../../components/WinterSkiSameDayCards";
 
@@ -345,6 +346,11 @@ export default function WhereToStayInNisekoPage({ updated }: { updated: PageUpda
         {/* Ski cards under the main CTA (task jtk-20261208-P01). */}
         <WinterSkiSameDayCards page="niseko" />
 
+        {/* Stay22 hotel map and button right after the answer (task jtk-20261221-A50). */}
+        <div className={styles.bodySection}>
+          <Stay22Map place="hirafu" withButton />
+        </div>
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare</span>
           <h2 className={styles.sectionTitle}>Where Should You Stay in Niseko?</h2>
@@ -382,7 +388,7 @@ export default function WhereToStayInNisekoPage({ updated }: { updated: PageUpda
           areas={["hirafu", "niseko", "sapporoStation"]}
           heading="Niseko Hotels by Area: Grand Hirafu, All Niseko, Sapporo"
           intro="Grand Hirafu has its own search; the Niseko search covers Niseko Village, Annupuri and Hanazono too. Each Trip.com button opens the Kutchan list, which is where Trip.com files Hirafu."
-          mapArea="hirafu"
+          mapArea={false}
         />
 
         <EsimCtaTop />

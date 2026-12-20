@@ -606,6 +606,11 @@ export default function ThHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
           </p>
         </section>
 
+        {/* Stay22 hotel map and button right after the answer (task jtk-20261221-A50). */}
+        <div className={styles.bodySection}>
+          <Stay22Map place="hakoneOnsen" locale={LOCALE} withButton />
+        </div>
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>รายชื่อเรียวกัง</span>
           <h2 className={styles.sectionTitle}>เรียวกังฮาโกเน่ที่มีออนเซ็นส่วนตัว แนะนำตามงบประมาณ</h2>
@@ -773,7 +778,6 @@ export default function ThHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
             ) ถ้าออกจากชินจูกุ ให้บวกเวลา Romancecar ถึงฮาโกเน่ยูโมโตะ: เที่ยวที่เร็วที่สุด 75 นาที เที่ยวอื่นประมาณ 90 นาที รถไฟฮาโกเน่โทซัน รถรางไต่เขา กระเช้าลอยฟ้า และรถบัสฮาโกเน่โทซันใช้{" "}
             <Link href="/th/guides/attractions/hakone-free-pass" style={linkStyle}>Hakone Free Pass</Link> แบบ 2 วันได้ แต่ใช้กับรถบัสอิซุฮาโกเน่ไม่ได้
           </p>
-          <Stay22Map place="hakoneOnsen" locale={LOCALE} />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={HOTELS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               เรียวกังฮาโกเน่ใน Klook →

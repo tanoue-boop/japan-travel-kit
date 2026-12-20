@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import styles from "../styles/BestEsimJapan.module.css";
 import KlookLink from "./KlookLink";
-import Stay22Map from "./Stay22Map";
+import Stay22Map, { STAY22_CAPTION } from "./Stay22Map";
+import Stay22Button from "./Stay22Button";
 import { useComponentLocale } from "./componentLocale";
 import {
   HOTEL_AREA_AGODA,
@@ -161,8 +162,8 @@ export default function HotelStayBlock({ city, areas, heading, intro, locale, as
   const mapKey = mapArea === false ? null : mapArea ?? keys[0];
   const Heading = as;
   const sub1 = tripcomSub1(useRouter().asPath, loc);
-  // Translated pages get Agoda and Klook as two equal buttons (task jtk-20261209-A45);
-  // English pages keep the Klook card with Trip.com under it, unchanged.
+  // Translated pages get Klook and Agoda as two equal buttons (task jtk-20261209-A45), under
+  // the Stay22 button since jtk-20261221-A50.
   const withAgoda = loc !== "en" && keys.some((k) => HOTEL_AREA_AGODA[k]);
   return (
     <section className={styles.bodySection} data-placement="hotel-stay" data-product-type="hotel">
@@ -175,26 +176,22 @@ export default function HotelStayBlock({ city, areas, heading, intro, locale, as
         {keys.map((key) => {
           const area = HOTEL_AREAS[key];
           const agoda = loc !== "en" ? HOTEL_AREA_AGODA[key] : null;
-          if (agoda) {
-            return (
-              <div key={key} className={styles.sameDayCard} style={{ padding: 0, gap: 0 }}>
-                <div style={{ display: "flex", flexDirection: "column", gap: "0.3rem", padding: "0.9rem 1rem 0.6rem", flexGrow: 1 }}>
-                  <span className={styles.sameDayKind}>
-                    {copy.station}: {pickText(area.station, loc)}
-                  </span>
-                  <span className={styles.sameDayTitle}>{pickText(area.name, loc)}</span>
-                  <span className={styles.sameDayWhy}>{pickText(area.feature, loc)}</span>
-                </div>
+          // Task jtk-20261221-A50: Stay22 first (the hotel partner that converts), Klook hotels
+          // second, then Agoda on translated pages and Trip.com.
+          return (
+            <div key={key} className={styles.sameDayCard} style={{ padding: 0, gap: 0 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.3rem", padding: "0.9rem 1rem 0.6rem", flexGrow: 1 }}>
+                <span className={styles.sameDayKind}>
+                  {copy.station}: {pickText(area.station, loc)}
+                </span>
+                <span className={styles.sameDayTitle}>{pickText(area.name, loc)}</span>
+                <span className={styles.sameDayWhy}>{pickText(area.feature, loc)}</span>
+              </div>
+              <div style={{ margin: "0 1rem 0.4rem" }}>
+                <Stay22Button address={HOTEL_AREA_MAP[key]} label={pickText(area.name, loc)} locale={loc} variant="card" />
+              </div>
+              {agoda ? (
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.4rem", margin: "0 1rem 0.5rem" }}>
-                  <a
-                    href={agodaCityUrl(agoda, loc, sub1)}
-                    target="_blank"
-                    rel="sponsored nofollow noopener"
-                    data-partner="agoda"
-                    style={PAIR_BTN}
-                  >
-                    {copy.agodaBtn}
-                  </a>
                   <KlookLink
                     href={hotelAreaUrl(area, loc)}
                     adPlacement="hotel-stay"
@@ -204,42 +201,34 @@ export default function HotelStayBlock({ city, areas, heading, intro, locale, as
                   >
                     {copy.klookBtn}
                   </KlookLink>
+                  <a
+                    href={agodaCityUrl(agoda, loc, sub1)}
+                    target="_blank"
+                    rel="sponsored nofollow noopener"
+                    data-partner="agoda"
+                    style={PAIR_BTN}
+                  >
+                    {copy.agodaBtn}
+                  </a>
                 </div>
-                <a
-                  href={tripcomHotelListUrl(HOTEL_AREA_TRIPCOM[key], sub1)}
+              ) : (
+                <KlookLink
+                  href={hotelAreaUrl(area, loc)}
+                  adPlacement="hotel-stay"
                   target="_blank"
                   rel="sponsored nofollow noopener"
-                  data-partner="tripcom"
-                  style={{ ...TRIPCOM_BTN, border: "none", padding: "0.1rem 0.6rem", fontWeight: 500 }}
+                  style={{ ...PAIR_BTN, margin: "0 1rem 0.5rem" }}
                 >
-                  {copy.tripcom}
-                </a>
-              </div>
-            );
-          }
-          return (
-            <div key={key} className={styles.sameDayCard} style={{ padding: 0, gap: 0 }}>
-              <KlookLink
-                href={hotelAreaUrl(area, loc)}
-                adPlacement="hotel-stay"
-                target="_blank"
-                rel="sponsored nofollow noopener"
-                style={{ display: "flex", flexDirection: "column", gap: "0.3rem", padding: "0.9rem 1rem 0.6rem", flexGrow: 1, textDecoration: "none", color: "inherit" }}
-              >
-                <span className={styles.sameDayKind}>
-                  {copy.station}: {pickText(area.station, loc)}
-                </span>
-                <span className={styles.sameDayTitle}>{pickText(area.name, loc)}</span>
-                <span className={styles.sameDayWhy}>{pickText(area.feature, loc)}</span>
-                <span className={styles.sameDayCta}>{copy.cta}</span>
-              </KlookLink>
-              {/* Second button: Trip.com's hotel list for the same city (task jtk-20261128-A36). */}
+                  {copy.cta}
+                </KlookLink>
+              )}
+              {/* Trip.com's hotel list for the same city (task jtk-20261128-A36). */}
               <a
                 href={tripcomHotelListUrl(HOTEL_AREA_TRIPCOM[key], sub1)}
                 target="_blank"
                 rel="sponsored nofollow noopener"
                 data-partner="tripcom"
-                style={TRIPCOM_BTN}
+                style={{ ...TRIPCOM_BTN, border: "none", padding: "0.1rem 0.6rem", fontWeight: 500 }}
               >
                 {copy.tripcom}
               </a>
@@ -247,8 +236,14 @@ export default function HotelStayBlock({ city, areas, heading, intro, locale, as
           );
         })}
       </div>
-      {/* Stay22 map of the lead area, under the Klook buttons (task jtk-20261127-A30). */}
+      {/* Stay22 map of the lead area, under the cards (task jtk-20261127-A30). */}
       {mapKey && <Stay22Map address={HOTEL_AREA_MAP[mapKey]} label={pickText(HOTEL_AREAS[mapKey].name, loc)} locale={loc} />}
+      {/* Without the map, its disclosure still covers the Stay22 buttons (A50). */}
+      {!mapKey && (
+        <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.78rem", color: "var(--text-muted)" }}>
+          {STAY22_CAPTION[loc]}
+        </p>
+      )}
       {(def.guide || def.extra) && (
         <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.9rem" }}>
           {def.guide && (

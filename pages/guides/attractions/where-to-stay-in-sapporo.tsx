@@ -18,6 +18,7 @@ import {
   whereToStaySapporoTripPrep,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Where to Stay in Sapporo, added 29 Nov 2026 (task-jtk-20261129-02).
@@ -333,6 +334,11 @@ export default function WhereToStayInSapporoPage({ updated }: { updated: PageUpd
           </div>
         </div>
 
+        {/* Stay22 hotel map and button right after the answer (task jtk-20261221-A50). */}
+        <div className={styles.bodySection}>
+          <Stay22Map place="odori" withButton />
+        </div>
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare</span>
           <h2 className={styles.sectionTitle}>Where Is the Best Area to Stay in Sapporo?</h2>
@@ -369,7 +375,7 @@ export default function WhereToStayInSapporoPage({ updated }: { updated: PageUpd
           areas={["odori", "sapporoStation", "susukino"]}
           heading="Sapporo Hotels by Area: Odori, Sapporo Station, Susukino"
           intro="Which rooms are left, at what price, is a per-date question — open each area's search for your dates and compare two of them."
-          mapArea="odori"
+          mapArea={false}
         />
 
         <EsimCtaTop />

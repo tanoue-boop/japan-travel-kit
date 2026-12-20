@@ -1,7 +1,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import KlookStayAreas from "../../../components/KlookStayAreas";
-import { STAY22_OSAKA_MAPS } from "../../../lib/stay22";
+import { STAY22_OSAKA_MAPS, stay22MapsWithout } from "../../../lib/stay22";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
@@ -11,6 +11,7 @@ import { hreflangLinks } from "../../../components/Hreflang";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { whereToStayOsakaAreas, whereToStayOsakaTripPrep } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Where to Stay in Osaka — four areas compared on the lines that serve them and
@@ -420,6 +421,11 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
           </div>
         </div>
 
+        {/* Stay22 hotel map and button right after the answer (task jtk-20261221-A50). */}
+        <div className={styles.bodySection}>
+          <Stay22Map address={STAY22_OSAKA_MAPS.Namba} label="Namba" withButton />
+        </div>
+
         {/* Area comparison table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare</span>
@@ -557,7 +563,7 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
           heading="Where to Stay in Osaka: Hotel Search by Area"
           intro="This is the step the comparison above cannot finish. Which rooms are left, at what price, is a per-date question, so each area below links straight into Klook's own hotel search for that district — set your dates and compare two or three of them against each other."
           areas={whereToStayOsakaAreas}
-          maps={STAY22_OSAKA_MAPS}
+          maps={stay22MapsWithout(STAY22_OSAKA_MAPS, "Namba")}
         />
 
         {/* Question headings */}
