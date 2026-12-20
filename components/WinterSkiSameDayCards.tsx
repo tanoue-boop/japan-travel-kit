@@ -242,7 +242,7 @@ const P: Record<string, Product> = {
     text: {
       en: { kind: "eSIM", label: "Klook Japan eSIM", ctaLabel: "See eSIM options on Klook →", why: "Lift holds for wind, held trains and pick-up changes all reach your phone on the morning itself." },
       ko: { kind: "eSIM", label: "클룩 일본 eSIM", ctaLabel: "클룩 eSIM 보기 →", why: "강풍에 따른 리프트 운행 중지, 열차 지연, 픽업 변경 소식은 모두 당일 아침 휴대폰으로 옵니다." },
-      "zh-tw": { kind: "eSIM", label: "Klook 日本 eSIM", ctaLabel: "查看 Klook eSIM →", why: "強風停駛的纜車、延誤的列車與集合地點變更，都是當天早上傳到手機上。" },
+      "zh-tw": { kind: "eSIM", label: "Klook 日本 eSIM", ctaLabel: "查看 Klook eSIM →", why: "纜車因強風停駛、列車誤點與集合地點異動等通知，都是當天早上傳到手機上。" },
       "zh-cn": { kind: "eSIM", label: "Klook 日本 eSIM", ctaLabel: "查看 Klook eSIM →", why: "缆车因强风停运、列车延误或集合地点变更等通知，都会在当天早上发送到手机上。" },
       th: { kind: "eSIM", label: "Klook eSIM ญี่ปุ่น", ctaLabel: "ดู Klook eSIM →", why: "ประกาศลิฟต์หยุดให้บริการเพราะลมแรง รถไฟล่าช้า และการเปลี่ยนจุดนัดรับ ล้วนแจ้งผ่านมือถือในเช้าวันนั้น" },
     },

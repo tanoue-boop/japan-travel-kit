@@ -26,7 +26,7 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
     <>
       <strong>要吃到飽：Simbye 吃到飽</strong>，7 天 {f.simbyeUnl}（每天 {f.simbyePerDay7}；每天前 2 GB 高速，之後 1 Mbps）。需要每天
       3 GB 且熱點分享不設限：Airalo 吃到飽，7 天 {f.airaloUnl}。
-      <strong>每天高速流量最多：Klook 日本 eSIM。長期停留或需要日本門號：Sakura Mobile</strong>，其 au 吃到飽旅遊 eSIM 在手機本身使用時沒有每日上限（7 天 {f.sakuraVerdict7}）。
+      <strong>每天高速流量最多：Klook 日本 eSIM。長期停留或需要日本門號：Sakura Mobile</strong>，其 au 吃到飽旅遊 eSIM 在直接用手機上網時沒有每日上限（7 天 {f.sakuraVerdict7}）。
     </>
   ),
   answer: [
@@ -34,7 +34,7 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
       <strong>行動數據吃到飽的日本 eSIM，7 天與 15 天方案每天 {f.perDayRange}</strong>，從 Simbye 7 天 {f.simbyeUnl}（每天{" "}
       {f.simbyePerDay7}）到 Sakura Mobile {f.unlimitedAt("sakura", 7)}（定價，{f.prices}確認）。
       <strong>多數方案每天用完 1～3 GB 高速流量後就會降速</strong>：eSIM Go 在 1 GB 後、Simbye 在 2 GB 後、Airalo 在 3 GB 後，後兩者降到
-      1 Mbps 直到隔天。Klook eSIM 每天前 10 GB 維持高速（之後 128 kbps），Sakura Mobile 的 au（KDDI）方案表示手機本身使用沒有每日上限，Holafly
+      1 Mbps 直到隔天。Klook eSIM 每天前 10 GB 維持高速（之後 128 kbps），Sakura Mobile 的 au（KDDI）方案表示直接用手機上網沒有每日上限，Holafly
       也未公布每日門檻，但保留依公平使用政策降速的可能（條款於 {f.terms} 確認）。
     </>,
     <>
@@ -77,8 +77,8 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
     h2: "日本有真正吃到飽的 eSIM 嗎？",
     intro: (
       <>
-        多數方案沒有：行動數據不會中斷，但高速會在每天用完 1 GB（eSIM Go）、2 GB（Simbye）、3 GB（Airalo）或 10 GB（Klook eSIM）後結束。Sakura Mobile
-        的 au（KDDI）吃到飽 eSIM 與 Japan Wireless 5G 吃到飽（同樣是 KDDI）表示手機本身使用沒有每日速度限制，Holafly 則未公布，因此下表比較的是每天價格、每天高速流量，以及之後降到的速度。
+        多數方案沒有：上網不會中斷，但每天用完 1 GB（eSIM Go）、2 GB（Simbye）、3 GB（Airalo）或 10 GB（Klook eSIM）的高速流量後就會降速。Sakura Mobile
+        的 au（KDDI）吃到飽 eSIM 與 Japan Wireless 5G 吃到飽（同樣是 KDDI）表示直接用手機上網沒有每日速度限制，Holafly 則未公布，因此下表比較的是每天價格、每天高速流量，以及之後降到的速度。
       </>
     ),
     headers: ["方案", "7 天", "15 天", "每天價格（7 天／15 天）", "網路", "每天高速流量", "之後", "熱點分享", "購買"],
@@ -93,8 +93,8 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
       klook: { name: "Klook eSIM 吃到飽：每天高速流量最多", full: "每天 10 GB", after: "128 kbps，直到隔天", hotspot: "可以", network: "SoftBank 5G", buyLabel: "查看 Klook eSIM →", prices: ["依日期，見 Klook", "依日期，見 Klook"] },
       sakura: { name: "Sakura Mobile 吃到飽：無每日上限", full: "無每日上限（“high speed: unlimited”）", after: "未公布", hotspot: "依方案天數上限 30 GB 以下（1 天方案 2 GB）", network: "au（KDDI）5G", buyLabel: "查看 Sakura Mobile →" },
       ubigi: { name: "Ubigi Japan Unlimited", full: "整個方案 30 GB（15 天）、60 GB（30 天）", after: "剩餘天數 2 Mbps", hotspot: "可分享數據", network: "KDDI／NTT Docomo／SoftBank", buyLabel: "Ubigi 網站 →", prices: ["—", "不在價格資料中"] },
-      holafly: { name: "Holafly", full: "未公布每日門檻", after: "公平使用政策可能降速最多 1 天", hotspot: "購買的每天 1 GB（7 天方案共 7 GB）", network: f.network("holafly"), buyLabel: "無連結，改看 Airalo →" },
-      airalo: { name: "Airalo 吃到飽", full: "每天 3 GB（自啟用起每 24 小時）", after: "1 Mbps，直到 24 小時重置", hotspot: "可以，不限裝置數；計入 3 GB", network: f.network("airalo"), buyLabel: "查看 Airalo →" },
+      holafly: { name: "Holafly", full: "未公布每日門檻", after: "公平使用政策可能降速最多 1 天", hotspot: "每購買 1 天 1 GB（7 天方案共 7 GB）", network: f.network("holafly"), buyLabel: "本站無購買連結，請改看 Airalo →" },
+      airalo: { name: "Airalo 吃到飽", full: "每天 3 GB（自啟用起每 24 小時）", after: "1 Mbps，直到下一個 24 小時週期開始", hotspot: "可以，不限裝置數；計入 3 GB", network: f.network("airalo"), buyLabel: "查看 Airalo →" },
       esimgo: { name: "eSIM Go 吃到飽", full: "每 24 小時 1 GB", after: "降速（未標示速度），直到下一個 24 小時", hotspot: "所有方案皆可", network: f.esimgoNetwork, buyLabel: "查看 eSIM Go →" },
       japanwireless: {
         name: "Japan Wireless eSIM 5G 吃到飽：無每日上限",
@@ -169,7 +169,7 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
     hotspotH2: "日本吃到飽 eSIM 可以分享熱點嗎？",
     hotspot: (
       <>
-        本頁所有方案都可以，但上限不同。Airalo 不限制熱點分享與裝置數，但熱點流量計入每天 3 GB；Klook eSIM、Simbye、eSIM Go 與 Ubigi 都允許；Holafly 可分享購買的每天 1 GB；Sakura Mobile
+        本頁所有方案都可以，但上限不同。Airalo 不限制熱點分享與裝置數，但熱點流量計入每天 3 GB；Klook eSIM、Simbye、eSIM Go 與 Ubigi 都允許；Holafly 每購買 1 天可分享 1 GB；Sakura Mobile
         依方案天數限制熱點在 30 GB 以下（1 天方案 2 GB）。如果筆電是為了工作，{" "}
         <Link href="/guides/esim/japan-esim-business" style={linkStyle}>
           日本出差 eSIM 推薦（英文）
@@ -199,7 +199,7 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
       { dailyUse: "0.5～1 GB", who: "再加上社群網站與每天上傳照片", verdict: "通常不需要", buy: "10～20 GB 固定方案" },
       { dailyUse: "1～2 GB", who: "每天 1 小時 HD 影片或長時間視訊通話", verdict: "需要", buy: "Simbye 吃到飽（每天前 2 GB 高速）" },
       { dailyUse: "2～3 GB", who: "筆電用熱點、遠端工作", verdict: "需要", buy: "Airalo 吃到飽（每天 3 GB，熱點分享不設限）" },
-      { dailyUse: "超過 3 GB", who: "用手機長時間看串流影片", verdict: "需要", buy: "Klook eSIM（每天前 10 GB 高速）或 Sakura Mobile（手機本身使用無每日上限）" },
+      { dailyUse: "超過 3 GB", who: "用手機長時間看串流影片", verdict: "需要", buy: "Klook eSIM（每天前 10 GB 高速）或 Sakura Mobile（直接用手機上網無每日上限）" },
     ],
     sources: "每天高速流量門檻與熱點分享規定；每天用量是依下方活動表估算",
     activityIntro: "常見活動每天、每週的用量（約略）：",
@@ -239,7 +239,7 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
       airalo: {
         name: "Airalo 吃到飽",
         badge: "熱點分享不設限",
-        summary: `7 天 ${f.airaloUnl} 起（${f.prices}確認）。每天前 3 GB 高速，之後 1 Mbps 直到 24 小時重置，Airalo 表示熱點分享與裝置數都沒有限制。比 Simbye 與 eSIM Go 貴，但有 App 與即時客服。`,
+        summary: `7 天 ${f.airaloUnl} 起（${f.prices}確認）。每天前 3 GB 高速，之後 1 Mbps 直到下一個 24 小時週期開始，Airalo 表示熱點分享與裝置數都沒有限制。比 Simbye 與 eSIM Go 貴，但有 App 與即時客服。`,
         bestFor: "30 天以內的旅程，需要分享網路給筆電，並希望隨時找得到客服",
         pros: ["每天前 3 GB 高速", "未標示熱點分享上限", "App 與 24 小時即時客服"],
         cons: ["一週方案比 Simbye 與 eSIM Go 貴", "每天 3 GB 後 1 Mbps", "只提供數據服務：不能通話、收發簡訊"],
@@ -249,7 +249,7 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
         name: "eSIM Go 吃到飽",
         badge: "1 天起就有吃到飽",
         summary: `7 天 ${f.esimgoUnl} 起（${f.prices}確認）。依其日本頁面（${f.terms}確認），吃到飽方案每 24 小時前 1 GB 高速，之後降速直到下一個 24 小時，使用 KDDI 與 NTT Docomo。所有方案都可分享熱點，而且有 Simbye 沒有的 1 天吃到飽方案。`,
-        bestFor: "1～5 天的短程旅行，希望行動數據不會中斷，且每天用量低於 1 GB",
+        bestFor: "1～5 天的短天期旅行，希望行動數據不會中斷，且每天用量低於 1 GB",
         pros: ["1 天起就有吃到飽", "所有方案都可分享熱點", "本頁 7 天吃到飽價格第二低"],
         cons: ["每天只有 1 GB 高速", "最長的吃到飽方案只有 15 天", "只提供數據服務：沒有日本門號，不能通話"],
         cta: "查看 eSIM Go 吃到飽 →",
@@ -257,17 +257,17 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
       holafly: {
         name: "Holafly",
         badge: "無每日門檻",
-        summary: `最知名的日本吃到飽 eSIM，手機本身使用未公布每日門檻（公平使用政策可能降速最多 1 天），但熱點分享每天上限 1 GB。使用 ${f.network("holafly")}，從短程 ${f.holaflyFrom} 到一個月 ${f.holafly30}（${f.prices}確認）。排在這裡是因為比 Simbye 與 eSIM Go 貴，本站也沒有它的連結。`,
+        summary: `最知名的日本吃到飽 eSIM，直接用手機上網未公布每日門檻（公平使用政策可能降速最多 1 天），但熱點分享每天上限 1 GB。使用 ${f.network("holafly")}，從短程 ${f.holaflyFrom} 到一個月 ${f.holafly30}（${f.prices}確認）。排在這裡是因為比 Simbye 與 eSIM Go 貴，本站也沒有它的連結。`,
         bestFor: "只用手機大量上網，不分享網路給筆電",
-        pros: ["手機本身使用無每日門檻", "1～30 天方案", "出發前購買，QR Code 立即寄送"],
-        cons: ["熱點分享為購買的每天 1 GB", "比 Simbye 與 eSIM Go 貴", "只提供數據服務：不能語音通話"],
+        pros: ["直接用手機上網無每日門檻", "1～30 天方案", "出發前購買，QR Code 立即寄送"],
+        cons: ["熱點分享為每購買 1 天 1 GB", "比 Simbye 與 eSIM Go 貴", "只提供數據服務：不能語音通話"],
         cta: "查看 Airalo 吃到飽 →",
         note: "本站連結無法購買 Holafly，建議改用 Airalo。",
       },
       sakura: {
         name: "Sakura Mobile",
         badge: "日本在地客服",
-        summary: `Sakura Mobile 的吃到飽旅遊 eSIM 使用 au/KDDI，手機本身使用無每日上限，熱點分享依方案天數上限 30 GB 以下，價格從 ${f.sakuraUnl} 到 ${f.sakuraUnl30}（官網含稅價 7 天 ¥5,775、30 天 ¥14,575），長期停留另有 Docomo 每天 3 GB 方案。這是日本在地的選擇：有英語電話客服，也有附語音選項的實體 SIM 方案，適合需要撥打日本當地電話的旅客。`,
+        summary: `Sakura Mobile 的吃到飽旅遊 eSIM 使用 au/KDDI，直接用手機上網無每日上限，熱點分享依方案天數上限 30 GB 以下，價格從 ${f.sakuraUnl} 到 ${f.sakuraUnl30}（官網含稅價 7 天 ¥5,775、30 天 ¥14,575），長期停留另有 Docomo 每天 3 GB 方案。這是日本在地的選擇：有英語電話客服，也有附語音選項的實體 SIM 方案，適合需要撥打日本當地電話的旅客。`,
         bestFor: "長期停留的旅客，以及需要日本在地英語客服或語音通話 SIM 的人",
         pros: ["日本在地英語客服", "吃到飽（au/KDDI）或每天 3 GB（Docomo）eSIM 方案", "有語音通話 SIM 方案", "3 天到 30 天以上的方案"],
         cons: ["本頁最貴的吃到飽方案", "熱點分享上限依方案天數而定", "初次設定稍微費時"],
@@ -276,7 +276,7 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
     },
   },
   compare: {
-    label: "並排比較",
+    label: "方案對照比較",
     h2: "吃到飽 vs 大流量固定方案：完整比較",
     headers: ["項目", "Holafly", "Simbye 吃到飽", "Sakura Mobile", "Airalo 10 GB"],
     rows: [
@@ -304,17 +304,17 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
       { usage: "5 GB 以下", rec: "Simbye、eSIM Go 或 Airalo", reason: "比任何吃到飽方案都便宜得多" },
       { usage: "5～10 GB", rec: `Simbye 10 GB（${f.usdAtLeast("simbye", 10)}）、eSIM Go 10 GB（${f.usdAtLeast("esimgo", 10)}）或 Airalo 10 GB（${f.usdAtLeast("airalo", 10)}）`, reason: "對一般觀光客來說價格與流量比例最好" },
       { usage: "10～15 GB", rec: `Simbye 20 GB（${f.usdAtLeast("simbye", 20)}）或 Simbye 吃到飽（7 天 ${f.simbyeUnl}）`, reason: "超過一週時，較大的固定方案通常更便宜" },
-      { usage: "15 GB 以上", rec: "依每日高速流量門檻挑選吃到飽方案", reason: "每天 2～3 GB 高速就夠用；超過的話選 Klook eSIM（每天 10 GB）或手機本身使用未公布每日上限的 Sakura Mobile" },
+      { usage: "15 GB 以上", rec: "依每日高速流量門檻挑選吃到飽方案", reason: "每天 2～3 GB 高速就夠用；超過的話選 Klook eSIM（每天 10 GB）或直接用手機上網未公布每日上限的 Sakura Mobile" },
     ],
     ruleSources: "每日門檻；方案價格來自每天更新的價格資料",
     after: `10 GB 是分界點。低於 10 GB，固定方案便宜得多；高於 10 GB，多付錢之前請先比較較大的固定方案與 Simbye 吃到飽 ${f.simbyeUnl}。`,
   },
   holafly: {
-    label: "誠實回答",
+    label: "實際情況",
     h2: "Holafly 在日本真的吃到飽嗎？",
     paras: [
       <>
-        手機本身使用大致是：沒有公布每日門檻，但日本頁面表示公平使用政策可能限速，最多不超過 1 天。熱點分享則不是：熱點分享限制為購買的每天 1 GB（7 天方案共 7 GB，Holafly 日本頁面，2026 年 11 月 22 日），所以不適合筆電使用（{f.terms}確認）。
+        直接用手機上網大致是：沒有公布每日門檻，但日本頁面表示公平使用政策可能限速，最多不超過 1 天。熱點分享則不是：熱點分享限制為每購買 1 天 1 GB（7 天方案共 7 GB，Holafly 日本頁面，2026 年 11 月 22 日），所以不適合用手機熱點讓筆電上網（{f.terms}確認）。
       </>,
       <>
         網路方面要注意：Holafly 在日本標示的是 {f.network("holafly")}，不是 Docomo。兩者在城市、觀光地區與主要鐵路沿線都很穩定，鄉間地區則是 Docomo 涵蓋較廣。在熱門觀光地（東京、京都、大阪、廣島、北海道各城市），實際上沒有差別。
@@ -354,7 +354,7 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
     items: [
       {
         q: "日本有真正吃到飽的 eSIM 嗎？",
-        a: `多數方案沒有：行動數據不會中斷，但高速會結束。eSIM Go 每 24 小時 1 GB 後降速，Simbye 每天 2 GB 後（之後 1 Mbps），Airalo 每天 3 GB 後（1 Mbps），Klook eSIM 每天 10 GB 後（128 kbps），Ubigi 則在 15 天 30 GB 或 30 天 60 GB 後（2 Mbps）。手機本身使用方面，Sakura Mobile 的 au（KDDI）吃到飽 eSIM 標示「high speed: unlimited」且無每日上限；Holafly 未公布上限，但表示公平使用政策可能降速最多 1 天，兩者都限制熱點流量。條款於 ${f.terms}在各業者官方頁面確認。`,
+        a: `多數方案沒有：行動數據不會中斷，但高速會結束。eSIM Go 每 24 小時 1 GB 後降速，Simbye 每天 2 GB 後（之後 1 Mbps），Airalo 每天 3 GB 後（1 Mbps），Klook eSIM 每天 10 GB 後（128 kbps），Ubigi 則在 15 天 30 GB 或 30 天 60 GB 後（2 Mbps）。直接用手機上網方面，Sakura Mobile 的 au（KDDI）吃到飽 eSIM 標示「high speed: unlimited」且無每日上限；Holafly 未公布上限，但表示公平使用政策可能降速最多 1 天，兩者都限制熱點流量。條款於 ${f.terms}在各業者官方頁面確認。`,
       },
       {
         q: "日本吃到飽 eSIM 每天多少錢？",
@@ -370,7 +370,7 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
       },
       {
         q: "日本吃到飽 eSIM 可以分享熱點嗎？",
-        a: `可以，本頁比較的所有方案都可以，但上限不同。Airalo 表示熱點分享與裝置數沒有限制，但熱點流量計入每天 3 GB 高速流量；Klook eSIM、Simbye、eSIM Go 與 Ubigi 都允許；Holafly 可分享購買的每天 1 GB；Sakura Mobile 依方案天數限制熱點在 30 GB 以下。要分享網路給筆電，Klook eSIM（每天 10 GB）或 Airalo 是比較穩妥的選擇（${f.terms}確認）。`,
+        a: `可以，本頁比較的所有方案都可以，但上限不同。Airalo 表示熱點分享與裝置數沒有限制，但熱點流量計入每天 3 GB 高速流量；Klook eSIM、Simbye、eSIM Go 與 Ubigi 都允許；Holafly 每購買 1 天可分享 1 GB；Sakura Mobile 依方案天數限制熱點在 30 GB 以下。要分享網路給筆電，Klook eSIM（每天 10 GB）或 Airalo 是比較穩妥的選擇（${f.terms}確認）。`,
       },
     ],
   },
