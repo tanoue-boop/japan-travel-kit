@@ -669,7 +669,11 @@ export default function DoesEsimWorkInJapanPage({ updated }: { updated: PageUpda
             number. How they compare on price, data and tethering is in the{" "}
             <Link href="/guides/esim/best-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               best eSIM for Japan 2026 comparison
-            </Link>.
+            </Link>, and which network each eSIM that Reddit threads name runs on is in the{" "}
+            <Link href="/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Japan eSIM Reddit recommendations
+            </Link>{" "}
+            table.
           </p>
           <a
             href={link("sakura")}

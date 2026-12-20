@@ -644,7 +644,9 @@ export default function JapanAirportSimCardsPage({ updated }: { updated: PageUpd
             <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan 2026 guide</Link>; if you want
             no hard stop on data, the{" "}
             <Link href="/guides/esim/japan-esim-unlimited" style={linkStyle}>unlimited data eSIM for Japan</Link>{" "}
-            page compares each plan&apos;s daily speed cap, network and hotspot limit.
+            page compares each plan&apos;s daily speed cap, network and hotspot limit. eSIM, physical SIM and pocket WiFi
+            side by side, with the eSIMs Reddit threads name, are on the{" "}
+            <Link href="/guides/esim/best-esim-japan-reddit" style={linkStyle}>best eSIM for Japan Reddit</Link> page.
           </p>
         </section>
 

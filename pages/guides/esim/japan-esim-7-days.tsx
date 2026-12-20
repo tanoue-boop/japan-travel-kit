@@ -373,7 +373,9 @@ export default function JapanEsim7DaysPage({ updated }: { updated: PageUpdated }
             compares every size by price per GB. For the network, daily speed cap, tethering and phone-number
             differences between providers, see the{" "}
             <Link href="/guides/esim/best-esim-japan" className={tools.inlineLink}>best eSIM for Japan 2026</Link>{" "}
-            comparison.
+            comparison. Ubigi, Saily, Jetpac and Nomad, which Reddit threads also name, are priced for 7 days on the{" "}
+            <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>best eSIM for Japan on Reddit</Link>{" "}
+            page.
           </p>
         </section>
 

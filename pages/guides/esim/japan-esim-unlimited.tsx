@@ -582,7 +582,9 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
             included, is on the{" "}
             <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>how much does an eSIM cost in Japan</Link> page, the
             overall ranking is in{" "}
-            <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan</Link>, and
+            <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan</Link>, the daily caps of
+            the unlimited plans Reddit threads name (Saily, Ubigi and Jetpac at 5 GB a day) are on{" "}
+            <Link href="/guides/esim/best-esim-japan-reddit" style={linkStyle}>best eSIM for Japan Reddit picks, checked</Link>, and
             for a ten-day trip the{" "}
             <Link href="/guides/esim/japan-esim-10-days" style={linkStyle}>Japan eSIM for 10 days</Link> guide sets the
             cheapest unlimited plan against a 10 GB one. The{" "}

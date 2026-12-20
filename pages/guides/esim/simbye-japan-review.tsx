@@ -707,6 +707,11 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
             <Link href="/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>Every plan by price per GB →</Link>
           </p>
           <p className={styles.bodyText}>
+            Simbye against the Japan eSIMs Reddit threads name most — Airalo, Holafly, Ubigi, Saily, Jetpac and Nomad — on
+            network, 7-day price, daily cap and tethering:{" "}
+            <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>what eSIM Reddit recommends for Japan</Link>.
+          </p>
+          <p className={styles.bodyText}>
             On list price at 10 GB: Simbye {priceAtLeastLabel("simbye", 10)}, eSIM Go {priceAtLeastLabel("esimgo", 10)},
             Airalo {priceAtLeastLabel("airalo", 10)} (checked {pricesCheckedAt}). Want a different provider? Klook
             sells a SoftBank 5G / IIJ (docomo) Japan eSIM, and Japan Wireless sells a 5G unlimited eSIM, with the
