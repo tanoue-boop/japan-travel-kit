@@ -3,7 +3,8 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../components/ProductTicketGuide";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
-import { legolandDiscoveryCenterTokyoTicket } from "../../../lib/klook-links";
+import { klookEsim, legolandDiscoveryCenterTokyoTicket, type KlookSameDayCard } from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { shinagawaAquariumTicket, maxellAquaParkShinagawaTicket, sumidaAquariumTicket } from "../../../lib/klook-links-a35";
 
 // Task jtk-20261202-A35 (day 6, run 28 Nov 2026). Every figure is from Shinagawa
@@ -14,10 +15,41 @@ import { shinagawaAquariumTicket, maxellAquaParkShinagawaTicket, sumidaAquariumT
 // /access_bus (free shuttle bus from the east exit rotary stop 6 at Oimachi Station, about
 // 15 minutes, schedule on a calendar; address 3-2-1 Katsushima, Shinagawa-ku).
 // No Klook price is printed (Klook answers with 403).
+// jtk-20261220-C01 (20 Dec 2026): re-read aquarium.gr.jp/price and the top page by node fetch (10:00–17:00,
+// entry until 16:30; 1,350 / 600 / 300 / 65+ 1,200 unchanged) and aqua-park.jp/aqua/info/ for Maxell Aqua
+// Park Shinagawa (adult 2,800 yen, elementary and junior high 1,300, age 4+ 800). Google's top results mix the
+// two aquariums, so the first sentence separates them. First title change for this page.
 const ROUTE = "/guides/attractions/shinagawa-aquarium-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-20");
 const OFFICIAL = "https://www.aquarium.gr.jp/price";
 const BUS = "https://www.aquarium.gr.jp/access_bus";
+const AQUA_PARK = "https://www.aqua-park.jp/aqua/info/";
+
+// Same-day cards under the answer: the other Shinagawa aquarium (5%), Sumida Aquarium (5%) and the Klook eSIM
+// (20%). No prices.
+const SAME_DAY_CARDS: KlookSameDayCard[] = [
+  {
+    kind: "The other Shinagawa aquarium",
+    label: maxellAquaParkShinagawaTicket.title,
+    why: "If you meant the aquarium by Shinagawa Station: Maxell Aqua Park is inside the Shinagawa Prince Hotel complex, a different building from Shinagawa Aquarium.",
+    ctaLabel: "Check Maxell Aqua Park tickets →",
+    url: maxellAquaParkShinagawaTicket.url,
+  },
+  {
+    kind: "Another aquarium",
+    label: sumidaAquariumTicket.title,
+    why: "The aquarium at the foot of Tokyo Skytree, for a second aquarium on another day.",
+    ctaLabel: "Check Sumida Aquarium tickets →",
+    url: sumidaAquariumTicket.url,
+  },
+  {
+    kind: "eSIM",
+    label: "Klook Japan eSIM",
+    why: "The free shuttle from Oimachi runs to a calendar on the aquarium's site, so you want data to check it on the day.",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+  },
+];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -28,23 +60,26 @@ export default function ShinagawaAquariumTicketsPage({ updated }: { updated: Pag
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Shinagawa Aquarium Tickets"
-      title="Shinagawa Aquarium Tickets 2026: Price, Hours & Free Bus"
-      description="Shinagawa Aquarium is ¥1,350 for adults and ¥600 for pupils, open 10:00–17:00, with a free shuttle bus from Oimachi. Not the same as Maxell Aqua Park."
-      h1={<>Shinagawa Aquarium Tickets 2026: <br />Price, Hours &amp; Free Bus</>}
+      crumb="Shinagawa Aquarium Tickets 2026"
+      title="Shinagawa Aquarium Tickets 2026: ¥1,350, Hours & Free Bus"
+      description="Shinagawa Aquarium tickets 2026: ¥1,350 adults, ¥600 pupils, 10:00–17:00 (entry to 16:30), free bus from Oimachi. Not Maxell Aqua Park Shinagawa (¥2,800)."
+      h1={<>Shinagawa Aquarium Tickets 2026: <br />¥1,350, Hours &amp; Free Bus</>}
       subtitle="The aquarium in Katsushima, Shinagawa — not the Maxell Aqua Park by Shinagawa Station: prices, hours and the free bus."
       badges={[`Checked ${CHECKED}`, "¥1,350 adult", "Tokyo"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="Which Shinagawa aquarium, and what else to book" cards={SAME_DAY_CARDS} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            A Shinagawa Aquarium ticket is <strong>¥1,350 for adults</strong> (high school and up), ¥600 for
-            elementary and junior high pupils, ¥300 for children aged 4 and over and ¥1,200 for over-65s.
+            Shinagawa Aquarium (in Katsushima, Shinagawa-ku) is not Maxell Aqua Park Shinagawa (by Shinagawa
+            Station). A Shinagawa Aquarium ticket is <strong>¥1,350 for adults</strong> (high school and up) and ¥600
+            for elementary and junior high pupils, open <strong>10:00–17:00</strong> with entry until 16:30; Maxell
+            Aqua Park Shinagawa is <strong>¥2,800 for adults</strong> and ¥1,300 for pupils.
           </p>
           <p className={styles.bodyText}>
-            It is open <strong>10:00–17:00</strong>, with entry until 16:30. A free shuttle bus runs from stop 6 at
-            the east exit of Oimachi Station (about 15 minutes). This is a different aquarium from Maxell Aqua
-            Park Shinagawa. Klook sells the ticket. Shinagawa Aquarium, checked {CHECKED}.
+            At Shinagawa Aquarium children aged 4 and over pay ¥300 and over-65s ¥1,200. A free shuttle bus runs from
+            stop 6 at the east exit of Oimachi Station (about 15 minutes). Klook sells tickets for both aquariums.
+            Shinagawa Aquarium and Maxell Aqua Park, checked {CHECKED}.
           </p>
         </>
       }
@@ -74,19 +109,47 @@ export default function ShinagawaAquariumTicketsPage({ updated }: { updated: Pag
           table: {
             head: ["Ticket", "Price"],
             rows: [
-              ["Adult (high school and up)", "¥1,350"],
+              ["Answer: adult (high school and up)", "¥1,350"],
               ["Senior (65+)", "¥1,200"],
               ["Elementary and junior high", "¥600"],
               ["Child (4+)", "¥300"],
             ],
             note: (
               <>
-                Shinagawa Aquarium prices, checked {CHECKED}.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.
+                Last checked: 2026-12-20. Shinagawa Aquarium prices:{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{OFFICIAL}</a>.
                 Klook sells the ticket at its own price.
               </>
             ),
           },
+        },
+        {
+          label: "Which aquarium?",
+          title: "Is Shinagawa Aquarium the same as Maxell Aqua Park Shinagawa?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              No. They are two different aquariums: Shinagawa Aquarium is in a park in Katsushima, reached from
+              Oimachi, and Maxell Aqua Park is by Shinagawa Station.
+            </p>
+          ),
+          table: {
+            head: ["", "Shinagawa Aquarium", "Maxell Aqua Park Shinagawa"],
+            rows: [
+              ["Answer: adult ticket", "¥1,350", "¥2,800"],
+              ["Elementary / junior high", "¥600", "¥1,300"],
+              ["Age 4+", "¥300", "¥800"],
+              ["Where", "Katsushima, Shinagawa-ku (free bus from Oimachi)", "By Shinagawa Station"],
+            ],
+            note: (
+              <>
+                Last checked: 2026-12-20.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{OFFICIAL}</a>{" "}
+                and{" "}
+                <a href={AQUA_PARK} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{AQUA_PARK}</a>.
+              </>
+            ),
+          },
+          ctas: [{ href: maxellAquaParkShinagawaTicket.url, label: "Maxell Aqua Park Shinagawa tickets on Klook →" }],
         },
         {
           label: "Getting there",
@@ -124,7 +187,7 @@ export default function ShinagawaAquariumTicketsPage({ updated }: { updated: Pag
           a: `¥1,350 for adults (high school and up), ¥1,200 for over-65s, ¥600 for elementary and junior high pupils and ¥300 for children aged 4 and over. Checked ${CHECKED}.`,
         },
         {
-          q: "What are the opening hours?",
+          q: "What are Shinagawa Aquarium's opening hours?",
           a: "10:00–17:00, with entry until 16:30.",
         },
         {
@@ -133,7 +196,7 @@ export default function ShinagawaAquariumTicketsPage({ updated }: { updated: Pag
         },
         {
           q: "Is it the same as Maxell Aqua Park Shinagawa?",
-          a: "No. Maxell Aqua Park is by Shinagawa Station; Shinagawa Aquarium is in Katsushima, reached from Oimachi.",
+          a: "No. Maxell Aqua Park is by Shinagawa Station and costs ¥2,800 for adults; Shinagawa Aquarium is in Katsushima, reached from Oimachi, and costs ¥1,350.",
         },
         {
           q: "Can I buy Shinagawa Aquarium tickets on Klook?",

@@ -380,7 +380,7 @@ export default function KoTeamLabTokyoPage({ updated }: { updated: PageUpdated }
             { href: "/ko/guides/attractions/tokyo-disney-tickets", title: "도쿄 디즈니랜드·디즈니씨 티켓 2026 가격·예약 방법" },
             { href: "/ko/guides/attractions/teamlab-kyoto-tickets", title: "팀랩 바이오보텍스 교토 입장권 ¥3,800, 운영 시간" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Fukuoka 티켓 2026: 가격, 운영 시간, 예약(영어)" },
-            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비" },
+            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통비 2026: 하루 얼마? 지하철 180엔~·패스 비교" },
           ]}
         />
       </div>

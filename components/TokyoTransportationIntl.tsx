@@ -80,7 +80,8 @@ export type TokyoTransportationCopy = {
   eyebrow: (updated: string) => string;
   heroSubtitle: ReactNode;
   badges: (updated: string) => string[];
-  quick: { label: string; answer: ReactNode; stats: [string, string][]; cta: string };
+  /** `ctaSubway`: optional second button to the Tokyo Subway Ticket (5%) beside the Suica one (ko, 20 Dec 2026). */
+  quick: { label: string; answer: ReactNode; stats: [string, string][]; cta: string; ctaSubway?: string };
   perDay: Section & { intro: ReactNode; table: Table; note: ReactNode };
   fares: Section & { intro: ReactNode; table: Table; note: ReactNode };
   modes: Section & { intro: ReactNode; table: Table; note: ReactNode; airport: ReactNode };
@@ -207,9 +208,20 @@ export default function TokyoTransportationIntl({ copy, updated }: { copy: Tokyo
                 </div>
               ))}
             </div>
-            <KlookLink href={suicaUrl} className={styles.verdictBtn} target="_blank" rel={KLOOK_REL}>
-              {copy.quick.cta}
-            </KlookLink>
+            {copy.quick.ctaSubway ? (
+              <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+                <KlookLink href={suicaUrl} className={styles.verdictBtn} target="_blank" rel={KLOOK_REL}>
+                  {copy.quick.cta}
+                </KlookLink>
+                <KlookLink href={subwayUrl} className={styles.verdictBtn} target="_blank" rel={KLOOK_REL}>
+                  {copy.quick.ctaSubway}
+                </KlookLink>
+              </div>
+            ) : (
+              <KlookLink href={suicaUrl} className={styles.verdictBtn} target="_blank" rel={KLOOK_REL}>
+                {copy.quick.cta}
+              </KlookLink>
+            )}
           </div>
         </div>
 

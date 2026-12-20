@@ -107,8 +107,27 @@ import ShinkansenWhereToBuy, { JbtButton } from "../../../components/ShinkansenW
  *    boards directly on the Tokyo–Osaka route.
  */
 
+/*
+ * 20 Dec 2026 (task jtk-20261220-C01, CTR): GSC 28 days landed on "trains from tokyo to osaka december 28, 2026"
+ * (and 26 / 10 December) with 0 clicks, i.e. "are there seats over New Year?". Title unchanged (already changed
+ * twice); description, H1, lead, a New Year H2 and one FAQ answer that. Read on 20 Dec 2026:
+ *  - JR Central / JR West release of 7 Jan 2026 (jr-central.co.jp/news/release/_pdf/000044849.pdf): every Nozomi
+ *    Tokyo–Hakata is reserved-only 25 Dec 2026 – 5 Jan 2027; non-reserved tickets ride in the deck only;
+ *  - JR Central release of 10 Dec 2026 (000046246.pdf): 2.4 million Tokaido seats booked by 9 Dec, peak days 29 Dec
+ *    (down) and 3 Jan (up); trains leaving Tokyo on the mornings of 26, 29 and 30 Dec and arriving on the afternoons
+ *    of 2 and 3 Jan are the crowded ones, others mostly have seats;
+ *  - railway.jr-central.co.jp/nozomi/: reserved seats on sale at 10:00 one month ahead (smartEX up to a year);
+ *  - JR Central season calendar (railway.jr-central.co.jp/ticket-rule/rule30.html, read for R04 the same day):
+ *    highest peak +¥400 on 29–30 Dec and 2–3 Jan, peak +¥200 on 25–28 Dec, 31 Dec and 4 Jan;
+ *  - smartEX reserved-seat PDF: Tokyo–Shin-Osaka Nozomi ¥14,520 (unchanged); traininfo JSON for Sun 20 Dec:
+ *    137 Nozomi, 141–150 min, median 147.
+ */
 const OWN = checkedLabel("2026-11-30");
 const EARLIER = checkedLabel("2026-11-21");
+const YEAR_END = checkedLabel("2026-12-20");
+const NOZOMI_RELEASE = "https://jr-central.co.jp/news/release/_pdf/000044849.pdf";
+const BOOKINGS_RELEASE = "https://jr-central.co.jp/news/release/_pdf/000046246.pdf";
+const SEASON_URL = "https://railway.jr-central.co.jp/ticket-rule/rule30.html";
 
 const tokyoOsaka = fares.segments.find((s) => s.id === "tokyo-shin-osaka")!;
 const yen = (n: number) => `¥${n.toLocaleString("en-US")}`;
@@ -282,6 +301,10 @@ const altRows = [
 
 const faqItems = [
   {
+    q: "Can you get Tokyo to Osaka shinkansen seats over New Year 2026-27?",
+    a: `Yes, but book them: from 25 December 2026 to 5 January 2027 every Nozomi is reserved-only, so a non-reserved ticket only gets you a place in the deck. JR Central's count on 9 December showed the trains leaving Tokyo on the mornings of 26, 29 and 30 December, and those reaching Tokyo on the afternoons of 2 and 3 January, as the crowded ones, with seats on most others. Reserved seats are ¥200 more on 25–28 and 31 December and 4 January and ¥400 more on 29–30 December and 2–3 January; they go on sale at 10:00 one month ahead. Checked on JR Central's releases, ${YEAR_END}.`,
+  },
+  {
     q: "How much is the Shinkansen from Tokyo to Osaka?",
     a: `${WINDOW_NOZOMI} one way for a reserved Ordinary seat on the Nozomi at the station window, or ${SMART_NOZOMI} on JR's smartEX. The Hikari and Kodama are ${WINDOW_HIKARI} reserved (${SMART_HIKARI} on smartEX), and a non-reserved seat on any of them is ${NON_RESERVED}. The cheapest official fare is smartEX's EX Hayatoku 7 at ${HAYATOKU7} on a Hikari or Kodama booked at least 7 days ahead (EX Hayatoku 21 on the Nozomi is ${HAYATOKU21}), with limited seats and no sales on busy-period exclusion days. Regular reserved prices are for the regular season: ¥200 more on peak dates, ¥400 more in the top season and ¥200 less off-peak. Checked on smartEX's and JR Central's own pages, ${OWN}.`,
   },
@@ -297,15 +320,11 @@ const faqItems = [
     q: "Is the JR Pass worth it for Tokyo to Osaka?",
     a: `No, not for Tokyo to Osaka alone. Two reserved Nozomi seats on smartEX are ¥29,040, against ${JR_PASS_ONLINE} for a 7-day Ordinary pass online or ${JR_PASS_ORDER} from an overseas agency (prices since 1 October 2026). The pass also does not cover the Nozomi without a ${NOZOMI_TICKET} ticket per ride, sold only at JR stations in Japan. It starts to pay when the same week reaches Hiroshima, Kanazawa or Tohoku. Checked on japanrailpass.net, ${OWN}.`,
   },
-  {
-    q: "Which side to sit on to see Mt Fuji from Tokyo to Osaka?",
-    a: "The right-hand side going west: Seat E in an Ordinary car, or Seat D in the Green Car, which are the seats JR Central's own guides name. Non-reserved cars cannot guarantee either, so reserve the seat, and JR Central notes the mountain may not be visible, depending on the weather. Checked on global.jr-central.co.jp, 21 Nov 2026.",
-  },
 ];
 
 const TITLE = "Tokyo to Osaka Shinkansen 2026: Price, Time & How to Book";
 const DESCRIPTION =
-  "Tokyo to Osaka Shinkansen: the Nozomi takes 2h27m and costs ¥14,720 reserved, ¥13,870 non-reserved, from ¥12,490 early. How to book, JR Pass, Fuji side.";
+  "Tokyo to Osaka Shinkansen: Nozomi ¥14,720 reserved, 2h27m. 25 Dec–5 Jan every Nozomi is reserved-only and 26, 29, 30 Dec mornings fill first. How to book.";
 const ROUTE = "/guides/transport/tokyo-to-osaka-shinkansen";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
@@ -383,7 +402,7 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
                   name: "Transport & Getting Around",
                   item: "https://www.japan-travel-kit.com/guides/transport",
                 },
-                { "@type": "ListItem", position: 4, name: "Tokyo to Osaka Shinkansen", item: URL },
+                { "@type": "ListItem", position: 4, name: "Tokyo to Osaka Shinkansen 2026", item: URL },
               ],
             }),
           }}
@@ -405,7 +424,7 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Tokyo to Osaka Shinkansen</span>
+          <span className={styles.breadCurrent}>Tokyo to Osaka Shinkansen 2026</span>
         </div>
       </div>
 
@@ -414,7 +433,7 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Tokyo to Osaka Shinkansen 2026: <br />Price, Time &amp; How to Book
+            Tokyo to Osaka Shinkansen 2026: <br />Price, Time &amp; How to Book (New Year Seats Too)
           </h1>
           <p className={styles.heroSubtitle}>
             What each seat costs on the Nozomi, Hikari and Kodama, how long the bullet train takes, whether a
@@ -450,6 +469,12 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
             Kodama booked at least 7 days ahead ({HAYATOKU21} for a Nozomi on EX Hayatoku 21), and a
             non-reserved seat on any train is {NON_RESERVED}. A JR Pass covers the Hikari but not the Nozomi
             without a {NOZOMI_TICKET} ticket, so for one return trip single tickets are cheaper.
+          </p>
+          <p className={styles.bodyText}>
+            <strong>Travelling over New Year?</strong> From <strong>25 December 2026 to 5 January 2027 every Nozomi is
+            reserved-only</strong>, reserved seats cost ¥200–¥400 more, and the trains out of Tokyo on the mornings of 26, 29
+            and 30 December are the first to fill; seats go on sale at 10:00 one month ahead. JR Central, checked{" "}
+            {YEAR_END}.
           </p>
         </section>
 
@@ -494,6 +519,69 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
         {/* jtk-20261204-04: same-day cards under the first Klook button — Umeda hotels 6.5%,
             Osaka Amazing Pass 5%, eSIM 20%. Same-day luggage delivery stays in the booking section below. */}
         <KlookSameDayCards heading="What to Book the Same Day as Your Seat" cards={tokyoOsakaSameDayCards} />
+
+        {/* jtk-20261220-C01: the New Year question the landed searches ask, answered with JR Central's own releases. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>New Year 2026-27</span>
+          <h2 className={styles.sectionTitle}>Can You Get Tokyo to Osaka Shinkansen Seats Over New Year 2026-27?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Yes, if you reserve: every Nozomi is reserved-only from 25 December to 5 January, and on 9 December JR Central
+            reported seats on most trains except the busiest mornings out of Tokyo and afternoons back.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Dates", "Nozomi seats", "Reserved price vs regular", "Crowding (JR Central, 9 Dec)"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>Answer: 25 Dec 2026 – 5 Jan 2027</td>
+                    <td style={{ fontSize: "0.88rem" }}><strong>Reserved-only</strong> (non-reserved = deck)</td>
+                    <td style={{ fontSize: "0.88rem" }}>+¥200 or +¥400 by date</td>
+                    <td style={{ fontSize: "0.88rem" }}>Seats on most trains</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>26, 29, 30 Dec (from Tokyo)</td>
+                    <td style={{ fontSize: "0.88rem" }}>Reserved-only</td>
+                    <td style={{ fontSize: "0.88rem" }}>26 Dec +¥200; 29–30 Dec +¥400 ({WINDOW_NOZOMI} → ¥15,120)</td>
+                    <td style={{ fontSize: "0.88rem" }}>Morning departures crowded; 29 Dec is the peak day</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>25, 27, 28, 31 Dec and 4 Jan</td>
+                    <td style={{ fontSize: "0.88rem" }}>Reserved-only (to 5 Jan)</td>
+                    <td style={{ fontSize: "0.88rem" }}>+¥200 ({WINDOW_NOZOMI} → ¥14,920)</td>
+                    <td style={{ fontSize: "0.88rem" }}>Not named as crowded</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>2–3 Jan (back to Tokyo)</td>
+                    <td style={{ fontSize: "0.88rem" }}>Reserved-only</td>
+                    <td style={{ fontSize: "0.88rem" }}>+¥400</td>
+                    <td style={{ fontSize: "0.88rem" }}>Afternoon arrivals in Tokyo crowded; 3 Jan is the peak day</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-20. JR Central:{" "}
+            <a href={NOZOMI_RELEASE} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>all-reserved Nozomi periods</a>,{" "}
+            <a href={BOOKINGS_RELEASE} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>year-end bookings (10 Dec 2026)</a>,{" "}
+            <a href={SEASON_URL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>season calendar</a>. Prices
+            are the station Nozomi reserved fare plus the season charge; smartEX is ¥200 less. Hikari and Kodama keep
+            non-reserved cars.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <JbtButton route="tokyoOsaka" />
+            <KlookLink href={shinkansenTokyoOsaka.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Check New Year dates on Klook →
+            </KlookLink>
+          </div>
+        </section>
 
         <BookingEsimCard />
 

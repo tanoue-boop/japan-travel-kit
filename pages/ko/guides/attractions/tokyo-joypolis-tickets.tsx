@@ -777,7 +777,7 @@ export default function KoTokyoJoypolisTicketsPage({ updated }: { updated: PageU
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "도쿄 3일 일정(2026): 무엇을 어떤 순서로 예매할까 (영어)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "도쿄에서 할 것(2026): 미리 예매할 곳과 그냥 갈 곳 (영어)" },
             { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24/48/72시간 가격 ¥1,000~" },
-            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비" },
+            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통비 2026: 하루 얼마? 지하철 180엔~·패스 비교" },
           ]}
         />
 

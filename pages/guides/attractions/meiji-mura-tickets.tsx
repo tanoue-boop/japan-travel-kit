@@ -3,7 +3,15 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../components/ProductTicketGuide";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
-import { inuyamaMeijiMuraMeitetsuPass, nagoyaSamuraiInuyamaDayTour, legolandJapanTicket } from "../../../lib/klook-links";
+import {
+  inuyamaMeijiMuraMeitetsuPass,
+  klookEsim,
+  legolandJapanTicket,
+  nagoyaParkStayAreas,
+  nagoyaSamuraiInuyamaDayTour,
+  type KlookSameDayCard,
+} from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { meijiMuraTicket } from "../../../lib/klook-links-a35";
 
 // Task jtk-20261202-A35 (day 6, run 28 Nov 2026). meijimura.com answers automated reads
@@ -14,8 +22,47 @@ import { meijiMuraTicket } from "../../../lib/klook-links-a35";
 // 2,100), /guide/open/ (November 9:30-16:00, December-February 10:00-16:00, entry until 30
 // min before closing, weekend and holiday extensions noted on the calendar; closed 14-18
 // and 31 December 2026). No Klook price is printed (Klook answers with 403).
+// jtk-20261220-C01 (20 Dec 2026): meijimura.com still answers node fetch with 403, so the figures were re-read in
+// the search index restricted to meijimura.com on 20 Dec: /guide/price/ (adult 2,500 yen) and /guide/open/
+// (December–February 10:00–16:00; closed 14–18 and 31 December 2026). The index also lists a 11 Dec notice on
+// the December–February closed days, but its January dates were not consistent between two searches, so only
+// the December closures are printed and January is sent to the official calendar. "When is it next open?" and
+// "why is it closed" are the questions searchers ask, so the next closed day leads. First title change.
 const ROUTE = "/guides/attractions/meiji-mura-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-20");
+
+// Same-day cards under the answer: the Inuyama Castle + Meiji Mura + Meitetsu day pass set (5%), the Inuyama day
+// tour from Nagoya (6.5%), Nagoya Station hotels (6.5%) and the Klook eSIM (20%). No prices.
+const SAME_DAY_CARDS: KlookSameDayCard[] = [
+  {
+    kind: "Pass",
+    label: inuyamaMeijiMuraMeitetsuPass.title,
+    why: "Meiji Mura and Inuyama Castle on one Meitetsu day pass, the train from Nagoya included.",
+    ctaLabel: "Check the Inuyama + Meiji Mura pass →",
+    url: inuyamaMeijiMuraMeitetsuPass.url,
+  },
+  {
+    kind: "Day tour",
+    label: nagoyaSamuraiInuyamaDayTour.title,
+    why: "Inuyama with a guide from Nagoya, if you would rather not plan the buses.",
+    ctaLabel: "Check the Inuyama day tour →",
+    url: nagoyaSamuraiInuyamaDayTour.url,
+  },
+  {
+    kind: "Hotel",
+    label: "Hotels around Nagoya Station",
+    why: "Meitetsu trains to Inuyama leave from Nagoya, and with a 16:00 winter closing you are back for dinner.",
+    ctaLabel: "Check Nagoya hotels on Klook →",
+    url: nagoyaParkStayAreas[0].url,
+  },
+  {
+    kind: "eSIM",
+    label: "Klook Japan eSIM",
+    why: "Meiji Mura can close with no notice in bad weather, so check its site on the morning you go.",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+  },
+];
 const OFFICIAL = "https://www.meijimura.com/guide/price/";
 const HOURS = "https://www.meijimura.com/guide/open/";
 
@@ -28,24 +75,25 @@ export default function MeijiMuraTicketsPage({ updated }: { updated: PageUpdated
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Meiji Mura Tickets"
-      title="Meiji Mura Tickets 2026: Price, Hours & Inuyama Combo"
-      description="Meiji Mura, the open-air museum near Inuyama, is ¥2,500 for adults and ¥700 for pupils, open 10:00–16:00 in winter. December closures and Inuyama combo."
-      h1={<>Meiji Mura Tickets 2026: <br />Price, Hours &amp; Inuyama Combo</>}
+      crumb="Meiji Mura Tickets 2026"
+      title="Meiji Mura Tickets 2026: ¥2,500, Hours & Closed Days"
+      description="Meiji Mura tickets 2026: ¥2,500 adults, ¥700 pupils, open 10:00–16:00 Dec–Feb. Closed 14–18 and 31 December 2026; next closed day 31 Dec. Inuyama combo."
+      h1={<>Meiji Mura Tickets 2026: <br />¥2,500, Hours &amp; Closed Days</>}
       subtitle="The open-air museum of Meiji-era buildings north of Nagoya: prices by age, winter hours and closed days."
       badges={[`Checked ${CHECKED}`, "¥2,500 adult", "Aichi"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="What else to book for Meiji Mura and Inuyama" cards={SAME_DAY_CARDS} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            A Meiji Mura ticket is <strong>¥2,500 for adults</strong>, ¥1,500 for high school students and ¥700 for
-            junior high and elementary school pupils; preschool children enter free.
+            A Meiji Mura ticket is <strong>¥2,500 for adults</strong> (¥1,500 high school, ¥700 junior high and
+            elementary, preschool free), and from December to February it is open <strong>10:00–16:00</strong>, entry
+            until 15:30. The next closed day is <strong>31 December 2026</strong>; it was also closed 14–18 December.
           </p>
           <p className={styles.bodyText}>
-            From December to February it is open <strong>10:00–16:00</strong> (November 9:30–16:00), with entry until
-            30 minutes before closing; some weekends and holidays run later. It is closed{" "}
-            <strong>14–18 and 31 December 2026</strong>. Klook sells the admission and a set with Inuyama Castle
-            and a Meitetsu day pass. Meiji Mura, checked {CHECKED}.
+            Meiji Mura can also close early or for the day in bad weather without notice, and its January closed
+            days are on the official calendar. Klook sells the
+            admission and a set with Inuyama Castle and a Meitetsu day pass. Meiji Mura, checked {CHECKED}.
           </p>
         </>
       }
@@ -74,15 +122,15 @@ export default function MeijiMuraTicketsPage({ updated }: { updated: PageUpdated
           table: {
             head: ["Ticket", "Admission", "Group (20+)", "Annual pass"],
             rows: [
-              ["Adult", "¥2,500", "¥2,200", "¥7,500"],
+              ["Answer: adult", "¥2,500", "¥2,200", "¥7,500"],
               ["High school", "¥1,500", "¥1,200", "¥4,500"],
               ["Junior high and elementary", "¥700", "¥500", "¥2,100"],
               ["Preschool", "Free", "Free", "—"],
             ],
             note: (
               <>
-                Meiji Mura prices, checked {CHECKED}.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.
+                Last checked: 2026-12-20. Meiji Mura prices:{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{OFFICIAL}</a>.
                 Klook sells the ticket at its own price.
               </>
             ),
@@ -90,13 +138,14 @@ export default function MeijiMuraTicketsPage({ updated }: { updated: PageUpdated
         },
         {
           label: "Hours",
-          title: "When is Meiji Mura open?",
+          title: "When is Meiji Mura closed?",
           body: (
             <p className={styles.bodyText}>
-              December to February 10:00–16:00, November 9:30–16:00; last entry 30 minutes before closing. Closed
-              days in December 2026 are the 14th to 18th and the 31st. The official calendar shows the later
+              On 31 December 2026 next; it was also closed 14–18 December. December to February it opens 10:00–16:00, with
+              last entry 30 minutes before closing, and the official calendar shows the January closed days and any later
               weekend closing times.{" "}
-              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Hours and closed days</a>.
+              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Hours and closed days</a> (last checked
+              2026-12-20).
             </p>
           ),
           ctas: [{ href: meijiMuraTicket.url, label: "Book Meiji Mura on Klook →" }],
@@ -125,11 +174,11 @@ export default function MeijiMuraTicketsPage({ updated }: { updated: PageUpdated
         },
         {
           q: "What are Meiji Mura's opening hours?",
-          a: "10:00–16:00 from December to February and 9:30–16:00 in November, with entry until 30 minutes before closing. Some weekends and holidays close later.",
+          a: "10:00–16:00 from December to February, with entry until 30 minutes before closing. Some weekends and holidays close later.",
         },
         {
-          q: "When is Meiji Mura closed in December 2026?",
-          a: "14 to 18 December and 31 December 2026.",
+          q: "When is Meiji Mura closed?",
+          a: "Next on 31 December 2026; it was also closed 14 to 18 December. January closed days are on the official calendar, and it can close without notice in bad weather.",
         },
         {
           q: "Is there a ticket with Inuyama Castle?",

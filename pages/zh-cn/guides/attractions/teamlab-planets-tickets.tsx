@@ -607,7 +607,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             { href: "/zh-cn/guides/attractions/teamlab-borderless-tickets", title: "teamLab 无界 门票（2026）：票价、时段预约与购票渠道" },
             { href: "/zh-cn/guides/attractions/shibuya-sky-tickets", title: "涩谷 SKY 门票（2026）：票价、最佳时段与预约方式" },
             { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },
-            { href: "/zh-cn/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 区别与怎么选" },
+            { href: "/zh-cn/guides/transport/ic-cards-japan", title: "ICOCA 退卡手续费 ¥220？关西机场怎么退｜日本交通卡 2026" },
           ]}
         />
 

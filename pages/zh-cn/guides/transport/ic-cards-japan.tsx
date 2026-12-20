@@ -48,13 +48,23 @@ import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
 // icoca-vs-suica-pasmo, gltjp.com/zh-hans "Suica(西瓜卡)完整指南", jreast.co.jp/multi/zh-CHS),
 // with Suica written 西瓜卡（Suica）.
 // Klook ad id: spare list empty on 8 Dec 2026, publishes on the ?aid=119070 fallback.
+// jtk-20261220-C01 (20 Dec 2026): GSC 28 days showed this page landing on "关西机场 icoca 退卡 手续费" / "icoca 关西机场
+// 退卡手续费" (positions 4–7, 0 clicks), so the title, H1 and first sentence now answer the ICOCA refund. Read by node
+// fetch on 20 Dec 2026: jr-odekake.net/icoca/guide/refund.html (ICOCA refund = card balance − ¥220 fee + ¥500
+// deposit; if the balance is ¥220 or less only the ¥500 deposit is returned; refunds at JR West stations in the ICOCA
+// area — ticket office, green machines, and the pink machines for unregistered ICOCA, not between 0:50 and 5:00;
+// Mobile ICOCA / Apple Pay ICOCA have no deposit) and westjr.co.jp/global/en/howto/icoca/ (ICOCA sold at the JR
+// ticket office at Kansai Airport Station, ¥2,000 incl. ¥500 deposit). First title change for this page; the
+// "日本交通卡" check-i18n term stays in the title.
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/transport/ic-cards-japan";
-const TITLE = "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 区别与怎么选";
-const H1 = "日本交通卡 2026：西瓜卡（Suica）、PASMO、ICOCA、TOICA 有什么区别，游客买哪张？";
+const TITLE = "ICOCA 退卡手续费 ¥220？关西机场怎么退｜日本交通卡 2026";
+const H1 = "ICOCA 退卡手续费 ¥220？关西机场怎么退｜日本交通卡 2026：Suica、PASMO、ICOCA、TOICA 怎么选";
 const DESC =
-  "日本交通卡比较：西瓜卡 Suica、PASMO、ICOCA、TOICA 全国通用。游客买哪张、Welcome Suica 与 TOURIST PASMO、押金 ¥500、iPhone 添加方法。";
+  "ICOCA 退卡手续费 ¥220，从余额扣除，¥500 押金照退；余额不足 ¥220 只退押金。关西机场站可退卡。另比较 Suica、PASMO。";
+const ICOCA_REFUND = "https://www.jr-odekake.net/icoca/guide/refund.html";
+const ICOCA_REFUND_CHECKED = dateLabel("2026-12-20", LOCALE);
 
 const LAST_CHECKED_ISO = "2026-12-04";
 const TODAY = dateLabel(LAST_CHECKED_ISO, LOCALE);
@@ -429,6 +439,10 @@ const payBeforeLand: KlookTripPrepItem[] = [
 
 const faqItems: FaqItem[] = [
   {
+    q: "在关西机场怎么退 ICOCA？手续费多少？",
+    a: `ICOCA 退卡手续费是 ¥220，从卡内余额扣除，¥500 押金照退：退款额 = 余额 − ¥220 + ¥500；余额 ¥220 及以下时只退 ¥500 押金。在关西机场站等 ICOCA 区域内的 JR 西日本车站办理（售票处、绿色售票机，无记名 ICOCA 也可用粉色售票机），0:50～5:00 不受理。钱包 App 里的 ICOCA 没有押金，不能在车站退卡。${ICOCA_REFUND_CHECKED}核实。`,
+  },
+  {
     q: "Suica、PASMO、ICOCA 与 TOICA 有区别吗？",
     a: `能用的地方没有区别：4 张都属于自 2013 年 3 月 23 日起互通的 10 种交通卡，都能支付日本全国的电车、地铁、巴士与有 IC 标志的商店。区别在于发行公司与主要区域：Suica（JR 东日本，东京）、PASMO（东京的地铁与私铁）、ICOCA（JR 西日本，大阪与京都）、TOICA（JR 东海，名古屋）；首次购买的价格（PASMO ¥1,000；ICOCA 与 TOICA ¥2,000；都含 ¥500 押金）；以及游客专用卡：Welcome Suica 与 TOURIST PASMO 无需押金、28 天有效、不退款，TOICA 没有游客专用卡。${TODAY}核实。`,
   },
@@ -444,13 +458,9 @@ const faqItems: FaqItem[] = [
     q: "可以用境外银行卡把 Suica 添加到 iPhone 吗？",
     a: `可以。iPhone 7 及以上可在钱包 App（添加 → 交通卡 → Suica → 添加卡片）新增 Suica，无需 ¥500 押金，并用 Apple Pay 里的付款卡充值；JR 东日本的游客用 Welcome Suica Mobile App（iOS 17.2 及以上，180 天，不退款）也是“通过绑定到 Apple Pay 的信用卡”充值，不用在 App 内输入卡号。JR 东日本与 Apple 都没有公布接受哪些日本境外发行的卡组织，所以请准备一些日元现金备用：实体 Suica 只能用现金充值。在日本境外购买的安卓手机大多无法使用。${TODAY}核实。`,
   },
-  {
-    q: "交通卡的押金可以退吗？",
-    a: `Suica、PASMO、ICOCA 与 TOICA 实体卡可以。到发行公司的车站退卡，会退还 ¥500 押金与余额，并从余额扣除 ¥220 手续费。JR 东日本的例子是：余额 ¥1,000 的卡退 ¥1,280，没有余额的卡仍退 ¥500。Suica 只能在 JR 东日本车站退卡。Welcome Suica、Welcome Suica Mobile 与 TOURIST PASMO 不收押金也不退款，钱包 App 里的 ICOCA 无法通过钱包 App 退款。${TODAY}核实；PASMO 的手续费 ${CHECKED}核实。`,
-  },
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE["zh-cn"], { label: "日本交通卡" }];
+const trail: Crumb[] = [...TRAIL_BASE["zh-cn"], { label: "ICOCA 退卡手续费 ¥220｜日本交通卡 2026" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -542,6 +552,9 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
+              ICOCA 退卡手续费是 ¥220，从余额里扣除，¥500 押金照退（余额 ¥220 及以下只退 ¥500）；在关西机场站的 JR 售票处或售票机就能退卡。
+            </strong>{" "}
+            <strong>
               西瓜卡（Suica）、PASMO、ICOCA 与 TOICA 都在同一个全国网络使用：互通的 10 个交通卡区域内，电车、地铁、巴士与有 IC 标志的商店都能刷。所以游客只要在 iPhone 的钱包 App 添加一张（无需押金），或在成田、羽田入境时买 Welcome Suica 或 TOURIST PASMO，或在关西机场买 ICOCA 即可。
             </strong>{" "}
             <strong>
@@ -568,6 +581,53 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
             </Link>
             。
           </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>ICOCA 退卡</span>
+          <h2 className={styles.sectionTitle}>在关西机场怎么退 ICOCA？手续费多少？</h2>
+          <p className={styles.bodyText}>
+            手续费 ¥220，从余额扣除，¥500 押金另外退还：余额 ¥1,000 的卡退 ¥1,280。在关西机场站等 ICOCA 区域内的 JR 西日本车站都能办理，钱包 App 里的 ICOCA 不能在车站退。
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>情况</th>
+                    <th>退款额</th>
+                    <th>在哪里退</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style={cell}><strong>结论：ICOCA 实体卡</strong></td>
+                    <td style={cell}><strong>余额 − ¥220 手续费 + ¥500 押金</strong></td>
+                    <td style={cell}>关西机场站等 ICOCA 区域内的 JR 西日本车站</td>
+                  </tr>
+                  <tr>
+                    <td style={cell}>余额 ¥220 及以下</td>
+                    <td style={cell}>只退 ¥500 押金</td>
+                    <td style={cell}>同上</td>
+                  </tr>
+                  <tr>
+                    <td style={cell}>例：余额 ¥1,000</td>
+                    <td style={cell}>¥1,280</td>
+                    <td style={cell}>售票处、绿色售票机；无记名 ICOCA 也可用粉色售票机（0:50～5:00 不受理）</td>
+                  </tr>
+                  <tr>
+                    <td style={cell}>钱包 App / Mobile ICOCA</td>
+                    <td style={cell}>没有押金，不在车站退</td>
+                    <td style={cell}>按 App 内的流程办理</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <SourceNote>
+            最后核实：2026-12-20。<Src href={ICOCA_REFUND}>{ICOCA_REFUND}</Src>（JR 西日本 ICOCA 退卡说明）。退卡后卡里的 WESTER 积分会失效。
+          </SourceNote>
+          <Buttons items={[{ label: "关西机场出发 JR HARUKA →", url: HARUKA_URL }]} marginTop="0.75rem" />
         </section>
 
         <KlookTripPrep

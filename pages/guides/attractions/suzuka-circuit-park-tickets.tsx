@@ -4,6 +4,8 @@ import ProductTicketGuide from "../../../components/ProductTicketGuide";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { suzukaCircuitParkTicket, nagashimaSpaLandTicket, nabanaNoSatoIlluminationTicket, tobaAquariumTicket } from "../../../lib/klook-links-a35";
+import { klookEsim, nagoyaParkStayAreas, type KlookSameDayCard } from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 
 // Task jtk-20261208-A35 (day 12, run 28 Nov 2026). Every figure is from Suzuka Circuit's own page, read by node fetch on 28 Nov 2026:
 // suzukacircuit.jp/park/fee/ (as of 23 Nov 2026; prices change by date; web tickets 500 yen less than the gate;
@@ -22,9 +24,41 @@ import { suzukaCircuitParkTicket, nagashimaSpaLandTicket, nabanaNoSatoIlluminati
 // 2,000; December–February daily hours 10:00–16:30 on weekdays and 10:00–17:00 on weekends,
 // holidays and 28 Dec–5 Jan (9:30–17:00 on 10 Jan); park closed 12–21 Jan and 26–29 Jan 2027;
 // no closed day in December or February.
+//
+// C01 (20 Dec 2026): landed words "suzuka circuit park" and "suzuka circuit park opening hours", so both lead
+// the title. Re-read the day calendar on suzukacircuit.jp/park/fee/ by node fetch on 20 Dec: weekdays
+// 10:00–16:30 (admission 2,000 / passport 4,800 online), weekends 10:00–17:00 (2,200 / 5,300), 26 Dec – 5 Jan
+// 10:00–17:00 every day, 10 Jan 9:30–17:00 (2,400 / 5,800); closed 12–21 and 26–29 Jan 2027; February open
+// every day. Second and last title change for this page (first: 4 Dec C01).
 const ROUTE = "/guides/attractions/suzuka-circuit-park-tickets";
-const CHECKED = checkedLabel("2026-12-04");
-const CHECKED_ISO = "2026-12-04";
+const CHECKED = checkedLabel("2026-12-20");
+const CHECKED_ISO = "2026-12-20";
+
+// Same-day cards under the answer: Nagoya Station hotels (6.5%), Nabana no Sato's illumination ticket and the
+// Klook eSIM (20%). No prices.
+const SAME_DAY_CARDS: KlookSameDayCard[] = [
+  {
+    kind: "Hotel",
+    label: "Hotels around Nagoya Station",
+    why: "Nagoya is the usual base for Suzuka: the park closes at 16:30–17:00 in winter, which leaves the evening in the city.",
+    ctaLabel: "Check Nagoya hotels on Klook →",
+    url: nagoyaParkStayAreas[0].url,
+  },
+  {
+    kind: "Evening",
+    label: nabanaNoSatoIlluminationTicket.title,
+    why: "Nabana no Sato's winter illumination is lit after dark, on the same side of Nagoya as Suzuka.",
+    ctaLabel: "Check Nabana no Sato →",
+    url: nabanaNoSatoIlluminationTicket.url,
+  },
+  {
+    kind: "eSIM",
+    label: "Klook Japan eSIM",
+    why: "Online park tickets are for one date and save ¥500 a person, and the calendar shows each day's hours.",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+  },
+];
 const OFFICIAL = "https://www.suzukacircuit.jp/park/fee/";
 const HOURS = "https://www.suzukacircuit.jp/park/fee/";
 
@@ -37,21 +71,22 @@ export default function SuzukaCircuitParkTicketsPage({ updated }: { updated: Pag
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Suzuka Circuit Park tickets"
-      title="Suzuka Circuit Park Tickets 2026: Price, Hours & Winter Days"
-      description="Suzuka Circuit Park: passport ¥4,800–5,800 online (¥500 more at the gate), entry from ¥2,000. Winter hours 10:00–16:30/17:00; closed 12–21 & 26–29 Jan."
-      h1={<>Suzuka Circuit Park Tickets 2026: <br />Price, Hours &amp; Winter Closed Days</>}
+      crumb="Suzuka Circuit Park 2026: Opening Hours & Tickets"
+      title="Suzuka Circuit Park 2026: Opening Hours, Tickets ¥2,000+"
+      description="Suzuka Circuit Park opening hours 2026-27: 10:00–16:30 weekdays, 10:00–17:00 weekends; closed 12–21 and 26–29 Jan. Tickets from ¥2,000, passport ¥4,800."
+      h1={<>Suzuka Circuit Park 2026: <br />Opening Hours, Tickets ¥2,000+ &amp; Closed Days</>}
       subtitle="What the park passport and admission-only tickets cost at the motor theme park in Mie, when it opens, and which winter days it is shut."
       badges={[`Checked ${CHECKED}`, "Passport from ¥4,800", "Closed 12–21 & 26–29 Jan"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="What else to book for a Suzuka day" cards={SAME_DAY_CARDS} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            The <strong>Suzuka Circuit Park passport</strong> (entry plus unlimited rides) is <strong>¥4,800 to ¥5,800 for
-            adults</strong> when bought online, depending on the date; at the gate it costs ¥500 more. Admission only starts
-            at <strong>¥2,000</strong>. In winter the park opens <strong>10:00–16:30 on weekdays and 10:00–17:00 at
-            weekends</strong>, and it is <strong>closed 12–21 January and 26–29 January 2027</strong> (open every day in
-            December and February). Suzuka Circuit official calendar, Last checked: {CHECKED_ISO}.
+            Suzuka Circuit Park opening hours in winter are <strong>10:00–16:30 on weekdays and 10:00–17:00 at
+            weekends</strong> (every day 10:00–17:00 from 26 December to 5 January), and the park is <strong>closed 12–21
+            January and 26–29 January 2027</strong>. Tickets bought online start at <strong>¥2,000</strong> for admission
+            only and <strong>¥4,800 to ¥5,800</strong> for the adult park passport with unlimited rides, depending on the
+            date; at the gate each costs ¥500 more. Suzuka Circuit official calendar, Last checked: {CHECKED_ISO}.
           </p>
           <p className={styles.bodyText}>
             On a standard day the online passport is ¥3,400 for children and ¥2,200 for infants (3 to preschool). Online
@@ -75,7 +110,7 @@ export default function SuzukaCircuitParkTicketsPage({ updated }: { updated: Pag
       sections={[
         {
           label: "Price",
-          title: "How much is it?",
+          title: "How much is a Suzuka Circuit Park ticket?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               The table shows a standard-price day. On busier days the adult online prices rise to ¥2,200–2,400 for admission
@@ -85,15 +120,15 @@ export default function SuzukaCircuitParkTicketsPage({ updated }: { updated: Pag
           table: {
             head: ["Ticket (standard day)", "Adult (high school+)", "Child (6–15)", "Infant (3 to preschool)"],
             rows: [
-              ["Park passport, online", "¥4,800", "¥3,400", "¥2,200"],
+              ["Answer: park passport, online", "¥4,800", "¥3,400", "¥2,200"],
               ["Park passport, gate", "¥5,300", "¥3,900", "¥2,700"],
               ["Admission only, online", "¥2,000", "¥1,000", "¥800"],
               ["Admission only, gate", "¥2,500", "¥1,500", "¥1,300"],
             ],
             note: (
               <>
-                Official prices, checked {CHECKED}.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.{" "}
+                Last checked: 2026-12-20. Official prices:{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{OFFICIAL}</a>.{" "}
                 Online tickets are for a set date. Klook sells its tickets at its own price.
               </>
             ),
@@ -101,15 +136,28 @@ export default function SuzukaCircuitParkTicketsPage({ updated }: { updated: Pag
         },
         {
           label: "Hours and access",
-          title: "When is Suzuka Circuit Park open?",
+          title: "What are Suzuka Circuit Park's opening hours?",
           body: (
-            <p className={styles.bodyText}>
-              From December to February the official calendar shows 10:00–16:30 on weekdays and 10:00–17:00 on weekends,
-              holidays and 28 December–5 January. The park is closed 12–21 January and 26–29 January 2027. Check the date on
-              the official calendar, which also shows the price of each day.{" "}
-              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>.
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              10:00–16:30 on winter weekdays and 10:00–17:00 at weekends, on holidays and from 26 December to 5 January;
+              closed 12–21 and 26–29 January 2027. The official calendar also shows the price of each day.
             </p>
           ),
+          table: {
+            head: ["Dates (winter 2026-27)", "Opening hours", "Online adult price (entry / passport)"],
+            rows: [
+              ["Answer: weekdays, Dec–Feb", "10:00–16:30", "¥2,000 / ¥4,800"],
+              ["Weekends and holidays; every day 26 Dec – 5 Jan", "10:00–17:00", "¥2,200 / ¥5,300"],
+              ["10 Jan 2027", "9:30–17:00", "¥2,400 / ¥5,800"],
+              ["12–21 Jan and 26–29 Jan 2027", "Closed", "—"],
+            ],
+            note: (
+              <>
+                Last checked: 2026-12-20. Suzuka Circuit day calendar:{" "}
+                <a href={HOURS} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{HOURS}</a>.
+              </>
+            ),
+          },
           ctas: [{ href: suzukaCircuitParkTicket.url, label: "Book Suzuka Circuit Park on Klook →" }],
         },
       ]}
@@ -139,8 +187,8 @@ export default function SuzukaCircuitParkTicketsPage({ updated }: { updated: Pag
           a: "Yes. Suzuka Circuit says web tickets are ¥500 cheaper than buying at the gate on the day.",
         },
         {
-          q: "What are the opening hours?",
-          a: `From December to February, 10:00 to 16:30 on weekdays and 10:00 to 17:00 on weekends, holidays and 28 December to 5 January. Check the date on the official calendar. Checked ${CHECKED}.`,
+          q: "What are Suzuka Circuit Park's opening hours?",
+          a: `From December to February, 10:00 to 16:30 on weekdays and 10:00 to 17:00 on weekends, holidays and 26 December to 5 January. Check the date on the official calendar. Checked ${CHECKED}.`,
         },
         {
           q: "Is Suzuka Circuit Park open in winter?",

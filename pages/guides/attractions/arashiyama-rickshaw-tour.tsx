@@ -173,7 +173,7 @@ const related = [
   { href: "/guides/attractions/sagano-romantic-train-tickets", title: "Sagano Romantic Train Tickets: Winter Closure Dec 30–Feb 28" },
   { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2 Day Itinerary (2026): Day by Day, and What to Book" },
   { href: "/guides/attractions/kyoto-3-day-itinerary", title: "Kyoto 3 Day Itinerary (2026): Day by Day, and What to Book" },
-  { href: "/guides/attractions/asakusa-rickshaw-tour", title: "Asakusa Rickshaw Tour: Prices & Courses" },
+  { href: "/guides/attractions/asakusa-rickshaw-tour", title: "Asakusa Rickshaw Tour Price 2026: ¥10,000 / 30 Min for 2" },
   { href: "/guides/attractions/kyoto-kimono-rental", title: "Kimono Rental Kyoto 2026: 8 Shops, Prices & Kyoto Station" },
 ];
 

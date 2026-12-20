@@ -21,6 +21,8 @@ import {
   rickshawSameDayCards,
 } from "../../../lib/klook-links-p1203";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { GygCompareButton } from "../../../components/GygCompare";
+import { gygTokyo } from "../../../lib/gyg-links";
 
 /**
  * Asakusa rickshaw tour, added 3 Dec 2026 (task-jtk-20261203-02).
@@ -49,7 +51,12 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * Ebisuya's fares are printed.
  */
 
-const CHECKED = checkedLabel("2026-12-03");
+// jtk-20261220-C01 (20 Dec 2026): Ebisuya's fares re-read on ebisuya.com/branch/asakusa/ and /en/branch/asakusa/ by
+// node fetch — unchanged (12 min ¥5,000 / ¥4,000; 30 min ¥10,000 / ¥9,000; 45 min ¥15,000 / ¥13,000; 60 min
+// ¥20,000 / ¥16,000; per rickshaw, tax included). The landed searches ask the price ("japan rickshaw price",
+// "how much they charge", "in peso / rupees"), so the title leads with "Asakusa Rickshaw Tour Price" and the
+// 30-minute fare. First title change for this page.
+const CHECKED = checkedLabel("2026-12-20");
 
 const ROUTE = "/guides/attractions/asakusa-rickshaw-tour";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
@@ -138,10 +145,10 @@ const faqItems = [
   },
 ];
 
-// 39 characters + " | Japan Travel Kit" = 58.
-const TITLE = "Asakusa Rickshaw Tour: Prices & Courses | Japan Travel Kit";
+// 57 characters, no site suffix (the price would not fit with it).
+const TITLE = "Asakusa Rickshaw Tour Price 2026: ¥10,000 / 30 Min for 2";
 const DESCRIPTION =
-  "Asakusa rickshaw tour prices: a rickshaw ride is ¥10,000 for two for 30 min and ¥20,000 for 60 at Ebisuya. 4 Klook courses, rain rules and same-day rides.";
+  "Asakusa rickshaw tour price 2026: ¥10,000 for 2 people for 30 min (¥5,000 each), ¥5,000 for 12 min, ¥20,000 for 60 min at Ebisuya. 4 Klook courses, rain.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -213,7 +220,7 @@ export default function AsakusaRickshawTourPage({ updated }: { updated: PageUpda
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Things to Do", item: "https://www.japan-travel-kit.com/guides/attractions" },
-                { "@type": "ListItem", position: 4, name: "Asakusa Rickshaw Tour", item: URL },
+                { "@type": "ListItem", position: 4, name: "Asakusa Rickshaw Tour Price 2026", item: URL },
               ],
             }),
           }}
@@ -228,7 +235,7 @@ export default function AsakusaRickshawTourPage({ updated }: { updated: PageUpda
           {crumbSep}
           <Link href="/guides/attractions" className={styles.breadLink}>Things to Do</Link>
           {crumbSep}
-          <span className={styles.breadCurrent}>Asakusa Rickshaw Tour</span>
+          <span className={styles.breadCurrent}>Asakusa Rickshaw Tour Price 2026</span>
         </div>
       </div>
 
@@ -236,7 +243,7 @@ export default function AsakusaRickshawTourPage({ updated }: { updated: PageUpda
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Asakusa Rickshaw Tour: <br />Prices, Courses and How Long to Book
+            Asakusa Rickshaw Tour Price 2026: <br />¥10,000 / 30 Min for 2, Courses and How Long to Book
           </h1>
           <p className={styles.heroSubtitle}>
             A rickshaw operator&apos;s own fares by length, four rides on Klook compared by course, seats and start
@@ -282,9 +289,9 @@ export default function AsakusaRickshawTourPage({ updated }: { updated: PageUpda
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              An <strong>Asakusa rickshaw tour</strong> (jinrikisha) costs <strong>¥10,000 per rickshaw for two people
-              for 30 minutes</strong> at Ebisuya&apos;s own rates (¥9,000 for one), ¥15,000 for 45 minutes and ¥20,000
-              for 60 minutes, tax included; a 12-minute ride is ¥5,000 and walk-in only. Rides leave from beside
+              The <strong>Asakusa rickshaw tour price</strong> (jinrikisha) is <strong>¥10,000 per rickshaw for two
+              people for 30 minutes</strong> — ¥5,000 each — at Ebisuya&apos;s own rates (¥9,000 for one), ¥15,000 for
+              45 minutes and ¥20,000 for 60 minutes, tax included; a 12-minute ride is ¥5,000 and walk-in only. Rides leave from beside
               Kaminarimon, one rickshaw seats two adults plus up to two children aged 5 or under, and the four rides on
               Klook run from 30 minutes to 3 hours. Klook&apos;s prices change by date and are on each listing. Checked{" "}
               {CHECKED}.
@@ -296,6 +303,7 @@ export default function AsakusaRickshawTourPage({ updated }: { updated: PageUpda
               <KlookLink href={asakusaRickshawDogs.url} {...kBtn} className={styles.verdictBtn}>
                 Four-course rickshaw →
               </KlookLink>
+              <GygCompareButton slug="asakusa-rickshaw-tour" listing={gygTokyo} label="Tokyo tours on GetYourGuide →" />
             </div>
           </div>
         </div>
@@ -395,7 +403,7 @@ export default function AsakusaRickshawTourPage({ updated }: { updated: PageUpda
             </div>
           </div>
           <p className={styles.bodyText} style={note}>
-            Last checked: 2026-12-03 — {ext(EBISUYA_URL, "Ebisuya Asakusa, pricing (English)")} and{" "}
+            Last checked: 2026-12-20 — {ext(EBISUYA_URL, "Ebisuya Asakusa, pricing (English)")} and{" "}
             {ext(EBISUYA_JA_URL, "Ebisuya Asakusa, plans (Japanese)")}. Tax included. Other operators set their own
             fares.
           </p>

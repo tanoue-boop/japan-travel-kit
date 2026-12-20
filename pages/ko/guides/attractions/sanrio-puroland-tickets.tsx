@@ -908,7 +908,7 @@ export default function KoSanrioPurolandTicketsPage({ updated }: { updated: Page
             { href: "/guides/attractions/tokyo-tower-tickets", title: "도쿄 타워 입장권(2026): 가격, 메인 덱과 톱 덱 (영어)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "도쿄에서 즐길 거리(2026): 사전 예매가 필요한 곳과 예약 없이 방문할 수 있는 곳 (영어)" },
             { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24/48/72시간 가격 ¥1,000~" },
-            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비" },
+            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통비 2026: 하루 얼마? 지하철 180엔~·패스 비교" },
           ]}
         />
 

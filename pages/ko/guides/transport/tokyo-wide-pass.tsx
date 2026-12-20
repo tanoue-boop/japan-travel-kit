@@ -1454,7 +1454,7 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
             { href: "/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "가와구치코 당일치기 2026: 가는 법, 버스, 기차, 투어" },
             { href: "/guides/attractions/nikko-day-trip", title: "도쿄 출발 닛코 당일치기(2026): 가는 법, 비용, 투어 여부(영어)" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "도쿄 출발 가루이자와 당일치기(2026): 신칸센 시간과 투어 비교(영어)" },
-            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비" },
+            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통비 2026: 하루 얼마? 지하철 180엔~·패스 비교" },
             { href: "/guides/transport/tokyo-airport-transfer", title: "도쿄 공항 이동 가이드(2026): 나리타, 하네다에서 시내로(영어)" },
             { href: "/ko/guides/attractions/hakone-free-pass", title: "하코네 프리패스(하코네패스) 2026: 가격·구매·예약" },
             { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24/48/72시간 가격 ¥1,000~" },

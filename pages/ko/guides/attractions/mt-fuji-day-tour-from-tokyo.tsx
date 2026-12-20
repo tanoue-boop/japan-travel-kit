@@ -410,7 +410,7 @@ export default function KoMtFujiDayTourPage({ updated }: { updated: PageUpdated 
             { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 살 만한지, 구매 방법" },
             { href: "/ko/guides/attractions/shibuya-sky-tickets", title: "시부야 스카이 예약(2026): 티켓 가격, 추천 시간대, 예약 방법" },
             { href: "/ko/guides/attractions/hakone-free-pass", title: "하코네 프리패스 가격 2026: 신주쿠 2·3일권, 살 만할까?" },
-            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비" },
+            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통비 2026: 하루 얼마? 지하철 180엔~·패스 비교" },
           ]}
         />
 

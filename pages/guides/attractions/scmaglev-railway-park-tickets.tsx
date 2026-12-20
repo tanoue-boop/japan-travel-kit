@@ -3,7 +3,14 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../components/ProductTicketGuide";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
-import { legolandJapanTicket, nagoyaCastleAfterHoursTour } from "../../../lib/klook-links";
+import {
+  klookEsim,
+  legolandJapanTicket,
+  nagoyaCastleAfterHoursTour,
+  nagoyaParkStayAreas,
+  type KlookSameDayCard,
+} from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { scmaglevRailwayParkTicket, portOfNagoyaAquariumTicket } from "../../../lib/klook-links-a35";
 
 // Task jtk-20261201-A35 (day 5, run 28 Nov 2026). Every figure is from JR Central's own
@@ -19,38 +26,74 @@ import { scmaglevRailwayParkTicket, portOfNagoyaAquariumTicket } from "../../../
 // Japanese page both show 1,200. No Klook price is printed (Klook answers with 403).
 const ROUTE = "/guides/attractions/scmaglev-railway-park-tickets";
 // Re-read 5 Dec 2026 (task jtk-20261205-C01); first read 28 Nov 2026.
-const CHECKED = checkedLabel("2026-12-05");
+// jtk-20261220-C01 (20 Dec 2026): re-read museum.jr-central.co.jp/en/facilities/, /en/ and the Japanese
+// /facilities/ by node fetch — adult 1,200 yen (groups of 20+ 1,000, which is the "1,000 yen" some sites
+// print), school child 500, child 3+ 200; 10:00–17:30, closed Tuesdays (next day when a Tuesday is a holiday)
+// and 28 Dec – 1 Jan; shinkansen simulator 500 yen, conventional crew simulator 500, conventional driving
+// simulator 100; 39 rolling stock on display including maglev cars. No page offers a maglev ride, so the
+// "maglev train ticket price" question is answered with that. First title change for this page (the 5 Dec
+// C01 changed the description only).
+const CHECKED = checkedLabel("2026-12-20");
 const OFFICIAL = "https://museum.jr-central.co.jp/en/facilities/";
 const ACCESS = "https://museum.jr-central.co.jp/en/access/";
+const ROLLING_STOCK = "https://museum.jr-central.co.jp/en/";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
+
+// Same-day cards directly under the answer: Nagoya Station hotels (6.5%), the Nagoya Castle evening tour
+// (6.5%) and the Klook eSIM (20%). No prices.
+const SAME_DAY_CARDS: KlookSameDayCard[] = [
+  {
+    kind: "Hotel",
+    label: "Hotels around Nagoya Station",
+    why: "The Aonami Line to Kinjofuto leaves from Nagoya Station, about 24 minutes to the museum, and the shinkansen arrives in the same building.",
+    ctaLabel: "Check Nagoya hotels on Klook →",
+    url: nagoyaParkStayAreas[0].url,
+  },
+  {
+    kind: "Evening tour",
+    label: nagoyaCastleAfterHoursTour.title,
+    why: "The museum closes at 17:30, which leaves the evening for Nagoya Castle after the day visitors have gone.",
+    ctaLabel: "Check the Nagoya Castle evening →",
+    url: nagoyaCastleAfterHoursTour.url,
+  },
+  {
+    kind: "eSIM",
+    label: "Klook Japan eSIM",
+    why: "The museum's free audio guide plays on your own phone over its Wi-Fi, and the online admission ticket is a QR code.",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+  },
+];
 
 export default function ScmaglevRailwayParkTicketsPage({ updated }: { updated: PageUpdated }) {
   return (
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="SCMAGLEV and Railway Park Tickets"
-      title="SCMAGLEV and Railway Park Tickets 2026: Price & Hours"
-      description="SCMAGLEV and Railway Park tickets 2026: admission ¥1,200 for adults, ¥500 for school children, open 10:00–17:30, closed Tuesdays, 24 min from Nagoya."
-      h1={<>SCMAGLEV and Railway Park Tickets 2026: <br />Price, Hours &amp; Simulators</>}
-      subtitle="JR Central's railway museum at Kinjofuto, Nagoya: admission, the shinkansen simulator fee, the Tuesday closing day and the Aonami Line."
+      crumb="SCMAGLEV and Railway Park Tickets 2026"
+      title="SCMAGLEV and Railway Park Tickets 2026: ¥1,200 & Hours"
+      description="SCMAGLEV and Railway Park tickets 2026: ¥1,200 adults, ¥500 school children, 10:00–17:30, closed Tuesdays and 28 Dec–1 Jan. No maglev ride; simulator ¥500."
+      h1={<>SCMAGLEV and Railway Park Tickets 2026: <br />¥1,200, Hours &amp; Closed Days</>}
+      subtitle="JR Central's railway museum at Kinjofuto, Nagoya: admission, whether you can ride the maglev, the simulator fees, the Tuesday closing day and the Aonami Line."
       badges={[`Checked ${CHECKED}`, "¥1,200 adult", "Nagoya"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="What else to book for a Kinjofuto day" cards={SAME_DAY_CARDS} />}
       answer={
         <>
           <p className={styles.bodyText}>
             A SCMAGLEV and Railway Park ticket is <strong>¥1,200 for adults</strong>, ¥500 for school children and
-            ¥200 for children aged 3 and up, and the museum is open <strong>10:00–17:30, closed on Tuesdays</strong>.
-            The shinkansen driving simulator costs ¥500 extra and is first come, first served on the day.
+            ¥200 for children aged 3 and up, and the museum is open <strong>10:00–17:30, closed on Tuesdays</strong> and
+            from 28 December to 1 January. You cannot ride a maglev there: the maglev cars are on display, and the
+            paid rides are simulators — ¥500 for the shinkansen driving simulator, first come, first served on the day.
           </p>
           <p className={styles.bodyText}>
             Last admission is 17:00. When a public holiday falls on a Tuesday the museum opens and closes the next
-            day instead, and it is also closed from 28 December to 1 January. The museum is 2 minutes on foot from Kinjofuto
-            Station, about 24 minutes from Nagoya on the Aonami Line. Klook sells the ticket. JR Central, checked{" "}
-            {CHECKED}.
+            day instead. The ¥1,000 price some sites show is the rate for groups of 20 or more. The museum is 2 minutes
+            on foot from Kinjofuto Station, about 24 minutes from Nagoya on the Aonami Line. Klook sells the ticket. JR
+            Central, checked {CHECKED}.
           </p>
         </>
       }
@@ -80,7 +123,7 @@ export default function ScmaglevRailwayParkTicketsPage({ updated }: { updated: P
           table: {
             head: ["Ticket", "Price", "Group of 20+"],
             rows: [
-              ["Answer: adult admission", "¥1,200 (10:00–17:30, closed Tuesdays)", "¥1,000"],
+              ["Answer: adult admission", "¥1,200 (10:00–17:30, closed Tuesdays and 28 Dec–1 Jan)", "¥1,000"],
               ["School child", "¥500", "¥400"],
               ["Child (age 3 and up)", "¥200", "¥100"],
               ["Shinkansen driving simulator", "¥500", "—"],
@@ -89,12 +132,25 @@ export default function ScmaglevRailwayParkTicketsPage({ updated }: { updated: P
             ],
             note: (
               <>
-                Last checked: 2026-12-05. JR Central prices:{" "}
+                Last checked: 2026-12-20. JR Central prices:{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{OFFICIAL}</a>.
                 Klook sells the admission ticket at its own price.
               </>
             ),
           },
+        },
+        {
+          label: "Maglev",
+          title: "Can you ride the maglev at SCMAGLEV and Railway Park?",
+          body: (
+            <p className={styles.bodyText}>
+              No. The maglev is an exhibit, not a ride: JR Central lists 39 rolling stock on display, maglev and
+              conventional, which you can see and step inside, and the only paid extras are the simulators (shinkansen
+              ¥500, conventional crew ¥500, conventional driving ¥100). So a &ldquo;maglev ticket&rdquo; here is the
+              ¥1,200 admission. Last checked: 2026-12-20,{" "}
+              <a href={ROLLING_STOCK} target="_blank" rel="noopener" style={linkStyle}>JR Central rolling stock page</a>.
+            </p>
+          ),
         },
         {
           label: "Getting there",
@@ -133,7 +189,11 @@ export default function ScmaglevRailwayParkTicketsPage({ updated }: { updated: P
       faq={[
         {
           q: "How much is the SCMAGLEV and Railway Park?",
-          a: `¥1,200 for adults, ¥500 for school children and ¥200 for children aged 3 and up. The shinkansen simulator is ¥500 extra. Checked ${CHECKED}.`,
+          a: `¥1,200 for adults, ¥500 for school children and ¥200 for children aged 3 and up (¥1,000 / ¥400 / ¥100 in groups of 20 or more). The shinkansen simulator is ¥500 extra. Checked ${CHECKED}.`,
+        },
+        {
+          q: "Can you ride the maglev at SCMAGLEV and Railway Park?",
+          a: "No. The maglev cars are on display among the museum's 39 rolling stock; the paid extras are the shinkansen simulator (¥500) and two conventional-train simulators (¥500 and ¥100).",
         },
         {
           q: "Is the SCMAGLEV and Railway Park closed on Tuesdays?",
@@ -145,11 +205,7 @@ export default function ScmaglevRailwayParkTicketsPage({ updated }: { updated: P
         },
         {
           q: "How do I get there from Nagoya Station?",
-          a: "Take the Aonami Line to Kinjofuto, about 24 minutes, then walk about 2 minutes.",
-        },
-        {
-          q: "Can I buy tickets on Klook?",
-          a: "Yes. Klook sells a SCMAGLEV and Railway Park admission ticket; simulator tickets are bought at the museum on the day.",
+          a: "Take the Aonami Line to Kinjofuto, about 24 minutes, then walk about 2 minutes. Klook sells the admission ticket; simulator tickets are bought at the museum on the day.",
         },
       ]}
       related={[

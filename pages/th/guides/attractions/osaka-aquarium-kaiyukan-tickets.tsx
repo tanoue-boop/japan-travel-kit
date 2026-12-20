@@ -952,7 +952,7 @@ export default function ThOsakaAquariumKaiyukanTicketsPage({ updated }: { update
         <Related
           items={[
             { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "ตั๋วพิพิธภัณฑ์สัตว์น้ำชูราอุมิ โอกินาว่า 2026: ราคา เวลาเปิด การเดินทาง (ภาษาอังกฤษ)" },
-            { href: "/th/guides/attractions/osaka-castle-tickets", title: "ตั๋วปราสาทโอซาก้า 2026: ราคา เวลาเปิด" },
+            { href: "/th/guides/attractions/osaka-castle-tickets", title: "ค่าเข้าปราสาทโอซาก้า 2026: ¥1,200 เปิด-ปิดกี่โมง" },
             { href: "/th/guides/attractions/umeda-sky-building-tickets", title: "ตั๋ว Umeda Sky Building 2026: ราคา เวลาเปิด และเวลาพระอาทิตย์ตก" },
             { href: "/guides/attractions/osaka-attractions-pass", title: "Osaka Amazing Pass 2026: ¥3,500 คุ้มไหม พร้อมแผน 1 วัน (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/usj-tickets-express-pass", title: "บัตร USJ และ Express Pass USJ (2026): ควรซื้อแบบไหน" },

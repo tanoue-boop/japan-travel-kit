@@ -50,10 +50,18 @@ const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/transport/kyoto-to-tokyo-shinkansen";
 // C01 (4 Dec 2026): same direction as the English page — the smartEX Nozomi fare and the
 // median Nozomi time first (both re-read on the English page's sources on 4 Dec 2026).
-const TITLE = "교토 도쿄 신칸센 2026: ¥13,970, 2시간 12분";
-const H1 = "교토 도쿄 신칸센 2026: 노조미 ¥13,970, 2시간 12분 · 예매 방법과 JR 패스";
+// C01 (20 Dec 2026): GSC 28 days landed on "교토 도쿄 신칸센" / "교토 신칸센" with no clicks; Korean results for the
+// route lead with 요금 and 예매, so both join the title. Re-read on 20 Dec 2026: smartEX reserved-seat fare PDF
+// (smart-ex.jp/en/product/plan/service/pdf/service_fares_reserved.pdf, Tokyo–Kyoto Nozomi ¥13,970) and JR Central
+// traininfo (Kyoto → Tokyo on 20 Dec: 139 Nozomi, 127–135 min, median 132 = 2h12m). Year-end all-reserved Nozomi
+// 25 Dec 2026 – 5 Jan 2027 from the JR Central / JR West release of 7 Jan 2026 (jr-central.co.jp/news/release/
+// _pdf/000044849.pdf). Second and last title change for this page (first: 4 Dec C01).
+const TITLE = "교토 도쿄 신칸센 요금 2026: 13,970엔·2시간 12분";
+const H1 = "교토 도쿄 신칸센 요금 2026: 13,970엔·2시간 12분·예매 방법과 JR 패스";
 const DESC =
-  "교토 도쿄 신칸센: 노조미 2시간 12분, 1시간 8~12편. 지정석 ¥13,970, 자유석 ¥13,320, JR 패스는 ¥4,960 추가.";
+  "교토 도쿄 신칸센 요금: 노조미 지정석 13,970엔, 자유석 13,320엔, 약 2시간 12분. 예매는 1개월 전 10시, 12/25~1/5 전석 지정.";
+const RECHECKED = dateLabel("2026-12-20", "ko");
+const NOZOMI_ALL_RESERVED_PDF = "https://jr-central.co.jp/news/release/_pdf/000044849.pdf";
 
 const OWN_ISO = "2026-10-29";
 const OWN = dateLabel(OWN_ISO, LOCALE);
@@ -404,7 +412,7 @@ const faqItems: FaqItem[] = [
     a: `가장 빠른 노조미로 환승 없이 약 2시간 12분입니다. JR 도카이의 2026년 11월 27일 교토 출발 목록에서 노조미는 모두 2시간 7분~2시간 15분이었습니다. 히카리는 2시간 24분~2시간 51분, 모든 역에 정차하는 고다마는 3시간 38분입니다. 낮 시간대에는 1시간에 노조미 8~12편과 히카리 2편, 고다마 1편이 있으며, 도쿄행 첫차는 06:14, 막차는 21:38(23:45 도착)입니다. ${TODAY} 확인했으며, 소요 시간은 열차와 날짜에 따라 조금씩 다릅니다.`,
   },
   {
-    q: "교토 도쿄 신칸센 가격은 얼마인가요?",
+    q: "교토 도쿄 신칸센 요금은 얼마인가요?",
     a: `JR 도카이 smartEX 기준 편도 노조미 지정석 ${NOZOMI_RESERVED}, 히카리·고다마 지정석 ${HIKARI_RESERVED}, 자유석 ${NON_RESERVED}입니다. 성인 1명, 평상시, smartEX 요금표("As of April 1, 2025") 기준이며 ${TODAY}에 확인했습니다. 역 승차권 발매기나 매표소에서는 노조미 지정석이 JR 도카이 기본 요금인 ${STATION_NOZOMI}입니다. 지정석은 비수기에 ¥200 저렴하고 성수기에는 ¥200~¥400 비쌉니다. JR 도카이는 2027년 7월 1일 이후 구매분부터 도쿄–교토 노조미 지정석 요금을 ¥700 올린다고 발표했으며, 자유석은 바뀌지 않습니다.`,
   },
   {
@@ -494,7 +502,7 @@ const tourPicks = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE.ko, { label: "교토 도쿄 신칸센" }];
+const trail: Crumb[] = [...TRAIL_BASE.ko, { label: "교토 도쿄 신칸센 요금 2026" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -610,10 +618,12 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>교토에서 도쿄까지</strong>는 도카이도 신칸센 노조미를 이용하면, JR 도카이의 {TODAY} 열차 운행 정보 기준 환승
-              없이 <strong>약 2시간 12분</strong>(가장 빠른 열차는 2시간 7분) 걸립니다. 노조미 요금은 JR 도카이 smartEX 기준
-              편도 <strong>지정석 {NOZOMI_RESERVED}</strong>, <strong>자유석 {NON_RESERVED}</strong>입니다(성인, 평상시. 역에서
-              사면 지정석 {STATION_NOZOMI}). 교토에서는 07:00부터 21:00까지 <strong>1시간에 노조미 8~12편</strong>, 하루 151편이
+              <strong>교토 도쿄 신칸센 요금</strong>은 노조미 편도 <strong>지정석 {NOZOMI_RESERVED}</strong>(JR 도카이 smartEX,
+              역에서 사면 {STATION_NOZOMI}), <strong>자유석 {NON_RESERVED}</strong>이고, 환승 없이 <strong>약 2시간 12분</strong>
+              (가장 빠른 열차는 2시간 7분) 걸립니다(성인, 평상시, {RECHECKED} smartEX 요금표와 JR 도카이 열차 운행 정보로 확인).
+              역 예매는 승차일 1개월 전 10시부터이며, <strong>2026년 12월 25일~2027년 1월 5일에는 노조미 전 차량이
+              지정석</strong>이라 자유석으로는 앉을 수 없습니다(
+              <a href={NOZOMI_ALL_RESERVED_PDF} target="_blank" rel="noopener" style={linkStyle}>JR 도카이·JR 서일본 발표</a>). 교토에서는 07:00부터 21:00까지 <strong>1시간에 노조미 8~12편</strong>, 하루 151편이
               도쿄로 출발하며, 여기에 히카리 1시간 2편과 고다마 1시간 1편이 더해집니다.
             </p>
             <p className={styles.verdictText}>
@@ -627,10 +637,10 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
               을 참고하세요.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+              <JbtButton route="kyotoTokyo" locale="ko" />
               <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 교토 → 도쿄 신칸센 티켓 보기 →
               </KlookLink>
-              <JbtButton route="kyotoTokyo" locale="ko" />
               <KlookLink href={JR_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 JAPAN RAIL PASS 가격 보기 →
               </KlookLink>
@@ -729,7 +739,7 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>가격</span>
-          <h2 className={styles.sectionTitle}>교토 도쿄 신칸센 가격은 얼마인가요?</h2>
+          <h2 className={styles.sectionTitle}>교토 도쿄 신칸센 요금은 얼마인가요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             편도 노조미 보통차 지정석 <strong>{NOZOMI_RESERVED}</strong>, 히카리·고다마 <strong>{HIKARI_RESERVED}</strong>,
             자유석 <strong>{NON_RESERVED}</strong>입니다. JR 도카이 smartEX의 성인 1명 기준 평상시 요금으로, &ldquo;As of April 1,

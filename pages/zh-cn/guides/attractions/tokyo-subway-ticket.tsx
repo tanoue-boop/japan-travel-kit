@@ -894,7 +894,7 @@ export default function ZhCnTokyoSubwayTicketPage({ updated }: { updated: PageUp
             { href: "/zh-cn/guides/attractions/tokyo-go-kart", title: "东京卡丁车 2026：价格、国际驾照与路线" },
             { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },
             { href: "/zh-cn/guides/attractions/tokyo-skytree-tickets", title: "东京晴空塔门票（2026）：票价、350 米与 450 米观景台怎么选" },
-            { href: "/zh-cn/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 区别与怎么选" },
+            { href: "/zh-cn/guides/transport/ic-cards-japan", title: "ICOCA 退卡手续费 ¥220？关西机场怎么退｜日本交通卡 2026" },
             { href: "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "东京哈利·波特影城门票 2026：价格、套票与购票方式" },
             { href: "/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "富士山一日游（东京出发·2026）：行程怎么选、五合目看什么" },
             { href: "/zh-cn/guides/attractions/shibuya-sky-tickets", title: "涩谷SKY门票 2026：价格、预约时间、日落时段" },

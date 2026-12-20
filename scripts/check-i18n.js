@@ -357,7 +357,8 @@ const SEARCH_TERMS = {
   "/guides/transport/tokyo-transportation": {
     "zh-tw": "東京交通攻略",
     "zh-cn": "东京交通攻略",
-    ko: "도쿄 교통 총정리",
+    // 20 Dec 2026 (C01): title now leads with 도쿄 교통비 (the landed query); 도쿄 교통 is in it.
+    ko: "도쿄 교통",
     th: "การเดินทางในโตเกียว",
   },
   "/guides/transport/skyliner-vs-nex": {

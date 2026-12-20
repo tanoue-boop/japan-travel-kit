@@ -312,15 +312,23 @@ export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/tokyo-illumination-tours") },
 });
 
+// jtk-20261220-C01 (20 Dec 2026): title unchanged (changed twice already). Landed words: "illumination in tokyo",
+// "tokyo illuminations", "illumination schedule", "tokyo luminous night schedule" — seasonal, December peak — so the
+// description and the first sentence now say what is lit tonight and when it turns on. The dates and hours are the
+// table's (operators' own pages, read 6 Nov / 26 Oct 2026); nothing new is added to the table.
 const TITLE = "Tokyo Illuminations 2026-27: Dates, Hours, Free Ones";
 const DESC =
-  "Tokyo Illuminations 2026-27: opening and closing nights, lighting hours and which 8 of the 10 displays are free, from each operator's own page.";
+  "Tokyo Illuminations 2026-27: dates, lighting hours (16:00 or 17:00 to 22:00–24:00), which end on 25 Dec and which run to Feb, and the 8 of 10 that are free.";
 const ROUTE = "/guides/attractions/tokyo-illumination-tours";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
 const sectionIntro: ReactNode = (
   <>
-    Ten Tokyo displays have published their 2026&ndash;27 season, and eight of them are free. The
+    Every Tokyo illumination in the table below is in season until 25 December 2026 (Tokyo Mega Illumi is shut 24
+    December to 1 January), and most turn on at <strong>16:00 or 17:00</strong> and go dark between <strong>22:00 and
+    midnight</strong>; the Christmas ones (Roppongi Hills Keyakizaka, Tokyo Midtown, Skytree) end on 25 December, while
+    Marunouchi runs to 14 February and Tokyo Dome City to 28 February 2027. Ten Tokyo displays have published their
+    2026&ndash;27 season, and eight of them are free. The
     season opens on <strong>29 October 2026</strong> at Yomiuriland and runs to{" "}
     <strong>4 April 2027</strong> there; in the centre of the city the first lights are the TOKYO
     SKYTREE and the Roppongi Hills Keyakizaka slope on <strong>5 November</strong>, Marunouchi
@@ -416,7 +424,7 @@ export default function TokyoIlluminationsPage({ updated }: { updated: PageUpdat
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Tokyo Illuminations 2026&ndash;27: <br />Dates, Hours and Which Ones Are Free
+            Tokyo Illuminations 2026-27: <br />Dates, Hours and Which Ones Are Free
           </h1>
           <p className={styles.heroSubtitle}>
             Ten displays whose operators have announced the 2026&ndash;27 season, with the opening
@@ -522,6 +530,19 @@ export default function TokyoIlluminationsPage({ updated }: { updated: PageUpdat
         />
 
         <EsimCtaTop />
+
+        {/* jtk-20261220-C01: the start-time question, answered from the table's own hours. */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Lighting hours</span>
+          <h2 className={styles.sectionTitle}>What Time Do Tokyo Illuminations Start?</h2>
+          <p className={styles.bodyText}>
+            At <strong>16:00</strong> at Marunouchi, Midtown Yaesu and Yebisu Garden Place, at <strong>17:00</strong> at
+            Roppongi Hills Keyakizaka, Tokyo Midtown and Tokyo Dome City, and at <strong>17:30</strong> for the Skytree
+            tower lighting. Keyakizaka and Skytree switch off at 22:00, Marunouchi at 23:00 (midnight through December) and
+            Tokyo Dome City at midnight; Tokyo Mega Illumi runs 16:30–21:00 with last entry at 20:00. Each operator&apos;s
+            hours and read date are in the table below.
+          </p>
+        </section>
 
         {/* The table */}
         <section className={styles.comparisonSection}>

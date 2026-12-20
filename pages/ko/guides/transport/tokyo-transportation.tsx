@@ -20,6 +20,12 @@ import { dateLabel } from "../../../../lib/i18n";
  * Title term: 도쿄 교통 총정리 (Naver / Google Korea), with 도쿄 지하철 패스 and 스이카 after it.
  * Line names as the Korean tokyo-subway-ticket page writes them (도쿄 메트로, 도에이 지하철).
  * Klook ad id: spare list empty on 14 Dec 2026, publishes on the ?aid=119070 fallback.
+ * C01 (20 Dec 2026): GSC 28 days landed on "도쿄 교통비" (9.8th), "도쿄 교통", "보통 얼마정도 들어?", "도쿄 지하철 요금" with
+ * 1 click, so the title leads with 도쿄 교통비 and the "하루 얼마?" question, and the first answer opens with the daily
+ * cost, the cheapest subway ticket and the 24-hour pass. Read on tokyometro.jp by node fetch on 20 Dec 2026: ticket
+ * 180 yen / IC 178 yen for 1–6 km (/en/ticket/regular/), Tokyo Subway Ticket 24 h 1,000 / 48 h 1,500 / 72 h 2,000
+ * yen (/en/ticket/value/travel/). The English page is not touched (19 Dec C01). First title change for this page;
+ * the check-i18n term for ko is now 도쿄 교통 (in 도쿄 교통비).
  */
 
 const LOCALE = "ko" as const;
@@ -32,11 +38,11 @@ const METRO = dateLabel(CHECKED.last, LOCALE);
 const copy: TokyoTransportationCopy = {
   locale: LOCALE,
   route: ROUTE,
-  title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비",
-  h1: "도쿄 교통 총정리: 지하철, JR, 교통카드(스이카), 도쿄 지하철 패스 하루 비용 비교",
+  title: "도쿄 교통비 2026: 하루 얼마? 지하철 180엔~·패스 비교",
+  h1: "도쿄 교통비 2026: 하루 얼마? 지하철 180엔~·패스 비교(JR, 스이카, 도쿄 서브웨이 티켓)",
   desc:
-    "도쿄 교통 총정리: Suica(스이카)로 하루 4회 타면 약 ¥620~¥840. 지하철 ¥178부터, JR ¥155부터, 72시간 도쿄 지하철 패스는 하루 ¥667, 택시는 ¥500부터입니다.",
-  trail: [...TRAIL_BASE.ko, { label: "도쿄 교통 총정리" }],
+    "도쿄 교통비는 Suica로 하루 4회 약 ¥620~¥840. 지하철 1회 ¥180부터, 도쿄 서브웨이 티켓 24시간 ¥1,000·72시간 ¥2,000.",
+  trail: [...TRAIL_BASE.ko, { label: "도쿄 교통비 2026" }],
   eyebrow: (u) => `${u} 업데이트`,
   heroSubtitle:
     "지하철, JR, 교통카드, 1일권 중 도쿄에서 어떤 날에 무엇을 쓰면 되는지, 1회 요금과 관광 하루 비용으로 비교했습니다.",
@@ -45,18 +51,21 @@ const copy: TokyoTransportationCopy = {
     label: "결론부터",
     answer: (
       <>
-        Suica나 PASMO 교통카드로 지하철과 JR을 타고 도쿄를 다니면 4회 이용 기준 <strong>하루 약 ¥620~¥840</strong>입니다.
-        JR은 1회 <strong>¥155</strong>부터, 도쿄 메트로는 <strong>¥178</strong>부터입니다. 지하철을 주로 타는 날에만 패스가
-        교통카드보다 저렴합니다. 72시간 도쿄 서브웨이 티켓(<strong>¥2,000</strong>)은 하루 ¥667이지만 JR은 탈 수 없습니다.
+        도쿄 교통비는 Suica나 PASMO 교통카드로 지하철과 JR을 4회 타면 <strong>하루 약 ¥620~¥840</strong>입니다. 지하철(도쿄
+        메트로) 1회 요금은 <strong>¥180</strong>(교통카드 ¥178)부터, JR은 <strong>¥155</strong>부터이고, 지하철 무제한 패스인
+        도쿄 서브웨이 티켓은 <strong>24시간 ¥1,000</strong>, 48시간 ¥1,500, 72시간 <strong>¥2,000</strong>(하루 ¥667)이지만
+        JR은 탈 수 없습니다(tokyometro.jp, 2026년 12월 20일 확인). 지하철을 주로 타는 날에만 패스가 교통카드보다 저렴합니다.
         도에이 버스는 균일 <strong>¥210</strong>, 택시는 <strong>¥500</strong>부터입니다.
       </>
     ),
     stats: [
       ["결제 수단", "Suica / PASMO"],
-      ["최저 운임(IC)", "JR ¥155 · 도쿄 메트로 ¥178"],
+      ["지하철 1회(최저)", "¥180 · IC ¥178"],
+      ["도쿄 서브웨이 티켓", "24시간 ¥1,000 · 72시간 ¥2,000"],
       ["하루 4회 기준", "약 ¥620~¥840"],
     ],
     cta: "클룩에서 Suica 교통카드 보기 →",
+    ctaSubway: "클룩에서 도쿄 서브웨이 티켓 보기 →",
   },
   perDay: {
     label: "예산",
@@ -102,10 +111,10 @@ const copy: TokyoTransportationCopy = {
   },
   fares: {
     label: "운임",
-    h2: "도쿄에서 열차 1회 요금은 얼마인가요?",
+    h2: "도쿄 지하철 요금은 1회 얼마인가요?",
     intro: (
       <>
-        도쿄 중심부 대부분의 구간은 교통카드로 ¥155~¥209입니다. 운임은 거리에 따라 정해지며, 2026년 3월 14일부터 야마노테선
+        도쿄 메트로는 1회 ¥180(교통카드 ¥178)부터이고, JR을 포함해 도쿄 중심부 대부분의 구간은 교통카드로 ¥155~¥209입니다. 운임은 거리에 따라 정해지며, 2026년 3월 14일부터 야마노테선
         안쪽의 JR 노선도 JR 동일본의 다른 간선과 같은 운임표를 씁니다.
       </>
     ),
@@ -371,14 +380,14 @@ const copy: TokyoTransportationCopy = {
     items: [
       {
         q: "도쿄 교통비는 하루에 얼마나 드나요?",
-        a: "교통카드로 열차를 4회 타는 일반적인 날은 약 ¥620~¥840, 6회 타는 날은 약 ¥930~¥1,250입니다. 3일 이상 주로 지하철을 탄다면 72시간 도쿄 서브웨이 티켓(¥2,000)이 하루 ¥667이지만 JR은 탈 수 없습니다.",
+        a: "교통카드로 열차를 4회 타는 일반적인 날은 약 ¥620~¥840, 6회 타는 날은 약 ¥930~¥1,250입니다. 지하철 1회는 ¥180(IC ¥178)부터이고, 도쿄 서브웨이 티켓은 24시간 ¥1,000, 72시간 ¥2,000(하루 ¥667)이지만 JR은 탈 수 없습니다(tokyometro.jp, 2026년 12월 20일 확인).",
       },
       {
         q: "도쿄에서 가장 저렴하게 이동하는 방법은?",
         a: "Suica나 PASMO 교통카드로 지하철과 JR 야마노테선을 타고, 가까운 지역 사이는 걷는 방법입니다. IC 운임이 더 저렴하고(JR 최단 구간 ¥155, 승차권은 ¥160), 같은 카드로 JR 동일본, 도쿄 메트로, 도에이 지하철, 도에이 버스를 모두 탈 수 있습니다. 버스는 균일 ¥210이며, 택시(¥500부터)는 막차 이후나 3~4명이 함께 탈 때만 경제적입니다.",
       },
       {
-        q: "도쿄에서 열차 1회 요금은 얼마인가요?",
+        q: "도쿄 지하철 요금은 1회 얼마인가요?",
         a: "중심부 대부분의 구간은 교통카드로 ¥155~¥209입니다. JR 동일본은 2026년 3월 14일부터 1~3km ¥155, 4~6km ¥199, 7~10km ¥209(종이 승차권은 ¥160 / ¥200 / ¥210)이고, 도쿄 메트로는 1~6km ¥178, 7~11km ¥209입니다. 운임은 jreast.co.jp와 tokyometro.jp 기준입니다.",
       },
       {
@@ -387,7 +396,7 @@ const copy: TokyoTransportationCopy = {
       },
       {
         q: "도쿄 서브웨이 티켓은 살 만한가요?",
-        a: `대부분 지하철을 탄다면 보통 72시간권이 더 저렴합니다. 72시간 ¥2,000이고, 도쿄 메트로는 교통카드로 대부분 1회 ¥178~¥209입니다. JR은 탈 수 없으므로 야마노테선을 많이 타는 여행은 Suica가 더 저렴합니다. 가격은 tokyometro.jp에서 ${METRO}에 확인했으며, 몇 회부터 더 저렴한지는 도쿄 서브웨이 티켓 가이드에 있습니다.`,
+        a: `대부분 지하철을 탄다면 보통 72시간권이 더 저렴합니다. 24시간 ¥1,000, 48시간 ¥1,500, 72시간 ¥2,000이고, 도쿄 메트로는 교통카드로 대부분 1회 ¥178~¥209입니다. JR은 탈 수 없으므로 야마노테선을 많이 타는 여행은 Suica가 더 저렴합니다. 가격은 tokyometro.jp에서 ${METRO}에 확인했으며, 몇 회부터 더 저렴한지는 도쿄 서브웨이 티켓 가이드에 있습니다.`,
       },
     ],
   },

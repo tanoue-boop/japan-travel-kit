@@ -1141,7 +1141,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/asakusa-rickshaw-tour",
     badge: "Experience",
-    title: "Asakusa Rickshaw Tour: Prices & Courses",
+    title: "Asakusa Rickshaw Tour Price 2026: ¥10,000 / 30 Min for 2",
     desc: "Ebisuya's own fares from Kaminarimon — ¥10,000 for two people for 30 minutes, ¥20,000 for 60 — four Klook rickshaw courses compared, rain and snow rules, same-day rides and pairing it with kimono.",
     group: "experiences",
     city: "tokyo",
@@ -1500,7 +1500,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/sunshine-aquarium-tickets",
     badge: "Tickets",
-    title: "Sunshine Aquarium Tickets 2026: Ikebukuro Price & Booking",
+    title: "Sunshine Aquarium Ikebukuro Ticket Price 2026: ¥2,600–¥3,200",
     desc: "Sunshine City, Ikebukuro: ¥2,600–¥3,200 for adults by date, ¥1,300 for children; timed booking advised on busy days.",
     group: "tickets",
     city: "tokyo",
@@ -1516,7 +1516,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/kobe-animal-kingdom-tickets",
     badge: "Tickets",
-    title: "Kobe Animal Kingdom Tickets 2026: Price, Hours & Booking",
+    title: "Kobe Animal Kingdom Opening Hours & Tickets 2026: ¥2,400",
     desc: "Port Island, Kobe: ¥2,400 for adults, ¥1,200 for elementary pupils; 10:00–17:00 and closed Thursdays in November.",
     group: "parks",
     city: "osaka",
@@ -1613,7 +1613,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/scmaglev-railway-park-tickets",
     badge: "Tickets",
-    title: "SCMAGLEV and Railway Park Tickets 2026: Price & Hours",
+    title: "SCMAGLEV and Railway Park Tickets 2026: ¥1,200 & Hours",
     desc: "JR Central’s museum at Kinjofuto, Nagoya: ¥1,200 for adults, 10:00–17:30, closed Tuesdays; shinkansen simulator ¥500.",
     group: "tickets",
     city: "other",
@@ -1654,7 +1654,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/meiji-mura-tickets",
     badge: "Tickets",
-    title: "Meiji Mura Tickets 2026: Price, Hours & Inuyama Combo",
+    title: "Meiji Mura Tickets 2026: ¥2,500, Hours & Closed Days",
     desc: "Open-air museum near Inuyama: ¥2,500 for adults, ¥700 for pupils; 10:00–16:00 in winter, closed 14–18 and 31 December 2026.",
     group: "tickets",
     city: "other",
@@ -1686,7 +1686,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/shinagawa-aquarium-tickets",
     badge: "Tickets",
-    title: "Shinagawa Aquarium Tickets 2026: Price, Hours & Free Bus",
+    title: "Shinagawa Aquarium Tickets 2026: ¥1,350, Hours & Free Bus",
     desc: "Katsushima, Shinagawa: ¥1,350 for adults, ¥600 for pupils; 10:00–17:00; free shuttle from Oimachi Station.",
     group: "tickets",
     city: "tokyo",
@@ -2141,7 +2141,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/suzuka-circuit-park-tickets",
     badge: "Theme park",
-    title: "Suzuka Circuit Park Tickets 2026: Price, Hours & Winter Days",
+    title: "Suzuka Circuit Park 2026: Opening Hours, Tickets ¥2,000+",
     desc: "Park passport with unlimited rides from ¥4,800 online for adults (¥5,300 at the gate), admission only from ¥2,000; prices change by date.",
     group: "parks",
     city: "other",

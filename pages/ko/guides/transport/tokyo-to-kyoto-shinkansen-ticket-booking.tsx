@@ -60,7 +60,7 @@ const faq: FaqItem[] = [
 
 const related: RelatedItem[] = [
   { href: "/ko/guides/transport/tokyo-to-kyoto", title: "도쿄 교토 신칸센 2026: 가격, 소요 시간, 가장 싼 방법" },
-  { href: "/ko/guides/transport/kyoto-to-tokyo-shinkansen", title: "교토 도쿄 신칸센 2026: ¥13,970, 2시간 12분" },
+  { href: "/ko/guides/transport/kyoto-to-tokyo-shinkansen", title: "교토 도쿄 신칸센 요금 2026: 13,970엔·2시간 12분" },
   { href: "/guides/transport/how-to-book-shinkansen-tickets-online", title: "신칸센 온라인 예매: JR 사이트와 Japan Bullet Train 비교(영어)" },
   { href: "/guides/transport/shinkansen-seat-reservation-luggage", title: "신칸센 대형 수하물 좌석 예매: 좌석과 ¥1,000 규정(영어)" },
   { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", title: "도쿄 오사카 신칸센 요금·가격 2026: 14,720엔·2시간 27분" },

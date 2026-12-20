@@ -923,7 +923,7 @@ export default function ZhCnOsakaMetroPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "大阪京都三天行程（2026）：每日路线与预订（英文）" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "大阪住哪里 2026：难波、梅田、新大阪比较（英文）" },
             { href: "/zh-cn/guides/attractions/kansai-area-pass", title: "JR关西地区周游券 2026 价格：1日¥2,700～4日¥6,700" },
-            { href: "/zh-cn/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 区别与怎么选" },
+            { href: "/zh-cn/guides/transport/ic-cards-japan", title: "ICOCA 退卡手续费 ¥220？关西机场怎么退｜日本交通卡 2026" },
           ]}
         />
 

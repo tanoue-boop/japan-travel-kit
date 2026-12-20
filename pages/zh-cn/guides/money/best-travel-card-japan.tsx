@@ -526,7 +526,7 @@ const copy: TravelCardCopy = {
     { href: "/guides/money/wise-card-japan", title: "Wise 卡在日本 2026：ATM 手续费与免费额度（英文）" },
     { href: "/guides/money/cash-vs-card-japan", title: "日本现金与刷卡 2026（英文）" },
     { href: "/guides/money/atms-in-japan", title: "日本 ATM：外国卡与手续费 2026（英文）" },
-    { href: "/zh-cn/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 区别与怎么选" },
+    { href: "/zh-cn/guides/transport/ic-cards-japan", title: "ICOCA 退卡手续费 ¥220？关西机场怎么退｜日本交通卡 2026" },
     { href: "/guides/money", title: "日本货币与付款指南一览（英文）" },
     { href: "/guides/money/contactless-payment-japan", title: "日本的非接触式支付：地铁、JR 与商店（英文）" },
   ],

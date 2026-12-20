@@ -667,7 +667,7 @@ export default function KoTokyoGoKartPage({ updated }: { updated: PageUpdated })
           items={[
             { href: "/guides/attractions/akihabara-anime-tour", title: "아키하바라 애니메이션 투어(2026): 가이드 투어, 상점 영업시간, 가는 방법(영어)" },
             { href: "/ko/guides/attractions/osaka-go-kart", title: "오사카 고카트 2026: 아키바 예약·가격·국제면허" },
-            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비" },
+            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통비 2026: 하루 얼마? 지하철 180엔~·패스 비교" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "도쿄에서 즐길 거리(2026): 미리 예약할 곳과 바로 갈 수 있는 곳(영어)" },
             { href: "/guides/attractions/samurai-ninja-experience-tokyo", title: "도쿄 사무라이·닌자 체험(2026): 어떤 체험을 예약할까(영어)" },
             { href: "/guides/attractions/tokyo-food-tour", title: "도쿄 푸드 투어(2026): 추천 지역과 투어 내용(영어)" },

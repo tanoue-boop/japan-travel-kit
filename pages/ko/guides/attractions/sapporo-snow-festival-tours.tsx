@@ -48,7 +48,9 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/sapporo-snow-festival-tours";
-const trail: Crumb[] = [...TRAIL_BASE[LOCALE], { label: "삿포로 눈축제" }];
+// C01 (20 Dec 2026): the breadcrumb now starts with the title's own words, so title, H1, breadcrumb and JSON-LD read in
+// one order (Google showed this page with an older name). Title unchanged: it has been changed 6 times already.
+const trail: Crumb[] = [...TRAIL_BASE[LOCALE], { label: "2027 삿포로 눈축제 기간·일정" }];
 
 const OWN_ISO = "2026-10-30";
 const OWN = dateLabel(OWN_ISO, LOCALE);
@@ -218,7 +220,7 @@ const faqItems = [
   },
   {
     q: "2027 삿포로 눈축제 기간·일정은 언제인가요?",
-    a: `2027년 2월 4일(목)부터 11일(목·공휴일)까지 8일간이며, 실행위원회 공지와 FAQ에 따르면 오도리·스스키노·쓰도무 행사장 3곳 모두 같은 기간입니다. 연계 행사 삿포로 스노 스포츠 파크는 2027년 2월 12~14일 다이와하우스 프리미스트 돔에서 열립니다. 확인일 ${TODAY}.`,
+    a: `2027년 2월 4일(목)부터 11일(목·공휴일)까지 8일간이며, 실행위원회 공지(2026년 12월 20일 재확인)에 따르면 장소인 오도리 공원(니시1~11초메)·스스키노(미나미4~6조 에키마에도리)·쓰도무 행사장 3곳 모두 같은 기간입니다. 연계 행사 삿포로 스노 스포츠 파크는 2027년 2월 12~14일 다이와하우스 프리미스트 돔에서 열립니다. 확인일 ${TODAY}.`,
   },
   {
     q: "삿포로 눈축제 투어 비용은 얼마인가요?",
@@ -266,8 +268,10 @@ const festivalSameTrip: KlookTripPrepItem[] = [
 // 3 Dec 2026 (C01, CTR): title and H1 lead with 2027 삿포로 눈축제 기간·일정 (the landing queries 기간 / 일정); the
 // dates are the committee's confirmed ones (snowfes.com/news/948.html, re-read 3 Dec 2026), the same as R07.
 const TITLE = "2027 삿포로 눈축제 기간·일정: 2월 4~11일, 입장 무료";
+// C01 (20 Dec 2026): dates and venues re-read on snowfes.com/news/948.html and the top page by node fetch: 2027년 2월
+// 4일(목)~11일(목·공휴일), 오도리 니시1~11초메, 스스키노 미나미4조~6조 에키마에도리, 쓰도무, all three the same dates.
 const DESC =
-  "2027 삿포로 눈축제 기간·일정은 2월 4~11일 8일간, 오도리·스스키노·쓰도무 3곳 모두 같은 기간이며 입장 무료입니다.";
+  "2027 삿포로 눈축제 기간·일정은 2월 4~11일 8일간. 장소는 오도리 공원·스스키노·쓰도무 3곳, 모두 같은 기간이며 입장 무료.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -317,7 +321,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
         {/* Answer-first block, rebuilt 3 Dec 2026 (R07) to mirror the English page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>2027 삿포로 눈축제 기간·일정</strong>은 <strong>2027년 2월 4일(목)부터 11일(목·공휴일)까지 8일간</strong>이며, 실행위원회가 확정한 날짜로 행사장 3곳 모두 같은 기간입니다. 오도리(조명 22:00까지), 스스키노(조명 23:00까지), 쓰도무(10:00~16:00) 모두 <strong>입장 무료라 티켓이 필요 없고</strong>, 돈이 드는 것은 숙소, 당일 투어, 교통비입니다. 신치토세 공항에서 전철 {AIRPORT_FARE}, 행사장 사이 지하철 {SUBWAY_FARE}, 쓰도무 셔틀 {SHUTTLE_FARE}(2026년 기준)이며, 숙소를 먼저 잡고 당일 투어는 12월 31일 무렵까지 예약하세요.
+            <strong>2027 삿포로 눈축제 기간·일정</strong>은 <strong>2027년 2월 4일(목)부터 11일(목·공휴일)까지 8일간</strong>이며, 실행위원회가 확정한 날짜로 장소인 <strong>오도리 공원(니시1~11초메)·스스키노(미나미4~6조 에키마에도리)·쓰도무</strong> 3곳 모두 같은 기간입니다. 오도리(조명 22:00까지), 스스키노(조명 23:00까지), 쓰도무(10:00~16:00) 모두 <strong>입장 무료라 티켓이 필요 없고</strong>, 돈이 드는 것은 숙소, 당일 투어, 교통비입니다. 신치토세 공항에서 전철 {AIRPORT_FARE}, 행사장 사이 지하철 {SUBWAY_FARE}, 쓰도무 셔틀 {SHUTTLE_FARE}(2026년 기준)이며, 숙소를 먼저 잡고 당일 투어는 12월 31일 무렵까지 예약하세요.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -343,7 +347,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-12-03. 공식 출처: <a href="https://www.snowfes.com/news/948.html" target="_blank" rel="noopener noreferrer">snowfes.com(2027 개최 개요)</a>, <a href="https://www.snowfes.com/faq/" target="_blank" rel="noopener noreferrer">snowfes.com FAQ</a>
+            Last checked: 2026-12-20. 공식 출처: <a href="https://www.snowfes.com/news/948.html" target="_blank" rel="noopener noreferrer">snowfes.com(2027 개최 개요)</a>, <a href="https://www.snowfes.com/faq/" target="_blank" rel="noopener noreferrer">snowfes.com FAQ</a>
           </p>
 
           <h2 className={styles.sectionTitle}>삿포로 눈축제에 티켓이 필요한가요?</h2>

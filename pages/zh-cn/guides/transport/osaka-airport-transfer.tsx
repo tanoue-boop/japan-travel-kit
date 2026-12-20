@@ -887,7 +887,7 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "大阪、京都 3 日行程（英文）" },
             { href: "/zh-cn/guides/transport/tokyo-airport-transfer", title: "成田机场到东京：成田、羽田机场交通比较" },
             { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：是否划算" },
-            { href: "/zh-cn/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 区别与怎么选" },
+            { href: "/zh-cn/guides/transport/ic-cards-japan", title: "ICOCA 退卡手续费 ¥220？关西机场怎么退｜日本交通卡 2026" },
             { href: "/zh-cn", title: "简体中文版全部攻略 →" },
           ]}
         />
