@@ -489,7 +489,9 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
               fastest{" "}
               <Link href="/guides/transport/tokyo-to-hiroshima-shinkansen">Tokyo to Hiroshima bullet train</Link>{" "}
               and <strong>1h 20m</strong> from Osaka by shinkansen at the fastest. Official figures read {OWN};
-              train times {RAIL}, the Tokyo time from JR Central&apos;s timetable for 27 Nov 2026.
+              train times {RAIL}, the Tokyo time from JR Central&apos;s timetable for 27 Nov 2026. From Osaka, the
+              5-day <Link href="/guides/transport/kansai-hiroshima-area-pass">Kansai-Hiroshima Area Pass</Link> (¥17,000) covers that
+              shinkansen, the JR train to Miyajimaguchi and the JR ferry.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={hiroshimaMiyajimaPrivateDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

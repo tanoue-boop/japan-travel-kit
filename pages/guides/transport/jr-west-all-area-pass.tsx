@@ -330,7 +330,8 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
                 The two Sanyo Shinkansen fares are from{" "}
                 <Src href={SMARTEX}>JR West&apos;s Smart EX price table</Src> (NOZOMI/MIZUHO reserved, regular season),
                 last checked 2026-12-08. The Osaka → Shin-Osaka hop between the Kanazawa and Hiroshima legs is not
-                counted.
+                counted. Without Kanazawa, a week that turns back at Hiroshima fits the 5-day{" "}
+                <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>Kansai-Hiroshima Area Pass</Link> (¥17,000), ¥9,000 less than this pass.
               </>
             ),
           },

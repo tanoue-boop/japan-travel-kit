@@ -357,7 +357,10 @@ export default function MiyajimaFerryAndRopewayPage({ updated }: { updated: Page
           <h2 className={styles.sectionTitle}>JR Ferry or Matsudai: Which Miyajima Ferry Should You Take?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Take the JR ferry if you hold a JR Pass, want the Great Torii route or need a boat after 20:35; otherwise
-            the two are the same fare and the same 10 minutes. Both leave from Miyajimaguchi.
+            the two are the same fare and the same 10 minutes. Both leave from Miyajimaguchi. Coming from Osaka or
+            Kyoto, the 5-day{" "}
+            <Link href="/guides/transport/kansai-hiroshima-area-pass">Kansai-Hiroshima Area Pass</Link>{" "}
+            (¥17,000) covers the JR ferry, the JR train to Miyajimaguchi and the NOZOMI from Shin-Osaka.
           </p>
           <SimpleTable head={["", "JR West Miyajima Ferry", "Miyajima Matsudai Kisen"]} rows={ferryRows} />
           <p className={styles.bodyText} style={note}>

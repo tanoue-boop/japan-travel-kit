@@ -500,7 +500,9 @@ export default function OsakaToHiroshimaShinkansenPage({ updated }: { updated: P
             The one thing worth deciding before you book is how much of Miyajima you want. Hiroshima city —
             the Peace Memorial Park, the Dome, the museum — is a relaxed day from Osaka. Adding the island
             means a local JR train to Miyajimaguchi and a ferry on top, and a tide table rather than an
-            opening time deciding what the famous torii looks like when you get there.
+            opening time deciding what the famous torii looks like when you get there. The 5-day{" "}
+            <Link href="/guides/transport/kansai-hiroshima-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai-Hiroshima Area Pass</Link> (¥17,000) covers that JR
+            train and the JR ferry as well as the shinkansen from Shin-Osaka.
           </p>
         </section>
 

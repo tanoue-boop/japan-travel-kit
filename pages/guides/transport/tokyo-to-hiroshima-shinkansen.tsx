@@ -714,7 +714,9 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
             to. Holding a <strong>JAPAN RAIL PASS</strong>? You are choosing between a{" "}
             {NOZOMI_SUPPLEMENT} supplement each way and a change at Shin-Osaka that adds about an hour. Not
             yet bought a pass? Two reserved singles are {ROUND_TRIP} against {JR_PASS_7},
-            and that gap is the whole argument.
+            and that gap is the whole argument. Flying into Kansai instead, with Tokyo out of the trip? The
+            5-day <Link href="/guides/transport/kansai-hiroshima-area-pass">Kansai-Hiroshima Area Pass</Link> (¥17,000) covers Shin-Osaka to
+            Hiroshima, NOZOMI included.
           </p>
           <p className={styles.bodyText}>
             The third thing worth settling early is the shape of the visit. Hiroshima and Miyajima are two

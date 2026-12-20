@@ -42,6 +42,9 @@ export default function OkayamaHiroshimaYamaguchiAreaPassPage({ updated }: { upd
             between <strong>Okayama and Hakata</strong>, reserved seats on limited expresses in the area, JR West
             local and rapid trains, the JR West Miyajima ferry, Chugoku JR route buses and EKIRIN rent-a-cycle shops.
             It does not cover the shinkansen between Shin-Osaka and Okayama, or JR Kyushu&apos;s conventional lines.
+            Starting in Osaka or Kyoto instead, the{" "}
+            <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>Kansai-Hiroshima Area Pass</Link> is the same ¥17,000 for 5 days
+            and runs the shinkansen from Shin-Osaka to Hiroshima.
           </p>
           <p className={styles.bodyText}>
             Buy an exchange order from an agency such as Klook and swap it at a JR West station with your passport,
