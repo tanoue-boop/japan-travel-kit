@@ -1193,6 +1193,10 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
             <Link href="/ko/guides/transport/tokyo-to-kyoto" style={linkStyle}>
               도쿄에서 교토 가는 법
             </Link>
+            과{" "}
+            <Link href="/ko/guides/transport/tokyo-to-nagoya-shinkansen" style={linkStyle}>
+              도쿄 나고야 신칸센
+            </Link>
             , 승차권 종류는{" "}
             <Link href="/guides/transport/shinkansen-guide" hrefLang="en" style={linkStyle}>
               신칸센 가이드(영어)

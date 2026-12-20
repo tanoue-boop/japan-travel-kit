@@ -205,7 +205,9 @@ export default function KoTokyoKyotoTicketBookingPage({ updated }: { updated: Pa
           <Link href="/guides/transport/how-to-book-shinkansen-tickets-online" style={linkStyle}>신칸센 온라인 예매 방법(영어)</Link>
           에서 예매 사이트를 모두 비교합니다. 교토를 지나 신오사카까지 간다면 같은 노조미의 요금과 소요 시간을{" "}
           <Link href="/ko/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>도쿄 오사카 신칸센</Link> 가이드에서
-          확인하세요.
+          확인하세요. 교토 전에 나고야에서 내린다면 같은 방법으로 예매하며, 요금과 소요 시간은{" "}
+          <Link href="/ko/guides/transport/tokyo-to-nagoya-shinkansen" style={linkStyle}>도쿄 나고야 신칸센</Link> 가이드에
+          있습니다.
         </p>
         <Stay22Map place="kyotoStation" />
       </section>

@@ -714,7 +714,11 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             <Link href="/ko/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>
               도쿄 오사카 신칸센 요금과 시간 가이드
             </Link>
-            에 신오사카 출발 요금이 좌석 등급별로 나와 있습니다(오사카 → 도쿄도 같은 요금).
+            에 신오사카 출발 요금이 좌석 등급별로 나와 있습니다(오사카 → 도쿄도 같은 요금). 도중에 나고야에서 묵는다면{" "}
+            <Link href="/ko/guides/transport/tokyo-to-nagoya-shinkansen" style={linkStyle}>
+              도쿄 나고야 신칸센
+            </Link>
+            에 나고야 ⇄ 도쿄의 노조미 요금(지정석 ¥11,300, smartEX ¥11,100)과 첫차·막차가 있습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

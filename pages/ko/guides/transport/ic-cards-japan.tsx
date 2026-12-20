@@ -893,7 +893,11 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
             같은 계산입니다. 스마트폰에서는 두 카드가 하나로 통합되었습니다. 2026년 3월 17일부터 지갑 앱에 추가하거나 모바일 ICOCA
             앱에서 발급한 TOICA는 JR 서일본이 운영하는 &lsquo;ICOCA(TOICA 모델)&rsquo;가 되며, 지갑 앱의 ICOCA는 지갑
             앱으로 환불할 수 없습니다. 도착한 공항이나 역에서 파는 카드를 사면 됩니다. 간사이에 도착하면 ICOCA, 나고야에서
-            시작하면 TOICA입니다.
+            시작하면 TOICA입니다. 도쿄에서 나고야로 가는 신칸센 요금과 예매 방법은{" "}
+            <Link href="/ko/guides/transport/tokyo-to-nagoya-shinkansen" style={linkStyle}>
+              도쿄 나고야 신칸센
+            </Link>
+            가이드를 참고하세요.
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
             최종 확인: {LAST_CHECKED_ISO}. <Src href={SOURCES.icoca}>JR 서일본 ICOCA</Src>,{" "}

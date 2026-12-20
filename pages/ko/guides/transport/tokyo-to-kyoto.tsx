@@ -416,7 +416,11 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
             <Link href="/ko/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>
               교토 도쿄 신칸센 가이드
             </Link>
-            에서 돌아오는 열차를 다룹니다.
+            에서 돌아오는 열차를 다룹니다. 교토보다 가까운 나고야까지라면{" "}
+            <Link href="/ko/guides/transport/tokyo-to-nagoya-shinkansen" style={linkStyle}>
+              도쿄 나고야 신칸센
+            </Link>
+            (노조미 최단 1시간 33분)을 참고하세요.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

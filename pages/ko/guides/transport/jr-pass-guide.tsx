@@ -341,7 +341,8 @@ const make = (h: JrPassHelpers): JrPassCopy => {
           <strong>
             별도의 노조미·미즈호 티켓이 있어야 합니다. 도쿄–교토나 도쿄–신오사카는 ¥4,960, 도쿄–히로시마는 ¥6,500이며, 탈 때마다 사야 합니다.
           </strong>{" "}
-          패스만으로는 같은 노선을 조금 더 오래 걸려 달리는 히카리, 고다마, 사쿠라를 탈 수 있으므로, 대부분의 패스 소지자는 이 열차를 탑니다. 일주일이
+          패스만으로는 같은 노선을 조금 더 오래 걸려 달리는 히카리, 고다마, 사쿠라를 탈 수 있으므로, 대부분의 패스 소지자는 이 열차를 탑니다.
+          도쿄–나고야는 히카리도 환승 없이 1시간 41분~1시간 59분이라 노조미 티켓 없이도 충분합니다({L("/guides/transport/tokyo-to-nagoya-shinkansen", "도쿄 나고야 신칸센", { red: true })}). 일주일이
           교토 서쪽에서 끝난다면 JR 서일본의 7일권{" "}
           {L("/guides/transport/sanyo-sanin-area-pass", "산요·산인 패스", { red: true })}(¥23,000)로 신오사카–하카타 구간의 노조미와 미즈호를 추가 티켓
           없이 탈 수 있습니다.
@@ -665,7 +666,7 @@ const make = (h: JrPassHelpers): JrPassCopy => {
       { en: "/guides/transport/hokkaido-rail-pass", title: "JR 홋카이도 레일패스(2026): 가격과 더 저렴한지" },
       { en: "/guides/transport/tokyo-wide-pass", title: "JR 도쿄 와이드 패스 2026: 가격 ¥16,000, 지도, 더 저렴할까?" },
       { en: "/guides/transport/kyoto-to-tokyo-shinkansen", title: "교토 도쿄 신칸센: 시간, 요금, JR 패스" },
-      { en: "/guides/transport/tokyo-to-nagoya-shinkansen", title: "도쿄 나고야 신칸센: 시간, 요금, JR 패스" },
+      { en: "/guides/transport/tokyo-to-nagoya-shinkansen", title: "도쿄 나고야 신칸센 가격 2026: 11,100엔·1시간 33분" },
       { en: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "도쿄 히로시마 신칸센 2026: 가격과 소요 시간" },
       { en: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "오사카 히로시마 신칸센(2026): 소요 시간과 가격" },
       { en: "/guides/transport/tokyo-to-kanazawa", title: "도쿄–가나자와(2026): 가가야키 시간, 좌석, 패스가 더 저렴한지" },
