@@ -239,6 +239,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/yufuin-no-mori-train",
           "/zh-tw/guides/transport/hokkaido-rail-pass",
           "/zh-tw/guides/transport/sapporo-furano-area-pass",
+          "/zh-tw/guides/transport/sapporo-to-furano",
           "/zh-tw/guides/transport/ic-cards-japan",
           "/zh-tw/guides/esim/best-esim-japan",
           "/zh-tw/guides/esim/japan-airport-sim-cards",
@@ -414,6 +415,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "由布院之森全車指定席，博多 9:17、10:11、14:38 發車，到由布院約 2 小時 10～20 分。持 JR Pass 或北部九州、全九州版周遊券可在九州的車站免費訂位；沒有周遊券單程 ¥6,130。",
       "/zh-tw/guides/transport/sapporo-furano-area-pass":
         "JR 札幌-富良野區域鐵路周遊券入境前購買連續 4 天成人 ¥11,000、兒童 ¥5,500（車站購買 ¥12,000），全年販售。可搭新千歲機場、札幌、小樽、旭川、美瑛、富良野之間的 JR 北海道列車，不含 TOMAMU。經由旭川的札幌–富良野來回一般票價 ¥13,520，冬天也比較划算。",
+      "/zh-tw/guides/transport/sapporo-to-furano":
+        "札幌到富良野 交通 2026-27：JR 經瀧川約 2 小時（約 ¥4,760）、經旭川約 2 小時 45 分（¥6,760）；中央巴士高速富良野號 3 小時 ¥2,700，冬天每天 6 班，不必預約。冬天薰衣草特急停駛，另比較新千歲機場出發的 Resort Liner（¥6,000）、滑雪巴士與一日遊。",
       "/zh-tw/guides/transport/hokkaido-rail-pass":
         "JR 北海道鐵路周遊券預購 5 日 ¥22,000、7 日 ¥28,000、10 日 ¥37,000，不能搭北海道新幹線。札幌–函館來回 ¥19,540，只在札幌、富良野、旭川之間移動時 ¥11,000 的區域周遊券更划算。",
       "/zh-tw/guides/transport/ic-cards-japan":
@@ -590,6 +593,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/yufuin-no-mori-train",
           "/zh-cn/guides/transport/hokkaido-rail-pass",
           "/zh-cn/guides/transport/sapporo-furano-area-pass",
+          "/zh-cn/guides/transport/sapporo-to-furano",
           "/zh-cn/guides/transport/ic-cards-japan",
           "/zh-cn/guides/esim/best-esim-japan",
           "/zh-cn/guides/esim/japan-airport-sim-cards",
@@ -765,6 +769,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "由布院之森全车指定席，博多 9:17、10:11、14:38 发车，到由布院约 2 小时 10～20 分钟。持 JR Pass 或北部九州、全九州版周游券可以在九州的车站免费订座；没有周游券单程 ¥6,130。",
       "/zh-cn/guides/transport/sapporo-furano-area-pass":
         "JR 札幌-富良野区域铁路周游券入境前购买连续 4 天成人 ¥11,000、儿童 ¥5,500（车站购买 ¥12,000），全年发售。可乘新千岁机场、札幌、小樽、旭川、美瑛、富良野之间的 JR 北海道列车，不含 TOMAMU。经由旭川的札幌–富良野往返普通票价 ¥13,520，冬季也更划算。",
+      "/zh-cn/guides/transport/sapporo-to-furano":
+        "札幌到富良野 交通 攻略 2026-27：JR 经泷川约 2 小时（约 ¥4,760）、经旭川约 2 小时 45 分（¥6,760）；中央巴士高速富良野号 3 小时 ¥2,700，冬季每天 6 班，不用预约。冬季薰衣草特急停运，另比较新千岁机场出发的 Resort Liner（¥6,000）、滑雪巴士和一日游。",
       "/zh-cn/guides/transport/hokkaido-rail-pass":
         "JR 北海道铁路周游券预购 5 日 ¥22,000、7 日 ¥28,000、10 日 ¥37,000，不能乘北海道新干线。札幌–函馆往返 ¥19,540，只在札幌、富良野、旭川之间移动时 ¥11,000 的区域周游券更划算。",
       "/zh-cn/guides/transport/ic-cards-japan":
@@ -950,6 +956,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/yufuin-no-mori-train",
           "/ko/guides/transport/hokkaido-rail-pass",
           "/ko/guides/transport/sapporo-furano-area-pass",
+          "/ko/guides/transport/sapporo-to-furano",
           "/ko/guides/transport/ic-cards-japan",
         ],
       },
@@ -1025,6 +1032,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "유후인노모리는 전석 지정석이며 하카타에서 9:17, 10:11, 14:38에 출발해 유후인까지 약 2시간 10~20분 걸립니다. JR패스나 북큐슈·전큐슈 패스가 있으면 큐슈의 역에서 무료로 좌석을 예약하고, 패스 없이는 편도 ¥6,130입니다.",
       "/ko/guides/transport/sapporo-furano-area-pass":
         "JR 삿포로-후라노 지역 패스는 사전 구매 시 연속 4일 성인 ¥11,000, 어린이 ¥5,500(역 구매 ¥12,000)이며 연중 판매됩니다. 신치토세 공항, 삿포로, 오타루, 아사히카와, 비에이, 후라노 사이의 JR 홋카이도 열차에 적용되고 도마무는 제외됩니다. 아사히카와 경유 삿포로–후라노 왕복이 정규 요금 ¥13,520이라 겨울에도 패스가 더 저렴합니다.",
+      "/ko/guides/transport/sapporo-to-furano":
+        "삿포로 후라노 가는법: JR은 다키카와 경유 약 2시간(약 ¥4,760), 아사히카와 경유 약 2시간 45분(¥6,760)이고, 주오버스 고속 후라노호는 3시간 ¥2,700(겨울 하루 6편, 예약 불필요)입니다. 겨울에는 라벤더 익스프레스가 운행하지 않으며, 신치토세 공항 출발 리조트 라이너(¥6,000)와 겨울 스키 버스, 당일 투어도 비교했습니다.",
       "/ko/guides/transport/hokkaido-rail-pass":
         "JR 홋카이도 레일패스는 사전 구매 시 5일 ¥22,000, 7일 ¥28,000, 10일 ¥37,000이며 홋카이도 신칸센은 이용할 수 없습니다. 삿포로–하코다테 왕복이 ¥19,540이고, 삿포로, 후라노, 아사히카와 사이만 다닌다면 ¥11,000 에리어 패스가 더 저렴합니다.",
       "/ko/guides/transport/ic-cards-japan":
@@ -1288,6 +1297,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/yufuin-no-mori-train",
           "/th/guides/transport/hokkaido-rail-pass",
           "/th/guides/transport/sapporo-furano-area-pass",
+          "/th/guides/transport/sapporo-to-furano",
           "/th/guides/transport/ic-cards-japan",
         ],
       },
@@ -1363,6 +1373,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "รถไฟยูฟุอินโนะโมริเป็นแบบระบุที่นั่งทั้งหมด ออกจากฮากาตะ 9:17, 10:11 และ 14:38 ถึงยูฟุอินราว 2 ชม. 10–20 นาที ผู้ถือ JR Pass หรือพาส Northern / All Kyushu จองที่นั่งฟรีที่สถานีในคิวชู ถ้าไม่มีพาสเที่ยวเดียว ¥6,130",
       "/th/guides/transport/sapporo-furano-area-pass":
         "Sapporo-Furano Area Pass ซื้อล่วงหน้า 4 วันติดต่อกัน ผู้ใหญ่ ¥11,000 เด็ก ¥5,500 (ซื้อที่สถานี ¥12,000) ขายตลอดปี ใช้กับรถไฟ JR Hokkaido ระหว่างสนามบินนิวชิโตเสะ ซัปโปโร โอตารุ อาซาฮิกาวะ บิเอ และฟูราโนะได้ แต่ใช้กับโทมามุไม่ได้ ไปกลับซัปโปโร–ฟูราโนะผ่านอาซาฮิกาวะค่าโดยสารปกติ ¥13,520 หน้าหนาวก็ยังคุ้ม",
+      "/th/guides/transport/sapporo-to-furano":
+        "ซัปโปโร ไป ฟุราโนะ: รถไฟ JR ผ่านทากิกาวะประมาณ 2 ชั่วโมง (ประมาณ ¥4,760) ผ่านอาซาฮิกาวะประมาณ 2 ชั่วโมง 45 นาที (¥6,760) รถบัส Chuo Bus Kosoku Furano 3 ชั่วโมง ¥2,700 (หน้าหนาววันละ 6 เที่ยว ไม่ต้องจอง) หน้าหนาว Lavender Express งดเดินรถ พร้อมเปรียบเทียบ Resort Liner จากสนามบินนิวชิโตเสะ (¥6,000) รถบัสสกี และทัวร์ไปเช้าเย็นกลับ",
       "/th/guides/transport/hokkaido-rail-pass":
         "JR Hokkaido Rail Pass ซื้อล่วงหน้า 5 วัน ¥22,000 7 วัน ¥28,000 10 วัน ¥37,000 ใช้กับฮอกไกโดชินคันเซ็นไม่ได้ ไปกลับซัปโปโร–ฮาโกดาเตะ ¥19,540 ถ้าเที่ยวแค่ซัปโปโร ฟุราโนะ อาซาฮิคาวะ Area Pass ราคา ¥11,000 ถูกกว่า",
       "/th/guides/transport/ic-cards-japan":

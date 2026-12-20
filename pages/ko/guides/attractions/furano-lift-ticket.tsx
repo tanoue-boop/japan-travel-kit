@@ -121,7 +121,7 @@ export default function KoFuranoLiftTicketPage({ updated }: { updated: PageUpdat
         <p className={styles.bodyText}>
           지역별 여행 정보는 <Link href="/guides/attractions/furano-biei-tour" hrefLang="en" style={linkStyle}>후라노·비에이 투어(영어)</Link>와{" "}
           <Link href="/ko/guides/transport/sapporo-furano-area-pass" style={linkStyle}>삿포로-후라노 지역 패스 가이드</Link>를 참고하세요. 삿포로에서 후라노까지 이용할 수 있는 버스와 열차는{" "}
-          <Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={linkStyle}>삿포로에서 후라노 가는 법(영어)</Link>에서 비교했습니다. 공항 출발 사전 예약제 스키 버스(후라노까지 ¥6,000)와 열차는{" "}
+          <Link href="/ko/guides/transport/sapporo-to-furano" style={linkStyle}>삿포로에서 후라노 가는 법</Link>에서 비교했습니다. 공항 출발 사전 예약제 스키 버스(후라노까지 ¥6,000)와 열차는{" "}
           <Link href="/ko/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>신치토세 공항에서 후라노·니세코·삿포로 가는 법</Link>에서 비교합니다. 겨울철 장기 여행을 계획한다면{" "}
           <Link href="/ko/guides/attractions/hokkaido-winter-tours" style={linkStyle}>홋카이도 겨울 투어</Link>와{" "}
           <Link href="/ko/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>홋카이도 7일 여행 일정</Link>을 참고하세요. 같은 노선에서 한 정거장 더 이동하면 갈 수 있는 스키장은{" "}

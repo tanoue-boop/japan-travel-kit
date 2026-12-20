@@ -121,7 +121,7 @@ export default function ZhTwFuranoLiftTicketPage({ updated }: { updated: PageUpd
       links={
         <p className={styles.bodyText}>
           周邊旅遊資訊請參考<Link href="/guides/attractions/furano-biei-tour" hrefLang="en" style={linkStyle}>富良野與美瑛行程（英文）</Link>及{" "}
-          <Link href="/zh-tw/guides/transport/sapporo-furano-area-pass" style={linkStyle}>札幌-富良野區域鐵路周遊券指南</Link>；<Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={linkStyle}>札幌到富良野交通（英文）</Link>比較了從札幌前往富良野的所有巴士及鐵路交通方式；從機場出發、須事先預約的滑雪巴士（前往富良野 ¥6,000）與鐵路交通的比較，請看<Link href="/zh-tw/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>新千歲機場前往富良野、二世谷及札幌的交通指南</Link>。若要安排較長的冬季行程，請看<Link href="/zh-tw/guides/attractions/hokkaido-winter-tours" style={linkStyle}>北海道冬季一日遊</Link>與{" "}
+          <Link href="/zh-tw/guides/transport/sapporo-furano-area-pass" style={linkStyle}>札幌-富良野區域鐵路周遊券指南</Link>；<Link href="/zh-tw/guides/transport/sapporo-to-furano" style={linkStyle}>札幌到富良野交通</Link>比較了從札幌前往富良野的所有巴士及鐵路交通方式；從機場出發、須事先預約的滑雪巴士（前往富良野 ¥6,000）與鐵路交通的比較，請看<Link href="/zh-tw/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>新千歲機場前往富良野、二世谷及札幌的交通指南</Link>。若要安排較長的冬季行程，請看<Link href="/zh-tw/guides/attractions/hokkaido-winter-tours" style={linkStyle}>北海道冬季一日遊</Link>與{" "}
           <Link href="/zh-tw/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>北海道 7 天行程</Link>。同一條路線再往前一站的滑雪場，請看<Link href="/guides/attractions/tomamu-lift-ticket" hrefLang="en" style={linkStyle}>TOMAMU 纜車票價格（英文）</Link>。出發前也請確認<Link href="/zh-tw/guides/money/japan-ski-travel-insurance" style={linkStyle}>日本滑雪旅遊保險</Link>的相關資訊。
         </p>
       }

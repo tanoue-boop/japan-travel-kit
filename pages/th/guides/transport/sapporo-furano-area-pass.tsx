@@ -104,7 +104,7 @@ export default function ThSapporoFuranoAreaPassPage({ updated }: { updated: Page
           title: "Sapporo-Furano Area Pass คุ้มไหมสำหรับเที่ยวฟุราโนะและบิเอะ 1 วัน?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              <strong>คุ้ม เพราะเที่ยวฟุราโนะและบิเอะด้วยรถไฟ JR วันเดียวก็แพงกว่าพาสแล้ว</strong> หน้าหนาวรถไฟไปทางซัปโปโร → อาซาฮิกาวะ → บิเอะ → ฟุราโนะ ด้วยสาย Furano Line และ JR Hokkaido ระบุค่าโดยสารไปกลับเส้นทางนี้ไว้ที่ ¥13,520 ถ้าไปแค่อาซาฮิกาวะ (สวนสัตว์อาซาฮิยามะ) ไปกลับ ¥10,880 ถูกกว่าพาส ¥120 จึงต้องนั่งรถไฟสนามบินเพิ่มอีก 1 เที่ยวถึงจะคุ้ม ดูการเปรียบเทียบเส้นทางอื่นและรถบัสได้ใน <Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={linkStyle}>ซัปโปโรไปฟุราโนะด้วยรถไฟและรถบัส (ภาษาอังกฤษ)</Link>
+              <strong>คุ้ม เพราะเที่ยวฟุราโนะและบิเอะด้วยรถไฟ JR วันเดียวก็แพงกว่าพาสแล้ว</strong> หน้าหนาวรถไฟไปทางซัปโปโร → อาซาฮิกาวะ → บิเอะ → ฟุราโนะ ด้วยสาย Furano Line และ JR Hokkaido ระบุค่าโดยสารไปกลับเส้นทางนี้ไว้ที่ ¥13,520 ถ้าไปแค่อาซาฮิกาวะ (สวนสัตว์อาซาฮิยามะ) ไปกลับ ¥10,880 ถูกกว่าพาส ¥120 จึงต้องนั่งรถไฟสนามบินเพิ่มอีก 1 เที่ยวถึงจะคุ้ม ดูการเปรียบเทียบเส้นทางอื่นและรถบัสได้ใน <Link href="/th/guides/transport/sapporo-to-furano" style={linkStyle}>ซัปโปโรไปฟุราโนะด้วยรถไฟและรถบัส</Link>
             </p>
           ),
           table: {
@@ -259,7 +259,7 @@ export default function ThSapporoFuranoAreaPassPage({ updated }: { updated: Page
         <p className={styles.bodyText}>
           <Link href="/guides/attractions/furano-biei-tour" hrefLang="en" style={linkStyle}>คู่มือทัวร์ฟุราโนะและบิเอะ (ภาษาอังกฤษ)</Link>{" "}
           เปรียบเทียบการนั่งรถไฟด้วยพาสนี้กับทัวร์รถบัส 1 วัน ส่วน{" "}
-          <Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={linkStyle}>ซัปโปโรไปฟุราโนะ (ภาษาอังกฤษ)</Link>{" "}
+          <Link href="/th/guides/transport/sapporo-to-furano" style={linkStyle}>ซัปโปโรไปฟุราโนะ</Link>{" "}
           เปรียบเทียบรถไฟกับรถบัสทางด่วน ¥2,700 ซึ่งใช้พาสไม่ได้{" "}
           <Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en" style={linkStyle}>แผนเที่ยวซัปโปโร 3 วัน (ภาษาอังกฤษ)</Link>{" "}
           และ{" "}
@@ -303,7 +303,7 @@ export default function ThSapporoFuranoAreaPassPage({ updated }: { updated: Page
         { href: "/guides/transport/sapporo-noboribetsu-area-pass", title: "JR Sapporo-Noboribetsu Area Pass 2026: ¥10,000 4 วัน (ภาษาอังกฤษ)" },
         { href: "/th/guides/transport/hokkaido-rail-pass", title: "JR Hokkaido Rail Pass 2026: ราคา 5 วัน ¥22,000 คุ้มไหม" },
         { href: "/guides/attractions/furano-biei-tour", title: "ทัวร์ฟุราโนะและบิเอะ (ภาษาอังกฤษ)" },
-        { href: "/guides/transport/sapporo-to-furano", title: "ซัปโปโรไปฟุราโนะ: รถบัส JR และทัวร์หน้าหนาว 2026-27 (ภาษาอังกฤษ)" },
+        { href: "/th/guides/transport/sapporo-to-furano", title: "ซัปโปโร ไป ฟุราโนะ 2026-27: วิธีเดินทางด้วยรถบัส รถไฟ JR และรถบัสสกี" },
       ]}
       banner={{
         title: "ไปฟุราโนะและบิเอะด้วยรถไฟ",

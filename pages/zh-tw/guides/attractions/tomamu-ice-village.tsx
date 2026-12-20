@@ -205,7 +205,7 @@ export default function ZhTwTomamuIceVillagePage({ updated }: { updated: PageUpd
       }}
       links={
         <p className={styles.bodyText}>
-          同一趟旅程也要滑雪嗎？請看<Link href="/guides/attractions/tomamu-lift-ticket" hrefLang="en" style={linkStyle}>Tomamu 纜車票價格（英文）</Link>（線上 ¥9,200）。其他冬季夜晚與一日行程，<Link href="/zh-tw/guides/attractions/hokkaido-winter-tours" style={linkStyle}>北海道冬季一日遊</Link>比較了札幌出發的巴士一日遊，<Link href="/guides/attractions/hokkaido-5-day-winter-itinerary" hrefLang="en" style={linkStyle}>北海道冬季 5 天行程（英文）</Link>說明度假村住宿適合排在哪一晚，<Link href="/zh-tw/guides/attractions/japan-winter-itinerary" style={linkStyle}>日本冬季自由行</Link>則涵蓋整趟旅程。從富良野過來的話，請看<Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={linkStyle}>札幌到富良野交通（英文）</Link>與上方的 Powder Belt Liner。
+          同一趟旅程也要滑雪嗎？請看<Link href="/guides/attractions/tomamu-lift-ticket" hrefLang="en" style={linkStyle}>Tomamu 纜車票價格（英文）</Link>（線上 ¥9,200）。其他冬季夜晚與一日行程，<Link href="/zh-tw/guides/attractions/hokkaido-winter-tours" style={linkStyle}>北海道冬季一日遊</Link>比較了札幌出發的巴士一日遊，<Link href="/guides/attractions/hokkaido-5-day-winter-itinerary" hrefLang="en" style={linkStyle}>北海道冬季 5 天行程（英文）</Link>說明度假村住宿適合排在哪一晚，<Link href="/zh-tw/guides/attractions/japan-winter-itinerary" style={linkStyle}>日本冬季自由行</Link>則涵蓋整趟旅程。從富良野過來的話，請看<Link href="/zh-tw/guides/transport/sapporo-to-furano" style={linkStyle}>札幌到富良野交通</Link>與上方的 Powder Belt Liner。
         </p>
       }
       faq={[
@@ -234,7 +234,7 @@ export default function ZhTwTomamuIceVillagePage({ updated }: { updated: PageUpd
         { href: "/guides/attractions/tomamu-lift-ticket", title: "Tomamu 纜車票價格 2026-27（英文）" },
         { href: "/zh-tw/guides/attractions/hokkaido-winter-tours", title: "北海道冬季一日遊 2026-27：札幌出發旭山動物園、美瑛青池、小樽行程比較" },
         { href: "/guides/attractions/hokkaido-5-day-winter-itinerary", title: "北海道冬季 5 天行程（英文）" },
-        { href: "/guides/transport/sapporo-to-furano", title: "札幌到富良野：巴士、JR 與冬季一日遊（英文）" },
+        { href: "/zh-tw/guides/transport/sapporo-to-furano", title: "札幌到富良野 交通 2026-27：巴士、JR 與冬天滑雪巴士" },
       ]}
       banner={{
         title: "在 Tomamu 度過冬季夜晚",

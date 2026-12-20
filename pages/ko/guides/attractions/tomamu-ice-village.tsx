@@ -213,7 +213,7 @@ export default function KoTomamuIceVillagePage({ updated }: { updated: PageUpdat
           <Link href="/ko/guides/attractions/hokkaido-winter-tours" style={linkStyle}>홋카이도 겨울 투어</Link>에서 삿포로 출발 버스 투어를 비교했고,{" "}
           <Link href="/guides/attractions/hokkaido-5-day-winter-itinerary" hrefLang="en" style={linkStyle}>홋카이도 겨울 5일 일정(영어)</Link>에서는 리조트 1박을 어디에 넣으면 좋은지,{" "}
           <Link href="/ko/guides/attractions/japan-winter-itinerary" style={linkStyle}>일본 겨울 여행 일정</Link>에서는 여행 전체 일정을 다룹니다. 후라노에서 출발한다면{" "}
-          <Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={linkStyle}>삿포로에서 후라노 가는 법(영어)</Link>과 위의 파우더 벨트 라이너를 참고하세요.
+          <Link href="/ko/guides/transport/sapporo-to-furano" style={linkStyle}>삿포로에서 후라노 가는 법</Link>과 위의 파우더 벨트 라이너를 참고하세요.
         </p>
       }
       faq={[
@@ -242,7 +242,7 @@ export default function KoTomamuIceVillagePage({ updated }: { updated: PageUpdat
         { href: "/guides/attractions/tomamu-lift-ticket", title: "도마무 리프트권 가격 2026-27(영어)" },
         { href: "/ko/guides/attractions/hokkaido-winter-tours", title: "홋카이도 겨울 투어 2026-27: 삿포로 출발 당일 투어 비교(비에이·아사히야마)" },
         { href: "/guides/attractions/hokkaido-5-day-winter-itinerary", title: "홋카이도 겨울 5일 일정(영어)" },
-        { href: "/guides/transport/sapporo-to-furano", title: "삿포로에서 후라노 가는 법: 버스·JR·겨울 투어(영어)" },
+        { href: "/ko/guides/transport/sapporo-to-furano", title: "삿포로 후라노 가는법: 버스·JR·겨울 스키 버스(2026-27)" },
       ]}
       banner={{
         title: "도마무에서 보내는 겨울밤",

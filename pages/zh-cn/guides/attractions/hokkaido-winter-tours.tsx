@@ -572,7 +572,7 @@ export default function HokkaidoWinterToursZhCnPage({ updated }: { updated: Page
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            滑雪的话，见<Link href="/zh-cn/guides/attractions/niseko-lift-ticket" style={redLink}>二世谷缆车票价格</Link>、<Link href="/guides/attractions/kiroro-lift-ticket" hrefLang="en" style={redLink}>Kiroro 缆车票（英文）</Link>（12 月 12 日起 1 日 ¥9,200）与<Link href="/guides/attractions/furano-lift-ticket" hrefLang="en" style={redLink}>富良野滑雪场（英文）</Link>（1 日 ¥9,000，小学生及以下免费）。星野 Tomamu 度假村见<Link href="/guides/attractions/tomamu-lift-ticket" hrefLang="en" style={redLink}>Tomamu 缆车票价格（英文）</Link>（线上 ¥9,200）与<Link href="/zh-cn/guides/attractions/tomamu-ice-village" style={redLink}>星野 TOMAMU 冰之村</Link>（12 月 20 日至 3 月 10 日，17:00 至 22:00，¥600）。想自己去富良野的话，<Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={redLink}>札幌到富良野（英文）</Link>比较了巴士与 JR。
+            滑雪的话，见<Link href="/zh-cn/guides/attractions/niseko-lift-ticket" style={redLink}>二世谷缆车票价格</Link>、<Link href="/guides/attractions/kiroro-lift-ticket" hrefLang="en" style={redLink}>Kiroro 缆车票（英文）</Link>（12 月 12 日起 1 日 ¥9,200）与<Link href="/guides/attractions/furano-lift-ticket" hrefLang="en" style={redLink}>富良野滑雪场（英文）</Link>（1 日 ¥9,000，小学生及以下免费）。星野 Tomamu 度假村见<Link href="/guides/attractions/tomamu-lift-ticket" hrefLang="en" style={redLink}>Tomamu 缆车票价格（英文）</Link>（线上 ¥9,200）与<Link href="/zh-cn/guides/attractions/tomamu-ice-village" style={redLink}>星野 TOMAMU 冰之村</Link>（12 月 20 日至 3 月 10 日，17:00 至 22:00，¥600）。想自己去富良野的话，<Link href="/zh-cn/guides/transport/sapporo-to-furano" style={redLink}>札幌到富良野</Link>比较了巴士与 JR。
           </p>
         </section>
         <EsimCtaBottom />

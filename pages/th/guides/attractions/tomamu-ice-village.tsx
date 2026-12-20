@@ -211,7 +211,7 @@ export default function ThTomamuIceVillagePage({ updated }: { updated: PageUpdat
           <Link href="/th/guides/attractions/hokkaido-winter-tours" style={linkStyle}>ทัวร์ฮอกไกโด ฤดูหนาว</Link> เปรียบเทียบทัวร์รถบัส 1 วันจากซัปโปโร{" "}
           <Link href="/guides/attractions/hokkaido-5-day-winter-itinerary" hrefLang="en" style={linkStyle}>แผนเที่ยวฮอกไกโดหน้าหนาว 5 วัน (ภาษาอังกฤษ)</Link> บอกว่าควรพักที่รีสอร์ทคืนไหน และ{" "}
           <Link href="/th/guides/attractions/japan-winter-itinerary" style={linkStyle}>เที่ยวญี่ปุ่นหน้าหนาว</Link> วางแผนทั้งทริป ถ้ามาจากฟูราโนะ ดู{" "}
-          <Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={linkStyle}>ซัปโปโรไปฟูราโนะ (ภาษาอังกฤษ)</Link> และ Powder Belt Liner ด้านบน
+          <Link href="/th/guides/transport/sapporo-to-furano" style={linkStyle}>ซัปโปโรไปฟุราโนะ</Link> และ Powder Belt Liner ด้านบน
         </p>
       }
       faq={[
@@ -240,7 +240,7 @@ export default function ThTomamuIceVillagePage({ updated }: { updated: PageUpdat
         { href: "/guides/attractions/tomamu-lift-ticket", title: "ราคาบัตรลิฟต์สกีโทมามุ 2026-27 (ภาษาอังกฤษ)" },
         { href: "/th/guides/attractions/hokkaido-winter-tours", title: "ทัวร์ฮอกไกโด ฤดูหนาว 2026-27: ทัวร์ 1 วันจากซัปโปโร อาซาฮิยามะ บิเอะ โอตารุ" },
         { href: "/guides/attractions/hokkaido-5-day-winter-itinerary", title: "แผนเที่ยวฮอกไกโดหน้าหนาว 5 วัน (ภาษาอังกฤษ)" },
-        { href: "/guides/transport/sapporo-to-furano", title: "ซัปโปโรไปฟูราโนะ: รถบัส JR และทัวร์หน้าหนาว (ภาษาอังกฤษ)" },
+        { href: "/th/guides/transport/sapporo-to-furano", title: "ซัปโปโร ไป ฟุราโนะ 2026-27: วิธีเดินทางด้วยรถบัส รถไฟ JR และรถบัสสกี" },
       ]}
       banner={{
         title: "คืนฤดูหนาวที่โทมามุ",

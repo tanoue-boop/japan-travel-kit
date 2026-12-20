@@ -121,7 +121,7 @@ export default function ThFuranoLiftTicketPage({ updated }: { updated: PageUpdat
         <p className={styles.bodyText}>
           ดูข้อมูลการท่องเที่ยวในพื้นที่เพิ่มเติมได้ที่ <Link href="/guides/attractions/furano-biei-tour" hrefLang="en" style={linkStyle}>คู่มือทัวร์ฟูราโนะและบิเอ (ภาษาอังกฤษ)</Link> และ{" "}
           <Link href="/th/guides/transport/sapporo-furano-area-pass" style={linkStyle}>Sapporo-Furano Area Pass</Link> เราเปรียบเทียบรถบัสและรถไฟทุกแบบจาก{" "}
-          <Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={linkStyle}>ซัปโปโรไปฟูราโนะ (ภาษาอังกฤษ)</Link> ไว้ในคู่มือแยก ส่วนรถบัสสกีแบบจองล่วงหน้าจากสนามบิน (ไปฟูราโนะ ¥6,000) เราเปรียบเทียบกับรถไฟไว้ในคู่มือ{" "}
+          <Link href="/th/guides/transport/sapporo-to-furano" style={linkStyle}>ซัปโปโรไปฟุราโนะ</Link> ไว้ในคู่มือแยก ส่วนรถบัสสกีแบบจองล่วงหน้าจากสนามบิน (ไปฟูราโนะ ¥6,000) เราเปรียบเทียบกับรถไฟไว้ในคู่มือ{" "}
           <Link href="/th/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>สนามบินนิวชิโตเสะไปฟูราโนะ นิเซโกะ หรือซัปโปโร</Link> หากวางแผนเที่ยวหลายวันในฤดูหนาว ดู{" "}
           <Link href="/th/guides/attractions/hokkaido-winter-tours" style={linkStyle}>ทัวร์ฮอกไกโดฤดูหนาว</Link> และ{" "}
           <Link href="/th/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>แผนเที่ยวฮอกไกโด 7 วัน</Link> สำหรับลานสกีที่อยู่ถัดไปอีก 1 สถานีบนเส้นทางเดียวกัน ดู{" "}

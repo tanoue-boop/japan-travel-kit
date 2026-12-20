@@ -169,6 +169,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/transport/yufuin-no-mori-train",
       "/zh-tw/guides/transport/hokkaido-rail-pass",
       "/zh-tw/guides/transport/sapporo-furano-area-pass",
+      "/zh-tw/guides/transport/sapporo-to-furano",
       "/zh-tw/guides/transport/ic-cards-japan",
       "/zh-tw/guides/esim/best-esim-japan",
       "/zh-tw/guides/esim/japan-airport-sim-cards",
@@ -327,6 +328,8 @@ const BLURBS: Record<string, string> = {
     "由布院之森全車指定席，博多 9:17、10:11、14:38 發車，到由布院約 2 小時 10～20 分。持 JR Pass 或北部九州、全九州版周遊券可在九州的車站免費訂位；沒有周遊券單程 ¥6,130。",
   "/zh-tw/guides/transport/sapporo-furano-area-pass":
     "JR 札幌-富良野區域鐵路周遊券入境前購買連續 4 天成人 ¥11,000、兒童 ¥5,500（車站購買 ¥12,000），全年販售。可搭新千歲機場、札幌、小樽、旭川、美瑛、富良野之間的 JR 北海道列車，不含 TOMAMU。經由旭川的札幌–富良野來回一般票價 ¥13,520，冬天也比較划算。",
+  "/zh-tw/guides/transport/sapporo-to-furano":
+    "札幌到富良野 交通 2026-27：JR 經瀧川約 2 小時（約 ¥4,760）、經旭川約 2 小時 45 分（¥6,760）；中央巴士高速富良野號 3 小時 ¥2,700，冬天每天 6 班，不必預約。冬天薰衣草特急停駛，另比較新千歲機場出發的 Resort Liner（¥6,000）、滑雪巴士與一日遊。",
   "/zh-tw/guides/transport/hokkaido-rail-pass":
     "JR 北海道鐵路周遊券：預購連續 5 日 ¥22,000、7 日 ¥28,000、10 日 ¥37,000，車站購買貴 ¥1,000。可搭特急與快速 Airport，不含北海道新幹線與札幌地下鐵。札幌–函館來回 ¥19,540；只去小樽、富良野、美瑛、旭川時，4 日 ¥11,000 的札幌–富良野區域周遊券更划算。",
   "/zh-tw/guides/transport/ic-cards-japan":

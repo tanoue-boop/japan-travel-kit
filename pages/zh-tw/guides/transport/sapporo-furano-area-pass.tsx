@@ -105,7 +105,7 @@ export default function ZhTwSapporoFuranoAreaPassPage({ updated }: { updated: Pa
           title: "富良野、美瑛一日遊用札幌-富良野區域鐵路周遊券划算嗎？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              <strong>划算，搭 JR 去富良野與美瑛一天的車資就比周遊券貴。</strong>冬天的路線是札幌 → 旭川 → 美瑛 → 富良野（富良野線），JR 北海道列出這趟來回為 ¥13,520。只去旭川一天（旭山動物園）為 ¥10,880，比周遊券便宜 ¥120，所以還需要再搭一趟機場列車才划算。其他路線與巴士的比較請看<Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={linkStyle}>札幌到富良野的火車與巴士（英文）</Link>。
+              <strong>划算，搭 JR 去富良野與美瑛一天的車資就比周遊券貴。</strong>冬天的路線是札幌 → 旭川 → 美瑛 → 富良野（富良野線），JR 北海道列出這趟來回為 ¥13,520。只去旭川一天（旭山動物園）為 ¥10,880，比周遊券便宜 ¥120，所以還需要再搭一趟機場列車才划算。其他路線與巴士的比較請看<Link href="/zh-tw/guides/transport/sapporo-to-furano" style={linkStyle}>札幌到富良野的火車與巴士</Link>。
             </p>
           ),
           table: {
@@ -251,7 +251,7 @@ export default function ZhTwSapporoFuranoAreaPassPage({ updated }: { updated: Pa
       }}
       links={
         <p className={styles.bodyText}>
-          <Link href="/guides/attractions/furano-biei-tour" hrefLang="en" style={linkStyle}>富良野與美瑛行程攻略（英文）</Link>比較了用這張周遊券搭火車與參加巴士一日遊；<Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={linkStyle}>札幌到富良野交通（英文）</Link>比較火車與周遊券不能搭的 ¥2,700 高速巴士。<Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en" style={linkStyle}>札幌 3 天行程（英文）</Link>與<Link href="/zh-tw/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>北海道 7 天行程</Link>說明 如何安排 4 天周遊券的使用日期；<Link href="/zh-tw/guides/attractions/asahiyama-zoo-day-trip-from-sapporo" style={linkStyle}>旭山動物園一日遊</Link>與<Link href="/zh-tw/guides/attractions/otaru-day-trip-from-sapporo" style={linkStyle}>小樽一日遊</Link>也在周遊券範圍內，<Link href="/zh-tw/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>新千歲機場到札幌交通</Link>的機場列車（37 分鐘，¥1,230）也一樣。要去旭川以外更遠的地方，請看<Link href="/zh-tw/guides/transport/hokkaido-rail-pass" style={linkStyle}>北海道鐵路周遊券攻略</Link>。在富良野，<Link href="/zh-tw/guides/attractions/furano-lift-ticket" style={linkStyle}>富良野滑雪場</Link>2026 年 12 月 5 日至 2027 年 3 月 22 日的成人一日券為 ¥9,000。
+          <Link href="/guides/attractions/furano-biei-tour" hrefLang="en" style={linkStyle}>富良野與美瑛行程攻略（英文）</Link>比較了用這張周遊券搭火車與參加巴士一日遊；<Link href="/zh-tw/guides/transport/sapporo-to-furano" style={linkStyle}>札幌到富良野交通</Link>比較火車與周遊券不能搭的 ¥2,700 高速巴士。<Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en" style={linkStyle}>札幌 3 天行程（英文）</Link>與<Link href="/zh-tw/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>北海道 7 天行程</Link>說明 如何安排 4 天周遊券的使用日期；<Link href="/zh-tw/guides/attractions/asahiyama-zoo-day-trip-from-sapporo" style={linkStyle}>旭山動物園一日遊</Link>與<Link href="/zh-tw/guides/attractions/otaru-day-trip-from-sapporo" style={linkStyle}>小樽一日遊</Link>也在周遊券範圍內，<Link href="/zh-tw/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>新千歲機場到札幌交通</Link>的機場列車（37 分鐘，¥1,230）也一樣。要去旭川以外更遠的地方，請看<Link href="/zh-tw/guides/transport/hokkaido-rail-pass" style={linkStyle}>北海道鐵路周遊券攻略</Link>。在富良野，<Link href="/zh-tw/guides/attractions/furano-lift-ticket" style={linkStyle}>富良野滑雪場</Link>2026 年 12 月 5 日至 2027 年 3 月 22 日的成人一日券為 ¥9,000。
         </p>
       }
       faq={[
@@ -280,7 +280,7 @@ export default function ZhTwSapporoFuranoAreaPassPage({ updated }: { updated: Pa
         { href: "/guides/transport/sapporo-noboribetsu-area-pass", title: "JR 札幌-登別區域鐵路周遊券 2026：價格與是否划算（英文）" },
         { href: "/zh-tw/guides/transport/hokkaido-rail-pass", title: "JR 北海道鐵路周遊券 2026：價格與是否划算" },
         { href: "/guides/attractions/furano-biei-tour", title: "富良野與美瑛行程（英文）" },
-        { href: "/guides/transport/sapporo-to-furano", title: "札幌到富良野：巴士、JR 與冬季行程（英文）" },
+        { href: "/zh-tw/guides/transport/sapporo-to-furano", title: "札幌到富良野 交通 2026-27：巴士、JR 與冬天滑雪巴士" },
       ]}
       banner={{
         title: "搭火車去富良野與美瑛",

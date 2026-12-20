@@ -107,7 +107,7 @@ export default function KoSapporoFuranoAreaPassPage({ updated }: { updated: Page
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               <strong>네. JR로 후라노·비에이를 당일치기로 한 번 왕복하는 운임만으로도 이미 패스 가격보다 비쌉니다.</strong> 겨울에는 삿포로에서 아사히카와까지 간 뒤 후라노선으로 갈아타 비에이, 후라노 순으로 가며, JR 홋카이도가 안내하는 이 왕복 운임은 ¥13,520입니다. 아사히카와(아사히야마 동물원)만 당일치기로 다녀오면 왕복 ¥10,880으로 패스보다 ¥120 싸므로, 공항 열차를 한 번 더 타야 패스가 이득입니다. 다른 경로와 버스는{" "}
-              <Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={linkStyle}>삿포로에서 후라노 가는 법: 열차와 버스(영어)</Link>에서 비교합니다.
+              <Link href="/ko/guides/transport/sapporo-to-furano" style={linkStyle}>삿포로에서 후라노 가는 법: 열차와 버스</Link>에서 비교합니다.
             </p>
           ),
           table: {
@@ -261,7 +261,7 @@ export default function KoSapporoFuranoAreaPassPage({ updated }: { updated: Page
       links={
         <p className={styles.bodyText}>
           <Link href="/guides/attractions/furano-biei-tour" hrefLang="en" style={linkStyle}>후라노·비에이 투어 가이드(영어)</Link>는 이 패스로 열차를 타고 가는 방법과 버스 투어를 비교하고,{" "}
-          <Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={linkStyle}>삿포로에서 후라노 가는 법(영어)</Link>은 열차와 패스로 탈 수 없는 ¥2,700 고속버스를 비교합니다.{" "}
+          <Link href="/ko/guides/transport/sapporo-to-furano" style={linkStyle}>삿포로에서 후라노 가는 법</Link>은 열차와 패스로 탈 수 없는 ¥2,700 고속버스를 비교합니다.{" "}
           <Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en" style={linkStyle}>삿포로 3일 여행 일정(영어)</Link>과{" "}
           <Link href="/ko/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>홋카이도 7일 여행 일정</Link>에서 패스 4일을 일정 중 언제 쓰면 좋은지 확인하세요.{" "}
           <Link href="/ko/guides/attractions/asahiyama-zoo-day-trip-from-sapporo" style={linkStyle}>아사히야마 동물원</Link>과{" "}
@@ -297,7 +297,7 @@ export default function KoSapporoFuranoAreaPassPage({ updated }: { updated: Page
         { href: "/guides/transport/sapporo-noboribetsu-area-pass", title: "JR 삿포로-노보리베쓰 에리어 패스 2026: 4일 ¥10,000(영어)" },
         { href: "/ko/guides/transport/hokkaido-rail-pass", title: "JR 홋카이도 레일패스 2026: 가격과 이용 가능한 열차" },
         { href: "/guides/attractions/furano-biei-tour", title: "후라노·비에이 투어(영어)" },
-        { href: "/guides/transport/sapporo-to-furano", title: "삿포로에서 후라노 가는 법: 버스, JR, 겨울 투어 2026-27(영어)" },
+        { href: "/ko/guides/transport/sapporo-to-furano", title: "삿포로 후라노 가는법: 버스·JR·겨울 스키 버스(2026-27)" },
       ]}
       banner={{
         title: "열차로 가는 후라노와 비에이",

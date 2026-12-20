@@ -574,7 +574,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            스키를 탄다면 <Link href="/ko/guides/attractions/niseko-lift-ticket" style={redLink}>니세코 리프트권 가격</Link>, <Link href="/guides/attractions/kiroro-lift-ticket" hrefLang="en" style={redLink}>키로로 리프트권(영어)</Link>(12월 12일부터 1일 ¥9,200), <Link href="/guides/attractions/furano-lift-ticket" hrefLang="en" style={redLink}>후라노 스키장(영어)</Link>(1일 ¥9,000, 초등학생까지 무료)을 보세요. 호시노 리조트 도마무는 <Link href="/guides/attractions/tomamu-lift-ticket" hrefLang="en" style={redLink}>도마무 리프트권 가격(영어)</Link>(온라인 ¥9,200)과 <Link href="/ko/guides/attractions/tomamu-ice-village" style={redLink}>도마무 아이스 빌리지</Link>(12월 20일~3월 10일, 17:00~22:00, ¥600)에 있습니다. 후라노까지 개별적으로 이동한다면 <Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={redLink}>삿포로에서 후라노 가는 법(영어)</Link>에서 버스와 JR을 비교합니다.
+            스키를 탄다면 <Link href="/ko/guides/attractions/niseko-lift-ticket" style={redLink}>니세코 리프트권 가격</Link>, <Link href="/guides/attractions/kiroro-lift-ticket" hrefLang="en" style={redLink}>키로로 리프트권(영어)</Link>(12월 12일부터 1일 ¥9,200), <Link href="/guides/attractions/furano-lift-ticket" hrefLang="en" style={redLink}>후라노 스키장(영어)</Link>(1일 ¥9,000, 초등학생까지 무료)을 보세요. 호시노 리조트 도마무는 <Link href="/guides/attractions/tomamu-lift-ticket" hrefLang="en" style={redLink}>도마무 리프트권 가격(영어)</Link>(온라인 ¥9,200)과 <Link href="/ko/guides/attractions/tomamu-ice-village" style={redLink}>도마무 아이스 빌리지</Link>(12월 20일~3월 10일, 17:00~22:00, ¥600)에 있습니다. 후라노까지 개별적으로 이동한다면 <Link href="/ko/guides/transport/sapporo-to-furano" style={redLink}>삿포로에서 후라노 가는 법</Link>에서 버스와 JR을 비교합니다.
           </p>
         </section>
         <EsimCtaBottom />

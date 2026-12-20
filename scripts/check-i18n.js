@@ -658,6 +658,15 @@ const SEARCH_TERMS = {
     ko: "도마무 아이스 빌리지",
     th: "หมู่บ้านน้ำแข็ง โทมามุ",
   },
+  // Added 2026-12-21 (TR02): Sapporo to Furano as each market searches it — 삿포로 후라노 가는법 (Naver /
+  // Google Korea), 札幌到富良野 交通 (Taiwan / Hong Kong), 札幌到富良野 交通 攻略 (Singapore / Malaysia) and
+  // ซัปโปโร ไป ฟุราโนะ (Thailand).
+  "/guides/transport/sapporo-to-furano": {
+    "zh-tw": "札幌到富良野 交通",
+    "zh-cn": "札幌到富良野 交通 攻略",
+    ko: "삿포로 후라노 가는법",
+    th: "ซัปโปโร ไป ฟุราโนะ",
+  },
   // Added 2026-12-14 (TR03): Furano lift tickets as the task's local searches write them — 후라노 스키장 리프트권
   // (Naver / Google Korea), 富良野滑雪場 (Prince Hotels' Traditional Chinese page), 富良野滑雪场 (Singapore /
   // Malaysia) and ลานสกีฟูราโนะ (Thai).

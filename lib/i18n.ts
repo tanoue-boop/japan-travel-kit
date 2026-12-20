@@ -1737,6 +1737,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "หมู่บ้านน้ำแข็ง โทมามุ (Ice Village) 2026-27: วันเปิด เวลา และวิธีเดินทาง",
     thLabel: "หมู่บ้านน้ำแข็ง โทมามุ",
   },
+  // Added 2026-12-21 (task jtk-20261221-TR02): Sapporo to Furano (English page 293 GSC impressions in 28 days;
+  // winter ski buses and day tours), linked with the furano-lift-ticket, sapporo-furano-area-pass,
+  // new-chitose-airport-to-sapporo and tomamu-ice-village editions. Titles lead with the task's search terms:
+  // 삿포로 후라노 가는법 (Naver / Google Korea), 札幌到富良野 交通 (Taiwan / Hong Kong), 札幌到富良野 交通 攻略
+  // (Singapore / Malaysia) and ซัปโปโร ไป ฟุราโนะ (Thailand).
+  {
+    en: "/guides/transport/sapporo-to-furano",
+    zhTw: "/zh-tw/guides/transport/sapporo-to-furano",
+    zhTitle: "札幌到富良野 交通 2026-27：巴士、JR 與冬天滑雪巴士",
+    zhLabel: "札幌到富良野交通",
+    zhCn: "/zh-cn/guides/transport/sapporo-to-furano",
+    zhCnTitle: "札幌到富良野 交通 攻略 2026-27：巴士、JR 与冬季滑雪巴士",
+    zhCnLabel: "札幌到富良野交通",
+    ko: "/ko/guides/transport/sapporo-to-furano",
+    koTitle: "삿포로 후라노 가는법: 버스·JR·겨울 스키 버스(2026-27)",
+    koLabel: "삿포로 후라노 가는법",
+    th: "/th/guides/transport/sapporo-to-furano",
+    thTitle: "ซัปโปโร ไป ฟุราโนะ 2026-27: วิธีเดินทางด้วยรถบัส รถไฟ JR และรถบัสสกี",
+    thLabel: "ซัปโปโร ไป ฟุราโนะ",
+  },
   // Added 2026-12-14 (task jtk-20261214-TR03): Furano Ski Resort lift tickets (English page 235 GSC impressions
   // in 28 days), linked with the Sapporo-Furano Area Pass and Otaru editions for the Hokkaido winter. Titles lead
   // with the task's search terms: 후라노 스키장 리프트권 가격 (Naver / Google Korea), 富良野滑雪場纜車票價格 (Prince
