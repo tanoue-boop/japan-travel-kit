@@ -649,6 +649,15 @@ const SEARCH_TERMS = {
     ko: "아사히야마 동물원 당일치기",
     th: "สวนสัตว์อาซาฮิยามะ",
   },
+  // Added 2026-12-21 (TR01): Tomamu Ice Village as each market searches it — 도마무 아이스 빌리지 (Naver /
+  // Google Korea), 星野 TOMAMU 冰之村 (Taiwan / Hong Kong, Hoshino Resorts' Chinese name), 星野 TOMAMU 冰之村攻略
+  // (Singapore / Malaysia) and หมู่บ้านน้ำแข็ง โทมามุ (Thailand).
+  "/guides/attractions/tomamu-ice-village": {
+    "zh-tw": "星野 TOMAMU 冰之村",
+    "zh-cn": "星野 TOMAMU 冰之村攻略",
+    ko: "도마무 아이스 빌리지",
+    th: "หมู่บ้านน้ำแข็ง โทมามุ",
+  },
   // Added 2026-12-14 (TR03): Furano lift tickets as the task's local searches write them — 후라노 스키장 리프트권
   // (Naver / Google Korea), 富良野滑雪場 (Prince Hotels' Traditional Chinese page), 富良野滑雪场 (Singapore /
   // Malaysia) and ลานสกีฟูราโนะ (Thai).

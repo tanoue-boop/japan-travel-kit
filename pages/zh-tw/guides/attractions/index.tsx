@@ -88,6 +88,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/attractions/hiroshima-peace-memorial-tours",
       "/zh-tw/guides/attractions/niseko-lift-ticket",
       "/zh-tw/guides/attractions/furano-lift-ticket",
+      "/zh-tw/guides/attractions/tomamu-ice-village",
       "/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket",
       "/zh-tw/guides/attractions/hakuba-happo-one-lift-ticket",
       "/zh-tw/guides/attractions/hakuba-goryu-47-lift-ticket",
@@ -204,6 +205,8 @@ const BLURBS: Record<string, string> = {
     "二世谷纜車票價格 2026-27：Niseko United 全山通用 All Mountain Pass 成人一日票旺季 ¥13,500、一般季 ¥12,600，Hirafu＋Hanazono 纜車票 ¥12,500、Annupuri 單區 ¥7,800；4～12 歲旺季 ¥8,100。線上購票約便宜 5%（首次加 ¥500 IC 卡），一日票含夜間滑雪，以及各區開放到 2027 年 4～5 月。",
   "/zh-tw/guides/attractions/furano-lift-ticket":
     "富良野滑雪場纜車票 2026-27：成人一日票一般季（12 月 5 日至 3 月 22 日）¥9,000，雪季初期與春季 ¥7,500，60 歲以上便宜 ¥500，小學生以下兒童免費。4 小時票 ¥8,200、夜間票 ¥3,100／¥3,900，SEIBU PRINCE CLUB 會員 ¥7,500，以及含纜車票的札幌出發滑雪巴士。",
+  "/zh-tw/guides/attractions/tomamu-ice-village":
+    "星野 TOMAMU 冰之村 2026-27：12 月 20 日至 3 月 10 日，每晚 17:00 至 22:00（最晚入場 21:30），當日來訪 ¥600，Tomamu The Tower、RISONARE Tomamu 住客免費。冰之飯店、冰之教堂 1 月 20 日起，以及從札幌（JR 約 100 分鐘，¥5,880）與新千歲機場出發的交通攻略。",
   "/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket":
     "白馬栂池高原滑雪場纜車票 2026-27：成人一日票 ¥9,800、小學生 ¥7,000、60 歲以上 ¥8,000，兩日票（連續兩天）¥17,400，上午票或下午票 ¥7,800，初學者區域一日票 ¥5,900；季初與春季一日票 ¥8,000。每位成人可帶 1 名學齡前兒童免費搭乘，本季無夜間滑雪，線上票只能為先前取得的 IC 卡儲值。",
   "/zh-tw/guides/attractions/hakuba-goryu-47-lift-ticket":

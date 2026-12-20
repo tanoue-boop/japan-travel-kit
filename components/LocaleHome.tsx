@@ -132,6 +132,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/niseko-ski-tours",
           "/zh-tw/guides/attractions/niseko-lift-ticket",
           "/zh-tw/guides/attractions/furano-lift-ticket",
+          "/zh-tw/guides/attractions/tomamu-ice-village",
           "/zh-tw/guides/attractions/hokkaido-7-day-itinerary",
           "/zh-tw/guides/attractions/japan-winter-itinerary",
           "/zh-tw/guides/attractions/jigokudani-snow-monkey-tour",
@@ -271,6 +272,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Niseko United 全山通用 All Mountain Pass 旺季一日 ¥13,500、一般季 ¥12,600，Hirafu＋Hanazono 纜車票 ¥12,500。兒童票、夜間滑雪與線上購票。",
       "/zh-tw/guides/attractions/furano-lift-ticket":
         "富良野滑雪場纜車票 2026-27：成人一日票一般季（12 月 5 日至 3 月 22 日）¥9,000，雪季初期與春季 ¥7,500，60 歲以上便宜 ¥500，小學生以下兒童免費。4 小時票 ¥8,200、夜間票 ¥3,100／¥3,900，SEIBU PRINCE CLUB 會員 ¥7,500，以及含纜車票的札幌出發滑雪巴士。",
+      "/zh-tw/guides/attractions/tomamu-ice-village":
+        "星野 TOMAMU 冰之村 2026-27：12 月 20 日至 3 月 10 日，每晚 17:00 至 22:00（最晚入場 21:30），當日來訪 ¥600，Tomamu The Tower、RISONARE Tomamu 住客免費。冰之飯店、冰之教堂 1 月 20 日起，以及從札幌（JR 約 100 分鐘，¥5,880）與新千歲機場出發的交通攻略。",
       "/zh-tw/guides/attractions/hokkaido-7-day-itinerary":
         "7 天每日行程，含周遊券怎麼算才划算，以及冬季要怎麼調整。",
       "/zh-tw/guides/attractions/shirakawago-winter-light-up":
@@ -480,6 +483,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/niseko-ski-tours",
           "/zh-cn/guides/attractions/niseko-lift-ticket",
           "/zh-cn/guides/attractions/furano-lift-ticket",
+          "/zh-cn/guides/attractions/tomamu-ice-village",
           "/zh-cn/guides/attractions/hokkaido-7-day-itinerary",
           "/zh-cn/guides/attractions/japan-winter-itinerary",
           "/zh-cn/guides/attractions/jigokudani-snow-monkey-tour",
@@ -619,6 +623,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Niseko United 全山通票 All Mountain Pass 旺季一日 ¥13,500、常规季 ¥12,600，Hirafu＋Hanazono 缆车票 ¥12,500。儿童票、夜间滑雪与在线购票。",
       "/zh-cn/guides/attractions/furano-lift-ticket":
         "富良野滑雪场缆车票 2026-27：成人一日票常规季（12 月 5 日至 3 月 22 日）¥9,000，雪季初期和春季 ¥7,500，60 岁及以上便宜 ¥500，小学生及以下儿童免费。4 小时票 ¥8,200、夜场票 ¥3,100／¥3,900，SEIBU PRINCE CLUB 会员 ¥7,500，以及含缆车票的札幌出发滑雪巴士。",
+      "/zh-cn/guides/attractions/tomamu-ice-village":
+        "星野 TOMAMU 冰之村攻略 2026-27：12 月 20 日至 3 月 10 日，每晚 17:00 至 22:00（最晚入场 21:30），非住客 ¥600，Tomamu The Tower、RISONARE Tomamu 住客免费。冰之酒店、冰之教堂 1 月 20 日起，以及从札幌（JR 约 100 分钟，¥5,880）和新千岁机场出发的交通。",
       "/zh-cn/guides/attractions/hokkaido-7-day-itinerary":
         "7 天每日行程，含周游券费用的计算方法，以及冬季要怎么调整。",
       "/zh-cn/guides/attractions/shirakawago-winter-light-up":
@@ -835,6 +841,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/niseko-ski-tours",
           "/ko/guides/attractions/niseko-lift-ticket",
           "/ko/guides/attractions/furano-lift-ticket",
+          "/ko/guides/attractions/tomamu-ice-village",
           "/ko/guides/attractions/hokkaido-7-day-itinerary",
           "/ko/guides/attractions/japan-winter-itinerary",
           "/ko/guides/attractions/jigokudani-snow-monkey-tour",
@@ -966,6 +973,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "니세코 유나이티드 올 마운틴 패스는 성수기 1일 ¥13,500, 평상시 ¥12,600이고, 히라후·하나조노 리프트권은 ¥12,500입니다. 어린이 요금, 야간 스키, 온라인 예매.",
       "/ko/guides/attractions/furano-lift-ticket":
         "후라노 스키장 성인 1일권은 일반 시즌(12월 5일~3월 22일) ¥9,000, 시즌 초와 봄 ¥7,500이며 60세 이상은 ¥500 저렴하고 초등학생 이하 어린이는 무료입니다. 4시간권 ¥8,200, 야간권 ¥3,100/¥3,900, SEIBU PRINCE CLUB 회원 ¥7,500, 리프트권이 포함된 삿포로 출발 스키 버스도 정리했습니다.",
+      "/ko/guides/attractions/tomamu-ice-village":
+        "도마무 아이스 빌리지는 12월 20일~3월 10일 매일 17:00~22:00(최종 입장 21:30) 운영하며, 당일 방문객 ¥600, 도마무 더 타워·리조나레 도마무 투숙객은 무료입니다. 얼음 호텔·얼음 교회는 1월 20일부터, 삿포로(JR 약 100분, ¥5,880)와 신치토세 공항에서 가는 법도 정리했습니다.",
       "/ko/guides/attractions/hokkaido-7-day-itinerary":
         "7일 일정을 날짜별로 정리하고 교통패스 요금 비교와 겨울철 조정 방법을 담았습니다.",
       "/ko/guides/transport/jr-pass-guide":
@@ -1172,6 +1181,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/niseko-ski-tours",
           "/th/guides/attractions/niseko-lift-ticket",
           "/th/guides/attractions/furano-lift-ticket",
+          "/th/guides/attractions/tomamu-ice-village",
           "/th/guides/attractions/hokkaido-7-day-itinerary",
           "/th/guides/attractions/japan-winter-itinerary",
           "/th/guides/attractions/jigokudani-snow-monkey-tour",
@@ -1301,6 +1311,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Niseko United All Mountain Pass วันละ ¥13,500 ช่วงไฮซีซัน ¥12,600 ช่วงปกติ บัตร Hirafu + Hanazono ¥12,500 พร้อมราคาเด็ก สกีกลางคืน และการซื้อออนไลน์",
       "/th/guides/attractions/furano-lift-ticket":
         "บัตรลิฟต์สกีฟูราโนะ ผู้ใหญ่วันละ ¥9,000 ช่วงฤดูกาลปกติ (5 ธ.ค.–22 มี.ค.) ต้นฤดูกาลและฤดูใบไม้ผลิ ¥7,500 อายุ 60 ปีขึ้นไปจ่ายน้อยกว่า ¥500 เด็กไม่เกินชั้นประถมฟรี บัตร 4 ชั่วโมง ¥8,200 กลางคืน ¥3,100/¥3,900 สมาชิก SEIBU PRINCE CLUB ¥7,500 และรถบัสสกีจากซัปโปโรพร้อมบัตรลิฟต์สกี",
+      "/th/guides/attractions/tomamu-ice-village":
+        "หมู่บ้านน้ำแข็ง โทมามุ เปิด 20 ธ.ค.–10 มี.ค. ทุกเย็น 17:00–22:00 (เข้าชมได้ช้าที่สุด 21:30) ผู้เข้าชมไม่ได้พัก ¥600 ผู้เข้าพัก Tomamu The Tower และ RISONARE Tomamu เข้าฟรี โรงแรมน้ำแข็งและโบสถ์น้ำแข็งเริ่ม 20 ม.ค. พร้อมวิธีเดินทางจากซัปโปโร (JR ประมาณ 100 นาที ¥5,880) และสนามบินนิวชิโตเสะ",
       "/th/guides/attractions/hokkaido-7-day-itinerary":
         "แผนเที่ยวรายวัน 7 วัน พร้อมวิธีคำนวณพาส และการปรับแผนในหน้าหนาว",
       "/th/guides/transport/jr-pass-guide":

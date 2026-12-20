@@ -1718,6 +1718,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "สวนสัตว์อาซาฮิยามะ 2026: ทัวร์จากซัปโปโร ค่าเข้า และเวลาเปิดหน้าหนาว",
     thLabel: "สวนสัตว์อาซาฮิยามะ",
   },
+  // Added 2026-12-21 (task jtk-20261221-TR01): Tomamu Ice Village (English page 413 GSC impressions in 28
+  // days, open 20 Dec 2026 – 10 Mar 2027). Titles lead with the task's search terms: 도마무 아이스 빌리지
+  // (Naver / Google Korea), 星野 TOMAMU 冰之村 (Hoshino Resorts' Chinese name, Taiwan / Hong Kong), 星野 TOMAMU
+  // 冰之村攻略 (Singapore / Malaysia) and หมู่บ้านน้ำแข็ง โทมามุ (Ice Village) (Thailand).
+  {
+    en: "/guides/attractions/tomamu-ice-village",
+    zhTw: "/zh-tw/guides/attractions/tomamu-ice-village",
+    zhTitle: "星野 TOMAMU 冰之村 2026-27：開放時間、日期與交通攻略",
+    zhLabel: "星野 TOMAMU 冰之村",
+    zhCn: "/zh-cn/guides/attractions/tomamu-ice-village",
+    zhCnTitle: "星野 TOMAMU 冰之村攻略 2026-27：开放时间、日期与交通",
+    zhCnLabel: "星野 TOMAMU 冰之村",
+    ko: "/ko/guides/attractions/tomamu-ice-village",
+    koTitle: "도마무 아이스 빌리지 2026-27: 운영 기간·시간·가는 법",
+    koLabel: "도마무 아이스 빌리지",
+    th: "/th/guides/attractions/tomamu-ice-village",
+    thTitle: "หมู่บ้านน้ำแข็ง โทมามุ (Ice Village) 2026-27: วันเปิด เวลา และวิธีเดินทาง",
+    thLabel: "หมู่บ้านน้ำแข็ง โทมามุ",
+  },
   // Added 2026-12-14 (task jtk-20261214-TR03): Furano Ski Resort lift tickets (English page 235 GSC impressions
   // in 28 days), linked with the Sapporo-Furano Area Pass and Otaru editions for the Hokkaido winter. Titles lead
   // with the task's search terms: 후라노 스키장 리프트권 가격 (Naver / Google Korea), 富良野滑雪場纜車票價格 (Prince
