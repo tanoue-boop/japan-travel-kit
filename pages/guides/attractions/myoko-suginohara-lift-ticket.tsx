@@ -110,6 +110,12 @@ export default function MyokoSuginoharaLiftTicketPage({ updated }: { updated: Pa
         tours: [nozawaOnsenLiftTicket, jigokudaniZenkojiSukiyakiTour, naganoSnowMonkeyDayTourTokyo],
       }}
       links={
+        <>
+        <p className={styles.bodyText}>
+          <strong>Before you go:</strong> Suginohara’s long runs are skied at speed, and many standard travel policies only
+          cover skiing if winter-sports cover is added, so check what yours says about on-piste injury and rescue — see our{" "}
+          <Link href="/guides/money/japan-ski-travel-insurance" style={linkStyle}>ski insurance for Japan</Link> guide.
+        </p>
         <p className={styles.bodyText}>
           For the snow monkeys and Nozawa nearby, see the <Link href="/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>Jigokudani snow monkey tour</Link> and{" "}
           <Link href="/guides/attractions/nozawa-onsen-ski" style={linkStyle}>skiing Nozawa Onsen</Link>. For Hakuba and a full trip plan, see{" "}
@@ -117,6 +123,7 @@ export default function MyokoSuginoharaLiftTicketPage({ updated }: { updated: Pa
           <Link href="/guides/attractions/japan-ski-trip-itinerary" style={linkStyle}>Japan ski trip itinerary</Link>. For the other big resort in Myoko, see{" "}
           <Link href="/guides/attractions/lotte-arai-lift-ticket" style={linkStyle}>Lotte Arai lift ticket prices</Link>.
         </p>
+        </>
       }
       faq={[
         {

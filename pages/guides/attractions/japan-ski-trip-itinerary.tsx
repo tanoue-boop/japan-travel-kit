@@ -783,8 +783,8 @@ export default function JapanSkiTripItineraryPage({ updated }: { updated: PageUp
           <h2 className={styles.sectionTitle}>Do You Need Ski Travel Insurance for Japan?</h2>
           <p className={styles.bodyText}>
             <strong>Check your policy before you book the lift tickets:</strong> many standard travel policies
-            exclude snowsports, or cover the marked runs but not off-piste. Our{" "}
-            <Link href="/guides/money/japan-ski-travel-insurance">ski insurance Japan guide</Link> sets
+            exclude snowsports, or cover the marked runs but not off-piste. Our guide to the{" "}
+            <Link href="/guides/money/japan-ski-travel-insurance">best travel insurance for skiing in Japan</Link> sets
             out what to look for;{" "}
             <a href={SAFETYWING_URL} target="_blank" rel="sponsored nofollow noopener noreferrer">
               SafetyWing

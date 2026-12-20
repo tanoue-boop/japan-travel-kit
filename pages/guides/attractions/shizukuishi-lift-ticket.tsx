@@ -112,12 +112,19 @@ export default function ShizukuishiLiftTicketPage({ updated }: { updated: PageUp
         tours: [appiKogenLiftTicket, zaoGinzanDayTourFromSendai, zaoTwoDayTourFromTokyo],
       }}
       links={
+        <>
+        <p className={styles.bodyText}>
+          <strong>Before you go:</strong> a basic travel policy often leaves out skiing and snowboarding, and a winter-sports
+          add-on may still exclude skiing outside the marked courses, so read the exclusions before your ski day — see our guide to{" "}
+          <Link href="/guides/money/japan-ski-travel-insurance" style={linkStyle}>travel insurance for skiing in Japan</Link>.
+        </p>
         <p className={styles.bodyText}>
           For the rail pass that reaches Morioka, see the <Link href="/guides/transport/jr-east-pass" style={linkStyle}>JR East Pass</Link>. For other winter days in
           the north, see <Link href="/guides/attractions/zao-snow-monsters-tour" style={linkStyle}>Zao snow monster tours</Link>, the{" "}
           <Link href="/guides/attractions/japan-winter-itinerary" style={linkStyle}>Japan winter itinerary</Link> and the{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" style={linkStyle}>Japan ski trip itinerary</Link>.
         </p>
+        </>
       }
       faq={[
         {

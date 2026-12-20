@@ -115,12 +115,19 @@ export default function AppiKogenLiftTicketPage({ updated }: { updated: PageUpda
         tours: [shizukuishiLiftTicket, zaoGinzanDayTourFromSendai, zaoTwoDayTourFromTokyo],
       }}
       links={
+        <>
+        <p className={styles.bodyText}>
+          <strong>Before you go:</strong> many standard travel policies exclude skiing unless winter-sports cover is added,
+          and some also exclude off-piste runs and helicopter rescue, so check your policy before you buy a lift ticket — see
+          our <Link href="/guides/money/japan-ski-travel-insurance" style={linkStyle}>best travel insurance for skiing in Japan</Link>.
+        </p>
         <p className={styles.bodyText}>
           For the rail pass that reaches Iwate, see the <Link href="/guides/transport/jr-east-pass" style={linkStyle}>JR East Pass</Link>. For other winter days in
           the north, see <Link href="/guides/attractions/zao-snow-monsters-tour" style={linkStyle}>Zao snow monster tours</Link>, the{" "}
           <Link href="/guides/attractions/japan-winter-itinerary" style={linkStyle}>Japan winter itinerary</Link> and the{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" style={linkStyle}>Japan ski trip itinerary</Link>.
         </p>
+        </>
       }
       faq={[
         {

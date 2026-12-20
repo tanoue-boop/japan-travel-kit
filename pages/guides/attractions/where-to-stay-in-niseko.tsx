@@ -468,7 +468,10 @@ export default function WhereToStayInNisekoPage({ updated }: { updated: PageUpda
             from 12 December 2026 to 21 March 2027 (dates move with the snow), booked at least 3 days ahead and earlier
             for late December to early January. After the room, the rental: Niseko United advises booking it ahead in
             peak periods, and the <Link href="/guides/attractions/niseko-ski-tours">Niseko ski tours</Link> guide
-            compares lessons and rental.
+            compares lessons and rental. Before the lift pass, check your insurance: many standard travel policies
+            exclude skiing and snowboarding unless winter-sports cover is added, and some exclude off-piste and backcountry
+            terrain — see our guide to{" "}
+            <Link href="/guides/money/japan-ski-travel-insurance">travel insurance for skiing and snowboarding in Japan</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={NISEKO_HOTELS} {...kBtn} className={styles.pickCta}>

@@ -116,11 +116,18 @@ export default function KaruizawaPrinceSkiLiftTicketPage({ updated }: { updated:
         tours: [karuizawaSkiSnowDayTour, karuizawaShinkansenDayTrip, karuizawaShinjukuDayTour],
       }}
       links={
+        <>
+        <p className={styles.bodyText}>
+          <strong>Before you go:</strong> even on a one-day trip from Tokyo, many standard travel policies do not cover skiing
+          or snowboarding unless winter-sports cover is added, so check yours before you buy the lift ticket — see our{" "}
+          <Link href="/guides/money/japan-ski-travel-insurance" style={linkStyle}>Japan ski travel insurance</Link> guide.
+        </p>
         <p className={styles.bodyText}>
           For the rest of the day in town, see the <Link href="/guides/attractions/karuizawa-day-trip-from-tokyo" style={linkStyle}>Karuizawa day trip from Tokyo</Link>. The Hokuriku Shinkansen from Tokyo to Karuizawa is covered by the <Link href="/guides/transport/tokyo-wide-pass" style={linkStyle}>JR Tokyo Wide Pass</Link> (¥16,000 for 3 days), which pays off when the same three days hold a second day trip; the <Link href="/guides/transport/jr-east-pass" style={linkStyle}>JR East Pass</Link> (¥35,000 for 5 days) covers it as well, for a ski week that continues to Nagano or Niigata (JR East, checked 2026-12-16). For other
           ski days near Tokyo, see <Link href="/guides/attractions/tokyo-snow-day-trip" style={linkStyle}>snow day trips from Tokyo</Link> and the{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" style={linkStyle}>Japan ski trip itinerary</Link>.
         </p>
+        </>
       }
       faq={[
         {
