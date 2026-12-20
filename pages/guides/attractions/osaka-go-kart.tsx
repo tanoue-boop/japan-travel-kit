@@ -13,13 +13,19 @@ import {
   akibaKartOsakaGoKart,
   akibaKartShinsekaiGoKart,
   futureKartOsakaElectricGoKart,
-  japanKartOsakaGoKart,
   monkeyKartOsakaCostumeTour,
   osakaGoKartTripPrep,
   osakaGoKartingListUrl,
   streetKartOsakaGoKart,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import HotelStayBlock from "../../../components/HotelStayBlock";
+import { gygLink, GYG_REL } from "../../../lib/gyg-links";
+
+// GetYourGuide's Osaka driving-experiences list (the street go-kart tours), search-indexed
+// on getyourguide.com 20 Dec 2026. A list page, not a single product, so a delisted tour
+// does not break the link.
+const GYG_GO_KART = gygLink("https://www.getyourguide.com/osaka-l1204/driving-experiences-tc81/", "osaka-go-kart");
 
 /**
  * Osaka go-kart. Added 11 Nov 2026 (task-jtk-20261111-02), the Osaka version of
@@ -50,62 +56,84 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * Kart, 152539 Future Kart and 119916 JAPANKART all indexed on www.klook.com. Monkey Kart
  * and Future Kart have no operator site in the index, so they are described from their
  * Klook listings only. Minimum age 18: Klook's go-kart guide and listings.
+ *
+ * Body update 20 Dec 2026 (task-jtk-20261220-R05). Title not changed: it has been changed
+ * twice already (Nov 27 R13, Dec 9 R04). Official reads that day:
+ *   streetkart.com/en/osaka.html and akiba-kart.com/en/osaka.html (redirects to
+ *     osaka-go-kart.com/en/osaka.html): the same 12 monthly price tabs as on 9 Dec, Osaka-S
+ *     course about 1 hour, Minami-Horie shop, insurance and attire rules, costumes are washed,
+ *     belongings go in a locker, "We usually proceed our tour despite the weather".
+ *   japankart.com/destinations/osaka/: still "closed at the end of November 2026"; the Klook
+ *     JAPANKART Osaka listing is no longer linked from this page.
+ *   npa.go.jp (have_DL_issed_another_country) and keishicho.metro.tokyo.lg.jp (updated
+ *     5 Dec 2025): the translation countries are Switzerland, Germany, France, Belgium, Monaco
+ *     and Taiwan only. Estonia, named by one tour reseller, is not on either list.
+ *   Monkey Kart and Future Kart: still no operator site in the search index on 20 Dec; the
+ *     route and start point are from their listings (Klook 163321, KKday 463897 for Future
+ *     Kart's Nipponbashi store and its Namba / Tsutenkaku / Osaka Castle routes).
  */
 
 const ROUTE = "/guides/attractions/osaka-go-kart";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
-const OWN = checkedLabel("2026-12-09");
+const OWN = checkedLabel("2026-12-20");
 
-// Company comparison. The first row is the conclusion for a reader who has not decided.
+// Company × course comparison. The first row is the conclusion: cheapest, published route,
+// latest (night) start. Only Street Kart Osaka (which is also the Akiba Kart site's Osaka
+// page) publishes its own price; the rest are marked as listing-only.
 const companyRows = [
   {
-    op: "Pick if unsure: Street Kart Osaka",
+    op: "Pick if unsure: Street Kart Osaka (= Akiba Kart Osaka shop)",
     start: "Minami-Horie shop, 4 min on foot from Yotsubashi Station (between Namba and Shinsaibashi)",
     route: "Amerikamura → Shinsaibashi → Dotonbori → Namba (Osaka-S course)",
-    time: "About 1 hour; arrive 30 min early",
-    licence: "1949 Geneva IDP, Japanese or SOFA licence, or a licence + official translation (6 countries)",
+    time: "About 1 hour (60 min) + 30 min check-in",
+    slots: "Dec: 10:30–16:00, 17:00–19:30, 20:00, 21:00. Jan–Mar: 10:30–15:00, 16:30–19:30",
+    age: "Licence holders; 18+ on Klook",
     price: "¥7,000–¥9,000 by start time (review price); regular ¥12,000",
     url: streetKartOsakaGoKart.url,
     cta: "Street Kart Osaka →",
   },
   {
     op: "Akiba Kart Osaka (Klook)",
-    start: "The shop on your voucher (the listing is the Nipponbashi shop; a separate Shinsekai listing starts near Tsutenkaku)",
+    start: "The shop on your voucher (Nipponbashi listing; a separate Shinsekai listing starts near Tsutenkaku)",
     route: "Dotonbori, Namba and Osaka Castle",
     time: "From 1 hour, longer by package",
-    licence: "Japanese licence, SOFA licence or IDP (listing)",
-    price: "Set by Klook by date; the Akiba Kart site's Osaka page opens Street Kart Osaka (from ¥7,000)",
+    slots: "On the listing's calendar",
+    age: "18+ (listing)",
+    price: "The Akiba Kart site's Osaka page opens Street Kart Osaka (from ¥7,000); Klook sets its own",
     url: akibaKartOsakaGoKart.url,
     cta: "Akiba Kart →",
   },
   {
-    op: "Monkey Kart (Klook only)",
-    start: "Check the listing",
+    op: "Monkey Kart / Go Kart Adventure (listing only)",
+    start: "On the listing",
     route: "Dotonbori, the Glico sign, Shinsaibashi, Nipponbashi and Tsutenkaku",
     time: "1 hour, private group",
-    licence: "Paper 1949 Geneva IDP booklet, Japanese translation or SOFA licence (listing)",
-    price: "No operator site; set by Klook by date",
+    slots: "On the listing's calendar",
+    age: "18+ (listing)",
+    price: "No operator site found (20 Dec 2026); price on the listing",
     url: monkeyKartOsakaCostumeTour.url,
     cta: "Monkey Kart →",
   },
   {
-    op: "Future Kart, electric (Klook only)",
-    start: "Check the listing",
-    route: "Custom routes on request",
-    time: "Check the listing",
-    licence: "Check the listing; the same Japanese road rules apply",
-    price: "No operator site; set by Klook by date",
+    op: "Future Kart, electric (listing only)",
+    start: "Nipponbashi store (listing)",
+    route: "Namba, Tsutenkaku or Osaka Castle routes (listing)",
+    time: "On the listing",
+    slots: "On the listing's calendar",
+    age: "On the listing",
+    price: "No operator site found (20 Dec 2026); price on the listing",
     url: futureKartOsakaElectricGoKart.url,
     cta: "Future Kart →",
   },
   {
     op: "JAPANKART Osaka (Namba)",
-    start: "Closed at the end of November 2026 (operator's site)",
+    start: "Closed at the end of November 2026 (operator's site, read 20 Dec)",
     route: "Was Tsutenkaku, Osaka Castle, Midosuji and Namba",
     time: "Was 90 minutes",
-    licence: "—",
-    price: "—",
+    slots: "—",
+    age: "—",
+    price: "— (Tokyo tours continue)",
     url: "",
     cta: "",
   },
@@ -129,8 +157,13 @@ const requirementRows = [
   },
   {
     group: "Switzerland, Germany, France, Taiwan, Belgium, Monaco",
-    need: "Your home driver's licence + an authorised Japanese translation + your passport. JAF charges ¥6,000 plus ¥20 a page to print, and takes applications only from inside Japan",
+    need: "Your home driver's licence + an authorised Japanese translation + your passport. JAF charges ¥6,000 plus ¥20 a page to print, and takes applications only from inside Japan. Estonia, named by one tour reseller, is not on the National Police Agency's list of six",
     drive: "Yes, for one year from entering Japan",
+  },
+  {
+    group: "IDP issued under the 1968 Vienna Convention only",
+    need: "Not valid in Japan, which recognises only 1949 Geneva IDPs. Street Kart asks you to contact it first if your IDP cover says 1968",
+    drive: "No",
   },
   {
     group: "Countries outside the 1949 Geneva list (Mexico, Kuwait, Saudi Arabia, China, Indonesia, etc.)",
@@ -158,19 +191,19 @@ const faqItems = [
   },
   {
     q: "Which Osaka go-kart company is best?",
-    a: "Street Kart Osaka if you want a published price and route: about 1 hour from its Minami-Horie shop through Amerikamura, Shinsaibashi, Dotonbori and Namba, from ¥7,000. Akiba Kart's Klook listing adds Osaka Castle, Monkey Kart runs private groups past the Glico sign and Tsutenkaku, and Future Kart uses electric karts. JAPANKART's Osaka branch closed at the end of November 2026.",
+    a: "Street Kart Osaka if you want a published price and route: about 1 hour from its Minami-Horie shop through Amerikamura, Shinsaibashi, Dotonbori and Namba, from ¥7,000 (the Akiba Kart site's Osaka page opens the same shop). Akiba Kart's Klook listing adds Osaka Castle, Monkey Kart runs private groups past the Glico sign and Tsutenkaku, and Future Kart uses electric karts from Nipponbashi. JAPANKART's Osaka branch closed at the end of November 2026, so there is no JAPANKART tour in Osaka now.",
   },
   {
     q: "How much is go-karting in Osaka?",
     a: `From ¥7,000 per person for about 1 hour. Street Kart Osaka lists ¥7,000 for daytime starts, ¥7,800 for early-evening starts, ¥8,500 at 20:00 and ¥9,000 at 21:00 (in the months those slots run), and a ¥12,000 regular price. Klook listings have their own price by date. Checked ${OWN}.`,
   },
   {
-    q: "How long is the Osaka go-kart tour?",
-    a: "About 1 hour of driving at Street Kart Osaka, Akiba Kart and Monkey Kart, plus 30 minutes before the slot for the document check, costume and briefing, so plan about 1.5 hours in total.",
+    q: "Is the Osaka go kart worth it?",
+    a: "Yes if you already hold a 1949 Geneva IDP (or a Japanese, SOFA or translated licence) and want to see Amerikamura, Shinsaibashi, Dotonbori and Namba in one hour from ¥7,000. It is not worth booking without the documents: shops turn away drivers without the originals and give no refund. Budget for the ¥50,000 kart-damage deductible or buy the optional full-coverage plan. The whole visit takes about 1.5 hours with check-in.",
   },
   {
-    q: "Can you go-kart in Osaka in winter?",
-    a: "Yes. Street Kart Osaka has price tabs for every month and usually runs whatever the weather. From January to March the slots run 10:30–15:00 (¥7,000) and 16:30–19:30 (¥7,800), with no 20:00 or 21:00 start; December still has both. The karts are open, so wear warm layers and gloves.",
+    q: "Does the Osaka go kart run in the rain or in winter?",
+    a: "Street Kart Osaka says it usually runs whatever the weather and sells slots in every month. From January to March the starts are 10:30–15:00 (¥7,000) and 16:30–19:30 (¥7,800), with no 20:00 or 21:00 start; December still has both. The karts are open, so wear warm layers and gloves, but no heels, sandals or long skirts.",
   },
 ];
 
@@ -313,15 +346,15 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              An <strong>Osaka go kart</strong> tour needs a Japanese licence or your home licence with a{" "}
-              <strong>1949 Geneva Convention International Driving Permit</strong> (Swiss, German, French,
-              Taiwanese, Belgian and Monegasque licences take an official Japanese translation instead), plus your
-              passport. The four companies running in Osaka are <strong>Street Kart Osaka</strong> (from its
-              Minami-Horie shop, 4 minutes from Yotsubashi Station, about 1 hour through Dotonbori and Namba from{" "}
-              <strong>¥7,000</strong>), <strong>Akiba Kart</strong> (Nipponbashi, with a Shinsekai shop near
-              Tsutenkaku), <strong>Monkey Kart</strong> and the electric <strong>Future Kart</strong>; JAPANKART
-              closed its Namba branch at the end of November 2026. Checked on the operators&apos; sites and Klook,{" "}
-              {OWN}.
+              An <strong>Osaka go kart</strong> tour is <strong>about 1 hour of driving (about 1.5 hours with
+              check-in)</strong> and costs <strong>¥7,000–¥9,000 per person</strong> by start time at Street Kart
+              Osaka, the shop the Akiba Kart site also sends you to (regular price ¥12,000). Every driver needs a{" "}
+              <strong>1949 Geneva Convention International Driving Permit + home licence + passport</strong>, all
+              originals (Swiss, German, French, Taiwanese, Belgian and Monegasque licences take an official Japanese
+              translation instead). The routes run through <strong>Amerikamura, Shinsaibashi, Dotonbori and
+              Namba</strong>, and Klook listings from Akiba Kart, Monkey Kart and the electric Future Kart add Osaka
+              Castle or Tsutenkaku; JAPANKART closed its Osaka branch at the end of November 2026. Checked on the
+              operators&apos; sites and the National Police Agency, {OWN}.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={streetKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -337,18 +370,20 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
         {/* Company comparison */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare</span>
-          <h2 className={styles.sectionTitle}>Which Osaka Go-Kart Company Is Best?</h2>
+          <h2 className={styles.sectionTitle}>Which Osaka Go-Kart Company Should You Choose (Akiba, Monkey, Japankart)?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>Street Kart Osaka if you want a published price and route; Akiba Kart for Osaka Castle; Monkey
-            Kart for a private group; Future Kart for an electric kart.</strong> All four drive on public roads, so
-            the licence rules are the same everywhere.
+            <strong>Street Kart Osaka (the Akiba Kart Osaka shop) for the cheapest published price, the Dotonbori
+            route and the latest start (21:00 in December); Akiba Kart&apos;s Klook listing for Osaka Castle; Monkey
+            Kart for a private group; Future Kart for an electric kart.</strong> JAPANKART is no longer an option in
+            Osaka: its Namba branch closed at the end of November 2026. All of them drive on public roads, so the
+            licence rules are the same everywhere.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Company", "Where you start", "Route", "Length", "Licence accepted", "Official price per person", ""].map((h) => (
+                    {["Company", "Where you start", "Route", "Length", "Start times", "Age", "Price per person", ""].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -360,7 +395,8 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
                       <td style={{ fontSize: "0.85rem" }}>{row.start}</td>
                       <td style={{ fontSize: "0.85rem" }}>{row.route}</td>
                       <td style={{ fontSize: "0.85rem" }}>{row.time}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.licence}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.slots}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.age}</td>
                       <td style={{ fontSize: "0.85rem" }}>{row.price}</td>
                       <td style={{ fontSize: "0.85rem" }}>
                         {row.url ? (
@@ -378,15 +414,15 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-12-09. Street Kart Osaka from{" "}
+            Last checked: 2026-12-20. Street Kart Osaka from{" "}
             <a href="https://streetkart.com/en/osaka.html" target="_blank" rel="noopener" style={mutedLink}>streetkart.com/en/osaka.html</a>{" "}
             and{" "}
             <a href="https://akiba-kart.com/en/osaka.html" target="_blank" rel="noopener" style={mutedLink}>akiba-kart.com/en/osaka.html</a>{" "}
             (which opens the same Street Kart Osaka page); the JAPANKART closure from{" "}
             <a href="https://japankart.com/destinations/osaka/" target="_blank" rel="noopener" style={mutedLink}>japankart.com/destinations/osaka</a>
-            ; Akiba Kart, Monkey Kart and Future Kart from their Klook listings (Monkey Kart and Future Kart have no
-            operator site of their own). The lower Street Kart prices are labelled &quot;Early Bird Review
-            Price&quot;. Klook prices change by date and slot, and age, height and weight limits differ by listing.
+            ; Akiba Kart, Monkey Kart and Future Kart from their listings (no operator site of their own for Monkey
+            Kart or Future Kart could be found). The lower Street Kart prices are labelled &quot;Early Bird Review
+            Price&quot;. Listing prices change by date and slot, and age, height and weight limits differ by listing.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={streetKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -395,17 +431,27 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
             <KlookLink href={akibaKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Akiba Kart Osaka on Klook →
             </KlookLink>
+            <a href={GYG_GO_KART} target="_blank" rel={GYG_REL} className={styles.pickCta}>
+              Compare Osaka go karts on GetYourGuide →
+            </a>
+          </div>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
             <KlookLink href={monkeyKartOsakaCostumeTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Monkey Kart on Klook →
             </KlookLink>
             <KlookLink href={futureKartOsakaElectricGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Future Kart (electric) on Klook →
             </KlookLink>
-            <KlookLink href={japanKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              JAPANKART Osaka listing (branch closed; check dates) →
-            </KlookLink>
           </div>
         </section>
+
+        <HotelStayBlock
+          city="osaka"
+          areas={["namba"]}
+          mapArea="namba"
+          heading="Where Should You Stay for an Osaka Go Kart?"
+          intro="In Namba. Street Kart Osaka's Minami-Horie shop is 4 minutes on foot from Yotsubashi Station, one stop north of Namba on the Yotsubashi Line, so a Namba base keeps the trip back short after a 20:00 or 21:00 start."
+        />
 
         <KlookTripPrep
           label="Book with the kart"
@@ -419,11 +465,12 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
         {/* IDP */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Documents</span>
-          <h2 className={styles.sectionTitle}>Do You Need an International Driving Permit for Go-Karting in Osaka?</h2>
+          <h2 className={styles.sectionTitle}>What License Do You Need for Go-Karting in Osaka?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-            <strong>Yes, unless you hold a Japanese or SOFA licence.</strong> The karts run on public roads, so the
-            rules are the ones for driving a car in Japan. The IDP must be issued under the 1949 Geneva Convention
-            in your <strong>home country before you travel</strong>; it cannot be issued in Japan.
+            <strong>A paper 1949 Geneva Convention International Driving Permit + your home licence + your passport,
+            unless you hold a Japanese or SOFA licence.</strong> The karts run on public roads, so the rules are the
+            ones for driving a car in Japan. The IDP must be issued in your <strong>home country before you
+            travel</strong>; it cannot be issued in Japan, and a 1968 Vienna Convention IDP is not accepted.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -448,11 +495,15 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-12-09 on{" "}
-            <a href="https://streetkart.com/en/osaka.html" target="_blank" rel="noopener" style={mutedLink}>streetkart.com/en/osaka.html</a>{" "}
-            and{" "}
-            <a href="https://streetkart.com/license_osaka.html" target="_blank" rel="noopener" style={mutedLink}>streetkart.com/license_osaka.html</a>
-            ; the National Police Agency and JAF rules were read for the Tokyo page. An IDP or foreign licence is
+            Last checked: 2026-12-20 on{" "}
+            <a href="https://streetkart.com/en/osaka.html" target="_blank" rel="noopener" style={mutedLink}>streetkart.com/en/osaka.html</a>
+            , the{" "}
+            <a href="https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html" target="_blank" rel="noopener" style={mutedLink}>National Police Agency</a>{" "}
+            and the{" "}
+            <a href="https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/gaikokumenkyo.html" target="_blank" rel="noopener" style={mutedLink}>Tokyo Metropolitan Police</a>{" "}
+            (both list the same six translation countries); the licence page{" "}
+            <a href="https://streetkart.com/license_osaka.html" target="_blank" rel="noopener" style={mutedLink}>streetkart.com/license_osaka.html</a>{" "}
+            and the JAF rules were read for the Tokyo page. An IDP or foreign licence is
             valid in Japan for one year from entry or until it expires, whichever comes first. Street Kart adds that
             the IDP must show category A to E with a stamp in section B, and asks you to contact it first if the
             cover says 1968. All documents must be originals: photocopies and phone photos are not accepted, and
@@ -499,7 +550,7 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-12-09, Street Kart Osaka&apos;s January-to-December price tabs on{" "}
+            Last checked: 2026-12-20, Street Kart Osaka&apos;s January-to-December price tabs on{" "}
             <a href="https://streetkart.com/en/osaka.html" target="_blank" rel="noopener" style={mutedLink}>streetkart.com/en/osaka.html</a>
             . The lower prices are labelled &quot;Early Bird Review Price&quot;. Optional full-coverage insurance
             costs extra. Klook sets its own price by date and slot.
@@ -551,6 +602,33 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
               Osaka 2-day itinerary
             </Link>
             .
+          </p>
+        </section>
+
+        {/* Worth it */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Worth it?</span>
+          <h2 className={styles.sectionTitle}>Is Osaka Go-Karting Worth It?</h2>
+          <p className={styles.bodyText}>
+            <strong>Yes, if you already have the documents: ¥7,000 buys about an hour on Amerikamura, Shinsaibashi,
+            Dotonbori and Namba streets, in costume, with a guide in front.</strong> It is not worth booking if you
+            do not: without the original licence, IDP and passport you cannot join and get no refund. Two costs to
+            plan for: the standard insurance carries a <strong>¥50,000 deductible</strong> per kart if it is
+            damaged (a full-coverage plan costs extra), and the evening slots cost ¥7,800–¥9,000. Only drivers
+            can ride, so anyone without a licence watches from the pavement.
+          </p>
+        </section>
+
+        {/* What to wear */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>What to wear</span>
+          <h2 className={styles.sectionTitle}>What Should You Wear for Go-Karting in Osaka?</h2>
+          <p className={styles.bodyText}>
+            <strong>Closed, flat shoes and clothes you can drive in; no heels, sandals or long skirts</strong>{" "}
+            (Street Kart Osaka&apos;s rule). You choose a costume at the shop (Street Kart says every costume is
+            washed), and your belongings go in a locker, so keep only the licence, IDP and passport to hand. From
+            December to March add warm layers and gloves: the karts are open, and December still has 20:00 and
+            21:00 starts.
           </p>
         </section>
 
@@ -616,9 +694,9 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-12-09 on{" "}
+            Last checked: 2026-12-20 on{" "}
             <a href="https://streetkart.com/en/osaka.html" target="_blank" rel="noopener" style={mutedLink}>streetkart.com/en/osaka.html</a>{" "}
-            and the Klook listings&apos; search-indexed text. Terms change, so read the cancellation section on the
+            and the listings&apos; search-indexed text. Terms change, so read the cancellation section on the
             listing before you pay. Book once your documents are in hand.
           </p>
         </section>

@@ -591,7 +591,9 @@ export default function Osaka2DayItineraryPage({ updated }: { updated: PageUpdat
             Shinsaibashi, Kuromon, with the castle a few minutes east — or around{" "}
             <strong>Umeda and the bay</strong>, and the <strong>Midosuji Line</strong> joins the two ends in
             about 20 minutes with no change. Give each half a day and you spend almost no time travelling.
-            Mix them and you will cross the city four times.
+            Mix them and you will cross the city four times. The one paid extra that stays inside Minami is
+            an <Link href="/guides/attractions/osaka-go-kart">Osaka go kart</Link> tour from Minami-Horie,
+            about an hour through Amerikamura, Shinsaibashi, Dotonbori and Namba.
           </p>
           <p className={styles.bodyText}>
             This guide is about that order and the bookings inside it, which is what separates it from the

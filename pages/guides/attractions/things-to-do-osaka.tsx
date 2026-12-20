@@ -299,7 +299,10 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
             compares Namba, Shinsaibashi and Umeda by the train to Kansai Airport and Shin-Osaka. On a day of free
             sights such as Dotonbori, Shinsekai and Kuromon Market, the{" "}
             <Link href="/guides/transport/osaka-metro-pass" style={linkStyle}>Osaka subway pass</Link>{" "}
-            at ¥820 (¥620 at weekends) pays off from the fourth ¥240 ride.
+            at ¥820 (¥620 at weekends) pays off from the fourth ¥240 ride. A Namba or Shinsaibashi base also
+            puts you within walking distance of the main{" "}
+            <Link href="/guides/attractions/osaka-go-kart" style={linkStyle}>Osaka go kart</Link> shop in
+            Minami-Horie, 4 minutes from Yotsubashi Station.
           </p>
           <p className={styles.bodyText}>
             Osaka is the best base in Kansai for days out.{" "}

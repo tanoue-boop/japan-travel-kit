@@ -408,7 +408,9 @@ export default function Osaka1DayItineraryPage({ updated }: { updated: PageUpdat
             its no-reservation entry and the paid garden and boat beside it are in{" "}
             <Link href="/guides/attractions/osaka-castle-tickets">Osaka Castle tickets</Link>. Our{" "}
             <Link href="/guides/attractions/osaka-food-tour">Osaka food tour</Link> guide compares the guided walks for
-            the lunch and dinner slots.
+            the lunch and dinner slots. Drivers with a 1949 Geneva International Driving Permit can swap the boat for an{" "}
+            <Link href="/guides/attractions/osaka-go-kart">Osaka go kart</Link> tour: about an hour through Amerikamura,
+            Shinsaibashi, Dotonbori and Namba from ¥7,000, with starts until 21:00 in December.
           </p>
           <SimpleTable head={stopHead} rows={stopRows(southRoute)} />
           <p className={styles.bodyText} style={note}>

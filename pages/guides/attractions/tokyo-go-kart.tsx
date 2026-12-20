@@ -501,7 +501,9 @@ export default function TokyoGoKartPage({ updated }: { updated: PageUpdated }) {
             Yes: street karting in Japan is on public roads, so you need a licence Japan recognises for driving,
             and there is no passenger seat for anyone without one. The single most important rule: an International Driving Permit under the 1949 Geneva Convention
             must be obtained in your <strong>home country before you travel</strong> — it cannot be issued in
-            Japan. Use the table below to find your situation.
+            Japan. Use the table below to find your situation. The same documents work for an{" "}
+            <Link href="/guides/attractions/osaka-go-kart" style={{ color: "var(--red)", fontWeight: 600 }}>Osaka go kart</Link>{" "}
+            tour through Dotonbori and Namba.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

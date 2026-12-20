@@ -633,7 +633,10 @@ export default function DotonboriRiverCruisePage({ updated }: { updated: PageUpd
             a crush — you are shoulder to shoulder on Ebisubashi trying to photograph a sign
             you cannot stand back from. From the water you are below the crowd with a clear
             run at the frontages, and the bridges pass close enough overhead to explain why
-            the boats have no roof.
+            the boats have no roof. The street-level alternative is an{" "}
+            <Link href="/guides/attractions/osaka-go-kart">Osaka go kart</Link> tour, which drives
+            under the same Dotonbori signs for about an hour from ¥7,000 but needs a 1949 Geneva
+            International Driving Permit.
           </p>
           <p className={styles.bodyText}>
             There is no timed-entry system to fight over, no release date, and no sell-out
