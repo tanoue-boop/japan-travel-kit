@@ -242,6 +242,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/sapporo-furano-area-pass",
           "/zh-tw/guides/transport/sapporo-to-furano",
           "/zh-tw/guides/transport/tokyo-to-hakuba",
+          "/zh-tw/guides/transport/shirakawa-go-bus",
           "/zh-tw/guides/transport/ic-cards-japan",
           "/zh-tw/guides/esim/best-esim-japan",
           "/zh-tw/guides/esim/japan-airport-sim-cards",
@@ -421,6 +422,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR 札幌-富良野區域鐵路周遊券入境前購買連續 4 天成人 ¥11,000、兒童 ¥5,500（車站購買 ¥12,000），全年販售。可搭新千歲機場、札幌、小樽、旭川、美瑛、富良野之間的 JR 北海道列車，不含 TOMAMU。經由旭川的札幌–富良野來回一般票價 ¥13,520，冬天也比較划算。",
       "/zh-tw/guides/transport/sapporo-to-furano":
         "札幌到富良野 交通 2026-27：JR 經瀧川約 2 小時（約 ¥4,760）、經旭川約 2 小時 45 分（¥6,760）；中央巴士高速富良野號 3 小時 ¥2,700，冬天每天 6 班，不必預約。冬天薰衣草特急停駛，另比較新千歲機場出發的 Resort Liner（¥6,000）、滑雪巴士與一日遊。",
+      "/zh-tw/guides/transport/shirakawa-go-bus":
+        "白川鄉巴士 預約 2026：金澤出發 ¥2,900、75～85 分鐘、每天 11 班，全部預約制；高山出發 ¥2,900、約 50 分鐘，部分班次免預約。JR Pass 不能搭；點燈活動日（2027 年 1 月 11、17、24、31 日）末班車早於點燈結束，回程請搭點燈巴士。",
       "/zh-tw/guides/transport/tokyo-to-hakuba":
         "東京到白馬 交通 2026-27：北陸新幹線到長野站＋Alpico 巴士 ¥11,750，最快 2 小時 50 分（巴士冬季採預約制）；新宿直達巴士 5 小時 13 分 ¥6,400 起，夜間巴士不能託運滑雪板；羽田、成田出發的 Nagano Snow Shuttle ¥12,900～¥13,400（未稅）。",
       "/zh-tw/guides/transport/hokkaido-rail-pass":
@@ -602,6 +605,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/sapporo-furano-area-pass",
           "/zh-cn/guides/transport/sapporo-to-furano",
           "/zh-cn/guides/transport/tokyo-to-hakuba",
+          "/zh-cn/guides/transport/shirakawa-go-bus",
           "/zh-cn/guides/transport/ic-cards-japan",
           "/zh-cn/guides/esim/best-esim-japan",
           "/zh-cn/guides/esim/japan-airport-sim-cards",
@@ -781,6 +785,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR 札幌-富良野区域铁路周游券入境前购买连续 4 天成人 ¥11,000、儿童 ¥5,500（车站购买 ¥12,000），全年发售。可乘新千岁机场、札幌、小樽、旭川、美瑛、富良野之间的 JR 北海道列车，不含 TOMAMU。经由旭川的札幌–富良野往返普通票价 ¥13,520，冬季也更划算。",
       "/zh-cn/guides/transport/sapporo-to-furano":
         "札幌到富良野 交通 攻略 2026-27：JR 经泷川约 2 小时（约 ¥4,760）、经旭川约 2 小时 45 分（¥6,760）；中央巴士高速富良野号 3 小时 ¥2,700，冬季每天 6 班，不用预约。冬季薰衣草特急停运，另比较新千岁机场出发的 Resort Liner（¥6,000）、滑雪巴士和一日游。",
+      "/zh-cn/guides/transport/shirakawa-go-bus":
+        "白川乡巴士 预约攻略 2026：金泽出发 ¥2,900、75～85 分钟、每天 11 班，全部预约制；高山出发 ¥2,900、约 50 分钟，部分班次无需预约。不能用 JR Pass；点灯活动日（2027 年 1 月 11、17、24、31 日）末班车早于亮灯结束，回程要乘夜间亮灯巴士。",
       "/zh-cn/guides/transport/tokyo-to-hakuba":
         "东京到白马 交通攻略 2026-27：北陆新干线到长野站＋Alpico 巴士 ¥11,750，最快 2 小时 50 分（巴士冬季实行预约制）；新宿直达巴士 5 小时 13 分 ¥6,400 起，夜间巴士不能托运滑雪板；羽田、成田出发的 Nagano Snow Shuttle ¥12,900～¥13,400（不含税）。",
       "/zh-cn/guides/transport/hokkaido-rail-pass":
@@ -971,6 +977,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/sapporo-furano-area-pass",
           "/ko/guides/transport/sapporo-to-furano",
           "/ko/guides/transport/tokyo-to-hakuba",
+          "/ko/guides/transport/shirakawa-go-bus",
           "/ko/guides/transport/ic-cards-japan",
         ],
       },
@@ -1050,6 +1057,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR 삿포로-후라노 지역 패스는 사전 구매 시 연속 4일 성인 ¥11,000, 어린이 ¥5,500(역 구매 ¥12,000)이며 연중 판매됩니다. 신치토세 공항, 삿포로, 오타루, 아사히카와, 비에이, 후라노 사이의 JR 홋카이도 열차에 적용되고 도마무는 제외됩니다. 아사히카와 경유 삿포로–후라노 왕복이 정규 요금 ¥13,520이라 겨울에도 패스가 더 저렴합니다.",
       "/ko/guides/transport/sapporo-to-furano":
         "삿포로 후라노 가는법: JR은 다키카와 경유 약 2시간(약 ¥4,760), 아사히카와 경유 약 2시간 45분(¥6,760)이고, 주오버스 고속 후라노호는 3시간 ¥2,700(겨울 하루 6편, 예약 불필요)입니다. 겨울에는 라벤더 익스프레스가 운행하지 않으며, 신치토세 공항 출발 리조트 라이너(¥6,000)와 겨울 스키 버스, 당일 투어도 비교했습니다.",
+      "/ko/guides/transport/shirakawa-go-bus":
+        "시라카와고 버스 예약: 가나자와에서 ¥2,900, 75~85분, 하루 11편, 전 편 예약제이고, 다카야마에서 ¥2,900, 약 50분이며 일부 편은 예약 없이 탈 수 있습니다. JR 패스는 사용할 수 없고, 야간 조명 행사일(2027년 1월 11, 17, 24, 31일)에는 막차가 야간 조명이 끝나기 전에 출발하므로 야간 조명 버스를 이용하세요.",
       "/ko/guides/transport/tokyo-to-hakuba":
         "도쿄에서 하쿠바 가는 법: 호쿠리쿠 신칸센으로 나가노역까지 간 뒤 알피코 버스로 ¥11,750, 최단 2시간 50분(겨울 버스는 예약제)입니다. 바스타 신주쿠 직행버스는 5시간 13분 ¥6,400부터이며 야간버스에는 스키를 실을 수 없고, 하네다·나리타 출발 나가노 스노 셔틀은 ¥12,900~¥13,400(세금 별도)입니다.",
       "/ko/guides/transport/hokkaido-rail-pass":
@@ -1318,6 +1327,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/sapporo-furano-area-pass",
           "/th/guides/transport/sapporo-to-furano",
           "/th/guides/transport/tokyo-to-hakuba",
+          "/th/guides/transport/shirakawa-go-bus",
           "/th/guides/transport/ic-cards-japan",
         ],
       },
@@ -1397,6 +1407,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Sapporo-Furano Area Pass ซื้อล่วงหน้า 4 วันติดต่อกัน ผู้ใหญ่ ¥11,000 เด็ก ¥5,500 (ซื้อที่สถานี ¥12,000) ขายตลอดปี ใช้กับรถไฟ JR Hokkaido ระหว่างสนามบินนิวชิโตเสะ ซัปโปโร โอตารุ อาซาฮิกาวะ บิเอ และฟูราโนะได้ แต่ใช้กับโทมามุไม่ได้ ไปกลับซัปโปโร–ฟูราโนะผ่านอาซาฮิกาวะค่าโดยสารปกติ ¥13,520 หน้าหนาวก็ยังคุ้ม",
       "/th/guides/transport/sapporo-to-furano":
         "ซัปโปโร ไป ฟุราโนะ: รถไฟ JR ผ่านทากิกาวะประมาณ 2 ชั่วโมง (ประมาณ ¥4,760) ผ่านอาซาฮิกาวะประมาณ 2 ชั่วโมง 45 นาที (¥6,760) รถบัส Chuo Bus Kosoku Furano 3 ชั่วโมง ¥2,700 (หน้าหนาววันละ 6 เที่ยว ไม่ต้องจอง) หน้าหนาว Lavender Express งดเดินรถ พร้อมเปรียบเทียบ Resort Liner จากสนามบินนิวชิโตเสะ (¥6,000) รถบัสสกี และทัวร์ไปเช้าเย็นกลับ",
+      "/th/guides/transport/shirakawa-go-bus":
+        "รถบัสไปชิราคาวาโกะ: จากคานาซาวะ ¥2,900 75–85 นาที วันละ 11 เที่ยว ต้องจองทุกเที่ยว จากทาคายามะ ¥2,900 ประมาณ 50 นาที บางเที่ยวไม่ต้องจอง ใช้ JR Pass ไม่ได้ ในคืนชมไฟประดับ (11, 17, 24, 31 ม.ค. 2027) เที่ยวสุดท้ายออกก่อนไฟประดับปิด ขากลับต้องใช้รถบัสชมไฟประดับ",
       "/th/guides/transport/tokyo-to-hakuba":
         "โตเกียว ไป ฮาคุบะ: ชินคันเซ็นสายโฮคุริกุไปสถานีนากาโนะ + รถบัส Alpico ¥11,750 เร็วสุด 2 ชม. 50 นาที (หน้าหนาวรถบัสต้องจอง) รถบัสตรงจาก Busta Shinjuku 5 ชม. 13 นาที เริ่มต้น ¥6,400 รถบัสกลางคืนฝากสกีไม่ได้ และ Nagano Snow Shuttle จากฮาเนดะ / นาริตะ ¥12,900–¥13,400 ไม่รวมภาษี",
       "/th/guides/transport/hokkaido-rail-pass":

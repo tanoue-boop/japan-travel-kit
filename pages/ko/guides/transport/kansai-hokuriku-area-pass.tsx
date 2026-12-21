@@ -300,7 +300,7 @@ export default function KoKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               패스만으로는 갈 수 없습니다. 패스로 가나자와나 도야마까지는 갈 수 있지만, 시라카와고행 버스는 JR이 아니라 노히 버스와 호쿠테쓰가 운행하므로 가나자와에서 편도 ¥2,900을 따로 내야 합니다. 시간표는{" "}
-              <Link href="/guides/transport/shirakawa-go-bus" hrefLang="en" style={linkStyle}>시라카와고 버스 가이드(영어)</Link>에 있습니다.
+              <Link href="/ko/guides/transport/shirakawa-go-bus" style={linkStyle}>시라카와고 버스 가이드</Link>에 있습니다.
             </p>
           ),
           table: {

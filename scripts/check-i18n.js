@@ -663,6 +663,15 @@ const SEARCH_TERMS = {
     ko: "도마무 아이스 빌리지",
     th: "หมู่บ้านน้ำแข็ง โทมามุ",
   },
+  // Added 2026-12-22 (jtk-20261222-TR02): Shirakawa-go bus as each market searches it — 시라카와고 버스 예약
+  // (Korea), 白川鄉巴士 預約 (Taiwan / Hong Kong), 白川乡巴士 预约 (Singapore / Malaysia) and รถบัสไปชิราคาวาโกะ
+  // (Thailand).
+  "/guides/transport/shirakawa-go-bus": {
+    "zh-tw": "白川鄉巴士 預約",
+    "zh-cn": "白川乡巴士 预约",
+    ko: "시라카와고 버스 예약",
+    th: "รถบัสไปชิราคาวาโกะ",
+  },
   // Added 2026-12-22 (jtk-20261222-TR01): Tokyo to Hakuba as each market searches it — 도쿄에서 하쿠바 가는 법
   // (Naver / Google Korea), 東京到白馬 交通 (Taiwan / Hong Kong), 东京到白马 交通攻略 (Singapore / Malaysia) and
   // โตเกียว ไป ฮาคุบะ (Thailand).

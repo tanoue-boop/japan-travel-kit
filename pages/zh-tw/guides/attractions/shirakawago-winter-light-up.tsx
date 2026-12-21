@@ -551,6 +551,12 @@ export default function ZhTwShirakawagoWinterLightUpPage({ updated }: { updated:
           </p>
         </section>
 
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            非點燈活動日從高山出發的<Link href="/zh-tw/guides/transport/shirakawa-go-bus" style={linkStyle}>白川鄉巴士</Link>自 2026 年 12 月 1 日起單程 ¥2,900，往金澤也是 ¥2,900。
+          </p>
+        </section>
+
         <EsimCtaBottom />
 
         <FaqList items={faqItems} heading="常見問題" />

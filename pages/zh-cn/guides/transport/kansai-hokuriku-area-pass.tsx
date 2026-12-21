@@ -301,7 +301,7 @@ export default function ZhCnKansaiHokurikuAreaPassPage({ updated }: { updated: P
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               仅凭周游券无法抵达白川乡。周游券可以到金泽或富山，但前往白川乡的巴士由浓飞巴士和北铁运营，不是 JR，所以从金泽出发每趟要另付 ¥2,900；时刻表请看{" "}
-              <Link href="/guides/transport/shirakawa-go-bus" hrefLang="en" style={linkStyle}>白川乡巴士攻略（英文）</Link>。
+              <Link href="/zh-cn/guides/transport/shirakawa-go-bus" style={linkStyle}>白川乡巴士攻略</Link>。
             </p>
           ),
           table: {

@@ -549,6 +549,12 @@ export default function ThShirakawagoWinterLightUpPage({ updated }: { updated: P
           </p>
         </section>
 
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            ในวันปกติ <Link href="/th/guides/transport/shirakawa-go-bus" style={linkStyle}>รถบัสไปชิราคาวาโกะ</Link> จากทาคายามะราคา ¥2,900 เที่ยวเดียว ตั้งแต่ 1 ธันวาคม 2026 และไปคานาซาวะก็ราคา ¥2,900 เช่นกัน
+          </p>
+        </section>
+
         <EsimCtaBottom />
 
         <FaqList items={faqItems} heading="คำถามที่พบบ่อย" />

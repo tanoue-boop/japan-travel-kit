@@ -172,6 +172,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/transport/sapporo-furano-area-pass",
       "/zh-tw/guides/transport/sapporo-to-furano",
       "/zh-tw/guides/transport/tokyo-to-hakuba",
+      "/zh-tw/guides/transport/shirakawa-go-bus",
       "/zh-tw/guides/transport/ic-cards-japan",
       "/zh-tw/guides/esim/best-esim-japan",
       "/zh-tw/guides/esim/japan-airport-sim-cards",
@@ -334,6 +335,8 @@ const BLURBS: Record<string, string> = {
     "JR 札幌-富良野區域鐵路周遊券入境前購買連續 4 天成人 ¥11,000、兒童 ¥5,500（車站購買 ¥12,000），全年販售。可搭新千歲機場、札幌、小樽、旭川、美瑛、富良野之間的 JR 北海道列車，不含 TOMAMU。經由旭川的札幌–富良野來回一般票價 ¥13,520，冬天也比較划算。",
   "/zh-tw/guides/transport/sapporo-to-furano":
     "札幌到富良野 交通 2026-27：JR 經瀧川約 2 小時（約 ¥4,760）、經旭川約 2 小時 45 分（¥6,760）；中央巴士高速富良野號 3 小時 ¥2,700，冬天每天 6 班，不必預約。冬天薰衣草特急停駛，另比較新千歲機場出發的 Resort Liner（¥6,000）、滑雪巴士與一日遊。",
+  "/zh-tw/guides/transport/shirakawa-go-bus":
+    "白川鄉巴士 預約 2026：金澤出發 ¥2,900、75～85 分鐘、每天 11 班，全部預約制；高山出發 ¥2,900、約 50 分鐘，部分班次免預約。JR Pass 不能搭；點燈活動日（2027 年 1 月 11、17、24、31 日）末班車早於點燈結束，回程請搭點燈巴士。",
   "/zh-tw/guides/transport/tokyo-to-hakuba":
     "東京到白馬 交通 2026-27：北陸新幹線到長野站＋Alpico 巴士 ¥11,750，最快 2 小時 50 分（巴士冬季採預約制）；新宿直達巴士 5 小時 13 分 ¥6,400 起，夜間巴士不能託運滑雪板；羽田、成田出發的 Nagano Snow Shuttle ¥12,900～¥13,400（未稅）。",
   "/zh-tw/guides/transport/hokkaido-rail-pass":

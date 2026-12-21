@@ -302,7 +302,7 @@ export default function ThKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               ใช้พาสอย่างเดียวไม่ได้ พาสใช้เดินทางได้ถึงคานาซาวะหรือโทยามะ แต่รถบัสไปชิราคาวาโกะเป็นของ Nohi Bus และ Hokutetsu ไม่ใช่ JR จึงต้องจ่ายค่ารถบัสจากคานาซาวะเที่ยวละ ¥2,900 แยกต่างหาก ดูเวลารถได้ใน{" "}
-              <Link href="/guides/transport/shirakawa-go-bus" hrefLang="en" style={linkStyle}>คู่มือรถบัสไปชิราคาวาโกะ (ภาษาอังกฤษ)</Link>
+              <Link href="/th/guides/transport/shirakawa-go-bus" style={linkStyle}>คู่มือรถบัสไปชิราคาวาโกะ</Link>
             </p>
           ),
           table: {

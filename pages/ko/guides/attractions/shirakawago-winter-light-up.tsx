@@ -590,6 +590,12 @@ export default function KoShirakawagoWinterLightUpPage({ updated }: { updated: P
           </p>
         </section>
 
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            평소에는 다카야마에서 출발하는 <Link href="/ko/guides/transport/shirakawa-go-bus" style={linkStyle}>시라카와고 버스</Link>가 2026년 12월 1일부터 편도 ¥2,900이며, 가나자와행도 ¥2,900입니다.
+          </p>
+        </section>
+
         <EsimCtaBottom />
 
         <FaqList items={faqItems} heading="자주 묻는 질문" />

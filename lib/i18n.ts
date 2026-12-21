@@ -1737,6 +1737,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "หมู่บ้านน้ำแข็ง โทมามุ (Ice Village) 2026-27: วันเปิด เวลา และวิธีเดินทาง",
     thLabel: "หมู่บ้านน้ำแข็ง โทมามุ",
   },
+  // Added 2026-12-22 (task jtk-20261222-TR02): Shirakawa-go bus (Klook ad id 1608494 second of all ads by
+  // clicks on 20 Dec; light-up evenings 11–31 Jan 2027), linked with the shirakawago-winter-light-up and
+  // kansai-hokuriku-area-pass editions. Titles lead with the task's search terms: 시라카와고 버스 예약 (Korea),
+  // 白川鄉巴士 預約 + 合掌村巴士 (Taiwan / Hong Kong), 白川乡巴士 预约 (Singapore / Malaysia) and
+  // รถบัสไปชิราคาวาโกะ (Thailand).
+  {
+    en: "/guides/transport/shirakawa-go-bus",
+    zhTw: "/zh-tw/guides/transport/shirakawa-go-bus",
+    zhTitle: "白川鄉巴士 預約 2026：金澤、高山合掌村巴士時刻表與票價",
+    zhLabel: "白川鄉巴士",
+    zhCn: "/zh-cn/guides/transport/shirakawa-go-bus",
+    zhCnTitle: "白川乡巴士 预约 2026：金泽、高山出发时刻表与票价攻略",
+    zhCnLabel: "白川乡巴士",
+    ko: "/ko/guides/transport/shirakawa-go-bus",
+    koTitle: "시라카와고 버스 예약 2026: 가나자와·다카야마 시간표와 요금",
+    koLabel: "시라카와고 버스",
+    th: "/th/guides/transport/shirakawa-go-bus",
+    thTitle: "รถบัสไปชิราคาวาโกะ 2026: ตารางเวลาและราคาจากคานาซาว่า ทาคายาม่า",
+    thLabel: "รถบัสไปชิราคาวาโกะ",
+  },
   // Added 2026-12-22 (task jtk-20261222-TR01): Tokyo to Hakuba (Klook ad id 1608585 among the top sellers: shinkansen
   // Tokyo–Nagano + Nagano–Hakuba shuttle), linked from the Hakuba lift-ticket and jr-east-pass editions. Titles lead
   // with the task's search terms: 도쿄에서 하쿠바 가는 법 (Naver / Google Korea), 東京到白馬 交通 (Taiwan / Hong Kong),
