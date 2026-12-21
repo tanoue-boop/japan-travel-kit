@@ -1661,8 +1661,8 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
               Japan Wireless eSIM 5G Unlimited runs on KDDI 5G with no daily data cutoff —{" "}
               {jwEsimLabel(jwEsim5g(7))} for 7 days, {jwEsimLabel(jwEsim5g(14))} for 14 — from a Tokyo company with
               multilingual support from Japan 7 days a week and a free pocket WiFi sent to your hotel if the eSIM cannot
-              connect (japan-wireless.com, read {JW_ESIM_CHECKED}). Full terms in our{" "}
-              <Link href="/guides/esim/japan-wireless-esim-review" className={tools.inlineLink}>Japan Wireless eSIM review</Link>.{" "}
+              connect (japan-wireless.com, read {JW_ESIM_CHECKED}). Every length and the JTK10 price are in{" "}
+              <Link href="/guides/esim/japan-wireless-esim-review" className={tools.inlineLink}>Japan Wireless eSIM plans</Link>.{" "}
               <a
                 href={JW_ESIM_PLANS_URL}
                 target="_blank"
@@ -2241,7 +2241,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Japan Wireless eSIM Review 2026: Unlimited 5G Prices</p>
+                <p className={styles.relatedTitle}>Japan Wireless eSIM Plans &amp; Review 2026: 10% Off JTK10</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

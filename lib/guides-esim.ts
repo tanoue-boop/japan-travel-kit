@@ -162,7 +162,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/japan-wireless-esim-review",
     badge: "Review",
-    title: "Japan Wireless eSIM Review 2026: Unlimited 5G Prices",
+    title: "Japan Wireless eSIM Plans & Review 2026: 10% Off JTK10",
     desc: "Japan Wireless eSIM: 5G Unlimited on KDDI with no daily cap from US$13.30 for 2 days (US$28.28 for 7), 4G Unlimited at 3 GB a day, hotspot rules, the free pocket WiFi backup, and Sakura Mobile, Airalo and Klook eSIM beside it.",
     group: "reviews",
     city: "other",

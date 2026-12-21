@@ -532,7 +532,9 @@ export default function JapanEsim7DaysPage({ updated }: { updated: PageUpdated }
           </p>
           <p className={styles.bodyText}>
             <strong>No daily cap on the phone itself:</strong> Japan Wireless&apos;s 5G Unlimited on KDDI is the one
-            plan here without a daily full-speed allowance.{" "}
+            plan here without a daily full-speed allowance; its 7-day price with the JTK10 code and the 1 GB a day
+            hotspot limit are in{" "}
+            <Link href="/guides/esim/japan-wireless-esim-review" style={{ color: "var(--accent)" }}>Japan Wireless eSIM plans</Link>.{" "}
             <a href={JW_ESIM_PLANS_URL} target="_blank" rel={JW_REL} style={{ color: "var(--accent)", fontWeight: 600 }} data-placement="r01-7day-unlimited-jw">
               See Japan Wireless eSIM unlimited plans →
             </a>

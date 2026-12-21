@@ -1,5 +1,6 @@
 import { PARTNERS } from "../../../lib/partners";
 import JwCouponNote from "../../../components/JwCouponNote";
+import EsimPriceCtas from "../../../components/EsimPriceCtas";
 import Link from "next/link";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import tools from "../../../styles/Tools.module.css";
@@ -8,6 +9,7 @@ import KlookLink from "../../../components/KlookLink";
 import { klookEsim } from "../../../lib/klook-links";
 import { formatUsd, getProvider, pricesCheckedLabel, type EsimProviderId } from "../../../lib/esim-prices";
 import { airaloTrackedUrl, pageTag } from "../../../lib/esim-placement";
+import { SIMBYE_DISCOUNT_CODE, SIMBYE_DISCOUNT_PERCENT, simbyeTrackedUrl } from "../../../lib/simbye";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import {
   JW_ESIM_4G_UNLIMITED,
@@ -28,17 +30,29 @@ import {
  * eSIM from 14 Dec 2026, task jtk-20261215-A02; via=masaru, the same programme as its pocket WiFi) is the main button; Sakura Mobile, Airalo and
  * Klook eSIM stay below it as the comparison.
  *
+ * jtk-20261221-R04: retitled for "japan wireless esim plans" (1st title change). Plans table gets a
+ * "With JTK10" column (listed US$ × 0.9, rounded to the cent; the coupon covers every eSIM plan per
+ * the 14 Dec partner notice, A02), an at-a-glance verdict table and three pros / three cons, a
+ * coupon H2, and the comparison table gains a 30-day column and Simbye. Re-read on
+ * www.japan-wireless.com/esim/choosePlan?via=masaru on 21 Dec 2026 (.r04b/plans.mjs): every 5G and
+ * 4G Unlimited US$ price unchanged from 10 Dec (7 days US$28.28, 30 days US$66.55); the JPY figures
+ * move with the day's rate (7 days ¥4,895, 30 days ¥11,519 on 21 Dec); hotspot 1 GB a day, Fair
+ * Usage clause, data only, no eKYC, 30-day refund if the QR code is unscanned — and the checkout
+ * notes: payment in JPY, "For 5G plans, orders CANNOT be cancelled under any circumstances",
+ * refund insurance "not available for the KDDI 5G eSIM".
+ *
  * Facts: www.japan-wireless.com/esim and /esim/choosePlan read 10 Dec 2026 — the plan list in the
- * page's own data and the plan terms it shows (see lib/japan-wireless.ts). Sakura Mobile and Airalo
- * 7-day unlimited prices come from the daily price feed (data/esim-prices.json); their speed and
+ * page's own data and the plan terms it shows (see lib/japan-wireless.ts). Sakura Mobile, Airalo and
+ * Simbye unlimited prices come from the daily price feed (data/esim-prices.json); their speed and
  * hotspot terms are the ones japan-esim-unlimited prints (re-read 5 Dec 2026). Klook eSIM prices
  * are not shown (site rule: they change by date and Klook answers automated reads with HTTP 403).
  * Klook ad ID: none assigned to this page (no spare IDs on 10 Dec 2026), so KlookLink's default.
  */
 const ROUTE = "/guides/esim/japan-wireless-esim-review";
-const TITLE = "Japan Wireless eSIM Review 2026: Unlimited 5G Prices";
+const TITLE = "Japan Wireless eSIM Plans & Review 2026: 10% Off JTK10";
 const DESCRIPTION =
-  "Japan Wireless eSIM review: 5G Unlimited on KDDI with no daily cap, US$28.28 for 7 days; 4G at 3 GB a day, hotspot limits, setup, refunds and alternatives.";
+  "Japan Wireless eSIM plans: 5G Unlimited US$28.28 for 7 days, US$25.45 with code JTK10 (10% off), no daily cap, 1 GB a day hotspot; 4G plans and rivals.";
+const RECHECKED = "2026-12-21";
 
 const usd = (n: number) => `US$${n.toFixed(2)}`;
 const yen = (n: number) => `¥${n.toLocaleString("en-US")}`;
@@ -50,50 +64,54 @@ const U30 = jwEsim5g(30)!;
 const G1 = JW_ESIM_4G_UNLIMITED[0];
 const PRICE_DAYS = [2, 3, 5, 7, 10, 14, 15, 20, 30];
 
-/** The 7-day unlimited plan of a provider in the daily price feed, as "$xx.xx", or "—". */
-const feed7 = (id: EsimProviderId) => {
-  const p = getProvider(id).plans.find((x) => x.unlimited && x.days === 7);
+const JW_COUPON = PARTNERS.japanwireless.coupon.trim();
+const PCT = PARTNERS.japanwireless.couponPercent;
+/** Listed US$ price after the reader coupon, rounded to the cent. */
+const withCoupon = (n: number) => Math.round(n * (100 - PCT)) / 100;
+const usdC = (n: number) => usd(withCoupon(n));
+
+/** A provider's unlimited plan of `days` in the daily price feed, or undefined. */
+const feedPlan = (id: EsimProviderId, days: number) => getProvider(id).plans.find((x) => x.unlimited && x.days === days);
+const feed = (id: EsimProviderId, days: number) => {
+  const p = feedPlan(id, days);
   return p ? formatUsd(p.priceUsd) : "—";
+};
+/** Simbye's price with its discount code, as "US$19.99 (US$16.99 with ROEBHIOM)". */
+const simbyeFeed = (days: number) => {
+  const p = feedPlan("simbye", days);
+  if (!p) return "—";
+  return p.discountedUsd ? `${formatUsd(p.priceUsd)} (${formatUsd(p.discountedUsd)} with ${SIMBYE_DISCOUNT_CODE})` : formatUsd(p.priceUsd);
 };
 const FEED_CHECKED = pricesCheckedLabel();
 const SAKURA_URL = getProvider("sakura").affiliateUrl;
 const AIRALO_URL = airaloTrackedUrl("jw-esim-review-compare", pageTag(ROUTE));
-
-const JW_COUPON = PARTNERS.japanwireless.coupon.trim();
+const SIMBYE_URL = simbyeTrackedUrl("jw-esim-review-compare", pageTag(ROUTE));
 
 const faq: FaqItem[] = [
   {
+    q: "What are the Japan Wireless eSIM plans and prices?",
+    a: `5G Unlimited (KDDI, no daily cap): ${usd(U2.usd)} for 2 days, ${usd(U7.usd)} for 7 days, ${usd(U14.usd)} for 14 days and ${usd(U30.usd)} for 30 days — ${usdC(U7.usd)} and ${usdC(U30.usd)} for 7 and 30 days with code ${JW_COUPON || "JTK10"} (${PCT}% off). 4G Unlimited (NTT Docomo, 3 GB a day at high speed) starts at ${usd(G1.usd)} for a day, and 5G fixed data at ${usd(JW_ESIM_5G_FIXED[0].usd)} for ${JW_ESIM_5G_FIXED[0].gb} GB over ${JW_ESIM_5G_FIXED[0].days} days. Prices as listed on its plan page, re-read ${RECHECKED}.`,
+  },
+  {
     q: "Is Japan Wireless eSIM really unlimited?",
-    a: `Its 5G Unlimited plans (KDDI) have no daily data cutoff: Japan Wireless calls them throttle-free in normal use and keeps only a fair-usage clause for extremely heavy use. Its cheaper 4G Unlimited plans (NTT Docomo) are different — 3 GB a day at high speed, then 256 kbps until midnight Japan time. Terms read on its plan page on ${JW_ESIM_CHECKED}.`,
-  },
-  {
-    q: "How much is the Japan Wireless eSIM?",
-    a: `5G Unlimited: ${both(U2)} for 2 days, ${both(U7)} for 7 days, ${both(U14)} for 14 days and ${both(U30)} for 30 days. 4G Unlimited starts at ${both(G1)} for a day, and 5G fixed data at ${both(JW_ESIM_5G_FIXED[0])} for ${JW_ESIM_5G_FIXED[0].gb} GB over ${JW_ESIM_5G_FIXED[0].days} days. US-dollar prices as listed on its plan page, yen with the site set to JPY, read ${JW_ESIM_CHECKED}.`,
-  },
-  {
-    q: "Can I use hotspot (tethering) with Japan Wireless eSIM?",
-    a: "Yes. On every 5G Unlimited plan the high-speed hotspot allowance is 1 GB per day of the plan in total — 7 GB on a 7-day plan — after which tethering still works but slower. On 4G Unlimited, the 3 GB a day is shared between the phone and any device on the hotspot.",
-  },
-  {
-    q: "Does the Japan Wireless eSIM come with a phone number?",
-    a: "No. It is data only: calls go through apps such as LINE, WhatsApp or Skype, and SMS is not supported. For a Japanese 070/080/090 number, Sakura Mobile's Voice + Data plan is the one that has it.",
-  },
-  {
-    q: "When does the Japan Wireless eSIM start, and can I get a refund?",
-    a: "The QR code arrives straight after payment, and the plan activates when you arrive in Japan and turn on data roaming, so you can install it at home. Within 30 days of purchase you can ask for a full refund if the QR code has not been scanned, or if your phone turns out to be incompatible or SIM-locked and the eSIM was not activated.",
-  },
-  {
-    q: "Is Japan Wireless legit?",
-    a: "Yes. Japan Wireless is run by Inbound Platform Corp. in Tokyo, which has rented pocket WiFi to travellers since 2012 and says it has served 1.6 million of them. Its eSIM support team is in Japan, by chat, email and a Japanese phone number, 7 days a week, in several languages.",
+    a: `Its 5G Unlimited plans (KDDI) have no daily data cutoff: Japan Wireless calls them throttle-free in normal use and keeps only a fair-usage clause for extremely heavy use. Its cheaper 4G Unlimited plans (NTT Docomo) are different — 3 GB a day at high speed, then 256 kbps until midnight Japan time. Terms read on its plan page on ${RECHECKED}.`,
   },
   ...(JW_COUPON
     ? [
         {
           q: "Is there a Japan Wireless eSIM coupon code?",
-          a: `Yes: enter ${JW_COUPON} at checkout for ${PARTNERS.japanwireless.couponPercent}% off any Japan Wireless eSIM plan. The same code also takes ${PARTNERS.japanwireless.couponPercent}% off its pocket WiFi rental. The final price shows at checkout before you pay.`,
+          a: `Yes: enter ${JW_COUPON} at checkout for ${PCT}% off any Japan Wireless eSIM plan — the 7-day 5G Unlimited goes from ${usd(U7.usd)} to about ${usdC(U7.usd)}. The same code also takes ${PCT}% off its pocket WiFi rental, and the final price shows at checkout before you pay.`,
         },
       ]
     : []),
+  {
+    q: "Can I use hotspot (tethering) with Japan Wireless eSIM?",
+    a: "Yes. On every 5G Unlimited plan the high-speed hotspot allowance is 1 GB per day of the plan in total — 7 GB on a 7-day plan — after which tethering still works but slower. On 4G Unlimited, the 3 GB a day is shared between the phone and any device on the hotspot.",
+  },
+  {
+    q: "When does the Japan Wireless eSIM start, and can I get a refund?",
+    a: "The QR code arrives straight after payment, and the plan activates when you arrive in Japan and turn on data roaming, so you can install it at home. The plan terms offer a full refund within 30 days of purchase if the QR code has not been scanned, or if your phone is incompatible or SIM-locked and the eSIM was not activated; the checkout notes add that 5G orders cannot be cancelled and that refund insurance is not sold for the KDDI 5G eSIM, so check your phone before you pay.",
+  },
 ];
 
 const related = [
@@ -114,16 +132,16 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
       route={ROUTE}
       title={TITLE}
       description={DESCRIPTION}
-      crumb="Japan Wireless eSIM Review"
-      eyebrow={`Prices read ${JW_ESIM_CHECKED}`}
-      subtitle="What the Japan Wireless eSIM costs for 2 to 30 days, how unlimited its 5G and 4G plans really are, what the hotspot allows — and how it compares with Sakura Mobile, Airalo and Klook eSIM."
-      badges={[`5G Unlimited 7 days ${usd(U7.usd)}`, "No daily cap on 5G", "Free pocket WiFi backup"]}
+      crumb="Japan Wireless eSIM Plans & Review"
+      eyebrow={`Prices re-read ${RECHECKED}`}
+      subtitle="Every Japan Wireless eSIM plan for 2 to 30 days with and without the JTK10 code, how unlimited its 5G and 4G plans really are, what the hotspot allows — and how it compares with Simbye, Sakura Mobile, Airalo and Klook eSIM."
+      badges={[`5G Unlimited 7 days ${usd(U7.usd)}`, `${usdC(U7.usd)} with ${JW_COUPON || "JTK10"}`, "No daily cap on 5G"]}
       faq={faq}
       related={related}
       updated={updated}
       disclosure={
         <>
-          Japan Wireless, Sakura Mobile, Airalo and Klook are affiliate partners of this site. We earn a commission if
+          Japan Wireless, Simbye, Sakura Mobile, Airalo and Klook are affiliate partners of this site. We earn a commission if
           you buy through the links on this page, at no extra cost to you. This review is written from each
           company&apos;s published prices and terms, not from a plan of our own.
         </>
@@ -136,12 +154,12 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
         <div className={styles.verdictBody}>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             <strong>
-              Japan Wireless eSIM is the one to buy for unlimited data with no daily cap: its 5G Unlimited plan runs on
-              KDDI (au) 5G, has no daily cutoff, and costs {both(U7)} for 7 days.
+              The Japan Wireless eSIM&apos;s 5G Unlimited plan costs {usd(U7.usd)} for 7 days ({usd(U30.usd)} for 30
+              days), or {usdC(U7.usd)} with the reader code {JW_COUPON || "JTK10"} ({PCT}% off).
             </strong>{" "}
-            It is data only, the hotspot gets 1 GB a day at full speed, and if the eSIM cannot connect after its support
-            team&apos;s checks, Japan Wireless sends a free pocket WiFi to your hotel. Light users pay less elsewhere —
-            its 4G plans and other sellers&apos; fixed plans cost a fraction of this.
+            It runs on KDDI (au) 5G with no daily data cap — only a fair-usage clause for extremely heavy use — and the
+            hotspot gets 1 GB a day at full speed (7 GB on a 7-day plan), slower after that. It is data only, and if the
+            eSIM cannot connect after its support team&apos;s checks, Japan Wireless sends a free pocket WiFi to your hotel.
           </p>
           <div className={styles.pickCtaRow} style={{ flexWrap: "wrap", gap: "0.6rem" }}>
             <a href={JW_ESIM_PLANS_URL} className={styles.verdictBtn} target="_blank" rel={JW_REL}>
@@ -150,38 +168,102 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
           </div>
           <JwCouponNote product="esim" />
           <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.6rem", lineHeight: 1.6 }}>
-            Prices as listed on its plan page ({srcLink("japan-wireless.com/esim/choosePlan")}), read {JW_ESIM_CHECKED};
+            Prices as listed on its plan page ({srcLink("japan-wireless.com/esim/choosePlan")}), re-read {RECHECKED};
             the final price shows at checkout. Overview page:{" "}
             <a href={JW_ESIM_URL} className={tools.inlineLink} target="_blank" rel={JW_REL}>Japan Wireless eSIM</a>.
           </p>
         </div>
       </div>
 
-      <section className={styles.comparisonSection}>
-        <span className={styles.sectionLabel}>Prices</span>
-        <h2 className={styles.sectionTitle}>How Much Is the Japan Wireless eSIM?</h2>
+      <section className={styles.bodySection}>
+        <span className={styles.sectionLabel}>At a glance</span>
+        <h2 className={styles.sectionTitle}>Is the Japan Wireless eSIM Worth It?</h2>
         <p className={styles.bodyText}>
-          5G Unlimited is {both(U7)} for a week and {both(U30)} for 30 days; the price per day falls the longer the plan.
-          Japan Wireless lists its prices in US dollars by default; the yen figure is what the same page shows with the
-          currency set to JPY.
+          Yes, if you use a lot of data on your own phone and want no daily speed drop; no, if the hotspot is the main use
+          or maps and messaging are all you need.
         </p>
         <SilkTable
-          head={["5G Unlimited (KDDI)", "Price (USD)", "Price (JPY)", "Per day", ""]}
-          rows={PRICE_DAYS.map((d) => jwEsim5g(d)!).map((p) => [
-            `${p.days} days`,
-            <strong key="u">{usd(p.usd)}</strong>,
-            yen(p.yen),
-            usd(p.usd / p.days),
-            <a key="l" href={JW_ESIM_PLANS_URL} className={styles.tdLink} target="_blank" rel={JW_REL}>Buy →</a>,
-          ])}
+          head={["Question", "Japan Wireless eSIM"]}
+          rows={[
+            [<strong key="v">Verdict</strong>, <strong key="a">Best for heavy data on one phone with no daily cap; not the cheapest for light use or laptop tethering</strong>],
+            ["Good for", "Streaming, video calls, photo backups and remote work on your phone, trips of 2–30 days"],
+            ["Not for", "Sharing a laptop on the hotspot all day, a Japanese phone number or SMS, light users"],
+            ["Price", `5G Unlimited ${usd(U7.usd)} / 7 days, ${usd(U30.usd)} / 30 days; ${usdC(U7.usd)} / ${usdC(U30.usd)} with ${JW_COUPON || "JTK10"}`],
+            ["Unlimited?", "5G: no daily cap (fair-use clause only). 4G: 3 GB a day, then 256 kbps"],
+            ["Hotspot", "1 GB per plan day at high speed on 5G, slower after"],
+            ["Network", "KDDI (au) 5G; 4G plans on NTT Docomo"],
+          ]}
           note={
             <>
-              Last checked: {JW_ESIM_CHECKED}. Every length from 2 to 20 days is sold, then 25 and 30 days (
-              {JW_ESIM_5G_UNLIMITED.length} plans); per-day figures are the price divided by the days. Source:{" "}
+              Last checked: {RECHECKED}. Source: {srcLink("japan-wireless.com/esim/choosePlan")} (plan specification and
+              checkout notes).
+            </>
+          }
+        />
+        <SilkTable
+          head={["Pros", "Cons"]}
+          rows={[
+            [
+              "No daily data cutoff on 5G Unlimited — most Japan unlimited eSIMs slow down after 1–3 GB a day",
+              "Hotspot is limited to 1 GB per plan day at high speed",
+            ],
+            [
+              "“Plan B”: if it cannot connect after guided checks on a compatible phone, a free pocket WiFi is sent to your hotel",
+              "Data only: no Japanese number, no SMS, calls through apps",
+            ],
+            [
+              "Install at home, activates on arrival with data roaming on; no eKYC; support from Japan 7 days a week",
+              "Refunds are narrow: only before the QR code is scanned (or an incompatible / locked phone); checkout says 5G orders cannot be cancelled, and payment is charged in yen",
+            ],
+          ]}
+          note={<>Last checked: {RECHECKED}, from the plan specification and checkout notes on {srcLink("japan-wireless.com")}.</>}
+        />
+      </section>
+
+      <section className={styles.comparisonSection}>
+        <span className={styles.sectionLabel}>Plans</span>
+        <h2 className={styles.sectionTitle}>What Are the Japan Wireless eSIM Plans and Prices?</h2>
+        <p className={styles.bodyText}>
+          There are four plan types: 5G Unlimited (KDDI, no daily cap), 4G Unlimited (NTT Docomo, 3 GB a day), and 5G and
+          4G fixed-data plans. 5G Unlimited is {usd(U7.usd)} for a week and {usd(U30.usd)} for 30 days —{" "}
+          {usdC(U7.usd)} and {usdC(U30.usd)} with {JW_COUPON || "JTK10"} — and the price per day falls the longer the plan.
+        </p>
+        <SilkTable
+          head={["5G Unlimited (KDDI)", "Price (USD)", `With ${JW_COUPON || "JTK10"} (${PCT}% off)`, "Price (JPY)", "Per day", ""]}
+          rows={[
+            [
+              <strong key="c">7 days — a one-week trip</strong>,
+              <strong key="u">{usd(U7.usd)}</strong>,
+              <strong key="d">{usdC(U7.usd)}</strong>,
+              yen(U7.yen),
+              usd(U7.usd / 7),
+              <a key="l" href={JW_ESIM_PLANS_URL} className={styles.tdLink} target="_blank" rel={JW_REL}>Buy →</a>,
+            ],
+            ...PRICE_DAYS.map((d) => jwEsim5g(d)!).map((p) => [
+              `${p.days} days`,
+              usd(p.usd),
+              usdC(p.usd),
+              yen(p.yen),
+              usd(p.usd / p.days),
+              <a key="l" href={JW_ESIM_PLANS_URL} className={styles.tdLink} target="_blank" rel={JW_REL}>Buy →</a>,
+            ]),
+          ]}
+          note={
+            <>
+              Last checked: {RECHECKED} — every US$ price the same as on {JW_ESIM_CHECKED}. Every length from 2 to 20
+              days is sold, then 25 and 30 days ({JW_ESIM_5G_UNLIMITED.length} plans). The {JW_COUPON || "JTK10"} column is
+              the listed price less {PCT}%, rounded to the cent; checkout is charged in yen, so the exact figure shows there.
+              The yen column is what the page showed with the currency set to JPY on {JW_ESIM_CHECKED}; it moves with the
+              exchange rate (7 days {yen(4895)} on {RECHECKED}). Per day = price ÷ days. Source:{" "}
               {srcLink("Japan Wireless eSIM plans")}.
             </>
           }
         />
+        <div className={styles.pickCtaRow} style={{ marginTop: "1rem", flexWrap: "wrap", gap: "0.6rem" }} data-placement="jw-esim-review-plans">
+          <a href={JW_ESIM_PLANS_URL} target="_blank" rel={JW_REL} className={styles.verdictBtn}>
+            Get Japan Wireless eSIM — {usdC(U7.usd)} / 7 days with {JW_COUPON || "JTK10"} →
+          </a>
+        </div>
         <JwCouponNote product="esim" />
         <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.75rem" }}>
           4G Unlimited and 5G fixed-data plans
@@ -200,10 +282,22 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
           note={
             <>
               4G Unlimited runs on NTT Docomo (IIJmio&apos;s network) and is sold for every length from 1 to 30 days —
-              a selection is shown. 4G fixed plans from 1 GB are on the same page. Read {JW_ESIM_CHECKED}.
+              a selection is shown. 4G fixed plans from 1 GB are on the same page. US$ read {JW_ESIM_CHECKED}; 4G
+              Unlimited US$ prices re-read {RECHECKED}, unchanged.
             </>
           }
         />
+      </section>
+
+      <section className={styles.bodySection}>
+        <span className={styles.sectionLabel}>Coupon</span>
+        <h2 className={styles.sectionTitle}>Is There a Japan Wireless eSIM Coupon Code?</h2>
+        <p className={styles.bodyText}>
+          Yes: type <strong>{JW_COUPON || "JTK10"}</strong> into the coupon box at checkout for {PCT}% off any Japan Wireless
+          eSIM plan, so the 7-day 5G Unlimited drops from {usd(U7.usd)} to about {usdC(U7.usd)}. The discounted total
+          shows before you pay, and the same code takes {PCT}% off its{" "}
+          <Link href="/guides/esim/japan-wireless-review" className={tools.inlineLink}>Japan Wireless pocket WiFi</Link> rental.
+        </p>
       </section>
 
       <section className={styles.bodySection}>
@@ -219,8 +313,8 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
         <p className={styles.bodyText}>
           <strong>On 4G, no:</strong> the 4G Unlimited plans give 3 GB a day at high speed, then 256 kbps until 00:00
           Japan time. They are cheaper for short stays ({both(G1)} for one day) and fine for maps and messaging, but
-          they are the same kind of daily-capped plan as most rivals. Source: {srcLink("plan specifications")}, read{" "}
-          {JW_ESIM_CHECKED}. Every Japan plan&apos;s daily threshold side by side:{" "}
+          they are the same kind of daily-capped plan as most rivals. Source: {srcLink("plan specifications")}, re-read{" "}
+          {RECHECKED}. Every Japan plan&apos;s daily threshold side by side:{" "}
           <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>unlimited data eSIM for Japan</Link>.
         </p>
       </section>
@@ -259,21 +353,37 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
           <strong>Support and the &ldquo;Plan B&rdquo; guarantee:</strong> the support team is in Japan, 7 days a week by
           chat, email and a Japanese phone number, in several languages. If the eSIM still cannot connect after their guided checks (on a
           compatible phone), Japan Wireless ships a free pocket WiFi to your hotel or accommodation for the trip.{" "}
-          <strong>Refund:</strong> within 30 days of purchase, in full, if the QR code has not been scanned — or if the
-          phone is incompatible or SIM-locked and the eSIM was not activated. Source: {srcLink("japan-wireless.com")}, read{" "}
-          {JW_ESIM_CHECKED}.
+          <strong>Refund:</strong> the plan terms give a full refund within 30 days of purchase if the QR code has not been
+          scanned — or if the phone is incompatible or SIM-locked and the eSIM was not activated. The checkout notes are
+          stricter (&ldquo;For 5G plans, orders CANNOT be cancelled&rdquo;, and the refund insurance is not sold for the
+          KDDI 5G eSIM), and payment is charged in Japanese yen. Source: {srcLink("japan-wireless.com")}, re-read{" "}
+          {RECHECKED}.
         </p>
       </section>
 
       <section className={styles.comparisonSection}>
         <span className={styles.sectionLabel}>Compared</span>
-        <h2 className={styles.sectionTitle}>Japan Wireless eSIM vs Sakura Mobile, Airalo and Klook eSIM</h2>
+        <h2 className={styles.sectionTitle}>Japan Wireless eSIM vs Simbye, Sakura Mobile, Airalo and Klook eSIM</h2>
+        <p className={styles.bodyText}>
+          Simbye with its code is the cheapest unlimited plan for both 7 and 30 days, but slows to 1 Mbps after 2 GB a
+          day; Japan Wireless and Sakura Mobile are the two with no daily cap, and Japan Wireless costs less of the two.
+        </p>
         <SilkTable
-          head={["eSIM", "Unlimited, 7 days", "Full speed per day", "Hotspot", "Network", ""]}
+          head={["eSIM", "Unlimited, 7 days", "Unlimited, 30 days", "Full speed per day", "Hotspot", "Network", ""]}
           rows={[
             [
+              <strong key="a">Answer</strong>,
+              <strong key="b">Lowest: Simbye with code</strong>,
+              <strong key="c">Lowest: Simbye with code</strong>,
+              <strong key="d">No cap: Japan Wireless, Sakura</strong>,
+              "Most generous: Sakura, Airalo",
+              "—",
+              "",
+            ],
+            [
               "Japan Wireless 5G Unlimited",
-              <strong key="p">{usd(U7.usd)}</strong>,
+              <strong key="p">{usd(U7.usd)} ({usdC(U7.usd)} with {JW_COUPON || "JTK10"})</strong>,
+              `${usd(U30.usd)} (${usdC(U30.usd)} with ${JW_COUPON || "JTK10"})`,
               "No daily cap (fair use for extreme use)",
               "1 GB a day at high speed",
               "au (KDDI) 5G",
@@ -283,8 +393,18 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
               </span>,
             ],
             [
+              "Simbye Unlimited",
+              simbyeFeed(7),
+              simbyeFeed(30),
+              "2 GB, then 1 Mbps",
+              "Allowed",
+              "Docomo, au, SoftBank, Rakuten",
+              <a key="l" href={SIMBYE_URL} className={styles.tdLink} target="_blank" rel="sponsored nofollow noopener">Simbye →</a>,
+            ],
+            [
               "Sakura Mobile Unlimited",
-              feed7("sakura"),
+              feed("sakura", 7),
+              feed("sakura", 30),
               "No daily limit (“high speed: unlimited”)",
               "Capped at 30 GB or less, by plan length",
               "au (KDDI) 5G",
@@ -292,7 +412,8 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
             ],
             [
               "Airalo Unlimited",
-              feed7("airalo"),
+              feed("airalo", 7),
+              feed("airalo", 30),
               "3 GB, then 1 Mbps",
               "No limit stated; counts toward the 3 GB",
               getProvider("airalo").network,
@@ -300,6 +421,7 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
             ],
             [
               `${klookEsim.name} (unlimited tier)`,
+              "By date on Klook",
               "By date on Klook",
               "10 GB, then 128 kbps",
               "Allowed",
@@ -309,9 +431,10 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
           ]}
           note={
             <>
-              Japan Wireless: its plan page, {JW_ESIM_CHECKED}. Sakura Mobile and Airalo: 7-day unlimited list price in the
-              daily price feed (checked {FEED_CHECKED}); their speed and hotspot terms as re-read on their own sites on 5
-              Dec 2026. Klook eSIM prices change by date and currency, so none is shown; its terms are from the listing.
+              Last checked: Japan Wireless on its plan page, {RECHECKED}; Simbye, Sakura Mobile and Airalo unlimited list
+              prices in the daily price feed ({FEED_CHECKED}; Simbye&apos;s code {SIMBYE_DISCOUNT_CODE} takes{" "}
+              {SIMBYE_DISCOUNT_PERCENT}% off); their speed and hotspot terms as re-read on their own sites on 5 Dec 2026.
+              Klook eSIM prices change by date and currency, so none is shown; its terms are from the listing.
               Sakura Mobile is also the one with a Japanese phone number (Voice + Data) — see the{" "}
               <Link href="/guides/esim/sakura-mobile-review" className={tools.inlineLink}>Sakura Mobile review</Link>; all
               seven main Japan eSIMs are in{" "}
@@ -321,21 +444,15 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
             </>
           }
         />
-        <div className={styles.pickCtaRow} style={{ marginTop: "1rem", flexWrap: "wrap", gap: "0.6rem" }} data-placement="jw-esim-review-compare">
-          <a href={JW_ESIM_PLANS_URL} target="_blank" rel={JW_REL} className={styles.pickCta}>
-            Get Japan Wireless eSIM →
-          </a>
+        <EsimPriceCtas placement="jw-esim-review-compare" lead="Cheaper with a daily cap, or booked with the rest of your trip:" />
+        <div className={styles.pickCtaRow} style={{ marginTop: "1rem", flexWrap: "wrap", gap: "0.6rem" }} data-placement="jw-esim-review-compare-more">
           <a href={SAKURA_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
             Check Sakura Mobile eSIM →
           </a>
           <a href={AIRALO_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
             Check Airalo Unlimited →
           </a>
-          <KlookLink href={klookEsim.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
-            {klookEsim.ctaLabel}
-          </KlookLink>
         </div>
-        <JwCouponNote product="esim" />
       </section>
 
       <section className={styles.bodySection}>
@@ -343,10 +460,10 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
         <h2 className={styles.sectionTitle}>Who Should Buy the Japan Wireless eSIM?</h2>
         <p className={styles.bodyText}>
           Buy 5G Unlimited if you will use a lot of data on your own phone — streaming, video calls, photo backups — and
-          want no daily speed drop, with support you can phone in Japan and a pocket WiFi as a fallback. Choose Airalo if
-          the hotspot matters more than the phone, Sakura Mobile if you need a Japanese phone number, and Klook eSIM if
-          you book the rest of the trip on Klook. If maps and messaging are all you need, a fixed 5–10 GB plan costs
-          less: prices in the{" "}
+          want no daily speed drop, with support you can phone in Japan and a pocket WiFi as a fallback. Choose Simbye if
+          2 GB a day at full speed is enough and price matters most, Airalo if the hotspot matters more than the phone,
+          Sakura Mobile if you need a Japanese phone number, and Klook eSIM if you book the rest of the trip on Klook. If
+          maps and messaging are all you need, a fixed 5–10 GB plan costs less: prices in the{" "}
           <Link href="/guides/esim/cheapest-esim-japan" className={tools.inlineLink}>cheapest eSIM for Japan</Link>{" "}
           ranking, and every provider&apos;s price per GB and per day in{" "}
           <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>Japan eSIM cost</Link>.

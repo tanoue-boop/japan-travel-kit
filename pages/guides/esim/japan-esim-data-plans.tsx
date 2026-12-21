@@ -1042,6 +1042,9 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
             The case for unlimited is a tethered laptop, daily video calls or a trip you cannot plan the days of. Plans,
             price per day, fair-use limits and networks are compared on the{" "}
             <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>unlimited data eSIM for Japan</Link> page.
+            The plan with no daily full-speed allowance (5G on KDDI, fair-use clause only), with every length from 2 to 30
+            days and its JTK10 price, is in{" "}
+            <Link href="/guides/esim/japan-wireless-esim-review" className={tools.inlineLink}>Japan Wireless eSIM plans</Link>.
           </p>
         </section>
 

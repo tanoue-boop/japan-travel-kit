@@ -122,7 +122,7 @@ const related = [
   { href: "/guides/esim/japan-wireless-review", label: "Japan Wireless Review 2026: Legit? Prices & JTK10 Code" },
   { href: "/guides/esim/best-pocket-wifi-japan", label: "Pocket WiFi Japan 2026: WiFi Rental from ¥830/Day Compared" },
   { href: "/guides/esim/pocket-wifi-vs-esim-japan", label: "eSIM vs Pocket WiFi in Japan (2026): Cost per Day Compared" },
-  { href: "/guides/esim/japan-wireless-esim-review", label: "Japan Wireless eSIM Review 2026: Unlimited 5G Prices" },
+  { href: "/guides/esim/japan-wireless-esim-review", label: "Japan Wireless eSIM Plans & Review 2026: 10% Off JTK10" },
   { href: "/guides/esim/japan-airport-sim-cards", label: "Japan airport SIM cards and pocket WiFi counters" },
 ];
 
@@ -328,6 +328,8 @@ export default function JapanWirelessVsNinjaWifiPage({ updated }: { updated: Pag
           {pricesChecked}). A router wins when three or more people share it or a phone cannot take an eSIM; the full cost
           comparison is in{" "}
           <Link href="/guides/esim/pocket-wifi-vs-esim-japan" className={tools.inlineLink}>eSIM vs pocket WiFi in Japan</Link>.
+          Every length from 2 to 30 days, with the {COUPON} price beside each, is in{" "}
+          <Link href="/guides/esim/japan-wireless-esim-review" className={tools.inlineLink}>Japan Wireless eSIM plans</Link>.
         </p>
         <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
           <a href={JW_ESIM_PLANS_URL} target="_blank" rel={JW_REL} className={styles.pickCta} data-placement="jw-vs-ninja-esim">

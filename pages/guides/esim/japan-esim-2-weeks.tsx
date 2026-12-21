@@ -449,7 +449,7 @@ export default function JapanEsim2WeeksPage({ updated }: { updated: PageUpdated 
                     Check plans
                   </a>
                   <Link href="/guides/esim/japan-wireless-esim-review" style={{ color: "var(--accent)", fontWeight: 600, fontSize: "0.88rem" }}>
-                    Japan Wireless eSIM review
+                    Japan Wireless eSIM plans and JTK10 prices
                   </Link>
                 </div>
                 <JwCouponNote product="esim" />

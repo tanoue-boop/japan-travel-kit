@@ -692,8 +692,8 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
             Japan Wireless prices are the US-dollar prices listed on its plan page, read 10 Dec 2026 (¥
             {JW7.yen.toLocaleString("en-US")} for 7 days with the site set to yen); it is not in the daily price feed.
             Its hotspot is limited to 1 GB a day at high speed, so for a tethered laptop Airalo&apos;s plan is the
-            better fit. More in our{" "}
-            <Link href="/guides/esim/japan-wireless-esim-review" style={{ color: "var(--accent)" }}>Japan Wireless eSIM review</Link>.
+            better fit. Every length from 2 to 30 days, with the JTK10 price, is in{" "}
+            <Link href="/guides/esim/japan-wireless-esim-review" style={{ color: "var(--accent)" }}>Japan Wireless eSIM plans</Link>.
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             Per-day prices divide each plan&apos;s USD list price by its days. Sakura Mobile&apos;s row is its au

@@ -768,7 +768,9 @@ export default function JapanEsim10DaysPage({ updated }: { updated: PageUpdated 
             one of them publishes a threshold, and on a ten-day trip those thresholds are what you
             are actually buying (every plan&apos;s daily cap, network and hotspot limit is compared on the{" "}
             <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>unlimited data eSIM for Japan</Link>{" "}
-            page):
+            page; the one with no daily full-speed allowance, only a fair-use clause, is the 10-day 5G Unlimited in{" "}
+            <Link href="/guides/esim/japan-wireless-esim-review" className={tools.inlineLink}>Japan Wireless eSIM plans</Link>,
+            with its JTK10 price):
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
