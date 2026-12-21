@@ -85,7 +85,7 @@ export const moneyArticles: GuideArticle[] = [
   {
     href: "/guides/money/tipping-in-japan",
     badge: "Guide",
-    title: "Tipping in Japan (2026): Do You Tip at Restaurants, Taxis and Ryokan?",
+    title: "Do You Tip in Japan? No: Taxis, Hotels & 3 Exceptions 2026",
     desc: "No tip at restaurants, bars, taxis or hotels, on JNTO's own pages. Situation by situation: the service charge, the izakaya otoshi, the ryokan kokorozuke and private guides.",
     group: "paying",
     city: "other",

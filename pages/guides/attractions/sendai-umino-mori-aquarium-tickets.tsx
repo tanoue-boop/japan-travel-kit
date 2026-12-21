@@ -11,8 +11,11 @@ import { uminoMoriAquariumTicket, matsushimaChusonjiDayTour } from "../../../lib
 // and senior high 1,700, elementary 1,200, infant 4+ 700, under 4 free; advance web tickets from asoview skip the
 // window, tickets bought elsewhere are exchanged at the ticket window; same-day re-entry at the exit; annual
 // passport the price of two visits). No Klook price is printed (Klook answers 403).
+// Re-read 21 Dec 2026 (task jtk-20261221-C01, 1st title change): /umino/info/ — same prices, 11/4–3/19
+// 10:00–17:00 (last entry 16:30); student "水割" discount to 31 Mar 2027 and a pair ticket to 28 Feb 2027.
+// The title leads with "Sendai Aquarium", the name searchers use.
 const ROUTE = "/guides/attractions/sendai-umino-mori-aquarium-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-21");
 const OFFICIAL = "https://www.uminomori.jp/umino/info/";
 const HOURS = "https://www.uminomori.jp/umino/info/";
 
@@ -25,23 +28,23 @@ export default function SendaiUminoMoriAquariumTicketsPage({ updated }: { update
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Sendai Umino-Mori Aquarium tickets"
-      title="Sendai Umino-Mori Aquarium Tickets 2026: Price & Hours"
-      description="Sendai Umino-Mori Aquarium 2026: adults ¥2,400, seniors ¥1,800, junior and senior high ¥1,700, elementary ¥1,200, ages 4+ ¥700. Winter hours 10:00–17:00."
-      h1={<>Sendai Umino-Mori Aquarium Tickets 2026: <br />Price &amp; Hours</>}
+      crumb="Sendai Aquarium Tickets (Umino-Mori)"
+      title="Sendai Aquarium Tickets 2026: ¥2,400, Hours (Umino-Mori)"
+      description="Sendai Aquarium (Umino-Mori) tickets 2026: adults ¥2,400, seniors ¥1,800, junior and senior high ¥1,700, elementary ¥1,200, age 4+ ¥700; 10:00–17:00."
+      h1={<>Sendai Aquarium Tickets 2026: <br />¥2,400, Hours (Umino-Mori)</>}
       subtitle="What admission to the Sendai aquarium costs for each age, the winter opening hours, and how a voucher is used."
       badges={[`Checked ${CHECKED}`, "Adults ¥2,400", "Open 10:00–17:00"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            Admission to the Sendai Umino-Mori Aquarium is <strong>¥2,400 for adults</strong>, ¥1,800 for over-65s, ¥1,700
-            for junior and senior high school students, ¥1,200 for elementary school children and ¥700 from age 4.
-            Under-4s are free.
+            A Sendai Aquarium ticket (Sendai Umino-Mori Aquarium) is <strong>¥2,400 for adults</strong>, ¥1,800 for
+            over-65s, ¥1,700 for junior and senior high school students, ¥1,200 for elementary school children and ¥700
+            from age 4; under-4s are free. From 4 November to 19 March it is open <strong>10:00–17:00</strong> (last
+            entry 16:30).
           </p>
           <p className={styles.bodyText}>
-            From 4 November to 19 March it is open <strong>10 a.m. to 5 p.m.</strong> (last entry 4:30 p.m.). Same-day
-            re-entry is allowed. Tickets bought outside the official web shop, including Klook vouchers, are exchanged at
+            Same-day re-entry is allowed. Tickets bought outside the official web shop, including Klook vouchers, are exchanged at
             the ticket window. Sendai Umino-Mori Aquarium, checked {CHECKED}.
           </p>
         </>
@@ -89,7 +92,8 @@ export default function SendaiUminoMoriAquariumTicketsPage({ updated }: { update
         },
         {
           label: "Hours and access",
-          title: "When is the aquarium open?",
+          title: "What are the Sendai Aquarium's opening hours?",
+          stay22: "sendai",
           body: (
             <p className={styles.bodyText}>
               From 4 November to 19 March the aquarium is open 10 a.m. to 5 p.m., with last entry at 4:30 p.m. Re-entry on the same
@@ -114,7 +118,7 @@ export default function SendaiUminoMoriAquariumTicketsPage({ updated }: { update
       }
       faq={[
         {
-          q: "How much is the Sendai Umino-Mori Aquarium?",
+          q: "How much are Sendai Aquarium (Umino-Mori) tickets?",
           a: `Adults pay ¥2,400, seniors 65+ ¥1,800, junior and senior high school students ¥1,700, elementary school children ¥1,200 and children from 4 ¥700. Checked ${CHECKED}.`,
         },
         {

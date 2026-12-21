@@ -4,6 +4,8 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { INBOUND_CHECKED, JBT_FEE, JBT_OPTION_BAGGAGE, jbtSources, jbtUrls } from "../../../lib/inbound-partners";
 import { FactTable, InboundCta, InboundGuideShell, InboundLink, ext, note, type Faq, type Related } from "../../../components/InboundGuide";
+import KlookLink from "../../../components/KlookLink";
+import { kantoKansaiLuggageDelivery } from "../../../lib/klook-links";
 
 /**
  * Shinkansen seats with an oversized baggage area — added 11 Dec 2026 (task jtk-20261211-A48)
@@ -22,20 +24,34 @@ import { FactTable, InboundCta, InboundGuideShell, InboundLink, ext, note, type 
  *    instruments are outside the rule.
  *  - japan-bullettrain.com terms §2: oversized baggage space option ¥1,500 per person, refunded
  *    and a standard seat booked if it cannot be secured; ticketing fee ¥1,830–¥3,430.
+ *
+ * Re-read 21 Dec 2026 (task jtk-20261221-C01, 1st title change, for "smart ex luggage" /
+ * "shinkansen luggage"):
+ *  - global.jr-central.co.jp/en/info/oversized-baggage/: 160–250 cm needs a seat with an oversized
+ *    baggage area on the Tokaido-Sanyo-Kyushu Shinkansen; without a reservation a baggage fee of
+ *    1,000 yen including tax; over 250 cm not allowed; the "oversized baggage compartment" on some
+ *    decks is open without a reservation as a storage area on a trial basis.
+ *  - smart-ex.jp/en/entraining/oversized-baggage/: the reservation steps (Search Train → seat type
+ *    "Seat with Oversized Baggage Area" → View seat map); same limits as above.
  */
 
 const ROUTE = "/guides/transport/shinkansen-seat-reservation-luggage";
 const CHECKED = checkedLabel(INBOUND_CHECKED);
 const SMARTEX_BAGGAGE = "https://smart-ex.jp/en/entraining/oversized-baggage/";
+const JRC_BAGGAGE = "https://global.jr-central.co.jp/en/info/oversized-baggage/";
 
-const TITLE = "Shinkansen Oversized Baggage Reservation | Japan Travel Kit";
+const TITLE = "Shinkansen Luggage Rules 2026: 160–250 cm Needs a Seat";
 const DESCRIPTION =
-  "Shinkansen oversized baggage reservation: bags of 160–250 cm need a seat with a baggage area on the Tokaido, Sanyo and Kyushu lines, or pay ¥1,000 aboard.";
+  "Shinkansen luggage rules 2026: bags of 160–250 cm need a free oversized baggage seat on the Tokaido, Sanyo and Kyushu lines (book on smartEX), or ¥1,000.";
 
 const faq: Faq[] = [
   {
     q: "Do I need to reserve a seat for luggage on the shinkansen?",
     a: `Only for a bag whose length, width and height add up to more than 160 cm (and no more than 250 cm), and only on the Tokaido, Sanyo and Kyushu Shinkansen. There you book a "seat with oversized baggage area"; without one the conductor charges ¥1,000 and moves the bag. Bags up to 160 cm need nothing. Checked ${CHECKED}.`,
+  },
+  {
+    q: "How do I reserve a luggage seat on smartEX?",
+    a: "Tap Search Train, set the date, stations and number of people, and choose \"Seat with Oversized Baggage Area\" as the seat type; pick a train, then tap View seat map to check that a baggage seat is free, because the availability shown first is for the whole train. Book on the day seats go on sale, one month ahead: smartEX does not take advance requests for these seats.",
   },
   {
     q: "Does the oversized baggage seat cost extra?",
@@ -48,10 +64,6 @@ const faq: Faq[] = [
   {
     q: "What happens if I bring a large suitcase without a reservation?",
     a: "On the Tokaido, Sanyo and Kyushu Shinkansen you pay ¥1,000 on board and the conductor puts the bag where there is room. Bags over 250 cm are not allowed on any shinkansen.",
-  },
-  {
-    q: "Are non-reserved cars allowed with oversized luggage?",
-    a: "No seat with an oversized baggage area exists in non-reserved cars, so a 160 cm+ bag needs a reserved or Green Car seat. On a trip with a change, smartEX requires the baggage seat for every leg.",
   },
 ];
 
@@ -72,8 +84,8 @@ export default function ShinkansenLuggageSeatPage({ updated }: { updated: PageUp
       route={ROUTE}
       title={TITLE}
       description={DESCRIPTION}
-      crumb="Shinkansen Oversized Baggage"
-      h1={<>Shinkansen Oversized Baggage Reservation: <br />The 160 cm Rule and How to Book the Seat</>}
+      crumb="Shinkansen Luggage Rules"
+      h1={<>Shinkansen Luggage Rules 2026: <br />160–250 cm Needs a Seat</>}
       subtitle="Which bags need a seat with a baggage area, on which lines, what happens without one, and how to get one of the few seats at sale time."
       badges={[`Checked ${CHECKED}`, "JR Central's smartEX rules", "Tokaido · Sanyo · Kyushu"]}
       updated={updated}
@@ -100,11 +112,12 @@ export default function ShinkansenLuggageSeatPage({ updated }: { updated: PageUp
             </div>
           </div>
           <p className={styles.verdictText}>
-            A <strong>shinkansen oversized baggage reservation</strong> is needed when a bag&apos;s length + width +
-            height is over 160 cm and up to 250 cm, on the <strong>Tokaido, Sanyo and Kyushu Shinkansen</strong> (Tokyo
-            – Kyoto – Osaka – Hiroshima – Hakata – Kagoshima). You book a &quot;seat with oversized baggage area&quot; —
-            an ordinary reserved seat with the space behind the last row of the car — at no extra JR charge. Board
-            without one and you pay ¥1,000 while the conductor moves the bag. These seats cannot be requested before
+            The <strong>shinkansen luggage rule</strong>: a bag whose length + width + height is over 160 cm and up to
+            250 cm needs a reserved <strong>&quot;seat with oversized baggage area&quot;</strong> on the{" "}
+            <strong>Tokaido, Sanyo and Kyushu Shinkansen</strong> (Tokyo – Kyoto – Osaka – Hiroshima – Hakata –
+            Kagoshima) — an ordinary reserved seat with the space behind the last row of the car, at no extra JR charge.
+            Board without one and JR Central charges a <strong>¥1,000 baggage fee</strong> (tax included); over 250 cm is
+            not allowed. These seats cannot be requested before
             sale on smartEX and go on the day they open, one month ahead. Checked {CHECKED}.
           </p>
         </div>
@@ -141,16 +154,25 @@ export default function ShinkansenLuggageSeatPage({ updated }: { updated: PageUp
           ]}
         />
         <p className={styles.bodyText} style={note}>
-          Last checked: {INBOUND_CHECKED} — {ext(SMARTEX_BAGGAGE, "smartEX, taking baggage onboard")} (160–250 cm rule,
-          booking limits); {ext(jbtSources.luggage, "Japan Bullet Train, shinkansen luggage rules")} (¥1,000 fee, line
-          groups, 30 kg, sizes by suitcase type). Strollers, sports equipment and musical instruments fall outside the
+          Last checked: 2026-12-21 — {ext(JRC_BAGGAGE, "JR Central, oversized baggage")} (¥1,000 fee, 250 cm limit, trial
+          baggage storage areas usable without a reservation on some trains) and {ext(SMARTEX_BAGGAGE, "smartEX, taking baggage onboard")} (160–250 cm rule, booking limits); {INBOUND_CHECKED} —{" "}
+          {ext(jbtSources.luggage, "Japan Bullet Train, shinkansen luggage rules")} (line groups, 30 kg, sizes by
+          suitcase type). Strollers, sports equipment and musical instruments fall outside the
           rule but can use the space if you reserve it.
         </p>
       </section>
 
       <section className={styles.bodySection}>
         <span className={styles.sectionLabel}>Booking</span>
-        <h2 className={styles.sectionTitle}>How Do You Book a Seat With Oversized Baggage Space?</h2>
+        <h2 className={styles.sectionTitle}>How Do I Reserve a Luggage Seat on smartEX?</h2>
+        <ol className={styles.bodyList}>
+          <li>Tap <strong>Search Train</strong>; enter the date, stations and number of people, and choose{" "}
+            <strong>&quot;Seat with Oversized Baggage Area&quot;</strong> as the seat type.</li>
+          <li>Pick a train and fare, then tap <strong>View seat map</strong>: the availability shown first is for the
+            whole train, not for the baggage seats.</li>
+          <li>Book on sale day, one month ahead — smartEX takes no advance requests for these seats — and book every
+            leg of a trip with a change.</li>
+        </ol>
         <p className={styles.bodyText}>
           <strong>On the day seats open, one month before, either yourself on smartEX or through an agent.</strong> On
           smartEX you pick &quot;Seat with Oversized Baggage Area&quot; as the seat type and check the seat map — the
@@ -170,6 +192,9 @@ export default function ShinkansenLuggageSeatPage({ updated }: { updated: PageUp
         </p>
         <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
           <InboundLink href={jbtUrls.home}>Request a baggage seat on Japan Bullet Train →</InboundLink>
+          <KlookLink href={kantoKansaiLuggageDelivery.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+            Or send the case Tokyo → Osaka same day (Klook) →
+          </KlookLink>
         </div>
       </section>
 

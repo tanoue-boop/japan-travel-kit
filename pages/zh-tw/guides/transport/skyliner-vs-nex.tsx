@@ -42,11 +42,17 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/transport/skyliner-vs-nex";
-const TITLE = "Skyliner vs 成田特快（N'EX）比較 2026：成田機場到東京交通票價與時間";
-const H1_LINE = "Skyliner vs 成田特快（N'EX）比較：";
-const H1_REST = "從成田機場到東京，搭哪一種列車更快、更便宜？（2026）";
+// 21 Dec 2026 (task jtk-20261221-C01, 1st title change): the landing queries are "skyliner nex 比較" and
+// "來回搭 skyliner 還是成田特快比較便宜", so the title leads with them and carries both one-way fares.
+// "成田機場到東京交通" is left to /zh-tw/guides/transport/tokyo-airport-transfer (R06, same day).
+// Round-trip fares re-read 21 Dec 2026: keisei.co.jp coupon page (standard round trip ¥5,160, online
+// ¥4,500, child ¥2,240) and jreast.co.jp N'EX tickets page (N'EX TOKYO Round Trip ¥5,200, 14 days).
+const TITLE = "Skyliner NEX 比較 2026：¥2,580 vs ¥3,140 哪個划算";
+const H1_LINE = "Skyliner NEX 比較 2026：";
+const H1_REST = "¥2,580 vs ¥3,140 哪個划算";
 const DESC =
-  "Skyliner vs 成田特快（N'EX）比較：京成電鐵 Skyliner ¥2,580、到上野 41 分鐘；N'EX 到東京車站 ¥3,140、53 分鐘，到新宿 ¥3,330。票價、時間與停靠站一張表看懂。";
+  "Skyliner NEX 比較：住上野、淺草搭 Skyliner（¥2,580、41 分），住東京車站、新宿、澀谷搭成田特快 N'EX（¥3,140 起、53 分）。外國護照來回 ¥4,500 vs ¥5,200。";
+const RT_CHECKED = dateLabel("2026-12-21", LOCALE);
 
 const CHECKED_ISO = "2026-11-03";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
@@ -186,8 +192,8 @@ const faqItems: FaqItem[] = [
     a: `取決於您要去的車站：上野與日暮里搭 Skyliner，東京車站、新宿、澀谷與橫濱搭 N'EX。前往 Skyliner 的兩個停靠站，Skyliner 較快：京成標示從成田第 2、3 航廈到日暮里 36 分鐘、到京成上野 41 分鐘；JR 東日本標示成田特快（N'EX，常被寫成 NEX）從成田機場到東京車站 53 分鐘。到東京車站、新宿、澀谷或橫濱，N'EX 可直達，而 Skyliner 須在日暮里轉乘 JR。根據京成電鐵公布的資料，Skyliner＋JR 到東京車站為 47 分鐘，不含轉車時間。JR 東日本未公布 N'EX 前往新宿或澀谷的固定車程。36、41、53 分鐘的車程資料於 ${NEX_CHECKED} 在 keisei.co.jp 與 jreast.co.jp 確認；Skyliner＋JR 的車程於 ${CHECKED} 在京成的路線頁確認。`,
   },
   {
-    q: "Skyliner 和 N'EX 哪個比較便宜？",
-    a: `單程票價以 Skyliner 較便宜：到上野或日暮里 ¥2,580，使用京成線上購票優惠，票價為 ¥2,310；N'EX 到東京車站 ¥3,140，到新宿或澀谷 ¥3,330。持外國護照購買來回車票時，兩者的價差就會縮小：京成線上來回車票為 ¥4,500，JR 東日本的 N'EX 東京來回車票 ¥5,200，可在 14 天內搭乘去程與回程列車各一次，往返成田機場與指定東京區域內的任何 JR 車站。如果飯店在東京西部，Skyliner 還要加上從日暮里搭 JR 或地鐵的車資，而這段 JR 轉乘車資已包含在 N'EX 車票內。票價於 ${NEX_CHECKED} 在 keisei.co.jp 與 jreast.co.jp 確認。`,
+    q: "來回搭 Skyliner 還是成田特快比較便宜？",
+    a: `來回到上野、日暮里，Skyliner 線上來回 ¥4,500 較便宜；到新宿、澀谷，N'EX 東京來回車票 ¥5,200 可直達。單程票價以 Skyliner 較便宜：到上野或日暮里 ¥2,580，使用京成線上購票優惠，票價為 ¥2,310；N'EX 到東京車站 ¥3,140，到新宿或澀谷 ¥3,330。持外國護照購買來回車票時，兩者的價差就會縮小：京成線上來回車票為 ¥4,500，JR 東日本的 N'EX 東京來回車票 ¥5,200，可在 14 天內搭乘去程與回程列車各一次，往返成田機場與指定東京區域內的任何 JR 車站。如果飯店在東京西部，Skyliner 還要加上從日暮里搭 JR 或地鐵的車資，而這段 JR 轉乘車資已包含在 N'EX 車票內。票價於 ${NEX_CHECKED} 在 keisei.co.jp 與 jreast.co.jp 確認。`,
   },
   {
     q: "JR Pass 可以搭 N'EX 嗎？",
@@ -250,7 +256,7 @@ const tripPrep = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE["zh-tw"], { label: "Skyliner vs N'EX 比較" }];
+const trail: Crumb[] = [...TRAIL_BASE["zh-tw"], { label: "Skyliner NEX 比較" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -298,7 +304,8 @@ export default function ZhTwSkylinerVsNexPage({ updated }: { updated: PageUpdate
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>Skyliner vs N&apos;EX：若目的地是 Skyliner 的停靠站，搭 Skyliner 更快也更便宜，從成田第 2、3 航廈到上野 41 分鐘、¥2,580（線上購買 ¥2,310）；成田特快（N&apos;EX）到東京車站則是 53 分鐘、¥3,140。</strong>若要前往東京車站、新宿或澀谷（不用轉車 ¥3,330，Skyliner 須在日暮里轉乘 JR）、橫濱（¥4,480），或是持有 JR Pass，請搭乘 N&apos;EX；JR Pass 適用於 N&apos;EX，不適用於 Skyliner。持外國護照購買來回車票，Skyliner 線上來回 ¥4,500，N&apos;EX 東京來回車票 ¥5,200。
+            <strong>住上野、淺草搭 Skyliner，住東京車站、新宿、澀谷搭成田特快（N&apos;EX）；持外國護照來回，Skyliner 線上來回 ¥4,500，N&apos;EX 東京來回車票 ¥5,200。</strong>{" "}
+            <strong>若目的地是 Skyliner 的停靠站，搭 Skyliner 更快也更便宜，從成田第 2、3 航廈到上野 41 分鐘、¥2,580（線上購買 ¥2,310）；成田特快（N&apos;EX）到東京車站則是 53 分鐘、¥3,140。</strong>若要前往東京車站、新宿或澀谷（不用轉車 ¥3,330，Skyliner 須在日暮里轉乘 JR）、橫濱（¥4,480），或是持有 JR Pass，請搭乘 N&apos;EX；JR Pass 適用於 N&apos;EX，不適用於 Skyliner。持外國護照購買來回車票，Skyliner 線上來回 ¥4,500，N&apos;EX 東京來回車票 ¥5,200。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -543,7 +550,54 @@ export default function ZhTwSkylinerVsNexPage({ updated }: { updated: PageUpdate
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>票價</span>
-          <h2 className={styles.sectionTitle}>Skyliner 和 N&apos;EX 哪個比較便宜？</h2>
+          <h2 className={styles.sectionTitle}>來回搭 Skyliner 還是成田特快比較便宜？</h2>
+          <p className={styles.bodyText}>
+            <strong>到上野、日暮里，Skyliner 線上來回 ¥4,500 較便宜；到新宿、澀谷或東京車站，N&apos;EX 東京來回車票 ¥5,200 可直達，不用轉車。</strong>兩者都限持外國護照者購買。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["來回車票", "成人", "兒童", "條件"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ fontWeight: 700, background: "var(--paper)" }}>
+                    <td>結論：到上野、日暮里 → Skyliner 線上來回</td>
+                    <td>¥4,500</td>
+                    <td>¥2,240</td>
+                    <td>線上購買，只能在成田機場兩站兌換</td>
+                  </tr>
+                  <tr>
+                    <td>到新宿、澀谷、東京車站 → N&apos;EX 東京來回車票</td>
+                    <td>¥5,200</td>
+                    <td>¥2,600</td>
+                    <td>14 天內去程、回程各一次；指定東京區域內任何 JR 車站</td>
+                  </tr>
+                  <tr>
+                    <td>Skyliner 一般來回（單程 ¥2,580 × 2）</td>
+                    <td>¥5,160</td>
+                    <td>¥2,580</td>
+                    <td>現場購買</td>
+                  </tr>
+                  <tr>
+                    <td>N&apos;EX 一般來回（東京 ／ 新宿、澀谷）</td>
+                    <td>¥6,280 ／ ¥6,660</td>
+                    <td>—</td>
+                    <td>單程票價 × 2</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            最後確認：{RT_CHECKED}。{" "}
+            <a href={KEISEI_DISCOUNT_URL} target="_blank" rel="noopener noreferrer">京成 Skyliner 優惠車票</a>、{" "}
+            <a href={JR_NEX_TICKETS_URL} target="_blank" rel="noopener noreferrer">JR 東日本 N&apos;EX 車票</a>。
+          </p>
           <p className={styles.bodyText}>
             <strong>單程票價以 Skyliner 較便宜：¥2,580，線上購買 ¥2,310；N&apos;EX 到東京車站 ¥3,140。</strong>Skyliner 票價是基本車資 ¥1,280 加 ¥1,300 的 Skyliner 特急券（使用 IC 卡支付時合計為 ¥2,567），兒童 ¥1,290。N&apos;EX 普通車廂到東京 ¥3,140，到品川、澀谷或新宿 ¥3,330，到橫濱 ¥4,480。
           </p>

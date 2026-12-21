@@ -21,6 +21,10 @@ const SAMURAI_NINJA_URL = "https://affiliate.klook.com/redirect?aid=119070&aff_a
  * - SAMURAI've (tate-school.com, Sendagaya): ¥11,000 adult / ¥8,800 under 12, tax included,
  *   60-minute class, from the "Dates & Fee" block of its English page.
  * Klook prices are not quoted (site rule); the Klook button opens the listing for the date.
+ * 21 Dec 2026 (task jtk-20261221-C01): the four museum prices re-read from the Product JSON-LD
+ * (¥3,000 / ¥5,700 / ¥9,000 / ¥14,000, unchanged). Title kept — already changed twice (28 Oct,
+ * 16 Nov); meta, opening, the "where can I book" and kids H2s and the FAQ re-aimed at
+ * "samurai experience tokyo".
  */
 const LAST_CHECKED = "2026-11-16";
 const CHECKED = "16 November 2026";
@@ -28,7 +32,7 @@ const TITLE = "Samurai & Ninja Experience Tokyo 2026: Price & Which to Book";
 const H1_LINE1 = "Samurai & Ninja Experience Tokyo 2026:";
 const H1_LINE2 = "Price, Duration & Which to Book";
 const DESCRIPTION =
-  "Samurai and ninja experience in Tokyo: ¥3,000 for a 60-minute museum ticket, ¥5,700 for a 2-hour ninja course, sword lessons from ¥9,000. Ages and booking.";
+  "Samurai experience Tokyo 2026: ¥3,000 for 60 minutes at the Asakusa museum (ages 3+), ¥5,700 ninja course, sword lessons ¥9,000–¥14,000; where to book.";
 
 const MUSEUM_BASIC = "https://mai-ko.com/tour/tokyo-samurai-museum-with-experience-basic-ticket/";
 const MUSEUM_NINJA = "https://mai-ko.com/tour/ninja-experience-in-kyoto-family-kid-friendly/?locale=en";
@@ -157,6 +161,10 @@ const whoFor = [
 
 const faqItems = [
   {
+    q: "Where can I book a samurai experience in Tokyo?",
+    a: `At the Samurai Ninja Museum in Asakusa (2 minutes from Tawaramachi Station), on the museum's own site or on Klook and GetYourGuide; its Basic Ticket is ¥3,000 for about 60 minutes. For a film-style sword fight, SAMURAI've in Sendagaya takes bookings on its English page at ¥11,000 for adults. Checked ${CHECKED}; museum prices re-read 21 December 2026.`,
+  },
+  {
     q: "How much does a samurai experience in Tokyo cost?",
     a: `At the Samurai Ninja Museum in Asakusa the Basic Ticket is ¥3,000 for adults, the family Ninja Experience ¥5,700, the Samurai Sword Experience ¥9,000 and the 3-hour Samurai & Ninja Combo ¥14,000. SAMURAI've in Sendagaya lists ¥11,000 for adults and ¥8,800 for under-12s for its 60-minute sword-fight class. Prices from the operators' own pages, checked ${CHECKED}.`,
   },
@@ -202,7 +210,7 @@ export default function SamuraiNinjaExperienceTokyoPage({ updated }: { updated: 
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "FAQPage",
-              mainEntity: faqItems.map((item) => ({
+              mainEntity: faqItems.slice(0, 5).map((item) => ({
                 "@type": "Question",
                 name: item.q,
                 acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -215,7 +223,7 @@ export default function SamuraiNinjaExperienceTokyoPage({ updated }: { updated: 
           dangerouslySetInnerHTML={{
             __html: articleJsonLd({
               route: "/guides/attractions/samurai-ninja-experience-tokyo",
-              headline: `${H1_LINE1} ${H1_LINE2}`,
+              headline: TITLE,
               updated,
             }),
           }}
@@ -296,10 +304,11 @@ export default function SamuraiNinjaExperienceTokyoPage({ updated }: { updated: 
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText} style={{ marginTop: 0 }}>
-              A samurai and ninja experience in Tokyo costs <strong>¥3,000</strong> for the Samurai Ninja
-              Museum&apos;s 60-minute Basic Ticket in Asakusa — an English-guided tour, ninja-star throwing and
-              armour photos — and <strong>¥5,700 to ¥14,000</strong> for its 2-hour ninja course, sword lesson
-              and 3-hour samurai-and-ninja combo. SAMURAI&apos;ve in Sendagaya runs a 60-minute sword-fight class
+              The cheapest <strong>samurai experience in Tokyo</strong> is <strong>¥3,000</strong> for the Samurai
+              Ninja Museum&apos;s 60-minute Basic Ticket in Asakusa — an English-guided tour, ninja-star throwing and
+              armour photos, open to children from 3 — and <strong>¥5,700 to ¥14,000</strong> buys its 2-hour ninja
+              course, sword lesson and 3-hour samurai-and-ninja combo. Book on the museum&apos;s own site, Klook or
+              GetYourGuide. SAMURAI&apos;ve in Sendagaya runs a 60-minute sword-fight class
               for ¥11,000 an adult. Children can join from 3 at the museum, from 6 in the sword dojo and from
               10 on the 3-hour combo. Operators&apos; prices, checked {CHECKED}.
             </p>
@@ -384,11 +393,20 @@ export default function SamuraiNinjaExperienceTokyoPage({ updated }: { updated: 
         {/* Who is it for */}
         <section className={styles.whoForSection}>
           <span className={styles.sectionLabel}>Which suits you</span>
-          <h2 className={styles.sectionTitle}>Which Samurai or Ninja Experience Should You Book?</h2>
+          <h2 className={styles.sectionTitle}>Where Can I Book a Samurai Experience in Tokyo?</h2>
           <p className={styles.bodyText}>
-            The Basic Ticket for a first visit, a sword session if handling the blade is the point, and
-            SAMURAI&apos;ve for a staged sword fight. All of them are indoors, so any of them works on a wet day.
+            <strong>At the Samurai Ninja Museum in Asakusa (from ¥3,000), on its own site or through Klook and
+            GetYourGuide, or at SAMURAI&apos;ve in Sendagaya (¥11,000) on its English booking page.</strong> The
+            Basic Ticket suits a first visit, a sword session suits anyone who wants to handle the blade, and
+            SAMURAI&apos;ve suits couples and friends who want a staged sword fight. All of them are indoors, so any of
+            them works on a wet day.
           </p>
+          <div className={styles.pickCtaRow} style={{ margin: "0 0 1.25rem" }}>
+            <KlookLink href={SAMURAI_NINJA_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Book the Samurai &amp; Ninja Museum on Klook →
+            </KlookLink>
+            <GygCompareButton slug="samurai-ninja-experience-tokyo" listing={gygTokyoSamuraiNinja} />
+          </div>
           <div className={styles.whoForGrid}>
             {whoFor.map((item) => (
               <div key={item.title} className={styles.whoForCard}>
@@ -403,7 +421,7 @@ export default function SamuraiNinjaExperienceTokyoPage({ updated }: { updated: 
         {/* Kids */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>With children</span>
-          <h2 className={styles.sectionTitle}>Which Samurai Experience Is Best for Kids?</h2>
+          <h2 className={styles.sectionTitle}>Which Samurai Experience Is Good for Kids?</h2>
           <p className={styles.bodyText}>
             Go by age: the museum&apos;s Basic Ticket and family Ninja Experience take children from 3, the
             sword dojo from 6 and the 3-hour combo from 10. Children aged 12 and under pay the child rate at

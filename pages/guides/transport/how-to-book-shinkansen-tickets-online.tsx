@@ -107,7 +107,7 @@ const faq: Faq[] = [
 
 const related: Related[] = [
   { href: "/guides/transport/smartex-guide", title: "SmartEX in English (2026): Foreign Cards" },
-  { href: "/guides/transport/shinkansen-seat-reservation-luggage", title: "Shinkansen Oversized Baggage Reservation: Seats & ¥1,000 Rule" },
+  { href: "/guides/transport/shinkansen-seat-reservation-luggage", title: "Shinkansen Luggage Rules 2026: 160–250 cm Needs a Seat" },
   { href: "/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking", title: "Tokyo to Kyoto Shinkansen Price & Booking 2026: ¥13,970" },
   { href: "/guides/transport/shinkansen-guide", title: "Shinkansen Guide 2026: Tickets, Passes & Tips for First-Timers" },
   { href: "/guides/transport/tokyo-to-kyoto", title: "Tokyo to Kyoto 2026: Shinkansen Price, Time and Cheapest Way" },

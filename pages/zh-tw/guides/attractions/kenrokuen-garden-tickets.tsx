@@ -13,9 +13,13 @@ import { kenrokuenGardenTicket, jrHokurikuAreaPass } from "../../../../lib/klook
 // the prefecture's own page (shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/info.html) on
 // 28 Nov 2026; nothing is added. Title term: 兼六園門票 — as visitkanazawa.jp/tw and Taiwan
 // travel sites (uptogo.com.tw) write it in Google results.
+// 21 Dec 2026 (task jtk-20261221-C01, 1st title change): the prefecture's info page re-read by node
+// fetch — adult ¥320, 6 to under 18 ¥100, groups ¥250 / ¥80, 65+ free with ID, 16 Oct–end Feb
+// 8:00–17:00 (last entry 16:30), early free entry 6:00–7:45 Nov–Feb; no fee change shown. The title
+// answers 兼六園門票 / 入場料 / 65歳以上 with the numbers.
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/attractions/kenrokuen-garden-tickets";
-const CHECKED = dateLabel("2026-11-28", LOCALE);
+const CHECKED = dateLabel("2026-12-21", LOCALE);
 const OFFICIAL = "https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/info.html";
 const HOURS = "https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/info.html";
 const TICKET_URL = klookFor(kenrokuenGardenTicket.url, LOCALE);
@@ -31,19 +35,20 @@ export default function ZhTwKenrokuenGardenTicketsPage({ updated }: { updated: P
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="兼六園門票"
-      title="兼六園門票 2026：開放時間與免費入園"
-      description="兼六園門票成人 ¥320、6～17 歲 ¥100。10 月中旬至 2 月開放時間為 8:00–17:00，另有清晨免費入園與免費開放日。"
-      h1="兼六園門票 2026：票價、開放時間與免費入園"
+      title="兼六園門票 2026：成人 ¥320、65 歲以上免費、冬季 8:00 開園"
+      description="兼六園門票成人 ¥320、6～17 歲 ¥100，65 歲以上出示證件免費。10 月 16 日至 2 月底 8:00–17:00，清晨 6:00 起可免費入園。"
+      h1="兼六園門票 2026：成人 ¥320、65 歲以上免費、冬季 8:00 開園"
       subtitle="金澤知名庭園兼六園的門票價格、冬季開放時間，以及可免費入園的清晨時段與節日。"
       badges={[`${CHECKED}確認`, "成人 ¥320", "全年無休"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            兼六園的<strong>成人門票（18 歲以上）為 ¥320</strong>，6～17 歲為 ¥100。65 歲以上遊客出示年齡證明文件即可免費入園，此外，12 月 31 日至 1 月 3 日等指定日期開放所有遊客免費入園。
+            兼六園的<strong>成人門票（18 歲以上）為 ¥320</strong>，6～17 歲為 ¥100，<strong>65 歲以上</strong>出示護照等年齡證明即可<strong>免費</strong>入園；冬季（10 月 16 日至 2 月底）開放時間為 <strong>8:00–17:00</strong>。此外，12 月 31 日至 1 月 3 日等指定日期開放所有遊客免費入園。
           </p>
           <p className={styles.bodyText}>
-            10 月 16 日至 2 月底每天 <strong>8:00–17:00</strong> 開放（最晚入場時間 16:30）。這段期間也可於收費時段開始前，自 6:00 起由兩處入口免費入園。Klook 有販售入園門票。兼六園相關資訊已於{CHECKED}確認。
+            最晚入場時間為 16:30，每天開放。這段期間也可於收費時段開始前，自 6:00 起由兩處入口免費入園。Klook 有販售入園門票。兼六園相關資訊已於{CHECKED}確認。從東京經金澤到大阪，可比較{" "}
+            <Link href="/zh-tw/guides/transport/hokuriku-arch-pass" style={linkStyle}>北陸拱型鐵路周遊券（¥35,000）</Link>是否划算。
           </p>
         </>
       }
@@ -62,7 +67,8 @@ export default function ZhTwKenrokuenGardenTicketsPage({ updated }: { updated: P
       sections={[
         {
           label: "票價",
-          title: "兼六園門票多少錢？",
+          title: "兼六園門票多少錢？65 歲以上免費嗎？",
+          stay22: "kanazawa",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               團體票價為成人 ¥250、兒童 ¥80。免費入園日包括櫻花季期間的一週、百萬石祭期間、8 月 14～16 日、11 月 3 日，以及 12 月 31 日至 1 月 3 日。時雨亭的茶席費用另計。
@@ -129,8 +135,8 @@ export default function ZhTwKenrokuenGardenTicketsPage({ updated }: { updated: P
       }
       faq={[
         {
-          q: "兼六園門票多少錢？",
-          a: `成人（18 歲以上）¥320，6～17 歲 ¥100。65 歲以上出示證件即可免費入園。${CHECKED}確認。`,
+          q: "兼六園門票多少錢？65 歲以上免費嗎？",
+          a: `成人（18 歲以上）¥320，6～17 歲 ¥100。65 歲以上出示駕照、護照等公家機關發行的年齡證明即可免費入園（影本亦可）。${CHECKED}確認。`,
         },
         {
           q: "冬季的開放時間為何？",

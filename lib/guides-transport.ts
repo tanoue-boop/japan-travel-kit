@@ -311,7 +311,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/shinkansen-seat-reservation-luggage",
     badge: "Guide",
-    title: "Shinkansen Oversized Baggage Reservation: Seats & ¥1,000 Rule",
+    title: "Shinkansen Luggage Rules 2026: 160–250 cm Needs a Seat",
     desc: "Bags of 160–250 cm need a seat with an oversized baggage area on the Tokaido, Sanyo and Kyushu Shinkansen — no extra JR charge, ¥1,000 on board without one, on sale one month ahead and first to sell out.",
     group: "passes",
     city: "other",

@@ -4,6 +4,7 @@ import Link from "next/link";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import KlookStayAreas from "../../../components/KlookStayAreas";
 import KlookTripPrep from "../../../components/KlookTripPrep";
+import Stay22Map from "../../../components/Stay22Map";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
@@ -612,7 +613,7 @@ const hiddenCosts = [
 // question moved to tokyo-trip-cost; food, tourist tax and two-week totals stay in the body.
 const faqItems = [
   {
-    q: "How much does a trip to Japan cost per day in 2026?",
+    q: "How much money do you need per day in Japan?",
     a: `About ${yen(ALLIN_MID_LOW)}–${yen(ALLIN_MID_HIGH)} (${usd(ALLIN_MID_LOW)}–${usd(ALLIN_MID_HIGH)}) per person per day on a standard budget, room, food, city transport and one paid sight included. A saving day is up to about ${yen(ALLIN_SAVE_CEILING)} (${usd(ALLIN_SAVE_CEILING)}) with a room under ¥10,000 and chain meals; a comfort day is from about ${yen(ALLIN_TREAT_FLOOR)} (${usd(ALLIN_TREAT_FLOOR)}) with a ¥15,000+ room and one hotel-restaurant course. The room is priced at the bottom of each Tokyo lodging-tax band; long-distance trains and flights are extra. Dollars at ¥${FX_YEN_PER_USD} = US$1, the Federal Reserve rate for ${FX_RATE_DATE}.`,
   },
   {
@@ -620,7 +621,7 @@ const faqItems = [
     a: `Inside one city, ¥356–¥1,100: two or three subway rides at ¥178 on an IC card in Tokyo, or one day pass — ¥700 for the Tokyo Metro 24-hour Ticket, ¥820 for Osaka's Enjoy Eco Card on a weekday, ¥830 for Sapporo's weekday subway ticket, ¥1,100 for Kyoto's Subway & Bus 1-Day Pass. A day with a shinkansen leg adds ¥13,970 Tokyo–Kyoto or ¥19,560 Tokyo–Hiroshima on a reserved Nozomi. Fares from the operators, read 28 October to 16 November 2026.`,
   },
   {
-    q: "Is Japan expensive for tourists in 2026?",
+    q: "Is Japan expensive to visit in 2026?",
     a: `Not on the daily lines: a Tokyo subway ride is ¥178, a chain bowl of chuka soba ¥420, a Yoshinoya beef bowl ¥498, and the Tokyo Metropolitan Government Building decks are free. The room and long-distance rail are the expensive lines — a ¥13,970 shinkansen to Kyoto, a 7-day JR Pass at ¥50,000 online or ¥53,000 from an agency since the October 2026 price rise. At ¥${FX_YEN_PER_USD} to the dollar (${FX_RATE_DATE}), a standard day of ${yen(ALLIN_MID_LOW)}–${yen(ALLIN_MID_HIGH)} is ${usd(ALLIN_MID_LOW)}–${usd(ALLIN_MID_HIGH)}.`,
   },
   {
@@ -638,7 +639,9 @@ const faqItems = [
 // 16 Nov 2026 (task-jtk-20261116-03): "per day" put into title, H1 and meta for "japan travel
 // budget per day"; still no "Tokyo" in the title — Tokyo-only queries belong to tokyo-trip-cost.
 const TITLE = "Japan Travel Budget per Day 2026: Costs & Train Fares";
-const META = `Japan travel budget per day 2026: ${yen(ALLIN_MID_LOW)}–${yen(ALLIN_MID_HIGH)} (${usd(ALLIN_MID_LOW)}–${usd(ALLIN_MID_HIGH)}) standard, room included. Daily train costs, city passes and what to book before you fly.`;
+// 21 Dec 2026 (task jtk-20261221-C01): title kept (already changed 4 times); meta and opening now answer
+// "is Japan expensive" and "how much money per day" with the three tiers from the per-day table.
+const META = `Japan travel budget per day 2026: is Japan expensive? Up to ${yen(ALLIN_SAVE_CEILING)} saving, ${yen(ALLIN_MID_LOW)}–${yen(ALLIN_MID_HIGH)} standard, ${yen(ALLIN_TREAT_FLOOR)}+ comfort a day per person, room included.`;
 const ROUTE = "/guides/money/japan-travel-budget";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -726,7 +729,7 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Japan Travel Budget per Day (2026): <br />What a Day Costs, Trains and the JR Pass
+            Japan Travel Budget per Day 2026: <br />Costs &amp; Train Fares
           </h1>
           <p className={styles.heroSubtitle}>
             Every yen figure on this page is a published price — an operator&apos;s own fare, an
@@ -747,13 +750,15 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
         {/* Answer first — the paragraph the search result is asking for, before anything else. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
+            Is Japan expensive? Not day to day.{" "}
             <strong>
-              A day in Japan costs about {yen(ALLIN_MID_LOW)}–{yen(ALLIN_MID_HIGH)} ({usd(ALLIN_MID_LOW)}–{usd(ALLIN_MID_HIGH)}) per
-              person on a standard budget, with the room, three meals, city transport and one paid sight included.
+              A day in Japan costs up to about {yen(ALLIN_SAVE_CEILING)} ({usd(ALLIN_SAVE_CEILING)}) on a saving budget,{" "}
+              {yen(ALLIN_MID_LOW)}–{yen(ALLIN_MID_HIGH)} ({usd(ALLIN_MID_LOW)}–{usd(ALLIN_MID_HIGH)}) on a standard one and from
+              about {yen(ALLIN_TREAT_FLOOR)} ({usd(ALLIN_TREAT_FLOOR)}) for comfort, per person with the room, three meals, city
+              transport and one paid sight included.
             </strong>{" "}
-            A saving day is up to about {yen(ALLIN_SAVE_CEILING)} ({usd(ALLIN_SAVE_CEILING)}) with a room under ¥10,000
-            and chain meals, and a comfort day is from about {yen(ALLIN_TREAT_FLOOR)} ({usd(ALLIN_TREAT_FLOOR)}) with a
-            ¥15,000+ room and one hotel-restaurant course. Long-distance trains are a separate line: a reserved Nozomi
+            Saving means a room under ¥10,000 and chain meals; comfort means a ¥15,000+ room and one hotel-restaurant
+            course. Long-distance trains are a separate line: a reserved Nozomi
             from Tokyo to Kyoto is ¥13,970 one way. Dollars are converted at ¥{FX_YEN_PER_USD} = US$1, the Federal
             Reserve&apos;s H.10 rate for {FX_RATE_DATE}.
           </p>
@@ -793,7 +798,7 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
         {/* Table (1), 16 Nov 2026: the per-day answer by style, room included, with US$. */}
         <section className={styles.comparisonSection} data-placement="per-day-budget-table">
           <span className={styles.sectionLabel}>Per day, all in</span>
-          <h2 className={styles.sectionTitle}>How much does a trip to Japan cost per day in 2026?</h2>
+          <h2 className={styles.sectionTitle}>How much money do you need per day in Japan?</h2>
           <p className={styles.bodyText}>
             {yen(ALLIN_MID_LOW)}–{yen(ALLIN_MID_HIGH)} ({usd(ALLIN_MID_LOW)}–{usd(ALLIN_MID_HIGH)}) per person per day at a
             standard level, room included. The table shows where each yen goes, so you can swap any line for your
@@ -852,6 +857,9 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
           adPlacement="budget-top"
           headingLevel={3}
         />
+
+        {/* 21 Dec 2026 (C01): Stay22 hotel map under the answer — the room is the line that moves with the date. */}
+        <Stay22Map place="tokyoStation" />
 
         {/* Quick Answer Box */}
         <div className={styles.verdictBox}>

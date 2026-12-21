@@ -153,7 +153,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/japan-wireless-vs-ninja-wifi",
     badge: "Comparison",
-    title: "Japan Wireless vs Ninja WiFi 2026: Price, Data & Pickup",
+    title: "Japan Wireless vs Ninja WiFi: ¥9,960 vs ¥13,860 for 7 Days",
     desc: "Japan Wireless vs Ninja WiFi pocket WiFi: 7 days ¥9,960 (¥9,014 with code JTK10) vs ¥13,860 unlimited, 8 vs 5 devices, airport pickup at Narita, Haneda and Kansai, post-box vs counter return.",
     group: "reviews",
     city: "other",

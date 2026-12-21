@@ -95,7 +95,7 @@ const faq: FaqItem[] = [
 
 const related = [
   { href: "/guides/esim/japan-wireless-esim-review", label: "Japan Wireless eSIM Plans & Review 2026: 10% Off JTK10" },
-  { href: "/guides/esim/japan-wireless-vs-ninja-wifi", label: "Japan Wireless vs Ninja WiFi 2026: Price, Data & Pickup" },
+  { href: "/guides/esim/japan-wireless-vs-ninja-wifi", label: "Japan Wireless vs Ninja WiFi: ¥9,960 vs ¥13,860 for 7 Days" },
   { href: "/guides/esim/best-pocket-wifi-japan", label: "Pocket WiFi Japan 2026: WiFi Rental from ¥830/Day Compared" },
   { href: "/guides/esim/pocket-wifi-vs-esim-japan", label: "eSIM vs Pocket WiFi in Japan (2026): Cost per Day Compared" },
   { href: "/guides/esim/sakura-mobile-review", label: "Sakura Mobile Review 2026: eSIM & SIM Card Prices, Legit?" },

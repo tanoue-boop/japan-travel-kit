@@ -13,8 +13,13 @@ import { hakoneGlassMuseumTicket, yunessunTicket } from "../../../lib/klook-link
 // Odawara about 40 min or from Hakone-Yumoto about 25 min for Kojiri Togendai; sightseeing bus S or M line from
 // Gora about 20 min) and /entrance/ticket/ (printable discount: 1,700 / 1,200 / 500).
 // No Klook price is printed (Klook answers with 403).
+// Re-read 21 Dec 2026 (task jtk-20261221-C01, 1st title change): /entrance/ (prices and hours unchanged;
+// "closed in winter for 11 days from the day after Coming of Age Day"). Coming of Age Day 2027 is
+// Monday 11 January, so the closure is 12–22 January 2027; the top page agrees — the 30th-anniversary
+// exhibition runs to 11 Jan 2027 and the next one opens 23 Jan 2027. The title leads with the museum's
+// own English name, Hakone Venetian Glass Museum, which searchers use next to "glass forest".
 const ROUTE = "/guides/attractions/hakone-glass-forest-museum-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-21");
 const OFFICIAL = "https://www.hakone-garasunomori.jp/entrance/";
 const HOURS = "https://www.hakone-garasunomori.jp/entrance/";
 
@@ -27,24 +32,24 @@ export default function HakoneGlassForestMuseumTicketsPage({ updated }: { update
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Hakone Glass Forest"
-      title="Hakone Glass Forest Museum 2026: Ticket Price & Hours"
-      description="Hakone Glass Forest (Venetian Glass Museum) in Sengokuhara: ¥1,800 for adults, ¥1,300 students, ¥600 children. Open 10:00–17:30; bus from Hakone-Yumoto."
-      h1={<>Hakone Glass Forest Museum 2026: <br />Ticket Price &amp; Hours</>}
+      crumb="Hakone Venetian Glass Museum (Glass Forest)"
+      title="Hakone Venetian Glass Museum (Glass Forest) 2026: ¥1,800"
+      description="Hakone Venetian Glass Museum (Glass Forest) 2026: ¥1,800 adults, ¥1,300 students, ¥600 children; 10:00–17:30. Closed 12–22 January 2027 (winter break)."
+      h1={<>Hakone Venetian Glass Museum (Glass Forest) 2026: <br />¥1,800</>}
       subtitle="The Venetian glass museum and garden in Sengokuhara, Hakone: what entry costs, opening hours, the winter closure and the bus."
       badges={[`Checked ${CHECKED}`, "¥1,800 adult", "Sengokuhara, Hakone"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            Entry to the <strong>Hakone Glass Forest</strong> (Venetian Glass Museum) is <strong>¥1,800 for adults</strong>,
-            ¥1,300 for high school and university students and ¥600 for elementary and junior high school children.
-            Visitors aged 65 and over pay ¥1,700.
+            Entry to the <strong>Hakone Venetian Glass Museum</strong> (Hakone Glass Forest) is{" "}
+            <strong>¥1,800 for adults</strong>, ¥1,300 for high school and university students and ¥600 for elementary
+            and junior high school children; it opens <strong>10:00–17:30</strong> (last entry 17:00). It is{" "}
+            <strong>closed from 12 to 22 January 2027</strong>, the 11 days after Coming of Age Day.
           </p>
           <p className={styles.bodyText}>
-            It opens 10:00–17:30 (last entry 17:00) and closes for 11 days in winter, from the day after Coming of Age
-            Day in January. From Hakone-Yumoto, the Tozan bus for Kojiri Togendai takes about 25 minutes. Klook sells
-            admission tickets. Hakone Glass Forest, checked {CHECKED}.
+            Visitors aged 65 and over pay ¥1,700. From Hakone-Yumoto, the Tozan bus for Kojiri Togendai takes about 25
+            minutes. Klook sells admission tickets. Hakone Glass Forest, checked {CHECKED}.
           </p>
         </>
       }
@@ -90,6 +95,21 @@ export default function HakoneGlassForestMuseumTicketsPage({ updated }: { update
           },
         },
         {
+          label: "January closure",
+          title: "When is the Hakone Glass Forest closed in January 2027?",
+          stay22: "hakone",
+          body: (
+            <p className={styles.bodyText}>
+              <strong>From Tuesday 12 to Friday 22 January 2027.</strong> The museum closes for 11 days from the day
+              after Coming of Age Day (11 January 2027) and reopens on 23 January, when its next exhibition starts. Hours
+              can also change in bad weather, so check the{" "}
+              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>official page</a> before a January visit.
+              Last checked: {CHECKED}.
+            </p>
+          ),
+          ctas: [{ href: hakoneGlassMuseumTicket.url, label: "Book for another date on Klook →" }],
+        },
+        {
           label: "Hours and access",
           title: "When is it open and how do you get there?",
           body: (
@@ -119,7 +139,7 @@ export default function HakoneGlassForestMuseumTicketsPage({ updated }: { update
       }
       faq={[
         {
-          q: "How much is the Hakone Glass Forest?",
+          q: "How much is the Hakone Venetian Glass Museum (Glass Forest)?",
           a: `¥1,800 for adults, ¥1,300 for high school and university students, ¥600 for elementary and junior high school children, and ¥1,700 for visitors aged 65+. Checked ${CHECKED}.`,
         },
         {
@@ -127,8 +147,8 @@ export default function HakoneGlassForestMuseumTicketsPage({ updated }: { update
           a: "10:00–17:30, with last entry at 17:00.",
         },
         {
-          q: "Is it closed in winter?",
-          a: "Yes, for 11 days from the day after Coming of Age Day in January. Hours can also change in bad weather.",
+          q: "When is the Hakone Glass Forest closed in January 2027?",
+          a: "From 12 to 22 January 2027: 11 days from the day after Coming of Age Day (11 January). It reopens on 23 January. Hours can also change in bad weather.",
         },
         {
           q: "How do I get there by bus?",

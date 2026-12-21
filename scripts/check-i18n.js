@@ -361,10 +361,12 @@ const SEARCH_TERMS = {
     ko: "도쿄 교통",
     th: "การเดินทางในโตเกียว",
   },
+  // 21 Dec 2026 (C01): zh-tw and ko titles now lead with the landing queries "skyliner nex 比較" and
+  // 스카이라이너 나리타익스프레스 비교.
   "/guides/transport/skyliner-vs-nex": {
-    "zh-tw": "Skyliner vs 成田特快",
+    "zh-tw": "Skyliner NEX 比較",
     "zh-cn": "Skyliner 和成田特快",
-    ko: "스카이라이너 vs 나리타 익스프레스",
+    ko: "스카이라이너 나리타익스프레스 비교",
     th: "เดินทางจากสนามบินนาริตะเข้าโตเกียว",
   },
   // Added 2026-12-10 (2026-12-09 TR01): the overnight trip as each market's results write it —
@@ -492,7 +494,8 @@ const SEARCH_TERMS = {
     "zh-tw": "河口湖一日遊",
     "zh-cn": "河口湖一日游",
     ko: "가와구치코 당일치기",
-    th: "คาวากุจิโกะ เช้าเย็นกลับ",
+    // 21 Dec 2026 (C01): the Thai landing queries are the Shinjuku–Kawaguchiko train.
+    th: "รถไฟชินจูกุ–คาวากุจิโกะ",
   },
   // Added 2026-12-01 (TR01): the garden's name as Korean, Taiwan / Hong Kong and Simplified
   // results write it (Thai results keep the Latin name).
@@ -574,7 +577,8 @@ const SEARCH_TERMS = {
   // JR East's Thai page and Thai results keep the Latin name.
   "/guides/transport/jr-east-pass": {
     "zh-tw": "JR東日本鐵路周遊券",
-    "zh-cn": "JR东日本铁路周游券",
+    // 21 Dec 2026 (C01): zh-cn title leads with "JR东日本Pass" (the landing query); 铁路周游券 stays in the H1.
+    "zh-cn": "JR东日本Pass",
     ko: "JR 동일본 패스",
     th: "JR East Pass",
   },

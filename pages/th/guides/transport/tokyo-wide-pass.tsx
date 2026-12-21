@@ -1215,7 +1215,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
             { href: "/th/guides/transport/jr-east-pass", title: "JR East Pass 2026: ราคา ¥35,000 โทโฮคุ นากาโนะ นีงาตะ คุ้มไหม" },
             { href: "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "GALA Yuzawa เปิดเดือนไหน 2026-27" },
             { href: "/th/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ" },
-            { href: "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "คาวากุจิโกะ เช้าเย็นกลับ 2026: รถบัส รถไฟ" },
+            { href: "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "รถไฟชินจูกุ–คาวากุจิโกะ 2026: ¥4,200 เที่ยวกลับสุดท้าย 17:41" },
             { href: "/guides/attractions/nikko-day-trip", title: "เที่ยวนิกโก้จากโตเกียว (2026): การเดินทาง ค่าใช้จ่าย และควรไปทัวร์ไหม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "เที่ยวคารุอิซาวะจากโตเกียว (2026): เวลาชินคันเซ็น และทัวร์หรือเที่ยวเอง (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },

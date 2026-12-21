@@ -49,13 +49,18 @@ import {
  * ¥330 a day (100%), Mini ¥220 a day (80%), ¥43,000 for a lost router without insurance;
  * extra battery from ¥110 a day. Ninja WiFi's 7- and 14-day figures are its daily price × days
  * (rental only), our arithmetic.
+ *
+ * 21 Dec 2026 (task jtk-20261221-C01, 1st title change): the booking-info call re-run for a
+ * 12–18 Jan 2027 airport pickup gives the same totals (7 days ¥9,960 / ¥9,014 with JTK10; 14 days
+ * ¥13,623 / ¥12,311). ninjawifi.com still 403; its plan page in the search index still lists
+ * Infinite Unlimited at ¥1,980 a day (1 device). The title now carries both 7-day prices.
  */
 const ROUTE = "/guides/esim/japan-wireless-vs-ninja-wifi";
 const TAG = pageTag(ROUTE);
-const TITLE = "Japan Wireless vs Ninja WiFi 2026: Price, Data & Pickup";
+const TITLE = "Japan Wireless vs Ninja WiFi: ¥9,960 vs ¥13,860 for 7 Days";
 const DESCRIPTION =
-  "Japan Wireless vs Ninja WiFi: 7 days ¥9,960 (¥9,014 with code JTK10) vs ¥13,860 for unlimited data, 8 vs 5 devices, post-box vs airport-counter return.";
-const CHECKED = "2026-12-12";
+  "Japan Wireless vs Ninja WiFi: 7 days unlimited ¥9,960 (¥9,014 with code JTK10) vs ¥13,860, 8 vs 5 devices. Ninja WiFi wins for an airport-counter return.";
+const CHECKED = "2026-12-21";
 
 const yen = (n: number) => `¥${n.toLocaleString("en-US")}`;
 const JW_URL = jwPocketWifiUrl("en");
@@ -160,6 +165,11 @@ export default function JapanWirelessVsNinjaWifiPage({ updated }: { updated: Pag
           router back at an airport counter — Japan Wireless goes back only by post, in a prepaid envelope, by noon the
           day after the rental ends.
         </p>
+        <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+          <a href={JW_URL} target="_blank" rel={JW_REL} className={styles.pickCta} data-placement="jw-vs-ninja-answer">
+            Rent Japan Wireless pocket WiFi ({COUPON}: {COUPON_PCT}% off) →
+          </a>
+        </div>
       </section>
 
       <section className={styles.comparisonSection}>

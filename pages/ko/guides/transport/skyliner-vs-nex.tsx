@@ -41,11 +41,14 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/transport/skyliner-vs-nex";
-const TITLE = "스카이라이너 vs 나리타 익스프레스(N'EX) 비교 2026: 나리타공항 도쿄 시내 가는법";
-const H1_LINE = "스카이라이너 vs 나리타 익스프레스(N'EX) 비교:";
-const H1_REST = "나리타공항 도쿄 시내 가는법(2026)";
+// 21 Dec 2026 (task jtk-20261221-C01, 1st title change): the landing query 스카이라이너 나리타익스프레스
+// 비교 leads the title, H1 and breadcrumb (Google showed the result as "일본 여행 준비 가이드 / …"), with
+// both one-way fares in the title. Fares as re-read for the English and zh-tw editions on 21 Dec 2026.
+const TITLE = "스카이라이너 나리타익스프레스 비교 2026: ¥2,580 vs ¥3,140";
+const H1_LINE = "스카이라이너 나리타익스프레스 비교 2026:";
+const H1_REST = "¥2,580 vs ¥3,140";
 const DESC =
-  "스카이라이너 vs 나리타 익스프레스(N'EX): 스카이라이너는 ¥2,580, 우에노까지 41분. N'EX는 도쿄역까지 ¥3,140, 53분이고 신주쿠는 ¥3,330입니다. 요금, 소요 시간, 정차역을 표 하나로 비교했습니다.";
+  "스카이라이너 나리타익스프레스 비교: 우에노·아사쿠사는 스카이라이너 ¥2,580·41분, 도쿄역·신주쿠·시부야는 N'EX ¥3,140~·53분. 왕복은 ¥4,500 vs ¥5,200.";
 
 const CHECKED_ISO = "2026-11-03";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
@@ -177,6 +180,10 @@ const destinationRows = [
 
 const faqItems: FaqItem[] = [
   {
+    q: "스카이라이너와 나리타 익스프레스 차이는?",
+    a: `스카이라이너는 게이세이 전철의 특급으로 나리타공항 제2·3터미널에서 게이세이 우에노까지 41분, ¥2,580입니다. 나리타 익스프레스(N'EX)는 JR 동일본의 특급으로 도쿄역까지 53분, ¥3,140이며 신주쿠·시부야(¥3,330)와 요코하마(¥4,480)까지 환승 없이 갑니다. JR 패스로는 N'EX만 탈 수 있습니다. 외국 여권 소지자용 왕복은 스카이라이너 ¥4,500, N'EX ¥5,200입니다. 요금은 ${NEX_CHECKED}에 keisei.co.jp와 jreast.co.jp에서 확인했습니다.`,
+  },
+  {
     q: "스카이라이너와 N'EX 중 어느 쪽이 더 빠른가요?",
     a: `스카이라이너의 정차역까지 이동하는 경우에는 스카이라이너가 더 빠릅니다. 게이세이는 나리타공항 제2·3터미널에서 닛포리까지 최단 36분, 게이세이 우에노까지 41분으로 안내하며 1시간에 3편 운행합니다. JR 동일본의 가장 빠른 나리타 익스프레스(N'EX)는 나리타공항에서 도쿄역까지 53분입니다. N'EX를 이용하면 도쿄역, 신주쿠, 시부야, 요코하마까지 환승 없이 갈 수 있지만 스카이라이너는 닛포리에서 JR로 갈아타야 하므로, 절약한 시간이 환승 과정에서 다시 소요될 수 있습니다. ${NEX_CHECKED}에 keisei.co.jp와 jreast.co.jp에서 확인했습니다.`,
   },
@@ -249,7 +256,7 @@ const tripPrep = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE.ko, { label: "스카이라이너 vs N'EX 비교" }];
+const trail: Crumb[] = [...TRAIL_BASE.ko, { label: "스카이라이너 나리타익스프레스 비교" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -297,7 +304,8 @@ export default function KoSkylinerVsNexPage({ updated }: { updated: PageUpdated 
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>스카이라이너 vs N&apos;EX: 게이세이 스카이라이너는 정차역까지 이동할 때 더 빠르고 저렴합니다. 나리타공항 제2·3터미널에서 우에노까지 41분, ¥2,580(온라인 구매 시 ¥2,310)이고, 나리타 익스프레스(N&apos;EX)는 도쿄역까지 53분, ¥3,140입니다.</strong> 도쿄역, 신주쿠, 시부야(환승 없이 ¥3,330, 스카이라이너는 닛포리에서 JR로 환승 필요), 요코하마(¥4,480)로 가거나 JR 패스가 있다면 N&apos;EX를 타세요. JR 패스로 N&apos;EX는 탈 수 있지만 스카이라이너는 탈 수 없습니다. 외국 여권 소지자가 왕복으로 이용한다면 스카이라이너 온라인 왕복은 ¥4,500, N&apos;EX 도쿄 왕복 티켓은 ¥5,200입니다.
+            <strong>우에노·아사쿠사라면 스카이라이너, 신주쿠·시부야·도쿄역이라면 나리타 익스프레스(N&apos;EX)입니다.</strong>{" "}
+            <strong>게이세이 스카이라이너는 정차역까지 이동할 때 더 빠르고 저렴합니다. 나리타공항 제2·3터미널에서 우에노까지 41분, ¥2,580(온라인 구매 시 ¥2,310)이고, 나리타 익스프레스(N&apos;EX)는 도쿄역까지 53분, ¥3,140입니다.</strong> 도쿄역, 신주쿠, 시부야(환승 없이 ¥3,330, 스카이라이너는 닛포리에서 JR로 환승 필요), 요코하마(¥4,480)로 가거나 JR 패스가 있다면 N&apos;EX를 타세요. JR 패스로 N&apos;EX는 탈 수 있지만 스카이라이너는 탈 수 없습니다. 외국 여권 소지자가 왕복으로 이용한다면 스카이라이너 온라인 왕복은 ¥4,500, N&apos;EX 도쿄 왕복 티켓은 ¥5,200입니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -416,8 +424,9 @@ export default function KoSkylinerVsNexPage({ updated }: { updated: PageUpdated 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>비교표</span>
-          <h2 className={styles.sectionTitle}>스카이라이너와 N&apos;EX를 항목별로 비교하면?</h2>
+          <h2 className={styles.sectionTitle}>스카이라이너와 나리타 익스프레스 차이는?</h2>
           <p className={styles.bodyText}>
+            <strong>스카이라이너는 게이세이의 우에노·닛포리행(¥2,580, 41분), 나리타 익스프레스는 JR의 도쿄역·신주쿠·시부야·요코하마행(¥3,140~, 53분~)이며 JR 패스는 N&apos;EX에만 쓸 수 있습니다.</strong>{" "}
             우에노까지는 스카이라이너가 시간과 요금 모두 유리합니다. 41분, ¥2,580이고 N&apos;EX는 도쿄역까지 53분, ¥3,140입니다. N&apos;EX가 유리한 목적지는 스카이라이너로 환승 없이 갈 수 없는 도쿄역, 신주쿠, 시부야, 요코하마뿐입니다.
           </p>
           <div className={styles.tableWrap}>

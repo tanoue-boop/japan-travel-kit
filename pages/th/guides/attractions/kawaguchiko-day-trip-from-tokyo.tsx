@@ -49,10 +49,27 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo";
-const TITLE = "คาวากุจิโกะ เช้าเย็นกลับ 2026: รถบัส รถไฟ";
-const H1 = "โตเกียวไปทะเลสาบคาวากุจิโกะ เช้าเย็นกลับ (2026): รถบัส รถไฟ หรือทัวร์";
+// 21 Dec 2026 (task jtk-20261221-C01, 1st title change): the Thai landing queries are the train
+// between Shinjuku and Kawaguchiko, mostly the way back (รถไฟคาวากุจิโกะไปชินจูกุ), so the title, H1
+// and breadcrumb lead with รถไฟชินจูกุ–คาวากุจิโกะ and carry the fare and the last train back.
+// fujikyu-railway.jp/fujikaiyuu/ read 21 Dec 2026 (timetable from 14 Mar 2026): Shinjuku–Kawaguchiko
+// ¥4,200 (fare ¥2,580 + limited express ¥1,620), fastest 1 h 53 min down; up trains from Kawaguchiko
+// 14:08 / 14:58 / 16:48 / 17:41 daily, plus 15:39 (no. 94, weekdays 22 Oct–29 Dec and 12 Jan–26 Feb,
+// not 4–8 Jan) and 16:12 (no. 78, weekends and holidays 24 Oct–28 Feb, also 30–31 Dec); the 17:41 reaches
+// Shinjuku 19:48 on weekdays and 19:40 on weekends and holidays.
+const TITLE = "รถไฟชินจูกุ–คาวากุจิโกะ 2026: ¥4,200 เที่ยวกลับสุดท้าย 17:41";
+const H1 = "รถไฟชินจูกุ–คาวากุจิโกะ 2026: ¥4,200 เที่ยวกลับสุดท้าย 17:41";
 const DESC =
-  "ไปคาวากุจิโกะ: รถบัส ¥2,200 (1 ชม. 45 นาที) รถไฟฟูจิไคยู ¥4,200 (1 ชม. 53 นาที) หรือทัวร์";
+  "รถไฟชินจูกุ–คาวากุจิโกะ: ฟูจิไคยู ¥4,200 เร็วสุด 1 ชม. 53 นาที ขากลับจากคาวากุจิโกะเที่ยวสุดท้าย 17:41 น. หรือรถบัส ¥2,200 สำหรับเที่ยวเช้าเย็นกลับ";
+const TRAIN_CHECKED = dateLabel("2026-12-21", LOCALE);
+const KAIYU_URL = "https://www.fujikyu-railway.jp/fujikaiyuu/";
+const upTrainRows = [
+  ["สรุป: เที่ยวสุดท้าย (ฟูจิไคยู 48)", "17:41", "19:48 (วันหยุด 19:40)", "ทุกวัน"],
+  ["ฟูจิไคยู 32", "14:08", "16:08 (วันหยุด 16:06)", "ทุกวัน"],
+  ["ฟูจิไคยู 36", "14:58", "16:59 (วันหยุด 16:58)", "ทุกวัน"],
+  ["ฟูจิไคยู 94 / 78 (ขบวนเสริม)", "15:39 / 16:12", "17:45 / 18:29", "94 วันธรรมดา 22 ต.ค.–29 ธ.ค. และ 12 ม.ค.–26 ก.พ. (ยกเว้น 4–8 ม.ค.) · 78 วันหยุด 24 ต.ค.–28 ก.พ."],
+  ["ฟูจิไคยู 44", "16:48", "18:48 (วันหยุด 18:46)", "ทุกวัน"],
+];
 
 /** Everything on this page except the Mt. Fuji Pass was read off its operator on this date. */
 const CHECKED = dateLabel("2026-10-21", LOCALE);
@@ -199,6 +216,10 @@ const steps = [
 // The first five go into FAQPage, as on the English page.
 const faqItems: FaqItem[] = [
   {
+    q: "รถไฟจากคาวากุจิโกะกลับชินจูกุ เที่ยวสุดท้ายกี่โมง",
+    a: `รถไฟด่วนพิเศษฟูจิไคยูเที่ยวสุดท้ายออกจากคาวากุจิโกะ 17:41 น. ถึงชินจูกุ 19:48 น. ในวันธรรมดา และ 19:40 น. ในวันหยุด ราคา ¥4,200 ขบวนกลับปกติออก 14:08, 14:58, 16:48 และ 17:41 น. ทุกวัน ถ้าพลาดรถไฟ รถบัสทางด่วนเที่ยวสุดท้ายออก 20:15 น. ตรวจสอบกับ Fujikyu Railway เมื่อ ${TRAIN_CHECKED}`,
+  },
+  {
     q: "เดินทางจากโตเกียวไปคาวากุจิโกะอย่างไร",
     a: `นั่งรถบัสทางด่วนจาก Busta Shinjuku โดย Fujikyu และ Keio ระบุเวลาไปสถานีคาวากุจิโกะประมาณ 1 ชั่วโมง 45 นาที ไม่ต้องเปลี่ยนรถ ผู้ใหญ่ ¥2,200 หรือ ¥2,000 ถ้าจ่ายออนไลน์ รถเที่ยวแรก 06:45 น. ถ้านั่งรถไฟ รถไฟด่วนพิเศษฟูจิไคยูวิ่งจากชินจูกุถึงคาวากุจิโกะเร็วสุด 1 ชั่วโมง 53 นาที เที่ยวเดียว ¥4,200 วันละ 4 เที่ยว หากต้องการนั่งรถไฟในราคาที่ถูกกว่า ให้นั่ง JR สายชูโอไปสถานีโอสึกิ แล้วเปลี่ยนขบวนไปสายฟูจิคิวโกะ ช่วงสายฟูจิคิวโกะราคา ¥1,170 ตรวจสอบเมื่อ ${NOW}`,
   },
@@ -314,7 +335,7 @@ const tourPicks = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE.th, { label: "เที่ยวคาวากุจิโกะเช้าเย็นกลับจากโตเกียว" }];
+const trail: Crumb[] = [...TRAIL_BASE.th, { label: "รถไฟชินจูกุ–คาวากุจิโกะ" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -354,7 +375,7 @@ export default function ThKawaguchikoDayTripFromTokyoPage({ updated }: { updated
     <>
       <Head>
         {seoTags({ route: ROUTE, title: TITLE, desc: DESC })}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems.slice(0, 5)) }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -385,7 +406,22 @@ export default function ThKawaguchikoDayTripFromTokyoPage({ updated }: { updated
         <Disclosure />
 
         <section className={styles.bodySection}>
-          <p className={styles.bodyText}>รถบัสทางด่วนจาก Busta Shinjuku ไปสถานีคาวากุจิโกะใช้เวลาประมาณ 1 ชั่วโมง 45 นาที ค่าโดยสารเที่ยวเดียว ¥2,200 (ชำระเงินออนไลน์ ¥2,000) รถขาไปเที่ยวแรกออก 06:45 น. และรถขากลับเที่ยวสุดท้ายออก 20:15 น. รถไฟด่วนพิเศษฟูจิไคยู (Fuji Excursion) ของ JR และ Fujikyu วิ่งจากชินจูกุถึงคาวากุจิโกะเร็วสุด 1 ชั่วโมง 53 นาที ราคา ¥4,200 วันละ 4 เที่ยว ทุกที่นั่งเป็นแบบระบุที่นั่ง ทัวร์คาวากุจิโกะ 1 วันจากโตเกียวพาเที่ยวประมาณ 5 จุดในวันเดียว เช่นเจดีย์ชูเรโตะ สวนโออิชิ และโอชิโนะ ฮัคไค ส่วนการเดินทางไปเองจะเที่ยวได้ 2–3 จุด ค่าโดยสารและเวลาจาก Fujikyu Bus, Keio และ Fujikyu Railway ตรวจสอบเมื่อ {NOW}</p>
+          <p className={styles.bodyText}><strong>รถไฟด่วนพิเศษฟูจิไคยูจากชินจูกุถึงคาวากุจิโกะใช้เวลาเร็วสุด 1 ชั่วโมง 53 นาที ราคา ¥4,200 และขบวนกลับจากคาวากุจิโกะเที่ยวสุดท้ายออก 17:41 น. ถึงชินจูกุ 19:48 น. (วันหยุด 19:40 น.)</strong> ตารางเวลาจาก Fujikyu Railway ตรวจสอบเมื่อ {TRAIN_CHECKED} รถบัสทางด่วนจาก Busta Shinjuku ไปสถานีคาวากุจิโกะใช้เวลาประมาณ 1 ชั่วโมง 45 นาที ค่าโดยสารเที่ยวเดียว ¥2,200 (ชำระเงินออนไลน์ ¥2,000) รถขาไปเที่ยวแรกออก 06:45 น. และรถขากลับเที่ยวสุดท้ายออก 20:15 น. รถไฟด่วนพิเศษฟูจิไคยู (Fuji Excursion) ของ JR และ Fujikyu วิ่งจากชินจูกุถึงคาวากุจิโกะเร็วสุด 1 ชั่วโมง 53 นาที ราคา ¥4,200 วันละ 4 เที่ยว ทุกที่นั่งเป็นแบบระบุที่นั่ง ทัวร์คาวากุจิโกะ 1 วันจากโตเกียวพาเที่ยวประมาณ 5 จุดในวันเดียว เช่นเจดีย์ชูเรโตะ สวนโออิชิ และโอชิโนะ ฮัคไค ส่วนการเดินทางไปเองจะเที่ยวได้ 2–3 จุด ค่าโดยสารและเวลาจาก Fujikyu Bus, Keio และ Fujikyu Railway ตรวจสอบเมื่อ {NOW}</p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <h2 className={styles.sectionTitle}>รถไฟจากคาวากุจิโกะกลับชินจูกุ เที่ยวสุดท้ายกี่โมง?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}><strong>รถไฟฟูจิไคยูเที่ยวสุดท้ายออกจากคาวากุจิโกะ 17:41 น. ถึงชินจูกุ 19:48 น. (วันหยุด 19:40 น.) ราคา ¥4,200</strong> ทุกที่นั่งเป็นแบบระบุที่นั่ง เปิดขาย 1 เดือนก่อนวันเดินทางตั้งแต่ 10:00 น. ถ้าพลาดขบวนนี้ รถบัสทางด่วนกลับชินจูกุเที่ยวสุดท้ายออกจากสถานีคาวากุจิโกะ 20:15 น.</p>
+          <Table head={["ขบวน (คาวากุจิโกะ → ชินจูกุ)", "ออกจากคาวากุจิโกะ", "ถึงชินจูกุ", "วันที่วิ่ง"]} rows={upTrainRows} />
+          <p className={styles.bodyText} style={noteStyle}>
+            ตรวจสอบล่าสุด: {TRAIN_CHECKED} ·{" "}
+            <a href={KAIYU_URL} target="_blank" rel="noopener noreferrer">Fujikyu Railway ตารางเวลารถไฟฟูจิไคยู</a> (ตารางเวลาตั้งแต่ 14 มี.ค. 2026; 30–31 ธ.ค. ใช้ตารางวันหยุด)
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={BUS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              จองที่นั่งรถบัสชินจูกุ–คาวากุจิโกะบน Klook →
+            </KlookLink>
+          </div>
         </section>
 
         <KlookSameDayCards

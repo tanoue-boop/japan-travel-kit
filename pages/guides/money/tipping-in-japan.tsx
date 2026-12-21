@@ -9,6 +9,8 @@ import { tippingTripPrep } from "../../../lib/klook-links";
 import { EsimCtaBottom } from "../../../components/EsimCta";
 import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
 import EsimQuickLine from "../../../components/EsimQuickLine";
+import { InboundCta } from "../../../components/InboundGuide";
+import { AT_HANEDA_FROM, AT_NARITA_FROM, airportTaxiUrls } from "../../../lib/inbound-partners";
 
 const PLAIN_REL = "noopener noreferrer nofollow";
 
@@ -88,18 +90,26 @@ const situationRows = [
   },
 ];
 
+// 21 Dec 2026 (task jtk-20261221-C01): the taxi questions are the biggest group of landing
+// queries ("do you tip taxi drivers in japan", "should you tip taxi drivers"), so the taxi answer
+// comes second in the FAQ and gets its own H2. Airport Taxi /en and /en/rates read 21 Dec 2026:
+// "Our flat rate includes all highway charges and taxes", "No hidden or extra fees".
 const faqItems = [
   {
     q: "Do you tip in Japan?",
     a: `No. JNTO says it is not common to tip in bars, cafes, restaurants, taxis or hotels in Japan, and that a service charge is usually included in the bill. The narrow exceptions are a top luxury ryokan and a private guide or interpreter, and even there a tip is not expected. Read on ${CHECKED}.`,
   },
   {
-    q: "Is it rude to tip in Japan?",
-    a: `Not tipping is never rude: JNTO says it is not rude at all to pay the bill without a tip. Offering extra for very good service is OK on JNTO's own blog, but some staff refuse it, and JNTO's cost guide says a tip may be politely refused. Read on ${CHECKED}.`,
+    q: "Do you tip taxi drivers in Japan?",
+    a: `No. JNTO's taxi guide says taxi drivers, like other service-industry professionals in Japan, do not expect or accept tips; you pay the meter and get your exact change back. From Narita or Haneda, a fixed or flat-rate fare into Tokyo removes the meter as well. Read on ${CHECKED}.`,
   },
   {
-    q: "Do you tip taxi drivers in Japan?",
-    a: `No. JNTO's taxi guide says taxi drivers, like other service-industry professionals in Japan, do not expect or accept tips. Pay the meter fare, or ask for a fixed fare from Narita or a flat-rate fare from Haneda into Tokyo. Read on ${CHECKED}.`,
+    q: "Do you tip at a ryokan in Japan?",
+    a: `No, not at an ordinary ryokan. JNTO says tipping is not customary except at top luxury ryokan, where some guests hand a kokorozuke in an envelope to the staff member who first serves tea in the room. It is optional and never expected. Read on ${CHECKED}.`,
+  },
+  {
+    q: "Is it rude to tip in Japan?",
+    a: `Not tipping is never rude: JNTO says it is not rude at all to pay the bill without a tip. Offering extra for very good service is OK on JNTO's own blog, but some staff refuse it, and JNTO's cost guide says a tip may be politely refused. Read on ${CHECKED}.`,
   },
   {
     q: "Should you tip tour guides in Japan?",
@@ -113,9 +123,11 @@ const faqItems = [
 
 // C01 (23 Nov 2026): 22 impressions at 9.3, 0 clicks; the landing queries are "tipping etiquette
 // in japan 2026", so the rule and the count of exceptions lead the title, H1 and meta.
-const TITLE = "Tipping in Japan 2026: Etiquette (Don't Tip, 3 Exceptions)";
+// 21 Dec 2026 (C01), 2nd and last title change since the page was restored on 14 Nov (23 Nov was the 1st):
+// the question searchers type, answered in the title.
+const TITLE = "Do You Tip in Japan? No: Taxis, Hotels & 3 Exceptions 2026";
 const DESCRIPTION =
-  "Tipping etiquette in Japan 2026: don't tip in restaurants, taxis or hotels (JNTO). 3 exceptions: tour guides, interpreters and top luxury ryokan.";
+  "Do you tip in Japan? No: taxi drivers do not expect or accept tips, nor do restaurants or hotels (JNTO). 3 exceptions: guides, interpreters, luxury ryokan.";
 const ROUTE = "/guides/money/tipping-in-japan";
 const PAGE_URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
@@ -146,7 +158,7 @@ export default function TippingInJapanPage({ updated }: { updated: PageUpdated }
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "FAQPage",
-              mainEntity: faqItems.map((item) => ({
+              mainEntity: faqItems.slice(0, 5).map((item) => ({
                 "@type": "Question",
                 name: item.q,
                 acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -168,7 +180,7 @@ export default function TippingInJapanPage({ updated }: { updated: PageUpdated }
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Money & Payment", item: "https://www.japan-travel-kit.com/guides/money" },
-                { "@type": "ListItem", position: 4, name: "Tipping in Japan", item: PAGE_URL },
+                { "@type": "ListItem", position: 4, name: "Do You Tip in Japan?", item: PAGE_URL },
               ],
             }),
           }}
@@ -190,7 +202,7 @@ export default function TippingInJapanPage({ updated }: { updated: PageUpdated }
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Tipping in Japan</span>
+          <span className={styles.breadCurrent}>Do You Tip in Japan?</span>
         </div>
       </div>
 
@@ -199,7 +211,7 @@ export default function TippingInJapanPage({ updated }: { updated: PageUpdated }
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Tipping in Japan 2026: <br />Etiquette Rules (Don&apos;t Tip, 3 Exceptions)
+            Do You Tip in Japan? <br />No: Taxis, Hotels &amp; 3 Exceptions 2026
           </h1>
           <p className={styles.heroSubtitle}>
             Situation by situation, what Japan&apos;s national tourism organization says about tips, and what shows
@@ -226,8 +238,9 @@ export default function TippingInJapanPage({ updated }: { updated: PageUpdated }
         {/* The answer first: the opening paragraph of the body (C01, 23 Nov 2026: 3 sentences). */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>You do not tip in Japan: the Japan National Tourism Organization (JNTO) says it is not common to tip in
-            restaurants, bars, cafes, taxis or hotels, and taxi drivers do not expect or accept tips.</strong> What you
+            <strong>No, you do not tip in Japan — not taxi drivers, not restaurants, not hotels: the Japan National
+            Tourism Organization (JNTO) says taxi drivers do not expect or accept tips, and that it is not common to tip
+            in restaurants, bars, cafes or hotels.</strong> What you
             may see instead is a service charge, which JNTO says is usually included in a restaurant bill, while
             first-class hotels may add 10 to 15%. The 3 exceptions are a private tour guide, an interpreter and a top
             luxury ryokan, and even there a tip is optional and goes in an envelope (read on {CHECKED}).
@@ -252,6 +265,32 @@ export default function TippingInJapanPage({ updated }: { updated: PageUpdated }
           <p className={styles.bodyText}>
             If you do give one, put the cash in an envelope (sold at convenience stores, stationery stores and 100 yen
             stores) and hand it over discreetly.
+          </p>
+        </section>
+
+        {/* C01 (21 Dec 2026): the taxi and ryokan questions, each answered in the first sentence. */}
+        <section className={styles.bodySection}>
+          <h2 className={styles.sectionTitle}>Do You Tip Taxi Drivers in Japan?</h2>
+          <p className={styles.bodyText}>
+            <strong>No: pay the meter and take your change.</strong> JNTO says taxi drivers in Japan do not expect or
+            accept tips, so a driver hands back the exact change. From Narita and Haneda, ask for the fixed or flat-rate
+            fare into Tokyo, or book a pre-paid transfer: Airport Taxi&apos;s flat rate includes highway tolls and taxes
+            with no extra fees (from {AT_HANEDA_FROM} from Haneda and {AT_NARITA_FROM} from Narita per car to central
+            Tokyo, read 21 December 2026).
+          </p>
+          <InboundCta
+            placement="c01-tipping-taxi"
+            href={airportTaxiUrls.home}
+            label="Book a fixed-fare airport taxi →"
+            heading="No meter, no tip question"
+          >
+            A fixed price per car, tolls and taxes included, booked in English before you land.
+          </InboundCta>
+          <h2 className={styles.sectionTitle} style={{ marginTop: "2rem" }}>Do You Tip at a Ryokan?</h2>
+          <p className={styles.bodyText}>
+            <strong>No, not at an ordinary ryokan.</strong> JNTO says tipping is not customary except at top luxury
+            ryokan, where some guests give a <em>kokorozuke</em> in an envelope to the staff member who first serves tea
+            in the room. It is optional and never expected.
           </p>
         </section>
 

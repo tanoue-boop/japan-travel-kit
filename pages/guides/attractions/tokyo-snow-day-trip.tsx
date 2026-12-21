@@ -67,29 +67,36 @@ const OWN = checkedLabel("2026-11-11");
 // 12/5; fujiten.net still says the 2026-27 season is planned to open in mid-December; GALA's season
 // (slopes from 19 Dec 2026 to 5 May 2027, gondola-only 12–18 Dec) via gala.co.jp in the search index,
 // whose site header gives 77 minutes from Tokyo by shinkansen.
-const RECHECKED = checkedLabel("2026-11-16");
+// Re-read 21 Dec 2026 (task jtk-20261221-C01): yeti-resort.com top page — open that day 9:00–22:00,
+// night 15:30–22:00, skiing on the A slope only, a little snow play beside the sled slope.
+// fujiten.net top page — the 2026-27 season is expected to open in late December; the Mt. Fuji
+// observation lift and deck has run since 5 Dec (no skiing). gala.co.jp/winter/information —
+// 17 Dec notice: the 19 Dec slope opening is postponed until enough snow falls, date to be
+// announced; 21 Dec: sightseeing operation only, gondola 8:00–16:30, snow play and sled slope
+// 8:10–16:00. Update the title when Fujiten or GALA opens its slopes.
+const TODAY = checkedLabel("2026-12-21");
 
 const placeRows = [
   {
     place: "Fujiyama Snow Resort Yeti",
     where: "Mt. Fuji 2nd Station, Shizuoka (1,300–1,450 m)",
     access: "Yeti's liner bus from Shinjuku, 2 h 30 min (from 5 Dec; fare includes a 1-day lift ticket), or a tour",
-    snowPlay: "Sled-only slope (planned early Dec) and snow play area (planned late Dec), kids room next to it",
-    season: "Open for 2026–27 when checked; 9:00–22:00 with night skiing from 15:30 on 16 Nov",
+    snowPlay: "Sled-only slope with a little snow play beside it (21 Dec); snow play area planned late Dec; kids room",
+    season: "Open now: 9:00–22:00, night skiing from 15:30; skiing on the A slope only (21 Dec)",
   },
   {
     place: "Fujiten Snow Resort",
     where: "North side of Mt. Fuji, Narusawa, Yamanashi",
     access: "Train to Kawaguchiko, then taxi about 20 min or the paid seasonal shuttle; or a tour",
     snowPlay: "Chibikko Ai Land kids' snow area, with sleds for hire",
-    season: "Opening planned mid-Dec 2026, to early Apr 2027; lifts 9:00–16:30",
+    season: "Slopes expected late Dec 2026, to early Apr 2027; only the Mt. Fuji observation lift runs now (from 5 Dec)",
   },
   {
     place: "GALA Yuzawa",
     where: "Echigo-Yuzawa, Niigata",
     access: "Shinkansen from Tokyo Station, 71 min on the fastest train; the station is inside the resort",
     snowPlay: "Yukiasobi Park: a sled course and a free snow play area",
-    season: "Slopes 19 Dec 2026 to 5 May 2027 (gondola-only days 12–18 Dec)",
+    season: "Slope opening (planned 19 Dec) postponed for lack of snow, date TBA; snow play and sledding 8:10–16:00 now",
   },
 ];
 
@@ -113,8 +120,12 @@ const gearRows = [
 // The first five go into FAQPage, ordered by the searches this page answers.
 const faqItems = [
   {
-    q: "When do Yeti, Fujiten and GALA Yuzawa open for 2026-27?",
-    a: `Yeti is open already: it was operating on 16 November 2026, from 9:00 to 22:00 with night skiing from 15:30, though its sled slope is planned for early December and its snow play area for late December. Fujiten expects to open in late December 2026. GALA Yuzawa opens its slopes on 19 December 2026 and runs to 5 May 2027, with gondola-only days from 12 to 18 December. Read on the resorts' own sites, ${RECHECKED}.`,
+    q: "Is there snow near Tokyo now? Which resorts are open?",
+    a: `Yes, on Mt. Fuji. On ${TODAY} Yeti is open 9:00–22:00 (skiing on the A slope only, sledding beside the sled slope), 2 hours 30 minutes from Shinjuku by its liner bus. GALA Yuzawa has postponed its 19 December slope opening for lack of snow but runs its gondola, snow play area and sled slope 8:10–16:00. Fujiten expects to open its slopes in late December 2026. Read on the resorts' own sites, ${TODAY}.`,
+  },
+  {
+    q: "Fujiten or GALA Yuzawa: which is better for a day trip?",
+    a: "GALA Yuzawa for skiing and the easiest transport: the shinkansen from Tokyo Station takes 71 minutes on the fastest train and stops inside the resort. Fujiten for snow play with a Mt. Fuji view, on a bus tour that adds Lake Kawaguchiko. In December 2026 neither has open slopes yet: GALA's opening is postponed (date to be announced) and Fujiten expects late December.",
   },
   {
     q: "Where can you see snow on a day trip from Tokyo?",
@@ -122,11 +133,11 @@ const faqItems = [
   },
   {
     q: "Can you play in the snow without skiing?",
-    a: "Yes. Yeti has a sled-only slope (planned to open in early December) and a snow play area (planned for late December), and Fujiten has the Chibikko Ai Land kids' snow area with sleds for hire at ¥800. Sleds are not allowed on Yeti's ski slopes. On Klook, the Yeti day trip sells a sledding package and the Fujiten & Oishi Park tour is a snow-play day.",
+    a: "Yes. Yeti has a sled-only slope (open on 21 December 2026) and a snow play area (planned for late December), GALA Yuzawa's snow play area and sled slope are open while its ski slopes wait for snow, and Fujiten has the Chibikko Ai Land kids' snow area with sleds for hire at ¥800. Sleds are not allowed on Yeti's ski slopes. On Klook, the Yeti day trip sells a sledding package and the Fujiten & Oishi Park tour is a snow-play day.",
   },
   {
     q: "Yeti or Fujiten: which is better for first-timers?",
-    a: "Yeti if you want the earliest season and the simplest transport: it opens in autumn and its liner bus leaves from Shinjuku. Fujiten if you want the Mt. Fuji view and a sightseeing stop in the same day: the Klook tour pairs it with Oishi Park on Lake Kawaguchiko. Fujiten expects to open in late December 2026.",
+    a: "Yeti if you want the earliest season and the simplest transport: it opens in autumn and its liner bus leaves from Shinjuku. Fujiten if you want the Mt. Fuji view and a sightseeing stop in the same day: the Klook tour pairs it with Oishi Park on Lake Kawaguchiko. Fujiten expects to open its slopes in late December 2026.",
   },
   {
     q: "Is a snow day trip from Tokyo good for kids?",
@@ -138,11 +149,12 @@ const faqItems = [
   },
 ];
 
-// Title and H1 open with the same words (16 Nov 2026, C01).
-const TITLE = "Tokyo Snow Day Trip 2026-27: Fujiten, Yeti & Gala Compared";
-const H1_LINE = "Tokyo Snow Day Trip 2026-27:";
+// Title and H1 open with the same words. 2nd and last title change (16 Nov 2026 C01, 21 Dec 2026 C01):
+// "is it open now" is the follow-up searchers ask, so the title answers it with the dates.
+const TITLE = "Tokyo Snow Day Trip: Open Now? Yeti Yes, Fujiten Late Dec";
+const H1_LINE = "Tokyo Snow Day Trip: Open Now?";
 const DESCRIPTION =
-  "Tokyo snow day trip 2026-27: Yeti is open, 2h30 by bus from Shinjuku; Fujiten opens mid-Dec and GALA Yuzawa on 19 Dec. Compare tours, book on Klook.";
+  "Tokyo snow day trip on 21 Dec 2026: Yeti is open 9:00–22:00, 2h30 by bus from Shinjuku; GALA Yuzawa has sledding only (slopes delayed); Fujiten late Dec.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -226,7 +238,7 @@ export default function TokyoSnowDayTripPage({ updated }: { updated: PageUpdated
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            {H1_LINE} <br />Fujiten, Yeti and Gala Compared
+            {H1_LINE} <br />Yeti Yes, Fujiten Late Dec
           </h1>
           <p className={styles.heroSubtitle}>
             A snow day trip from Tokyo for people who want snow more than a ski day: sledding, a first try on
@@ -255,15 +267,15 @@ export default function TokyoSnowDayTripPage({ updated }: { updated: PageUpdated
         {/* Lead paragraph: the whole answer, in the body rather than the hero (16 Nov 2026, C01). */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            A <strong>Tokyo snow day trip in 2026-27</strong> means Mt. Fuji or Niigata:{" "}
-            <strong>Fujiyama Snow Resort Yeti is already open</strong> (operating 9:00–22:00 on 16 November 2026)
-            and 2 hours 30 minutes from Shinjuku on its own liner bus from 5 December;{" "}
-            <strong>Fujiten expects to open in late December 2026</strong> (see the{" "}
-            <Link href="/guides/attractions/fujiten-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Fujiten Snow Resort opening date and price</Link>); and{" "}
-            <strong>GALA Yuzawa opens its slopes on 19 December 2026</strong>, 71 minutes from Tokyo Station on the
-            fastest shinkansen (GALA&apos;s figure, read 1 November; its site header says 77 minutes). For sledding without skiing, Yeti&apos;s sled slope is planned for early December
-            and Fujiten has the Chibikko Ai Land snow area, so a snow-play tour makes most sense from late
-            December. Openings read on the resorts&apos; own sites, {RECHECKED}.
+            Is a <strong>Tokyo snow day trip</strong> possible now? On {TODAY},{" "}
+            <strong>Yeti is open 9:00–22:00</strong> (skiing on the A slope only, a little sledding beside the sled
+            slope), 2 hours 30 minutes from Shinjuku on its own liner bus.{" "}
+            <strong>GALA Yuzawa has postponed its 19 December slope opening</strong> for lack of snow (new date to be
+            announced) but runs its gondola, snow play area and sled slope 8:10–16:00, 71 minutes from Tokyo Station on
+            the fastest shinkansen. <strong>Fujiten expects to open its slopes in late December 2026</strong>; until
+            then only its Mt. Fuji observation lift runs (see the{" "}
+            <Link href="/guides/attractions/fujiten-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Fujiten Snow Resort opening date and price</Link>).
+            Read on the resorts&apos; own sites, {TODAY}.
           </p>
         </section>
 
@@ -364,7 +376,7 @@ export default function TokyoSnowDayTripPage({ updated }: { updated: PageUpdated
             Snow and weather can move every date, so check the resort&apos;s page in the week you go.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-16 · https://www.yeti-resort.com/ · https://fujiten.net/ · https://gala.co.jp/winter/
+            Last checked: 2026-12-21 · https://www.yeti-resort.com/ · https://fujiten.net/ · https://gala.co.jp/winter/information/today/
           </p>
           <Stay22Map place="tokyoStation" />
         </section>
@@ -403,6 +415,14 @@ export default function TokyoSnowDayTripPage({ updated }: { updated: PageUpdated
             tours from Tokyo Station and Shinjuku. Its four runs (A to D) plus the sled slope make a small area to find your way around on a first day. Fujiten faces
             Mt. Fuji from the north, has an observation lift, and the Klook tour pairs it with Oishi Park on Lake
             Kawaguchiko, the classic view of the mountain over the water.
+          </p>
+          <h2 className={styles.sectionTitle}>Fujiten or GALA Yuzawa: Which Is Better for a Day Trip?</h2>
+          <p className={styles.bodyText}>
+            <strong>GALA Yuzawa for skiing and the easiest transport, Fujiten for snow play with a Mt. Fuji view.</strong>{" "}
+            GALA is 71 minutes from Tokyo Station on the fastest shinkansen, and the train stops inside the resort; Fujiten
+            is a bus tour or a train to Kawaguchiko plus a 20-minute taxi. On {TODAY} neither has open slopes: GALA has
+            postponed its opening (date to be announced) and runs sledding and snow play only, and Fujiten expects late
+            December.
           </p>
           <p className={styles.bodyText}>
             A clear view of the summit is never certain: cloud can hide it on any day, at either resort. If skiing
@@ -470,9 +490,11 @@ export default function TokyoSnowDayTripPage({ updated }: { updated: PageUpdated
           <h2 className={styles.sectionTitle}>When Does the Snow Season Start near Tokyo?</h2>
           <p className={styles.bodyText}>
             <strong>Yeti opens in autumn, but snow play starts in December.</strong> Yeti was already operating when
-            checked on {OWN} (9:00–18:00 that day), on early-season runs. Its sled-only slope is planned for early
-            December and its snow play area for late December. Fujiten expects to open in late December 2026 (its
-            home page, 16 December) and run to early April 2027. GALA Yuzawa opens its slopes on 19 December 2026.
+            checked on {OWN} (9:00–18:00 that day), on early-season runs; on {TODAY} it was open 9:00–22:00 with skiing
+            on the A slope and a little sledding beside the sled slope. Its snow play area is planned for late December.
+            Fujiten expects to open in late December 2026 (its home page, {TODAY}) and run to early April 2027. GALA
+            Yuzawa postponed its planned 19 December slope opening on 17 December for lack of snow and will announce
+            the new date; its sledding and snow play area are open meanwhile.
           </p>
           <p className={styles.bodyText}>
             <strong>Best time:</strong> late December to February for a sledding day, when all the snow areas are

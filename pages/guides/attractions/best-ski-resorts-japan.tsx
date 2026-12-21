@@ -337,7 +337,7 @@ const related = [
   { href: "/guides/attractions/where-to-stay-in-niseko", title: "Where to Stay in Niseko" },
   { href: "/guides/transport/tokyo-to-hakuba", title: "Tokyo to Hakuba 2026-27: Bus vs Shinkansen vs Airport Bus" },
   { href: "/guides/transport/sapporo-to-niseko-transfer", title: "Sapporo to Niseko Bus vs Train vs Shuttle (2026-27 Fares)" },
-  { href: "/guides/attractions/tokyo-snow-day-trip", title: "Tokyo Snow Day Trip 2026-27: Fujiten, Yeti & Gala Compared" },
+  { href: "/guides/attractions/tokyo-snow-day-trip", title: "Tokyo Snow Day Trip: Open Now? Yeti Yes, Fujiten Late Dec" },
   { href: "/guides/money/japan-ski-travel-insurance", title: "Best Travel Insurance for Skiing in Japan" },
 ];
 

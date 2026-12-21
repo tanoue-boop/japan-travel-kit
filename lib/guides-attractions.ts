@@ -440,7 +440,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/tokyo-snow-day-trip",
     badge: "Snow day trip",
-    title: "Tokyo Snow Day Trip 2026-27: Fujiten, Yeti & Gala Compared",
+    title: "Tokyo Snow Day Trip: Open Now? Yeti Yes, Fujiten Late Dec",
     desc: "Yeti is already open, 2 h 30 min from Shinjuku by its liner bus; Fujiten opens late December and GALA Yuzawa on 19 December, 71 min by shinkansen. Snow play without skiing, tours, kids and what to wear.",
     group: "daytrips",
     // A day out from Tokyo, same group and city as gala-yuzawa-ski-day-trip-from-tokyo.
@@ -1688,7 +1688,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/otaru-aquarium-tickets",
     badge: "Tickets",
-    title: "Otaru Aquarium Tickets 2026: Winter Price, Hours & Closures",
+    title: "Otaru Aquarium Ticket Price 2026: ¥1,300, Open 10:00–16:00",
     desc: "Reopens 12 December 2026 for winter: ¥1,300 for adults, 10:00–16:00; closed 24 Nov – 11 Dec and from 24 Feb 2027.",
     group: "tickets",
     city: "other",
@@ -1875,7 +1875,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/hakone-glass-forest-museum-tickets",
     badge: "Tickets",
-    title: "Hakone Glass Forest Museum 2026: Ticket Price & Hours",
+    title: "Hakone Venetian Glass Museum (Glass Forest) 2026: ¥1,800",
     desc: "Venetian Glass Museum, Sengokuhara: ¥1,800 for adults, ¥1,300 students, ¥600 children; 10:00–17:30; Tozan bus from Yumoto.",
     group: "tickets",
     city: "other",
@@ -2175,7 +2175,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/sendai-umino-mori-aquarium-tickets",
     badge: "Aquarium",
-    title: "Sendai Umino-Mori Aquarium Tickets 2026: Price & Hours",
+    title: "Sendai Aquarium Tickets 2026: ¥2,400, Hours (Umino-Mori)",
     desc: "Adults ¥2,400, seniors ¥1,800, teens ¥1,700, elementary ¥1,200, ages 4+ ¥700; 10:00–17:00 until 19 March, same-day re-entry.",
     group: "tickets",
     city: "other",

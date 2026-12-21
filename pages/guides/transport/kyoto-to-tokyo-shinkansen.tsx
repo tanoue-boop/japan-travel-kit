@@ -1376,7 +1376,7 @@ export default function KyotoToTokyoShinkansenPage({ updated }: { updated: PageU
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Shinkansen Oversized Baggage Reservation: Seats &amp; ¥1,000 Rule</p>
+                <p className={styles.relatedTitle}>Shinkansen Luggage Rules 2026: 160–250 cm Needs a Seat</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
