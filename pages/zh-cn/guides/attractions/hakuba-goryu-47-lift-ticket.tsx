@@ -142,7 +142,7 @@ export default function ZhCnHakubaGoryu47LiftTicketPage({ updated }: { updated: 
           从东京和其他雪场前往的方法，请见 <Link href="/guides/attractions/hakuba-ski-tours" hrefLang="en" style={linkStyle}>白马滑雪行程（英文）</Link>与{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>日本滑雪行程（英文）</Link>。想住五龙一带或八方，请见{" "}
           <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>白马住宿区域（英文）</Link>；长野出发的巴士第一站停靠白马五龙，详见{" "}
-          <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>东京到白马交通（英文）</Link>。出发前请参考{" "}
+          <Link href="/zh-cn/guides/transport/tokyo-to-hakuba" style={linkStyle}>东京到白马交通</Link>。出发前请参考{" "}
           <Link href="/zh-cn/guides/money/japan-ski-travel-insurance" style={linkStyle}>日本滑雪旅游保险</Link>。
         </p>
       }

@@ -134,7 +134,7 @@ export default function ZhCnHakubaHappoOneLiftTicketPage({ updated }: { updated:
           body: (
             <p className={styles.bodyText}>
               季初价格原定为 2026 年 12 月 1 日至 18 日，现已延长至 12 月 25 日；之后旺季价格适用至 2027 年 3 月 22 日，春季为 2027 年 3 月 23 日至 5 月 5 日。线上早鸟票曾在 2026 年 10 月 1 日至 11 月 30 日销售，已经结束。持白马山谷通用票，滑雪当天也可乘坐白马山谷接驳巴士。交通方面，新宿出发的高速巴士和长野出发的巴士均停靠“八方巴士总站”；冬季票价请见{" "}
-              <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>东京到白马：巴士与新干线比较（英文）</Link>。{" "}
+              <Link href="/zh-cn/guides/transport/tokyo-to-hakuba" style={linkStyle}>东京到白马：巴士与新干线比较</Link>。{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>官方日历</a>。
             </p>
           ),
@@ -165,7 +165,7 @@ export default function ZhCnHakubaHappoOneLiftTicketPage({ updated }: { updated:
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>日本滑雪行程（英文）</Link>；把八方尾根安排为五天行程中的一天，请见{" "}
           <Link href="/guides/attractions/hakuba-5-day-ski-itinerary" hrefLang="en" style={linkStyle}>白马滑雪五日行程（英文）</Link>。靠近缆车的住宿区域请见{" "}
           <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>白马住宿区域（英文）</Link>（八方、和田野、Echoland 或五龙）；从东京出发的铁路和巴士请见{" "}
-          <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>东京到白马交通（英文）</Link>。附近景点请见{" "}
+          <Link href="/zh-cn/guides/transport/tokyo-to-hakuba" style={linkStyle}>东京到白马交通</Link>。附近景点请见{" "}
           <Link href="/guides/attractions/nozawa-onsen-ski" hrefLang="en" style={linkStyle}>野泽温泉滑雪（英文）</Link>与{" "}
           <Link href="/zh-cn/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>地狱谷野猿公苑一日游</Link>。北边的下一个雪场请见{" "}
           <Link href="/zh-cn/guides/attractions/hakuba-iwatake-lift-ticket" style={linkStyle}>白马岩岳缆车票价格</Link>。出发前请参考{" "}

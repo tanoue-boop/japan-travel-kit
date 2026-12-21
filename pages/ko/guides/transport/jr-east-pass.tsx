@@ -577,8 +577,8 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
             일부 구간만 탈 수 있습니다. JR 동일본은 호쿠리쿠 신칸센의 도쿄–<strong>조에쓰묘코</strong> 구간을 운행하며,
             패스로 이 구간을 이용할 수 있어 <strong>가루이자와</strong>와 <strong>나가노</strong>까지 갈 수 있습니다.
             조에쓰묘코에서 도야마, <strong>가나자와</strong>까지는 JR 서일본 노선이라 이용할 수 없습니다. 나가노를 지나 더 가는 스키 지역은{" "}
-            <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en">
-              도쿄에서 하쿠바 가는 법(영어)
+            <Link href="/ko/guides/transport/tokyo-to-hakuba">
+              도쿄에서 하쿠바 가는 법
             </Link>
             에서 패스로 갈 수 있는 구간(나가노까지 신칸센, 또는 하쿠바역까지 아즈사 특급)과 갈 수 없는 구간(알피코
             버스)을 정리했습니다.

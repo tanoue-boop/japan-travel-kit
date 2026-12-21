@@ -1737,6 +1737,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "หมู่บ้านน้ำแข็ง โทมามุ (Ice Village) 2026-27: วันเปิด เวลา และวิธีเดินทาง",
     thLabel: "หมู่บ้านน้ำแข็ง โทมามุ",
   },
+  // Added 2026-12-22 (task jtk-20261222-TR01): Tokyo to Hakuba (Klook ad id 1608585 among the top sellers: shinkansen
+  // Tokyo–Nagano + Nagano–Hakuba shuttle), linked from the Hakuba lift-ticket and jr-east-pass editions. Titles lead
+  // with the task's search terms: 도쿄에서 하쿠바 가는 법 (Naver / Google Korea), 東京到白馬 交通 (Taiwan / Hong Kong),
+  // 东京到白马 交通攻略 (Singapore / Malaysia) and โตเกียว ไป ฮาคุบะ (Thailand).
+  {
+    en: "/guides/transport/tokyo-to-hakuba",
+    zhTw: "/zh-tw/guides/transport/tokyo-to-hakuba",
+    zhTitle: "東京到白馬 交通 2026-27：新幹線、巴士與機場巴士比較",
+    zhLabel: "東京到白馬交通",
+    zhCn: "/zh-cn/guides/transport/tokyo-to-hakuba",
+    zhCnTitle: "东京到白马 交通攻略 2026-27：新干线、巴士与机场巴士比较",
+    zhCnLabel: "东京到白马交通",
+    ko: "/ko/guides/transport/tokyo-to-hakuba",
+    koTitle: "도쿄에서 하쿠바 가는 법 2026-27: 신칸센·버스·공항 버스",
+    koLabel: "도쿄에서 하쿠바 가는 법",
+    th: "/th/guides/transport/tokyo-to-hakuba",
+    thTitle: "โตเกียว ไป ฮาคุบะ 2026-27: ชินคันเซ็น รถบัส และรถบัสจากสนามบิน",
+    thLabel: "โตเกียว ไป ฮาคุบะ",
+  },
   // Added 2026-12-21 (task jtk-20261221-TR02): Sapporo to Furano (English page 293 GSC impressions in 28 days;
   // winter ski buses and day tours), linked with the furano-lift-ticket, sapporo-furano-area-pass,
   // new-chitose-airport-to-sapporo and tomamu-ice-village editions. Titles lead with the task's search terms:

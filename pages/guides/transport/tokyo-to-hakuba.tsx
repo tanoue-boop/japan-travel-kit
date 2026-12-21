@@ -26,6 +26,7 @@ import { hakubaGoryu47LiftRental } from "../../../lib/klook-links-a35";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import EsimQuickLine from "../../../components/EsimQuickLine";
 import WinterSkiSameDayCards from "../../../components/WinterSkiSameDayCards";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Tokyo to Hakuba, added 30 Nov 2026 (task-jtk-20261130-02).
@@ -234,6 +235,7 @@ export default function TokyoToHakubaPage({ updated }: { updated: PageUpdated })
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={URL} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={URL} />

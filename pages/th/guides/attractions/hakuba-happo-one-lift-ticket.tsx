@@ -133,7 +133,7 @@ export default function ThHakubaHappoOneLiftTicketPage({ updated }: { updated: P
           body: (
             <p className={styles.bodyText}>
               ราคาต้นฤดูกาลเดิมกำหนดไว้ 1 ถึง 18 ธันวาคม 2026 และขยายเวลาถึง 25 ธันวาคม จากนั้นราคาไฮซีซันใช้ถึง 22 มีนาคม 2027 และช่วงเล่นสกีในฤดูใบไม้ผลิคือ 23 มีนาคม ถึง 5 พฤษภาคม 2027 บัตร Early Bird ออนไลน์ขายตั้งแต่ 1 ตุลาคม ถึง 30 พฤศจิกายน 2026 และสิ้นสุดแล้ว ผู้ถือบัตร Hakuba Valley ขึ้นรถบัส Hakuba Valley ได้ในวันที่เล่นสกี ส่วนการเดินทาง รถบัสทางไกลจากชินจูกุและรถบัสจากนากาโนะจอดที่ Happo Bus Terminal ซึ่งเป็นจุดจอดของ Happo-one ราคาค่าโดยสารช่วงฤดูหนาวดูได้ที่{" "}
-              <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>คู่มือโตเกียวไปฮาคุบะ: รถบัสเทียบกับชินคันเซ็น (ภาษาอังกฤษ)</Link>{" "}
+              <Link href="/th/guides/transport/tokyo-to-hakuba" style={linkStyle}>คู่มือโตเกียวไปฮาคุบะ: รถบัสเทียบกับชินคันเซ็น</Link>{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>ปฏิทินอย่างเป็นทางการ</a>
             </p>
           ),
@@ -164,7 +164,7 @@ export default function ThHakubaHappoOneLiftTicketPage({ updated }: { updated: P
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>แผนการเดินทางเล่นสกีญี่ปุ่น (ภาษาอังกฤษ)</Link> สำหรับแผนเที่ยว 5 วันที่เล่นสกีที่ Happo-one 1 วัน ดูได้ใน{" "}
           <Link href="/guides/attractions/hakuba-5-day-ski-itinerary" hrefLang="en" style={linkStyle}>แผนเที่ยวสกีฮาคุบะ (ภาษาอังกฤษ)</Link> ที่พักใกล้ลิฟต์ ดู{" "}
           <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>ย่านที่พักในฮาคุบะ (ภาษาอังกฤษ)</Link> (Happo, Wadano, Echoland หรือ Goryu) และรถไฟกับรถบัสจากโตเกียว ดู{" "}
-          <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>โตเกียวไปฮาคุบะ (ภาษาอังกฤษ)</Link> ที่เที่ยวใกล้เคียง ดู{" "}
+          <Link href="/th/guides/transport/tokyo-to-hakuba" style={linkStyle}>โตเกียวไปฮาคุบะ</Link> ที่เที่ยวใกล้เคียง ดู{" "}
           <Link href="/guides/attractions/nozawa-onsen-ski" hrefLang="en" style={linkStyle}>เล่นสกีที่โนซาวะออนเซ็น (ภาษาอังกฤษ)</Link> และ{" "}
           <Link href="/th/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>สวนลิงจิโกกุดานิ ที่ลิงแช่ออนเซ็น</Link> รีสอร์ตถัดไปทางเหนือ ดู{" "}
           <Link href="/th/guides/attractions/hakuba-iwatake-lift-ticket" style={linkStyle}>ราคาบัตรลิฟต์สกี Hakuba Iwatake</Link> ก่อนเดินทาง ดู{" "}

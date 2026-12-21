@@ -540,7 +540,7 @@ export default function ZhCnJrEastPassPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>金泽</span>
           <h2 className={styles.sectionTitle}>JR东日本铁路周游券可以乘北陆新干线到金泽吗？</h2>
           <p className={styles.bodyText}>
-            只能乘一部分。JR 东日本运营北陆新干线东京到<strong>上越妙高</strong>的区间，该区间可使用周游券，能够前往<strong>轻井泽</strong>和<strong>长野</strong>。从上越妙高到富山和<strong>金泽</strong>属于 JR 西日本，不适用。如果计划前往长野更远处的滑雪地区，可参考<Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en">东京到白马交通攻略（英文）</Link>，里面说明了周游券适用的部分（到长野的新干线，或到白马站的梓号特急）和不适用的部分（Alpico 巴士）。
+            只能乘一部分。JR 东日本运营北陆新干线东京到<strong>上越妙高</strong>的区间，该区间可使用周游券，能够前往<strong>轻井泽</strong>和<strong>长野</strong>。从上越妙高到富山和<strong>金泽</strong>属于 JR 西日本，不适用。如果计划前往长野更远处的滑雪地区，可参考<Link href="/zh-cn/guides/transport/tokyo-to-hakuba">东京到白马交通攻略</Link>，里面说明了周游券适用的部分（到长野的新干线，或到白马站的梓号特急）和不适用的部分（Alpico 巴士）。
           </p>
           <p className={styles.bodyText}>
             去金泽的话，<Link href="/zh-cn/guides/transport/hokuriku-arch-pass" style={linkStyle}>北陆拱型铁路周游券</Link>（¥35,000，{ARCH_CHECKED}核实）可乘东京–金泽–大阪。我们的<Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>东京到金泽新干线攻略（英文）</Link>把它与单程票和 JR Pass 做了比较。

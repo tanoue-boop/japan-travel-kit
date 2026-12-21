@@ -141,7 +141,7 @@ export default function ZhCnHakubaIwatakeLiftTicketPage({ updated }: { updated: 
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               从长野站出发，开往白马的 Alpico 特急巴士停靠岩岳缆车站前。在白马村内，12 月 18 日至 3 月 28 日有免费村内接驳巴士开往缆车站，供滑雪场使用者乘坐。{" "}
               <a href={BUS} target="_blank" rel="noopener" style={linkStyle}>Alpico 长野～白马巴士</a>。新宿出发的高速巴士冬季只开到八方，不停靠岩岳；各滑雪场的下车站与所有票价请见{" "}
-              <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>东京到白马：巴士与新干线比较（英文）</Link>。
+              <Link href="/zh-cn/guides/transport/tokyo-to-hakuba" style={linkStyle}>东京到白马：巴士与新干线比较</Link>。
             </p>
           ),
           table: {
@@ -205,7 +205,7 @@ export default function ZhCnHakubaIwatakeLiftTicketPage({ updated }: { updated: 
         <p className={styles.bodyText}>
           白马山谷的其他滑雪场请见 <Link href="/guides/attractions/hakuba-ski-tours" hrefLang="en" style={linkStyle}>白马滑雪行程（英文）</Link>、{" "}
           <Link href="/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket" style={linkStyle}>白马八方尾根缆车票价格</Link>与{" "}
-          <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>东京到白马交通（英文）</Link>。出发前请参考{" "}
+          <Link href="/zh-cn/guides/transport/tokyo-to-hakuba" style={linkStyle}>东京到白马交通</Link>。出发前请参考{" "}
           <Link href="/zh-cn/guides/money/japan-ski-travel-insurance" style={linkStyle}>日本滑雪旅游保险</Link>。
         </p>
       }

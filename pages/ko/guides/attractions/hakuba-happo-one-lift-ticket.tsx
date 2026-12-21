@@ -133,7 +133,7 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
           body: (
             <p className={styles.bodyText}>
               시즌 초 요금은 원래 2026년 12월 1~18일이었지만 12월 25일까지 연장되었습니다. 그 후 성수기 요금이 2027년 3월 22일까지, 봄 시즌이 2027년 3월 23일부터 5월 5일까지 이어집니다. 얼리버드 온라인 리프트권은 2026년 10월 1일부터 11월 30일까지 판매했으며 판매가 종료되었습니다. 하쿠바 밸리 공통권이 있으면 스키를 타는 날 하쿠바 밸리 셔틀버스도 이용할 수 있습니다. 신주쿠 출발 고속버스와 나가노 출발 버스 모두 핫포오네 정류장인 핫포 버스터미널에 정차합니다. 겨울 요금은{" "}
-              <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>도쿄에서 하쿠바 가는 법: 버스와 신칸센 비교(영어)</Link>에 정리했습니다.{" "}
+              <Link href="/ko/guides/transport/tokyo-to-hakuba" style={linkStyle}>도쿄에서 하쿠바 가는 법: 버스와 신칸센 비교</Link>에 정리했습니다.{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>공식 운영 일정</a>.
             </p>
           ),
@@ -164,7 +164,7 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>일본 스키 여행 일정(영어)</Link>을 보세요. 5일 일정 중 하루를 핫포오네에서 보내는 방법은{" "}
           <Link href="/guides/attractions/hakuba-5-day-ski-itinerary" hrefLang="en" style={linkStyle}>하쿠바 스키 일정(영어)</Link>에 있습니다. 리프트와 가까운 숙소는{" "}
           <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>하쿠바 숙소 지역(영어)</Link>(핫포, 와다노, 에코랜드, 고류)을, 도쿄에서 가는 열차와 버스는{" "}
-          <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>도쿄에서 하쿠바 가는 법(영어)</Link>을 참고하세요. 주변 여행지는{" "}
+          <Link href="/ko/guides/transport/tokyo-to-hakuba" style={linkStyle}>도쿄에서 하쿠바 가는 법</Link>을 참고하세요. 주변 여행지는{" "}
           <Link href="/guides/attractions/nozawa-onsen-ski" hrefLang="en" style={linkStyle}>노자와 온천 스키장 가이드(영어)</Link>와{" "}
           <Link href="/ko/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>지고쿠다니 원숭이 공원 투어</Link>를 보세요. 북쪽에 있는 하쿠바 이와타케 스키장의 리프트권 가격은{" "}
           <Link href="/ko/guides/attractions/hakuba-iwatake-lift-ticket" style={linkStyle}>하쿠바 이와타케 리프트권 가이드</Link>에서 확인할 수 있습니다. 출발 전에는{" "}

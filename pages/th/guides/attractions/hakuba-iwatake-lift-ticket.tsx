@@ -139,7 +139,7 @@ export default function ThHakubaIwatakeLiftTicketPage({ updated }: { updated: Pa
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               จากสถานีนากาโนะ รถบัสด่วน Alpico ที่ไปฮาคุบะจอดหน้ากระเช้า Iwatake Gondola ภายในฮาคุบะมีรถรับส่งประจำหมู่บ้านฟรีไปกระเช้า ตั้งแต่ 18 ธันวาคม ถึง 28 มีนาคม สำหรับผู้ใช้บริการสกีรีสอร์ต{" "}
               <a href={BUS} target="_blank" rel="noopener" style={linkStyle}>รถบัส Alpico นากาโนะ–ฮาคุบะ</a> รถบัสทางไกลจากชินจูกุในฤดูหนาววิ่งถึง Happo และไม่จอดที่ Iwatake ค่าโดยสารทุกเส้นทางและจุดลงรถของแต่ละสกีรีสอร์ตฮาคุบะ ดูได้ที่{" "}
-              <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>คู่มือโตเกียวไปฮาคุบะ: รถบัสเทียบกับชินคันเซ็น (ภาษาอังกฤษ)</Link>
+              <Link href="/th/guides/transport/tokyo-to-hakuba" style={linkStyle}>คู่มือโตเกียวไปฮาคุบะ: รถบัสเทียบกับชินคันเซ็น</Link>
             </p>
           ),
           table: {
@@ -203,7 +203,7 @@ export default function ThHakubaIwatakeLiftTicketPage({ updated }: { updated: Pa
         <p className={styles.bodyText}>
           สกีรีสอร์ตอื่นในหุบเขาฮาคุบะ ดู <Link href="/guides/attractions/hakuba-ski-tours" hrefLang="en" style={linkStyle}>ทัวร์สกีฮาคุบะ (ภาษาอังกฤษ)</Link>{" "}
           <Link href="/th/guides/attractions/hakuba-happo-one-lift-ticket" style={linkStyle}>ราคาบัตรลิฟต์สกี Happo-one</Link> และ{" "}
-          <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>โตเกียวไปฮาคุบะ (ภาษาอังกฤษ)</Link> ก่อนเดินทาง ดู{" "}
+          <Link href="/th/guides/transport/tokyo-to-hakuba" style={linkStyle}>โตเกียวไปฮาคุบะ</Link> ก่อนเดินทาง ดู{" "}
           <Link href="/th/guides/money/japan-ski-travel-insurance" style={linkStyle}>ประกันการเดินทางสำหรับเล่นสกีในญี่ปุ่น</Link>
         </p>
       }

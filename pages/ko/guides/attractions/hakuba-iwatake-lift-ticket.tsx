@@ -139,7 +139,7 @@ export default function KoHakubaIwatakeLiftTicketPage({ updated }: { updated: Pa
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               나가노역에서 하쿠바로 가는 알피코 특급버스는 이와타케 곤돌라 앞에 정차합니다. 하쿠바 안에서는 12월 18일부터 3월 28일까지 스키장 이용객을 위한 무료 마을 셔틀버스가 곤돌라까지 운행합니다.{" "}
               <a href={BUS} target="_blank" rel="noopener" style={linkStyle}>알피코 나가노~하쿠바 버스</a>. 신주쿠에서 출발하는 고속버스는 겨울에는 핫포까지 운행하며 이와타케에는 정차하지 않습니다. 스키장별 정류장과 모든 요금은{" "}
-              <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>도쿄에서 하쿠바 가는 법: 버스와 신칸센 비교(영어)</Link>에 정리했습니다.
+              <Link href="/ko/guides/transport/tokyo-to-hakuba" style={linkStyle}>도쿄에서 하쿠바 가는 법: 버스와 신칸센 비교</Link>에 정리했습니다.
             </p>
           ),
           table: {
@@ -203,7 +203,7 @@ export default function KoHakubaIwatakeLiftTicketPage({ updated }: { updated: Pa
         <p className={styles.bodyText}>
           하쿠바 밸리의 다른 스키장은 <Link href="/guides/attractions/hakuba-ski-tours" hrefLang="en" style={linkStyle}>하쿠바 스키 투어(영어)</Link>,{" "}
           <Link href="/ko/guides/attractions/hakuba-happo-one-lift-ticket" style={linkStyle}>하쿠바 핫포오네 리프트권 요금</Link>,{" "}
-          <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>도쿄에서 하쿠바 가는 법(영어)</Link>을 보세요. 출발 전에는{" "}
+          <Link href="/ko/guides/transport/tokyo-to-hakuba" style={linkStyle}>도쿄에서 하쿠바 가는 법</Link>을 보세요. 출발 전에는{" "}
           <Link href="/ko/guides/money/japan-ski-travel-insurance" style={linkStyle}>일본 스키 여행자 보험</Link>도 확인하세요.
         </p>
       }

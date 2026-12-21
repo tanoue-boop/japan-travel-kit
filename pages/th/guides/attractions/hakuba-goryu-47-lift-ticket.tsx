@@ -141,7 +141,7 @@ export default function ThHakubaGoryu47LiftTicketPage({ updated }: { updated: Pa
           ดูการเดินทางจากโตเกียวและข้อมูลรีสอร์ตอื่นได้ใน <Link href="/guides/attractions/hakuba-ski-tours" hrefLang="en" style={linkStyle}>ทัวร์สกีฮาคุบะ (ภาษาอังกฤษ)</Link> และ{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>แผนการเดินทางเล่นสกีญี่ปุ่น (ภาษาอังกฤษ)</Link> ที่พักฝั่ง Goryu หรือ Happo ดูได้ใน{" "}
           <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>ย่านที่พักในฮาคุบะ (ภาษาอังกฤษ)</Link> รถบัสจากนากาโนะจอดที่ Hakuba Goryu เป็นจุดแรก ดูรายละเอียดใน{" "}
-          <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>โตเกียวไปฮาคุบะ (ภาษาอังกฤษ)</Link> ก่อนเดินทาง ดู{" "}
+          <Link href="/th/guides/transport/tokyo-to-hakuba" style={linkStyle}>โตเกียวไปฮาคุบะ</Link> ก่อนเดินทาง ดู{" "}
           <Link href="/th/guides/money/japan-ski-travel-insurance" style={linkStyle}>ประกันการเดินทางสำหรับเล่นสกีในญี่ปุ่น</Link>
         </p>
       }

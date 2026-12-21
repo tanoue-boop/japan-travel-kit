@@ -545,7 +545,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>金澤</span>
           <h2 className={styles.sectionTitle}>JR東日本鐵路周遊券可以搭北陸新幹線到金澤嗎？</h2>
           <p className={styles.bodyText}>
-            只能搭一部分。JR 東日本營運北陸新幹線東京到<strong>上越妙高</strong>的區間，這個區間可使用周遊券，因此可前往<strong>輕井澤</strong>與<strong>長野</strong>。從上越妙高到富山與<strong>金澤</strong>屬於 JR 西日本，不適用。長野更遠處的滑雪地區，可參考<Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en">東京到白馬交通（英文）</Link>，裡面說明周遊券適用的部分（到長野的新幹線，或到白馬站的梓號特急）與不適用的部分（Alpico 巴士）。
+            只能搭一部分。JR 東日本營運北陸新幹線東京到<strong>上越妙高</strong>的區間，這個區間可使用周遊券，因此可前往<strong>輕井澤</strong>與<strong>長野</strong>。從上越妙高到富山與<strong>金澤</strong>屬於 JR 西日本，不適用。長野更遠處的滑雪地區，可參考<Link href="/zh-tw/guides/transport/tokyo-to-hakuba">東京到白馬交通</Link>，裡面說明周遊券適用的部分（到長野的新幹線，或到白馬站的梓號特急）與不適用的部分（Alpico 巴士）。
           </p>
           <p className={styles.bodyText}>
             前往金澤，<Link href="/zh-tw/guides/transport/hokuriku-arch-pass" style={linkStyle}>北陸拱型鐵路周遊券</Link>（¥35,000，{ARCH_CHECKED}確認）可搭東京–金澤–大阪。我們的<Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>東京到金澤新幹線攻略（英文）</Link>將它與單程票和 JR Pass 比較。

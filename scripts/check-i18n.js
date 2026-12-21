@@ -663,6 +663,15 @@ const SEARCH_TERMS = {
     ko: "도마무 아이스 빌리지",
     th: "หมู่บ้านน้ำแข็ง โทมามุ",
   },
+  // Added 2026-12-22 (jtk-20261222-TR01): Tokyo to Hakuba as each market searches it — 도쿄에서 하쿠바 가는 법
+  // (Naver / Google Korea), 東京到白馬 交通 (Taiwan / Hong Kong), 东京到白马 交通攻略 (Singapore / Malaysia) and
+  // โตเกียว ไป ฮาคุบะ (Thailand).
+  "/guides/transport/tokyo-to-hakuba": {
+    "zh-tw": "東京到白馬 交通",
+    "zh-cn": "东京到白马 交通攻略",
+    ko: "도쿄에서 하쿠바 가는 법",
+    th: "โตเกียว ไป ฮาคุบะ",
+  },
   // Added 2026-12-21 (TR02): Sapporo to Furano as each market searches it — 삿포로 후라노 가는법 (Naver /
   // Google Korea), 札幌到富良野 交通 (Taiwan / Hong Kong), 札幌到富良野 交通 攻略 (Singapore / Malaysia) and
   // ซัปโปโร ไป ฟุราโนะ (Thailand).
