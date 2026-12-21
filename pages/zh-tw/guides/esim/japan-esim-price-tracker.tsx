@@ -24,12 +24,12 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
   const speedNote =
     "多數吃到飽方案用完每天的高速流量後會降速：Sakura Mobile 每天 3 GB 方案超過 3 GB 後降為 200 Kbps，Klook 商品頁則寫明吃到飽方案每天 10 GB 以內為高速。";
   const airportAnswer = `在成田與羽田機場，AnyFone JAPAN 的機場門市販售 eSIM 方案 ${f.airport.esimFrom} 起，10 GB／20 天 ${f.airport.gb10}（含稅）；線上購買${
-    f.cheap10 ? `則是 ${f.cheap10.provider} 的 10 GB 方案 ${f.cheap10.price}` : "比較便宜"
+    f.cheap10 ? `時，${f.cheap10.provider} 的 10 GB 方案為 ${f.cheap10.price}` : "比較便宜"
   }。羽田機場第 3 航廈有 24 小時的 eSIM GATE 自動販賣機；Sakura Mobile 的旅遊 eSIM（${f.airport.sakuraEsimFrom} 起，含稅）事先訂購後可在機場領取櫃檯領取。`;
   const unlimitedAnswer = f.breakEvenGb
-    ? `只有 1 週會用超過約 ${f.breakEvenGb} GB 時才划算：7 天吃到飽方案的中位數是 ${f.day7MedUnl}，等於用 10 GB 方案每 GB 中位數 ${f.tenGbMedPerGb} 買 ${f.breakEvenGb} GB 的價格。`
+    ? `1 週用量超過約 ${f.breakEvenGb} GB 時才划算：7 天吃到飽方案的中位數是 ${f.day7MedUnl}，相當於以 10 GB 方案的每 GB 價格中位數 ${f.tenGbMedPerGb} 計算，購買 ${f.breakEvenGb} GB 的費用。`
     : `請比較 7 天吃到飽方案的中位數 ${f.day7MedUnl} 與 10 GB 方案的中位數 ${f.tenGbMedPrice}。`;
-  const wifiAnswer = `1 到 2 人使用時，是的。Sakura Mobile 吃到飽 Wi-Fi 分享器 7 天每台 ${f.wifi7Yen}${f.wifi7Usd ? `（約 ${f.wifi7Usd}）` : ""}（含稅），7 天吃到飽 eSIM 的中位數則是每人 ${f.day7MedUnl}；3 人分攤時，分享器的每人費用比較低`;
+  const wifiAnswer = `1 到 2 人使用時，eSIM 比較便宜。Sakura Mobile 吃到飽 Wi-Fi 分享器 7 天每台 ${f.wifi7Yen}${f.wifi7Usd ? `（約 ${f.wifi7Usd}）` : ""}（含稅），7 天吃到飽 eSIM 的中位數則是每人 ${f.day7MedUnl}；3 人分攤時，分享器的每人費用比較低`;
   const answerShort = `每 GB 最低價格：${f.perGbTop ? `${f.perGbTop.provider} ${f.perGbTop.plan}，每 GB ${f.perGbTop.perGb}` : "—"}。最便宜的 7 天吃到飽：${
     f.unl7Top ? `${f.unl7Top.names.join("、")} ${f.unl7Top.price}` : "—"
   }（${f.last} 確認）。`;
@@ -41,12 +41,12 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
     keywords: ["日本 eSIM 網卡價格", "日本 eSIM 價格比較", "日本網卡", "eSIM 價格", "每 GB 價格"],
     crumbs: { best: "日本網卡推薦", current: "日本 eSIM 網卡價格 2026：每 GB 與每天比較" },
     eyebrow: `價格確認日期 ${f.first}–${f.last}`,
-    heroSubtitle: `日本 eSIM 價格追蹤：${f.providers} 家業者、${f.plans} 個方案，每一筆都在業者自己的日本頁面確認，並附上確認日期與連結。`,
+    heroSubtitle: `日本 eSIM 價格追蹤：${f.providers} 家業者、${f.plans} 個方案，每一筆都在業者官網的日本 eSIM 頁面確認，並附上確認日期與連結。`,
     badges: [`${f.providers} 家業者價格`, `${f.plans} 個方案`, "免費下載 CSV", "每天或每月重新確認"],
     intro: [intro1, intro2, intro3],
     navPara: (
       <>
-        本頁回答 eSIM 要多少錢。若要依電信網路、吃到飽的降速門檻、電話號碼與熱點分享挑選業者，請看{" "}
+        本頁整理 eSIM 的價格。若要依電信網路、吃到飽的降速門檻、電話號碼與熱點分享挑選業者，請看{" "}
         <Link href="/zh-tw/guides/esim/best-esim-japan" className={linkCls}>日本網卡推薦（7 個方案的價格與網路比較）</Link>；各流量最便宜的方案與推薦，請看{" "}
         <Link href="/guides/esim/cheapest-esim-japan" className={linkCls}>最便宜的日本 eSIM{EN}</Link>；吃到飽方案的降速門檻，請看{" "}
         <Link href="/zh-tw/guides/esim/japan-esim-unlimited" className={linkCls}>日本 eSIM 吃到飽</Link>比較。
@@ -57,7 +57,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
       h2: "日本 eSIM 用 3、5、7、10 或 14 天要多少錢？",
       para: `1 週行程中，最便宜的 10 GB 方案是 ${f.trip7Fixed ? `${f.trip7Fixed.price}（${f.trip7Fixed.provider}）` : "—"}，最便宜的吃到飽方案是 ${
         f.trip7Unl ? `${f.trip7Unl.price}（${f.trip7Unl.provider}）` : "—"
-      }；2 週則分別是 ${f.trip14Fixed} 與 ${f.trip14Unl}。只要方案天數不少於旅遊天數，就算適用於該行程，所以同一個長天數方案可能在好幾種天數中都最便宜。`,
+      }；2 週則分別是 ${f.trip14Fixed} 與 ${f.trip14Unl}。只要方案天數不少於旅遊天數，就算適用於該行程，因此同一個天數較長的方案，可能同時是好幾種旅遊天數的最低價。`,
       headers: ["旅遊天數", "10 GB 以上最低價格", "吃到飽最低價格", "Simbye（10 GB／吃到飽）", "Sakura Mobile（每天 3 GB／吃到飽，含稅）", "Klook eSIM"],
       answerLabel: "結論",
       answer: `1 週：10 GB ${f.trip7Fixed?.price ?? "—"}，吃到飽 ${f.trip7Unl?.price ?? "—"}。${
@@ -75,7 +75,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
     bookingLead: "決定好旅遊天數了嗎？出發前先設定好 eSIM。",
     disclosure: {
       label: "聯盟行銷聲明：",
-      text: "透過下方 Simbye、Sakura Mobile 與 Klook 的按鈕購買時，我們會獲得分潤。分潤只影響按鈕文字，不影響排序：本頁每張表都依價格排列，其他業者則附上官網連結。「結論」列寫的是我們的整體推薦，與價格排名分開。",
+      text: "透過下方 Simbye、Sakura Mobile 與 Klook 的按鈕購買時，我們會獲得分潤。分潤只影響按鈕上的文字，不影響價格排名：本頁每張表都依價格排列，其他業者則附上官網連結。「結論」列寫的是我們的整體推薦，與價格排名分開。",
       link: "完整聲明（英文）→",
     },
     matrix: {
@@ -103,7 +103,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
       para: `在全部 ${f.plans} 個方案中，每 GB 價格最低的是 ${
         f.perGbTop ? `${f.perGbTop.provider} ${f.perGbTop.plan}（每 GB ${f.perGbTop.perGb}）` : "—"
       }。下表業者中，每 GB 最低的是 ${f.unitPerGbTop ? `${f.unitPerGbTop.name}（${f.unitPerGbTop.perGb}，${f.unitPerGbTop.plan}）` : "—"}${
-        f.unitUnlDayTop ? `，吃到飽每天價格最低的是 ${f.unitUnlDayTop.name}（${f.unitUnlDayTop.perDay}，${f.unitUnlDayTop.plan}）` : ""
+        f.unitUnlDayTop ? `，吃到飽方案每天價格最低的是 ${f.unitUnlDayTop.name}（${f.unitUnlDayTop.perDay}，${f.unitUnlDayTop.plan}）` : ""
       }。`,
       headers: ["業者", "每 GB 最低價格", "7 天吃到飽（每天）", "吃到飽每天最低價格", "最便宜的方案"],
       answer: `每 GB 最低：${f.unitPerGbTop ? `${f.unitPerGbTop.name}，${f.unitPerGbTop.perGb}（${f.unitPerGbTop.plan}）` : "—"}。吃到飽每天最低：${
@@ -115,9 +115,9 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
       klookSub: "選擇天數與流量後顯示價格",
       notShown: "未依方案顯示",
       shownOnKlook: "在 Klook 顯示",
-      note: `最後確認：${f.lastIso}。每 GB 價格＝價格 ÷ GB；每天價格＝價格 ÷ 天數。Sakura Mobile 的每天 3 GB 方案沒有固定的總流量，因此不計算每 GB 價格。Klook eSIM 要選擇天數與流量後才顯示價格，因此不列入排名；其吃到飽方案每天 10 GB 以內為高速（商品頁於 ${f.klookSpecs} 確認）。`,
+      note: `最後確認：${f.lastIso}。每 GB 價格＝價格 ÷ GB；每天價格＝價格 ÷ 天數。Sakura Mobile 的每天 3 GB 方案沒有固定的總流量，因此不計算每 GB 價格。Klook eSIM 要選擇天數與流量後才顯示價格，因此不列入排名；其吃到飽方案每天 10 GB 以內為高速（商品頁於 ${f.klookSpecsDate} 確認）。`,
       official: "官方頁面：",
-      klookTail: "，Klook eSIM 請用該列的按鈕",
+      klookTail: "，Klook eSIM 請點選該列的按鈕查看",
       end: "。",
     },
     perDay: {
@@ -142,7 +142,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
           <Link href="/zh-tw/guides/esim/japan-esim-unlimited" className={linkCls}>日本 eSIM 吃到飽</Link>比較；
           <Link href="/guides/esim/japan-esim-10-days" className={linkCls}>日本 eSIM 10 天{EN}</Link>與{" "}
           <Link href="/guides/esim/japan-esim-2-weeks" className={linkCls}>日本 eSIM 2 週{EN}</Link>則在各自頁面逐一比較方案。Holafly
-          只販售吃到飽方案，熱點分享為購買天數每天 1 GB；各天數價格、電信網路與限制請看{" "}
+          只販售吃到飽方案，方案天數內每天可分享 1 GB 熱點；各天數價格、電信網路與限制請看{" "}
           <Link href="/guides/esim/holafly-japan-review" className={linkCls}>Holafly 日本評測{EN}</Link>。
         </>
       ),
@@ -152,8 +152,8 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
       h2: "在日本買 1 個月的 eSIM 比較便宜嗎？",
       body: (
         <>
-          以每天價格來說是的；以總額來說，要停留夠久才划算。30 天吃到飽方案的中位數是 {f.day30MedUnl}（每天 {f.day30MedUnlPerDay}），7 天則是{" "}
-          {f.day7MedUnl}（每天 {f.day7MedUnlPerDay}），所以 1 到 2 週的行程，選擇與旅遊日期相符的方案比較便宜。這裡的 30 天方案都是只提供數據服務的旅遊方案；長期停留需要日本門號的合約，請看{" "}
+          每天價格確實較低；但以總額來說，要停留夠久才划算。30 天吃到飽方案的中位數是 {f.day30MedUnl}（每天 {f.day30MedUnlPerDay}），7 天則是{" "}
+          {f.day7MedUnl}（每天 {f.day7MedUnlPerDay}），所以 1 到 2 週的行程，選擇與旅遊天數相符的方案比較便宜。這裡的 30 天方案都是只提供數據服務的旅遊方案；長期停留需要日本門號的合約，請看{" "}
           <Link href="/guides/esim/japan-sim-card-long-term-stay" className={linkCls}>長期停留 SIM 卡指南{EN}</Link>。哪個 7 天方案適合哪種用途、為何經常被推薦，整理在{" "}
           <Link href="/zh-tw/guides/esim/best-esim-japan-reddit" className={linkCls}>日本 eSIM Reddit 推薦整理</Link>。
         </>
@@ -185,7 +185,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
         ["eSIM 或 SIM 卡：10 GB／20 天", f.airport.gb10],
         ["eSIM 或 SIM 卡：吃到飽 7 天（熱點分享 6 GB）", f.airport.unl7],
       ],
-      haneda: ["羽田機場第 3 航廈 2 樓入境大廳", "eSIM GATE eSIM 自動販賣機，24 小時", "未標示"],
+      haneda: ["羽田機場第 3 航廈 2 樓入境大廳", "eSIM GATE 自動販賣機，24 小時營運", "未標示"],
       sakura: ["Sakura Mobile 領取櫃檯（需事先訂購）", "旅遊 eSIM／旅遊 SIM 卡", `${f.airport.sakuraEsimFrom} 起／${f.airport.sakuraSimFrom} 起`],
       note: `最後確認：${f.sakuraCheckedIso}（羽田自動販賣機 ${f.hanedaCheckedIso}）。`,
       sources: "來源：",
@@ -213,7 +213,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
       para: (
         <>
           選擇旅遊天數後，可依任一欄排序。預設依價格排列，吃到飽檢視則依每天價格排列。吃到飽方案與每日流量制方案無法用總流量比較，因此每 GB
-          價格留空。若不只看價格、還要決定買哪一家，{" "}
+          價格留空。若想比較價格以外的條件再決定買哪一家，{" "}
           <Link href="/zh-tw/guides/esim/best-esim-japan" className={linkCls}>日本網卡推薦</Link>把電信網路、電話號碼與熱點分享和 7 天、15
           天價格並列比較。第一次購買嗎？從購買到啟用的 4 個步驟整理在{" "}
           <Link href="/guides/esim/how-to-set-up-esim-japan" className={linkCls}>日本 eSIM 設定教學{EN}</Link>。
@@ -247,8 +247,8 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
       official: "官方網站",
       note: (
         <>
-          依各業者每 GB 最低價格排列，只販售吃到飽方案的業者排在後面，依 7 天價格排列。空白表示確認的頁面沒有公開該資訊，我們不會用推測填入。Airalo、Holafly、eSIM
-          Go、Sakura Mobile、Simbye 的電信網路、熱點分享與電話號碼資訊於 {f.factsAuto}（Simbye 為 {f.factsSimbye}）確認，價格每天重新讀取。{" "}
+          依各業者每 GB 最低價格排列，只販售吃到飽方案的業者排在後面，依 7 天價格排列。空白表示確認的頁面沒有公開該資訊，我們不會以推測填寫。Airalo、Holafly、eSIM
+          Go、Sakura Mobile、Simbye 的電信網路、熱點分享與電話號碼資訊於 {f.factsAuto}（Simbye 為 {f.factsSimbye}）確認，價格每天重新確認。{" "}
           <Link href="/guides/esim/airalo-japan-review" className={linkCls}>Airalo 日本 eSIM{EN}</Link>評測把 Airalo 的方案與相同天數、流量的
           Klook eSIM、Simbye、Sakura Mobile 並列，並列出 Airalo 日本頁面標示的電信網路。
         </>
@@ -267,7 +267,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
           </a>
           ）。
         </>,
-        "每 GB 價格＝價格 ÷ GB，四捨五入到分。不做速度測試，也不寫使用心得：只收錄公開的價格與條款。",
+        "每 GB 價格＝價格 ÷ GB，四捨五入至小數點後兩位。不做速度測試，也不寫使用心得：只收錄公開的價格與條款。",
       ],
     },
     dataSec: {
@@ -294,7 +294,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
       label: "更新",
       h2: "最後確認日期與更新方式",
       lead: `最後確認：${f.last}。`,
-      after: "若業者在兩次確認之間調整價格，以業者官網為準，本表即為過時資料；每一列都附上日期與連結，方便您查看。",
+      after: "若業者在兩次確認之間調整價格，以業者官網為準，本表的價格即不再是最新價格；每一列都附上日期與連結，方便您查看。",
       para2: (
         <>
           想依旅遊類型而非單純價格挑選，請看 <Link href="/zh-tw/guides/esim/best-esim-japan" className={linkCls}>日本網卡推薦</Link>；各流量的最低價格請看{" "}
@@ -311,7 +311,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
       { q: "日本 eSIM 每天要多少錢？", a: `${perDayAnswer}${speedNote}` },
       {
         q: "在日本買吃到飽 eSIM 划算嗎？",
-        a: `${unlimitedAnswer}吃到飽方案 7 天 ${f.unl7Lo} 起；Airalo 適用合理使用政策，Klook 商品頁則寫明吃到飽方案每天 10 GB 以內為高速。`,
+        a: `${unlimitedAnswer}7 天吃到飽方案 ${f.unl7Lo} 起；Airalo 適用合理使用政策，Klook 商品頁則寫明吃到飽方案每天 10 GB 以內為高速。`,
       },
       { q: "在日本 eSIM 比 Wi-Fi 分享器便宜嗎？", a: `${wifiAnswer}（sakuramobile.jp，${f.sakuraCheckedIso}）。` },
       { q: "在日本機場哪裡可以買 eSIM？要多少錢？", a: `${airportAnswer}價格確認日期 ${f.sakuraChecked}。` },

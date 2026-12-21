@@ -43,7 +43,7 @@ const COPY: Record<Locale, Copy> = {
     note: "Affiliate links: we may earn a commission at no extra cost to you.",
   },
   "zh-tw": {
-    lead: "用這些價格購買：",
+    lead: "購買方案：",
     simbye: (c, p) => `Simbye：結帳時輸入折扣碼 ${c}，所有 eSIM 方案 ${p}% 折扣。`,
     simbyeCta: "使用折扣碼購買 Simbye →",
     klook: "Klook eSIM：可與其他 Klook 訂單一起管理，天數與流量在 Klook 選擇。",
@@ -53,7 +53,7 @@ const COPY: Record<Locale, Copy> = {
     note: "以上為聯盟連結，您支付的價格不變，我們可能獲得分潤。",
   },
   "zh-cn": {
-    lead: "按这些价格购买：",
+    lead: "购买套餐：",
     simbye: (c, p) => `Simbye：结账时输入优惠码 ${c}，所有 eSIM 套餐 ${p}% 折扣。`,
     simbyeCta: "使用优惠码购买 Simbye →",
     klook: "Klook eSIM：可与其他 Klook 订单统一管理，天数和流量在 Klook 上选择。",

@@ -44,7 +44,7 @@ export default function ZhCnAsahiyamaZooDayTripPage({ updated }: { updated: Page
             旭山动物园（Asahiyama Zoo）门票<strong>成人 ¥1,000</strong>，初中生及以下免费入园。冬季开放时间为 <strong>10:30–15:30</strong>（最后入园 15:00），开放期为 2026 年 11 月 11 日至 12 月 29 日，以及 2027 年 1 月 2 日至 4 月 7 日；2027 年 2 月 5–7 日夜间开放至 20:30。
           </p>
           <p className={styles.bodyText}>
-            自由行的话，从札幌坐 JR 到旭川（约 1 小时 30 分钟），再从旭川站 6 号乘车处坐巴士（约 40 分钟）。按 JR 北海道的票价，JR 往返为 ¥10,880；提前购买 ¥11,000 的 4 天{" "}
+            自由行的话，从札幌坐 JR 到旭川（约 1 小时 30 分钟），再从旭川站 6 号巴士站台坐巴士（约 40 分钟）。按 JR 北海道的票价，JR 往返为 ¥10,880；提前购买 ¥11,000 的 4 天{" "}
             <Link href="/zh-cn/guides/transport/sapporo-furano-area-pass" style={linkStyle}>JR 札幌-富良野区域铁路周游券</Link>{" "}
             可以乘坐这段往返，也可以乘坐机场列车。更简单的方式是参加 Klook 的札幌出发巴士行程，一天游览动物园和美瑛青池。旭山动物园官网资料，{CHECKED} 确认。
           </p>
@@ -59,7 +59,7 @@ export default function ZhCnAsahiyamaZooDayTripPage({ updated }: { updated: Page
       ]}
       verdict={
         <>
-          <strong>要点：</strong>冬季在动物园只有 5 个小时，参加巴士行程就不用自己换乘路线巴士。请在 Klook 确认你选的行程是否包含门票。
+          <strong>要点：</strong>动物园冬季每天只开放 5 个小时，参加巴士行程就不用自己换乘公共巴士。请在 Klook 确认你选的行程是否包含门票。
         </>
       }
       sections={[
@@ -68,7 +68,7 @@ export default function ZhCnAsahiyamaZooDayTripPage({ updated }: { updated: Page
           title: "旭山动物园门票多少钱？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              网上和便利店只出售成人 ¥1,000 的门票。25 人及以上团体为 ¥900。
+              网上和便利店只出售 ¥1,000 的成人门票。25 人及以上的团体票价为 ¥900。
             </p>
           ),
           table: {
@@ -102,25 +102,25 @@ export default function ZhCnAsahiyamaZooDayTripPage({ updated }: { updated: Page
       ]}
       sameDay={{
         heading: "从札幌出发的其他北海道行程",
-        intro: "冬季住在札幌时可以加入的 Klook 行程和门票。",
+        intro: "冬季住在札幌期间可以安排的 Klook 行程和门票。",
         tours: [
           withKlookLocale(asahiyamaZooWinterDayTour, LOCALE, {
             title: "札幌出发旭山动物园冬季一日游",
-            desc: "冬季从札幌前往旭川的动物园和美瑛山丘的一日游，预订时可选择四季彩之丘的雪地摩托体验",
+            desc: "冬季从札幌出发，前往旭山动物园和美瑛丘陵的一日游，预订时可选择四季彩之丘的雪地摩托体验",
           }),
           withKlookLocale(otaruAquariumTicket, LOCALE, {
             title: "小樽水族馆门票",
-            desc: "位于祝津海岸的水族馆门票，从 JR 小樽站坐巴士前往",
+            desc: "祝津海岸水族馆的门票；水族馆可从 JR 小樽站坐巴士前往",
           }),
           withKlookLocale(sapporoTvTowerMoiwaSetTicket, LOCALE, {
             title: "札幌电视塔展望台＋藻岩山缆车套票",
-            desc: "大通公园一端的展望台和藻岩山缆车的套票；展望台位于西 1 丁目，也就是雪祭大通会场 11 个街区雪雕的起点",
+            desc: "大通公园一端的观景台和藻岩山缆车的套票；观景台位于西 1 丁目，也就是札幌雪祭大通会场 11 个街区雪雕展区的起点",
           }),
         ],
       }}
       links={
         <p className={styles.bodyText}>
-          其他行程请看<Link href="/zh-cn/guides/attractions/hokkaido-winter-tours" style={linkStyle}>北海道冬季一日游</Link>、<Link href="/guides/attractions/furano-biei-tour" hrefLang="en" style={linkStyle}>富良野和美瑛行程攻略（英文）</Link>、<Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en" style={linkStyle}>札幌 3 天行程（英文）</Link>和<Link href="/zh-cn/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>北海道 7 天行程</Link>。从札幌出发的另一个一日游，请看<Link href="/zh-cn/guides/attractions/otaru-day-trip-from-sapporo" style={linkStyle}>小樽一日游</Link>。
+          其他行程请看<Link href="/zh-cn/guides/attractions/hokkaido-winter-tours" style={linkStyle}>北海道冬季一日游</Link>、<Link href="/guides/attractions/furano-biei-tour" hrefLang="en" style={linkStyle}>富良野和美瑛行程攻略（英文）</Link>、<Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en" style={linkStyle}>札幌 3 天行程（英文）</Link>和<Link href="/zh-cn/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>北海道 7 天行程</Link>。另一个从札幌出发的一日游，请看<Link href="/zh-cn/guides/attractions/otaru-day-trip-from-sapporo" style={linkStyle}>小樽一日游</Link>。
         </p>
       }
       faq={[
@@ -134,7 +134,7 @@ export default function ZhCnAsahiyamaZooDayTripPage({ updated }: { updated: Page
         },
         {
           q: "从札幌怎么去旭山动物园？",
-          a: "从札幌坐 JR 到旭川约 1 小时 30 分钟，再从旭川站 6 号乘车处坐巴士约 40 分钟。札幌出发的巴士行程直接开到动物园。",
+          a: "从札幌坐 JR 到旭川约 1 小时 30 分钟，再从旭川站 6 号巴士站台坐巴士约 40 分钟。札幌出发的巴士行程可直达动物园。",
         },
         {
           q: "动物园新年期间开放吗？",
@@ -142,7 +142,7 @@ export default function ZhCnAsahiyamaZooDayTripPage({ updated }: { updated: Page
         },
         {
           q: "可以在 Klook 预订旭山动物园行程吗？",
-          a: "可以。Klook 出售从札幌出发、会去动物园的拼团巴士行程，部分行程包含美瑛青池和冬季雪地摩托选项。",
+          a: "可以。Klook 出售从札幌出发、前往旭山动物园的拼团巴士行程，部分行程包含美瑛青池和冬季雪地摩托选项。",
         },
       ]}
       related={[

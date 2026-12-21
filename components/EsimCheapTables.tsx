@@ -78,7 +78,7 @@ const COPY: Record<Locale, Copy> = {
       answer: (t) => `每 GB 最低：${t.provider} ${t.plan}，每 GB ${t.perGb}（${t.price}）。`,
     },
     budget: {
-      h2: "US$10 以下能買到什麼日本 eSIM？",
+      h2: "US$10 以下能買到哪些日本 eSIM？",
       para: (s) =>
         `US$10 以下最多可買到 ${s.maxGb} 固定流量${s.best ? `（${s.best.provider} ${s.best.plan}，${s.best.price}）` : ""}，或最多 ${s.maxUnlDays}的吃到飽；本頁 ${s.total} 個方案中有 ${s.plans} 個在 US$10 以下。`,
       headers: ["流量", "US$10 以下的方案數", "最便宜", "天數最長"],
@@ -103,7 +103,7 @@ const COPY: Record<Locale, Copy> = {
       answer: (t) => `每 GB 最低：${t.provider} ${t.plan}，每 GB ${t.perGb}（${t.price}）。`,
     },
     budget: {
-      h2: "US$10 以下能买到什么日本 eSIM？",
+      h2: "US$10 以下能买到哪些日本 eSIM？",
       para: (s) =>
         `US$10 以下最多可买到 ${s.maxGb} 固定流量${s.best ? `（${s.best.provider} ${s.best.plan}，${s.best.price}）` : ""}，或最多 ${s.maxUnlDays}的无限流量；本页 ${s.total} 个套餐中有 ${s.plans} 个在 US$10 以下。`,
       headers: ["流量", "US$10 以下的套餐数", "最便宜", "天数最长"],

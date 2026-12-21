@@ -24,12 +24,12 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
   const speedNote =
     "多数无限流量套餐用完每天的高速流量后会降速：Sakura Mobile 每天 3 GB 套餐超过 3 GB 后降为 200 Kbps，Klook 商品页则写明无限流量套餐每天 10 GB 以内为高速。";
   const airportAnswer = `在成田和羽田机场，AnyFone JAPAN 的机场门店销售 eSIM 套餐 ${f.airport.esimFrom} 起，10 GB／20 天 ${f.airport.gb10}（含税）；网上购买${
-    f.cheap10 ? `则是 ${f.cheap10.provider} 的 10 GB 套餐 ${f.cheap10.price}` : "更便宜"
+    f.cheap10 ? `时，${f.cheap10.provider} 的 10 GB 套餐为 ${f.cheap10.price}` : "更便宜"
   }。羽田机场第 3 航站楼有 24 小时的 eSIM GATE 自动售货机；Sakura Mobile 的旅游 eSIM（${f.airport.sakuraEsimFrom} 起，含税）提前订购后可在机场领取柜台领取。`;
   const unlimitedAnswer = f.breakEvenGb
-    ? `只有 1 周用量超过约 ${f.breakEvenGb} GB 时才划算：7 天无限流量套餐的中位数是 ${f.day7MedUnl}，等于按 10 GB 套餐每 GB 中位数 ${f.tenGbMedPerGb} 买 ${f.breakEvenGb} GB 的价格。`
+    ? `1 周用量超过约 ${f.breakEvenGb} GB 时才划算：7 天无限流量套餐的中位数是 ${f.day7MedUnl}，相当于按 10 GB 套餐的每 GB 价格中位数 ${f.tenGbMedPerGb} 计算，购买 ${f.breakEvenGb} GB 的费用。`
     : `请比较 7 天无限流量套餐的中位数 ${f.day7MedUnl} 和 10 GB 套餐的中位数 ${f.tenGbMedPrice}。`;
-  const wifiAnswer = `1 到 2 人使用时，是的。Sakura Mobile 无限流量随身 WiFi 7 天每台 ${f.wifi7Yen}${f.wifi7Usd ? `（约 ${f.wifi7Usd}）` : ""}（含税），7 天无限流量 eSIM 的中位数则是每人 ${f.day7MedUnl}；3 人分摊时，随身 WiFi 的人均费用更低`;
+  const wifiAnswer = `1 到 2 人使用时，eSIM 更便宜。Sakura Mobile 无限流量随身 WiFi 7 天每台 ${f.wifi7Yen}${f.wifi7Usd ? `（约 ${f.wifi7Usd}）` : ""}（含税），7 天无限流量 eSIM 的中位数则是每人 ${f.day7MedUnl}；3 人分摊时，随身 WiFi 的人均费用更低`;
   const answerShort = `每 GB 最低价格：${f.perGbTop ? `${f.perGbTop.provider} ${f.perGbTop.plan}，每 GB ${f.perGbTop.perGb}` : "—"}。最便宜的 7 天无限流量：${
     f.unl7Top ? `${f.unl7Top.names.join("、")} ${f.unl7Top.price}` : "—"
   }（${f.last} 核对）。`;
@@ -41,12 +41,12 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
     keywords: ["日本 eSIM 网卡价格", "日本 eSIM 价格比较", "日本上网卡", "eSIM 价格", "每 GB 价格"],
     crumbs: { best: "日本eSIM推荐", current: "日本 eSIM 网卡价格 2026：每 GB 和每天比较" },
     eyebrow: `价格核对日期 ${f.first}–${f.last}`,
-    heroSubtitle: `日本 eSIM 价格追踪：${f.providers} 家服务商、${f.plans} 个套餐，每一条都在服务商自己的日本页面核对，并附上核对日期和链接。`,
+    heroSubtitle: `日本 eSIM 价格追踪：${f.providers} 家服务商、${f.plans} 个套餐，每一条都在服务商官网的日本 eSIM 页面核对，并附上核对日期和链接。`,
     badges: [`${f.providers} 家服务商价格`, `${f.plans} 个套餐`, "免费下载 CSV", "每天或每月重新核对"],
     intro: [intro1, intro2, intro3],
     navPara: (
       <>
-        本页回答 eSIM 要多少钱。如果要按运营商网络、无限流量的降速门槛、电话号码和热点共享选择服务商，请看{" "}
+        本页整理 eSIM 的价格。如果要按运营商网络、无限流量的降速门槛、电话号码和热点共享选择服务商，请看{" "}
         <Link href="/zh-cn/guides/esim/best-esim-japan" className={linkCls}>日本eSIM推荐（7 个套餐的价格和网络比较）</Link>；各流量档最便宜的套餐和推荐，请看{" "}
         <Link href="/guides/esim/cheapest-esim-japan" className={linkCls}>最便宜的日本 eSIM{EN}</Link>；无限流量套餐的降速门槛，请看{" "}
         <Link href="/zh-cn/guides/esim/japan-esim-unlimited" className={linkCls}>日本 eSIM 无限流量</Link>比较。
@@ -57,7 +57,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
       h2: "日本 eSIM 用 3、5、7、10 或 14 天要多少钱？",
       para: `1 周行程中，最便宜的 10 GB 套餐是 ${f.trip7Fixed ? `${f.trip7Fixed.price}（${f.trip7Fixed.provider}）` : "—"}，最便宜的无限流量套餐是 ${
         f.trip7Unl ? `${f.trip7Unl.price}（${f.trip7Unl.provider}）` : "—"
-      }；2 周则分别是 ${f.trip14Fixed} 和 ${f.trip14Unl}。只要套餐天数不少于行程天数，就算适用于该行程，所以同一个长天数套餐可能在好几种天数中都最便宜。`,
+      }；2 周则分别是 ${f.trip14Fixed} 和 ${f.trip14Unl}。只要套餐天数不少于行程天数，就算适用于该行程，因此同一个天数较长的套餐，可能同时是好几种行程天数的最低价。`,
       headers: ["行程天数", "10 GB 以上最低价格", "无限流量最低价格", "Simbye（10 GB／无限流量）", "Sakura Mobile（每天 3 GB／无限流量，含税）", "Klook eSIM"],
       answerLabel: "结论",
       answer: `1 周：10 GB ${f.trip7Fixed?.price ?? "—"}，无限流量 ${f.trip7Unl?.price ?? "—"}。${
@@ -67,7 +67,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
       sakuraByDate: "在 Sakura 官网选择日期后显示",
       about: (a, b) => `约 ${a}／${b}`,
       klookCell: "在 Klook 选择天数和流量后显示价格",
-      note: `最后核对：${f.recheckedIso}（Simbye、Sakura Mobile、Airalo、Holafly；最低价格栏中的其他服务商为 ${f.firstIso}）。最低价格栏包含天数不少于行程天数的 10 GB 以上固定流量套餐和所有无限流量套餐，均为使用折扣码前的标价。Sakura Mobile 的价格取自官方价目表（3 天和 5 天的价格要选择日期后才会显示）。Klook eSIM 要选择天数和流量后才显示价格，所以不参与排名。`,
+      note: `最后核对：${f.recheckedIso}（Simbye、Sakura Mobile、Airalo、Holafly；最低价格栏中的其他服务商为 ${f.firstIso}）。最低价格栏包含天数不少于行程天数的 10 GB 以上固定流量套餐和所有无限流量套餐，均为使用优惠码前的标价。Sakura Mobile 的价格取自官方价目表（3 天和 5 天的价格要选择日期后才会显示）。Klook eSIM 要选择天数和流量后才显示价格，所以不参与排名。`,
       official: "官方页面：",
       sakuraEsim: "Sakura Mobile 旅游 eSIM",
       noteEnd: "；其他套餐的来源链接在下方完整表格的各行。",
@@ -75,7 +75,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
     bookingLead: "定好行程天数了吗？出发前先设置好 eSIM。",
     disclosure: {
       label: "推广链接声明：",
-      text: "通过下方 Simbye、Sakura Mobile 和 Klook 的按钮购买时，我们会获得佣金。佣金只影响按钮文字，不影响排序：本页每张表都按价格排列，其他服务商则附上官网链接。“结论”行写的是我们的整体推荐，与价格排名分开。",
+      text: "通过下方 Simbye、Sakura Mobile 和 Klook 的按钮购买时，我们会获得佣金。佣金只影响按钮上的文字，不影响价格排名：本页每张表都按价格排列，其他服务商则附上官网链接。“结论”行写的是我们的整体推荐，与价格排名分开。",
       link: "完整声明（英文）→",
     },
     matrix: {
@@ -94,7 +94,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
         f.cheap10 ? `${f.cheap10.provider} ${f.cheap10.plan}，${f.cheap10.price}` : "—"
       }。`,
       plans: (n) => `${n} 个套餐`,
-      note: `最后核对：${f.lastIso}（Simbye、eSIM Go、Airalo、Holafly、Sakura Mobile 每天核对；其他服务商为 ${f.firstIso}）。只计入正好是该天数的套餐；销售 14 天套餐的服务商很少，所以 14 天这一行也包含 15 天套餐。固定流量栏不含 Sakura Mobile 每天 3 GB 套餐；无限流量栏包含所有无限流量套餐，不论每天高速流量用完后的速度。均为使用折扣码前的标价。`,
+      note: `最后核对：${f.lastIso}（Simbye、eSIM Go、Airalo、Holafly、Sakura Mobile 每天核对；其他服务商为 ${f.firstIso}）。只计入正好是该天数的套餐；销售 14 天套餐的服务商很少，所以 14 天这一行也包含 15 天套餐。固定流量栏不含 Sakura Mobile 每天 3 GB 套餐；无限流量栏包含所有无限流量套餐，不论每天高速流量用完后的速度。均为使用优惠码前的标价。`,
       official: "官方页面：",
     },
     unit: {
@@ -103,7 +103,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
       para: `在全部 ${f.plans} 个套餐中，每 GB 价格最低的是 ${
         f.perGbTop ? `${f.perGbTop.provider} ${f.perGbTop.plan}（每 GB ${f.perGbTop.perGb}）` : "—"
       }。下表服务商中，每 GB 最低的是 ${f.unitPerGbTop ? `${f.unitPerGbTop.name}（${f.unitPerGbTop.perGb}，${f.unitPerGbTop.plan}）` : "—"}${
-        f.unitUnlDayTop ? `，无限流量每天价格最低的是 ${f.unitUnlDayTop.name}（${f.unitUnlDayTop.perDay}，${f.unitUnlDayTop.plan}）` : ""
+        f.unitUnlDayTop ? `，无限流量套餐每天价格最低的是 ${f.unitUnlDayTop.name}（${f.unitUnlDayTop.perDay}，${f.unitUnlDayTop.plan}）` : ""
       }。`,
       headers: ["服务商", "每 GB 最低价格", "7 天无限流量（每天）", "无限流量每天最低价格", "最便宜的套餐"],
       answer: `每 GB 最低：${f.unitPerGbTop ? `${f.unitPerGbTop.name}，${f.unitPerGbTop.perGb}（${f.unitPerGbTop.plan}）` : "—"}。无限流量每天最低：${
@@ -115,9 +115,9 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
       klookSub: "选择天数和流量后显示价格",
       notShown: "未按套餐显示",
       shownOnKlook: "在 Klook 显示",
-      note: `最后核对：${f.lastIso}。每 GB 价格＝价格 ÷ GB；每天价格＝价格 ÷ 天数。Sakura Mobile 的每天 3 GB 套餐没有固定的总流量，所以不计算每 GB 价格。Klook eSIM 要选择天数和流量后才显示价格，所以不参与排名；其无限流量套餐每天 10 GB 以内为高速（商品页于 ${f.klookSpecs} 核对）。`,
+      note: `最后核对：${f.lastIso}。每 GB 价格＝价格 ÷ GB；每天价格＝价格 ÷ 天数。Sakura Mobile 的每天 3 GB 套餐没有固定的总流量，所以不计算每 GB 价格。Klook eSIM 要选择天数和流量后才显示价格，所以不参与排名；其无限流量套餐每天 10 GB 以内为高速（商品页于 ${f.klookSpecsDate} 核对）。`,
       official: "官方页面：",
-      klookTail: "，Klook eSIM 请用该行的按钮",
+      klookTail: "，Klook eSIM 请点击该行的按钮查看",
       end: "。",
     },
     perDay: {
@@ -142,7 +142,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
           <Link href="/zh-cn/guides/esim/japan-esim-unlimited" className={linkCls}>日本 eSIM 无限流量</Link>比较；
           <Link href="/guides/esim/japan-esim-10-days" className={linkCls}>日本 eSIM 10 天{EN}</Link>和{" "}
           <Link href="/guides/esim/japan-esim-2-weeks" className={linkCls}>日本 eSIM 2 周{EN}</Link>则在各自页面逐一比较套餐。Holafly
-          只销售无限流量套餐，热点共享为购买天数每天 1 GB；各天数价格、运营商网络和限制请看{" "}
+          只销售无限流量套餐，套餐天数内每天可共享 1 GB 热点流量；各天数价格、运营商网络和限制请看{" "}
           <Link href="/guides/esim/holafly-japan-review" className={linkCls}>Holafly 日本评测{EN}</Link>。
         </>
       ),
@@ -152,8 +152,8 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
       h2: "在日本买 1 个月的 eSIM 更便宜吗？",
       body: (
         <>
-          按每天价格算是的；按总价算，要停留足够久才划算。30 天无限流量套餐的中位数是 {f.day30MedUnl}（每天 {f.day30MedUnlPerDay}），7 天则是{" "}
-          {f.day7MedUnl}（每天 {f.day7MedUnlPerDay}），所以 1 到 2 周的行程，选择与出行日期相符的套餐更便宜。这里的 30 天套餐都是纯数据旅游套餐；长期停留需要日本手机号码的合约，请看{" "}
+          每天价格确实更低；但按总价算，要停留足够久才划算。30 天无限流量套餐的中位数是 {f.day30MedUnl}（每天 {f.day30MedUnlPerDay}），7 天则是{" "}
+          {f.day7MedUnl}（每天 {f.day7MedUnlPerDay}），所以 1 到 2 周的行程，选择与行程天数相符的套餐更便宜。这里的 30 天套餐都是仅限上网旅游套餐；长期停留需要日本手机号码的合约，请看{" "}
           <Link href="/guides/esim/japan-sim-card-long-term-stay" className={linkCls}>长期停留 SIM 卡指南{EN}</Link>。哪个 7 天套餐适合哪种用途、为什么经常被推荐，整理在{" "}
           <Link href="/zh-cn/guides/esim/best-esim-japan-reddit" className={linkCls}>日本 eSIM Reddit 推荐整理</Link>。
         </>
@@ -185,7 +185,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
         ["eSIM 或 SIM 卡：10 GB／20 天", f.airport.gb10],
         ["eSIM 或 SIM 卡：无限流量 7 天（热点共享 6 GB）", f.airport.unl7],
       ],
-      haneda: ["羽田机场第 3 航站楼 2 楼到达大厅", "eSIM GATE eSIM 自动售货机，24 小时", "未标示"],
+      haneda: ["羽田机场第 3 航站楼 2 楼到达大厅", "eSIM GATE 自动售货机，24 小时营业", "未标示"],
       sakura: ["Sakura Mobile 领取柜台（需提前订购）", "旅游 eSIM／旅游 SIM 卡", `${f.airport.sakuraEsimFrom} 起／${f.airport.sakuraSimFrom} 起`],
       note: `最后核对：${f.sakuraCheckedIso}（羽田自动售货机 ${f.hanedaCheckedIso}）。`,
       sources: "来源：",
@@ -213,7 +213,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
       para: (
         <>
           选择行程天数后，可按任一栏排序。默认按价格排列，无限流量视图则按每天价格排列。无限流量套餐和按天计流量的套餐无法用总流量比较，所以每 GB
-          价格留空。如果不只看价格、还要决定买哪一家，{" "}
+          价格留空。如果想比较价格以外的条件再决定买哪一家，{" "}
           <Link href="/zh-cn/guides/esim/best-esim-japan" className={linkCls}>日本eSIM推荐</Link>把运营商网络、电话号码和热点共享与 7 天、15
           天价格并列比较。第一次购买吗？从购买到开通的 4 个步骤整理在{" "}
           <Link href="/guides/esim/how-to-set-up-esim-japan" className={linkCls}>日本 eSIM 设置教程{EN}</Link>。
@@ -237,7 +237,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
       },
       note: `各行日期链接到读取价格的官方页面。${
         f.nonUsd.length ? `${f.nonUsd.join("、")} 价格按 ${f.fxDate} 欧洲央行参考汇率（1 USD = ${f.fxRates}）换算为美元，服务商官网上的价格写在下方。` : ""
-      }均为使用折扣码前的标价；服务商标为特价的价格，会在备注中注明。`,
+      }均为使用优惠码前的标价；服务商标为特价的价格，会在备注中注明。`,
     },
     providers: {
       label: "按服务商",
@@ -248,7 +248,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
       note: (
         <>
           按各服务商每 GB 最低价格排列，只销售无限流量套餐的服务商排在后面，按 7 天价格排列。空白表示核对的页面没有公开该信息，我们不会凭推测填写。Airalo、Holafly、eSIM
-          Go、Sakura Mobile、Simbye 的运营商网络、热点共享和电话号码信息于 {f.factsAuto}（Simbye 为 {f.factsSimbye}）核对，价格每天重新读取。{" "}
+          Go、Sakura Mobile、Simbye 的运营商网络、热点共享和电话号码信息于 {f.factsAuto}（Simbye 为 {f.factsSimbye}）核对，价格每天重新核对。{" "}
           <Link href="/guides/esim/airalo-japan-review" className={linkCls}>Airalo 日本 eSIM{EN}</Link>评测把 Airalo 的套餐与相同天数、流量的
           Klook eSIM、Simbye、Sakura Mobile 并列，并列出 Airalo 日本页面标示的运营商网络。
         </>
@@ -258,7 +258,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
       label: "方法",
       h2: "价格的收集方式",
       items: [
-        "只收录各服务商在自家网站销售的日本单一国家套餐。亚洲区域套餐、转售其他品牌的第三方预订平台，以及 Mobal 的按月付费语音＋数据套餐（按月计费，不是固定天数）都不收录。Maya Mobile 的日本页面销售的是全球无限流量套餐，所以加注后收录。",
+        "只收录各服务商在自家网站销售的日本单一国家套餐。亚洲区域套餐、转售其他品牌的第三方预订平台，以及 Mobal 的按月付费语音＋上网套餐（按月计费，不是固定天数）都不收录。Maya Mobile 的日本页面销售的是全球无限流量套餐，所以加注后收录。",
         "Airalo、Holafly、eSIM Go、Sakura Mobile、Simbye 每天自动读取一次，核对日期是最后一次成功读取的日期。其他服务商由人工核对，每月 1 日重新核对。",
         <>
           价格为官网显示币种的标价。美元换算使用 {f.fxDate} 的欧洲央行参考汇率（
@@ -267,7 +267,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
           </a>
           ）。
         </>,
-        "每 GB 价格＝价格 ÷ GB，四舍五入到分。不做速度测试，也不写使用体验：只收录公开的价格和条款。",
+        "每 GB 价格＝价格 ÷ GB，四舍五入至小数点后两位。不做速度测试，也不写使用体验：只收录公开的价格和条款。",
       ],
     },
     dataSec: {
@@ -294,7 +294,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
       label: "更新",
       h2: "最后核对日期和更新方式",
       lead: `最后核对：${f.last}。`,
-      after: "如果服务商在两次核对之间调整价格，以服务商官网为准，本表就是过时数据；每一行都附上日期和链接，方便你查看。",
+      after: "如果服务商在两次核对之间调整价格，以服务商官网为准，本表的价格就不再是最新价格；每一行都附上日期和链接，方便你查看。",
       para2: (
         <>
           想按行程类型而不是单纯按价格选择，请看 <Link href="/zh-cn/guides/esim/best-esim-japan" className={linkCls}>日本eSIM推荐</Link>；各流量档的最低价格请看{" "}
@@ -311,7 +311,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
       { q: "日本 eSIM 每天要多少钱？", a: `${perDayAnswer}${speedNote}` },
       {
         q: "在日本买无限流量 eSIM 是否划算？",
-        a: `${unlimitedAnswer}无限流量套餐 7 天 ${f.unl7Lo} 起；Airalo 适用合理使用政策，Klook 商品页则写明无限流量套餐每天 10 GB 以内为高速。`,
+        a: `${unlimitedAnswer}7 天无限流量套餐 ${f.unl7Lo} 起；Airalo 适用合理使用政策，Klook 商品页则写明无限流量套餐每天 10 GB 以内为高速。`,
       },
       { q: "在日本 eSIM 比随身 WiFi 便宜吗？", a: `${wifiAnswer}（sakuramobile.jp，${f.sakuraCheckedIso}）。` },
       { q: "在日本机场哪里可以买 eSIM？要多少钱？", a: `${airportAnswer}价格核对日期 ${f.sakuraChecked}。` },
