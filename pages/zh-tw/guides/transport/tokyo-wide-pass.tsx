@@ -1082,7 +1082,7 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
             </Link>
             、N&apos;EX 與其他機場交通的
             <Link href="/zh-tw/guides/transport/tokyo-airport-transfer" style={textLink}>
-              成田機場到東京市區交通
+              成田機場到東京交通（N&apos;EX 到東京車站 ¥3,140、Skyliner ¥2,580）
             </Link>
             ，以及其他地區周遊券的
             <Link href="/guides/transport" hrefLang="en" style={textLink}>
@@ -1392,7 +1392,7 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
             { href: "/guides/attractions/nikko-day-trip", title: "東京出發日光一日遊（2026）：交通、費用與是否參加行程（英文）" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "東京出發輕井澤一日遊（2026）：新幹線時間與行程比較（英文）" },
             { href: "/zh-tw/guides/transport/tokyo-transportation", title: "東京交通攻略 2026：地鐵、JR、交通卡與東京地鐵券，每天交通費比較" },
-            { href: "/zh-tw/guides/transport/tokyo-airport-transfer", title: "成田機場到東京市區交通（2026）：Skyliner、N'EX 與利木津巴士比較" },
+            { href: "/zh-tw/guides/transport/tokyo-airport-transfer", title: "東京機場交通2026：成田機場到東京、羽田機場到東京車資與時間" },
             { href: "/zh-tw/guides/attractions/hakone-free-pass", title: "箱根周遊券 2026：新宿出發票價與是否划算" },
             { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24/48/72小時價格 ¥1,000起" },
             { href: "/guides/transport", title: "更多日本交通攻略（英文）" },

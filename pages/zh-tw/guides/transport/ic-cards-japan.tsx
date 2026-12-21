@@ -965,7 +965,7 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText}>
             機場特急列車的指定席，無法只靠交通 IC 卡購買。以下每一種特急都要另外購買指定席，刷卡進站並不包含指定席，所以值得在抵達前先準備，可搭配{" "}
             <Link href="/zh-tw/guides/transport/tokyo-airport-transfer" style={linkStyle}>
-              成田機場到東京交通比較
+              成田機場到東京交通比較（Skyliner 的 ¥1,300 Liner 券不能刷 IC 卡）
             </Link>{" "}
             與關西的{" "}
             <Link href="/zh-tw/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>

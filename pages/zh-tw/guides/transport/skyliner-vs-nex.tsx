@@ -387,7 +387,7 @@ export default function ZhTwSkylinerVsNexPage({ updated }: { updated: PageUpdate
             </div>
             <p className={styles.bodyText} style={{ fontSize: "0.82rem", marginTop: "0.75rem", color: "var(--text-muted)" }}>
               本頁未列出 Klook 的售價，請至商品頁面確認所選日期的價格及取消規定。也想比較巴士與計程車？{" "}
-              <Link href="/zh-tw/guides/transport/tokyo-airport-transfer" style={linkStyle}>成田機場到東京市區交通</Link>比較了成田與羽田的所有交通方式。回程要從羽田機場搭機嗎？這兩種列車都未行駛至羽田機場，請見{" "}
+              <Link href="/zh-tw/guides/transport/tokyo-airport-transfer" style={linkStyle}>成田機場到東京全部交通方式比較</Link>比較了成田與羽田的所有交通方式，包括 4 人搭計程車的每人分攤與東京到成田機場的首班 Skyliner。回程要從羽田機場搭機嗎？這兩種列車都未行駛至羽田機場，請見{" "}
               <Link href="/guides/transport/narita-to-haneda-transfer" style={linkStyle}>成田到羽田交通指南（英文）</Link>的直達巴士與直通列車。
             </p>
           </div>
@@ -607,7 +607,7 @@ export default function ZhTwSkylinerVsNexPage({ updated }: { updated: PageUpdate
           items={[
             { href: "/guides/transport/narita-airport-taxi-fixed-fare", title: "成田機場計程車：前往東京的固定車資（英文）" },
             { href: "/guides/transport/airport-taxi-vs-limousine-bus-vs-train-tokyo", title: "東京機場計程車、利木津巴士與列車比較（英文）" },
-            { href: "/zh-tw/guides/transport/tokyo-airport-transfer", title: "成田機場到東京市區交通（2026）：Skyliner、N'EX 與利木津巴士比較" },
+            { href: "/zh-tw/guides/transport/tokyo-airport-transfer", title: "東京機場交通2026：成田機場到東京、羽田機場到東京車資與時間" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "東京機場利木津巴士：成田與羽田票價 2026（英文）" },
             { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：日本旅行值得買嗎" },
             { href: "/guides/attractions/where-to-stay-in-tokyo", title: "東京住宿區域比較 2026（英文）" },

@@ -79,7 +79,7 @@ const copy: TokyoTransportationCopy = {
       <>
         最近核實日期：{LAST}。東京地鐵券價格依據 <Src href={SOURCES.metroPasses}>tokyometro.jp</Src>。機場往返請看{" "}
         <Link href="/zh-tw/guides/transport/tokyo-airport-transfer" style={strongLink}>
-          成田機場到東京交通攻略
+          成田機場到東京怎麼去最快、最便宜（Skyliner 41 分鐘 ¥2,580、京成本線 ¥1,060）
         </Link>
         ，比較從成田、羽田到東京的電車、巴士與計程車；
         <Link href="/guides/transport/tokyo-airport-limousine-bus" hrefLang="en" style={strongLink}>
@@ -375,7 +375,7 @@ const copy: TokyoTransportationCopy = {
     { href: "/zh-tw/guides/attractions/tokyo-skytree-tickets", title: "東京晴空塔門票（2026）：票價、350 公尺與 450 公尺觀景台怎麼選" },
     { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "東京出發箱根一日遊（2026）：時間表、費用與行程（英文）" },
     { href: "/zh-tw/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 差別與推薦" },
-    { href: "/zh-tw/guides/transport/tokyo-airport-transfer", title: "成田機場到東京市區交通（2026）：Skyliner、N'EX 與利木津巴士比較" },
+    { href: "/zh-tw/guides/transport/tokyo-airport-transfer", title: "東京機場交通2026：成田機場到東京、羽田機場到東京車資與時間" },
     { href: "/guides/money/japan-travel-budget", title: "日本旅遊預算 2026：東京旅費與物價（英文）" },
   ],
   banner: {

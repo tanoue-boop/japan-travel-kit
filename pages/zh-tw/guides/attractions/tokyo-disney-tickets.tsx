@@ -1184,7 +1184,11 @@ export default function ZhTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             <Link href="/zh-tw/guides/transport/tokyo-transportation" style={{ color: "var(--red)", fontWeight: 600 }}>
               東京交通攻略
             </Link>{" "}
-            整理了去那裡會用到的電車、地鐵與 IC 卡。
+            整理了去那裡會用到的電車、地鐵與 IC 卡。下飛機直接去度假區的話，利木津巴士從成田到迪士尼度假區 ¥2,900、不用換車；其他路線請看{" "}
+            <Link href="/zh-tw/guides/transport/tokyo-airport-transfer" style={{ color: "var(--red)", fontWeight: 600 }}>
+              成田機場到東京交通比較
+            </Link>
+            。
           </p>
         </section>
 

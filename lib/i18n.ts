@@ -408,7 +408,7 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
   {
     en: "/guides/transport/tokyo-airport-transfer",
     zhTw: "/zh-tw/guides/transport/tokyo-airport-transfer",
-    zhTitle: "成田機場到東京市區交通（2026）：Skyliner、N'EX 與利木津巴士比較",
+    zhTitle: "東京機場交通2026：成田機場到東京、羽田機場到東京車資與時間",
     zhLabel: "成田機場到東京交通",
     zhCn: "/zh-cn/guides/transport/tokyo-airport-transfer",
     zhCnTitle: "成田机场到东京市区交通（2026）：Skyliner、N'EX 与利木津巴士比较",

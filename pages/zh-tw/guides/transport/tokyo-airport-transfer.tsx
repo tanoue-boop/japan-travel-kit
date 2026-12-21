@@ -33,6 +33,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import { AT_NIGHT, INBOUND_REL, airportTaxiUrls } from "../../../../lib/inbound-partners";
 
 /**
  * 東京機場交通（繁體中文版）— mirrors pages/guides/transport/tokyo-airport-transfer.tsx
@@ -54,6 +55,168 @@ const CHECKED_TODAY_ISO = "2026-11-17";
 const CHECKED_TODAY = dateLabel(CHECKED_TODAY_ISO, LOCALE);
 /** The day the taxi flat fares and the Skyliner first/last departures were read. */
 const CHECKED_TAXI = dateLabel("2026-10-28", LOCALE);
+/**
+ * task-jtk-20261221-R06 (21 Dec 2026), node fetch of the operators' own pages:
+ * - Keisei skyliner/jp/skyliner/ticket.php: Ueno/Nippori–Narita fare ¥1,280 (IC ¥1,267) + Liner ¥1,300 = ¥2,580.
+ * - Keisei 6 Nov 2026 fare release (Npoajb6M.pdf, pdfjs): current Keisei Ueno–Narita Airport ¥1,060 (IC ¥1,052)
+ *   via the main line, ¥1,280 (IC ¥1,267) via the Narita Sky Access line; Skyliner surcharge +¥200 adult /
+ *   +¥100 child from 13 Mar 2027; general fare revision applied for, planned for March 2028 (not yet approved).
+ * - Keisei skyliner_timetable.php (timetable from 21 Nov 2026): Skyliner 1 Keisei Ueno 5:20 → Nippori 5:25 →
+ *   Airport T2·3 6:01 → Narita Airport (T1) 6:03; 3 = 5:40 → 6:22 / 6:28; 5 = 6:00 → 6:41 / 6:44;
+ *   7 = 6:20 → 7:05 / 7:08. Keisei's 20 Oct 2026 timetable release: the 5:20 train runs weekdays and weekends.
+ * - JR East en/multi/nex/tickets: Tokyo ¥3,140; Shinagawa/Shibuya/Shinjuku ¥3,330; round trip ¥5,200 (14 days);
+ *   en/multi/nex: Narita Airport → Tokyo fastest 53 min.
+ * - narita-airport.jp/jp/access/taxi: zones A–F ¥23,500–¥38,500, tolls extra, late-night/early surcharge 22:00–5:00.
+ * - airport-taxi.tokyo/en/rates: Narita ⇄ Chiyoda/Chuo/Koto/Sumida/Edogawa ¥27,200; Shinjuku/Shibuya/Taito/Minato
+ *   ¥28,800; Nakano/Setagaya/Suginami/Nerima/Itabashi ¥33,300 (Alphard, tolls included); 22:00–5:59 +¥3,500.
+ */
+const R06_ISO = "2026-12-21";
+const CHECKED_R06 = dateLabel(R06_ISO, LOCALE);
+
+/** 成田機場到東京 — every option, conclusion row first (R06). */
+const naritaAnswerRows = [
+  {
+    option: "結論",
+    lands: "上野／淺草 → Skyliner；東京車站／新宿／澀谷 → N'EX；最省錢 → 京成本線",
+    time: "41～53 分鐘（電車）",
+    fare: "¥1,060～¥3,330",
+    last: "Skyliner 平日 23:00、週末假日 22:40",
+    conclusion: true,
+  },
+  {
+    option: "京成 Skyliner",
+    lands: "日暮里、京成上野",
+    time: "第 2·3 航廈 → 京成上野 41 分鐘",
+    fare: "¥2,580（乘車券 ¥1,280＋Liner 券 ¥1,300）",
+    last: "平日 23:00、週末假日 22:40（成田機場站發）",
+    conclusion: false,
+  },
+  {
+    option: "成田特快 N'EX",
+    lands: "東京、品川、澀谷、新宿、橫濱",
+    time: "到東京車站最快 53 分鐘",
+    fare: "東京 ¥3,140；品川／澀谷／新宿 ¥3,330",
+    last: "請查 JR 東日本當天時刻表",
+    conclusion: false,
+  },
+  {
+    option: "京成 Access 特急",
+    lands: "日暮里、京成上野、押上、淺草（直通）",
+    time: "到淺草 50 分鐘",
+    fare: "到日暮里／京成上野 ¥1,280（IC ¥1,267）",
+    last: "請查京成當天時刻表",
+    conclusion: false,
+  },
+  {
+    option: "京成本線（特急）",
+    lands: "京成上野",
+    time: "京成未公布固定車程",
+    fare: "¥1,060（IC ¥1,052），不收特急費",
+    last: "請查京成當天時刻表",
+    conclusion: false,
+  },
+  {
+    option: "機場利木津巴士",
+    lands: "東京車站／T-CAT、新宿、澀谷與各飯店",
+    time: "時刻表到東京車站 1 小時 50 分",
+    fare: "東京車站 ¥3,100；新宿或澀谷 ¥3,600",
+    last: "依路線",
+    conclusion: false,
+  },
+  {
+    option: "計程車／預約接送",
+    lands: "飯店門口",
+    time: "視路況而定",
+    fare: "排班定額 ¥23,500～¥38,500＋過路費；Airport Taxi ¥27,200～¥33,300（含過路費）",
+    last: "24 小時",
+    conclusion: false,
+  },
+];
+
+/** 4 adults from Narita, per person (R06). Fares ÷ 4; nothing estimated. */
+const perPersonRows = [
+  {
+    option: "結論：4 人＋大行李箱",
+    dest: "新宿／澀谷／上野（台東區）",
+    total: "Airport Taxi ¥28,800（含過路費）",
+    each: "每人 ¥7,200",
+    extra: "不用換車又較省錢的是 N'EX（每人 ¥3,330）或利木津巴士（¥3,600）",
+    conclusion: true,
+  },
+  {
+    option: "Airport Taxi（預約，Alphard）",
+    dest: "千代田區、中央區、江東區、墨田區、江戶川區",
+    total: "¥27,200",
+    each: "¥6,800",
+    extra: `含過路費；22:00～05:59 加 ${AT_NIGHT}`,
+    conclusion: false,
+  },
+  {
+    option: "Airport Taxi（預約，Alphard）",
+    dest: "新宿區、澀谷區、台東區、港區等",
+    total: "¥28,800",
+    each: "¥7,200",
+    extra: `含過路費；22:00～05:59 加 ${AT_NIGHT}`,
+    conclusion: false,
+  },
+  {
+    option: "Airport Taxi（預約，Alphard）",
+    dest: "中野區、世田谷區、杉並區、練馬區、板橋區",
+    total: "¥33,300",
+    each: "¥8,325",
+    extra: `含過路費；22:00～05:59 加 ${AT_NIGHT}`,
+    conclusion: false,
+  },
+  {
+    option: "成田排班定額計程車，C 區",
+    dest: "中央區、千代田區、台東區、文京區、荒川區",
+    total: "¥29,000～¥31,000",
+    each: "¥7,250～¥7,750",
+    extra: "過路費另計；22:00～05:00 深夜早朝加成另計",
+    conclusion: false,
+  },
+  {
+    option: "成田排班定額計程車，D 區",
+    dest: "新宿區、澀谷區、豐島區、港區等",
+    total: "¥31,500～¥32,500",
+    each: "¥7,875～¥8,125",
+    extra: "過路費另計；22:00～05:00 深夜早朝加成另計",
+    conclusion: false,
+  },
+  {
+    option: "機場利木津巴士",
+    dest: "新宿",
+    total: "¥14,400",
+    each: "¥3,600",
+    extra: "行李放車底，停靠站不一定在飯店門口",
+    conclusion: false,
+  },
+  {
+    option: "成田特快 N'EX",
+    dest: "新宿",
+    total: "¥13,320",
+    each: "¥3,330",
+    extra: "直達，不用換車；持 JR Pass 免費",
+    conclusion: false,
+  },
+];
+
+/** 東京到成田機場 — the first Skyliners from Keisei Ueno (timetable from 21 Nov 2026). */
+const toNaritaRows = [
+  {
+    train: "結論",
+    ueno: "5:20",
+    nippori: "5:25",
+    t23: "6:01",
+    t1: "6:03",
+    note: "最早 6:01 到第 2·3 航廈——比這更早要到機場，只能預約車或前一晚住機場附近",
+    conclusion: true,
+  },
+  { train: "Skyliner 1 號", ueno: "5:20", nippori: "5:25", t23: "6:01", t1: "6:03", note: "平日與週末假日都有", conclusion: false },
+  { train: "Skyliner 3 號", ueno: "5:40", nippori: "5:45", t23: "6:22", t1: "6:28", note: "平日時刻", conclusion: false },
+  { train: "Skyliner 5 號", ueno: "6:00", nippori: "6:05", t23: "6:41", t1: "6:44", note: "平日時刻", conclusion: false },
+  { train: "Skyliner 7 號", ueno: "6:20", nippori: "6:25", t23: "7:05", t1: "7:08", note: "平日時刻", conclusion: false },
+];
 
 // Klook — the same products as the English page, on the zh-TW locale path.
 const skylinerUrl = klookFor(keiseiSkylinerUrl, LOCALE);
@@ -96,56 +259,6 @@ const tripPrep = [
 // The two master tables: every option, with the figure and the operator.
 // ---------------------------------------------------------------------------
 
-const naritaMasterRows = [
-  {
-    option: "京成 Skyliner",
-    time: "到京成上野 41 分鐘",
-    fare: "¥2,580（IC ¥2,567）",
-    often: "每小時 3 班",
-    lands: "日暮里、京成上野",
-    source: "京成",
-  },
-  {
-    option: "成田特快 N'EX",
-    time: "到東京車站最快 53 分鐘",
-    fare: "東京 ¥3,140；品川／澀谷／新宿 ¥3,330；橫濱 ¥4,480",
-    often: "每 30 分鐘",
-    lands: "東京、品川、澀谷、新宿、橫濱",
-    source: "JR 東日本",
-  },
-  {
-    option: "京成 Access 特急",
-    time: "到淺草 50 分鐘",
-    fare: "到日暮里／京成上野 ¥1,280（IC ¥1,267）",
-    often: "未公布具體數字",
-    lands: "日暮里、上野、押上、淺草、日本橋、品川",
-    source: "京成",
-  },
-  {
-    option: "京成本線特急",
-    time: "未公布具體數字",
-    fare: "到京成上野 ¥1,060（IC ¥1,052）",
-    often: "未公布具體數字",
-    lands: "船橋、日暮里、京成上野",
-    source: "京成",
-  },
-  {
-    option: "機場利木津巴士",
-    time: "公布的東京車站時刻表為 1 小時 50 分",
-    fare: "東京車站／T-CAT ¥3,100；新宿或澀谷 ¥3,600；迪士尼度假區 ¥2,900",
-    often: "依路線而定——請見巴士指南",
-    lands: "飯店與車站停靠站，不用換車",
-    source: "利木津巴士",
-  },
-  {
-    option: "定額計程車",
-    time: "視路況而定，未公布數字",
-    fare: "依區域 ¥23,500～¥38,500，高速公路過路費另計",
-    often: "隨時可搭乘",
-    lands: "您的飯店地址",
-    source: "成田機場",
-  },
-];
 
 const hanedaMasterRows = [
   {
@@ -295,20 +408,6 @@ const nightRows = [
   },
 ];
 
-/** Every option from both airports in one table. */
-const allOptionRows = [
-  { airport: "成田", option: "京成本線特急", time: "未公布具體數字", fare: "到京成上野 ¥1,060", source: "京成", taxi: false, fresh: true },
-  { airport: "成田", option: "京成 Access 特急", time: "到淺草 50 分鐘", fare: "到日暮里／京成上野 ¥1,280", source: "京成", taxi: false, fresh: false },
-  { airport: "成田", option: "京成 Skyliner", time: "到京成上野 41 分鐘", fare: "¥2,580（IC ¥2,567）", source: "京成", taxi: false, fresh: true },
-  { airport: "成田", option: "機場利木津巴士", time: "到東京車站 1 小時 40 分（第 1 航廈）～1 小時 50 分（第 3 航廈）", fare: "東京車站 ¥3,100；新宿或澀谷 ¥3,600", source: "利木津巴士", taxi: false, fresh: false },
-  { airport: "成田", option: "成田特快 N'EX", time: "到東京車站最快 53 分鐘", fare: "東京 ¥3,140；品川／澀谷／新宿 ¥3,330", source: "JR 東日本", taxi: false, fresh: true },
-  { airport: "成田", option: "定額計程車", time: "視路況而定，未公布數字", fare: "依區域 ¥23,500～¥38,500，高速公路過路費另計", source: "成田機場", taxi: true, fresh: false },
-  { airport: "羽田", option: "京急機場線", time: "到品川 11 分鐘（第 3 航廈）", fare: "到品川 ¥330（IC ¥327）", source: "京急", taxi: false, fresh: false },
-  { airport: "羽田", option: "東京單軌電車", time: "到濱松町 13 分鐘", fare: "大人 ¥520、兒童 ¥260", source: "東京單軌電車", taxi: false, fresh: true },
-  { airport: "羽田", option: "機場利木津巴士", time: "時刻表上從第 1 航廈到東京車站或新宿約 40 分鐘", fare: "東京車站 ¥1,200；新宿 ¥1,400", source: "利木津巴士", taxi: false, fresh: true },
-  { airport: "羽田", option: "深夜接駁巴士", time: "機場發車 00:00～02:00", fare: "東京／銀座／淺草 ¥1,900；新宿／池袋 ¥2,800", source: "利木津巴士", taxi: false, fresh: false },
-  { airport: "羽田", option: "定額計程車", time: "視路況而定，未公布數字", fare: "確認有定額制度，未公布金額", source: "羽田機場", taxi: true, fresh: false },
-];
 
 /** Hotel area against airport — fastest, cheapest, and whether anything arrives without a transfer. */
 const areaRows = [
@@ -461,26 +560,7 @@ const skylinerPoints = [
   },
 ];
 
-const skylinerVsNexRows = [
-  { feature: "營運公司", skyliner: "京成（民營鐵路）", nex: "JR 東日本" },
-  { feature: "單程車資", skyliner: "¥2,580（IC ¥2,567）", nex: "到東京 ¥3,140、到新宿 ¥3,330" },
-  { feature: "公布時間", skyliner: "到京成上野 41 分鐘", nex: "到東京車站最快 53 分鐘" },
-  { feature: "JR Pass 可用", skyliner: "不可", nex: "可——免費，含指定席" },
-  { feature: "IC 卡付車資", skyliner: "只限乘車券部分，Liner 券不行", nex: "可" },
-  { feature: "直達停靠", skyliner: "日暮里、京成上野", nex: "東京、品川、澀谷、新宿、池袋、橫濱" },
-  { feature: "班次", skyliner: "每小時 3 班", nex: "每 30 分鐘" },
-  { feature: "最便宜的買法", skyliner: "優惠票單程 ¥2,310、來回 ¥4,500", nex: "來回車票 ¥5,200，效期 14 天" },
-];
 
-const destinationRows = [
-  { dest: "日暮里", pick: "Skyliner", note: "到東京市中心最快的鐵路，並可同月台轉乘山手線。" },
-  { dest: "京成上野", pick: "Skyliner", note: "Skyliner 終點站，依京成自家數字從第 2·3 航廈 41 分鐘。" },
-  { dest: "淺草／秋葉原", pick: "Skyliner 或 Access 特急", note: "搭 Skyliner 到上野／日暮里再轉乘，或搭 Access 特急 50 分鐘直通淺草。" },
-  { dest: "東京車站", pick: "N'EX", note: "最快 53 分鐘直達，不用換車，¥3,140。" },
-  { dest: "澀谷", pick: "N'EX", note: "同一班車直達，¥3,330。" },
-  { dest: "新宿", pick: "N'EX", note: "直達——不用拖著行李轉車——¥3,330。" },
-  { dest: "橫濱", pick: "N'EX", note: "直達車資 ¥4,480，是前往東京以南地區的首選。" },
-];
 
 const busFareRows = [
   { airport: "成田（NRT）", time: "公布的東京車站時刻表為 1 小時 50 分", price: "¥2,900～3,600", note: "依路線：迪士尼 ¥2,900、東京車站 ¥3,100、新宿 ¥3,600" },
@@ -531,82 +611,30 @@ const transferTips = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "東京機場交通怎麼選？成田和羽田哪種最好？",
-    a: `看機場和住宿地點。從成田出發，去東京東側搭京成 Skyliner 最快（到京成上野 41 分鐘、¥2,580）；去東京車站和東京西側適合成田特快 N'EX（到東京車站最快 53 分鐘、¥3,140；到新宿 ¥3,330，持 JR Pass 免費）。從羽田出發，京急機場線（11 分鐘到品川、¥330）或東京單軌電車（13 分鐘到濱松町、¥520）在時間和價格上都領先。行李多的話，機場利木津巴士直達飯店與車站站點——成田到東京車站 ¥3,100，羽田到東京車站 ¥1,200。車資與時間於 ${CHECKED_TODAY} 核對自各業者官網。`,
+    q: "成田機場到東京怎麼去最快、最便宜？",
+    a: `最快是京成 Skyliner：第 2·3 航廈到京成上野 41 分鐘、¥2,580（乘車券 ¥1,280＋Liner 券 ¥1,300）。最便宜是京成本線，到京成上野 ¥1,060（IC ¥1,052），不收特急費但車程較長。要到東京車站、新宿或澀谷，搭成田特快 N'EX 不用換車：到東京車站最快 53 分鐘、¥3,140，到新宿 ¥3,330，持 JR Pass 免費。於 ${CHECKED_R06} 核對自京成與 JR 東日本官網。`,
   },
   {
-    q: "成田機場到東京最便宜的方式是什麼？",
-    a: `最便宜的電車是京成本線特急，到京成上野 ¥1,060（IC ¥1,052）——經京成成田的一般列車，雖然叫「特急」，但不收特急費。走較快的成田 Sky Access 線的 Access 特急，到日暮里或京成上野 ¥1,280（IC ¥1,267），到淺草 50 分鐘。兩者都不必劃位。如果您持有 JR Pass，成田特快已經包含在內，是更好的選擇。車資查詢自京成，${CHECKED}。`,
+    q: "4 個人從成田搭計程車到東京，每人多少錢？",
+    a: `成田機場排班的定額計程車，到新宿、澀谷所在的 D 區是 ¥31,500～¥32,500，4 人分攤每人 ¥7,875～¥8,125，而且過路費與 22:00～05:00 的深夜早朝加成另計。事先預約的 Airport Taxi 到新宿、澀谷、台東區是 ¥28,800（每人 ¥7,200），到千代田區、中央區 ¥27,200（每人 ¥6,800），都含過路費；22:00～05:59 加 ${AT_NIGHT}。同樣 4 人搭 N'EX 到新宿每人 ¥3,330、利木津巴士每人 ¥3,600。查詢於 ${CHECKED_R06}（成田機場、Airport Taxi 官網）。`,
   },
   {
-    q: "成田機場到東京要多久？",
-    a: `搭電車約 40 分鐘到 1 小時，巴士更久。京成公布 Skyliner 從成田第 2·3 航廈到京成上野 41 分鐘；JR 東日本公布最快的成田特快到東京車站 53 分鐘。機場利木津巴士時刻表上，成田第 1 航廈 7:25 發車、9:05 到東京車站（1 小時 40 分），10:35 發車、12:20 到新宿站（1 小時 45 分），不含塞車。於 ${CHECKED_TODAY} 核對自各業者官網。`,
+    q: "羽田機場到東京怎麼去？",
+    a: `搭電車 11～13 分鐘就到市區邊緣。京急機場線從羽田第 3 航廈到品川 11 分鐘、¥330，部分列車直通新橋、銀座、淺草方向；東京單軌電車的機場快速 13 分鐘到濱松町、¥520（兒童 ¥260），可轉乘 JR 山手線。機場利木津巴士到東京車站 ¥1,200、到新宿 ¥1,400，行李放車底。京急往品川的末班車 00:08 從第 3 航廈發車。車資與時間於 ${CHECKED_TODAY} 核對自各業者官網。`,
   },
   {
-    q: "羽田機場到東京怎麼走？",
-    a: `搭電車 11～13 分鐘就到市區邊緣。京急機場線從羽田第 3 航廈到品川 11 分鐘、¥330，部分列車直通新橋、銀座、淺草方向；東京單軌電車的機場快速 13 分鐘到濱松町、¥520（兒童 ¥260），可轉乘 JR 山手線。機場利木津巴士到東京車站 ¥1,200、到新宿 ¥1,400，時刻表上從第 1 航廈各約 40 分鐘，行李放車底。京急往品川的末班車 00:08 從第 3 航廈發車。車資與時間於 ${CHECKED_TODAY} 核對自各業者官網。`,
+    q: "東京到成田機場要多早出發？",
+    a: `從京成上野搭 Skyliner 到成田機場第 2·3 航廈約 41 分鐘。最早的 Skyliner 1 號 5:20 從京成上野發車、5:25 日暮里，6:01 抵達第 2·3 航廈、6:03 抵達成田機場站（第 1 航廈），平日與週末假日都有。請用航空公司的報到截止時間往回推；如果 6:01 抵達仍來不及，就要預約接送車，或前一晚住在機場附近。從東京車站、新宿出發則搭 N'EX，回程也從成田飛的話，N'EX 東京來回車票 ¥5,200、14 天內有效。查詢於 ${CHECKED_R06}（京成 2026 年 11 月 21 日起的時刻表、JR 東日本）。`,
   },
   {
-    q: "東京機場交通需要事先預訂嗎？",
-    a: `電車方面，事先預訂是為了價格而不是座位：Skyliner 優惠票單程 ¥2,310 而不是 ¥2,580，N'EX 東京來回車票 ¥5,200，而到新宿買兩張單程要 ¥6,660，Skyliner ＋東京地鐵通票組合從 ¥2,840 起。這些都要在機場領取，所以還是要預留櫃台的時間。真正需要提前安排的，是必須事先預約車輛的接送服務：旺季的利木津巴士指定路線，以及任何專車或共乘接送，尤其是末班車之後才落地的航班。查詢於 ${CHECKED}。`,
-  },
-  {
-    q: "成田特快和 Skyliner 哪個快？",
-    a: `依業者自家數字，到東京東側 Skyliner 比較快，到東京西側 N'EX 比較快。京成公布 Skyliner 從第 2·3 航廈到京成上野 41 分鐘；JR 東日本公布 N'EX 到東京車站「最快 53 分鐘」。不過 Skyliner 只停日暮里與京成上野，所以如果您的飯店在新宿、澀谷或橫濱，N'EX 整體通常勝出，因為它不用換車就到。Skyliner 車資 ¥2,580，N'EX 到東京 ¥3,140；買京成自家優惠票的話 Skyliner 只要 ¥2,310。查詢於 ${CHECKED}。`,
-  },
-  {
-    q: "羽田機場到新宿怎麼走？",
-    a: `三種方式。京急機場線最快——京急自家估計從第 3 航廈到新宿 30 分鐘、第 1·2 航廈 33 分鐘，轉一次車；機場到品川這段 ¥330。東京單軌電車 13 分鐘到濱松町、¥520，再搭山手線繞到新宿。機場利木津巴士直達新宿與中野站點 ¥1,400（兒童 ¥700），行李放車底。每人一個行李箱就搭電車；三個就搭巴士。查詢於 ${CHECKED}。`,
-  },
-  {
-    q: "末班車之後才落地怎麼辦？",
-    a: `從羽田出發，京急末班車 00:08 從第 3 航廈開往品川，00:20 抵達。之後官方的選項是深夜接駁巴士，00:00 到 02:00 之間從機場發車，新宿或池袋 ¥2,800，東京、銀座、淺草或秋葉原 ¥1,900——而且只停這些指定站點。從成田出發，Skyliner 末班車平日 23:00、週末 22:40 從機場開出，分別在 23:48 與 23:28 抵達京成上野。在這些之後，只有預約的車能到任意地址——這是唯一一種付錢買接送而不是買車票明顯划算的情況。電車時間查詢於 ${CHECKED}，Skyliner 發車時間查詢於 ${CHECKED_TAXI}。`,
-  },
-  {
-    q: "羽田機場到東京市中心要多久？",
-    a: `羽田比成田離市區近得多。依京急自家估計，第 3 航廈到品川 11 分鐘、東京 20 分鐘、澀谷 23 分鐘、橫濱 23 分鐘、新宿 30 分鐘、淺草 34 分鐘、池袋 38 分鐘；從第 1·2 航廈出發約加 3 分鐘。東京單軌電車 13 分鐘到濱松町，大約每 5 分鐘一班。查詢於 ${CHECKED}。`,
-  },
-  {
-    q: "成田機場可以用 IC 卡嗎？",
-    a: "可以——IC 卡（Suica 與 PASMO）在成田的京成列車與 N'EX 上都能用。搭 Skyliner 時，IC 卡只能付 ¥1,280 的乘車券部分（IC ¥1,267）；¥1,300 的 Liner 券要另外購買。在羽田，京急線與東京單軌電車都可以用 IC 卡。在機場入境大廳任何一台售票機都能加值。",
-  },
-  {
-    q: "成田特快 N'EX 值得搭嗎？",
-    a: `如果您有 JR Pass，絕對值得——它免費、含指定席，也是最舒服的選項。沒有周遊券的話，到東京車站 ¥3,140、到品川、澀谷或新宿 ¥3,330，換到的是不用換車的直達；如果回程也從成田飛，¥5,200 的來回車票又更划算。車資中的指定席費用，淡季便宜 ¥200，旺季則貴 ¥200。查詢於 ${CHECKED}。`,
-  },
-  {
-    q: "成田機場到新宿怎麼走？",
-    a: `最簡單的是成田特快 N'EX，直達新宿 ¥3,330（持 JR Pass 免費），不用換車。另一個選擇是京成 Skyliner 到日暮里——依京成數字到京成上野 41 分鐘——再轉 JR 山手線，比較便宜（¥2,580），但您和飯店之間會多一次轉乘和一段樓梯。利木津巴士到新宿站點 ¥3,600，行李放車底。查詢於 ${CHECKED}。`,
-  },
-  {
-    q: "Skyliner 可以用 JR Pass 嗎？",
-    a: "不行。Skyliner 屬於京成電鐵這家民營鐵路，日本鐵路周遊券不涵蓋。持 JR Pass 的人應該搭 N'EX，它是 JR 東日本的列車，持周遊券免費，含指定席。如果您沒有 JR Pass，前往東京東側時，Skyliner 是很有競爭力的選擇。",
-  },
-  {
-    q: "在東京，機場利木津巴士比電車好嗎？",
-    a: "看您在意什麼。行李很重、想要不換車直達飯店、深夜落地，或住的地方就在巴士站旁邊時，巴士勝出。電車在速度與可預測性上勝出，尤其在尖峰路況下。對大多數行李不多、住在車站旁飯店的旅客來說，電車比較快；對所有拉著大行李箱的人來說，巴士比較輕鬆。",
-  },
-  {
-    q: "成田的末班車幾點？",
-    a: `Skyliner 方面，京成自家時刻表顯示平日從成田機場站發出的末班車是 23:00——Skyliner 188 號，23:03 停第 2·3 航廈、23:43 到日暮里、23:48 到京成上野；週末與假日是 22:40 的 Skyliner 186 號，23:23 到日暮里、23:28 到京成上野。首班車是 07:23 的 Skyliner 2 號，08:29 抵達京成上野。京成一般列車比 Skyliner 末班稍晚，但 Skyliner 時刻表上沒有給一個統一的時間，請查您出發當天的時刻。查詢於 ${CHECKED_TAXI}。`,
-  },
-  {
-    q: "從成田或羽田搭計程車到東京要多少錢？",
-    a: `成田有機場訂定的六區定額車資：江戶川區、葛飾區、足立區 ¥23,500～¥26,500；江東區、墨田區、台場、東八潮 ¥28,000；中央區、千代田區、台東區、文京區、荒川區 ¥29,000～¥31,000；新宿區、豐島區、中野區、澀谷區、目黑區、港區、品川區、大田區 ¥31,500～¥32,500；板橋區、北區、練馬區 ¥34,000～¥36,000；世田谷區、杉並區、三鷹市、武藏野市 ¥35,500～¥38,500。每個區間的兩個數字是兩條高速公路路線，過路費另計，22:00 到 05:00 之間另有加成。羽田方面，機場確認有涵蓋東京都與神奈川縣的定額制度、過路費另計，但沒有公布金額，所以本頁不列數字。查詢於 ${CHECKED_TAXI}。`,
-  },
-  {
-    q: "4 個人包車接送值得嗎？",
-    a: `單看價格不值得。把成田到新宿的公布車資乘上四位大人：利木津巴士 ¥14,400，每人 ¥3,600，行李放車底；N'EX ¥13,320，每人 ¥3,330；定額計程車 ¥31,500～¥32,500 加過路費，每人 ¥7,875～¥8,125。從羽田差距更大，因為京急到品川這段每人只要 ¥330。包車值得的時候，問題不在車資——末班車之後才落地（羽田 00:08、成田 23:00 或 22:40）、飯店沒有任何巴士路線停靠、行李多到雙手都拿不下，或是 5 人以上同行，這時 7 人座或 10 人座是按車計價而不是按座位。車資查詢於 ${CHECKED}，計程車分區查詢於 ${CHECKED_TAXI}。`,
-  },
-  {
-    q: "成田與羽田的利木津巴士多少錢？",
-    a: `每座機場沒有單一車資——業者依路線定價。從成田到迪士尼度假區 ¥2,900、東京車站與 T-CAT ¥3,100、新宿或澀谷 ¥3,600；公布的東京車站時刻表車程約 1 小時 50 分。從羽田到東京車站 ¥1,200、澀谷 ¥1,300、新宿或中野 ¥1,400。查詢於 ${CHECKED}。`,
+    q: "Skyliner 會漲價嗎？",
+    a: `會。京成公布 2027 年 3 月 13 日起 Skyliner 的特急料金（Liner 券）大人一律加 ¥200、兒童加 ¥100，也就是京成上野到成田機場從 ¥2,580 變成 ¥2,780。另外京成已在 2026 年 11 月 6 日申請調整整體運賃，預計 2028 年 3 月實施，目前仍是申請階段。查詢於 ${CHECKED_R06}（京成新聞稿）。`,
   },
 ];
 
 const trail: Crumb[] = [
   { href: "/zh-tw/guides/attractions", label: "日本景點門票" },
-  { label: "成田機場到東京交通" },
+  { label: "東京機場交通：成田機場到東京、羽田機場到東京" },
 ];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -640,12 +668,10 @@ export default function ZhTokyoAirportTransferPage({ updated }: { updated: PageU
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>更新於 {updatedLabel}</p>
-          <h1 className={styles.heroTitle}>
-            東京機場交通2026： <br />成田機場到東京、羽田機場到東京車資與時間，N&apos;EX vs Skyliner
-          </h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
-            以下所有票價與車程資訊均來自各業者官方網站，查詢於 {CHECKED}；計程車定額車資與 Skyliner
-            首末班車查詢於 {CHECKED_TAXI}。
+            成田機場到東京的電車車資、計程車定額與 Skyliner 時刻於 {CHECKED_R06} 核對自京成、JR 東日本、成田機場與
+            Airport Taxi 官網；羽田的數字核對自京急、東京單軌電車與利木津巴士。
           </p>
           <div className={styles.heroBadges}>
             {[`更新於 ${updatedLabel}`, "成田與羽田", "N'EX vs Skyliner"].map((t) => (
@@ -660,15 +686,15 @@ export default function ZhTokyoAirportTransferPage({ updated }: { updated: PageU
       <div className={styles.content}>
         <Disclosure />
 
-        {/* The answer first. */}
+        {/* The answer first (R06, 21 Dec 2026): Narita in one sentence, Haneda in one. */}
         <p className={styles.bodyText}>
-          <strong>成田機場到東京</strong>最快的<strong>東京機場交通</strong>是<strong>京成 Skyliner</strong>——
-          <strong>41 分鐘</strong>到京成上野、<strong>¥2,580</strong>；最便宜的是<strong>京成本線特急，¥1,060</strong>；
-          去<strong>東京車站</strong>的<strong>成田特快 N&apos;EX</strong> <strong>最快 53 分鐘、¥3,140</strong>，持 JR Pass
-          免費。<strong>羽田機場到東京</strong>，<strong>京急機場線</strong> <strong>11 分鐘到品川、¥330</strong>，
-          <strong>東京單軌電車</strong> <strong>13 分鐘到濱松町、¥520</strong>，<strong>機場利木津巴士</strong>從第 1 航廈到東京車站約 40 分鐘、
-          <strong>¥1,200</strong>。以上均為大人單程車資，於 {CHECKED_TODAY} 核對自各業者官網；成田的定額計程車依區域為{" "}
-          <strong>¥23,500～¥38,500</strong>，過路費另計（成田機場，{CHECKED_TAXI}）。
+          <strong>成田機場到東京</strong>：最快是<strong>京成 Skyliner，41 分鐘到京成上野、¥2,580</strong>；最便宜是
+          <strong>京成本線，到京成上野 ¥1,060</strong>；要到<strong>東京車站</strong>就搭<strong>成田特快 N&apos;EX，最快 53 分鐘、¥3,140</strong>。
+          <strong>羽田機場到東京</strong>更近：<strong>京急 11 分鐘到品川、¥330</strong>。
+        </p>
+        <p className={styles.bodyText} style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>
+          大人單程車資，成田部分於 {CHECKED_R06} 核對自京成與 JR 東日本官網；4 人同行的計程車每人分攤、深夜抵達與回程
+          （東京到成田機場）的答案在下方各節。京成公布 2027 年 3 月 13 日起 Skyliner 每位大人加 ¥200（變成 ¥2,780）。
         </p>
 
         {/* Quick Answer Box */}
@@ -704,12 +730,74 @@ export default function ZhTokyoAirportTransferPage({ updated }: { updated: PageU
 
         <EsimCtaTop />
 
+        {/* Narita answer table (R06) */}
+        <section className={styles.comparisonSection} id="narita-to-tokyo">
+          <span className={styles.sectionLabel}>成田機場到東京</span>
+          <h2 className={styles.sectionTitle}>成田機場到東京怎麼去最快、最便宜？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            最快是 <strong>Skyliner 41 分鐘、¥2,580</strong>，最便宜是<strong>京成本線 ¥1,060</strong>，不用換車到東京車站、
+            新宿、澀谷的是 <strong>N&apos;EX（¥3,140／¥3,330）</strong>。表格依「下車地點」看最準：同一班車，住的地方不同，答案就不同。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["交通方式", "下車地點", "時間", "大人單程車資", "機場發末班"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {naritaAnswerRows.map((row) => (
+                    <tr key={row.option} style={row.conclusion ? { fontWeight: 700 } : undefined}>
+                      <td className={styles.tdProvider} style={{ whiteSpace: "normal" }}>{row.option}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.lands}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.time}</td>
+                      <td className={styles.tdPrice} style={{ whiteSpace: "normal", fontSize: "0.88rem" }}>{row.fare}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.last}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {R06_ISO}</strong>（車資、N&apos;EX 時間、計程車）——{" "}
+            <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/skyliner/ticket.php" target="_blank" rel="noopener noreferrer">京成 Skyliner 車資</a>、
+            <a href="https://www.keisei.co.jp/news/detail.php?CN=8109" target="_blank" rel="noopener noreferrer">京成運賃新聞稿（現行京成本線 ¥1,060）</a>、
+            <a href="https://www.jreast.co.jp/en/multi/nex/tickets/" target="_blank" rel="noopener noreferrer">JR 東日本 N&apos;EX</a>、
+            <a href="https://www.narita-airport.jp/jp/access/taxi/" target="_blank" rel="noopener noreferrer">成田機場計程車</a>、
+            <a href="https://www.airport-taxi.tokyo/en/rates" target="_blank" rel="noopener noreferrer">Airport Taxi 費率</a>。
+            Skyliner 41 分鐘與末班車、Access 特急 50 分鐘來自京成官網（{CHECKED_TAXI}）；利木津巴士車資與時刻表來自{" "}
+            <a href="https://www.limousinebus.co.jp/en/timetable/list/" target="_blank" rel="noopener noreferrer">利木津巴士</a>（{CHECKED}）。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
+            <KlookLink href={skylinerUrl} className={styles.verdictBtn} target="_blank" rel={KLOOK_REL}>
+              在 Klook 訂 Skyliner 車票 →
+            </KlookLink>
+            <KlookLink href={nexRoundTripUrl} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              在 Klook 訂 N&apos;EX 來回車票 →
+            </KlookLink>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Klook 頁面會在新分頁中開啟；本頁不列 Klook 價格，請在商品頁查看您那天的金額。京成官方的 Skyliner 優惠票與組合票請見下方
+            <a href="#prebuy" style={{ color: "var(--text)", fontWeight: 600 }}>預購票一覽表</a>。
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            <strong>只在 Skyliner 和 N&apos;EX 之間猶豫？</strong>Skyliner 較快也較便宜，但只停日暮里與京成上野；N&apos;EX 直達東京、品川、
+            澀谷、新宿、橫濱，而且 JR Pass 可以搭。兩者的座位、行李、班次與各飯店車站的逐項比較，請見{" "}
+            <Link href="/zh-tw/guides/transport/skyliner-vs-nex" style={{ color: "var(--text)", fontWeight: 600 }}>Skyliner vs 成田特快（N&apos;EX）比較</Link>；
+            本頁比較的是成田、羽田的全部交通方式。
+          </p>
+        </section>
+
         {/* Hotel area against airport */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>依飯店區域</span>
-          <h2 className={styles.sectionTitle}>我的飯店區域適合哪一種東京機場交通？</h2>
+          <h2 className={styles.sectionTitle}>住新宿、上野、東京車站、淺草，各該搭什麼？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            如果您已經知道要住哪裡，看這張表就能掌握各區域的交通選擇。找到您的住宿區域後，往右查看最快、最便宜的交通方式，
+            一句話：成田出發住東側（上野、淺草）搭 Skyliner 或京成線，住東京車站與西側（新宿、澀谷）搭 N&apos;EX；羽田出發都搭京急。如果您已經知道要住哪裡，看這張表就能掌握各區域的交通選擇。找到您的住宿區域後，往右查看最快、最便宜的交通方式，
             以及是否有不必拖著行李箱轉車的選項。從成田出發，前往東京西側適合搭 N&apos;EX，前往東側則適合搭京成電鐵；
             從羽田出發，搭京急線都能前往這五個區域。
           </p>
@@ -747,35 +835,34 @@ export default function ZhTokyoAirportTransferPage({ updated }: { updated: PageU
           </p>
         </section>
 
-        {/* Every option, one table */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>價格與時間</span>
-          <h2 className={styles.sectionTitle}>東京機場交通要多少錢、要多久？</h2>
+        {/* Taxi and private car, per person (R06) */}
+        <section className={styles.comparisonSection} id="taxi">
+          <span className={styles.sectionLabel}>計程車與包車</span>
+          <h2 className={styles.sectionTitle}>成田機場計程車、包車到東京多少錢？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            兩座機場共十一種交通選項，列出成人單程票價與各業者公布的車程，並依各機場的票價由低到高排列。光看票價差距就很清楚：
-            從成田出發，價格範圍是 <strong>¥1,060 到 ¥38,500</strong>；從羽田出發，最便宜的進城方式只要{" "}
-            <strong>¥330</strong>。業者沒有公布數字的地方，表格會直接註明。
+            成田機場排班的定額計程車依區域 <strong>¥23,500～¥38,500</strong>，<strong>過路費另計</strong>，
+            <strong>22:00～05:00 另有深夜早朝加成</strong>；4 人分攤到新宿、澀谷（D 區）是<strong>每人 ¥7,875～¥8,125＋過路費</strong>。
+            事先預約的 <strong>Airport Taxi</strong> 到新宿、澀谷、上野所在的台東區是 <strong>¥28,800、含過路費</strong>，4 人
+            <strong>每人 ¥7,200</strong>。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["機場", "選項", "公布車程", "大人單程車資", "資料來源"].map((h) => (
+                    {["4 位大人從成田出發", "目的地", "一台車合計", "每人", "另計／備註"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {allOptionRows.map((row) => (
-                    <tr key={`${row.airport}-${row.option}`}>
-                      <td style={{ fontSize: "0.85rem" }}>{row.airport}</td>
+                  {perPersonRows.map((row) => (
+                    <tr key={`${row.option}-${row.dest}`} style={row.conclusion ? { fontWeight: 700 } : undefined}>
                       <td className={styles.tdProvider} style={{ whiteSpace: "normal" }}>{row.option}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.time}</td>
-                      <td className={styles.tdPrice} style={{ whiteSpace: "normal", fontSize: "0.88rem" }}>{row.fare}</td>
-                      <td style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-                        {row.source}，{row.taxi ? CHECKED_TAXI : row.fresh ? CHECKED_TODAY : CHECKED}
-                      </td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.dest}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.total}</td>
+                      <td className={styles.tdPrice} style={{ whiteSpace: "normal", fontSize: "0.88rem" }}>{row.each}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.extra}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -783,78 +870,64 @@ export default function ZhTokyoAirportTransferPage({ updated }: { updated: PageU
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>Last checked: {CHECKED_TODAY_ISO}</strong>（標示 {CHECKED_TODAY} 的各列），核對自業者官網：{" "}
-            <a href="https://www.jreast.co.jp/en/multi/nex/tickets/" target="_blank" rel="noopener noreferrer">JR 東日本（N&apos;EX）</a>、
-            <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/skyliner/ticket.php" target="_blank" rel="noopener noreferrer">京成（Skyliner）</a>、
-            <a href="https://www.keikyu.co.jp/ride/ticket/" target="_blank" rel="noopener noreferrer">京急</a>、
-            <a href="https://www.tokyo-monorail.co.jp/english/guidance/train_info.html" target="_blank" rel="noopener noreferrer">東京單軌電車</a>、
-            <a href="https://www.limousinebus.co.jp/en/timetable/list/" target="_blank" rel="noopener noreferrer">利木津巴士</a>。其他各列的日期見「資料來源」欄。
+            <strong>Last checked: {R06_ISO}</strong> ——{" "}
+            <a href="https://www.narita-airport.jp/jp/access/taxi/" target="_blank" rel="noopener noreferrer">成田機場（計程車定額車資）</a>、
+            <a href="https://www.airport-taxi.tokyo/en/rates" target="_blank" rel="noopener noreferrer">Airport Taxi（費率表，2026 年 12 月 17 日起依區域計價）</a>、
+            <a href="https://www.jreast.co.jp/en/multi/nex/tickets/" target="_blank" rel="noopener noreferrer">JR 東日本</a>；利木津巴士車資查詢於 {CHECKED}。
+            每人金額是一台車的公布金額除以 4。Airport Taxi 的費率表是參考價，實際金額以預約表單顯示為準；車型 Alphard 建議 2～4 人、行李箱 1～4 個。
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1.5rem" }}>
-            <KlookLink href={skylinerUrl} className={styles.verdictBtn} target="_blank" rel={KLOOK_REL}>
-              在 Klook 訂 Skyliner 車票 →
+          <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }} data-placement="r06-narita-taxi">
+            <a href={airportTaxiUrls.fromNarita} className={styles.verdictBtn} target="_blank" rel={INBOUND_REL}>
+              預約 Airport Taxi（成田出發）→
+            </a>
+            <KlookLink href={privateTransferUrl} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              Klook 機場專車接送 →
             </KlookLink>
-            <KlookLink href={nexRoundTripUrl} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-              在 Klook 訂 N&apos;EX 來回車票 →
+            <KlookLink href={sharedTransferUrl} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              Klook 共乘接送 →
             </KlookLink>
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Klook 頁面會在新分頁中開啟。本頁不列 Klook 價格：Klook 價格依日期而變，請在商品頁查看您那天的金額。
-            上述鐵路票價為櫃檯售價——兩家業者都有販售價格更優惠的旅客票券，請見下方的{" "}
-            <a href="#prebuy" style={{ color: "var(--text)", fontWeight: 600 }}>預購票一覽表</a>。
-            只想比較成田的兩種機場列車，請見{" "}
-            <Link href="/zh-tw/guides/transport/skyliner-vs-nex" style={{ color: "var(--text)", fontWeight: 600 }}>Skyliner vs 成田特快（N&apos;EX）比較</Link>，依飯店所在車站整理。
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
+            <strong>班機 22:00 以後才抵達成田？</strong>Skyliner 末班車平日 23:00、週末假日 22:40 從機場開出，通關、領行李後常常趕不上；
+            這時預約的車最實際——Airport Taxi 在 22:00～05:59 加 {AT_NIGHT}，仍含過路費，前一天 18:00（日本時間）前可免費取消。
+            （聯盟行銷連結）
           </p>
-        </section>
-
-        {/* Narita master table */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>成田機場（NRT）</span>
-          <h2 className={styles.sectionTitle}>成田機場到東京市中心怎麼走？</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            共有六種交通方式，排名應依您的住宿地點，而不是依速度。成田機場位於東京市區以東約 60～70 公里，因此值得仔細
-            比較各種交通方式：最快的電車 41 分鐘，最便宜的 ¥1,060。車資為大人單程；業者沒有公布數字的地方，表格直接註明，
-            不做猜測。
-          </p>
-          <div className={styles.tableWrap}>
+          <div className={styles.tableWrap} style={{ marginTop: "1.25rem" }}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["選項", "公布車程", "大人單程車資", "班次", "下車地點"].map((h) => (
+                    {["排班定額計程車區域", "行政區與城市", "經京葉道路", "經灣岸線"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {naritaMasterRows.map((row) => (
-                    <tr key={row.option}>
-                      <td className={styles.tdProvider}>{row.option}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.time}</td>
-                      <td className={styles.tdPrice} style={{ whiteSpace: "normal", fontSize: "0.88rem" }}>{row.fare}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.often}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.lands}</td>
+                  {naritaTaxiRows.map((row) => (
+                    <tr key={row.zone}>
+                      <td className={styles.tdProvider}>{row.zone}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.wards}</td>
+                      <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{row.keiyo}</td>
+                      <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{row.bay}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            查詢於 {CHECKED}：Skyliner 與京成車資來自京成的日文 Skyliner 車票頁與英文 FAQ（¥1,280 乘車券＋¥1,300
-            Liner 券），車程來自京成的英文路線頁；N&apos;EX 車資與每 30 分鐘一班的班次來自 JR 東日本；巴士車資與東京車站
-            時刻表來自利木津巴士。京成的英文票價表仍是 2025 年前的 Skyliner 車資 ¥2,470——本頁採用現行的 ¥2,580。
-            這些業者都沒有公布計程車車資，計程車的數字來自成田機場本身（見下方計程車一節）。
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            成田機場公布的排班計程車定額車資，查詢於 {CHECKED_R06}。兩欄是機場分開定價的兩條高速公路路線；機場表示過路費由乘客負擔，
+            22:00～05:00 另有深夜早朝加成（未寫明金額），走一般道路時改為跳表計費。羽田機場確認有涵蓋東京都與神奈川縣的定額制度、
+            過路費另計，但未公布金額；Airport Taxi 從羽田到東京 23 區依區域 ¥14,700～¥19,600（含過路費）。
           </p>
         </section>
-
         {/* Haneda master table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>羽田機場（HND）</span>
-          <h2 className={styles.sectionTitle}>羽田機場到東京市中心怎麼走？</h2>
+          <h2 className={styles.sectionTitle}>羽田機場到東京怎麼去？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             羽田距離東京市中心 15～20 公里，前往市區就像一般市內交通，不是長途跋涉：¥330、11 分鐘就到山手線上的品川。
-            從羽田進市區，要考慮的幾乎從來不是車程，而是行李多寡，以及班機的抵達時間。
+            從羽田進市區，要考慮的幾乎從來不是車程，而是行李多寡，以及班機的抵達時間。羽田到新宿、淺草等各站的時間請見下方「羽田機場到新宿怎麼走？」。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -887,6 +960,63 @@ export default function ZhTokyoAirportTransferPage({ updated }: { updated: PageU
           </p>
         </section>
 
+        {/* Tokyo to Narita (R06) */}
+        <section className={styles.comparisonSection} id="tokyo-to-narita">
+          <span className={styles.sectionLabel}>回程</span>
+          <h2 className={styles.sectionTitle}>東京到成田機場要多早出發？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            京成上野搭 Skyliner 到第 2·3 航廈約 <strong>41 分鐘</strong>。最早的 <strong>Skyliner 1 號 5:20</strong> 從京成上野發車，
+            <strong>6:01 抵達第 2·3 航廈</strong>、6:03 抵達成田機場站（第 1 航廈），平日與週末假日都有。請用航空公司的報到截止時間往回推；
+            如果 6:01 抵達仍來不及，就要預約接送車，或前一晚住在機場附近。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["列車", "京成上野發", "日暮里發", "第 2·3 航廈到", "成田機場（第 1 航廈）到", "備註"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {toNaritaRows.map((row) => (
+                    <tr key={row.train} style={row.conclusion ? { fontWeight: 700 } : undefined}>
+                      <td className={styles.tdProvider}>{row.train}</td>
+                      <td className={styles.tdPrice}>{row.ueno}</td>
+                      <td>{row.nippori}</td>
+                      <td className={styles.tdPrice}>{row.t23}</td>
+                      <td>{row.t1}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {R06_ISO}</strong> ——{" "}
+            <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/traffic/skyliner_timetable.php" target="_blank" rel="noopener noreferrer">京成 Skyliner 時刻表</a>
+            （2026 年 11 月 21 日起的時刻）。表上 3、5、7 號是平日時刻，週末假日請查同一頁。
+          </p>
+          <ul className={styles.bodyList} style={{ marginTop: "1rem" }}>
+            <li><strong>住上野、淺草、日暮里：</strong>搭 Skyliner，或不劃位的 Access 特急（京成上野 ¥1,280）。</li>
+            <li><strong>住東京車站、新宿、澀谷：</strong>搭 N&apos;EX 不用換車；回程也從成田飛的話，N&apos;EX 東京來回車票 ¥5,200、14 天內有效（成田機場站領取）。</li>
+            <li><strong>清晨班機或行李多：</strong>預約車從飯店直接出發，Airport Taxi 到成田依區域 ¥27,200～¥33,300（含過路費），05:59 以前加 {AT_NIGHT}。</li>
+            <li><strong>從羽田起飛：</strong>京急品川到羽田約 11～14 分鐘；清晨接駁巴士與末班車請見下方「深夜落地或清晨起飛怎麼辦？」。</li>
+          </ul>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }} data-placement="r06-to-narita">
+            <a href={airportTaxiUrls.toNarita} className={styles.verdictBtn} target="_blank" rel={INBOUND_REL}>
+              預約 Airport Taxi（到成田機場）→
+            </a>
+            <KlookLink href={nexRoundTripUrl} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              在 Klook 訂 N&apos;EX 來回車票 →
+            </KlookLink>
+            <KlookLink href={skylinerUrl} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              在 Klook 訂 Skyliner 車票 →
+            </KlookLink>
+          </div>
+        </section>
         {/* Cheapest */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>最便宜</span>
@@ -976,89 +1106,6 @@ export default function ZhTokyoAirportTransferPage({ updated }: { updated: PageU
               在 Klook 查看 Skyliner 車票 →
             </KlookLink>
           </div>
-        </section>
-
-        {/* Skyliner vs N'EX */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>正面對決</span>
-          <h2 className={styles.sectionTitle}>成田特快和 Skyliner 哪個快？</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>Skyliner</strong> 車程較短，票價也比較便宜——依京成自家數字，<strong>41 分鐘</strong>到京成上野、
-            <strong>¥2,580</strong>，N&apos;EX 則是 <strong>¥3,140</strong>、到東京車站<strong>「最快 53 分鐘」</strong>。
-            不過，Skyliner 只停靠兩個車站。如果您的飯店在新宿、澀谷、品川或橫濱，搭 <strong>N&apos;EX</strong> <em>前往飯店</em>反而比較快，
-            因為不需要轉車——而且持 JR Pass 免費，對持有 JR Pass 的旅客來說，就不用再猶豫了。
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["", "京成 Skyliner", "成田特快 N'EX"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {skylinerVsNexRows.map((row) => (
-                    <tr key={row.feature}>
-                      <td className={styles.tdProvider}>{row.feature}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.skyliner}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.nex}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-            <strong>還有一個經常被忽略的第三種選擇：</strong>兩種列車從機場出發走的是不同路線，而兩條路線上的便宜列車也
-            不一樣。成田 Sky Access 線跑的是 Skyliner 與 Access 特急；京成本線跑的是一般特急。同一家業者、同一座機場，
-            乘車券差 ¥220——Access 特急到日暮里 ¥1,280，本線特急到京成上野 ¥1,060。如果您在比的是 Sky Access 線對本線，
-            而不是 Skyliner 對 N&apos;EX，差別就只有這樣：多付 ¥220 換較快的路線，兩者都沒有指定席。
-          </p>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            車資與車程於 {CHECKED} 查詢自 JR 東日本與京成。Skyliner 的時間是京成公布的第 2·3 航廈到京成上野；N&apos;EX
-            的時間是 JR 東日本公布的最快班次到東京車站。兩家業者都會調整車資——請在櫃台或結帳時確認。
-          </p>
-        </section>
-
-        {/* By destination */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>依目的地</span>
-          <h2 className={styles.sectionTitle}>您的飯店該搭哪一班？</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            選和您飯店相符的那一列，而不是最快的那班車。拖著兩個行李箱轉車一次，花費的時間比 Skyliner 與 N&apos;EX
-            相差的 12 分鐘還長。
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["目的地", "我們的選擇", "原因"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {destinationRows.map((row) => (
-                    <tr key={row.dest}>
-                      <td className={styles.tdProvider}>{row.dest}</td>
-                      <td className={styles.tdPrice} style={{ whiteSpace: "normal" }}>{row.pick}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            還沒訂飯店？那這張表就反過來用：想讓抵達過程更輕鬆，訂房前就先決定機場交通方式——進城後各條路線怎麼串連，
-            請看{" "}
-            <Link href="/zh-tw/guides/transport/tokyo-transportation">東京交通指南</Link>；短天數的行程實際上多半在
-            山手線的哪一側，請看{" "}
-            <Link href="/guides/attractions/tokyo-3-day-itinerary">東京 3 天行程（英文）</Link>。
-          </p>
         </section>
 
         {/* Haneda to Shinjuku */}
@@ -1159,53 +1206,10 @@ export default function ZhTokyoAirportTransferPage({ updated }: { updated: PageU
           </div>
         </section>
 
-        {/* Taxi */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>計程車</span>
-          <h2 className={styles.sectionTitle}>從成田或羽田搭計程車到東京要多少錢？</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>成田</strong>有公布的答案，而且是定額而不是按跳表計費：成田機場訂了
-            <strong>六個區域，¥23,500 到 ¥38,500</strong>，<strong>高速公路過路費另計</strong>，
-            <strong>22:00～05:00 另有加成</strong>。東京市中心——中央區、千代田區、台東區、文京區、荒川區——是 C 區，
-            依司機走哪條高速公路為 <strong>¥29,000 或 ¥31,000</strong>；新宿與澀谷是 D 區，
-            <strong>¥31,500 或 ¥32,500</strong>。<strong>羽田</strong>則沒有公布的答案：機場確認有涵蓋東京都與神奈川縣的
-            定額制度、過路費另計，但表示乘客應向計程車公司詢問金額，而東京計程車協會自己的車資頁面在查詢時無法連線，
-            所以本頁不列羽田的數字。
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["區域", "行政區與城市", "經京葉道路", "經灣岸線"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {naritaTaxiRows.map((row) => (
-                    <tr key={row.zone}>
-                      <td className={styles.tdProvider}>{row.zone}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.wards}</td>
-                      <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{row.keiyo}</td>
-                      <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{row.bay}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            成田機場自家公布的計程車定額車資，查詢於 {CHECKED_TAXI}。兩欄是機場分開定價的兩條高速公路路線；機場表示，
-            上表每個數字之外，<em>「乘客須支付高速公路過路費」</em>，且 22:00 到 05:00 之間有深夜清晨加成，但沒有寫明金額。
-            這是在排班處搭乘計程車的車資——事先預約的車由業者自行報價，不適用這張表。
-          </p>
-        </section>
-
         {/* Families */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>家庭與團體</span>
-          <h2 className={styles.sectionTitle}>家庭出遊最適合哪一種東京機場交通？</h2>
+          <h2 className={styles.sectionTitle}>帶小孩的家庭最適合哪一種東京機場交通？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             四個人的老實答案是<strong>成田搭利木津巴士</strong>、<strong>羽田搭電車</strong>——而不是包車，雖然大多數網頁
             都在暗示包車。把公布車資乘出來，四人從成田搭定額計程車到新宿是

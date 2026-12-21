@@ -448,7 +448,11 @@ export default function ZhTwTokyoSnowDayTripPage({ updated }: { updated: PageUpd
             <Link href="/guides/attractions/tokyo-itinerary-with-kids" hrefLang="en" style={linkStyle}>
               東京親子行程（英文）
             </Link>
-            。
+            。一日遊從東京站或新宿出發，全家帶著大行李剛落地的話，先看{" "}
+            <Link href="/zh-tw/guides/transport/tokyo-airport-transfer" style={linkStyle}>
+              成田機場到東京怎麼去
+            </Link>
+            ：N&apos;EX 直達東京車站最快 53 分鐘、¥3,140，4 人搭車的每人分攤也一起列出。
           </p>
         </section>
 

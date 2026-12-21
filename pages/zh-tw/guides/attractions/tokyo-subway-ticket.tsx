@@ -760,7 +760,7 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
             搭機抵達時，從機場前往市區的路段不適用周遊卡。東京地下鐵的機場交通頁面列出包含這段交通的套票：成田出發有京成 Skyliner & Tokyo Subway Ticket 與 Limousine & Subway Pass，羽田出發有 Limousine & Subway Pass。
             <Link href="/guides/transport/tokyo-airport-limousine-bus">東京機場利木津巴士攻略（英文）</Link>整理了套票所含的巴士資訊（各路線票價與班次時間），
             <Link href="/guides/transport/skyliner-vs-nex">Skyliner 與 N&apos;EX 比較（英文）</Link>說明哪一種機場列車適合您住宿地點附近的車站，
-            <Link href="/zh-tw/guides/transport/tokyo-airport-transfer">成田機場到東京交通</Link>則比較進市區的各種路線。
+            <Link href="/zh-tw/guides/transport/tokyo-airport-transfer">成田機場到東京交通比較</Link>則比較進市區的各種路線（最便宜的京成本線到京成上野 ¥1,060）。
           </p>
           <h3 style={h3Style}>誰可以購買東京地鐵券？</h3>
           <p className={styles.bodyText}>
