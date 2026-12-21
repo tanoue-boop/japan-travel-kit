@@ -199,7 +199,8 @@ export default function SapporoToFuranoPage({ updated }: { updated: PageUpdated 
               days go further, to Hakodate or eastern Hokkaido. Tomamu is outside the Area Pass. The break-even table, the exchange counters and the bus alternatives are on our{" "}
               <Link href="/guides/transport/sapporo-furano-area-pass" style={linkStyle}>Sapporo-Furano Area Pass</Link>{" "}
               page,
-              and the <Link href="/guides/transport/hokkaido-rail-pass" style={linkStyle}>Hokkaido Rail Pass guide</Link>.
+              and the <Link href="/guides/transport/hokkaido-rail-pass" style={linkStyle}>JR Hokkaido Rail Pass</Link> page
+              (¥22,000 for 5 days, worth it once a Sapporo–Hakodate return is added).
             </p>
           ),
           table: {

@@ -243,7 +243,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/hokkaido-rail-pass",
     badge: "Pass",
-    title: "Hokkaido Rail Pass (2026): Price and Is It Worth It?",
+    title: "JR Hokkaido Rail Pass 2026: ¥22,000 Price & Worth It?",
     desc: "¥22,000 / ¥28,000 / ¥37,000 for 5, 7 or 10 days bought in advance. No Hokkaido Shinkansen — and on a Sapporo-based trip the ¥11,000 Sapporo–Furano Area Pass beats it. Break-even on JR Hokkaido's own fares.",
     group: "passes",
     city: "other",

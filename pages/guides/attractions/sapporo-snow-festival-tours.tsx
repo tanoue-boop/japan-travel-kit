@@ -1196,7 +1196,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Hokkaido Rail Pass (2026): Price and Is It Worth It?</p>
+                <p className={styles.relatedTitle}>JR Hokkaido Rail Pass 2026: ¥22,000 Price & Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

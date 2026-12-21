@@ -252,7 +252,7 @@ const relatedGuides = [
   { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary: 12 Days, Day by Day (2027)" },
   { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "Otaru Day Trip from Sapporo (2027): ¥800, 33 Min by JR" },
   { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival 2027: Dates, Free Tickets & Tours" },
-  { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): Price and Is It Worth It?" },
+  { href: "/guides/transport/hokkaido-rail-pass", title: "JR Hokkaido Rail Pass 2026: ¥22,000 Price & Worth It?" },
   { href: "/guides/attractions/niseko-ski-tours", title: "Niseko Ski Tours (2027): Transfers, Lessons & 4 Areas" },
 ];
 

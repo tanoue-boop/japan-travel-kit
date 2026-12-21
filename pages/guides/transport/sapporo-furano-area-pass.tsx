@@ -299,8 +299,9 @@ export default function SapporoFuranoAreaPassPage({ updated }: { updated: PageUp
           <Link href="/guides/attractions/otaru-day-trip-from-sapporo" style={linkStyle}>Otaru day trip</Link>{" "}
           are on the pass too, and so is the airport train in{" "}
           <Link href="/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>New Chitose Airport to Sapporo</Link>{" "}
-          (37 minutes, ¥1,230). Going further than Asahikawa? Read the{" "}
-          <Link href="/guides/transport/hokkaido-rail-pass" style={linkStyle}>Hokkaido Rail Pass guide</Link>.
+          (37 minutes, ¥1,230). Going further than Asahikawa? The 5-day{" "}
+          <Link href="/guides/transport/hokkaido-rail-pass" style={linkStyle}>JR Hokkaido Rail Pass</Link> is ¥22,000 and
+          pays only once a Sapporo–Hakodate return (¥19,540) and the airport train are on the plan.
           {" "}In Furano, <Link href="/guides/attractions/furano-lift-ticket" style={linkStyle}>Furano Ski Resort</Link> sells a one-day adult ticket at ¥9,000 from 5 December 2026 to 22 March 2027.
         </p>
       }

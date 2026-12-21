@@ -1063,7 +1063,7 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
               { href: "/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: ¥16,000 Price, Map & Worth It?" },
               { href: "/guides/transport/jr-pass-guide", title: "JR Pass Price 2026: New Prices from Oct 1 (¥53,000 7-Day)" },
               { href: "/guides/transport/tokyo-to-kanazawa", title: "Tokyo to Kanazawa Shinkansen (2026): Time, Price, Passes" },
-              { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): Price and Is It Worth It?" },
+              { href: "/guides/transport/hokkaido-rail-pass", title: "JR Hokkaido Rail Pass 2026: ¥22,000 Price & Worth It?" },
               { href: "/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "Tokyo to GALA Yuzawa 2026-27: Direct Shinkansen, Time & Fare" },
               { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "Karuizawa Day Trip From Tokyo" },
               { href: "/guides/attractions/jigokudani-snow-monkey-tour", title: "Snow Monkey Tour from Tokyo: Jigokudani Guide" },

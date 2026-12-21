@@ -17,7 +17,12 @@ import {
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
-import HotelStayBlock from "../../../../components/HotelStayBlock";
+import {
+  HkPassBuyRules,
+  HkPassByLength,
+  HkPassChooser,
+  HkPassSnowRefund,
+} from "../../../../components/HokkaidoRailPassExtras";
 import {
   furanoBieiBluePondDayTour,
   japanWinterStayAreas,
@@ -43,15 +48,18 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // wording. "通票" is not how JR Hokkaido names it, so it stays out of the title.
 // Klook ad id: the spare list in data/klook-adids.json was empty on 8 Dec 2026, so the page
 // publishes on the ?aid=119070 fallback.
+// R03 (21 Dec 2026): same blocks as the English page from components/HokkaidoRailPassExtras.tsx
+// (break-even by 5 / 7 / 10 days + Klook pass button + Sapporo / Hakodate / Asahikawa hotels, the
+// four-pass chooser, who can buy + 20 Oct 2026 machines, snow refunds); FAQ cut to five; H1 = title.
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/transport/hokkaido-rail-pass";
 const TITLE = "JR 北海道铁路周游券 2026：5 日 ¥22,000，价格与是否划算";
-const H1 = "JR 北海道铁路周游券（2026）：价格、可乘坐列车与是否划算";
+const H1 = TITLE; // R03: H1 = title, same word order
 const DESC =
   "JR 北海道铁路周游券价格：预购 5 日 ¥22,000、7 日 ¥28,000、10 日 ¥37,000。可以乘坐哪些列车、为什么不能乘新干线，以及哪些行程买了才划算。";
 
-const CHECKED_ISO = "2026-11-03";
+const CHECKED_ISO = "2026-12-21";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 
 const PASS_5 = "¥22,000";
@@ -160,33 +168,7 @@ const worthRows = [
   },
 ];
 
-/** 表 5：容易混淆的周游券。 */
-const passRows = [
-  {
-    pass: "JR 北海道铁路周游券",
-    price: `${PASS_5} / ${PASS_7} / ${PASS_10}（5 / 7 / 10 日）`,
-    covers: "北海道新干线以外的 JR 北海道全线，加上部分 JR 北海道巴士",
-    pick: "行程超出札幌–旭川沿线：函馆、钏路、网走、稚内",
-  },
-  {
-    pass: "札幌–富良野区域周游券",
-    price: "4 日 ¥11,000",
-    covers: "新千岁机场、札幌、小樽、旭川、美瑛、富良野。不含 TOMAMU 与 JR 巴士",
-    pick: "住札幌，安排富良野、美瑛或旭川的行程",
-  },
-  {
-    pass: "札幌–登别区域周游券",
-    price: "4 日 ¥10,000",
-    covers: "新千岁机场、札幌、小樽、登别。不含洞爷与 JR 巴士",
-    pick: "住札幌，加一晚登别温泉",
-  },
-  {
-    pass: "JAPAN RAIL PASS（全国版）",
-    price: "¥53,000 / ¥84,000 / ¥105,000（7 / 14 / 21 日）",
-    covers: "全国 JR 线路，包括北海道新干线",
-    pick: "只有在同一次旅行中从本州经陆路前往北海道时",
-  },
-];
+/* 표 5 → HkPassChooser (components/HokkaidoRailPassExtras.tsx, R03). */
 
 const buySteps = [
   {
@@ -210,43 +192,23 @@ const buySteps = [
 const faqItems: FaqItem[] = [
   {
     q: "JR 北海道铁路周游券多少钱？",
-    a: "成人预购价为连续 5 日 ¥22,000、7 日 ¥28,000、10 日 ¥37,000。在北海道的车站购买各贵 ¥1,000：¥23,000、¥29,000、¥38,000。6 到 11 岁儿童预购价为 ¥11,000、¥14,000、¥18,500。以上为 JR 北海道官方价格，核实日期为 2026 年 11 月 3 日。",
+    a: "成人预购连续 5 日 ¥22,000、7 日 ¥28,000、10 日 ¥37,000；在北海道车站购买各贵 ¥1,000，为 ¥23,000、¥29,000、¥38,000。6–11 岁儿童预购为 ¥11,000、¥14,000、¥18,500。以上为 2026 年 12 月 21 日确认的 JR 北海道官方价格。",
   },
   {
     q: "JR 北海道铁路周游券划算吗？",
-    a: "如果要离开札幌去较远的地方，就划算。札幌–函馆往返普通票价 ¥19,540，5 天内再加上旭川往返和机场往返，合计 ¥32,880，比 ¥22,000 的周游券多 ¥10,880。如果只在札幌–小樽–富良野–旭川沿线移动，就不划算，¥11,000 的札幌–富良野区域周游券更便宜。JR 北海道官方示例中，这样的 4 天行程普通票价为 ¥29,270。",
+    a: "行程有函馆或道东、道北长途才划算。札幌–函馆往返原价 ¥19,540，比 5 日券 ¥22,000 少 ¥2,460，加上新千岁机场列车往返正好 ¥22,000。再加旭川往返的 5 日为 ¥32,880；含网走的 7 日为 ¥45,340（周游券 ¥28,000）；环岛 10 日为 ¥82,860（周游券 ¥37,000）。不去函馆的话，¥11,000 札幌–富良野区域周游券更便宜。",
   },
   {
-    q: "JR 北海道铁路周游券可以乘新干线吗？",
-    a: "不能。JR 北海道明确排除北海道新干线，所以新函馆北斗到新青森或东京需另购车票，到东京的普通票价为 ¥23,760。全国版 JAPAN RAIL PASS 则可以乘坐北海道新干线。",
+    q: "JR 北海道铁路周游券可以乘北海道新干线吗？",
+    a: "不行。JR 北海道明确排除北海道新干线，新函馆北斗到新青森或东京需另买车票（到东京原价 ¥23,760）。JR 东日本・南北海道铁路周游券（¥40,000，6 日）和全国版 JAPAN RAIL PASS 则可以乘坐。",
   },
   {
-    q: "JR 北海道铁路周游券在哪里购买和领取？",
-    a: "可提前通过 JR-EAST Train Reservation、日本境外的旅行社或 Klook 等渠道购买，也可在北海道的车站多付 ¥1,000 购买。在指定售票处或具备护照读取功能的售票机领取或购买；JR 北海道列出的设有此类售票机的车站为新千岁机场站和札幌站。请带护照原件，不接受护照复印件或日本在留卡。",
+    q: "谁可以买？2026 年 10 月起有什么变化？",
+    a: "持非日本护照的人都能买，须出示护照原件（复印件、在留卡不行）。2026 年 10 月 20 日起，札幌站（5:30–23:50）和新千岁机场站（7:00–22:00）的护照读取售票机可购买周游券、领取 JR-EAST Train Reservation 的预约，并兑换当天起开具的日本旅行（NTA）电子兑换券。纸质兑换券和 JTRweb 电子票仍须到指定窗口。",
   },
   {
-    q: "JR 北海道铁路周游券和札幌–富良野区域周游券，该买哪一张？",
-    a: "如果 4 天内所有移动都在新千岁机场、札幌、小樽、旭川、美瑛和富良野之间的线路上，就买 ¥11,000 的札幌–富良野区域周游券。如果行程有函馆、登别、洞爷、钏路、网走或稚内，或需要超过 4 天，就买 JR 北海道铁路周游券。",
-  },
-  {
-    q: "JR 北海道铁路周游券是连续使用还是可自选日期？",
-    a: "连续使用。JR 北海道只出售连续 5、7、10 日券，从你选择的日期开始，之后无法更改开始日期。",
-  },
-  {
-    q: "JR 北海道铁路周游券包含指定席吗？",
-    a: "包含，普通车厢指定席无需另付费用。北海道的特急全部是指定席，上车前需要指定席车票。绿色车厢座位需另付特急费用和绿色车厢费用。",
-  },
-  {
-    q: "可以乘札幌地铁或巴士吗？",
-    a: "不能乘札幌地铁、有轨电车或道南渔火铁道。部分 JR 北海道巴士线路可以乘坐，但城际巴士和临时巴士不行。两张区域周游券则完全不能乘 JR 北海道巴士。",
-  },
-  {
-    q: "谁可以购买？幼儿需要周游券吗？",
-    a: "JR 北海道向所有持外国护照的旅客出售。Klook 商品页补充说明，日本永久居民无法通过 Klook 购买。6 到 11 岁适用儿童价；根据 Klook 商品页说明，0 到 5 岁不占座位者免费。",
-  },
-  {
-    q: "JR 北海道铁路周游券比 JR Pass 便宜吗？",
-    a: "只游北海道的话便宜很多：7 日券 ¥28,000，而 2026 年 10 月 1 日调价后的全国版 JAPAN RAIL PASS 7 日券为 ¥53,000。JR Pass 包含北海道新干线，所以只有同时从本州经陆路过来时才值得考虑。",
+    q: "大雪停运可以退款吗？",
+    a: "不行。JR 北海道表示开始使用后，无论任何原因（包括列车停运、延误）都不延长有效期、不退款，也不承担额外交通和住宿费。开始使用前或完全未使用时，可在指定窗口扣 10% 手续费退款（JR-EAST Train Reservation 购买为 ¥560）。",
   },
 ];
 
@@ -310,7 +272,7 @@ export default function ZhCnHokkaidoRailPassPage({ updated }: { updated: PageUpd
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>更新日期：{updatedLabel}</p>
-          <h1 className={styles.heroTitle}>{H1}</h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
             把 JR 北海道铁路周游券，与它替代的普通票价相比，也与住札幌时更便宜的两张区域周游券相比。
           </p>
@@ -351,7 +313,7 @@ export default function ZhCnHokkaidoRailPassPage({ updated }: { updated: PageUpd
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR 北海道铁路周游券</strong>（Hokkaido Rail Pass）预购价为连续 5 日 <strong>{PASS_5}</strong>、7 日 <strong>{PASS_7}</strong>、10 日 <strong>{PASS_10}</strong>，在北海道的车站购买为 ¥23,000、¥29,000、¥38,000（6 到 11 岁儿童半价）。可以乘坐 JR 北海道所有特急、快速和普通列车，包括从新千岁机场出发的快速 Airport，指定席无需另付费用，也可以乘部分 JR 北海道巴士；但<strong>不能乘新函馆北斗以南的北海道新干线</strong>、札幌地铁和绿色车厢。行程有函馆或东部长途区间时就划算：仅札幌–函馆往返就要 <strong>¥19,540</strong>，5 天内再加上旭川往返和机场往返，普通票价为 ¥32,880。如果住札幌，只去小樽、富良野、美瑛和旭川，<strong>¥11,000 的札幌–富良野区域周游券</strong>更合适。价格于 {CHECKED} 在 jrhokkaido.co.jp 核实。
+              <strong>JR 北海道铁路周游券</strong>预购连续 5 日 <strong>{PASS_5}</strong>、7 日 <strong>{PASS_7}</strong>、10 日 <strong>{PASS_10}</strong>（车站购买贵 ¥1,000），<strong>不能乘坐北海道新干线</strong>。只有札幌–函馆往返的话，原价 <strong>¥19,540</strong>，比 5 日券少 ¥2,460；加上新千岁机场列车往返才正好 ¥22,000 持平，再加旭川往返的 5 日行程则是 ¥32,880。没有函馆或道东、道北长途的话，<strong>¥11,000 札幌–富良野区域周游券</strong>更划算。价格和票价于 {CHECKED} 在 jrhokkaido.co.jp 确认。
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -414,7 +376,7 @@ export default function ZhCnHokkaidoRailPassPage({ updated }: { updated: PageUpd
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>新干线</span>
-          <h2 className={styles.sectionTitle}>JR 北海道铁路周游券可以乘新干线吗？</h2>
+          <h2 className={styles.sectionTitle}>JR 北海道铁路周游券可以乘北海道新干线吗？</h2>
           <p className={styles.bodyText}>
             不能。JR 北海道明确排除<strong>北海道新干线</strong>，所以从新函馆北斗经青函隧道前往新青森和东京的区间，一律要另购车票。按 JR 北海道普通票价，新函馆北斗到东京单程 ¥23,760。
           </p>
@@ -431,9 +393,12 @@ export default function ZhCnHokkaidoRailPassPage({ updated }: { updated: PageUpd
           </p>
         </section>
 
+        {/* R03: break-even by 5 / 7 / 10 days, Klook pass button, Sapporo / Hakodate / Asahikawa hotels */}
+        <HkPassByLength locale="zh-cn" />
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>是否划算</span>
-          <h2 className={styles.sectionTitle}>JR 北海道铁路周游券划算吗？</h2>
+          <h2 className={styles.sectionTitle}>JR 北海道铁路周游券可以抵哪些原价车票？</h2>
           <p className={styles.bodyText}>
             把本来就要买的车票加起来看看。以下都是 JR 北海道的单程普通票价，已含特急指定席。JR 北海道英文票价页未列出的短途区间（例如札幌–美瑛直达）不做估算而直接略去，因此周游券看起来会比实际稍微不划算一点。
           </p>
@@ -478,30 +443,7 @@ export default function ZhCnHokkaidoRailPassPage({ updated }: { updated: PageUpd
           </div>
         </section>
 
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>比较</span>
-          <h2 className={styles.sectionTitle}>JR 北海道铁路周游券还是札幌–富良野区域周游券？</h2>
-          <p className={styles.bodyText}>
-            札幌–富良野区域周游券 4 日 ¥11,000，可用于新千岁机场、札幌、小樽、旭川、美瑛和富良野。如果所有移动都在这条线路上，价格只有 5 日JR 北海道铁路周游券的一半。JR 北海道官方示例（机场到札幌、富良野和美瑛一天、旭川一天，再经小樽回机场）普通票价合计 ¥29,270。
-          </p>
-          <Table head={["周游券", "价格（成人，预购）", "适用范围", "适合的行程"]}>
-            {passRows.map((row) => (
-              <tr key={row.pass}>
-                <td className={styles.tdProvider}>{row.pass}</td>
-                <td className={styles.tdPrice} style={{ fontSize: "0.85rem" }}>{row.price}</td>
-                <td style={{ fontSize: "0.85rem" }}>{row.covers}</td>
-                <td style={{ fontSize: "0.85rem" }}>{row.pick}</td>
-              </tr>
-            ))}
-          </Table>
-          <p className={styles.bodyText} style={muted}>
-            北海道周游券价格于 {CHECKED} 在 jrhokkaido.co.jp 核实；区域周游券在车站购买贵 ¥1,000，且只在特定车站（新千岁机场、札幌，以及旭川或登别）出售或兑换。JAPAN RAIL PASS 价格为 2026 年 10 月 1 日调价后的海外渠道价格，出自{" "}
-            <Link href="/zh-cn/guides/transport/jr-pass-guide" style={sourceLink}>
-              JR Pass 攻略
-            </Link>
-            。
-          </p>
-        </section>
+        <HkPassChooser locale="zh-cn" />
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>JR Pass</span>
@@ -544,6 +486,10 @@ export default function ZhCnHokkaidoRailPassPage({ updated }: { updated: PageUpd
             按核实过的价格比较各个套餐。
           </p>
         </section>
+
+        {/* R03: eligibility + 20 Oct 2026 passport-reader machines; snow cancellations and refunds */}
+        <HkPassBuyRules locale="zh-cn" />
+        <HkPassSnowRefund locale="zh-cn" />
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>预约座位</span>
@@ -604,8 +550,7 @@ export default function ZhCnHokkaidoRailPassPage({ updated }: { updated: PageUpd
         </section>
         <EsimCtaBottom />
 
-        {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
-        <HotelStayBlock city="sapporo" />
+        {/* Sapporo-only HotelStayBlock moved under the break-even table as three cities (R03). */}
 
         <FaqList items={faqItems} heading="常见问题" />
 

@@ -1206,7 +1206,9 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
             <strong>Does the island pass pay?</strong> Not on seven days of this route: the 7-day pass is{" "}
             {PASS_7} against {TOTAL_WINTER} of fares — the full working is in our{" "}
             <Link href="/guides/transport/hokkaido-rail-pass">Hokkaido Rail Pass guide</Link> and in the pass
-            table further down this page.
+            table further down this page. Swap one inland day for Hakodate and the sum changes: a Sapporo–Hakodate
+            return plus the airport train both ways is ¥22,000, exactly the 5-day{" "}
+            <Link href="/guides/transport/hokkaido-rail-pass#by-length">JR Hokkaido Rail Pass</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={sapporoFuranoAreaPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -1671,7 +1673,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Hokkaido Rail Pass (2026): Price and Is It Worth It?</p>
+                <p className={styles.relatedTitle}>JR Hokkaido Rail Pass 2026: ¥22,000 Price & Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -48,6 +48,9 @@ export const AGODA_CITY = {
   // Checked 19 Dec 2026 with .a45tmp/cities.mjs in all five languages (task jtk-20261219-R04): breadcrumb
   // "Gunma Hotels", so Kusatsu Onsen in Gunma (kusatsu-onsen-jp is a 404).
   kusatsu: "kusatsu-jp", // 23034
+  // Checked 21 Dec 2026 with node fetch in en, ko-kr and th-th (task jtk-20261221-R03).
+  hakodate: "hakodate-jp", // 88743
+  asahikawa: "asahikawa-jp", // 105656
 } as const;
 
 export type AgodaCity = keyof typeof AGODA_CITY;

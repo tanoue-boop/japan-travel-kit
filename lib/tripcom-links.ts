@@ -51,6 +51,10 @@ export const TRIPCOM_CITY = {
   // Checked 19 Dec 2026 with .a36tmp/verify-cities.mjs (task jtk-20261219-R04): 11 hotels, all cityId 35713
   // "Kusatsu", positions "Near Kusatsu Onsen | Yubatake" — Kusatsu Onsen in Gunma, not Kusatsu City in Shiga.
   kusatsu: 35713,
+  // Checked 21 Dec 2026 (task jtk-20261221-R03): Trip.com's own indexed city lists are
+  // hakodate-hotels-list-800 and asahikawa-hotels-list-4280.
+  hakodate: 800,
+  asahikawa: 4280,
 } as const;
 
 export type TripcomCity = keyof typeof TRIPCOM_CITY;

@@ -166,7 +166,7 @@ const crumbSep = (
 const related = [
   { href: "/guides/transport/sapporo-to-niseko-transfer", title: "Sapporo to Niseko: Bus vs Train vs Shuttle" },
   { href: "/guides/attractions/sapporo-3-day-itinerary", title: "Sapporo 3 Day Itinerary" },
-  { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): Price and Is It Worth It?" },
+  { href: "/guides/transport/hokkaido-rail-pass", title: "JR Hokkaido Rail Pass 2026: ¥22,000 Price & Worth It?" },
   { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival 2027" },
   { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary, Winter 2026–27" },
   { href: "/guides/attractions/sapporo-ski-day-trip", title: "Sapporo Ski Day Trip" },
@@ -430,7 +430,11 @@ export default function NewChitoseAirportToSapporoPage({ updated }: { updated: P
             run by private companies. Whether either pays is another question. The{" "}
             <Link href="/guides/transport/hokkaido-rail-pass">Hokkaido Rail Pass</Link> is ¥22,000 for 5 days bought in
             advance (JR Hokkaido, {CHECKED}), against ¥1,230 each way to the airport, so it earns its price only with
-            longer JR days: Otaru, Asahikawa, Hakodate, or the train via Otaru towards Niseko. For Furano and Biei only,
+            longer JR days: Otaru, Asahikawa, Hakodate, or the train via Otaru towards Niseko. The airport train both
+            ways (¥2,460) plus one Sapporo–Hakodate return (¥19,540) is exactly the ¥22,000 5-day price, worked out
+            day by day in the{" "}
+            <Link href="/guides/transport/hokkaido-rail-pass#by-length">JR Hokkaido Rail Pass break-even table</Link>.
+            For Furano and Biei only,
             the <Link href="/guides/transport/sapporo-furano-area-pass">JR Sapporo-Furano Area Pass</Link> (¥11,000 for 4
             days) also covers the airport train both ways. The nationwide Japan Rail
             Pass, ¥53,000 for 7 days ({JRP_CHECKED}), makes sense only if the same week includes shinkansen travel on

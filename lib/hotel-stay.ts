@@ -618,6 +618,34 @@ export const HOTEL_AREAS = {
     },
     path: "destination/c21043-kagoshima/3-hotel/",
   },
+
+  // ── Hakodate and Asahikawa (new 21 Dec 2026, task jtk-20261221-R03: Klook's
+  //    search-indexed Hakodate city hotel list c119753 and Asahikawa Station list
+  //    p50313941; Klook answers node with 403) ─────────────────────────────────
+  hakodateStation: {
+    name: { en: "Hakodate Station", ko: "하코다테역", "zh-tw": "函館站", "zh-cn": "函馆站", th: "สถานีฮาโกดาเตะ" },
+    station: { en: "Hakodate Station", ko: "하코다테역", "zh-tw": "函館站", "zh-cn": "函馆站", th: "สถานีฮาโกดาเตะ" },
+    feature: {
+      en: "The Ltd. Exp. Hokuto from Sapporo ends here, next to the morning market and the bay.",
+      ko: "삿포로발 특급 호쿠토의 종착역으로, 아침시장과 항구가 바로 옆입니다.",
+      "zh-tw": "札幌出發的特急北斗號終點站，旁邊就是函館朝市與港灣。",
+      "zh-cn": "札幌出发的特急北斗号终点站，旁边就是函馆朝市和港湾。",
+      th: "สถานีปลายทางของรถด่วนพิเศษโฮคุโตะจากซัปโปโร อยู่ติดตลาดเช้าและอ่าวฮาโกดาเตะ",
+    },
+    path: "destination/c119753-hakodate/3-hotel/",
+  },
+  asahikawaStation: {
+    name: { en: "Asahikawa Station", ko: "아사히카와역", "zh-tw": "旭川站", "zh-cn": "旭川站", th: "สถานีอาซาฮิกาวะ" },
+    station: { en: "Asahikawa Station", ko: "아사히카와역", "zh-tw": "旭川站", "zh-cn": "旭川站", th: "สถานีอาซาฮิกาวะ" },
+    feature: {
+      en: "The Lilac and Kamui from Sapporo arrive here; Biei and Furano trains and the Asahiyama Zoo bus leave from here.",
+      ko: "삿포로발 라일락・카무이가 도착하고, 비에이・후라노행 열차와 아사히야마 동물원 버스가 출발합니다.",
+      "zh-tw": "札幌出發的 Lilac、Kamui 抵達這裡，往美瑛、富良野的列車與旭山動物園巴士也從這裡出發。",
+      "zh-cn": "札幌出发的 Lilac、Kamui 抵达这里，往美瑛、富良野的列车和旭山动物园巴士也从这里出发。",
+      th: "รถด่วนพิเศษไลแลคและคามุยจากซัปโปโรจอดที่นี่ และรถไฟไปบิเอะ ฟุราโนะ กับรถบัสไปสวนสัตว์อาซาฮิยามะออกจากที่นี่",
+    },
+    path: "destination/p50313941-asahikawa-station/3-hotel/",
+  },
 } satisfies Record<string, HotelArea>;
 
 export type HotelAreaKey = keyof typeof HOTEL_AREAS;
@@ -674,6 +702,10 @@ export const HOTEL_AREA_MAP: Record<HotelAreaKey, string> = {
   beppu: "Beppu, Oita, Japan",
   yufuin: "Yufuin, Oita, Japan",
   kagoshima: "Kagoshima-Chuo Station, Kagoshima, Japan",
+  // Embeds fetched 21 Dec 2026: titles "Places to stay near Hakodate Station, 12 Wakamatsuchō" and
+  // "Places to stay near Asahikawa Station, 8-chōme-3 Miyashitadōri".
+  hakodateStation: "Hakodate Station, Hakodate, Japan",
+  asahikawaStation: "Asahikawa Station, Asahikawa, Japan",
 };
 
 /**
@@ -726,6 +758,8 @@ export const HOTEL_AREA_TRIPCOM: Record<HotelAreaKey, TripcomCity> = {
   beppu: "beppu",
   yufuin: "yufu",
   kagoshima: "kagoshima",
+  hakodateStation: "hakodate",
+  asahikawaStation: "asahikawa",
 };
 
 /**
@@ -779,6 +813,8 @@ export const HOTEL_AREA_AGODA: Record<HotelAreaKey, AgodaCity | null> = {
   beppu: "beppu",
   yufuin: "yufu",
   kagoshima: "kagoshima",
+  hakodateStation: "hakodate",
+  asahikawaStation: "asahikawa",
 };
 
 // ---------------------------------------------------------------------------
@@ -878,6 +914,12 @@ export const HOTEL_CITIES = {
   "beppu-yufuin": {
     name: { en: "Beppu and Yufuin", ko: "벳푸・유후인", "zh-tw": "別府・由布院", "zh-cn": "别府・由布院", th: "เบปปุและยูฟุอิน" },
     areas: ["beppu", "yufuin"],
+  },
+  // Task jtk-20261221-R03: the three stations a Hokkaido Rail Pass route sleeps at.
+  "hokkaido-rail": {
+    name: { en: "Sapporo, Hakodate and Asahikawa", ko: "삿포로・하코다테・아사히카와", "zh-tw": "札幌・函館・旭川", "zh-cn": "札幌・函馆・旭川", th: "ซัปโปโร ฮาโกดาเตะ และอาซาฮิกาวะ" },
+    areas: ["sapporoStation", "hakodateStation", "asahikawaStation"],
+    guide: "/guides/attractions/where-to-stay-in-sapporo",
   },
 } satisfies Record<string, HotelCityDef>;
 

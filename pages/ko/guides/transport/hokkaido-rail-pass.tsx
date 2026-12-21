@@ -17,7 +17,12 @@ import {
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
-import HotelStayBlock from "../../../../components/HotelStayBlock";
+import {
+  HkPassBuyRules,
+  HkPassByLength,
+  HkPassChooser,
+  HkPassSnowRefund,
+} from "../../../../components/HokkaidoRailPassExtras";
 import {
   furanoBieiBluePondDayTour,
   japanWinterStayAreas,
@@ -43,15 +48,18 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // "JR 홋카이도 레일패스"; myrealtrip lists "JR홋카이도 삿포로-후라노 에리어패스".
 // Klook ad id: the spare list in data/klook-adids.json was empty on 8 Dec 2026, so the page
 // publishes on the ?aid=119070 fallback.
+// R03 (21 Dec 2026): same blocks as the English page from components/HokkaidoRailPassExtras.tsx
+// (break-even by 5 / 7 / 10 days + Klook pass button + Sapporo / Hakodate / Asahikawa hotels, the
+// four-pass chooser, who can buy + 20 Oct 2026 machines, snow refunds); FAQ cut to five; H1 = title.
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/transport/hokkaido-rail-pass";
 const TITLE = "JR 홋카이도 레일패스 2026: 5일 ¥22,000, 가격과 본전 계산";
-const H1 = "JR 홋카이도 레일패스(2026): 가격, 탈 수 있는 열차, 이득 여부";
+const H1 = TITLE; // R03: H1 = title, same word order
 const DESC =
   "JR 홋카이도 레일패스 가격: 사전 구매 시 5일 ¥22,000, 7일 ¥28,000, 10일 ¥37,000. 이용할 수 있는 열차, 신칸센이 제외되는 이유, 패스가 더 저렴해지는 일정을 정리했습니다.";
 
-const CHECKED_ISO = "2026-11-03";
+const CHECKED_ISO = "2026-12-21";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 
 const PASS_5 = "¥22,000";
@@ -160,33 +168,7 @@ const worthRows = [
   },
 ];
 
-/** 표 5: 헷갈리기 쉬운 패스. */
-const passRows = [
-  {
-    pass: "JR 홋카이도 레일패스",
-    price: `${PASS_5} / ${PASS_7} / ${PASS_10}(5일 / 7일 / 10일)`,
-    covers: "홋카이도 신칸센을 제외한 JR 홋카이도 전 노선과 일부 JR 홋카이도 버스",
-    pick: "삿포로–아사히카와 노선을 넘어 하코다테, 구시로, 아바시리, 왓카나이까지 가는 여행",
-  },
-  {
-    pass: "삿포로–후라노 에리어 패스",
-    price: "4일 ¥11,000",
-    covers: "신치토세 공항, 삿포로, 오타루, 아사히카와, 비에이, 후라노. 도마무와 JR 버스는 제외",
-    pick: "삿포로에 묵으며 후라노, 비에이, 아사히카와를 다녀오는 여행",
-  },
-  {
-    pass: "삿포로–노보리베쓰 에리어 패스",
-    price: "4일 ¥10,000",
-    covers: "신치토세 공항, 삿포로, 오타루, 노보리베쓰. 도야와 JR 버스는 제외",
-    pick: "삿포로에 묵으며 노보리베쓰 온천에서 1박하는 여행",
-  },
-  {
-    pass: "재팬 레일 패스(JAPAN RAIL PASS, 전국판)",
-    price: "¥53,000 / ¥84,000 / ¥105,000(7일 / 14일 / 21일)",
-    covers: "홋카이도 신칸센을 포함한 전국 JR 노선",
-    pick: "같은 여행에서 혼슈에서 홋카이도까지 육로로 이동할 때만",
-  },
-];
+/* 표 5 → HkPassChooser (components/HokkaidoRailPassExtras.tsx, R03). */
 
 const buySteps = [
   {
@@ -210,43 +192,23 @@ const buySteps = [
 const faqItems: FaqItem[] = [
   {
     q: "JR 홋카이도 레일패스 가격은 얼마인가요?",
-    a: "성인 사전 구매 기준으로 연속 5일 ¥22,000, 7일 ¥28,000, 10일 ¥37,000입니다. 홋카이도의 역에서 사면 ¥1,000씩 비싸 ¥23,000, ¥29,000, ¥38,000입니다. 만 6~11세 어린이는 사전 구매 시 ¥11,000, ¥14,000, ¥18,500입니다. 2026년 11월 3일에 확인한 JR 홋카이도 공식 가격입니다.",
+    a: "성인 사전 구매 기준 연속 5일 ¥22,000, 7일 ¥28,000, 10일 ¥37,000입니다. 홋카이도의 역에서 사면 ¥1,000씩 비싸 ¥23,000, ¥29,000, ¥38,000입니다. 만 6~11세 어린이는 사전 구매 시 ¥11,000, ¥14,000, ¥18,500입니다. 2026년 12월 21일에 확인한 JR 홋카이도 공식 가격입니다.",
   },
   {
     q: "JR 홋카이도 레일패스는 이득인가요?",
-    a: "삿포로 밖으로 멀리 간다면 이득입니다. 삿포로–하코다테 왕복이 정규 요금으로 ¥19,540이고, 5일 동안 아사히카와 왕복과 공항 구간을 더하면 ¥32,880으로 ¥22,000 패스보다 ¥10,880 비쌉니다. 삿포로–오타루–후라노–아사히카와 노선 안에서만 움직인다면 이득이 아니며, 이때는 ¥11,000 삿포로–후라노 에리어 패스가 더 저렴합니다. JR 홋카이도가 제시한 예시에서 이런 4일 일정은 정규 요금으로 ¥29,270입니다.",
+    a: "하코다테나 동부・북부 장거리 구간이 있을 때만 이득입니다. 삿포로–하코다테 왕복은 정규 요금 ¥19,540으로 5일권 ¥22,000보다 ¥2,460 적고, 신치토세 공항 열차 왕복을 더하면 정확히 ¥22,000입니다. 아사히카와 왕복까지 넣은 5일은 ¥32,880, 아바시리를 넣은 7일은 ¥45,340(패스 ¥28,000), 섬을 한 바퀴 도는 10일은 ¥82,860(패스 ¥37,000)입니다. 하코다테가 없으면 ¥11,000 삿포로–후라노 에리어 패스가 더 저렴합니다.",
   },
   {
-    q: "JR 홋카이도 레일패스로 신칸센을 탈 수 있나요?",
-    a: "아니요. JR 홋카이도는 홋카이도 신칸센을 명시적으로 제외하므로, 신하코다테호쿠토에서 신아오모리나 도쿄까지는 별도 승차권이 필요합니다. 도쿄까지 정규 요금은 ¥23,760입니다. 일본 전국에서 이용할 수 있는 재팬 레일 패스는 홋카이도 신칸센에도 사용할 수 있습니다.",
+    q: "JR 홋카이도 레일패스로 홋카이도 신칸센을 탈 수 있나요?",
+    a: "아니요. JR 홋카이도는 홋카이도 신칸센을 명시적으로 제외하므로 신하코다테호쿠토에서 신아오모리나 도쿄까지는 별도 승차권이 필요합니다(도쿄까지 정규 요금 ¥23,760). JR 동일본·남홋카이도 레일 패스(¥40,000, 6일)와 전국판 재팬 레일 패스로는 탈 수 있습니다.",
   },
   {
-    q: "JR 홋카이도 레일패스는 어디서 사고 어디서 받나요?",
-    a: "JR-EAST Train Reservation, 일본 밖의 여행사, 클룩 같은 판매처에서 미리 사거나, 홋카이도의 역에서 ¥1,000 더 내고 삽니다. 지정 창구나 여권 인식 자동발매기에서 받거나 살 수 있으며, JR 홋카이도는 발매기 설치 역으로 신치토세 공항역과 삿포로역을 안내합니다. 여권 원본을 가져가세요. 사본이나 재류카드는 인정되지 않습니다.",
+    q: "누가 살 수 있고, 2026년 10월부터 무엇이 바뀌었나요?",
+    a: "외국 여권 소지자라면 누구나 살 수 있으며 여권 원본이 필요합니다(사본・재류카드 불가). 2026년 10월 20일부터 삿포로역(5:30–23:50)과 신치토세 공항역(7:00–22:00)의 여권 인식 발매기에서 패스 구매, JR-EAST Train Reservation 예약 수령, 같은 날 이후 발행된 일본여행(NTA) e-티켓 교환이 가능합니다. 종이 교환증과 JTRweb e-티켓은 여전히 지정 창구에서 교환합니다.",
   },
   {
-    q: "JR 홋카이도 레일패스와 삿포로–후라노 에리어 패스 중 무엇을 살까요?",
-    a: "4일 안에 모든 이동이 신치토세 공항, 삿포로, 오타루, 아사히카와, 비에이, 후라노를 잇는 노선 안이라면 ¥11,000 삿포로–후라노 에리어 패스를 사세요. 하코다테, 노보리베쓰, 도야, 구시로, 아바시리, 왓카나이가 일정에 있거나 4일보다 길게 필요하다면 JR 홋카이도 레일패스를 사세요.",
-  },
-  {
-    q: "JR 홋카이도 레일패스는 연속 사용인가요, 날짜를 골라 쓰나요?",
-    a: "연속으로 사용해야 합니다. JR 홋카이도는 연속 5일, 7일, 10일권만 판매하며, 선택한 날짜부터 시작하고 사용 개시일은 나중에 변경할 수 없습니다.",
-  },
-  {
-    q: "JR 홋카이도 레일패스에 지정석이 포함되나요?",
-    a: "네, 일반실 지정석은 추가 요금 없이 이용할 수 있습니다. 홋카이도의 특급은 모두 전석 지정석이므로 탑승 전에 지정석 승차권이 필요합니다. 그린카 좌석은 특급 요금과 그린카 요금을 별도로 내야 합니다.",
-  },
-  {
-    q: "삿포로 지하철이나 버스도 탈 수 있나요?",
-    a: "삿포로 지하철, 노면전차, 도난 이사리비 철도는 이용할 수 없습니다. 일부 JR 홋카이도 버스 노선은 이용할 수 있지만 도시 간 버스와 임시 버스는 제외됩니다. 두 에리어 패스로는 JR 홋카이도 버스를 이용할 수 없습니다.",
-  },
-  {
-    q: "누가 살 수 있나요? 어린아이도 패스가 필요한가요?",
-    a: "JR 홋카이도는 외국 여권 소지자 모두에게 판매합니다. 클룩 상품 안내에는 일본 영주권자는 클룩에서 구매할 수 없다고 나와 있습니다. 만 6~11세는 어린이 가격이며, 클룩 상품 안내에 따르면 만 0~5세 유아는 좌석을 차지하지 않으면 무료입니다.",
-  },
-  {
-    q: "JR 홋카이도 레일패스가 JR 패스보다 저렴한가요?",
-    a: "홋카이도만 여행한다면 훨씬 저렴합니다. 2026년 10월 1일 개정 이후 일본 전국에서 이용할 수 있는 재팬 레일 패스 7일권이 ¥53,000인 데 비해 JR 홋카이도 레일패스 7일권은 ¥28,000입니다. JR 패스는 홋카이도 신칸센에도 사용할 수 있으므로, 혼슈에서 육로로 이동할 때만 의미가 있습니다.",
+    q: "폭설로 열차가 운휴하면 환불받을 수 있나요?",
+    a: "아니요. JR 홋카이도는 사용 개시일 이후에는 열차 운휴・지연을 포함해 어떤 이유로도 패스를 연장하거나 환불하지 않으며 추가 교통비・숙박비도 부담하지 않는다고 안내합니다. 사용 개시 전이거나 전혀 사용하지 않았다면 지정 창구에서 10% 수수료(JR-EAST Train Reservation 구매는 ¥560)를 빼고 환불받을 수 있습니다.",
   },
 ];
 
@@ -310,7 +272,7 @@ export default function KoHokkaidoRailPassPage({ updated }: { updated: PageUpdat
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>{updatedLabel} 업데이트</p>
-          <h1 className={styles.heroTitle}>{H1}</h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
             JR 홋카이도의 홋카이도 전역 패스를 대신 내야 할 정규 요금과 비교하고, 삿포로에 묵는 여행이라면 더 저렴한 에리어 패스 두 가지와도 비교했습니다.
           </p>
@@ -351,7 +313,7 @@ export default function KoHokkaidoRailPassPage({ updated }: { updated: PageUpdat
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR 홋카이도 레일패스</strong>(Hokkaido Rail Pass)는 사전 구매 시 연속 5일 <strong>{PASS_5}</strong>, 7일 <strong>{PASS_7}</strong>, 10일 <strong>{PASS_10}</strong>이며, 홋카이도의 역에서 사면 ¥23,000, ¥29,000, ¥38,000입니다(만 6~11세 어린이는 절반). 신치토세 공항에서 출발하는 쾌속 에어포트를 포함해 JR 홋카이도의 모든 특급, 쾌속, 보통열차를 탈 수 있고 지정석도 추가 요금 없이 이용할 수 있으며, 일부 JR 홋카이도 버스도 이용할 수 있습니다. 다만 신하코다테호쿠토 남쪽의 <strong>홋카이도 신칸센</strong>, 삿포로 지하철, 그린카 좌석은 이용할 수 없습니다. 하코다테나 동부 장거리 구간이 일정에 들어가면 이득입니다. 삿포로–하코다테 왕복만 <strong>¥19,540</strong>이고, 5일 동안 여기에 아사히카와 왕복과 공항 구간을 더하면 정규 요금으로 ¥32,880입니다. 삿포로에 묵으며 오타루, 후라노, 비에이, 아사히카와만 다닌다면 <strong>¥11,000 삿포로–후라노 에리어 패스</strong>가 더 낫습니다. 가격은 {CHECKED}에 jrhokkaido.co.jp에서 확인했습니다.
+              <strong>JR 홋카이도 레일패스</strong>는 사전 구매 시 연속 5일 <strong>{PASS_5}</strong>, 7일 <strong>{PASS_7}</strong>, 10일 <strong>{PASS_10}</strong>이며(역에서 사면 ¥1,000 추가), <strong>홋카이도 신칸센은 탈 수 없습니다</strong>. 삿포로–하코다테 왕복만으로는 정규 요금 <strong>¥19,540</strong>으로 5일권보다 ¥2,460 적고, 신치토세 공항 열차 왕복을 더해야 정확히 ¥22,000으로 본전이 됩니다. 여기에 아사히카와까지 다녀오는 5일 일정은 ¥32,880입니다. 하코다테나 동부・북부 장거리 구간이 없다면 <strong>¥11,000 삿포로–후라노 에리어 패스</strong>가 더 낫습니다. 가격과 요금은 {CHECKED}에 jrhokkaido.co.jp에서 확인했습니다.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -414,7 +376,7 @@ export default function KoHokkaidoRailPassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>신칸센</span>
-          <h2 className={styles.sectionTitle}>JR 홋카이도 레일패스로 신칸센을 탈 수 있나요?</h2>
+          <h2 className={styles.sectionTitle}>JR 홋카이도 레일패스로 홋카이도 신칸센을 탈 수 있나요?</h2>
           <p className={styles.bodyText}>
             아니요. JR 홋카이도는 <strong>홋카이도 신칸센</strong>을 명시적으로 제외하므로, 신하코다테호쿠토에서 세이칸 터널을 지나 신아오모리, 도쿄로 가는 구간은 항상 별도 승차권이 필요합니다. JR 홋카이도 정규 요금으로 신하코다테호쿠토에서 도쿄까지 편도 ¥23,760입니다.
           </p>
@@ -431,9 +393,12 @@ export default function KoHokkaidoRailPassPage({ updated }: { updated: PageUpdat
           </p>
         </section>
 
+        {/* R03: break-even by 5 / 7 / 10 days, Klook pass button, Sapporo / Hakodate / Asahikawa hotels */}
+        <HkPassByLength locale="ko" />
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>절약 금액 계산</span>
-          <h2 className={styles.sectionTitle}>JR 홋카이도 레일패스는 이득인가요?</h2>
+          <h2 className={styles.sectionTitle}>JR 홋카이도 레일패스는 어떤 정규 요금을 대신하나요?</h2>
           <p className={styles.bodyText}>
             이용할 열차의 개별 승차권 요금을 모두 더해 보세요. 아래 요금은 모두 JR 홋카이도의 편도 정규 요금이며, 특급 지정석이 포함되어 있습니다. JR 홋카이도 영어 요금 페이지에 없는 짧은 구간(예: 삿포로–비에이 직통)은 추정 요금을 쓰지 않고 계산에서 제외했으므로, 패스로 절약할 수 있는 금액이 실제보다 조금 적게 계산됩니다.
           </p>
@@ -478,30 +443,7 @@ export default function KoHokkaidoRailPassPage({ updated }: { updated: PageUpdat
           </div>
         </section>
 
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>비교</span>
-          <h2 className={styles.sectionTitle}>JR 홋카이도 레일패스와 삿포로–후라노 에리어 패스 중 무엇이 나을까요?</h2>
-          <p className={styles.bodyText}>
-            삿포로–후라노 에리어 패스는 4일 ¥11,000이며 신치토세 공항, 삿포로, 오타루, 아사히카와, 비에이, 후라노에서 사용할 수 있습니다. 모든 이동이 이 노선 안이라면 5일권 전역 패스의 절반 가격입니다. JR 홋카이도가 제시한 예시(공항에서 삿포로, 후라노와 비에이 하루, 아사히카와 하루, 오타루를 거쳐 공항으로)는 정규 요금으로 ¥29,270입니다.
-          </p>
-          <Table head={["패스", "가격(성인, 사전 구매)", "패스 이용 범위", "추천하는 경우"]}>
-            {passRows.map((row) => (
-              <tr key={row.pass}>
-                <td className={styles.tdProvider}>{row.pass}</td>
-                <td className={styles.tdPrice} style={{ fontSize: "0.85rem" }}>{row.price}</td>
-                <td style={{ fontSize: "0.85rem" }}>{row.covers}</td>
-                <td style={{ fontSize: "0.85rem" }}>{row.pick}</td>
-              </tr>
-            ))}
-          </Table>
-          <p className={styles.bodyText} style={muted}>
-            홋카이도 패스 가격은 {CHECKED}에 jrhokkaido.co.jp에서 확인했습니다. 에리어 패스는 역에서 사면 ¥1,000 비싸며, 특정 역(신치토세 공항, 삿포로, 아사히카와 또는 노보리베쓰)에서만 판매·교환합니다. 재팬 레일 패스 가격은 2026년 10월 1일 개정 이후의 해외 판매 가격이며,{" "}
-            <Link href="/ko/guides/transport/jr-pass-guide" style={sourceLink}>
-              JR 패스 가이드
-            </Link>
-            에서 가져왔습니다.
-          </p>
-        </section>
+        <HkPassChooser locale="ko" />
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>JR 패스</span>
@@ -544,6 +486,10 @@ export default function KoHokkaidoRailPassPage({ updated }: { updated: PageUpdat
             에서 확인한 가격으로 각 상품을 비교했습니다.
           </p>
         </section>
+
+        {/* R03: eligibility + 20 Oct 2026 passport-reader machines; snow cancellations and refunds */}
+        <HkPassBuyRules locale="ko" />
+        <HkPassSnowRefund locale="ko" />
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>좌석 예약</span>
@@ -604,8 +550,7 @@ export default function KoHokkaidoRailPassPage({ updated }: { updated: PageUpdat
         </section>
         <EsimCtaBottom />
 
-        {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
-        <HotelStayBlock city="sapporo" />
+        {/* Sapporo-only HotelStayBlock moved under the break-even table as three cities (R03). */}
 
         <FaqList items={faqItems} heading="자주 묻는 질문" />
 

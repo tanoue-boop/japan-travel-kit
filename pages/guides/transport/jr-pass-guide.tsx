@@ -1340,7 +1340,12 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             <Link href="/guides/transport/jr-kyushu-rail-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
               JR Kyushu Rail Pass prices
             </Link>{" "}
-            table.
+            table. In Hokkaido, the{" "}
+            <Link href="/guides/transport/hokkaido-rail-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
+              JR Hokkaido Rail Pass
+            </Link>{" "}
+            is ¥22,000 for 5 days against ¥53,000 for the 7-day JR Pass, and breaks even on a Sapporo–Hakodate
+            return plus the airport train; it does not cover the Hokkaido Shinkansen.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1659,7 +1664,7 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Hokkaido Rail Pass (2026): Price and Is It Worth It?</p>
+                <p className={styles.relatedTitle}>JR Hokkaido Rail Pass 2026: ¥22,000 Price & Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

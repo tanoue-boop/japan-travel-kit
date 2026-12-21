@@ -907,7 +907,10 @@ export default function OtaruDayTripFromSapporoPage({ updated }: { updated: Page
             the <strong>Hokkaido Rail Pass</strong> is <strong>¥22,000</strong> for five consecutive days,{" "}
             <strong>¥28,000</strong> for seven and <strong>¥37,000</strong> for ten when you buy before
             arriving, and ¥1,000 more if you buy at a station. All three are consecutive-day passes; there
-            is no flexible version.
+            is no flexible version. The 5-day pass needs a Sapporo–Hakodate return plus the airport train both
+            ways (¥22,000 in fares) just to break even — the{" "}
+            <Link href="/guides/transport/hokkaido-rail-pass#by-length">JR Hokkaido Rail Pass</Link> page works it
+            out for 5, 7 and 10 days.
           </p>
           <p className={styles.bodyText}>
             Where a pass starts to matter is a whole Hokkaido week, and even then the island pass is usually
@@ -1063,7 +1066,7 @@ export default function OtaruDayTripFromSapporoPage({ updated }: { updated: Page
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Hokkaido Rail Pass (2026): Price and Is It Worth It?</p>
+                <p className={styles.relatedTitle}>JR Hokkaido Rail Pass 2026: ¥22,000 Price & Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -1389,7 +1389,7 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
               { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Forest Fukuoka Tickets 2026: Price & How Long" },
               { href: "/guides/transport/jr-pass-guide", title: "JR Pass Price 2026: 7, 14 & 21-Day Costs and Is It Worth It?" },
               { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "Osaka to Hiroshima Shinkansen" },
-              { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): Price and Is It Worth It?" },
+              { href: "/guides/transport/hokkaido-rail-pass", title: "JR Hokkaido Rail Pass 2026: ¥22,000 Price & Worth It?" },
               { href: "/guides/transport", title: "More Transport Guides →" },
             ].map((r) => (
               <Link key={r.href} href={r.href} className={styles.relatedCard}>

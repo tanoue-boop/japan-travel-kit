@@ -16,7 +16,12 @@ import {
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
-import HotelStayBlock from "../../../components/HotelStayBlock";
+import {
+  HkPassBuyRules,
+  HkPassByLength,
+  HkPassChooser,
+  HkPassSnowRefund,
+} from "../../../components/HokkaidoRailPassExtras";
 import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
@@ -55,19 +60,27 @@ import { hreflangLinks } from "../../../components/Hreflang";
  * (Sapporo–Biei direct, Hakodate–Toya and the like) are left out of the
  * arithmetic rather than guessed. The under-six rule is as Klook's listing
  * states it. Nothing here is first-hand, and no Klook price appears.
+ *
+ * 21 Dec 2026 (task jtk-20261221-R03): both JR Hokkaido pages re-read (same prices and fares).
+ * Title changed for the first time ("JR Hokkaido Rail Pass 2026: ¥22,000 Price & Worth It?",
+ * = H1 = og:title = headline). New blocks from components/HokkaidoRailPassExtras.tsx, shared with
+ * ko / zh-tw / zh-cn / th: break-even by pass length (5 / 7 / 10 days) with the Klook pass button
+ * and the Sapporo / Hakodate / Asahikawa hotel block under it, the four-pass chooser (adds the
+ * JR East–South Hokkaido Rail Pass, ¥40,000, 6 days, jreast.co.jp), who can buy + the 20 Oct 2026
+ * passport-reader machines, and the snow-cancellation refund rule. FAQ cut to five.
  * ---------------------------------------------------------------------------
  */
 
-const CHECKED_ISO = "2026-11-03";
+const CHECKED_ISO = "2026-12-21";
 const CHECKED = checkedLabel(CHECKED_ISO);
 
 const PASS_5 = "¥22,000";
 const PASS_7 = "¥28,000";
 const PASS_10 = "¥37,000";
 
-const TITLE = "Hokkaido Rail Pass (2026): Price and Is It Worth It?";
+const TITLE = "JR Hokkaido Rail Pass 2026: ¥22,000 Price & Worth It?";
 const DESCRIPTION =
-  "Hokkaido Rail Pass 2026: ¥22,000 for 5 days, ¥28,000 for 7, ¥37,000 for 10 bought in advance. What it covers, why no Shinkansen, and the trips it pays for.";
+  "JR Hokkaido Rail Pass 2026: ¥22,000 for 5 days, ¥28,000 for 7, ¥37,000 for 10. No Shinkansen. A Hakodate return plus the airport train breaks even.";
 
 /** Table 1 — JR Hokkaido's own price list. */
 const priceRows = [
@@ -160,33 +173,7 @@ const worthRows = [
   },
 ];
 
-/** Table 5 — the passes people confuse. */
-const passRows = [
-  {
-    pass: "Hokkaido Rail Pass",
-    price: `${PASS_5} / ${PASS_7} / ${PASS_10} (5 / 7 / 10 days)`,
-    covers: "All JR Hokkaido lines except the Hokkaido Shinkansen, plus some JR Hokkaido buses",
-    pick: "Trips that go beyond the Sapporo–Asahikawa line: Hakodate, Kushiro, Abashiri, Wakkanai",
-  },
-  {
-    pass: "Sapporo–Furano Area Pass",
-    price: "¥11,000 for 4 days",
-    covers: "New Chitose Airport, Sapporo, Otaru, Asahikawa, Biei, Furano. Not Tomamu, not JR buses",
-    pick: "A Sapporo base with Furano, Biei or Asahikawa days",
-  },
-  {
-    pass: "Sapporo–Noboribetsu Area Pass",
-    price: "¥10,000 for 4 days",
-    covers: "New Chitose Airport, Sapporo, Otaru, Noboribetsu. Not Toya, not JR buses",
-    pick: "A Sapporo base with a Noboribetsu onsen night",
-  },
-  {
-    pass: "JAPAN RAIL PASS (nationwide)",
-    price: "¥53,000 / ¥84,000 / ¥105,000 (7 / 14 / 21 days)",
-    covers: "JR lines nationwide, including the Hokkaido Shinkansen",
-    pick: "Only when you go overland from Honshu to Hokkaido inside the same trip",
-  },
-];
+/* Table 5 (the passes people confuse) moved to HkPassChooser in components/HokkaidoRailPassExtras.tsx. */
 
 const buySteps = [
   {
@@ -195,7 +182,7 @@ const buySteps = [
   },
   {
     title: "Collect it with your original passport",
-    desc: "JR Hokkaido requires a valid passport; a residence card or a passport copy will not do. A voucher bought in advance is exchanged at a designated counter or machine — New Chitose Airport Station is the one most arrivals use.",
+    desc: "JR Hokkaido requires a valid passport; a residence card or a passport copy will not do. A JR-EAST Train Reservation booking, or a Nippon Travel Agency e-ticket issued from 20 October 2026, can be collected at the passport-reader machines at New Chitose Airport and Sapporo; a paper voucher still goes to a designated counter.",
   },
   {
     title: "Choose the start date carefully — it cannot be changed",
@@ -210,43 +197,23 @@ const buySteps = [
 const faqItems = [
   {
     q: "How much is the Hokkaido Rail Pass?",
-    a: "Bought in advance, the Hokkaido Rail Pass is ¥22,000 for 5 consecutive days, ¥28,000 for 7 and ¥37,000 for 10 for an adult. Bought at a station in Hokkaido it is ¥1,000 more: ¥23,000, ¥29,000 and ¥38,000. Children aged 6 to 11 pay ¥11,000, ¥14,000 and ¥18,500 in advance. These are JR Hokkaido's own prices, checked on 3 November 2026.",
+    a: "Bought in advance, the JR Hokkaido Rail Pass is ¥22,000 for 5 consecutive days, ¥28,000 for 7 and ¥37,000 for 10 for an adult. Bought at a station in Hokkaido it is ¥1,000 more: ¥23,000, ¥29,000 and ¥38,000. Children aged 6 to 11 pay ¥11,000, ¥14,000 and ¥18,500 in advance. These are JR Hokkaido's own prices, checked on 21 December 2026.",
   },
   {
     q: "Is the Hokkaido Rail Pass worth it?",
-    a: "Yes, if you travel beyond Sapporo. A Sapporo–Hakodate return is ¥19,540 at normal fares, and five days that add an Asahikawa return and the airport run come to ¥32,880 — ¥10,880 more than the ¥22,000 pass. No, if you stay on the Sapporo–Otaru–Furano–Asahikawa line: there the ¥11,000 Sapporo–Furano Area Pass is cheaper. JR Hokkaido's own example puts four such days at ¥29,270 in normal fares.",
+    a: "Only once Hakodate or the far east and north are on the plan. A Sapporo–Hakodate return is ¥19,540 at normal fares — ¥2,460 short of the ¥22,000 5-day pass — and adding the New Chitose Airport train both ways brings it to exactly ¥22,000. Five days with an Asahikawa return as well come to ¥32,880, seven days with Abashiri ¥45,340 against ¥28,000, ten days round the island ¥82,860 against ¥37,000. Without Hakodate, the ¥11,000 Sapporo–Furano Area Pass is the cheaper buy.",
   },
   {
-    q: "Does the Hokkaido Rail Pass cover the Shinkansen?",
-    a: "No. JR Hokkaido excludes the Hokkaido Shinkansen by name, so Shin-Hakodate-Hokuto to Shin-Aomori or Tokyo is a separate ticket — ¥23,760 to Tokyo at normal fare. The nationwide JAPAN RAIL PASS does cover the Hokkaido Shinkansen.",
+    q: "Does the Hokkaido Rail Pass cover the Hokkaido Shinkansen?",
+    a: "No. JR Hokkaido excludes the Hokkaido Shinkansen by name, so Shin-Hakodate-Hokuto to Shin-Aomori or Tokyo is a separate ticket — ¥23,760 to Tokyo at normal fare. The JR East–South Hokkaido Rail Pass (¥40,000, 6 days) and the nationwide JAPAN RAIL PASS do cover it.",
   },
   {
-    q: "Where do I buy and pick up the Hokkaido Rail Pass?",
-    a: "Buy it in advance through JR-EAST Train Reservation, a travel agent outside Japan or a reseller such as Klook, or buy it at a station in Hokkaido for ¥1,000 more. Collect or buy it at designated counters or passport-reader ticket machines; JR Hokkaido names New Chitose Airport and Sapporo stations for the machines. Bring your original passport — a copy or residence card is not accepted.",
+    q: "Who can buy the Hokkaido Rail Pass, and what changed in October 2026?",
+    a: "Anyone with a non-Japanese passport, shown in the original — a copy or residence card is refused. Since 20 October 2026 passport-reader ticket machines at Sapporo (5:30–23:50) and New Chitose Airport (7:00–22:00) stations sell the pass, hand over JR-EAST Train Reservation bookings and exchange Nippon Travel Agency e-tickets issued from that date. Paper Exchange Orders and JTRweb e-tickets still go to a designated counter.",
   },
   {
-    q: "Hokkaido Rail Pass or Sapporo–Furano Area Pass?",
-    a: "Take the ¥11,000 Sapporo–Furano Area Pass if every trip is on the line between New Chitose Airport, Sapporo, Otaru, Asahikawa, Biei and Furano within four days. Take the Hokkaido Rail Pass if Hakodate, Noboribetsu, Toya, Kushiro, Abashiri or Wakkanai are on the plan, or if you need more than four days.",
-  },
-  {
-    q: "Is the Hokkaido Rail Pass consecutive or flexible?",
-    a: "Consecutive. JR Hokkaido sells only 5, 7 and 10 consecutive-day versions, starting on the date you choose, and that start date cannot be changed afterwards.",
-  },
-  {
-    q: "Does the Hokkaido Rail Pass include seat reservations?",
-    a: "Yes, in ordinary cars at no extra charge. All limited express seats in Hokkaido are reserved, so you need a reserved seat ticket before boarding. Green Car seats cost the limited express charge plus the Green charge on top.",
-  },
-  {
-    q: "Does it cover the Sapporo subway or buses?",
-    a: "It does not cover the Sapporo subway, streetcars or the South Hokkaido Railway. Some JR Hokkaido bus routes are covered, but intercity and temporary buses are not. The two area passes cover no JR Hokkaido bus at all.",
-  },
-  {
-    q: "Who can buy the Hokkaido Rail Pass, and do small children need one?",
-    a: "JR Hokkaido sells it to all non-Japanese passport holders. Klook's listing adds that Japanese permanent residents are not eligible through Klook. Children aged 6 to 11 pay the child price; Klook's listing states children aged 0 to 5 travel free if they do not occupy a seat.",
-  },
-  {
-    q: "Is the Hokkaido Rail Pass cheaper than the JR Pass?",
-    a: "Much cheaper for a Hokkaido-only trip: ¥28,000 for 7 days against ¥53,000 for the nationwide 7-day JAPAN RAIL PASS since the 1 October 2026 revision. The JR Pass only makes sense if you also travel overland from Honshu, because it covers the Hokkaido Shinkansen.",
+    q: "Do I get a refund if snow cancels my train?",
+    a: "No. JR Hokkaido states that after the start date it will not extend or refund the pass for any reason, including cancelled or delayed trains, and does not cover extra transport or hotel costs. Before the start date, or if the pass is entirely unused, a designated counter refunds it minus a 10% fee (¥560 for a JR-EAST Train Reservation purchase).",
   },
 ];
 
@@ -282,7 +249,7 @@ export default function HokkaidoRailPassPage({ updated }: { updated: PageUpdated
                 {
                   "@type": "ListItem",
                   position: 4,
-                  name: "Hokkaido Rail Pass",
+                  name: "JR Hokkaido Rail Pass",
                   item: "https://www.japan-travel-kit.com/guides/transport/hokkaido-rail-pass",
                 },
               ],
@@ -331,7 +298,7 @@ export default function HokkaidoRailPassPage({ updated }: { updated: PageUpdated
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Hokkaido Rail Pass</span>
+          <span className={styles.breadCurrent}>JR Hokkaido Rail Pass</span>
         </div>
       </div>
 
@@ -339,9 +306,7 @@ export default function HokkaidoRailPassPage({ updated }: { updated: PageUpdated
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>
-            Hokkaido Rail Pass (2026): <br />Price, What It Covers &amp; Is It Worth It?
-          </h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
             JR Hokkaido&apos;s own island pass, priced against the fares it replaces — and against the two cheaper
             area passes that beat it on a Sapporo-based trip.
@@ -392,16 +357,14 @@ export default function HokkaidoRailPassPage({ updated }: { updated: PageUpdated
             </div>
             {/* Answer-first: this is the article's first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              The <strong>Hokkaido Rail Pass</strong> costs <strong>{PASS_5}</strong> for 5 consecutive days,{" "}
-              <strong>{PASS_7}</strong> for 7 and <strong>{PASS_10}</strong> for 10 when bought in advance, or ¥23,000,
-              ¥29,000 and ¥38,000 at a station in Hokkaido (children 6–11 half). It covers every JR Hokkaido limited
-              express, rapid and local train — including the Rapid Airport from New Chitose — with reserved seats at no
-              extra charge, plus some JR Hokkaido buses, but <strong>not the Hokkaido Shinkansen</strong> south of
-              Shin-Hakodate-Hokuto, the Sapporo subway or Green Car seats. It pays for itself once Hakodate or the far
-              east is on the plan: a Sapporo–Hakodate return alone is <strong>¥19,540</strong>, so five days with that,
-              an Asahikawa return and the airport run cost ¥32,880 at normal fares. On a Sapporo-based trip limited to
-              Otaru, Furano, Biei and Asahikawa, the <strong>¥11,000 Sapporo–Furano Area Pass</strong> is the better
-              buy. Prices read off jrhokkaido.co.jp on {CHECKED}.
+              The <strong>JR Hokkaido Rail Pass</strong> costs <strong>{PASS_5}</strong> for 5 consecutive days,{" "}
+              <strong>{PASS_7}</strong> for 7 and <strong>{PASS_10}</strong> for 10 bought in advance (¥1,000 more at
+              a station), and it does <strong>not cover the Hokkaido Shinkansen</strong>. A Sapporo–Hakodate return
+              alone is <strong>¥19,540</strong> at normal fares, ¥2,460 short of the 5-day pass, so it only breaks
+              even once the New Chitose Airport train both ways is added (¥22,000 exactly) — and five days that also
+              take in Asahikawa cost ¥32,880. Without Hakodate or the far east and north, the{" "}
+              <strong>¥11,000 Sapporo–Furano Area Pass</strong> is the better buy. Prices and fares read off
+              jrhokkaido.co.jp on {CHECKED}.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink
@@ -509,7 +472,7 @@ export default function HokkaidoRailPassPage({ updated }: { updated: PageUpdated
         {/* Shinkansen */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Shinkansen</span>
-          <h2 className={styles.sectionTitle}>Does the Hokkaido Rail Pass Cover the Shinkansen?</h2>
+          <h2 className={styles.sectionTitle}>Does the Hokkaido Rail Pass Cover the Hokkaido Shinkansen?</h2>
           <p className={styles.bodyText}>
             No. JR Hokkaido excludes the <strong>Hokkaido Shinkansen</strong> by name, so the line from
             Shin-Hakodate-Hokuto south through the Seikan Tunnel to Shin-Aomori and Tokyo is always a separate ticket —
@@ -529,12 +492,16 @@ export default function HokkaidoRailPassPage({ updated }: { updated: PageUpdated
           </p>
         </section>
 
+        {/* R03: break-even by 5 / 7 / 10 days, Klook pass button, Sapporo / Hakodate / Asahikawa hotels */}
+        <HkPassByLength locale="en" />
+
         {/* Break-even */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Break-even</span>
-          <h2 className={styles.sectionTitle}>Is the Hokkaido Rail Pass Worth It?</h2>
+          <h2 className={styles.sectionTitle}>Which Normal Fares Does the Hokkaido Rail Pass Replace?</h2>
           <p className={styles.bodyText}>
-            Add up the journeys you would buy anyway. Every fare below is JR Hokkaido&apos;s own one-way fare, with the
+            The nine one-way fares below are the ones the model routes above are built from. Add up the journeys you
+            would buy anyway. Every fare below is JR Hokkaido&apos;s own one-way fare, with the
             limited express seat included. Short local legs JR Hokkaido does not list on its English fare page (for
             example Sapporo–Biei direct) are left out rather than guessed, which only makes the pass look slightly
             worse than it is.
@@ -609,52 +576,10 @@ export default function HokkaidoRailPassPage({ updated }: { updated: PageUpdated
           </div>
         </section>
 
-        {/* Area pass comparison */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Compare</span>
-          <h2 className={styles.sectionTitle}>Hokkaido Rail Pass or Sapporo–Furano Area Pass?</h2>
-          <p className={styles.bodyText}>
-            The Sapporo–Furano Area Pass is ¥11,000 for 4 days and covers New Chitose Airport, Sapporo, Otaru,
-            Asahikawa, Biei and Furano. If every trip is on that line, it costs half the 5-day island pass. JR
-            Hokkaido&apos;s own example — airport to Sapporo, a Furano and Biei day, an Asahikawa day, then Otaru and
-            back to the airport — comes to ¥29,270 at normal fares.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Pass", "Price (adult, in advance)", "What it covers", "When to pick it"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {passRows.map((row) => (
-                    <tr key={row.pass}>
-                      <td className={styles.tdProvider}>{row.pass}</td>
-                      <td className={styles.tdPrice} style={{ fontSize: "0.85rem" }}>{row.price}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.covers}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.pick}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Hokkaido pass prices read off jrhokkaido.co.jp on {CHECKED}; the area passes are ¥1,000 more at a station
-            and are sold or exchanged only at specific stations (New Chitose Airport, Sapporo, and Asahikawa or
-            Noboribetsu). The JAPAN RAIL PASS prices are the overseas-agency prices since the 1 October 2026 revision,
-            from our{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={{ color: "var(--text)", fontWeight: 600 }}>
-              JR Pass guide
-            </Link>
-            .
-          </p>
-        </section>
+        {/* R03: the four Hokkaido passes + JR Pass in one table */}
+        <HkPassChooser locale="en" />
 
-        {/* JR Pass */}
+{/* JR Pass */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>JR Pass</span>
           <h2 className={styles.sectionTitle}>Should I Use the JR Pass in Hokkaido Instead?</h2>
@@ -708,6 +633,10 @@ export default function HokkaidoRailPassPage({ updated }: { updated: PageUpdated
             comparison ranks the options on verified prices.
           </p>
         </section>
+
+        {/* R03: eligibility + 20 Oct 2026 passport-reader machines; snow cancellations and refunds */}
+        <HkPassBuyRules locale="en" />
+        <HkPassSnowRefund locale="en" />
 
         {/* Reservations and arrival */}
         <section className={styles.bodySection}>
@@ -774,9 +703,7 @@ export default function HokkaidoRailPassPage({ updated }: { updated: PageUpdated
           </p>
         </section>
         <EsimCtaBottom />
-
-        {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
-        <HotelStayBlock city="sapporo" />
+        {/* The Sapporo-only HotelStayBlock moved up under the break-even table as three cities (R03). */}
 
         {/* FAQ */}
         <section className={styles.faqSection}>
