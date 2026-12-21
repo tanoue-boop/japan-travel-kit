@@ -1230,7 +1230,10 @@ export default function OsakaKyotoThreeDayItineraryPage({ updated }: { updated: 
             it. And if the airport run is your only JR ride at all, the ¥3,000 Kansai Mini Pass or two singles
             are cheaper. Our{" "}
             <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> guide has the full price
-            table, the line-by-line coverage and how it compares with the other Kansai passes.
+            table, the line-by-line coverage and how it compares with the other Kansai passes. On the day you
+            land, a same-day Kansai Airport–Kyoto round trip is ¥5,400 on two HARUKA singles against ¥2,700 on the
+            1-day <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link>, while an Osaka–Kyoto
+            return alone (¥1,160) never needs it.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={jrKansaiAreaPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

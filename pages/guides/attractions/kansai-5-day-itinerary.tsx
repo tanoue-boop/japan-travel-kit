@@ -529,7 +529,10 @@ export default function Kansai5DayItineraryPage({ updated }: { updated: PageUpda
             If an older guide says the{" "}
             <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> is discontinued, that is the
             paper version, which stopped selling on 30 September 2026; the WEST QR pass on your phone is the same
-            1-to-4-day JR pass with the HARUKA, at the prices above.
+            1-to-4-day JR pass with the HARUKA, at the prices above. Without the airport run, the 1-day{" "}
+            <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link> (¥2,700) rarely pays from
+            Osaka: the JR returns to Kyoto (¥1,160), Nara from Tennoji (¥1,020) and Kobe (¥840) are all cheaper, and
+            only Osaka–Himeji (¥2,920) beats it.
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem" }}>The JR legs on single tickets</h3>
           <SimpleTable

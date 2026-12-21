@@ -609,6 +609,9 @@ export default function NaraDayTripPage({ updated }: { updated: PageUpdated }) {
             <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link> 1-day ¥2,700 (the WEST QR
             version sold since the paper pass ended on 30 September 2026; it reaches JR Nara, not Kintetsu-Nara);
             the second pays only on a day that also includes a long JR ride, such as the HARUKA from Kansai Airport.
+            Landing at Kansai Airport, the HARUKA to Kyoto (¥2,700) plus a Kyoto–Nara return (¥1,440) is ¥4,140 in
+            singles against ¥2,700 on the 1-day{" "}
+            <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link>.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

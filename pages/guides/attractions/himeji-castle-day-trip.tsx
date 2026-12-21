@@ -527,7 +527,13 @@ export default function HimejiCastleDayTripPage({ updated }: { updated: PageUpda
             <Link href="/guides/attractions/kansai-area-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
               Kansai Area Pass
             </Link>
-            , which covers the special rapid to Himeji but not the shinkansen. The{" "}
+            , which covers the special rapid to Himeji but not the shinkansen. JR West&apos;s press release of 25
+            February 2026 puts the Osaka–Himeji ordinary fare at ¥1,460 one way, so the return (¥2,920) is ¥220
+            more than the 1-day{" "}
+            <Link href="/guides/attractions/kansai-area-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
+              JR Kansai Area Pass
+            </Link>{" "}
+            (¥2,700, checked 21 Dec 2026). The{" "}
             <Link href="/guides/transport/kansai-wide-area-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
               Kansai WIDE Area Pass
             </Link>{" "}

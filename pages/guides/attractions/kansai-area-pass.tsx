@@ -12,9 +12,6 @@ import {
   jrKansaiMiniPass,
   kansaiAreaPassSameDayCards,
   kansaiAreaPassSameDayPrep,
-  klookEsim,
-  kyotoStayAreas,
-  osakaStayAreas,
 } from "../../../lib/klook-links";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { articleJsonLd, productOfferJsonLd } from "../../../lib/structured-data";
@@ -22,7 +19,7 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import EsimQuickLine from "../../../components/EsimQuickLine";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import { hreflangLinks } from "../../../components/Hreflang";
-import Stay22Map from "../../../components/Stay22Map";
+import HotelStayBlock from "../../../components/HotelStayBlock";
 
 // CTA links — both in Klook's 5% passes-and-transport band. The pass listing (1107)
 // is a new constant in lib/klook-links.ts, confirmed live through the www.klook.com
@@ -107,6 +104,20 @@ const lowerPrep = kansaiAreaPassSameDayPrep.filter((p) => !kansaiAreaPassSameDay
 // (travel-information/en/tickets-passes/jrwest-rail-pass/kansai/) now returns 404 and the pass is no
 // longer on JR West's JR-WEST RAIL PASS list; its "Sales ended as of September 30, 2026" line was read
 // there on 3 Nov, 13 Nov, 20 Nov and 4 Dec 2026.
+//
+// Re-read on 21 December 2026 (task jtk-20261221-22), by node fetch / pdfjs: WEST QR Kansai Area Pass
+// (1 day ¥2,700 / 2 ¥4,700 / 3 ¥5,500 / 4 ¥6,700, children half; HARUKA non-reserved unlimited and an
+// ordinary-car reserved seat twice; "You cannot use the Shinkansen"), WEST QR HARUKA One-way (Kyoto
+// ¥2,700, Osaka / Shin-Osaka ¥1,900, Kobe ¥2,300, Nara ¥2,200, Tennoji ¥1,600), Kansai WIDE Area Pass
+// (5 days ¥12,000 / ¥6,000), WEST QR Kansai Mini Pass (3 days ¥3,000 / ¥1,500; HARUKA needs a separate
+// limited express ticket; no shinkansen), the Keihanshin fare PDF 別紙4 (大阪・京都 580, 大阪・三ノ宮
+// 420, 京都・奈良 720, 天王寺・奈良 510, ＪＲ難波・奈良 580) and the 25 Feb 2026 Himeji PDF (大阪～姫路
+// 1,460). All the same as the ko / zh-tw R01 of 19 Dec 2026. The English page now follows the same
+// answer-first shape: price → HARUKA maths → HARUKA / shinkansen → Area vs WIDE vs Mini → where to buy.
+const R21_ISO = "2026-12-21";
+const R21_CHECKED = checkedLabel(R21_ISO);
+const MINI_OFFICIAL_URL = "https://www.westjr.co.jp/global/en/ticket/westqr/kansaimini/";
+const WIDE_ROUTE = "/guides/transport/kansai-wide-area-pass";
 const R01_CHECKED = checkedLabel("2026-12-14");
 const R01_ISO = "2026-12-14";
 const WIDE_OFFICIAL_URL = "https://www.westjr.co.jp/global/en/ticket/pass/kansai_wide/";
@@ -164,30 +175,48 @@ const OFFICIAL_URL = "https://www.westjr.co.jp/global/en/ticket/westqr/kansaiare
 const HARUKA_OFFICIAL_URL = "https://www.westjr.co.jp/global/en/ticket/westqr/haruka/";
 const ICOCA_OFFICIAL_URL = "https://www.westjr.co.jp/global/en/howto/icoca/";
 
-// Kansai Area Pass vs ICOCA — first row is the verdict. The WIDE pass row moved to
-// /guides/transport/kansai-wide-area-pass (task jtk-20261207-21); only the verdict line mentions it here.
+// Task jtk-20261221-22: Area vs WIDE vs Mini in one table (the ko / zh-tw R01 shape of 19 Dec). The WIDE
+// detail stays on /guides/transport/kansai-wide-area-pass (W21, jtk-20261207-21). The verdict row is
+// rendered first in the JSX.
 const vsWideRows = [
   {
-    option: "Bottom line",
-    area: "Kyoto, Osaka, Nara, Kobe, Himeji and Kansai Airport by JR → Kansai Area Pass",
-    shinkansen: "Need the shinkansen to Okayama, or Kinosaki Onsen / Amanohashidate / Shirahama → a longer JR West pass (see the comparison table above)",
-    price: "Staying inside one city on the subway → ICOCA",
-    who: "",
+    option: "JR Kansai Area Pass (WEST QR)",
+    price: "¥2,700 (1 day) · ¥4,700 (2) · ¥5,500 (3) · ¥6,700 (4)",
+    days: "1–4 consecutive days",
+    area: "Kansai Airport, Osaka, Kyoto, Nara, Kobe, Himeji, Wakayama",
+    haruka: "✓ Non-reserved unlimited, reserved seat twice",
+    shinkansen: "✗",
+    who: "1–4 days of Kyoto, Nara and Kobe by JR, in or out through Kansai Airport",
   },
   {
-    option: "JR West Kansai Area Pass (WEST QR)",
-    area: "JR West ordinary trains around Kyoto, Osaka, Nara, Kobe, Himeji, Wakayama, Otsu, Tsuruga and Iga-Ueno; HARUKA non-reserved unlimited, reserved twice",
-    shinkansen: "✗ No shinkansen; no limited express except the HARUKA",
-    price: "¥2,700 (1 day) · ¥4,700 (2) · ¥5,500 (3) · ¥6,700 (4), adult",
-    who: "A 1–4 day Kansai trip that starts or ends at Kansai Airport",
+    option: "Kansai WIDE Area Pass",
+    price: "¥12,000",
+    days: "5 consecutive days",
+    area: "The Area Pass region + Okayama, Kinosaki Onsen, Amanohashidate, Shirahama and more",
+    haruka: "✓ Reserved seats",
+    shinkansen: "✓ Sanyo Shinkansen Shin-Osaka ⇔ Okayama only",
+    who: "Five days with a day trip beyond Himeji",
   },
   {
-    option: "ICOCA (JR West IC card)",
-    area: "Pay-as-you-go on railways and buses across Japan's IC card area — JR, subway, private lines and buses",
-    shinkansen: "Not a pass: each fare is deducted from the balance",
-    price: "Visitor-design ICOCA ¥2,000 including a ¥500 deposit (JR ticket office, Kansai-airport Station)",
-    who: "One-city stays, subway and private-railway days, and topping up beside a pass",
+    option: "JR Kansai Mini Pass (WEST QR)",
+    price: "¥3,000",
+    days: "3 consecutive days",
+    area: "JR Rapid and Local trains around Osaka, Kyoto, Kobe and Nara",
+    haruka: "✗ Separate limited express ticket needed (the Kansai Airport Rapid is covered)",
+    shinkansen: "✗",
+    who: "Three days that use the slower Kansai Airport Rapid instead of the HARUKA",
   },
+];
+
+// R21: round trips from Osaka (and the KIX–Kyoto HARUKA round trip) against the 1-day pass, at JR West's
+// own fares. Osaka Station–Nara is not a listed special fare, so the Nara row starts at Tennoji.
+const osakaRoundRows = [
+  { route: "Kansai Airport ↔ Kyoto (HARUKA One-way Ticket ×2)", single: "¥2,700", round: "¥5,400", verdict: "✓ Same-day round trip: the 1-day pass saves ¥2,700; flying out the next day, the 2-day pass (¥4,700) saves ¥700" },
+  { route: "Osaka ↔ Himeji (JR Kobe Line Special Rapid)", single: "¥1,460", round: "¥2,920", verdict: "✓ 1-day pass saves ¥220" },
+  { route: "Osaka ↔ Kyoto (JR Kyoto Line Special Rapid)", single: "¥580", round: "¥1,160", verdict: "✗ Singles ¥1,540 cheaper than the 1-day pass" },
+  { route: "Tennoji ↔ Nara (JR Yamatoji Line)", single: "¥510", round: "¥1,020", verdict: "✗ Singles ¥1,680 cheaper" },
+  { route: "Osaka ↔ Sannomiya, Kobe (JR Kobe Line)", single: "¥420", round: "¥840", verdict: "✗ Singles ¥1,860 cheaper" },
+  { route: "Osaka → Kyoto → Nara → Tennoji (two cities in one day)", single: "¥580 + ¥720 + ¥510", round: "¥1,810", verdict: "✗ Singles ¥890 cheaper — without the airport run, even two cities a day do not reach ¥2,700" },
 ];
 
 const QR_1_DAY = "¥2,700";
@@ -202,14 +231,6 @@ const passPickRows = [
     price: `${QR_1_DAY} · ¥4,700 · ¥5,500 · ${QR_4_DAY}`,
     haruka: "✓ Non-reserved unlimited, reserved twice",
     buy: "Kansai-only trip on JR, arriving or leaving by Kansai Airport",
-  },
-  {
-    pass: "Kansai WIDE Area Pass (JR West)",
-    covers: "A wider JR area with the Sanyo Shinkansen Shin-Osaka ⇔ Okayama and limited expresses",
-    days: "5 consecutive days",
-    price: "¥12,000",
-    haruka: "✓ Reserved seats",
-    buy: "Only if Okayama, Kinosaki Onsen, Amanohashidate or Shirahama is on the plan",
   },
   {
     pass: "KANSAI RAILWAY PASS LITE (replaced the Kansai Thru Pass)",
@@ -249,24 +270,17 @@ const breakEvenRows = [
   { trip: "Kyoto in and Kyoto out, 4 days", singles: "¥2,700 + ¥2,700 = ¥5,400", pass: `${QR_4_DAY} (4-day)`, result: "Pass needs ¥1,300 of other JR rides over 4 days" },
 ];
 
-// R18: JR West ordinary adult fares used in the itinerary table (sources in the header
-// comment). Every sum below is singles at these fares plus HARUKA One-way singles.
-const fareRows = [
-  { route: "Kansai Airport → Kyoto (HARUKA One-way Ticket)", fare: "¥2,700", onPass: "✓ HARUKA, non-reserved or one of 2 reserved seats" },
-  { route: "Kansai Airport → Osaka / Shin-Osaka (HARUKA One-way Ticket)", fare: "¥1,900", onPass: "✓ HARUKA (Shin-Osaka) or Kansai Airport Rapid" },
-  { route: "Osaka ↔ Kyoto (JR Kyoto Line Special Rapid)", fare: "¥580", onPass: "✓ Special Rapid; ✗ shinkansen Shin-Osaka–Kyoto" },
-  { route: "Kyoto ↔ Nara (JR Nara Line)", fare: "¥720", onPass: "✓" },
-  { route: "Tennoji ↔ Nara (JR Yamatoji Line)", fare: "¥510", onPass: "✓" },
-  { route: "Osaka ↔ Sannomiya, Kobe (JR Kobe Line)", fare: "¥420", onPass: "✓" },
-  { route: "Osaka ↔ Himeji (JR Kobe Line Special Rapid)", fare: "¥1,460", onPass: "✓ Special Rapid; ✗ shinkansen Shin-Osaka–Himeji" },
-];
+// R18's single-fare table (fareRows) was folded into osakaRoundRows on 21 Dec 2026 (R21): every sum below
+// is singles at JR West's special fares (Osaka–Kyoto ¥580, Kyoto–Nara ¥720, Tennoji–Nara ¥510,
+// Osaka–Sannomiya ¥420, Osaka–Himeji ¥1,460) plus HARUKA One-way singles (Kyoto ¥2,700, Osaka ¥1,900).
 
-// R18: itineraries priced as singles vs the pass. First row is the verdict.
+// R18 / R21: model itineraries priced as singles vs the pass. The verdict row is rendered first.
+// R21 adds the 1-day and 2-day models (KIX → Kyoto → Nara); the Osaka-only returns sit in osakaRoundRows.
 const itineraryRows = [
-  { plan: "Day 1: Kansai Airport → Kyoto, then Kyoto ↔ Nara", singles: "¥2,700 + ¥720 + ¥720 = ¥4,140", pass: "¥2,700 (1-day)", result: "✓ Pass saves ¥1,440" },
-  { plan: "Osaka ↔ Himeji day trip", singles: "¥1,460 × 2 = ¥2,920", pass: "¥2,700 (1-day)", result: "✓ Pass saves ¥220" },
-  { plan: "Osaka ↔ Kyoto day trip only", singles: "¥580 × 2 = ¥1,160", pass: "¥2,700 (1-day)", result: "✗ Singles ¥1,540 cheaper" },
-  { plan: "Tennoji ↔ Nara day trip only", singles: "¥510 × 2 = ¥1,020", pass: "¥2,700 (1-day)", result: "✗ Singles ¥1,680 cheaper" },
+  { plan: "1 day: Kansai Airport → Kyoto (HARUKA), then Kyoto ↔ Nara", singles: "¥2,700 + ¥720 + ¥720 = ¥4,140", pass: "¥2,700 (1-day)", result: "✓ Pass saves ¥1,440" },
+  { plan: "1 day: Kansai Airport ↔ Kyoto, same-day round trip", singles: "¥2,700 × 2 = ¥5,400", pass: "¥2,700 (1-day)", result: "✓ Pass saves ¥2,700" },
+  { plan: "2 days: KIX → Kyoto, Kyoto ↔ Nara; day 2 Kyoto → KIX", singles: "¥2,700 + ¥1,440 + ¥2,700 = ¥6,840", pass: "¥4,700 (2-day)", result: "✓ Pass saves ¥2,140" },
+  { plan: "2 days: KIX → Kyoto; day 2 Kyoto → KIX, nothing else", singles: "¥2,700 × 2 = ¥5,400", pass: "¥4,700 (2-day)", result: "✓ Pass saves ¥700" },
   { plan: "3 days: KIX → Kyoto; Kyoto ↔ Nara; Kyoto → Osaka → KIX", singles: "¥2,700 + ¥1,440 + ¥580 + ¥1,900 = ¥6,620", pass: "¥5,500 (3-day)", result: "✓ Pass saves ¥1,120" },
   { plan: "4 days: the 3-day plan + Osaka ↔ Himeji on day 3", singles: "¥6,620 + ¥2,920 = ¥9,540", pass: `${QR_4_DAY} (4-day)`, result: "✓ Pass saves ¥2,840" },
   { plan: "2 days, Osaka only: KIX → Osaka, Osaka → KIX", singles: "¥1,900 × 2 = ¥3,800", pass: "¥4,700 (2-day)", result: "✗ Singles ¥900 cheaper" },
@@ -456,26 +470,28 @@ const steps = [
 // Five questions, matching the question headings in the body (FAQPage). R01 (14 Dec 2026):
 // "discontinued?", "which pass in 2026?" and "HARUKA and Nara?" replace the Thru Pass and One Pass
 // questions, which are now answered inside the "which pass" answer.
+// R21 (21 Dec 2026): reset to the five question H2s at the top of the body, as on the ko / zh-tw pages.
+// "Discontinued?" is answered inside the price answer; "which pass in 2026" inside the WIDE / Mini answer.
 const faqItems = [
   {
-    q: "Is the JR Kansai Area Pass discontinued?",
-    a: `Only the paper version. JR West stopped selling the paper Kansai Area Pass on 30 September 2026; the same 1-to-4-day pass is sold now as the WEST QR Kansai Area Pass, a QR code on your phone, at ${QR_1_DAY} (1 day), ¥4,700 (2), ¥5,500 (3) and ${QR_4_DAY} (4) for an adult, bought as a voucher from an overseas travel agency. Paper passes bought before 30 September stay valid. Checked on westjr.co.jp on ${R01_CHECKED}.`,
+    q: "How much is the JR Kansai Area Pass in 2026?",
+    a: `${QR_1_DAY} for 1 day, ¥4,700 for 2 days, ¥5,500 for 3 days and ${QR_4_DAY} for 4 consecutive days for an adult; a child aged 6 to 11 pays half (¥1,350 / ¥2,350 / ¥2,750 / ¥3,350). These are the prices of JR West's WEST QR Kansai Area Pass, the QR-code version sold now; the paper pass (¥2,800–¥7,000) stopped selling on 30 September 2026, and paper passes bought before then stay valid. Read off westjr.co.jp on ${R21_CHECKED}.`,
   },
   {
-    q: "How much is the JR Kansai Area Pass?",
-    a: `${QR_1_DAY} for 1 day, ¥4,700 for 2 days, ¥5,500 for 3 days and ${QR_4_DAY} for 4 consecutive days for an adult; a child aged 6 to 11 pays half (¥1,350 / ¥2,350 / ¥2,750 / ¥3,350). These are the prices of JR West's WEST QR Kansai Area Pass, the version sold now. The old paper Kansai Area Pass (¥2,800 / ¥4,800 / ¥5,800 / ¥7,000) stopped selling on 30 September 2026. Read off westjr.co.jp on ${R01_CHECKED}.`,
+    q: "Is the Kansai Area Pass worth it?",
+    a: `Yes when the HARUKA from Kansai Airport is in it. The HARUKA One-way Ticket from Kansai Airport to Kyoto is ¥2,700, the same as the 1-day pass, so a same-day KIX–Kyoto round trip (¥5,400) saves ¥2,700 and flying out the next day the 2-day pass (¥4,700) saves ¥700. KIX → Kyoto plus a Kyoto–Nara return is ¥4,140 in singles against ¥2,700. Without the airport run it rarely pays: an Osaka–Kyoto return is ¥1,160, Osaka–Kobe ¥840, Tennoji–Nara ¥1,020; only Osaka–Himeji (¥2,920) beats the 1-day price. Fares from westjr.co.jp, checked ${R21_CHECKED}.`,
   },
   {
-    q: "Which Kansai pass should I buy in 2026?",
-    a: `For Kansai Airport plus JR between Kyoto, Osaka and Nara, the JR Kansai Area Pass (${QR_1_DAY}–${QR_4_DAY}, 1–4 days, HARUKA included). For Okayama, Kinosaki Onsen or Amanohashidate, the 5-day Kansai WIDE Area Pass (¥12,000). For the private railways and Osaka Metro, the KANSAI RAILWAY PASS LITE (¥5,200 for 2 days, ¥6,500 for 3, online only, no JR), which replaced the Kansai Thru Pass after fiscal 2023. The KANSAI ONE PASS is a rechargeable IC card, not a pass, and its sales end by March 2027. Checked ${R01_CHECKED}.`,
+    q: "Can you ride the HARUKA or the shinkansen with the Kansai Area Pass?",
+    a: `The HARUKA yes, the shinkansen no. The pass gives unlimited non-reserved rides on the HARUKA between Kansai Airport, Tennoji, Shin-Osaka and Kyoto plus an ordinary-car reserved seat twice, booked on the WEST-QR site from 30 days before boarding. JR West states it cannot be used on the shinkansen — including Shin-Osaka–Kyoto — or on any limited express other than the HARUKA. Checked ${R21_CHECKED}.`,
   },
   {
-    q: "Does the Kansai Area Pass cover the HARUKA and Nara?",
-    a: `Yes. It gives unlimited non-reserved rides on the HARUKA between Kansai Airport, Tennoji, Shin-Osaka and Kyoto plus two ordinary-car reserved seats, booked on the WEST-QR site from 30 days before boarding. Nara is covered by JR: the JR Nara Line from Kyoto and the Yamatoji Line from Tennoji to JR Nara Station. The Kintetsu to Kintetsu-Nara, the shinkansen and the subway are not covered. Checked ${R01_CHECKED}.`,
+    q: "What is the difference between the Kansai Area Pass, Kansai WIDE and Kansai Mini?",
+    a: `The Kansai Area Pass is ${QR_1_DAY}–${QR_4_DAY} for 1–4 days with the HARUKA and no shinkansen. The Kansai WIDE Area Pass is ¥12,000 for 5 days and adds the Sanyo Shinkansen Shin-Osaka–Okayama and the limited expresses to Kinosaki Onsen, Amanohashidate and Shirahama. The Kansai Mini Pass is ¥3,000 for 3 days on Rapid and Local trains only — the HARUKA needs a separate limited express ticket. For the private railways, the KANSAI RAILWAY PASS LITE (no JR) replaced the Kansai Thru Pass. Checked ${R21_CHECKED}.`,
   },
   {
-    q: "Is the Kansai Area Pass worth it for Kyoto and Osaka?",
-    a: `Yes if you land at Kansai Airport and move between cities by JR; no for a single Osaka–Kyoto return. At JR West's fares, a Kansai Airport–Kyoto HARUKA single (¥2,700) plus a Kyoto–Nara return (¥1,440) is ¥4,140 against ¥2,700 for the 1-day pass, and a 3-day KIX → Kyoto → Nara → Osaka → KIX plan is ¥6,620 in singles against ¥5,500. An Osaka–Kyoto return is only ¥1,160 (¥580 each way), so on its own it does not justify a ¥2,700 day. The pass never helps on the Osaka Metro, the Kyoto subway, city buses or the Kintetsu, Hankyu, Keihan and Nankai lines. Fares from westjr.co.jp, checked ${CHECKED}.`,
+    q: "Where do you buy and exchange the Kansai Area Pass?",
+    a: `Buy it as a WEST QR voucher from an overseas travel agency before you fly; there is nothing to exchange in Japan. JR West states it is not sold at travel agencies in Japan or via JR-WEST ONLINE TRAIN RESERVATION. Register the voucher on the WEST-QR website, book the two HARUKA reserved seats there, then press "Use ticket" after 04:00 on day 1 and scan the QR code at the JR gate. A phone with internet is required. Checked ${R21_CHECKED}.`,
   },
 ];
 
@@ -612,14 +628,20 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
         {/* The answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Only the <strong>paper JR Kansai Area Pass ended (sales stopped on 30 September 2026)</strong>; the
-            pass to buy now is JR West&apos;s <strong>WEST QR Kansai Area Pass</strong> — a QR code on your phone —
-            at <strong>{QR_1_DAY} for 1 day, ¥4,700 for 2, ¥5,500 for 3 and {QR_4_DAY} for 4 days</strong> for an
-            adult, children 6–11 half (westjr.co.jp, checked {R01_CHECKED}). It covers the <strong>HARUKA from
-            Kansai Airport</strong> (unlimited non-reserved, 2 reserved seats) and JR trains to Kyoto, Osaka, Nara
-            and Kobe, but <strong>not the shinkansen</strong>, the subway or the Kintetsu, Hankyu, Keihan and Nankai
-            lines. The private-railway Kansai Thru Pass ended with fiscal 2023 sales; its successor, the KANSAI
-            RAILWAY PASS LITE (¥5,200 for 2 days, ¥6,500 for 3), has no JR and no HARUKA.
+            The <strong>JR Kansai Area Pass</strong> (JR West&apos;s WEST QR Kansai Area Pass) costs{" "}
+            <strong>{QR_1_DAY} for 1 day, ¥4,700 for 2, ¥5,500 for 3 and {QR_4_DAY} for 4 days</strong> in 2026
+            for an adult, children 6–11 half (westjr.co.jp, checked {R21_CHECKED}), and includes{" "}
+            <strong>unlimited non-reserved seats on the HARUKA</strong> from Kansai Airport plus a reserved seat
+            twice — but not the shinkansen. The HARUKA One-way Ticket from Kansai Airport to Kyoto is also ¥2,700,
+            so a <strong>same-day KIX–Kyoto round trip (¥5,400) costs ¥2,700 less on the 1-day pass</strong>, and
+            if you fly out the next day the 2-day pass (¥4,700) still beats two singles by ¥700. Without the
+            airport run it rarely pays: an Osaka–Kyoto return is only ¥1,160 at JR West&apos;s fare.
+          </p>
+          <p className={styles.bodyText}>
+            Only the paper version ended (sales stopped on 30 September 2026); the pass on sale is the QR code on
+            your phone. It does not cover the subway or the Kintetsu, Hankyu, Keihan and Nankai lines — the
+            private-railway Kansai Thru Pass ended with fiscal 2023 sales, and its successor, the KANSAI RAILWAY
+            PASS LITE (¥5,200 for 2 days, ¥6,500 for 3), has no JR and no HARUKA.
           </p>
         </section>
 
@@ -651,7 +673,7 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             <p className={styles.verdictText}>
               The <strong>JR West Kansai Area Pass</strong> costs <strong>{QR_1_DAY} for 1 day</strong>, ¥4,700 for
               2, ¥5,500 for 3 and <strong>{QR_4_DAY} for 4 days</strong> (adult; children 6–11 half — JR
-              West&apos;s WEST QR Kansai Area Pass, read off westjr.co.jp on {CHECKED}). It gives unlimited
+              West&apos;s WEST QR Kansai Area Pass, read off westjr.co.jp on {R21_CHECKED}). It gives unlimited
               non-reserved rides on the <strong>HARUKA between Kansai Airport and Tennoji, Shin-Osaka and
               Kyoto</strong> (plus two reserved seats) and on JR West Special Rapid, Rapid and Local trains
               around Osaka, Kyoto, Kobe, Nara and Himeji. It does <strong>not</strong> cover the shinkansen,
@@ -677,132 +699,15 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
         {/* P01 (5 Dec 2026): Simbye-first eSIM line directly under the main CTA, before the first H2. */}
         <EsimQuickLine />
 
-        {/* R01 (14 Dec 2026): the "is it discontinued?" question searchers arrive with. */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Still sold?</span>
-          <h2 className={styles.sectionTitle}>Is the JR Kansai Area Pass discontinued?</h2>
-          <p className={styles.bodyText}>
-            No — only the paper version is. JR West stopped selling the paper Kansai Area Pass on 30 September
-            2026, and the same 1-to-4-day pass is sold now as the WEST QR Kansai Area Pass at {QR_1_DAY} to{" "}
-            {QR_4_DAY}, ¥100 to ¥300 less than the paper pass was.
-          </p>
-          <p className={styles.bodyText}>
-            The difference is how you hold it: a QR code on your phone that you scan at the JR gate, bought as a
-            voucher from an overseas travel agency, with nothing to exchange at a station. On {R01_CHECKED} the
-            paper pass no longer appeared on{" "}
-            <a href={PASS_LIST_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
-              JR West&apos;s JR-WEST RAIL PASS list
-            </a>
-            , while the{" "}
-            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
-              WEST QR Kansai Area Pass page
-            </a>{" "}
-            listed the prices above. A paper pass bought before 30 September stays valid for its period.
-          </p>
-        </section>
-
-        {/* R01 (14 Dec 2026): the four "Kansai pass" products in one table, CTA directly under it. */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Which pass</span>
-          <h2 className={styles.sectionTitle}>Which Kansai pass should I buy in 2026?</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            For Kansai Airport plus JR between Kyoto, Osaka and Nara, the JR Kansai Area Pass ({QR_1_DAY} for 1
-            day to {QR_4_DAY} for 4). The other three products answer different trips: a longer JR loop, the
-            private railways, or pay-as-you-go.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Pass", "What it covers", "Days", "Price (adult)", "HARUKA?", "Buy it if"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className={styles.tdProvider}>Bottom line</td>
-                    <td colSpan={5} className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>
-                      Kansai Airport + JR in Kyoto, Osaka and Nara only → Kansai Area Pass. Okayama or Kinosaki →
-                      WIDE. Private railways → KANSAI RAILWAY PASS LITE. The KANSAI ONE PASS is not a pass
-                    </td>
-                  </tr>
-                  {passPickRows.map((row) => (
-                    <tr key={row.pass}>
-                      <td className={styles.tdProvider}>{row.pass}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.covers}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.days}</td>
-                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.price}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.haruka}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.buy}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {R01_ISO} — official sources:{" "}
-            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
-              JR West, WEST QR Kansai Area Pass
-            </a>
-            ,{" "}
-            <a href={WIDE_OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
-              JR West, Kansai WIDE Area Pass
-            </a>
-            ,{" "}
-            <a href={KRP_LITE_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
-              Surutto KANSAI, KANSAI RAILWAY PASS LITE
-            </a>{" "}
-            and the{" "}
-            <a href={KOP_NOTICE_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
-              KANSAI ONE PASS sales-end notice (23 Dec 2024)
-            </a>
-            . Children 6–11 pay half on the JR passes.
-          </p>
-          <p className={styles.bodyText} style={{ fontSize: "0.88rem" }}>
-            The five-day pass with the shinkansen to Okayama has its own price, station map and break-even in the{" "}
-            <Link href="/guides/transport/kansai-wide-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai WIDE Area Pass</Link>{" "}
-            guide.
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={KANSAI_PASS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              WEST QR Kansai Area Pass on Klook →
-            </KlookLink>
-            <KlookLink href={HARUKA_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              HARUKA One-way Ticket →
-            </KlookLink>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem" }}>
-            Then a bed on the HARUKA line and data for the QR code: hotels by Osaka Station (JR Special Rapids to
-            Kyoto, Kobe and Himeji) or Kyoto Station (the HARUKA terminus and the JR Nara Line), and an eSIM so
-            &quot;Use ticket&quot; works on arrival.
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
-            <KlookLink href={osakaStayAreas[0].url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Osaka Station hotels →
-            </KlookLink>
-            <KlookLink href={kyotoStayAreas[0].url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Kyoto Station hotels →
-            </KlookLink>
-            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Klook Japan eSIM →
-            </KlookLink>
-          </div>
-        </section>
-
-        {/* R18: the 6.5% tour and hotel and the 20% eSIM, directly under the main pass CTA. */}
-        <KlookSameDayCards heading="Book on the Same Day as the Kansai Area Pass" cards={kansaiAreaPassSameDayCards} />
-
         {/* Price table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Pricing</span>
-          <h2 className={styles.sectionTitle}>How much is the JR Kansai Area Pass?</h2>
+          <h2 className={styles.sectionTitle}>How Much Is the JR Kansai Area Pass in 2026?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             {QR_1_DAY} for 1 day, ¥4,700 for 2, ¥5,500 for 3 and {QR_4_DAY} for 4 consecutive days for an adult,
-            and exactly half for a child aged 6 to 11. JR West publishes one price list for the WEST QR pass and
-            no separate price by sales channel.
+            and exactly half for a child aged 6 to 11 — ¥100 to ¥300 less than the paper pass that stopped selling
+            on 30 September 2026. JR West publishes one price list for the WEST QR pass and no separate price by
+            sales channel.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -836,7 +741,7 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {R01_ISO} — official source:{" "}
+            Last checked: {R21_ISO} — official source:{" "}
             <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
               JR West, WEST QR Kansai Area Pass
             </a>
@@ -844,9 +749,13 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             removed) is there only so you can recognise a stale quote. Per-day figures are the adult price divided by the days. The pass is
             valid from 04:00 on the start day to 24:00 on the last day, Japan time, over consecutive days.
           </p>
+          {/* R21: pass button with the HARUKA single beside it, directly under the price table. */}
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem", marginBottom: "1.5rem" }}>
             <KlookLink href={KANSAI_PASS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Kansai Area Pass on Klook →
+              JR Kansai Area Pass on Klook →
+            </KlookLink>
+            <KlookLink href={HARUKA_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              HARUKA One-way Ticket →
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ fontSize: "0.88rem" }}>
@@ -854,22 +763,20 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             of the voucher against your flight dates, and the agency&apos;s refund terms — JR West refunds
             nothing once &quot;Use ticket&quot; has been pressed.
           </p>
-          <KlookTripPrep
-            label="Book on the same trip"
-            heading="What to Book Alongside the Kansai Area Pass"
-            intro="The pass moves you between cities; the rest of the trip is a bed near the JR lines it covers, a guided day to Nara or Himeji, and data for the QR code. No prices are quoted — open each listing for the current figure."
-            items={lowerPrep}
-          />
         </section>
 
-        {/* R18: itinerary-by-itinerary break-even at JR West's ordinary fares. */}
+        {/* R18: the 6.5% tour and hotel and the 20% eSIM, directly under the main pass CTA. */}
+        <KlookSameDayCards heading="Book on the Same Day as the Kansai Area Pass" cards={kansaiAreaPassSameDayCards} />
+
+        {/* R18 / R21: itinerary-by-itinerary break-even at JR West's ordinary fares, led by the KIX–Kyoto HARUKA maths. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Pass vs singles</span>
-          <h2 className={styles.sectionTitle}>Does the Kansai Area Pass pay off on your itinerary?</h2>
+          <h2 className={styles.sectionTitle}>Is the Kansai Area Pass Worth It? (KIX–Kyoto HARUKA math)</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Yes on any day that starts with the HARUKA to Kyoto or goes as far as Himeji; no on a day that is only
-            an Osaka–Kyoto or Osaka–Nara return. At JR West&apos;s own fares, a 3-day Kansai Airport → Kyoto → Nara →
-            Osaka → Kansai Airport trip is ¥6,620 in singles against ¥5,500 for the 3-day pass.
+            Yes whenever the HARUKA from Kansai Airport is in the pass days. The HARUKA One-way Ticket to Kyoto is
+            ¥2,700 — the 1-day pass price — so a same-day Kansai Airport–Kyoto round trip is ¥5,400 in singles
+            against ¥2,700, and Kansai Airport → Kyoto plus a Kyoto–Nara return is ¥4,140 against ¥2,700. Over two
+            days (in to Kyoto, Nara, out from Kyoto) singles come to ¥6,840 against ¥4,700 for the 2-day pass.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -885,8 +792,8 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
                   <tr>
                     <td className={styles.tdProvider}>Bottom line</td>
                     <td colSpan={3} className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>
-                      Buy it for a Kyoto arrival, a Himeji day or 3–4 days of moving between cities; skip it for
-                      a single Osaka–Kyoto or Osaka–Nara return
+                      Buy it for any day with the HARUKA to or from Kyoto, a Himeji day or 3–4 days of moving
+                      between cities; skip it for a single Osaka–Kyoto or Osaka–Nara return
                     </td>
                   </tr>
                   {itineraryRows.map((row) => (
@@ -902,18 +809,19 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
-            What do the single JR tickets cost?
+            Is it worth it for a day trip from Osaka?
           </h3>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            ¥580 Osaka–Kyoto, ¥720 Kyoto–Nara and ¥1,460 Osaka–Himeji for an adult on JR West&apos;s ordinary
-            trains, and ¥2,700 for the HARUKA single from Kansai Airport to Kyoto.
+            Only to Himeji. At JR West&apos;s fares an Osaka–Kyoto return is ¥1,160, Osaka–Kobe (Sannomiya) ¥840 and
+            Tennoji–Nara ¥1,020, all well under the ¥2,700 1-day pass; Osaka–Himeji (¥2,920) is the one return that
+            beats it, by ¥220.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Route", "Adult one-way", "On the Kansai Area Pass?"].map((h) => (
+                    {["Round trip (JR, adult)", "One way", "Round trip", "vs the 1-day pass (¥2,700)"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -921,15 +829,17 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
                 <tbody>
                   <tr>
                     <td className={styles.tdProvider}>Bottom line</td>
-                    <td colSpan={2} className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>
-                      Every route here is on the pass by JR ordinary train or the HARUKA — never by shinkansen
+                    <td colSpan={3} className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>
+                      From Osaka the pass pays only for Himeji or a day that includes the HARUKA to Kansai Airport;
+                      Kyoto, Nara and Kobe returns are cheaper as single tickets
                     </td>
                   </tr>
-                  {fareRows.map((row) => (
+                  {osakaRoundRows.map((row) => (
                     <tr key={row.route}>
                       <td className={styles.tdProvider}>{row.route}</td>
-                      <td className={styles.tdPrice}>{row.fare}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.onPass}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.single}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.round}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.verdict}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -937,7 +847,7 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {CHECKED_ISO} — official sources:{" "}
+            Last checked: {R21_ISO} — official sources:{" "}
             <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
               JR West, WEST QR Kansai Area Pass
             </a>
@@ -956,14 +866,302 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             . Osaka Station–Nara is not a listed special fare, so the Nara rows start at Tennoji. Fares are
             ordinary adult paper-ticket fares, children half.
           </p>
+        </section>
+
+        {/* R21: hotels directly under the break-even tables — Stay22 first, Klook hotels (6.5%), Trip.com,
+            and the Stay22 map of Kyoto Station (the HARUKA terminus). */}
+        <HotelStayBlock
+          city="kyoto"
+          areas={["kyotoStation", "umeda"]}
+          heading="Where should you stay with the Kansai Area Pass?"
+          intro="By a HARUKA station: Kyoto Station is the HARUKA terminus and the start of the JR Nara Line; Osaka Station (Umeda) has the JR Special Rapids to Kyoto, Kobe and Himeji and is one stop from the HARUKA at Shin-Osaka."
+          mapArea="kyotoStation"
+        />
+
+        {/* Lines table */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Included vs not</span>
+          <h2 className={styles.sectionTitle}>Can You Ride HARUKA or the Shinkansen With It?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            The HARUKA yes, the shinkansen no: JR West states the pass &quot;cannot be used on the
+            Shinkansen&quot;, not even Shin-Osaka–Kyoto. On the HARUKA you get unlimited non-reserved seats and an
+            ordinary-car reserved seat twice. JR Nara
+            Station is covered too, by the JR Nara Line from Kyoto (¥720 single) or the Yamatoji Line from Tennoji (¥510). It does
+            not cover the Kintetsu into Kintetsu-Nara, the shinkansen or the subway — beyond the HARUKA it is JR
+            Station, by the JR Nara Line from Kyoto (¥720 single) or the Yamatoji Line from Tennoji (¥510). It does
+            not cover the Kintetsu into Kintetsu-Nara, the shinkansen or the subway — beyond the HARUKA it is JR
+            West ordinary trains only (Special Rapid, Rapid and Local), with no other limited express, bus or
+            private railway. The exclusions decide this purchase more often than the inclusions do.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Service", "On the pass?", "What that means"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {lineRows.map((row, i) =>
+                    i === 0 ? (
+                      <tr key={row.service}>
+                        <td className={styles.tdProvider}>{row.service}</td>
+                        <td colSpan={2} className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.note}</td>
+                      </tr>
+                    ) : (
+                      <tr key={row.service}>
+                        <td className={styles.tdProvider}>{row.service}</td>
+                        <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.allowed}</td>
+                        <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
+                      </tr>
+                    ),
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R21_ISO} — official source:{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
+              JR West, WEST QR Kansai Area Pass
+            </a>{" "}
+            (train accommodations table). For the city layer the pass leaves out, see{" "}
+            <Link href="/guides/transport/osaka-transportation" style={{ color: "var(--text)", fontWeight: 600 }}>
+              getting around Osaka
+            </Link>{" "}
+            and{" "}
+            <Link href="/guides/transport/kyoto-transportation" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Kyoto transportation
+            </Link>
+            , both of which cover the subway, bus and{" "}
+            <Link href="/guides/transport/ic-cards-japan" style={{ color: "var(--text)", fontWeight: 600 }}>
+              IC card
+            </Link>{" "}
+            options you will still need on top. For fares outside the Kansai — the Tokyo subway, the shinkansen and
+            the airport trains — see our{" "}
+            <Link href="/guides/transport" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Japan transportation guide
+            </Link>
+            .
+          </p>
+        </section>
+
+        {/* R21: Area vs WIDE vs Mini in one table (the ko / zh-tw R01 shape); WIDE detail lives on the WIDE page (W21). */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Area vs WIDE vs Mini</span>
+          <h2 className={styles.sectionTitle}>Kansai Area Pass vs Kansai WIDE vs Kansai Mini: Which Should You Buy?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            The Kansai Area Pass for 1–4 days of Kyoto, Osaka, Nara, Kobe and Himeji with the HARUKA ({QR_1_DAY}–
+            {QR_4_DAY}). The 5-day pass at ¥12,000 only when a day goes on to Okayama by shinkansen or to Kinosaki
+            Onsen, Amanohashidate or Shirahama — its area map and break-even are in the{" "}
+            <Link href={WIDE_ROUTE} style={{ color: "var(--red)", fontWeight: 600 }}>
+              Kansai WIDE Area Pass
+            </Link>{" "}
+            guide. The Kansai Mini Pass (¥3,000 for 3 days) is cheaper but leaves out the HARUKA.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Pass", "Price (adult)", "Days", "Area", "HARUKA", "Shinkansen", "Buy it for"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>Bottom line</td>
+                    <td colSpan={6} className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>
+                      Kyoto, Osaka, Nara, Kobe, Himeji and Kansai Airport only → Kansai Area Pass. Okayama, Kinosaki
+                      Onsen or Amanohashidate → WIDE. Three days without the HARUKA → Mini
+                    </td>
+                  </tr>
+                  {vsWideRows.map((row) => (
+                    <tr key={row.option}>
+                      <td className={styles.tdProvider}>{row.option}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.days}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.area}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.haruka}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.shinkansen}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.who}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R21_ISO} — official sources:{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
+              JR West, WEST QR Kansai Area Pass
+            </a>
+            ,{" "}
+            <a href={WIDE_OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
+              JR West, Kansai WIDE Area Pass
+            </a>{" "}
+            and{" "}
+            <a href={MINI_OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
+              JR West, WEST QR Kansai Mini Pass
+            </a>
+            . Children 6–11 pay half on all three. The Area and Mini passes are QR codes with no exchange step;
+            the WIDE pass is an exchange order or a JR-WEST ONLINE TRAIN RESERVATION pass collected at a station.
+            None of the three is a city pass: for pay-as-you-go on the subway and buses, the visitor-design ICOCA
+            (¥2,000 including a ¥500 deposit, JR ticket office at Kansai-airport Station, per{" "}
+            <a href={ICOCA_OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
+              JR West&apos;s ICOCA guide
+            </a>
+            ).
+          </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={KANSAI_PASS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Kansai Area Pass on Klook →
+              JR Kansai Area Pass on Klook →
+            </KlookLink>
+            <KlookLink href={jrKansaiMiniPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Kansai Mini Pass on Klook →
+            </KlookLink>
+          </div>
+          <p className={styles.bodyText} style={{ fontSize: "0.88rem" }}>
+            Whichever you pick, a day trip is where the pass is paid back: the{" "}
+            <Link href="/guides/attractions/himeji-castle-day-trip" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Himeji Castle day trip
+            </Link>{" "}
+            sits at the far edge of the Area Pass, and the{" "}
+            <Link href="/guides/attractions/amanohashidate-ine-day-trip" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Amanohashidate day trip
+            </Link>{" "}
+            is one that lies outside it.
+          </p>
+        </section>
+
+        {/* Where to buy — WEST QR has no exchange step */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Buying it</span>
+          <h2 className={styles.sectionTitle}>Where Do You Buy and Exchange It? (WEST QR)</h2>
+          <p className={styles.bodyText}>
+            Buy the JR Kansai Area Pass as a WEST-QR voucher from an overseas travel agency before you fly; there
+            is nothing to exchange in Japan. JR West states the pass cannot be bought at travel agencies in Japan or via
+            JR-WEST ONLINE TRAIN RESERVATION, and lists no station sale.
+          </p>
+          <ol className={styles.bodyText} style={{ paddingLeft: "1.25rem" }}>
+            <li>Buy the voucher from an overseas travel agency (Klook is one).</li>
+            <li>Register the voucher details on the WEST-QR usage website printed on it.</li>
+            <li>Book your two HARUKA reserved seats there, from 30 days before boarding.</li>
+            <li>On your first day, press &quot;Use ticket&quot; after 04:00 and scan the QR code at the gate.</li>
+          </ol>
+          <p className={styles.bodyText}>
+            Changes and refunds before &quot;Use ticket&quot; go through the agency you bought from, which may
+            charge its own fee; after &quot;Use ticket&quot; JR West gives no refund, including for delays or
+            suspensions. A smartphone with internet is required (a companion&apos;s phone can display it).
+            Eligibility is a passport issued by a foreign government and Temporary Visitor entry status —
+            Japanese nationals cannot use it. The old paper pass, sold until 30 September 2026, was the one
+            with an exchange order to swap at a JR West station. Checked {R21_CHECKED} on{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
+              westjr.co.jp
+            </a>
+            .
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={KANSAI_PASS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Buy the Kansai Area Pass voucher →
             </KlookLink>
           </div>
         </section>
 
         <EsimCtaTop />
+
+        {/* R01 (14 Dec 2026): the "is it discontinued?" question searchers arrive with. */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Still sold?</span>
+          <h2 className={styles.sectionTitle}>Is the JR Kansai Area Pass discontinued?</h2>
+          <p className={styles.bodyText}>
+            No — only the paper version is. JR West stopped selling the paper Kansai Area Pass on 30 September
+            2026, and the same 1-to-4-day pass is sold now as the WEST QR Kansai Area Pass at {QR_1_DAY} to{" "}
+            {QR_4_DAY}, ¥100 to ¥300 less than the paper pass was.
+          </p>
+          <p className={styles.bodyText}>
+            The difference is how you hold it: a QR code on your phone that you scan at the JR gate, bought as a
+            voucher from an overseas travel agency, with nothing to exchange at a station. On {R01_CHECKED} the
+            paper pass no longer appeared on{" "}
+            <a href={PASS_LIST_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
+              JR West&apos;s JR-WEST RAIL PASS list
+            </a>
+            , while the{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
+              WEST QR Kansai Area Pass page
+            </a>{" "}
+            listed the prices above. A paper pass bought before 30 September stays valid for its period.
+          </p>
+        </section>
+
+        {/* R01 (14 Dec 2026), R21: the "Kansai pass" products searchers mix up; WIDE moved to the Area vs WIDE vs Mini table. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Which pass</span>
+          <h2 className={styles.sectionTitle}>Is the Kansai Area Pass the same as the Kansai Thru Pass or KANSAI ONE PASS?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            No. The JR Kansai Area Pass ({QR_1_DAY} for 1 day to {QR_4_DAY} for 4) is the JR and HARUKA pass; the
+            KANSAI RAILWAY PASS LITE, which replaced the Kansai Thru Pass, covers only the private railways and the
+            Osaka Metro, and the KANSAI ONE PASS is a pay-as-you-go IC card, not a pass.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Pass", "What it covers", "Days", "Price (adult)", "HARUKA?", "Buy it if"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>Bottom line</td>
+                    <td colSpan={5} className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>
+                      Kansai Airport + JR in Kyoto, Osaka and Nara → Kansai Area Pass. Private railways and the
+                      Osaka Metro → KANSAI RAILWAY PASS LITE. The KANSAI ONE PASS is not a pass
+                    </td>
+                  </tr>
+                  {passPickRows.map((row) => (
+                    <tr key={row.pass}>
+                      <td className={styles.tdProvider}>{row.pass}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.covers}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.days}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.haruka}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.buy}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R21_ISO} — official sources:{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
+              JR West, WEST QR Kansai Area Pass
+            </a>
+            ,{" "}
+            <a href={KRP_LITE_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
+              Surutto KANSAI, KANSAI RAILWAY PASS LITE
+            </a>{" "}
+            and the{" "}
+            <a href={KOP_NOTICE_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
+              KANSAI ONE PASS sales-end notice (23 Dec 2024)
+            </a>
+            . Children 6–11 pay half on the JR passes.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={KANSAI_PASS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              WEST QR Kansai Area Pass on Klook →
+            </KlookLink>
+            <KlookLink href={HARUKA_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              HARUKA One-way Ticket →
+            </KlookLink>
+          </div>
+        </section>
 
         {/* Intro */}
         <section className={styles.bodySection}>
@@ -1038,142 +1236,6 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
           </p>
         </section>
 
-        {/* Kansai Area Pass vs ICOCA (R07); WIDE details live on the WIDE page since jtk-20261207-21 */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Pass vs ICOCA</span>
-          <h2 className={styles.sectionTitle}>Kansai Area Pass or ICOCA, and when do you need a longer pass?</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            The Kansai Area Pass, for a trip that stays between Kyoto, Osaka, Nara, Kobe and Himeji; ICOCA is not
-            a pass at all and pays each fare, which suits a stay inside one city. Once a day goes on to Okayama by
-            shinkansen or to Kinosaki Onsen, Amanohashidate or Shirahama by limited express, the Area Pass no longer
-            covers it — that is the five-day pass in the comparison table near the top of this page.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["", "Area covered", "Shinkansen", "Price (adult)", "Best for"].map((h) => (
-                      <th key={h || "option"}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {vsWideRows.map((row, i) =>
-                    i === 0 ? (
-                      <tr key={row.option}>
-                        <td className={styles.tdProvider}>{row.option}</td>
-                        <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.area}</td>
-                        <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.shinkansen}</td>
-                        <td className={styles.tdPrice} colSpan={2} style={{ fontSize: "0.88rem" }}>{row.price}</td>
-                      </tr>
-                    ) : (
-                      <tr key={row.option}>
-                        <td className={styles.tdProvider}>{row.option}</td>
-                        <td style={{ fontSize: "0.88rem" }}>{row.area}</td>
-                        <td style={{ fontSize: "0.88rem" }}>{row.shinkansen}</td>
-                        <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.price}</td>
-                        <td style={{ fontSize: "0.88rem" }}>{row.who}</td>
-                      </tr>
-                    ),
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {CHECKED_ISO} — official sources:{" "}
-            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
-              JR West, WEST QR Kansai Area Pass
-            </a>
-{" "}
-            and{" "}
-            <a href={ICOCA_OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
-              JR West, ICOCA guide
-            </a>
-            . How you get each one differs: the Area Pass is a WEST QR voucher sold only by overseas travel
-            agencies, with no exchange step, valid from 04:00 on its first day; the visitor-design ICOCA is
-            bought at the JR ticket office at Kansai-airport Station.
-          </p>
-          <p className={styles.bodyText} style={{ fontSize: "0.88rem" }}>
-            Whichever you pick, a day trip is where the pass is paid back: the{" "}
-            <Link href="/guides/attractions/himeji-castle-day-trip" style={{ color: "var(--text)", fontWeight: 600 }}>
-              Himeji Castle day trip
-            </Link>{" "}
-            sits at the far edge of the Area Pass, and the{" "}
-            <Link href="/guides/attractions/amanohashidate-ine-day-trip" style={{ color: "var(--text)", fontWeight: 600 }}>
-              Amanohashidate day trip
-            </Link>{" "}
-            is one that lies outside it.
-          </p>
-        </section>
-
-        {/* Lines table */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Included vs not</span>
-          <h2 className={styles.sectionTitle}>Does the Kansai Area Pass cover the HARUKA and Nara?</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Yes to both: the HARUKA from Kansai Airport (unlimited non-reserved, two reserved seats) and JR Nara
-            Station, by the JR Nara Line from Kyoto (¥720 single) or the Yamatoji Line from Tennoji (¥510). It does
-            not cover the Kintetsu into Kintetsu-Nara, the shinkansen or the subway — beyond the HARUKA it is JR
-            West ordinary trains only (Special Rapid, Rapid and Local), with no other limited express, bus or
-            private railway. The exclusions decide this purchase more often than the inclusions do.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Service", "On the pass?", "What that means"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {lineRows.map((row, i) =>
-                    i === 0 ? (
-                      <tr key={row.service}>
-                        <td className={styles.tdProvider}>{row.service}</td>
-                        <td colSpan={2} className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.note}</td>
-                      </tr>
-                    ) : (
-                      <tr key={row.service}>
-                        <td className={styles.tdProvider}>{row.service}</td>
-                        <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.allowed}</td>
-                        <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
-                      </tr>
-                    ),
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {R01_ISO} — official source:{" "}
-            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
-              JR West, WEST QR Kansai Area Pass
-            </a>{" "}
-            (train accommodations table). For the city layer the pass leaves out, see{" "}
-            <Link href="/guides/transport/osaka-transportation" style={{ color: "var(--text)", fontWeight: 600 }}>
-              getting around Osaka
-            </Link>{" "}
-            and{" "}
-            <Link href="/guides/transport/kyoto-transportation" style={{ color: "var(--text)", fontWeight: 600 }}>
-              Kyoto transportation
-            </Link>
-            , both of which cover the subway, bus and{" "}
-            <Link href="/guides/transport/ic-cards-japan" style={{ color: "var(--text)", fontWeight: 600 }}>
-              IC card
-            </Link>{" "}
-            options you will still need on top. For fares outside the Kansai — the Tokyo subway, the shinkansen and
-            the airport trains — see our{" "}
-            <Link href="/guides/transport" style={{ color: "var(--text)", fontWeight: 600 }}>
-              Japan transportation guide
-            </Link>
-            .
-          </p>
-        </section>
-
         {/* Airport use */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>From the airport</span>
@@ -1183,7 +1245,7 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             Tennoji, Shin-Osaka and Kyoto are unlimited, and an ordinary-car reserved seat is included twice (the
             Green Car is extra).
           </p>
-          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem" }}>Can I use the Kansai Area Pass on the shinkansen?</h3>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem" }}>What if you need the shinkansen?</h3>
           <p className={styles.bodyText}>
             No. JR West states the pass &quot;cannot be used on the Shinkansen, even if you pay an additional
             fare&quot;. Buy the shinkansen leg as a separate ticket.
@@ -1226,7 +1288,6 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
               Haruka One-way Ticket →
             </KlookLink>
           </div>
-          <Stay22Map place="kyotoStation" />
         </section>
 
         {/* R04 (4 Dec 2026): Kansai Thru Pass status, read off Surutto KANSAI. */}
@@ -1378,7 +1439,7 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
         {/* Is the pass worth it — judgement table, with the CTA directly after */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Is the pass worth it?</span>
-          <h2 className={styles.sectionTitle}>Is the Kansai Area Pass worth it for Kyoto and Osaka?</h2>
+          <h2 className={styles.sectionTitle}>Which airport ticket is cheaper: the pass or the HARUKA One-way Ticket?</h2>
           <p className={styles.bodyText}>
             Yes if you fly into Kansai Airport and travel between Kyoto and Osaka by JR; no if you stay in one
             city on the subway. On the 1-day model (Kansai Airport to Kyoto) the HARUKA single is ¥2,700, the
@@ -1552,40 +1613,6 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
           </p>
         </section>
 
-        {/* Where to buy — WEST QR has no exchange step */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Buying it</span>
-          <h2 className={styles.sectionTitle}>Where can I buy and exchange the Kansai Area Pass?</h2>
-          <p className={styles.bodyText}>
-            Buy it as a WEST-QR voucher from an overseas travel agency before you fly; there is nothing to
-            exchange in Japan. JR West states the pass cannot be bought at travel agencies in Japan or via
-            JR-WEST ONLINE TRAIN RESERVATION, and lists no station sale.
-          </p>
-          <ol className={styles.bodyText} style={{ paddingLeft: "1.25rem" }}>
-            <li>Buy the voucher from an overseas travel agency (Klook is one).</li>
-            <li>Register the voucher details on the WEST-QR usage website printed on it.</li>
-            <li>Book your two HARUKA reserved seats there, from 30 days before boarding.</li>
-            <li>On your first day, press &quot;Use ticket&quot; after 04:00 and scan the QR code at the gate.</li>
-          </ol>
-          <p className={styles.bodyText}>
-            Changes and refunds before &quot;Use ticket&quot; go through the agency you bought from, which may
-            charge its own fee; after &quot;Use ticket&quot; JR West gives no refund, including for delays or
-            suspensions. A smartphone with internet is required (a companion&apos;s phone can display it).
-            Eligibility is a passport issued by a foreign government and Temporary Visitor entry status —
-            Japanese nationals cannot use it. The old paper pass, sold until 30 September 2026, was the one
-            with an exchange order to swap at a JR West station. Checked {CHECKED} on{" "}
-            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
-              westjr.co.jp
-            </a>
-            .
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={KANSAI_PASS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Buy the Kansai Area Pass voucher →
-            </KlookLink>
-          </div>
-        </section>
-
         {/* R04 (4 Dec 2026): Next step after where-to-buy — the WEST QR pass needs a phone online
             at every gate, so data (Simbye 25% / Klook eSIM 20%) is the next booking. */}
         <section className={styles.bodySection}>
@@ -1598,6 +1625,12 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
           </p>
         </section>
         <BookingEsimCard lead="The WEST QR pass is shown on your phone at every JR gate, so set up data before the flight." />
+        <KlookTripPrep
+          label="Book on the same trip"
+          heading="What to Book Alongside the Kansai Area Pass"
+          intro="The pass moves you between cities; the rest of the trip is a bed near the JR lines it covers, a guided day to Nara or Himeji, and data for the QR code. No prices are quoted — open each listing for the current figure."
+          items={lowerPrep}
+        />
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>

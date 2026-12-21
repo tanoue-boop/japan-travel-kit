@@ -544,8 +544,11 @@ export default function KobeDayTripFromOsakaPage({ updated }: { updated: PageUpd
             <a href="https://www.rokkocable.com/" target="_blank" rel="noopener noreferrer">rokkocable.com</a>.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            If you already hold a JR West regional pass, the JR leg is covered and the question answers
-            itself — our{" "}
+            On its own, an Osaka–Sannomiya return is ¥840 on JR (¥420 each way, JR West&apos;s special fare), well
+            under the ¥2,700 1-day{" "}
+            <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link>, so the pass only pays on a
+            day that also includes the HARUKA from Kansai Airport or Himeji. If you already hold a JR West regional
+            pass, the JR leg is covered and the question answers itself — our{" "}
             <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> guide sets out which
             version covers what, including the WEST QR replacement for the pass JR West stopped selling on
             30 September 2026. For the Osaka end of the journey, our{" "}
