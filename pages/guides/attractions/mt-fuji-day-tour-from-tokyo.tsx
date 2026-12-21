@@ -390,7 +390,10 @@ export default function MtFujiDayTourFromTokyoPage({ updated }: { updated: PageU
             see our <Link href="/guides/attractions/hakone-day-trip-from-tokyo">Hakone day trip guide</Link> for
             how the loop fits together, and our{" "}
             <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass</Link> guide for the pass that covers
-            it — the price from Shinjuku and whether it pays for itself in one day.
+            it — the price from Shinjuku and whether it pays for itself in one day. If a cloudy tour day would
+            leave you without the view, a night at the lake gives you a second morning: our guide to the{" "}
+            <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view">Kawaguchiko ryokan with a Mt Fuji view</Link>{" "}
+            lists the 5 inns where every room faces the mountain, from ¥28,600 for two with dinner and breakfast.
           </p>
         </section>
 

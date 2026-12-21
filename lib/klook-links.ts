@@ -9979,6 +9979,21 @@ export const fujikawaguchikoResortHotel: KlookTour = {
   url: klookLink("https://www.klook.com/en-US/hotels/detail/361704-fujikawaguchiko-resort-hotel/"),
 };
 
+// Added 21 Dec 2026 (task jtk-20261221-R01). Both ids were found through the www.klook.com search
+// index (no-locale and en-SG forms of the same id and slug); the en-US path answers automated reads
+// with 403 like every Klook hotel page. View, bath and price claims come from the inns' own sites.
+export const kawaguchikoKonansou: KlookTour = {
+  title: "Fuji Kawaguchiko Onsen Konansou",
+  desc: "A lakeside onsen ryokan with Fuji-side and lake-side rooms, 13 rooms with an onsen open-air bath and 3 Fuji-view private baths",
+  url: klookLink("https://www.klook.com/en-US/hotels/detail/53164-konansou/"),
+};
+
+export const kawaguchikoUbuya: KlookTour = {
+  title: "Kozantei Ubuya",
+  desc: "Every room looks out on Mt Fuji, on the inn's own Q&A page; several room types have an open-air bath",
+  url: klookLink("https://www.klook.com/en-US/hotels/detail/482944-ubuya/"),
+};
+
 /** Klook's Fujikawaguchiko hotel page, for other inns or dates. */
 export const fujikawaguchikoHotels: KlookTour = {
   title: "All hotels in Fujikawaguchiko",

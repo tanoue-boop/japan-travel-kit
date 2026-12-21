@@ -988,7 +988,8 @@ export default function FujiQHighlandTicketsPage({ updated }: { updated: PageUpd
             If the view and a hot spring matter more than an early start on the rides, Kawaguchiko is one stop
             on, and our{" "}
             <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view">Kawaguchiko ryokan with a Mt Fuji view</Link>{" "}
-            guide compares six inns there. Travelling with children, our{" "}
+            guide compares 11 inns there — 5 with Mt Fuji from every room, from ¥28,600 for two with dinner and
+            breakfast. Travelling with children, our{" "}
             <Link href="/guides/attractions/tokyo-itinerary-with-kids">Tokyo itinerary with kids</Link> shows where
             a day out fits around Disney and the indoor days.
           </p>

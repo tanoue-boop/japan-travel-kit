@@ -744,7 +744,10 @@ export default function KusatsuOnsenDayTripPage({ updated }: { updated: PageUpda
             baths and the yumomi show, at four hours each way.{" "}
             <Link href="/guides/attractions/ginzan-onsen-tour">Ginzan Onsen</Link> is the snow-and-gas-lamp street in
             Yamagata, further still. From Osaka, the equivalent walk between baths is{" "}
-            <Link href="/guides/attractions/kinosaki-onsen-day-trip">Kinosaki Onsen</Link>.
+            <Link href="/guides/attractions/kinosaki-onsen-day-trip">Kinosaki Onsen</Link>. If you want Mt Fuji from
+            the bath instead, our guide to the{" "}
+            <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view">Kawaguchiko ryokan with a Mt Fuji view</Link>{" "}
+            lists the inns and the lakeside baths that take day visitors, from ¥1,000.
           </p>
         </section>
 

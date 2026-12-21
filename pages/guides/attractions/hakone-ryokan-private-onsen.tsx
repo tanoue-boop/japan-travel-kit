@@ -1080,8 +1080,8 @@ export default function HakoneRyokanPrivateOnsenPage({ updated }: { updated: Pag
             Pick the room bath if you have tattoos, travel as a couple or family, or want to bathe late at night and
             again at dawn. Pick the reservable bath if one private soak is enough: you do not pay for the room type.
             If you want Mt Fuji outside the window instead of the Hakone hills, our guide to the{" "}
-            <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view">Kawaguchiko ryokan with Mt Fuji view and private onsen</Link>{" "}
-            does the same comparison for six inns at Lake Kawaguchi.
+            <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view">Kawaguchiko ryokan with a Mt Fuji view</Link>{" "}
+            does the same comparison for 11 inns at Lake Kawaguchi, where only Fufu has an onsen bath in every room.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={hakoneKowakienMikawaya.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

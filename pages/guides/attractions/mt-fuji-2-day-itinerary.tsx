@@ -629,7 +629,9 @@ export default function MtFuji2DayItineraryPage({ updated }: { updated: PageUpda
             </Link>{" "}
             guide: {kawaguchikoAsafuji.title}, a 13-room hot spring inn whose own site says every room faces the
             mountain and the lake, and {kawaguchikoMifujien.title}, which lists a Fuji and lake view for every room
-            type. That guide compares six inns on the view, the bath and the station shuttle.
+            type. That guide compares 11 inns on the view, the bath and the station shuttle: 5 face Mt Fuji from
+            every room, two with dinner and breakfast pay from ¥28,600, and Mifujien&apos;s lakeside bath takes
+            day visitors for ¥1,200.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={fujikawaguchikoHotels.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

@@ -317,7 +317,8 @@ export default function MtFujiDayTripTokyoPage({ updated }: { updated: PageUpdat
             instead — it covers which coach itineraries go where and how long each day runs. If one try at a
             clouded summit is not enough, our guide to the{" "}
             <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view">Kawaguchiko ryokan with a Mt Fuji view</Link>{" "}
-            compares six inns on which rooms face the mountain and which have a private onsen.
+            compares 11 inns on which rooms face the mountain (5 from every room) and which have a private onsen,
+            from ¥28,600 for two with dinner and breakfast.
           </p>
         </section>
 

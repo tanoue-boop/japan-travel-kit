@@ -704,9 +704,10 @@ export default function KawaguchikoDayTripFromTokyoPage({ updated }: { updated: 
             <Link href="/guides/attractions/mt-fuji-day-tour-from-tokyo">Mt. Fuji day tour comparison</Link>{" "}
             covers which itineraries go where. And if one day is not enough, the{" "}
             <Link href="/guides/attractions/mt-fuji-2-day-itinerary">Mt Fuji 2-day itinerary</Link> spreads the
-            same stops over a night at the lake, and our{" "}
-            <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view">Kawaguchiko ryokan guide</Link>{" "}
-            compares the inns. This page is the day.
+            same stops over a night at the lake, and our guide to the{" "}
+            <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view">Kawaguchiko ryokan with a Mt Fuji view</Link>{" "}
+            compares 11 inns: 5 face the mountain from every room, and two with dinner and breakfast pay from
+            ¥28,600. This page is the day.
           </p>
         </section>
 

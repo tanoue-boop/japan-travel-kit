@@ -228,7 +228,12 @@ export default function FujitenLiftTicketPage({ updated }: { updated: PageUpdate
               Yes, a paid shuttle linked from Fujiten&apos;s{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>access page</a>: ¥4,400 round trip for
               everyone aged 4 and over, with no one-way tickets, from 25 December 2026 to 28 February 2027. Parking is
-              free on weekdays and ¥1,000 a car on weekends, holidays and 26 December–3 January.
+              free on weekdays and ¥1,000 a car on weekends, holidays and 26 December–3 January. The shuttle
+              starts at Kawaguchiko Station, so a night at the lake puts you on the first run: our guide to the{" "}
+              <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view" style={linkStyle}>
+                Kawaguchiko ryokan with a Mt Fuji view
+              </Link>{" "}
+              compares 11 inns, from ¥28,600 for two with dinner and breakfast.
             </p>
           ),
           table: {

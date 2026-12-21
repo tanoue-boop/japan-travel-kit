@@ -11,9 +11,11 @@ import {
   kawaguchikoAsafuji,
   kawaguchikoFufu,
   kawaguchikoHotel,
+  kawaguchikoKonansou,
   kawaguchikoLaVista,
   kawaguchikoMifujien,
   kawaguchikoRoyalHotel,
+  kawaguchikoUbuya,
   kawaguchikoRyokanTripPrep,
   kawaguchikoYamanakakoBusTour,
   tokyoMtFujiHighwayBus,
@@ -22,6 +24,33 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import Stay22Map from "../../../components/Stay22Map";
+import Stay22Button from "../../../components/Stay22Button";
+import { agodaCityUrl } from "../../../lib/agoda-links";
+import { tripcomHotelListUrl } from "../../../lib/tripcom-links";
+
+const AGODA_URL = agodaCityUrl("fujikawaguchiko", "en", "kawaguchiko-ryokan-mt-fuji-view");
+const TRIPCOM_URL = tripcomHotelListUrl("fujikawaguchiko", "kawaguchiko-ryokan-mt-fuji-view");
+const SMALL_BTN = { fontSize: "0.76rem", fontWeight: 600, color: "var(--accent)", whiteSpace: "nowrap" as const };
+
+/**
+ * The booking cell of each inn row, in the order of the A50 hotel blocks (23eb4f3): Stay22 first,
+ * Klook hotels second (the inn's own Klook page, or Klook's Fujikawaguchiko hotel list when Klook
+ * does not list it), then Agoda and Trip.com's Fujikawaguchiko lists.
+ */
+function BookCell({ inn }: { inn: Inn }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "0.3rem", minWidth: "9.5rem" }}>
+      <Stay22Button address={inn.address} variant="card" />
+      <KlookLink href={(inn.klook ?? fujikawaguchikoHotels).url} target="_blank" rel="sponsored nofollow noopener" style={SMALL_BTN}>
+        {inn.klook ? "Klook →" : "Klook hotels →"}
+      </KlookLink>
+      <span style={{ display: "flex", gap: "0.6rem" }}>
+        <a href={AGODA_URL} target="_blank" rel="sponsored nofollow noopener" data-partner="agoda" style={SMALL_BTN}>Agoda →</a>
+        <a href={TRIPCOM_URL} target="_blank" rel="sponsored nofollow noopener" data-partner="tripcom" style={SMALL_BTN}>Trip.com →</a>
+      </span>
+    </div>
+  );
+}
 
 /**
  * A night at Lake Kawaguchi for the Mt Fuji view. Added 12 Nov 2026
@@ -75,61 +104,214 @@ import Stay22Map from "../../../components/Stay22Map";
  *
  * reserve.489ban.net (Asafuji) answers automated browsers with 403, and dormy-hotels.com (La Vista)
  * did not finish loading, so those rows say the price is in the booking calendar.
+ *
+ * Task jtk-20261221-R01 (rank: "kawaguchiko ryokan with mt fuji view" 7.1th, 0 clicks; title and meta
+ * already changed twice, so they stay). Five more inns, each read on its own site and booking engine on
+ * 21 Dec 2026 (node fetch; engines rendered with Playwright):
+ *
+ *   konansou.com           Fuji-side and lake-side rooms (/room/?view=fuji-side); 13 rooms with an onsen
+ *                          open-air bath + 5 special rooms; 3 private baths, ¥3,300 / 50 min, Fuji from each;
+ *                          free shuttle, phone on arrival; 15:00–19:00 / 10:00; no day-use bathing (/spa).
+ *                          hpdsp.net yadNo=386712: standard 2-meal plan ¥30,800 pp (lake-side 12 mats) and
+ *                          ¥45,100 pp for the cheapest Fuji-side room (Type K), no date set, tax incl.
+ *   ubuya.co.jp            "全客室から富士山をご覧いただけます" (/qa/); large bath faces Fuji (/onsen/);
+ *                          7 room types with an open-air bath (not onsen); pick-up 15:00–18:00 by phone.
+ *                          tripla engine needs a date: 16 Feb 2027 ¥77,000 for two (tax and service incl.)
+ *   kukuna.jp              "全客室から雄大な富士山を望む" (/location/); open-air bath with Fuji and lake (/spa/);
+ *                          private bath Lani Lanai ¥3,000 + tax / 50 min; terrace rooms with onsen open-air
+ *                          bath; shuttle, call ahead. 489pro-x: ¥61,600 for two, 2 meals, no date set
+ *   maruei55.com           most rooms face the lake with no Fuji view; one Fuji-side type (open-air bath,
+ *                          10 mats); open-air bath "富士の湯"; private bath ¥1,650 / 30 min; 13 rooms with an
+ *                          open-air bath; pick-up 14:00–19:00 by phone. 489pro (Japanese page, which cancels
+ *                          bookings from overseas): ¥27,500 pp, lake-side, no date set
+ *   ooike-hotel.co.jp      no-view rooms exist; Fuji-side 10 mats; 5F Fuji-view large bath; 2 private open-air
+ *                          baths (not onsen); shuttle 14:30–19:00. hpdsp.net yadNo=337161: shabu-shabu plan,
+ *                          3F Fuji-side 10 mats, ¥55,900 for two, no date set, tax incl.
+ *
+ * Left out: Rakuyu (its engine sells breakfast only and the site states a lake view, not Fuji) and
+ * Kawaguchiko Lakeside Hotel (no booking engine; plans suspended for maintenance).
+ * Mifujien (¥14,300 pp) and Fufu (¥99,000 / ¥110,000) re-read on 21 Dec, unchanged.
+ * Day-use bathing (21 Dec): mifujien.co.jp/onsen/ ¥1,200, fuji-royalhotel.jp/onsen.php ¥1,000 (2 h),
+ * sakuraan.net/price/ ¥1,600 / ¥2,000, fuji-yurari.jp/charge-plan.html ¥1,400 / ¥1,700 (from 1 Jan 2027
+ * ¥1,600 / ¥1,900). Konansou takes no day visitors; Hotel Koryu has paused day-use.
  */
 
-const PRICE_ISO = "2026-12-14";
+const PRICE_ISO = "2026-12-21";
 const OWN = checkedLabel("2026-11-12");
 const TODAY_ISO = "2026-11-17";
 const TODAY = checkedLabel(TODAY_ISO);
+const R01_ISO = "2026-12-21";
+const R01 = checkedLabel(R01_ISO);
 
-const inns = [
+type Inn = {
+  name: string;
+  /** Klook hotel page, where Klook lists the inn. */
+  klook?: { url: string };
+  /** Stay22 Allez address: Stay22 opens the partners' hotel list around it. */
+  address: string;
+  everyRoom: string;
+  fujiRoom: string;
+  bathView: string;
+  privateBath: string;
+  station: string;
+  source: string;
+};
+
+/** Eleven inns, the five with a Fuji view from every room first. */
+const inns: Inn[] = [
   {
-    hotel: kawaguchikoFufu,
-    view: "All rooms are suites with a Mt Fuji view",
-    onsen: "Open-air natural hot spring bath in the guest rooms",
-    station: "About 15 minutes by taxi. Shuttle not stated",
-    times: "15:00–20:00 / 11:00",
+    name: "Fufu Kawaguchiko",
+    klook: kawaguchikoFufu,
+    address: "Fufu Kawaguchiko, Fujikawaguchiko, Japan",
+    everyRoom: "Yes: all suites, each with a Mt Fuji view",
+    fujiRoom: "Every suite; an open-air natural hot spring bath in each room",
+    bathView: "The bath is in your room",
+    privateBath: "In every room",
+    station: "About 15 min by taxi. Shuttle not stated",
     source: "Operator's booking page",
   },
   {
-    hotel: kawaguchikoAsafuji,
-    view: "Every room: Mt Fuji and Lake Kawaguchi",
-    onsen: "Natural hot spring for guests, 15:00–23:30 and 6:00–9:00. No bath in the rooms",
-    station: "About 6 minutes by car. Free shuttle, ask ahead",
-    times: "15:00 / 10:00",
+    name: "Hotel Asafuji",
+    klook: kawaguchikoAsafuji,
+    address: "Hotel Asafuji, Fujikawaguchiko, Japan",
+    everyRoom: "Yes: Mt Fuji and Lake Kawaguchi from every room",
+    fujiRoom: "Every room (13 rooms on Klook). No bath in the rooms",
+    bathView: "Shared hot spring; view not stated",
+    privateBath: "Not stated",
+    station: "About 6 min by car. Free shuttle, ask ahead",
     source: "en.asafuji.jp",
   },
   {
-    hotel: kawaguchikoMifujien,
-    view: "Every room type: Mt Fuji and the lake (one type's view includes a roof in front)",
-    onsen: "Natural hot spring, 7th-floor indoor and open-air baths, 5:00–9:00 and 15:00–24:00",
-    station: "Free shuttle: phone from the station, 15:00–19:00",
-    times: "15:00 / 10:00",
+    name: "Hotel Mifujien",
+    klook: kawaguchikoMifujien,
+    address: "Hotel Mifujien, Fujikawaguchiko, Japan",
+    everyRoom: "Yes: every room type (one type's view includes a roof)",
+    fujiRoom: "“富士山一望！” Mt Fuji view plan, Japanese room 8 mats",
+    bathView: "Yes: 7th-floor indoor and open-air baths",
+    privateBath: "No rooms with an open-air bath",
+    station: "Free: phone from the station, 15:00–19:00",
     source: "mifujien.co.jp",
   },
   {
-    hotel: kawaguchikoLaVista,
-    view: "All room types but one",
-    onsen: "Natural hot spring large bath, and 4 private baths, free when open, 24 hours",
-    station: "About 11 minutes by taxi or shuttle. Shuttle must be booked",
-    times: "Not on its site",
+    name: "Kozantei Ubuya",
+    klook: kawaguchikoUbuya,
+    address: "Kozantei Ubuya, Fujikawaguchiko, Japan",
+    everyRoom: "Yes: “全客室から富士山” (Fuji from every room)",
+    fujiRoom: "Every room; 7 room types have an open-air bath (not onsen water)",
+    bathView: "Yes: Mt Fuji and the lake straight ahead",
+    privateBath: "Private family bath not stated",
+    station: "Pick-up 15:00–18:00: phone on arrival",
+    source: "ubuya.co.jp",
+  },
+  {
+    name: "THE KUKUNA",
+    address: "The Kukuna, Fujikawaguchiko, Japan",
+    everyRoom: "Yes: “全客室から雄大な富士山を望む”",
+    fujiRoom: "Every room; terrace rooms in the view wing have an onsen open-air bath",
+    bathView: "Yes: open-air bath over Mt Fuji and the lake",
+    privateBath: "1 (Lani Lanai), ¥3,000 + tax per 50 min",
+    station: "Shuttle: contact the hotel ahead",
+    source: "kukuna.jp",
+  },
+  {
+    name: "Fuji Kawaguchiko Onsen Konansou",
+    klook: kawaguchikoKonansou,
+    address: "Konansou, Fujikawaguchiko, Japan",
+    everyRoom: "No: Fuji-side and lake-side rooms",
+    fujiRoom: "Fuji-side types D, E, G, J, K, e.g. “露天風呂付客室(富士山側 12畳)”",
+    bathView: "Yes: large bath faces Mt Fuji",
+    privateBath: "3, ¥3,300 per 50 min, Mt Fuji from each",
+    station: "Free: phone on arrival",
+    source: "konansou.com",
+  },
+  {
+    name: "Ooike Hotel",
+    address: "Ooike Hotel, Fujikawaguchiko, Japan",
+    everyRoom: "No: some rooms have no view",
+    fujiRoom: "“富士山側 和室10畳” Fuji-side Japanese room; Fuji-view bath rooms",
+    bathView: "Yes: 5th-floor Fuji-view large bath",
+    privateBath: "2 open-air baths (not onsen water); fee not stated",
+    station: "Shuttle bus 14:30–19:00",
+    source: "ooike-hotel.co.jp",
+  },
+  {
+    name: "Wakakusa no Yado Maruei",
+    address: "Wakakusa no Yado Maruei, Fujikawaguchiko, Japan",
+    everyRoom: "No: most rooms face the lake, with no Fuji view",
+    fujiRoom: "One type only: Fuji-side Japanese room 10 mats with open-air bath (max 3)",
+    bathView: "Yes: open-air bath “富士の湯”",
+    privateBath: "1, ¥1,650 per 30 min, booked on the day",
+    station: "Phone from the station, 14:00–19:00",
+    source: "maruei55.com",
+  },
+  {
+    name: "La Vista Fujikawaguchiko",
+    klook: kawaguchikoLaVista,
+    address: "La Vista Fujikawaguchiko, Fujikawaguchiko, Japan",
+    everyRoom: "No: all room types but one",
+    fujiRoom: "In-room view baths use heated water, not hot spring water",
+    bathView: "Natural hot spring large bath",
+    privateBath: "4, free when open, 24 hours",
+    station: "About 11 min. Shuttle must be booked",
     source: "dormy-hotels.com",
   },
   {
-    hotel: kawaguchikoRoyalHotel,
-    view: "Some rooms have no Mt Fuji view",
-    onsen: "Natural hot spring, indoor and outdoor rock baths",
-    station: "About 20 minutes on foot. Free shuttle, book by phone",
-    times: "15:00 / 10:00",
+    name: "Royal Hotel Kawaguchiko",
+    klook: kawaguchikoRoyalHotel,
+    address: "Royal Hotel Kawaguchiko, Fujikawaguchiko, Japan",
+    everyRoom: "No: some rooms have no Mt Fuji view",
+    fujiRoom: "Not named on its site",
+    bathView: "Indoor and outdoor rock baths; view not stated",
+    privateBath: "Not stated",
+    station: "Free shuttle, book by phone",
     source: "fuji-royalhotel.jp",
   },
   {
-    hotel: kawaguchikoHotel,
-    view: "The large observation bath looks out on Mt Fuji. Rooms not stated",
-    onsen: "Observation bath with sauna, 15:00–24:00 and 5:00–10:00",
-    station: "Free shuttle: phone from the station, 15:00–20:00",
-    times: "15:00 / 10:00",
+    name: "Kawaguchiko Hotel",
+    klook: kawaguchikoHotel,
+    address: "Kawaguchiko Hotel, Fujikawaguchiko, Japan",
+    everyRoom: "Not stated",
+    fujiRoom: "Not named on its site",
+    bathView: "Yes: large observation bath with sauna",
+    privateBath: "Not stated",
+    station: "Free: phone from the station, 15:00–20:00",
     source: "kawaguchikohotel.com",
+  },
+];
+
+/** Day-use bathing, read on each site on 21 Dec 2026. */
+const dayOnsenRows = [
+  {
+    name: "Hotel Mifujien (lakeside, Fujikawaguchiko)",
+    price: "¥1,200 adult, ¥600 child, towel included",
+    hours: "13:00–21:00 (reception to 20:00); open on some days only — not 23–24 Dec, 7–8 Jan, 11 Feb, 24 Feb",
+    view: "Yes: Mt Fuji and the lake",
+    note: "No shuttle for day visitors",
+    source: "mifujien.co.jp/onsen/",
+  },
+  {
+    name: "Royal Hotel Kawaguchiko (Funatsu)",
+    price: "From ¥1,000 adult for 2 hours, ¥800 child; with a private rest room for 3 hours ¥5,000",
+    hours: "Changes by day: phone 0555-73-2655",
+    view: "Not stated",
+    note: "Open every day apart from maintenance",
+    source: "fuji-royalhotel.jp/onsen.php",
+  },
+  {
+    name: "Sakuraan (Katsuyama, Fujikawaguchiko)",
+    price: "From ¥1,600 weekdays, ¥2,000 weekends and holidays; from 19:00 ¥1,100 / ¥1,500",
+    hours: "10:00–22:00 (last entry 21:00), early session 8:00–12:00",
+    view: "Not stated",
+    note: "Its site calls it a hot bath and sauna, not an onsen. Tattoos refused; no children of primary age or under",
+    source: "sakuraan.net/price/",
+  },
+  {
+    name: "Fuji Yurari (Narusawa, next town west)",
+    price: "¥1,400 weekdays, ¥1,700 weekends to 31 Dec 2026; ¥1,600 / ¥1,900 from 1 Jan 2027",
+    hours: "10:00–21:00 weekdays, 10:00–22:00 weekends and holidays; open every day",
+    view: "Yes: open-air, panorama and indoor baths face Mt Fuji",
+    note: "About 20 min by bus towards Lake Motosu. Tattoos refused",
+    source: "fuji-yurari.jp",
   },
 ];
 
@@ -192,6 +374,36 @@ const priceRows = [
     source: "Mifujien's booking page (d-reserve.jp)",
   },
   {
+    inn: "Ooike Hotel",
+    price: "From ¥55,900",
+    plan: "Shabu-shabu plan, 3rd-floor Fuji-side Japanese room 10 mats, ¥27,950 per person",
+    source: "Ooike Hotel's booking page (hpdsp.net)",
+  },
+  {
+    inn: "THE KUKUNA",
+    price: "From ¥61,600",
+    plan: "Creative dinner + half buffet, superior room 35 m² (every room faces Mt Fuji)",
+    source: "KUKUNA's booking page (489pro-x.com)",
+  },
+  {
+    inn: "Fuji Kawaguchiko Onsen Konansou",
+    price: "From ¥90,200 Fuji side (¥61,600 lake side)",
+    plan: "Standard 2-meal plan: Fuji-side Type K ¥45,100 per person; lake-view 12 mats ¥30,800 per person. Onsen tax ¥150 paid at the desk",
+    source: "Konansou's booking page (hpdsp.net)",
+  },
+  {
+    inn: "Kozantei Ubuya",
+    price: "¥77,000 on 16 Feb 2027",
+    plan: "Standard 2-meal buffet plan, Japanese room with beds 56 m², tax and service included. The engine needs a date; 22 Dec, 12 Jan and 9 Mar were full",
+    source: "Ubuya's booking page (tripla)",
+  },
+  {
+    inn: "Wakakusa no Yado Maruei",
+    price: "From ¥55,000, lake side",
+    plan: "2-person kaiseki plan, ¥27,500 per person, lake-side room with no Fuji view. This is the Japanese booking page, which cancels bookings made from overseas; its English page shows its own prices",
+    source: "Maruei's booking page (489pro.com)",
+  },
+  {
     inn: "Fufu Kawaguchiko",
     price: "From ¥99,000",
     plan: "Suite with a private open-air hot spring bath, booked 30 days ahead; ¥110,000 and up on the standard plan",
@@ -200,7 +412,7 @@ const priceRows = [
   {
     inn: "Fufu Kawaguchiko, a winter weekday",
     price: "¥150,700 / ¥161,700",
-    plan: "Wednesday 24 February 2027, 30-day plan / standard plan, the one suite left",
+    plan: "Wednesday 24 February 2027, 30-day plan / standard plan, the one suite left (read 14 Dec 2026)",
     source: "Fufu's booking page (reservation.jp)",
   },
   {
@@ -213,20 +425,24 @@ const priceRows = [
 
 const faqItems = [
   {
-    q: "Which Kawaguchiko ryokan has the best Mt Fuji view?",
-    a: `On the inns' own sites, Hotel Asafuji says every room looks out on Mt Fuji and Lake Kawaguchi, Hotel Mifujien lists a Fuji and lake view for every room type, and Fufu Kawaguchiko's rooms are all suites with a Fuji view. At La Vista all but one room type has the view, and at Royal Hotel Kawaguchiko some rooms do not. Asafuji and Fufu read ${TODAY}, the others ${OWN}.`,
+    q: "Which Kawaguchiko ryokan have a Mt Fuji view from every room?",
+    a: `Five of the 11 inns compared here, on their own sites: Fufu Kawaguchiko (all suites), Hotel Asafuji, Hotel Mifujien (every room type), Kozantei Ubuya and THE KUKUNA. At Konansou, Ooike Hotel and Maruei you need a Fuji-side room — Maruei has only one Fuji-side room type — and at La Vista and Royal Hotel Kawaguchiko some rooms have no view. Read ${R01}.`,
   },
   {
     q: "How much is a Kawaguchiko ryokan with a Mt Fuji view?",
-    a: "For two adults with dinner and breakfast, from ¥28,600 a night at Hotel Mifujien (Mt Fuji view plan, Japanese room) to ¥99,000 and up at Fufu Kawaguchiko, a suite with its own open-air hot spring bath booked 30 days ahead (¥110,000 and up on the standard plan). Prices rise on busy dates: Fufu showed ¥150,700 for Wednesday 24 February 2027. Read on the inns' booking pages, 14 December 2026.",
+    a: "For two adults with dinner and breakfast, from ¥28,600 a night at Hotel Mifujien (Mt Fuji view plan, Japanese room). A Fuji-side room is from ¥55,900 at Ooike Hotel and ¥90,200 at Konansou; THE KUKUNA, where every room faces the mountain, is from ¥61,600; and Fufu Kawaguchiko, a suite with its own open-air hot spring bath, from ¥99,000. Read on the inns' booking pages, 21 December 2026.",
   },
   {
     q: "Is there a Kawaguchiko ryokan with a private onsen in the room?",
-    a: `Yes, Fufu Kawaguchiko: its operator's booking page lists open-air natural hot spring baths in the guest rooms, which are all suites with a Mt Fuji view. La Vista Fujikawaguchiko has four private baths you use without booking, whenever one is free, 24 hours a day. Asafuji, Mifujien and Royal Hotel Kawaguchiko have shared hot spring baths. Read ${TODAY}.`,
+    a: `Yes. Fufu Kawaguchiko has an open-air natural hot spring bath in every suite. Konansou has 13 rooms with an onsen open-air bath and THE KUKUNA has terrace rooms with one; Kozantei Ubuya, Maruei and Ooike Hotel sell rooms with an open-air bath filled with ordinary heated water. For a private bath without the room price, Konansou has 3 at ¥3,300 per 50 minutes and La Vista 4 that are free. Read ${R01}.`,
+  },
+  {
+    q: "Which Kawaguchiko onsen can you use without staying?",
+    a: "Hotel Mifujien's lakeside bath is ¥1,200 for adults, 13:00–21:00 on the days it opens, with Mt Fuji in view. Royal Hotel Kawaguchiko is from ¥1,000 for 2 hours, and the Sakuraan day spa from ¥1,600. Fuji Yurari in neighbouring Narusawa, with Fuji-view baths, is ¥1,400 on weekdays until 31 December 2026 and ¥1,600 from 1 January 2027. Konansou does not take day visitors. Read 21 December 2026.",
   },
   {
     q: "Can I use the onsen with tattoos at Kawaguchiko?",
-    a: "None of the six inns here states a tattoo rule on its own site, so ask before you book. A room with its own bath, as at Fufu Kawaguchiko, or a private bath, as at La Vista, avoids the question.",
+    a: "The day spas Fuji Yurari and Sakuraan refuse tattoos on their own sites. The ryokan here do not state a rule on the pages compared, so ask before you book. A room with its own bath, as at Fufu Kawaguchiko, or a private bath, as at Konansou or La Vista, avoids the question.",
   },
   {
     q: "When is Mt Fuji most visible from Lake Kawaguchi?",
@@ -344,8 +560,8 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
             {H1_LINE} <br />6 Inns, ¥28,600+ for Two With Dinner
           </h1>
           <p className={styles.heroSubtitle}>
-            Six inns at Lake Kawaguchi, compared on what their own sites say about the view, the hot spring and
-            the shuttle.
+            Six inns with a Klook listing, and five more, compared on what their own sites say about the view,
+            the hot spring and the shuttle.
           </p>
           <div className={styles.heroBadges}>
             {[`Updated ${updated.label}`, "Views checked on official sites", "Bus and train fares", "Best season for the view"].map((t) => (
@@ -370,15 +586,12 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
         {/* Lead paragraph: the whole answer, in the body rather than the hero. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Of the six <strong>Kawaguchiko ryokan with a Mt Fuji view</strong> compared here,{" "}
-            <strong>three face Mt Fuji from every room</strong>: Hotel Asafuji, Hotel Mifujien and Fufu
-            Kawaguchiko. A night for <strong>two with dinner and breakfast costs from ¥28,600</strong> at
-            Mifujien (Mt Fuji view plan) <strong>to ¥99,000 and up</strong> at Fufu, the only one with a{" "}
-            <strong>private onsen</strong> in every suite, on the inns&apos; own booking pages on 14 December
-            2026. La Vista Fujikawaguchiko has 4 private baths you use without booking, 24 hours a day, and
-            Kawaguchiko Station is about 1 hour 45 minutes from Busta Shinjuku by highway bus (¥2,200, or
-            ¥2,000 booked online). Views and baths read on {TODAY} (Asafuji, Fufu, La Vista) and {OWN}
-            (Mifujien).
+            Of the 11 <strong>Kawaguchiko ryokan with a Mt Fuji view</strong> compared here,{" "}
+            <strong>5 face Mt Fuji from every room</strong>: Fufu, Asafuji, Mifujien, Kozantei Ubuya and THE
+            KUKUNA. <strong>Two with dinner and breakfast pay from ¥28,600</strong> a night (Mifujien&apos;s Mt
+            Fuji view plan), and a Fuji-side room elsewhere from ¥55,900 (Ooike Hotel). Only{" "}
+            <strong>Fufu has a private onsen in every room</strong>, from ¥99,000; Konansou and KUKUNA sell
+            some rooms with one. Prices read on the inns&apos; own booking pages on {R01}.
           </p>
         </section>
 
@@ -391,24 +604,25 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Fuji view from every room</p>
-                <p className={styles.verdictStatValue}>Asafuji, Mifujien, Fufu</p>
+                <p className={styles.verdictStatValue}>5 of 11 inns</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Two people, dinner and breakfast</p>
-                <p className={styles.verdictStatValue}>¥28,600 – ¥99,000+</p>
+                <p className={styles.verdictStatValue}>From ¥28,600</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Hot spring bath in the room</p>
+                <p className={styles.verdictStatLabel}>Onsen bath in every room</p>
                 <p className={styles.verdictStatValue}>Fufu Kawaguchiko</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Clearest season</p>
-                <p className={styles.verdictStatValue}>Winter</p>
+                <p className={styles.verdictStatLabel}>Onsen without staying</p>
+                <p className={styles.verdictStatValue}>From ¥1,000</p>
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>In short:</strong> Fufu for a private hot spring with the view, Asafuji or Mifujien for a
-              Fuji-facing room with a shared hot spring, and La Vista for free private baths.
+              <strong>In short:</strong> Mifujien for the cheapest Fuji-facing room, KUKUNA or Ubuya for a Fuji
+              view from every room with open-air-bath rooms to choose from, Fufu for a private hot spring with the view, and
+              Konansou or La Vista for private baths without the suite price.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={kawaguchikoAsafuji.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -428,14 +642,87 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
           <Stay22Map place="lakeKawaguchi" withButton />
         </div>
 
+        {/* Inns: the every-room answer first (task jtk-20261221-R01). */}
+        <section className={styles.comparisonSection} data-product-type="hotel">
+          <span className={styles.sectionLabel}>Mt Fuji view hotels, Kawaguchiko</span>
+          <h2 className={styles.sectionTitle}>Which Kawaguchiko Ryokan Have a Mt Fuji View From Every Room?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Five: Fufu Kawaguchiko, Hotel Asafuji, Hotel Mifujien, Kozantei Ubuya and THE KUKUNA, each on its own
+            site. At Konansou, Ooike Hotel and Maruei, book a Fuji-side room by name, because the lake-side rooms
+            do not face the mountain.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Inn", "Mt Fuji from every room?", "Fuji-side room or plan", "Mt Fuji from the large bath?", "Private bath", "From Kawaguchiko Station", "Book"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>Answer</td>
+                    <td style={{ fontSize: "0.86rem" }}><strong>5 of 11</strong>: Fufu, Asafuji, Mifujien, Ubuya, KUKUNA</td>
+                    <td style={{ fontSize: "0.86rem" }}>Cheapest: Mifujien&apos;s Mt Fuji view plan, ¥28,600 for two with 2 meals</td>
+                    <td style={{ fontSize: "0.86rem" }}>Yes at Mifujien, Ubuya, KUKUNA, Konansou, Ooike, Maruei</td>
+                    <td style={{ fontSize: "0.86rem" }}>Onsen in every room: Fufu only. Some rooms: Konansou, KUKUNA</td>
+                    <td style={{ fontSize: "0.86rem" }}>Most pick up if you phone or book</td>
+                    <td style={{ fontSize: "0.82rem" }}>
+                      <Stay22Button place="lakeKawaguchi" variant="card" />
+                    </td>
+                  </tr>
+                  {inns.map((row) => (
+                    <tr key={row.name}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>
+                        {row.name}
+                        <br />
+                        <span style={{ fontSize: "0.74rem", color: "var(--text-muted)", fontWeight: 400 }}>{row.source}</span>
+                      </td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.everyRoom}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.fujiRoom}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.bathView}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.privateBath}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.station}</td>
+                      <td>
+                        <BookCell inn={row} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {R01_ISO}</strong> (Ubuya, KUKUNA, Konansou, Ooike, Maruei), {TODAY_ISO} (Fufu,
+            Asafuji, La Vista) and 2026-11-12 (other rows) · Sources: https://www.ubuya.co.jp/qa/,
+            https://kukuna.jp/location/, https://www.konansou.com/room/, https://www.ooike-hotel.co.jp/room/,
+            https://www.maruei55.com/, https://en.asafuji.jp/, https://mifujien.co.jp/,
+            https://go-kpgluxuryhotels.reservation.jp/en/hotels/fufukawaguchiko,
+            https://dormy-hotels.com/resort/hotels/la_kawaguchiko/hotspring/, https://fuji-royalhotel.jp/,
+            https://kawaguchikohotel.com/. Fufu&apos;s row comes from its operator&apos;s booking page. The Stay22
+            button opens the partners&apos; list of places to stay around the inn; Agoda and Trip.com open their
+            Fujikawaguchiko hotel lists. Each pays us a commission at no extra cost to you.
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            <strong>One more on Klook.</strong>{" "}
+            <KlookLink href={fujikawaguchikoResortHotel.url} target="_blank" rel="sponsored nofollow noopener">
+              Fujikawaguchiko Resort Hotel
+            </KlookLink>{" "}
+            is about 11 minutes on foot from the station on its Klook listing. Its own site did not load, so its
+            view is not described here. Read the room type on Klook before you book.
+          </p>
+        </section>
+
         {/* Prices */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Price per night</span>
           <h2 className={styles.sectionTitle}>How Much Is a Kawaguchiko Ryokan with a Mt Fuji View?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            From ¥28,600 for two with dinner and breakfast at Hotel Mifujien, and from ¥99,000 at Fufu
-            Kawaguchiko for a suite with its own open-air hot spring bath. Both prices are the lowest each inn
-            shows before you pick a date; a busy winter weekday can cost half as much again.
+            From ¥28,600 for two with dinner and breakfast at Hotel Mifujien, ¥55,900 for a Fuji-side room at
+            Ooike Hotel, and ¥99,000 at Fufu Kawaguchiko for a suite with its own open-air hot spring bath. These
+            are the lowest prices each inn shows before you pick a date; busy dates cost more.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -469,10 +756,17 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             <strong>Last checked: {PRICE_ISO}</strong> · Sources:
             https://d-reserve.jp/GSEA001F01300/GSEA001A01?hotelCode=0000003487,
-            https://go-kpgluxuryhotels.reservation.jp/ja/hotels/fufukawaguchiko/plans. Fufu&apos;s totals include tax
-            and service charge. Klook shows its own price for your dates.
+            https://go-kpgluxuryhotels.reservation.jp/ja/hotels/fufukawaguchiko/plans,
+            https://www.hpdsp.net/ooike/hw/hwp3100/hww3101.do?yadNo=337161,
+            https://www.hpdsp.net/konansou/hw/hwp3100/hww3101.do?yadNo=386712,
+            https://www.489pro-x.com/ja/s/kukuna/search/, https://www.489pro.com/asp/489/menu.asp?id=19020011,
+            and Ubuya&apos;s tripla engine linked from https://www.ubuya.co.jp/. Prices include tax unless a row says
+            otherwise; Fufu&apos;s and Ubuya&apos;s also include service. Klook shows its own price for your dates.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <Stay22Button place="lakeKawaguchi" />
+          </div>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.6rem" }}>
             <KlookLink href={kawaguchikoMifujien.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Check Mifujien on Klook →
             </KlookLink>
@@ -482,24 +776,30 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
             <KlookLink href={fujikawaguchikoHotels.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               All Fujikawaguchiko hotels →
             </KlookLink>
+            <a href={AGODA_URL} target="_blank" rel="sponsored nofollow noopener" data-partner="agoda" className={styles.pickCta}>
+              Fujikawaguchiko on Agoda →
+            </a>
+            <a href={TRIPCOM_URL} target="_blank" rel="sponsored nofollow noopener" data-partner="tripcom" className={styles.pickCta}>
+              Compare on Trip.com →
+            </a>
           </div>
         </section>
 
-        {/* Inns */}
+        {/* Day-use onsen (task jtk-20261221-R01: "kawaguchiko onsen"). */}
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Mt Fuji view hotels, Kawaguchiko</span>
-          <h2 className={styles.sectionTitle}>Which Kawaguchiko Ryokan Has the Best Mt Fuji View?</h2>
+          <span className={styles.sectionLabel}>Kawaguchiko onsen</span>
+          <h2 className={styles.sectionTitle}>Which Kawaguchiko Onsen Can You Use Without Staying?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Fufu, Asafuji and Mifujien, whose own sites give the view for every room. The first row is the only
-            one with a hot spring bath in the room. Prices move by date: the lowest each inn shows are in the
-            table above.
+            Hotel Mifujien&apos;s Fuji-view bath, ¥1,200, is the one lakeside ryokan bath with a published day
+            price and a stated view; Royal Hotel Kawaguchiko is from ¥1,000. Konansou does not take day visitors,
+            and Hotel Koryu has paused day-use bathing.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Inn", "Mt Fuji view", "Hot spring and baths", "From Kawaguchiko Station", "In / out", "Source"].map((h) => (
+                    {["Bath", "Adult price", "Hours", "Mt Fuji from the bath?", "Note", "Source"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -507,23 +807,19 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
                 <tbody>
                   <tr>
                     <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>Answer</td>
-                    <td style={{ fontSize: "0.86rem" }}>Every room: Fufu, Asafuji, Mifujien</td>
-                    <td style={{ fontSize: "0.86rem" }}>Private onsen in the room: Fufu only. 4 private baths: La Vista</td>
-                    <td style={{ fontSize: "0.86rem" }}>Most run a free shuttle if you call or book</td>
-                    <td style={{ fontSize: "0.86rem" }}>Mostly 15:00 / 10:00</td>
-                    <td style={{ fontSize: "0.82rem" }}>Inns&apos; own sites</td>
+                    <td style={{ fontSize: "0.86rem" }}><strong>From ¥1,000</strong> (Royal Hotel, 2 hours)</td>
+                    <td style={{ fontSize: "0.86rem" }}>Afternoon and evening; check the day</td>
+                    <td style={{ fontSize: "0.86rem" }}>Mifujien and Fuji Yurari</td>
+                    <td style={{ fontSize: "0.86rem" }}>Konansou: no day visitors</td>
+                    <td style={{ fontSize: "0.82rem" }}>Each bath&apos;s own site</td>
                   </tr>
-                  {inns.map((row) => (
-                    <tr key={row.hotel.title}>
-                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>
-                        <KlookLink href={row.hotel.url} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)", fontWeight: 600 }}>
-                          {row.hotel.title}
-                        </KlookLink>
-                      </td>
+                  {dayOnsenRows.map((row) => (
+                    <tr key={row.name}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.name}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.hours}</td>
                       <td style={{ fontSize: "0.86rem" }}>{row.view}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.onsen}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.station}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.times}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.note}</td>
                       <td style={{ fontSize: "0.82rem" }}>{row.source}</td>
                     </tr>
                   ))}
@@ -532,32 +828,17 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>Last checked: {TODAY_ISO}</strong> (Fufu, Asafuji and La Vista views and baths) and
-            2026-11-12 (other rows) · Sources: https://en.asafuji.jp/, https://mifujien.co.jp/,
-            https://go-kpgluxuryhotels.reservation.jp/en/hotels/fufukawaguchiko, https://dormy-hotels.com/resort/hotels/la_kawaguchiko/hotspring/,
-            https://fuji-royalhotel.jp/, https://kawaguchikohotel.com/. Fufu&apos;s own site did not load, so its
-            row comes from its operator&apos;s booking page. La Vista&apos;s in-room view baths use heated water rather
-            than hot spring water. Mifujien has no rooms with an open-air bath.
+            <strong>Last checked: {R01_ISO}</strong> · Sources: https://www.mifujien.co.jp/onsen/,
+            https://www.fuji-royalhotel.jp/onsen.php, https://sakuraan.net/price/,
+            https://www.fuji-yurari.jp/charge-plan.html, https://www.konansou.com/spa,
+            https://hotel-koryu.jp/hot_spring/. Asafuji, Kawaguchiko Hotel, Ooike Hotel and Kozantei Ubuya do not
+            mention day-use bathing on their bath pages, so ask before you go.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={kawaguchikoMifujien.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Hotel Mifujien →
-            </KlookLink>
-            <KlookLink href={kawaguchikoLaVista.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              La Vista →
-            </KlookLink>
-            <KlookLink href={kawaguchikoRoyalHotel.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Royal Hotel Kawaguchiko →
+            <KlookLink href={kawaguchikoYamanakakoBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Kawaguchiko &amp; Yamanakako day bus tour →
             </KlookLink>
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>One more on Klook.</strong>{" "}
-            <KlookLink href={fujikawaguchikoResortHotel.url} target="_blank" rel="sponsored nofollow noopener">
-              Fujikawaguchiko Resort Hotel
-            </KlookLink>{" "}
-            is about 11 minutes on foot from the station on its Klook listing. Its own site did not load, so its
-            view is not described here. Read the room type on Klook before you book.
-          </p>
         </section>
 
         {/* Private onsen */}
@@ -565,11 +846,11 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
           <span className={styles.sectionLabel}>Lake Kawaguchi onsen ryokan</span>
           <h2 className={styles.sectionTitle}>Is a Private Onsen Room Worth It at Lake Kawaguchi?</h2>
           <p className={styles.bodyText}>
-            Yes, if you want to bathe as a couple or a family, or if you have tattoos. Among the six inns, only
-            Fufu Kawaguchiko lists an open-air natural hot spring bath in the guest rooms, and it is all
-            suites. For less, La Vista Fujikawaguchiko has four private baths you can use free, at any hour,
-            whenever one is open. Asafuji, Mifujien and Royal Hotel Kawaguchiko have shared hot spring baths
-            only. None of the six inns states a tattoo rule on its site, so ask first. If a bath in the room
+            Yes, if you want to bathe as a couple or a family, or if you have tattoos. Only Fufu Kawaguchiko has an
+            open-air natural hot spring bath in every room. Konansou has 13 rooms with an onsen open-air bath and
+            THE KUKUNA has terrace rooms with one; at Ubuya, Maruei and Ooike the room baths use ordinary heated
+            water. For less, Konansou&apos;s 3 private baths cost ¥3,300 per 50 minutes, each with Mt Fuji in view,
+            and La Vista Fujikawaguchiko has four you can use free whenever one is open. If a bath in the room
             matters more than the Fuji view, Hakone has more choice: our{" "}
             <Link href="/guides/attractions/hakone-ryokan-private-onsen">Hakone ryokan with private onsen</Link>{" "}
             guide lists nine stays there with an open-air bath in every room, among 15 by area and budget.
@@ -577,6 +858,9 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kawaguchikoFufu.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Check Fufu rooms →
+            </KlookLink>
+            <KlookLink href={kawaguchikoKonansou.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check Konansou rooms →
             </KlookLink>
             <KlookLink href={kawaguchikoLaVista.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Check La Vista rooms →
@@ -771,8 +1055,8 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
 
         <KlookTourPicks
           heading="Kawaguchiko Ryokan on Klook"
-          intro="The six inns in the table. Open one for the current price and the room types on your dates."
-          tours={[kawaguchikoFufu, kawaguchikoAsafuji, kawaguchikoMifujien, kawaguchikoLaVista, kawaguchikoRoyalHotel, kawaguchikoHotel]}
+          intro="The eight inns from the table that Klook lists. Open one for the current price and the room types on your dates."
+          tours={[kawaguchikoFufu, kawaguchikoAsafuji, kawaguchikoMifujien, kawaguchikoUbuya, kawaguchikoKonansou, kawaguchikoLaVista, kawaguchikoRoyalHotel, kawaguchikoHotel]}
         />
 
         {/* Related articles */}
