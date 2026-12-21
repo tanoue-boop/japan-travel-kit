@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import styles from "../styles/BestEsimJapan.module.css";
 import KlookLink from "./KlookLink";
+import KlookDeals from "./KlookDeals";
 import Stay22Map from "./Stay22Map";
 import { hreflangLinks } from "./Hreflang";
 import { EsimCtaBottom, EsimCtaTop } from "./EsimCta";
@@ -94,6 +95,11 @@ export type ProductTicketGuideProps = {
    */
   quickEsim?: boolean;
   underMainCta?: ReactNode;
+  /**
+   * Task jtk-20261221-A51: Klook deal ids (data/klook-deals.json) shown just above the first
+   * main button and hidden after their end date. Unset everywhere else.
+   */
+  deals?: string[];
 };
 
 /** The fixed words this component owns, per translated edition. English stays inline below. */
@@ -235,6 +241,7 @@ function GuideBody({ p, t, updatedLabel }: { p: ProductTicketGuideProps; t: Labe
 
         <section className={styles.bodySection}>
           {p.answer}
+          {p.deals ? <KlookDeals ids={p.deals} locale={p.locale ?? "en"} /> : null}
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={p.main.href} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               {p.main.label}

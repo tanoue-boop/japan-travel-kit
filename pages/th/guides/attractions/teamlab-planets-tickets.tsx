@@ -19,6 +19,7 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
+import KlookDeals from "../../../../components/KlookDeals";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import { GygCompareButton } from "../../../../components/GygCompare";
 import { PlanetsAnswer, PlanetsSameDay } from "../../../../components/PlanetsBooking";
@@ -462,6 +463,8 @@ export default function ThTeamLabPlanetsPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             <strong>ส่วนเวลาเข้าชม:</strong> ช่วงเวลาที่มีผู้เข้าชมหนาแน่นไม่มีข้อมูลอย่างเป็นทางการ และ teamLab ไม่เผยแพร่ราคาแยกตามรอบ ปฏิทินจะแสดงราคาของแต่ละเวลา เปิดดูได้จากผู้ขายทั้งสองด้านล่าง
           </p>
+          {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
+          <KlookDeals ids={["code-yearendjpatt5"]} locale="th" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
             <KlookLink href={PLANETS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               ดูวันและรอบของ teamLab Planets →

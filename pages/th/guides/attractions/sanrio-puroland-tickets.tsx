@@ -16,6 +16,7 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
+import KlookDeals from "../../../../components/KlookDeals";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
 import KlookSameDayCards from "../../../../components/KlookSameDayCards";
@@ -518,6 +519,8 @@ export default function ThSanrioPurolandTicketsPage({ updated }: { updated: Page
 
         <Disclosure />
 
+        {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
+        <KlookDeals ids={["code-yearendjpatt5"]} locale="th" />
         <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
           <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
             ดูบัตรเข้า Sanrio Puroland ตามวันที่ต้องการบน Klook →

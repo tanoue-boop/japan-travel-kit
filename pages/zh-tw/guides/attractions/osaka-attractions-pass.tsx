@@ -16,6 +16,7 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
+import KlookDeals from "../../../../components/KlookDeals";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
@@ -454,6 +455,8 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
                 <p className={styles.verdictStatValue}>僅限電子票券</p>
               </div>
             </div>
+            {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
+            <KlookDeals ids={["code-oap5offyearend"]} locale="zh-tw" />
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
                 大阪周遊卡 →

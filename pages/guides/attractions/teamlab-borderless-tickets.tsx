@@ -3,6 +3,7 @@ import Link from "next/link";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
+import KlookDeals from "../../../components/KlookDeals";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { hreflangLinks } from "../../../components/Hreflang";
@@ -594,6 +595,8 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
             ticket delivery, printing, date changes). Use the official site for the base price and up to 3 date
             changes; use Klook for an own-currency checkout, where the option&apos;s own change terms apply.
           </p>
+          {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
+          <KlookDeals ids={["code-yearendjpatt5"]} />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={BORDERLESS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
               Book teamLab Borderless timed entry on Klook →

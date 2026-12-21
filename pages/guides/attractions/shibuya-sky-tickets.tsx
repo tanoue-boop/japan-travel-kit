@@ -7,6 +7,7 @@ import { GygCompareButton } from "../../../components/GygCompare";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
+import KlookDeals from "../../../components/KlookDeals";
 import NextBookingBlock from "../../../components/NextBookingBlock";
 import {
   fujiHakoneDayTour,
@@ -698,6 +699,8 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
               which checks out in English and states free cancellation until 23:59 JST the day before.
             </p>
             {/* The Klook CTA is unchanged; GetYourGuide sells the same rooftop and sits beside it. */}
+            {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
+            <KlookDeals ids={["code-yearendjpatt5"]} />
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={SHIBUYA_SKY_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles.verdictBtn}>
                 Check Shibuya Sky Tickets →

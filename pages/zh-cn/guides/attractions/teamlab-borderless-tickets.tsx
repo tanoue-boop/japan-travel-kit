@@ -14,6 +14,7 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
+import KlookDeals from "../../../../components/KlookDeals";
 import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import { borderlessSameDayCards } from "../../../../lib/same-day-cards-1206";
 import { GygCompareButton } from "../../../../components/GygCompare";
@@ -508,6 +509,8 @@ export default function CnTeamLabBorderlessPage({ updated }: { updated: PageUpda
             <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">teamlab.art/e/tokyo</a>（票种、票价、付款方式、官方销售渠道）与{" "}
             <a href={FAQ_URL} target="_blank" rel="noopener noreferrer">teamlab.art/faq/tokyo</a>（开售时间、门票发送、打印、改期）。想要基础票价和最多 3 次改期就选官网；想用熟悉的货币结账就选 Klook，适用该套餐自己的改期条款。
           </p>
+          {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
+          <KlookDeals ids={["code-yearendjpatt5"]} locale="zh-cn" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={BORDERLESS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               在 Klook 预约 teamLab 无界指定时段门票 →

@@ -16,6 +16,7 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
+import KlookDeals from "../../../../components/KlookDeals";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
 import KlookSameDayCards from "../../../../components/KlookSameDayCards";
@@ -525,6 +526,8 @@ export default function KoSanrioPurolandTicketsPage({ updated }: { updated: Page
 
         <Disclosure />
 
+        {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
+        <KlookDeals ids={["code-yearendjpatt5"]} locale="ko" />
         <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
           <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
             클룩에서 방문 날짜에 맞는 산리오 퓨로랜드 티켓 확인 →

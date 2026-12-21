@@ -15,6 +15,7 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
+import KlookDeals from "../../../../components/KlookDeals";
 import NextBookingBlock from "../../../../components/NextBookingBlock";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
@@ -447,6 +448,8 @@ export default function ZhShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
               <strong>結論：</strong>線上購票（兩段都比售票櫃檯便宜 ¥300）；想看日落，就在兩週前你要的日期一開賣時立刻購票。
               如果你的卡是海外發行的，就透過 Klook 購票：接受海外信用卡，並標示入場前 24 小時可免費取消。
             </p>
+            {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
+            <KlookDeals ids={["code-yearendjpatt5"]} locale="zh-tw" />
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={SHIBUYA_SKY_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 查看澀谷 SKY 門票 →

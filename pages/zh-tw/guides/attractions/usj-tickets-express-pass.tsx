@@ -15,6 +15,7 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
+import KlookDeals from "../../../../components/KlookDeals";
 import NextBookingBlock from "../../../../components/NextBookingBlock";
 import KlookStayAreas from "../../../../components/KlookStayAreas";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
@@ -687,6 +688,8 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           </p>
           {/* A32 (27 Nov 2026): the first button was the Express Pass, which Klook pays 0% on. The Studio
               Pass everyone needs is the button now; the Express Pass stays as a text link. */}
+          {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
+          <KlookDeals ids={["usj-b1g1"]} locale="zh-tw" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={STUDIO_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
               先買 USJ 門票（Studio Pass）→

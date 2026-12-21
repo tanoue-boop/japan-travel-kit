@@ -6,6 +6,7 @@ import { PlanetsAnswer, PlanetsSameDay } from "../../../components/PlanetsBookin
 import { PlanetsBookingSteps, PlanetsDatePrices } from "../../../components/PlanetsDatePrices";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
+import KlookDeals from "../../../components/KlookDeals";
 import {
   fujiDayTour,
   klookEsim,
@@ -566,6 +567,8 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
           </p>
           {/* The CTA sits here, directly after the date / slot / ticket-type decision —
               the point at which a reader has something to look up rather than read. */}
+          {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
+          <KlookDeals ids={["code-yearendjpatt5"]} />
           <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
             <KlookLink href={PLANETS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
               Check teamLab Planets dates and slots →

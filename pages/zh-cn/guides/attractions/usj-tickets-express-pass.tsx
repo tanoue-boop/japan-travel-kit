@@ -15,6 +15,7 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
+import KlookDeals from "../../../../components/KlookDeals";
 import NextBookingBlock from "../../../../components/NextBookingBlock";
 import KlookStayAreas from "../../../../components/KlookStayAreas";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
@@ -588,6 +589,8 @@ export default function CnUsjTicketsPage({ updated }: { updated: PageUpdated }) 
               <strong>结论：</strong>先买 Studio Pass 入园，再按日期决定快速通行证。如果只有一天时间，而且赶上游客较多的日子，又想体验主要热门项目，就选快速通行证 7；入园当天游客较少，或只想玩几个最热门的项目，选快速通行证
               4；如果超级任天堂世界是这趟的重点，选含区域入场的版本。
             </p>
+            {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
+            <KlookDeals ids={["usj-b1g1"]} locale="zh-cn" />
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={STUDIO_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
                 USJ 门票（Studio Pass）→

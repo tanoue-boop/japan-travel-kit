@@ -15,6 +15,7 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
+import KlookDeals from "../../../../components/KlookDeals";
 import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import { borderlessSameDayCards } from "../../../../lib/same-day-cards-1206";
 import { GygCompareButton } from "../../../../components/GygCompare";
@@ -512,6 +513,8 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
             티켓 수령, 인쇄, 날짜 변경). 기본 요금과 최대 3회 날짜 변경을 원하면 공식 사이트, 자국 통화 결제를
             원하면 클룩이며 클룩에서는 옵션별 변경 조건이 적용됩니다.
           </p>
+          {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
+          <KlookDeals ids={["code-yearendjpatt5"]} locale="ko" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={BORDERLESS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               클룩에서 팀랩 보더리스 시간 지정 티켓 예약 →

@@ -16,6 +16,7 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
+import KlookDeals from "../../../../components/KlookDeals";
 import NextBookingBlock from "../../../../components/NextBookingBlock";
 import KlookStayAreas from "../../../../components/KlookStayAreas";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
@@ -647,6 +648,8 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
               붐비는 날 하루이고 인기 어트랙션을 타고 싶다면 익스프레스 패스 7, 비교적 한가한 날이거나 상위 몇
               개만 원한다면 익스프레스 패스 4, 슈퍼 닌텐도 월드 방문이 주목적이라면 입장 확약권이 포함된 버전을 고르세요.
             </p>
+            {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
+            <KlookDeals ids={["usj-b1g1", "usj-kr-express1"]} locale="ko" />
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={koUsjStudioPass.url} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
                 클룩에서 스튜디오 패스 날짜·가격 확인 →

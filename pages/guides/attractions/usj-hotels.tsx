@@ -1,6 +1,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import KlookLink from "../../../components/KlookLink";
+import KlookDeals from "../../../components/KlookDeals";
 import KlookTourPicks from "../../../components/KlookTourPicks";
 import KlookStayAreas from "../../../components/KlookStayAreas";
 import { STAY22_OSAKA_MAPS, stay22MapsWithout } from "../../../lib/stay22";
@@ -516,6 +517,8 @@ export default function UsjHotelsPage({ updated }: { updated: PageUpdated }) {
             walk: you can be at the gates at opening, which is when app slots are easiest to get. Read on{" "}
             <a href="https://www.usj.co.jp/web/en/us/enjoy/numbered-ticket/timed-entry-ticket" target="_blank" rel="noopener">usj.co.jp</a>, {CHECKED}.
           </p>
+          {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
+          <KlookDeals ids={["usj-b1g1"]} />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={usjStudioPassUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               USJ Studio Pass on Klook →

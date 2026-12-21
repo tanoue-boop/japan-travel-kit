@@ -6,6 +6,7 @@ import KlookTripPrep from "../../../components/KlookTripPrep";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
+import KlookDeals from "../../../components/KlookDeals";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import {
   kyotoNaraArashiyamaTour,
@@ -456,6 +457,8 @@ export default function OsakaAttractionsPassPage({ updated }: { updated: PageUpd
                 <p className={styles.verdictStatValue}>E-ticket only</p>
               </div>
             </div>
+            {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
+            <KlookDeals ids={["code-oap5offyearend"]} />
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={OSAKA_AMAZING_PASS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
                 Osaka Amazing Pass →

@@ -16,6 +16,7 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
+import KlookDeals from "../../../../components/KlookDeals";
 import NextBookingBlock from "../../../../components/NextBookingBlock";
 import KlookStayAreas from "../../../../components/KlookStayAreas";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
@@ -799,6 +800,8 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             (รายชื่อเครื่องเล่นและเวลาเข้าโซน Super Nintendo World ของแต่ละเวอร์ชัน) ช่วงราคาคือปฏิทินของ WEB Ticket Store สำหรับวันเข้าสวน 11 ธันวาคม 2026 – 11 กุมภาพันธ์ 2027 นับเฉพาะวันที่ยังขายอยู่ เวอร์ชันที่ขายเปลี่ยนตามวันเข้าสวน
             WEB Ticket Store จะแสดงเวอร์ชันที่ซื้อได้หลังเลือกวันและจำนวนคน จึงควรดูรายการที่รวมของวันคุณในหน้าชำระเงิน
           </p>
+          {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
+          <KlookDeals ids={["usj-b1g1"]} locale="th" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={thUsjStudioPass.url} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
               ดู Studio Pass USJ บน Klook →

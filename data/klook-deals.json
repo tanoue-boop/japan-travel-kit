@@ -1,0 +1,78 @@
+{
+  "_comment": "Klook year-end deals shown by components/KlookDeals.tsx above a page's main Klook button. Source: the public Klook affiliate sheet linked from the 18 Dec 2026 'More Holiday Deals' mail (docs.google.com/spreadsheets/d/1Au7mXx-sgH2jq3azvAwi5XgZqN0Q3YR1g9Ut9GcbtZQ, tabs 'Hero Deals Picks' and 'Year-End Promo Codes', read 21 Dec 2026). start / end are inclusive calendar dates; a deal is shown from 00:00 JST on start until 23:59 JST on end, checked against the reader's clock after hydration (and against the build date in the prerendered HTML). {end} in a text is replaced with the localized end date. No links live here: each box sits directly above the page's existing Klook button for the same product.",
+  "deals": {
+    "usj-b1g1": {
+      "activity": 46604,
+      "package": "[Buy 1 Get 1] 1-day Studio Pass",
+      "start": "2026-12-18",
+      "end": "2027-02-14",
+      "excludedOrigins": "Exclude ANZ, EU, US, VN, ME and IN",
+      "title": {
+        "en": "Klook deal for Asia-based travelers: buy 1, get 1 free",
+        "ko": "클룩 특가: 스튜디오 패스 1장 사면 1장 무료 (대상 지역 있음)",
+        "zh-tw": "Klook 優惠：USJ 門票買一送一（限部分地區）",
+        "zh-cn": "Klook 优惠：USJ 门票买一送一（限部分地区）",
+        "th": "ดีลจาก Klook: ซื้อ 1 แถม 1 (เฉพาะบางประเทศ)"
+      },
+      "text": {
+        "en": "On Klook's Studio Pass listing, the package \"[Buy 1 Get 1] 1-day Studio Pass\" gives a second 1-day Studio Pass free, until {end}. Bookings from Australia, New Zealand, the EU, the US, Vietnam, the Middle East and India are not eligible.",
+        "ko": "클룩 스튜디오 패스 상품의 「[Buy 1 Get 1] 1-day Studio Pass」 옵션을 고르면 1일권 1장을 사면 1장이 무료입니다. {end}까지. 호주·뉴질랜드, EU, 미국, 베트남, 중동, 인도에서 하는 예약은 대상이 아닙니다.",
+        "zh-tw": "在 Klook 的 Studio Pass 商品頁選擇「[Buy 1 Get 1] 1-day Studio Pass」方案，買 1 張 1 日券送 1 張，至 {end}。澳洲、紐西蘭、歐盟、美國、越南、中東、印度的預訂不適用。",
+        "zh-cn": "在 Klook 的 Studio Pass 商品页选择「[Buy 1 Get 1] 1-day Studio Pass」套餐，买 1 张 1 日券送 1 张，至 {end}。澳大利亚、新西兰、欧盟、美国、越南、中东、印度的预订不适用。",
+        "th": "ในหน้า Studio Pass บน Klook เลือกแพ็กเกจ \"[Buy 1 Get 1] 1-day Studio Pass\" ซื้อบัตร 1 วัน 1 ใบ รับฟรีอีก 1 ใบ ถึง {end} การจองจากออสเตรเลีย นิวซีแลนด์ สหภาพยุโรป สหรัฐอเมริกา เวียดนาม ตะวันออกกลาง และอินเดียไม่เข้าร่วม"
+      }
+    },
+    "usj-kr-express1": {
+      "activity": 46604,
+      "package": "1-day + free Express 1",
+      "start": "2026-12-18",
+      "end": "2027-02-14",
+      "origins": "KR",
+      "title": {
+        "ko": "클룩 한국 예약 전용: 1일권 + 익스프레스 패스 1 무료"
+      },
+      "text": {
+        "ko": "같은 상품의 「1-day + free Express 1」 옵션은 1일권에 익스프레스 패스 1이 무료로 포함됩니다. 한국에서 하는 예약 대상, {end}까지."
+      }
+    },
+    "code-yearendjpatt5": {
+      "code": "YEARENDJPATT5",
+      "activities": [70672, 221924, 7254, 41174, 15334, 48327, 59360, 2424, 2276, 44688, 20707, 25300],
+      "start": "2026-11-09",
+      "end": "2026-12-31",
+      "title": {
+        "en": "Klook year-end code",
+        "ko": "클룩 연말 할인 코드",
+        "zh-tw": "Klook 年末優惠碼",
+        "zh-cn": "Klook 年末优惠码",
+        "th": "โค้ดส่วนลดปลายปีของ Klook"
+      },
+      "text": {
+        "en": "5% off the Klook admission ticket for this attraction (up to US$3), until {end}. Enter the code at checkout.",
+        "ko": "클룩에서 이 시설의 입장권 5% 할인(최대 US$3), {end}까지. 결제 화면에서 코드를 입력하세요.",
+        "zh-tw": "在 Klook 購買此景點的門票折 5%（最多 US$3），至 {end}。結帳時輸入優惠碼。",
+        "zh-cn": "在 Klook 购买此景点的门票减 5%（最多 US$3），至 {end}。结账时输入优惠码。",
+        "th": "ลด 5% สำหรับบัตรเข้าชมสถานที่นี้บน Klook (สูงสุด US$3) ถึง {end} ใส่โค้ดตอนชำระเงิน"
+      }
+    },
+    "code-oap5offyearend": {
+      "code": "OAP5OFFYEAREND",
+      "activities": [82312],
+      "start": "2026-11-09",
+      "end": "2026-12-31",
+      "excludedOrigins": "All exclude KR",
+      "title": {
+        "en": "Klook year-end code",
+        "zh-tw": "Klook 年末優惠碼",
+        "zh-cn": "Klook 年末优惠码",
+        "th": "โค้ดส่วนลดปลายปีของ Klook"
+      },
+      "text": {
+        "en": "5% off the Osaka Amazing Pass on Klook (up to US$3), until {end}. Enter the code at checkout. Bookings from South Korea are not eligible.",
+        "zh-tw": "在 Klook 購買大阪周遊卡折 5%（最多 US$3），至 {end}。結帳時輸入優惠碼。韓國的預訂不適用。",
+        "zh-cn": "在 Klook 购买大阪周游卡减 5%（最多 US$3），至 {end}。结账时输入优惠码。韩国的预订不适用。",
+        "th": "ลด 5% สำหรับ Osaka Amazing Pass บน Klook (สูงสุด US$3) ถึง {end} ใส่โค้ดตอนชำระเงิน การจองจากเกาหลีใต้ไม่เข้าร่วม"
+      }
+    }
+  }
+}
