@@ -69,6 +69,9 @@ export const jbtUrls = {
   tokyoNagoya: withVia(`${JBT}/tokyo-to-nagoya`),
   osakaHiroshima: withVia(`${JBT}/osaka-to-hiroshima`),
   tokyoIshikawa: withVia(`${JBT}/tokyo-to-ishikawa`),
+  // 200 on 21 Dec 2026 (task jtk-20261221-01: best-ski-resorts-japan, Hakuba / Nozawa / Shiga via Nagano).
+  // There is no tokyo-to-echigo-yuzawa page (404).
+  tokyoNagano: withVia(`${JBT}/tokyo-to-nagano`),
   booking: withVia(`${JBT}/guide/booking`),
   luggage: withVia(`${JBT}/articles/blog/shinkansen-luggage-size`),
   faq: withVia(`${JBT}/faq`),

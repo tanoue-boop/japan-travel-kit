@@ -436,7 +436,8 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
               <Link href="/guides/attractions/niseko-lift-ticket">Niseko lift pass</Link>; which village to book is in{" "}
               <Link href="/guides/attractions/where-to-stay-in-niseko">where to stay in Niseko</Link>; what to do
               with the days once you arrive is the 5-day{" "}
-              <Link href="/guides/attractions/niseko-5-day-itinerary">Niseko itinerary</Link>.
+              <Link href="/guides/attractions/niseko-5-day-itinerary">Niseko itinerary</Link>. Niseko against Rusutsu, Kiroro
+              and Hakuba is in the <Link href="/guides/attractions/best-ski-resorts-japan">best ski resorts in Japan</Link> table.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={nisekoResortShuttleBus.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

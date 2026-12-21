@@ -411,7 +411,8 @@ export default function TokyoSnowDayTripPage({ updated }: { updated: PageUpdated
               GALA Yuzawa from Tokyo
             </Link>{" "}
             guide covers the ski version: the direct shinkansen from Tokyo Station, the JR Pass rules, and
-            GALA&apos;s lift and rental prices.
+            GALA&apos;s lift and rental prices. For a ski trip of several days, the{" "}
+            <Link href="/guides/attractions/best-ski-resorts-japan">best ski resorts in Japan</Link> compares Hakuba, Nozawa, Niseko and 13 other resorts.
           </p>
         </section>
 

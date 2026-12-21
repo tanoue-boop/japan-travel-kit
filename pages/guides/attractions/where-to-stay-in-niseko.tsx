@@ -478,6 +478,7 @@ export default function WhereToStayInNisekoPage({ updated }: { updated: PageUpda
             exclude skiing and snowboarding unless winter-sports cover is added, and some exclude off-piste and backcountry
             terrain — see our guide to{" "}
             <Link href="/guides/money/japan-ski-travel-insurance">travel insurance for skiing and snowboarding in Japan</Link>.
+            Niseko against Hakuba, Rusutsu and the other big resorts is in our <Link href="/guides/attractions/best-ski-resorts-japan">best ski resorts in Japan</Link> comparison.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={NISEKO_HOTELS} {...kBtn} className={styles.pickCta}>

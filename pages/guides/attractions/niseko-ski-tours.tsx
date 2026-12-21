@@ -983,7 +983,8 @@ export default function NisekoSkiToursPage({ updated }: { updated: PageUpdated }
             <Link href="/guides/attractions/nozawa-onsen-ski">Nozawa Onsen ski</Link> guides cover the two
             Nagano resorts you reach from Tokyo by shinkansen and bus rather than by plane, and the{" "}
             <Link href="/guides/attractions/japan-ski-trip-itinerary">Japan ski trip itinerary</Link> sets a
-            10-day Niseko plan beside a 7-day Nagano one. For non-skiers in your party, the{" "}
+            10-day Niseko plan beside a 7-day Nagano one. To weigh Niseko against Rusutsu, Furano, Hakuba and the
+            rest on price, see the <Link href="/guides/attractions/best-ski-resorts-japan">best ski resorts in Japan</Link> compared. For non-skiers in your party, the{" "}
             <Link href="/guides/attractions/jigokudani-snow-monkey-tour">Jigokudani snow monkey tour</Link>{" "}
             and the{" "}
             <Link href="/guides/attractions/takayama-shirakawago-tour">Takayama and Shirakawa-go tour</Link>{" "}

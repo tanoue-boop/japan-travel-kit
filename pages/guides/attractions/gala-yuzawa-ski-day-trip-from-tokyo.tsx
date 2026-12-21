@@ -1554,7 +1554,8 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
             <Link href="/guides/attractions/nozawa-onsen-ski">Nozawa Onsen ski</Link> guide the
             hot-spring village resort off Iiyama Station. The{" "}
             <Link href="/guides/attractions/japan-ski-trip-itinerary">Japan ski trip itinerary</Link> lays
-            out how many nights go where on a 7- or 10-day ski week. A
+            out how many nights go where on a 7- or 10-day ski week, and our{" "}
+            <Link href="/guides/attractions/best-ski-resorts-japan">best ski resorts in Japan</Link> table puts GALA beside 15 other resorts on price and travel time. A
             February trip north can be built around the{" "}
             <Link href="/guides/attractions/sapporo-snow-festival-tours">Sapporo Snow Festival tours</Link>{" "}
             on 4–11 February 2027, with an{" "}

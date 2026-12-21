@@ -380,7 +380,9 @@ export default function SapporoSkiDayTripPage({ updated }: { updated: PageUpdate
             ride. For nights at the resort, lessons and the four Niseko areas, see the{" "}
             <Link href="/guides/attractions/niseko-ski-tours">Niseko ski tours guide</Link>; the ski buses and the
             Chuo Bus with their winter times are in the{" "}
-            <Link href="/guides/transport/sapporo-to-niseko-transfer">Sapporo to Niseko bus</Link> guide.
+            <Link href="/guides/transport/sapporo-to-niseko-transfer">Sapporo to Niseko bus</Link> guide. Teine, Kiroro,
+            Rusutsu and Niseko are set against the Honshu resorts on price and season in the{" "}
+            <Link href="/guides/attractions/best-ski-resorts-japan">best ski resorts in Japan</Link> table.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={nisekoHirafuLiftPassBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

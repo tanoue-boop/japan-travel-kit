@@ -408,6 +408,16 @@ export const attractionArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    // Added 21 Dec 2026 (task jtk-20261221-01): the "which resort?" hub over the lift-ticket pages.
+    href: "/guides/attractions/best-ski-resorts-japan",
+    badge: "Ski",
+    title: "Best Ski Resorts in Japan 2026-27: 16 Compared by Price",
+    desc: "16 Japan ski resorts in one table: adult day tickets from ¥7,500 to ¥16,700, seasons and time from Tokyo or Sapporo; Hakuba or Niseko for a first trip, GALA Yuzawa 71 min from Tokyo.",
+    group: "daytrips",
+    // Same group and city as japan-ski-trip-itinerary: the nationwide ski pages.
+    city: "other",
+  },
+  {
     // Added 8 Dec 2026 (task jtk-20261208-01).
     href: "/guides/attractions/niseko-5-day-itinerary",
     badge: "Ski itinerary",
@@ -1939,7 +1949,7 @@ export const attractionArticles: GuideArticle[] = [
     href: "/guides/attractions/rusutsu-lift-ticket",
     badge: "Ski",
     title: "Rusutsu Lift Ticket Prices 2026-27: Day, 5 Hour & Online",
-    desc: "Regular season from 19 Dec: ¥16,700 a day at the counter or ¥13,200 online for adults; children 4–12 ¥6,400 online; opening postponed (27 Nov notice).",
+    desc: "Regular season from 19 Dec: ¥16,700 a day at the counter or ¥13,200 online for adults; children 4–12 ¥6,400 online; most trails open (21 Dec notice).",
     group: "experiences",
     city: "other",
   },

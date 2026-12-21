@@ -548,6 +548,8 @@ export default function JapanSkiTripItineraryPage({ updated }: { updated: PageUp
             <Link href="/guides/attractions/hakuba-5-day-ski-itinerary">Hakuba ski itinerary</Link>; lift prices are in the{" "}
             <Link href="/guides/attractions/hakuba-happo-one-lift-ticket">Happo-One lift pass</Link> and{" "}
             <Link href="/guides/attractions/hakuba-goryu-47-lift-ticket">Hakuba Goryu &amp; 47 lift pass</Link> guides.
+            Still choosing the resort? The <Link href="/guides/attractions/best-ski-resorts-japan">best ski resorts in Japan</Link> table sets 16 resorts&apos; day tickets,
+            seasons and travel time from Tokyo or Sapporo side by side.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={hakubaHotelsUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

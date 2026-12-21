@@ -1621,7 +1621,8 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
             one-mountain village with its free public baths. This page is a sightseeing winter with snow
             in it; when skiing is the main reason for the trip, the{" "}
             <Link href="/guides/attractions/japan-ski-trip-itinerary">Japan ski trip itinerary</Link> gives
-            7- and 10-day plans built around four or more nights at a resort.
+            7- and 10-day plans built around four or more nights at a resort, and the{" "}
+            <Link href="/guides/attractions/best-ski-resorts-japan">best ski resorts in Japan</Link> table helps pick that resort on price and travel time.
           </p>
           <div className={styles.pickCtaRow}>
             <KlookLink href={galaNaebaSkiDayTripTokyo.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

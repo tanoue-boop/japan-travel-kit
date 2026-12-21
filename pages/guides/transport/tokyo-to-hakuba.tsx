@@ -603,7 +603,8 @@ export default function TokyoToHakubaPage({ updated }: { updated: PageUpdated })
             <Link href="/guides/attractions/where-to-stay-in-hakuba">where to stay in Hakuba</Link>; lift tickets and
             packages are in <Link href="/guides/attractions/hakuba-ski-tours">Hakuba ski tours</Link>; what to do once
             you arrive, day by day, is in the 5-day{" "}
-            <Link href="/guides/attractions/hakuba-5-day-ski-itinerary">Hakuba ski itinerary</Link>.
+            <Link href="/guides/attractions/hakuba-5-day-ski-itinerary">Hakuba ski itinerary</Link>. Resorts closer to Tokyo
+            than Hakuba, such as GALA Yuzawa and Naeba, are compared in our <Link href="/guides/attractions/best-ski-resorts-japan">best ski resorts in Japan</Link> table.
           </p>
           <p className={styles.bodyText} style={note}>
             Last checked: 2026-12-09 — {ext(ALPICO_NAGANO_URL, "Alpico, Nagano–Hakuba")} (winter timetable and fare

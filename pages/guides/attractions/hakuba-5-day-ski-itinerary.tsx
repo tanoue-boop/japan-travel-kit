@@ -404,7 +404,8 @@ export default function Hakuba5DaySkiItineraryPage({ updated }: { updated: PageU
             with Tokyo nights on either side, see the{" "}
             <Link href="/guides/attractions/japan-ski-trip-itinerary">Japan ski trip itinerary</Link>; for
             Nozawa Onsen instead of Hakuba,{" "}
-            <Link href="/guides/attractions/nozawa-onsen-ski">Nozawa Onsen ski</Link>.
+            <Link href="/guides/attractions/nozawa-onsen-ski">Nozawa Onsen ski</Link>. Hakuba against Niseko and 14 other
+            resorts is in the <Link href="/guides/attractions/best-ski-resorts-japan">best ski resorts in Japan</Link> table.
           </p>
           <p className={styles.bodyText} style={sourceNote}>
             Last checked: {CHECKED} — {ext(HV_TICKET_URL, "hakubavalley.com/en/ticket_en/")}.

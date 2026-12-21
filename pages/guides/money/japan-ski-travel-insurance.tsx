@@ -1330,7 +1330,8 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
             <Link href="/guides/attractions/nozawa-onsen-ski">Nozawa Onsen ski</Link> (one mountain above a
             hot-spring village) guides, and the{" "}
             <Link href="/guides/attractions/japan-ski-trip-itinerary">Japan ski trip itinerary</Link> shows
-            how many nights a 7- or 10-day ski trip spends at each.
+            how many nights a 7- or 10-day ski trip spends at each. Choosing the resort first? The{" "}
+            <Link href="/guides/attractions/best-ski-resorts-japan">best ski resorts in Japan</Link> table compares 16 by day-ticket price and season.
           </p>
           <Stay22Map place="hakuba" />
         </section>

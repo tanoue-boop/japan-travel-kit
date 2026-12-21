@@ -735,7 +735,8 @@ export default function HakubaSkiToursPage({ updated }: { updated: PageUpdated }
             <Link href="/guides/attractions/nozawa-onsen-ski">Nozawa Onsen ski</Link> guide covers the
             village off Iiyama, one stop beyond Nagano on the shinkansen, and the{" "}
             <Link href="/guides/attractions/japan-ski-trip-itinerary">Japan ski trip itinerary</Link> sets out
-            7- and 10-day plans with the nights in each. For a whole winter route, see our{" "}
+            7- and 10-day plans with the nights in each. Hakuba against Nozawa, Shiga Kogen, Niseko and 12 other
+            resorts on day-ticket price is in our <Link href="/guides/attractions/best-ski-resorts-japan">best ski resorts in Japan</Link> comparison. For a whole winter route, see our{" "}
             <Link href="/guides/attractions/japan-winter-itinerary">Japan winter itinerary</Link>, and the{" "}
             <Link href="/guides/transport/jr-east-pass">JR East Pass guide</Link> for whether the pass pays.
           </p>

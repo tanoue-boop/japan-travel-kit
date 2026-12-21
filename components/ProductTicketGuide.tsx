@@ -271,6 +271,15 @@ function GuideBody({ p, t, updatedLabel }: { p: ProductTicketGuideProps; t: Labe
 
         {p.underMainCta}
 
+        {/* jtk-20261221-01: every English lift-ticket page links the resort comparison hub. */}
+        {!t && p.route.endsWith("-lift-ticket") ? (
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.92rem" }}>
+            <strong>Compare all resorts:</strong> day-ticket prices, seasons and travel time from Tokyo or Sapporo for
+            16 resorts are side by side in our{" "}
+            <Link href="/guides/attractions/best-ski-resorts-japan">best ski resorts in Japan</Link> table.
+          </p>
+        ) : null}
+
         <EsimCtaTop />
 
         {p.sections.map((s) => (

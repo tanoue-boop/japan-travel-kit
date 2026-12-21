@@ -703,7 +703,8 @@ export default function NozawaOnsenSkiPage({ updated }: { updated: PageUpdated }
             <Link href="/guides/transport/tokyo-to-hakuba">Tokyo to Hakuba</Link> guide has that bus and the direct
             options from Shinjuku. To fit both into one
             trip, the <Link href="/guides/attractions/japan-ski-trip-itinerary">Japan ski trip itinerary</Link>{" "}
-            lays out 7- and 10-day plans with the nights in each place. For a whole winter
+            lays out 7- and 10-day plans with the nights in each place, and the{" "}
+            <Link href="/guides/attractions/best-ski-resorts-japan">best ski resorts in Japan</Link> table compares Nozawa&apos;s day ticket with 15 other resorts. For a whole winter
             route, see the <Link href="/guides/attractions/japan-winter-itinerary">Japan winter itinerary</Link>,
             and the <Link href="/guides/transport/jr-east-pass">JR East Pass guide</Link> for whether the pass
             pays.
