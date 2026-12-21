@@ -663,6 +663,15 @@ const SEARCH_TERMS = {
     ko: "도마무 아이스 빌리지",
     th: "หมู่บ้านน้ำแข็ง โทมามุ",
   },
+  // Added 2026-12-22 (jtk-20261222-TR03): smartEX guide as each market searches it — 스마트EX 예약 방법 (Korea),
+  // smartEX 教學 (Taiwan / Hong Kong), smartEX 新干线订票教程 (Singapore / Malaysia) and SmartEX วิธีจองตั๋วชินคันเซ็น
+  // (Thailand).
+  "/guides/transport/smartex-guide": {
+    "zh-tw": "smartEX 教學",
+    "zh-cn": "smartEX 新干线订票教程",
+    ko: "스마트EX 예약 방법",
+    th: "SmartEX วิธีจองตั๋วชินคันเซ็น",
+  },
   // Added 2026-12-22 (jtk-20261222-TR02): Shirakawa-go bus as each market searches it — 시라카와고 버스 예약
   // (Korea), 白川鄉巴士 預約 (Taiwan / Hong Kong), 白川乡巴士 预约 (Singapore / Malaysia) and รถบัสไปชิราคาวาโกะ
   // (Thailand).

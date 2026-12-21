@@ -228,6 +228,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen",
           "/zh-tw/guides/transport/tokyo-to-kyoto",
           "/zh-tw/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
+          "/zh-tw/guides/transport/smartex-guide",
           "/zh-tw/guides/transport/osaka-metro-pass",
           "/zh-tw/guides/attractions/tokyo-subway-ticket",
           "/zh-tw/guides/transport/tokyo-wide-pass",
@@ -398,6 +399,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "希望號約 2 小時 15 分、smartEX 指定席 ¥13,970，夜行巴士 ¥2,500 起。JR Pass 只走一趟來回不划算，看富士山坐右側 E 座，以及抵達京都前該預訂什麼。",
       "/zh-tw/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking":
         "東京到京都新幹線購票：smartEX 希望號指定席 ¥13,970，Japan Bullet Train 英文購票 ¥16,550 起。乘車日 1 個月前 10:00 開賣，每天 154 班，用 QR 碼通過東京與京都的驗票閘門。",
+      "/zh-tw/guides/transport/smartex-guide":
+        "smartEX 教學：JR 官方新幹線訂票服務免年費，年滿 18 歲可用通過 3-D Secure 驗證的海外信用卡註冊。東海道、山陽、九州新幹線乘車 1 個月前日本時間 10:00 開賣，東京到京都希望號指定席 ¥13,970，用 QR Code 或 IC 卡進站；不能與 JR Pass 併用。",
       "/zh-tw/guides/transport/osaka-metro-pass":
         "Enjoy Eco Card 平日 ¥820、週末 ¥620、兒童 ¥310，平日搭第 4 次 ¥240 區間起就划算。26 小時券與 48 小時券已停售，兩天改用 ¥1,200 的 Yoh-okoshi 30h Pass，以及與大阪周遊卡的比較。",
       "/zh-tw/guides/attractions/tokyo-subway-ticket":
@@ -591,6 +594,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen",
           "/zh-cn/guides/transport/tokyo-to-kyoto",
           "/zh-cn/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
+          "/zh-cn/guides/transport/smartex-guide",
           "/zh-cn/guides/transport/osaka-metro-pass",
           "/zh-cn/guides/attractions/tokyo-subway-ticket",
           "/zh-cn/guides/transport/tokyo-wide-pass",
@@ -761,6 +765,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "希望号约 2 小时 15 分、smartEX 指定席 ¥13,970，夜行巴士 ¥2,500 起。JR Pass 只走一次往返不划算，看富士山坐右侧 E 座，以及到达京都前该预订什么。",
       "/zh-cn/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking":
         "东京到京都新干线订票：smartEX 希望号指定席 ¥13,970，Japan Bullet Train 英文订票 ¥16,550 起。乘车日 1 个月前 10:00 开售，每天 154 班，用二维码通过东京和京都的检票口。",
+      "/zh-cn/guides/transport/smartex-guide":
+        "smartEX 新干线订票教程：JR 官方新干线订票服务免年费，年满 18 岁可用通过 3-D Secure 验证的境外信用卡注册。东海道、山阳、九州新干线乘车 1 个月前日本时间 10:00 开售，东京到京都希望号指定席 ¥13,970，凭二维码或 IC 卡进站；不能和 JR Pass 一起使用。",
       "/zh-cn/guides/transport/osaka-metro-pass":
         "Enjoy Eco Card 平日 ¥820、周末 ¥620、儿童 ¥310，平日乘第 4 次 ¥240 区间起就划算。26 小时券与 48 小时券已停售，两天改用 ¥1,200 的 Yoh-okoshi 30h Pass，以及与大阪周游卡的比较。",
       "/zh-cn/guides/attractions/tokyo-subway-ticket":
@@ -963,6 +969,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/kyoto-to-tokyo-shinkansen",
           "/ko/guides/transport/tokyo-to-kyoto",
           "/ko/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
+          "/ko/guides/transport/smartex-guide",
           "/ko/guides/transport/osaka-metro-pass",
           "/ko/guides/attractions/tokyo-subway-ticket",
           "/ko/guides/transport/tokyo-wide-pass",
@@ -1033,6 +1040,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "노조미 약 2시간 15분, smartEX 지정석 ¥13,970, 야간버스는 ¥2,500부터입니다. JR 패스는 왕복만으로는 이득이 아니며, 후지산은 오른쪽 E석에서 보입니다.",
       "/ko/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking":
         "도쿄 교토 신칸센 예매: smartEX 노조미 지정석 ¥13,970, Japan Bullet Train 영어 예매 ¥16,550부터. 승차일 1개월 전 10:00에 판매가 시작되고 하루 154편이며, QR 코드로 도쿄역과 교토역 개찰구를 통과합니다.",
+      "/ko/guides/transport/smartex-guide":
+        "스마트EX 예약 방법: JR 공식 신칸센 예약 서비스로 연회비가 없고, 만 18세 이상이면 3-D Secure 인증을 통과하는 해외 발급 카드로 회원가입할 수 있습니다. 도카이도·산요·규슈 신칸센은 승차 1개월 전 일본 시간 10:00에 판매가 시작되며 도쿄–교토 노조미 지정석은 ¥13,970, QR코드나 IC 카드로 탑승하고 JR 패스와는 함께 쓸 수 없습니다.",
       "/ko/guides/transport/osaka-metro-pass":
         "엔조이 에코 카드는 평일 ¥820, 주말 ¥620, 어린이 ¥310이며, 평일에는 ¥240 구간을 4회 이상 이용하면 더 저렴합니다. 26시간권과 48시간권은 판매가 끝났고, 이틀이라면 ¥1,200인 요오코시 30h 패스를 오사카 주유패스와 비교했습니다.",
       "/ko/guides/attractions/tokyo-subway-ticket":
@@ -1313,6 +1322,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/kyoto-to-tokyo-shinkansen",
           "/th/guides/transport/tokyo-to-kyoto",
           "/th/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
+          "/th/guides/transport/smartex-guide",
           "/th/guides/transport/osaka-metro-pass",
           "/th/guides/attractions/tokyo-subway-ticket",
           "/th/guides/transport/tokyo-wide-pass",
@@ -1383,6 +1393,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "โนโซมิราว 2 ชม. 15 นาที smartEX แบบระบุที่นั่ง ¥13,970 รถบัสกลางคืนเริ่ม ¥2,500 JR Pass ไม่คุ้มค่าถ้าใช้แค่ไปกลับ และนั่งที่นั่ง E ฝั่งขวาเพื่อชมภูเขาไฟฟูจิ",
       "/th/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking":
         "จองตั๋วชินคันเซ็น โตเกียว เกียวโต: โนโซมิแบบระบุที่นั่งบน smartEX ¥13,970, Japan Bullet Train ภาษาอังกฤษเริ่ม ¥16,550 เปิดขาย 1 เดือนก่อนเวลา 10:00 น. วันละ 154 เที่ยว และสแกน QR ที่ประตูตรวจตั๋วโตเกียวและเกียวโต",
+      "/th/guides/transport/smartex-guide":
+        "SmartEX วิธีจองตั๋วชินคันเซ็น: บริการจองของ JR เอง ไม่มีค่าสมาชิกรายปี อายุ 18 ปีขึ้นไปสมัครด้วยบัตรเครดิตต่างประเทศที่ผ่าน 3-D Secure ได้ ชินคันเซ็นสายโทไกโด ซันโย คิวชู เปิดขาย 10:00 น. เวลาญี่ปุ่น 1 เดือนก่อนเดินทาง โนโซมิโตเกียว–เกียวโตแบบระบุที่นั่ง ¥13,970 สแกน QR Code หรือแตะบัตร IC ขึ้นรถ ใช้ร่วมกับ JR Pass ไม่ได้",
       "/th/guides/transport/osaka-metro-pass":
         "Enjoy Eco Card วันธรรมดา ¥820 วันหยุด ¥620 เด็ก ¥310 เริ่มคุ้มเมื่อนั่งช่วง ¥240 ครบ 4 รอบในวันธรรมดา ตั๋ว 26 และ 48 ชั่วโมงเลิกขายแล้ว ถ้าเที่ยว 2 วันใช้ Yoh-okoshi 30h Pass ¥1,200 พร้อมเทียบกับ Osaka Amazing Pass",
       "/th/guides/attractions/tokyo-subway-ticket":

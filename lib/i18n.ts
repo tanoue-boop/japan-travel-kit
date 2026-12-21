@@ -1737,6 +1737,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "หมู่บ้านน้ำแข็ง โทมามุ (Ice Village) 2026-27: วันเปิด เวลา และวิธีเดินทาง",
     thLabel: "หมู่บ้านน้ำแข็ง โทมามุ",
   },
+  // Added 2026-12-22 (task jtk-20261222-TR03): smartEX guide (GSC 28 days 925 impressions at 7.0, the most of the
+  // untranslated shinkansen pages; Klook 2% shinkansen + Japan Bullet Train), linked from the tokyo-to-kyoto-shinkansen-
+  // ticket-booking, jr-pass-guide and ShinkansenWhereToBuy editions. Titles lead with the task's search terms:
+  // 스마트EX 예약 방법 (Korea), smartEX 教學 (Taiwan / Hong Kong), smartEX 新干线订票教程 (Singapore / Malaysia) and
+  // SmartEX วิธีจองตั๋วชินคันเซ็น (Thailand).
+  {
+    en: "/guides/transport/smartex-guide",
+    zhTw: "/zh-tw/guides/transport/smartex-guide",
+    zhTitle: "smartEX 教學 2026：新幹線訂票、註冊與海外信用卡付款",
+    zhLabel: "smartEX 教學",
+    zhCn: "/zh-cn/guides/transport/smartex-guide",
+    zhCnTitle: "smartEX 新干线订票教程 2026：注册与境外信用卡付款",
+    zhCnLabel: "smartEX 新干线订票教程",
+    ko: "/ko/guides/transport/smartex-guide",
+    koTitle: "스마트EX 예약 방법 2026: 신칸센 회원가입·해외 카드 결제",
+    koLabel: "스마트EX 예약 방법",
+    th: "/th/guides/transport/smartex-guide",
+    thTitle: "SmartEX วิธีจองตั๋วชินคันเซ็น 2026: สมัครสมาชิกและจ่ายด้วยบัตรเครดิตต่างประเทศ",
+    thLabel: "SmartEX วิธีจองตั๋วชินคันเซ็น",
+  },
   // Added 2026-12-22 (task jtk-20261222-TR02): Shirakawa-go bus (Klook ad id 1608494 second of all ads by
   // clicks on 20 Dec; light-up evenings 11–31 Jan 2027), linked with the shirakawago-winter-light-up and
   // kansai-hokuriku-area-pass editions. Titles lead with the task's search terms: 시라카와고 버스 예약 (Korea),

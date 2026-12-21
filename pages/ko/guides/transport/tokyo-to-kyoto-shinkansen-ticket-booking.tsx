@@ -196,7 +196,7 @@ export default function KoTokyoKyotoTicketBookingPage({ updated }: { updated: Pa
         <p className={styles.bodyText}>
           smartEX에서 직접 예매하려면 먼저 3-D Secure 인증을 통과하는 카드로 회원 가입해야 합니다. 가입 방법, 사용할 수
           있는 카드, QR 코드·IC 카드 탑승은{" "}
-          <Link href="/guides/transport/smartex-guide" style={linkStyle}>smartEX 이용 가이드(영어)</Link>에 정리했습니다.
+          <Link href="/ko/guides/transport/smartex-guide" style={linkStyle}>smartEX 예약 방법 가이드</Link>에 정리했습니다.
         </p>
         <HotelStayBlock city="kyoto" as="h3" locale={LOCALE} />
       </section>

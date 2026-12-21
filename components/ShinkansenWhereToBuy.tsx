@@ -108,15 +108,21 @@ const T = {
     jbtTerms: "Japan Bullet Train 약관(수수료)",
     jbtFaq: "Japan Bullet Train FAQ(탑승)",
     jbtIshikawa: "",
-    jreFaq: "",
-    jreE: "",
+    jreFaq: "JR 동일본 FAQ",
+    jreE: "JR 동일본 신칸센 e티켓",
     btn: "Japan Bullet Train에서 영어로 예약 →",
     guidePre: "회원 가입, 해외 카드 결제, QR 코드 탑승 방법은 ",
     guideLink: "smartEX",
-    guidePost: " 가이드(영어)에 단계별로 정리했습니다.",
+    guidePost: " 가이드에 단계별로 정리했습니다.",
     guideHokurikuPre: "",
     guideHokurikuLink: "",
     guideHokurikuPost: "",
+    sxH2: "smartEX, Japan Bullet Train, JR-EAST 중 무엇을 써야 할까요?",
+    sxLead: `도쿄–나고야–교토–오사카–히로시마–하카타–가고시마는 smartEX, 도호쿠·호쿠리쿠 등 JR 동일본 노선은 JR-EAST Train Reservation을 이용하세요(둘 다 수수료 없음). 두 구간을 영어로 한 번에 주문하고 싶거나 카드가 smartEX의 3-D Secure 인증을 통과하지 못하면 Japan Bullet Train을 이용하세요(1인·편도 1회당 ${JBT_FEE}).`,
+    sxVerdict: ["결론", "JR 공식 사이트: 수수료 없음", "세 곳 모두 종이 승차권이 필요 없음", "세 곳 모두 영어 지원", "도카이도·산요·규슈는 smartEX, 도호쿠·호쿠리쿠는 JR-EAST, 두 구간을 한 번에 주문하려면 Japan Bullet Train"],
+    sxJre: ["JR-EAST Train Reservation (JR 동일본 공식 사이트)", "없음 (가입 무료)", "불필요: IC 카드에 연결한 신칸센 e티켓 이용 시(1인당 카드 1장). 역에서 발급받을 수도 있음", "지원", "도호쿠·홋카이도·조에쓰·야마가타·아키타·호쿠리쿠 신칸센(도카이도·산요 신칸센은 제외)"],
+    sxSx: ["smartEX (JR 도카이·JR 서일본·JR 규슈 사이트·앱)", "없음 (연회비 없음)", "불필요: 개찰구에서 QR 티켓 또는 등록한 IC 카드 (발권기 수령은 2027년 3월 31일 종료)", "지원 (사이트·앱)", "도카이도·산요·규슈 신칸센을 직접 예약"],
+    sxJbt: ["Japan Bullet Train (예약 대행)", `1인·편도 1회당 ${JBT_FEE}`, "도카이도·산요·규슈는 불필요(개찰구에서 QR 스캔), 그 밖의 노선은 QR을 종이 승차권으로 교환", "지원 (주문·문의)", "JR 동일본과 JR 도카이·서일본·규슈 노선을 영어로 한 번에 주문하는 경우, smartEX에 카드 등록이 안 되는 경우"],
   },
   "zh-tw": {
     h3: "該用 smartEX、Japan Bullet Train 還是在車站買？",
@@ -135,15 +141,21 @@ const T = {
     jbtTerms: "Japan Bullet Train 條款（手續費）",
     jbtFaq: "Japan Bullet Train 常見問題（搭乘）",
     jbtIshikawa: "",
-    jreFaq: "",
-    jreE: "",
+    jreFaq: "JR 東日本常見問題",
+    jreE: "JR 東日本新幹線 e 車票",
     btn: "在 Japan Bullet Train 用英文預訂 →",
     guidePre: "註冊、用海外信用卡付款、以 QR 碼搭車的步驟，請看",
     guideLink: "smartEX",
-    guidePost: " 教學（英文）。",
+    guidePost: " 教學。",
     guideHokurikuPre: "",
     guideHokurikuLink: "",
     guideHokurikuPost: "",
+    sxH2: "smartEX、Japan Bullet Train 還是 JR-EAST：該用哪一個？",
+    sxLead: `東京–名古屋–京都–大阪–廣島–博多–鹿兒島用 smartEX，東北、北陸等 JR 東日本路線用 JR-EAST Train Reservation（兩者都不收手續費）；想用英文一次訂齊兩邊，或信用卡在 smartEX 無法通過 3-D Secure 驗證，就用 Japan Bullet Train（每人每趟單程 ${JBT_FEE}）。`,
+    sxVerdict: ["結論", "JR 官方網站：無手續費", "三者都不需要紙本車票", "三者都有英文", "東海道、山陽、九州用 smartEX；東北、北陸用 JR-EAST；兩邊一次訂齊用 Japan Bullet Train"],
+    sxJre: ["JR-EAST Train Reservation（JR 東日本官方網站）", "無（免費註冊）", "使用綁定 IC 卡的新幹線 e 車票則不需要（每人一張卡）；也可在車站取票", "有", "東北、北海道、上越、山形、秋田、北陸新幹線（不含東海道、山陽新幹線）"],
+    sxSx: ["smartEX（JR 東海、JR 西日本、JR 九州的網站與 App）", "無（無年費）", "不需要：在驗票閘門使用 QR 車票或已綁定的 IC 卡（售票機取票至 2027 年 3 月 31 日結束）", "有（網站與 App）", "自己訂東海道、山陽、九州新幹線"],
+    sxJbt: ["Japan Bullet Train（代訂）", `每人每趟單程 ${JBT_FEE}`, "東海道、山陽、九州不需要（在驗票閘門掃描 QR Code）；其他路線須把 QR Code 換成紙本車票", "有（下單與客服）", "用英文一次訂齊 JR 東日本與 JR 東海、西日本、九州的路線，或信用卡無法在 smartEX 註冊"],
   },
   "zh-cn": {
     h3: "该用 smartEX、Japan Bullet Train 还是在车站买？",
@@ -162,15 +174,21 @@ const T = {
     jbtTerms: "Japan Bullet Train 条款（手续费）",
     jbtFaq: "Japan Bullet Train 常见问题（乘车）",
     jbtIshikawa: "",
-    jreFaq: "",
-    jreE: "",
+    jreFaq: "JR 东日本常见问题",
+    jreE: "JR 东日本新干线电子车票",
     btn: "在 Japan Bullet Train 用英文预订 →",
     guidePre: "注册、用境外信用卡付款、凭 QR 码乘车的步骤，请看",
     guideLink: "smartEX",
-    guidePost: " 教程（英文）。",
+    guidePost: " 教程。",
     guideHokurikuPre: "",
     guideHokurikuLink: "",
     guideHokurikuPost: "",
+    sxH2: "smartEX、Japan Bullet Train 还是 JR-EAST：该用哪一个？",
+    sxLead: `东京–名古屋–京都–大阪–广岛–博多–鹿儿岛用 smartEX，东北、北陆等 JR 东日本线路用 JR-EAST Train Reservation（两者都不收手续费）；想用英文一次订齐两边，或信用卡在 smartEX 无法通过 3-D Secure 验证，就用 Japan Bullet Train（每人每趟单程 ${JBT_FEE}）。`,
+    sxVerdict: ["结论", "JR 官方网站：无手续费", "三者都不需要纸质车票", "三者都有英文", "东海道、山阳、九州用 smartEX；东北、北陆用 JR-EAST；两边一次订齐用 Japan Bullet Train"],
+    sxJre: ["JR-EAST Train Reservation（JR 东日本官方网站）", "无（免费注册）", "使用绑定 IC 卡的新干线电子车票则不需要（每人一张卡）；也可以在车站取票", "有", "东北、北海道、上越、山形、秋田、北陆新干线（不含东海道、山阳新干线）"],
+    sxSx: ["smartEX（JR 东海、JR 西日本、JR 九州的网站和 App）", "无（无年费）", "不需要：在检票口使用二维码车票或已绑定的 IC 卡（售票机取票至 2027 年 3 月 31 日结束）", "有（网站和 App）", "自己订东海道、山阳、九州新干线"],
+    sxJbt: ["Japan Bullet Train（代订）", `每人每趟单程 ${JBT_FEE}`, "东海道、山阳、九州不需要（在检票口扫描二维码）；其他线路须把二维码换成纸质车票", "有（下单和客服）", "用英文一次订齐 JR 东日本和 JR 东海、西日本、九州的线路，或信用卡无法在 smartEX 注册"],
   },
   th: {
     h3: "ควรซื้อที่ไหน: smartEX, Japan Bullet Train หรือที่สถานี?",
@@ -189,15 +207,21 @@ const T = {
     jbtTerms: "ข้อกำหนด Japan Bullet Train (ค่าธรรมเนียม)",
     jbtFaq: "FAQ Japan Bullet Train (การขึ้นรถไฟ)",
     jbtIshikawa: "",
-    jreFaq: "",
-    jreE: "",
+    jreFaq: "FAQ ของ JR East",
+    jreE: "Shinkansen e-ticket ของ JR East",
     btn: "จองเป็นภาษาอังกฤษกับ Japan Bullet Train →",
     guidePre: "ขั้นตอนสมัคร จ่ายด้วยบัตรต่างประเทศ และขึ้นรถด้วย QR โค้ด ดูได้ในคู่มือ ",
     guideLink: "smartEX",
-    guidePost: " (ภาษาอังกฤษ)",
+    guidePost: "",
     guideHokurikuPre: "",
     guideHokurikuLink: "",
     guideHokurikuPost: "",
+    sxH2: "smartEX, Japan Bullet Train หรือ JR-EAST: ควรใช้อันไหน?",
+    sxLead: `เส้นทางโตเกียว–นาโกย่า–เกียวโต–โอซาก้า–ฮิโรชิม่า–ฮากาตะ–คาโกชิม่า ใช้ smartEX ส่วนสายโทโฮคุ โฮคุริกุ และสายอื่นของ JR East ใช้ JR-EAST Train Reservation (ทั้งสองช่องทางไม่มีค่าธรรมเนียม) ถ้าอยากสั่งจองทั้งสองฝั่งในคำสั่งเดียวเป็นภาษาอังกฤษ หรือบัตรไม่ผ่าน 3-D Secure บน smartEX ให้ใช้ Japan Bullet Train (${JBT_FEE} ต่อคนต่อเที่ยวเดียว)`,
+    sxVerdict: ["สรุป", "เว็บไซต์ของ JR เอง: ไม่มีค่าธรรมเนียม", "ทั้งสามช่องทางไม่ต้องรับตั๋วกระดาษ", "ทั้งสามช่องทางใช้ภาษาอังกฤษได้", "สายโทไกโด / ซันโย / คิวชู ใช้ smartEX สายโทโฮคุ / โฮคุริกุ ใช้ JR-EAST ถ้าจองทั้งสองฝั่งในคำสั่งเดียวใช้ Japan Bullet Train"],
+    sxJre: ["JR-EAST Train Reservation (เว็บไซต์ของ JR East)", "ไม่มี (สมัครฟรี)", "ไม่ต้อง ถ้าใช้ Shinkansen e-ticket ที่ผูกกับบัตร IC (คนละ 1 ใบ) หรือจะรับตั๋วที่สถานีก็ได้", "มี", "ชินคันเซ็นสายโทโฮคุ ฮอกไกโด โจเอ็ตสึ ยามากาตะ อาคิตะ และโฮคุริกุ (ใช้กับสายโทไกโดและซันโยไม่ได้)"],
+    sxSx: ["smartEX (เว็บไซต์และแอปของ JR Central / West / Kyushu)", "ไม่มี (ไม่มีค่าสมาชิกรายปี)", "ไม่ต้อง: ใช้ตั๋ว QR หรือบัตร IC ที่ผูกไว้ที่ประตูตรวจตั๋ว (รับตั๋วที่เครื่องได้ถึง 31 มี.ค. 2027)", "มี (เว็บไซต์และแอป)", "จองชินคันเซ็นสายโทไกโด ซันโย และคิวชูด้วยตัวเอง"],
+    sxJbt: ["Japan Bullet Train (ตัวแทนจอง)", `${JBT_FEE} ต่อคน ต่อเที่ยวเดียว`, "สายโทไกโด / ซันโย / คิวชูไม่ต้อง (สแกน QR ที่ประตูตรวจตั๋ว) สายอื่นต้องนำ QR ไปแลกเป็นตั๋วกระดาษ", "มี (สั่งจองและติดต่อ)", "สั่งจองเส้นทางของ JR East และ JR Central / West / Kyushu ในคำสั่งเดียวเป็นภาษาอังกฤษ หรือบัตรลงทะเบียน smartEX ไม่ได้"],
   },
 } satisfies Record<Loc, Record<string, string | string[]>>;
 
@@ -233,16 +257,19 @@ export default function ShinkansenWhereToBuy({
 }: {
   route: WhereToBuyRoute;
   locale?: Loc;
-  /** "smartex": English-only block for smartex-guide — H2, verdict row, JR-EAST row, no link back to the page. */
+  /** "smartex": block for smartex-guide (all locales) — H2, verdict row, JR-EAST row, no link back to the page. */
   variant?: "smartex";
 }) {
   const t = T[locale];
   const r = ROUTE[route];
-  const sx = variant === "smartex" && locale === "en";
+  // smartex variant: every locale since jtk-20261222-TR03 (ko / zh-tw / zh-cn / th smartex-guide editions).
+  const sx = variant === "smartex";
   // The Hokuriku variant exists in English only (tokyo-to-kanazawa has no translated editions).
   const hokuriku = r.hokuriku && locale === "en" && !sx;
+  // Translated route pages link to their own language's smartex-guide edition.
+  const guideHref = locale === "en" ? "/guides/transport/smartex-guide" : `/${locale}/guides/transport/smartex-guide`;
   const rows = sx
-    ? [T.en.sxSx, T.en.sxJre, T.en.sxJbt]
+    ? [t.sxSx, t.sxJre, t.sxJbt]
     : hokuriku
       ? [T.en.jre, T.en.jbtHokuriku, T.en.st]
       : [t.sx, t.jbt, t.st];
@@ -250,13 +277,13 @@ export default function ShinkansenWhereToBuy({
   return (
     <div data-placement={`r04-jbt-table-${sx ? "smartex" : route}`} style={{ marginTop: "1.5rem" }}>
       {sx ? (
-        <h2 className={styles.sectionTitle}>{T.en.sxH2}</h2>
+        <h2 className={styles.sectionTitle}>{t.sxH2}</h2>
       ) : (
         <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem" }}>
           {t.h3}
         </h3>
       )}
-      <p className={styles.bodyText}>{sx ? T.en.sxLead : hokuriku ? T.en.leadHokuriku : t.lead}</p>
+      <p className={styles.bodyText}>{sx ? t.sxLead : hokuriku ? T.en.leadHokuriku : t.lead}</p>
       <div className={styles.tableWrap} style={{ marginTop: "0.75rem" }}>
         <div className={styles.tableScroll}>
           <table className={styles.table}>
@@ -270,7 +297,7 @@ export default function ShinkansenWhereToBuy({
             <tbody>
               {sx && (
                 <tr>
-                  {T.en.sxVerdict.map((cell, i) => (
+                  {t.sxVerdict.map((cell, i) => (
                     <td key={i}>
                       <strong>{cell}</strong>
                     </td>
@@ -297,8 +324,8 @@ export default function ShinkansenWhereToBuy({
         {t.checked}: {sx ? SMARTEX_VARIANT_CHECKED : WHERE_TO_BUY_CHECKED}. {t.sources}:{" "}
         {sx ? (
           <>
-            {ext(SX_BEGINNER, t.sxKey)}, {ext(SX_PICKUP_END, t.sxEnd)}, {ext(JRE_FAQ, T.en.jreFaq)},{" "}
-            {ext(JRE_ETICKET, T.en.jreE)}, {ext(jbtSources.terms, t.jbtTerms)}, {ext(jbtSources.faq, t.jbtFaq)}
+            {ext(SX_BEGINNER, t.sxKey)}, {ext(SX_PICKUP_END, t.sxEnd)}, {ext(JRE_FAQ, t.jreFaq)},{" "}
+            {ext(JRE_ETICKET, t.jreE)}, {ext(jbtSources.terms, t.jbtTerms)}, {ext(jbtSources.faq, t.jbtFaq)}
           </>
         ) : hokuriku ? (
           <>
@@ -329,7 +356,7 @@ export default function ShinkansenWhereToBuy({
         ) : (
           <>
             {t.guidePre}
-            <Link href="/guides/transport/smartex-guide">{t.guideLink}</Link>
+            <Link href={guideHref}>{t.guideLink}</Link>
             {t.guidePost}
           </>
         )}

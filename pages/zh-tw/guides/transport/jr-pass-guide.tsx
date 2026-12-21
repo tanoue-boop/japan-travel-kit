@@ -381,7 +381,7 @@ const make = (h: JrPassHelpers): JrPassCopy => {
         <>
           如果算出來買單程票比較好，{L("/guides/transport/shinkansen-guide", "新幹線車票購買方式", { red: true })}一步步比較 smartEX、車站與 Klook；
           {L("/guides/transport/how-to-book-shinkansen-tickets-online", "新幹線車票線上購票", { red: true })}整理了四個 JR 網站與兩個代理平台；不用 JR Pass、想在 JR 官網購票，請照著
-          {L("/guides/transport/smartex-guide", "smartEX 英文版使用攻略", { red: true })}操作。想深入了解怎麼搭新幹線，請看{L("/guides/transport/shinkansen-guide", "新幹線攻略", { red: true })}和
+          {L("/guides/transport/smartex-guide", "smartEX 教學", { red: true })}操作。想深入了解怎麼搭新幹線，請看{L("/guides/transport/shinkansen-guide", "新幹線攻略", { red: true })}和
           {L("/guides/transport/tokyo-to-kyoto", "東京到京都交通比較", { red: true })}；回程則看{L("/guides/transport/kyoto-to-tokyo-shinkansen", "京都到東京新幹線", { red: true })}
           攻略，裡面列出從京都出發時周遊券可搭哪些列車，以及希望號車票的價格。
         </>

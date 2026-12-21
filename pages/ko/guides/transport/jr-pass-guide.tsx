@@ -416,7 +416,7 @@ const make = (h: JrPassHelpers): JrPassCopy => {
           계산 결과 개별 승차권이 낫다면, {L("/guides/transport/shinkansen-guide", "신칸센 티켓 구매 방법", { red: true })}에서 smartEX, 역, 클룩을
           단계별로 비교했고, {L("/guides/transport/how-to-book-shinkansen-tickets-online", "신칸센 티켓 온라인 예약", { red: true })} 페이지에서 JR 사이트 4곳과
           판매처 2곳을 정리했습니다. JR 패스 없이 JR 공식 사이트에서 예약하려면{" "}
-          {L("/guides/transport/smartex-guide", "smartEX 영어 이용 가이드", { red: true })}를 따라 하세요. 신칸센 이용법을 더 자세히 보려면{" "}
+          {L("/guides/transport/smartex-guide", "smartEX 예약 방법 가이드", { red: true })}를 따라 하세요. 신칸센 이용법을 더 자세히 보려면{" "}
           {L("/guides/transport/shinkansen-guide", "신칸센 가이드", { red: true })}와{" "}
           {L("/guides/transport/tokyo-to-kyoto", "도쿄에서 교토 가는 법", { red: true })}을, 돌아오는 길은{" "}
           {L("/guides/transport/kyoto-to-tokyo-shinkansen", "교토 도쿄 신칸센", { red: true })} 가이드에서 교토 출발 열차 중 패스로 탈 수 있는 열차와 노조미

@@ -376,7 +376,7 @@ const make = (h: JrPassHelpers): JrPassCopy => {
         <>
           如果算出来买单程票更好，{L("/guides/transport/shinkansen-guide", "新干线车票购买方法", { red: true })}一步步比较 smartEX、车站和 Klook；
           {L("/guides/transport/how-to-book-shinkansen-tickets-online", "新干线车票网上购票", { red: true })}整理了四个 JR 网站和两个第三方预订平台；不用 JR Pass、想在 JR 官网购票，请按照
-          {L("/guides/transport/smartex-guide", "smartEX 英文版使用攻略", { red: true })}操作。想深入了解怎么坐新干线，请看{L("/guides/transport/shinkansen-guide", "新干线攻略", { red: true })}和
+          {L("/guides/transport/smartex-guide", "smartEX 新干线订票教程", { red: true })}操作。想深入了解怎么坐新干线，请看{L("/guides/transport/shinkansen-guide", "新干线攻略", { red: true })}和
           {L("/guides/transport/tokyo-to-kyoto", "东京去京都交通对比", { red: true })}；回程则看{L("/guides/transport/kyoto-to-tokyo-shinkansen", "京都到东京新干线", { red: true })}攻略，
           里面列出从京都出发时周游券可乘坐哪些列车，以及希望号附加车票的价格。
         </>

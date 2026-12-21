@@ -157,6 +157,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen",
       "/zh-cn/guides/transport/tokyo-to-kyoto",
       "/zh-cn/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
+      "/zh-cn/guides/transport/smartex-guide",
       "/zh-cn/guides/transport/osaka-metro-pass",
       "/zh-cn/guides/attractions/tokyo-subway-ticket",
       "/zh-cn/guides/transport/tokyo-wide-pass",
@@ -308,6 +309,8 @@ const BLURBS: Record<string, string> = {
     "东京到京都新干线：希望号约 2 小时 15 分、smartEX 指定席 ¥13,970，夜行巴士 ¥2,500 起。JR Pass 只走一次往返不划算，看富士山坐右侧 E 座，以及到达京都前该预订什么。",
   "/zh-cn/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking":
     "东京到京都新干线订票：smartEX 希望号指定席 ¥13,970，Japan Bullet Train 英文订票 ¥16,550 起。乘车日 1 个月前 10:00 开售，每天 154 班，用二维码通过东京和京都的检票口。",
+  "/zh-cn/guides/transport/smartex-guide":
+    "smartEX 新干线订票教程：JR 官方新干线订票服务免年费，可用通过 3-D Secure 验证的境外信用卡注册。东海道、山阳、九州新干线乘车 1 个月前日本时间 10:00 开售，东京到京都希望号指定席 ¥13,970，凭二维码或 IC 卡进站，不能和 JR Pass 一起使用。",
   "/zh-cn/guides/transport/osaka-metro-pass":
     "大阪地铁一日券：Enjoy Eco Card 平日 ¥820、周末 ¥620、儿童 ¥310，平日乘第 4 次 ¥240 区间起就划算。26 小时券与 48 小时券已停售，两天改用 ¥1,200 的 Yoh-okoshi 30h Pass，以及与大阪周游卡的比较。",
   "/zh-cn/guides/attractions/tokyo-subway-ticket":

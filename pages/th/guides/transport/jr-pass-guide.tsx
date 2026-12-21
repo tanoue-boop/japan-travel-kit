@@ -390,7 +390,7 @@ const make = (h: JrPassHelpers): JrPassCopy => {
         <>
           ถ้าคำนวณแล้วซื้อตั๋วแยกดีกว่า คู่มือ{L("/guides/transport/shinkansen-guide", "วิธีซื้อตั๋วชินคันเซ็น", { red: true })} เปรียบเทียบ smartEX สถานี และ Klook ทีละขั้นตอน
           และหน้า{L("/guides/transport/how-to-book-shinkansen-tickets-online", "ซื้อตั๋วชินคันเซ็นออนไลน์", { red: true })} รวบรวมเว็บไซต์ JR ทั้งสี่แห่งและตัวแทนอีกสองราย หากจะซื้อตั๋วบนเว็บไซต์ของ JR เองโดยไม่มี
-          JR Pass ให้ทำตาม{L("/guides/transport/smartex-guide", "คู่มือ SmartEX ภาษาอังกฤษ", { red: true })} ถ้าต้องการรายละเอียดการใช้ชินคันเซ็นเพิ่มเติม ดู
+          JR Pass ให้ทำตาม{L("/guides/transport/smartex-guide", "คู่มือ SmartEX วิธีจองตั๋วชินคันเซ็น", { red: true })} ถ้าต้องการรายละเอียดการใช้ชินคันเซ็นเพิ่มเติม ดู
           {L("/guides/transport/shinkansen-guide", "คู่มือชินคันเซ็น", { red: true })} และ{L("/guides/transport/tokyo-to-kyoto", "โตเกียว ไป เกียวโต", { red: true })} ส่วนขากลับ
           คู่มือ{L("/guides/transport/kyoto-to-tokyo-shinkansen", "ชินคันเซ็น เกียวโต โตเกียว", { red: true })} บอกว่าขบวนไหนจากเกียวโตใช้พาสได้ และตั๋วโนโซมิราคาเท่าไร
         </>

@@ -177,7 +177,7 @@ export default function ThTokyoKyotoTicketBookingPage({ updated }: { updated: Pa
         </p>
         <TokyoKyotoBuyButtons locale={LOCALE} />
         <p className={styles.bodyText}>
-          ถ้าจองเองบน smartEX ต้องสมัครสมาชิกก่อนด้วยบัตรที่ผ่าน 3-D Secure ขั้นตอนสมัคร บัตรที่ใช้ได้ และการขึ้นรถด้วย QR หรือบัตร IC อยู่ใน<Link href="/guides/transport/smartex-guide" style={linkStyle}>คู่มือ smartEX สำหรับนักท่องเที่ยว (ภาษาอังกฤษ)</Link>
+          ถ้าจองเองบน smartEX ต้องสมัครสมาชิกก่อนด้วยบัตรที่ผ่าน 3-D Secure ขั้นตอนสมัคร บัตรที่ใช้ได้ และการขึ้นรถด้วย QR หรือบัตร IC อยู่ใน<Link href="/th/guides/transport/smartex-guide" style={linkStyle}>คู่มือ smartEX สำหรับนักท่องเที่ยว</Link>
         </p>
         <HotelStayBlock city="kyoto" as="h3" locale={LOCALE} />
       </section>

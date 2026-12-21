@@ -187,7 +187,7 @@ export default function ZhTwTokyoKyotoTicketBookingPage({ updated }: { updated: 
         </p>
         <TokyoKyotoBuyButtons locale={LOCALE} />
         <p className={styles.bodyText}>
-          在 smartEX 自行購票，需要先用能通過 3-D Secure 驗證的信用卡註冊；註冊步驟、可用的卡片，以及用 QR 碼或 IC 卡搭車，請看<Link href="/guides/transport/smartex-guide" style={linkStyle}>smartEX 旅客教學（英文）</Link>。
+          在 smartEX 自行購票，需要先用能通過 3-D Secure 驗證的信用卡註冊；註冊步驟、可用的卡片，以及用 QR 碼或 IC 卡搭車，請看<Link href="/zh-tw/guides/transport/smartex-guide" style={linkStyle}>smartEX 旅客教學</Link>。
         </p>
         <HotelStayBlock city="kyoto" as="h3" locale={LOCALE} />
       </section>

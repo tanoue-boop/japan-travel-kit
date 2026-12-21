@@ -1,4 +1,6 @@
+import Head from "next/head";
 import Link from "next/link";
+import { hreflangLinks } from "../../../components/Hreflang";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { JBT_FEE, jbtSources, jbtUrls } from "../../../lib/inbound-partners";
@@ -133,6 +135,8 @@ export default function SmartexGuidePage({ updated }: { updated: PageUpdated }) 
       faq={faq}
       related={related}
     >
+      {/* ko / zh-tw / zh-cn / th editions added 22 Dec 2026 (jtk-20261222-TR03). */}
+      <Head>{hreflangLinks(ROUTE)}</Head>
       <div className={styles.verdictBox}>
         <div className={styles.verdictHeader}>
           <span className={styles.verdictLabel}>Quick Answer</span>
