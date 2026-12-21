@@ -58,7 +58,7 @@ export default function KoAsahiyamaZooDayTripPage({ updated }: { updated: PageUp
       ]}
       verdict={
         <>
-          <strong>요약:</strong> 겨울에는 동물원에 머물 수 있는 시간이 5시간뿐이라, 버스 투어를 이용하면 노선버스로 갈아타지 않아도 됩니다. 고른 투어에 입장료가 포함되는지 클룩에서 확인하세요.
+          <strong>요약:</strong> 겨울철 동물원 운영 시간은 5시간뿐입니다. 버스 투어를 이용하면 노선버스로 갈아타지 않아도 됩니다. 고른 투어에 입장료가 포함되는지 클룩에서 확인하세요.
         </>
       }
       sections={[
@@ -67,7 +67,7 @@ export default function KoAsahiyamaZooDayTripPage({ updated }: { updated: PageUp
           title: "아사히야마 동물원 입장료는 얼마인가요?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              웹과 편의점에서는 성인 ¥1,000 입장권만 판매합니다. 25명 이상 단체는 ¥900입니다.
+              온라인과 편의점에서는 ¥1,000짜리 성인 입장권만 판매합니다. 25명 이상 단체의 입장료는 ¥900입니다.
             </p>
           ),
           table: {
@@ -80,7 +80,7 @@ export default function KoAsahiyamaZooDayTripPage({ updated }: { updated: PageUp
             note: (
               <>
                 아사히야마 동물원 요금, {CHECKED} 확인.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>공식 출처</a>.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>공식 홈페이지</a>.{" "}
                 클룩 투어 가격은 클룩에서 확인하세요.
               </>
             ),
@@ -101,11 +101,11 @@ export default function KoAsahiyamaZooDayTripPage({ updated }: { updated: PageUp
       ]}
       sameDay={{
         heading: "삿포로에서 떠나는 다른 홋카이도 일정",
-        intro: "겨울 삿포로 여행에 넣을 수 있는 클룩 상품입니다.",
+        intro: "삿포로 겨울 여행과 함께 즐길 수 있는 클룩 상품입니다.",
         tours: [
           withKlookLocale(asahiyamaZooWinterDayTour, LOCALE, {
             title: "삿포로 출발 아사히야마 동물원 겨울 당일 투어",
-            desc: "겨울철에 삿포로에서 아사히카와의 동물원과 비에이 언덕을 다녀오는 투어로, 시키사이노오카의 스노모빌 체험을 예약 안에서 선택할 수 있습니다",
+            desc: "겨울철에 삿포로에서 아사히카와의 동물원과 비에이 언덕을 다녀오는 투어로, 시키사이노오카의 스노모빌 체험을 예약할 때 옵션으로 선택할 수 있습니다",
           }),
           withKlookLocale(otaruAquariumTicket, LOCALE, {
             title: "오타루 수족관 입장권",
@@ -113,13 +113,13 @@ export default function KoAsahiyamaZooDayTripPage({ updated }: { updated: PageUp
           }),
           withKlookLocale(sapporoTvTowerMoiwaSetTicket, LOCALE, {
             title: "삿포로 TV 타워 전망대 + 모이와야마 로프웨이 세트 입장권",
-            desc: "오도리 공원 끝의 전망대와 모이와야마 로프웨이를 묶은 세트입니다. 전망대는 오도리 행사장의 조각 11개 블록이 시작되는 니시 1초메에 있습니다",
+            desc: "오도리 공원 끝의 전망대와 모이와야마 로프웨이를 함께 이용할 수 있는 세트 입장권입니다. 전망대는 오도리 행사장의 눈 조각 전시 구역 11개 블록이 시작되는 니시 1초메에 있습니다",
           }),
         ],
       }}
       links={
         <p className={styles.bodyText}>
-          나머지 여행 일정은 <Link href="/ko/guides/attractions/hokkaido-winter-tours" style={linkStyle}>홋카이도 겨울 투어</Link>,{" "}
+          다른 여행 일정은 <Link href="/ko/guides/attractions/hokkaido-winter-tours" style={linkStyle}>홋카이도 겨울 투어</Link>,{" "}
           <Link href="/guides/attractions/furano-biei-tour" hrefLang="en" style={linkStyle}>후라노·비에이 투어(영어)</Link>,{" "}
           <Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en" style={linkStyle}>삿포로 3일 일정(영어)</Link>,{" "}
           <Link href="/ko/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>홋카이도 7일 여행 일정</Link>을 참고하세요. 삿포로에서 가는 또 다른 당일치기는{" "}
@@ -140,12 +140,12 @@ export default function KoAsahiyamaZooDayTripPage({ updated }: { updated: PageUp
           a: "삿포로에서 아사히카와까지 JR로 약 1시간 30분, 아사히카와역 6번 승차장에서 버스로 약 40분입니다. 삿포로 출발 투어 버스는 동물원까지 바로 갑니다.",
         },
         {
-          q: "연말연시에도 동물원이 여나요?",
-          a: "2026년 12월 29일 이후 휴원하고 2027년 1월 2일에 다시 엽니다.",
+          q: "연말연시에도 동물원이 문을 여나요?",
+          a: "2026년 12월 29일 이후 휴원하며 2027년 1월 2일에 다시 개원합니다.",
         },
         {
-          q: "클룩에서 아사히야마 동물원 삿포로 출발 투어를 예약할 수 있나요?",
-          a: "네. 클룩에서는 동물원에 들르는 삿포로 출발 합류형 버스 투어를 판매하며, 일부는 비에이 아오이이케와 겨울 스노모빌 옵션이 포함됩니다.",
+          q: "클룩에서 삿포로 출발 아사히야마 동물원 투어를 예약할 수 있나요?",
+          a: "네. 클룩에서는 동물원에 들르는 삿포로 출발 그룹 버스 투어를 판매하며, 일부 투어에는 비에이 아오이이케 방문과 겨울 스노모빌 옵션이 포함됩니다.",
         },
       ]}
       related={[
@@ -156,7 +156,7 @@ export default function KoAsahiyamaZooDayTripPage({ updated }: { updated: PageUp
       ]}
       banner={{
         title: "눈 덮인 아사히야마 동물원",
-        desc: "삿포로에서 아사히카와 동물원까지 가는 버스 투어입니다.",
+        desc: "삿포로에서 아사히야마 동물원까지 가는 버스 투어입니다.",
         label: "아사히야마 동물원 투어 보기 →",
       }}
     />

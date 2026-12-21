@@ -290,6 +290,8 @@ export type TrackerFigures = {
   hanedaCheckedIso: string;
   airport: { esimFrom: string; gb10: string; unl7: string; sakuraEsimFrom: string; sakuraSimFrom: string };
   klookSpecs: string;
+  /** klookSpecs ("6 Nov 2026") in the page's own date format. */
+  klookSpecsDate: string;
   fxDate: string;
   nonUsd: string[];
   fxRates: string;
@@ -469,6 +471,11 @@ export function trackerFigures(locale: TranslatedLocale): TrackerFigures {
       sakuraSimFrom: yen(AIRPORT.sakuraSimFrom),
     },
     klookSpecs: klookEsim.specsCheckedAt,
+    klookSpecsDate: (() => {
+      const m = klookEsim.specsCheckedAt.match(/^(\d{1,2}) ([A-Za-z]{3}) (\d{4})$/);
+      const mon = m ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].indexOf(m[2]) + 1 : 0;
+      return m && mon ? date(`${m[3]}-${mon}-${m[1]}`) : klookEsim.specsCheckedAt;
+    })(),
     fxDate: fx.date,
     nonUsd,
     fxRates: nonUsd.map((c) => `${fx.perUsd[c]} ${c}`).join(", "),

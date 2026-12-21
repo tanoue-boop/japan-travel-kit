@@ -70,7 +70,7 @@ const NOTES: Dict = {
     th: "Unlimited Essential: ลดความเร็วเมื่อใช้เน็ตความเร็วสูงครบโควตารายวัน",
   },
   "3 GB/day high-speed, then reduced speed (Docomo)": {
-    ko: "하루 3 GB까지 고속, 이후 감속(Docomo)",
+    ko: "하루 3 GB까지 고속, 이후 속도 제한(Docomo)",
     "zh-tw": "每天 3 GB 高速，之後降速（Docomo）",
     "zh-cn": "每天 3 GB 高速，之后降速（Docomo）",
     th: "ความเร็วสูงวันละ 3 GB จากนั้นลดความเร็ว (Docomo)",
@@ -142,7 +142,7 @@ const NOTES: Dict = {
     th: "5G ใช้อินเทอร์เน็ตอย่างเดียว ราคารวมภาษี",
   },
   "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed": {
-    ko: "KDDI 망 5G 무제한, 하루 제한 없음, 극단적으로 많이 쓰면 공정 사용 속도 관리, 핫스팟은 하루 1 GB까지 고속",
+    ko: "KDDI 망 5G 무제한, 하루 제한 없음, 사용량이 지나치게 많으면 공정 사용 정책에 따라 속도 조절, 핫스팟은 하루 1 GB까지 고속",
     "zh-tw": "使用 KDDI 網路的 5G 吃到飽，沒有每日上限，用量極大時依合理使用管理速度；熱點分享每天 1 GB 高速",
     "zh-cn": "使用 KDDI 网络的 5G 无限流量，没有每日上限，用量极大时按合理使用管理速度；热点共享每天 1 GB 高速",
     th: "5G ไม่จำกัดบนเครือข่าย KDDI ไม่มีเพดานรายวัน แต่อาจจัดการความเร็วตามการใช้งานที่เป็นธรรมเมื่อใช้หนักมาก แชร์เน็ตความเร็วสูงได้วันละ 1 GB",
@@ -220,7 +220,7 @@ const TETHERING: Dict = {
     th: "แพ็กเกจไม่จำกัดระบุเน็ตสำหรับแชร์ 15 GB",
   },
   "Yes on 5G Unlimited (1 GB a day at high speed, e.g. 7 GB on a 7-day plan); 4G Unlimited 3 GB a day shared with the phone; not stated for fixed plans": {
-    ko: "5G 무제한은 가능(하루 1 GB까지 고속, 예: 7일 요금제 7 GB), 4G 무제한은 휴대폰과 합쳐 하루 3 GB, 고정 용량 요금제는 표시 없음",
+    ko: "5G 무제한은 가능(하루 1 GB까지 고속, 예: 7일 요금제 7 GB), 4G 무제한은 휴대폰 사용량과 핫스팟을 합쳐 하루 3 GB, 고정 용량 요금제는 표시 없음",
     "zh-tw": "5G 吃到飽可以（每天 1 GB 高速，例如 7 天方案 7 GB）；4G 吃到飽與手機共用每天 3 GB；固定流量方案未載明",
     "zh-cn": "5G 无限流量可以（每天 1 GB 高速，例如 7 天套餐 7 GB）；4G 无限流量与手机共用每天 3 GB；固定流量套餐未注明",
     th: "5G ไม่จำกัดแชร์ได้ (ความเร็วสูงวันละ 1 GB เช่น แพ็กเกจ 7 วันได้ 7 GB) 4G ไม่จำกัดใช้วันละ 3 GB ร่วมกับโทรศัพท์ แพ็กเกจปริมาณคงที่ไม่ได้ระบุ",
@@ -294,7 +294,7 @@ const CARRIERS: Dict = {
     th: "au/KDDI (ไม่จำกัด) หรือ Docomo (วันละ 3 GB)",
   },
   "Three networks (not named)": {
-    ko: "통신망 3곳(이름 미공개)",
+    ko: "통신망 3개(이름 미공개)",
     "zh-tw": "三家電信網路（未列名稱）",
     "zh-cn": "三家运营商网络（未列名称）",
     th: "3 เครือข่าย (ไม่ระบุชื่อ)",
@@ -336,7 +336,7 @@ const REASONS: Record<string, { en: string; t: (l: L) => string }> = {
     t: (l) => {
       const d = dateLabel("2026-11-11", l);
       return {
-        ko: `saily.com/esim-japan/은 ${d}에 봇 확인 화면(HTTP 403)을 돌려주어 공식 페이지에서 가격을 확인할 수 없었습니다.`,
+        ko: `saily.com/esim-japan/은 ${d}에 봇 확인 화면(HTTP 403)이 표시되어 공식 페이지에서 가격을 확인할 수 없었습니다.`,
         "zh-tw": `saily.com/esim-japan/ 在 ${d} 回傳機器人驗證畫面（HTTP 403），因此無法從官方頁面讀取價格。`,
         "zh-cn": `saily.com/esim-japan/ 在 ${d} 返回机器人验证页面（HTTP 403），所以无法从官方页面读取价格。`,
         th: `saily.com/esim-japan/ แสดงหน้าตรวจสอบบอต (HTTP 403) เมื่อ ${d} จึงอ่านราคาจากหน้าเว็บทางการไม่ได้`,
@@ -359,7 +359,7 @@ const REASONS: Record<string, { en: string; t: (l: L) => string }> = {
     en: "IIJ's product page lists the eSIM's 3–55 GB / 30-day tiers but gives the price as an open price set by the retailer, so there is no official price to record.",
     t: (l) =>
       ({
-        ko: "IIJ 상품 페이지에는 eSIM의 3~55 GB / 30일 요금 단계가 있지만 가격은 판매처가 정하는 오픈 가격으로 표시되어, 기록할 공식 가격이 없습니다.",
+        ko: "IIJ 상품 페이지에는 eSIM의 3~55 GB / 30일 요금 단계가 있지만 가격은 판매처가 자율적으로 정한다고 표시되어, 기록할 공식 가격이 없습니다.",
         "zh-tw": "IIJ 商品頁列出 eSIM 的 3–55 GB／30 天方案級距，但價格標示為由販售通路自訂的開放價格，因此沒有可記錄的官方價格。",
         "zh-cn": "IIJ 商品页列出 eSIM 的 3–55 GB／30 天套餐档位，但价格标示为由销售渠道自定的开放价格，所以没有可记录的官方价格。",
         th: "หน้า IIJ ระบุระดับแพ็กเกจ eSIM 3–55 GB / 30 วัน แต่ให้ราคาเป็นราคาเปิดที่ช่องทางซื้อแต่ละแห่งกำหนดเอง จึงไม่มีราคาทางการให้บันทึก",

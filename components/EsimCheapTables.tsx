@@ -130,7 +130,7 @@ const COPY: Record<Locale, Copy> = {
     budget: {
       h2: "US$10 이하로 살 수 있는 일본 eSIM은?",
       para: (s) =>
-        `US$10 이하로 고정 데이터는 최대 ${s.maxGb}${s.best ? `(${s.best.provider} ${s.best.plan}, ${s.best.price})` : ""}, 무제한은 최대 ${s.maxUnlDays}까지 살 수 있습니다. 이 페이지의 요금제 ${s.total}개 중 ${s.plans}개가 US$10 이하입니다.`,
+        `US$10 이하로 용량 지정형은 최대 ${s.maxGb}${s.best ? `(${s.best.provider} ${s.best.plan}, ${s.best.price})` : ""}, 무제한은 최대 ${s.maxUnlDays}까지 살 수 있습니다. 이 페이지의 요금제 ${s.total}개 중 ${s.plans}개가 US$10 이하입니다.`,
       headers: ["데이터", "US$10 이하 요금제 수", "최저가", "가장 긴 기간"],
       rows: { unlimited: "무제한", "5": "5 GB", "3": "3 GB", "1-2": "1–2 GB" },
       answer: (s) => `최대 ${s.maxGb}${s.best ? `(${s.best.provider} ${s.best.plan}, ${s.best.price})` : ""}, 또는 무제한 ${s.maxUnlDays}.`,
