@@ -416,7 +416,7 @@ export default function KoKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
         },
       ]}
       related={[
-        { href: "/ko/guides/transport/hokuriku-arch-pass", title: "JR 호쿠리쿠 아치 패스 2026 가격 ¥35,000·살 만할까" },
+        { href: "/ko/guides/transport/hokuriku-arch-pass", title: "호쿠리쿠 아치패스 2026: ¥35,000 인상 후에도 살 만할까" },
         { href: "/guides/transport/hokuriku-area-pass", title: "JR 호쿠리쿠 패스 2026: 아치, 간사이 호쿠리쿠, 지역 패스 비교(영어)" },
         { href: "/guides/transport/takayama-hokuriku-area-pass", title: "다카야마 호쿠리쿠 지역 관광 패스 2026: 가격과 시라카와고 버스(영어)" },
         { href: "/guides/transport/jr-west-all-area-pass", title: "JR 서일본 전 지역 패스 2026: 7일 ¥26,000, 노선도(영어)" },

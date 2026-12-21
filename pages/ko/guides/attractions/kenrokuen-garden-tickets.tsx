@@ -123,7 +123,8 @@ export default function KoKenrokuenGardenTicketsPage({ updated }: { updated: Pag
           <Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>도쿄에서 가나자와까지 열차로 가는 법(영어)</Link>을 참고하세요. 겨울 당일치기 여행이라면 버스로 갈 수 있는{" "}
           <Link href="/ko/guides/attractions/shirakawago-winter-light-up" style={linkStyle}>시라카와고 겨울 야간 조명</Link>이 있고, 가나자와 출발{" "}
           <Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en" style={linkStyle}>시라카와고·다카야마 당일 투어(영어)</Link>는 영어 가이드와 함께 8~10시간 동안 진행됩니다.{" "}
-          <Link href="/guides/transport/hokuriku-area-pass" hrefLang="en" style={linkStyle}>호쿠리쿠 지역 패스(Hokuriku Area Pass, 영어)</Link>로는 이 지역의 열차를 이용할 수 있습니다.
+          <Link href="/guides/transport/hokuriku-area-pass" hrefLang="en" style={linkStyle}>호쿠리쿠 지역 패스(Hokuriku Area Pass, 영어)</Link>로는 이 지역의 열차를 이용할 수 있습니다. 도쿄에서 가나자와를 거쳐 오사카까지 7일 동안 이동한다면{" "}
+          <Link href="/ko/guides/transport/hokuriku-arch-pass" style={linkStyle}>호쿠리쿠 아치패스(JR 호쿠리쿠 아치 패스, ¥35,000)</Link>가 이득인지 비교해 보세요.
         </p>
       }
       faq={[

@@ -9,7 +9,6 @@ import {
   Disclosure,
   FaqList,
   Related,
-  TRAIL_BASE,
   breadcrumbJsonLd,
   faqJsonLd,
   type Crumb,
@@ -35,6 +34,7 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import ThunderbirdLine from "../../../../components/ThunderbirdLine";
 import HokurikuArchExtras from "../../../../components/HokurikuArchExtras";
 import Stay22Map from "../../../../components/Stay22Map";
+import Stay22Button from "../../../../components/Stay22Button";
 
 // Traditional Chinese edition of /guides/transport/hokuriku-arch-pass, as of 2026-12-05 (task
 // jtk-20261205-TR01). Same sections, tables, FAQ (5) and Klook CTAs as the English page, in the
@@ -53,10 +53,19 @@ const ROUTE = "/zh-tw/guides/transport/hokuriku-arch-pass";
 // Tokyo → Kanazawa → Kyoto → Osaka ¥21,480 row match the English page; Kurobe Gorge benefit (ended
 // 30 Nov) and the eki-net ¥7,200 paragraph (sale window closed) removed; FAQ now price / coverage /
 // worth it / vs JR Pass / where to buy. Official pages re-read on 7 Dec 2026.
-const TITLE = "JR 北陸拱型鐵路周遊券 2026：¥35,000 價格與是否划算";
+// 21 Dec 2026 (jtk-20261221-R02): title starts with the search term 北陸拱型鐵路周遊券 2026 and answers
+// the "漲價後還值得買嗎" question (2nd title change; 1st was 7 Dec). New: answer-first opening with the
+// 14 Mar 2026 raise, "JR Pass 北陸拱型" spelling, entry-airport table (Narita / KIX / Komatsu, fares
+// from the break-even table), Tsuruga change table (JR West press PDF 別紙3 re-read 21 Dec), Stay22 +
+// Klook hotels under the break-even table, breadcrumb = 日本鐵路周遊券 / 北陸拱型鐵路周遊券 2026.
+const TITLE = "北陸拱型鐵路周遊券 2026：漲價至 ¥35,000 還值得買嗎";
 const H1 = TITLE;
 const DESC =
-  "JR 北陸拱型鐵路周遊券價格：成人 ¥35,000、兒童 ¥17,500，連續 7 天，搭北陸新幹線往返東京–金澤–大阪。可搭範圍與 JR Pass 比較。";
+  "北陸拱型鐵路周遊券（JR Pass 北陸拱型）2026/3/14 起成人 ¥35,000（原 ¥30,000），連續 7 天。東京–金澤–大阪單程按區間買 ¥21,480 較便宜，經北陸來回或加長途才回本。";
+const TODAY_ISO = "2026-12-21";
+const TSURUGA_URL = "https://www.westjr.co.jp/global/tc/howto/tsuruga_change/";
+const TSURUGA_PRESS_URL = "https://www.westjr.co.jp/press/article/items/231215_00_press_daiyakaisei_hokuriku.pdf";
+const WEST_TC_URL = "https://www.westjr.co.jp/travel-information/tc/tickets-passes/other/hokuriku-arch-pass/";
 const E5489_URL = "https://tickets.jr-odekake.net/shohindb/view/consumer/tokutoku/detail.html?shnId=125000391";
 const HOKURIKU_ONEWAY_URL = "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/hokuriku/";
 const HARUKA_ONEWAY_URL = "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/";
@@ -381,6 +390,89 @@ const worthRows = [
   },
 ];
 
+/** 舊價 ¥30,000 時的判定（只用於漲價前後比較）。 */
+const OLD_ARCH = 30000;
+const oldVerdict = (singles: number) =>
+  OLD_ARCH < singles ? `✓ 省 ${yen(singles - OLD_ARCH)}` : `✗ 多 ${yen(OLD_ARCH - singles)}`;
+
+/** 依入境機場：票價全部取自上方損益表。第一列是結論。 */
+const entryRows = [
+  {
+    entry: "結論",
+    route: "只有「經北陸來回」或「再加一段長途」的行程回本",
+    total: "—",
+    now: "單程經北陸 ✗，來回或加長途 ✓",
+    old: "舊價時東京 ⇄ 金澤來回就回本",
+  },
+  {
+    entry: "成田入境 → 關西出境（或反方向）",
+    route: "成田 → 東京 → 金澤 → 京都 → 大阪 → 關西機場",
+    total: yen(26520),
+    now: archVerdict(26520),
+    old: oldVerdict(26520),
+  },
+  {
+    entry: "成田進出",
+    route: "成田 → 東京 ⇄ 金澤來回 → 成田",
+    total: yen(34000),
+    now: archVerdict(34000),
+    old: oldVerdict(34000),
+  },
+  {
+    entry: "成田入境 → 關西出境，加金澤 ⇄ 長野來回",
+    route: "上面第一條路線 + 金澤 ⇄ 長野來回",
+    total: yen(44460),
+    now: archVerdict(44460),
+    old: oldVerdict(44460),
+  },
+  {
+    entry: "小松機場進出",
+    route: "金澤 ⇄ 東京來回（小松機場巴士不在周遊券範圍內）",
+    total: yen(28800),
+    now: archVerdict(28800),
+    old: oldVerdict(28800),
+  },
+];
+
+/** 敦賀轉乘：JR 西日本新聞稿（別紙 3）與時刻表。第一列是結論。 */
+const tsurugaRows = [
+  {
+    item: "結論",
+    value: "標準轉乘時間 8 分",
+    note: "北陸新幹線與雷鳥號在敦賀站同站轉乘，經 2 樓的轉乘閘門上下樓即可，不必出站。",
+  },
+  {
+    item: "月台位置",
+    value: "新幹線 3 樓 → 雷鳥號 1 樓",
+    note: "3 樓新幹線月台與 1 樓在來線特急月台之間，是 2 樓的大廳與轉乘閘門（自動閘門 19 台）。3F–2F 有電梯 2 台、手扶梯 14 台；2F–1F 有電梯 2 台、手扶梯 8 台。",
+  },
+  {
+    item: "轉乘閘門",
+    value: "紙本車票全部重疊插入",
+    note: "JR 西日本說明紙本車票要全部重疊一起插入自動閘門，4 張以上請走有站務員的通道；在車上向列車長買的車票無法通過自動閘門。",
+  },
+  {
+    item: "金澤 ⇄ 敦賀（北陸新幹線）",
+    value: "49 分",
+    note: "Kagayaki 502 號（敦賀 06:12 → 金澤 07:03）。",
+  },
+  {
+    item: "敦賀 → 京都（雷鳥號）",
+    value: "59 分",
+    note: "Thunderbird 10 號（敦賀 09:07 → 京都 10:06，平日）。",
+  },
+  {
+    item: "敦賀 → 大阪（雷鳥號）",
+    value: "1 小時 26 分",
+    note: "同一班車，新大阪 10:29（1 小時 22 分）、大阪 10:33。",
+  },
+  {
+    item: "金澤 → 大阪合計（參考）",
+    value: "約 2 小時 23 分",
+    note: "上面 49 分 + 轉乘 8 分 + 1 小時 26 分的相加值，實際依班次接駁而不同。",
+  },
+];
+
 /**
  * 優惠：JR 東日本 2026 年 10 月 1 日新聞稿。北陸拱型鐵路周遊券持有人出示周遊券，可在富山、石川、
  * 福井的設施享有優惠，除另有註明外為 2026 年 10 月 1 日至 2027 年 5 月 5 日。僅列部分。
@@ -477,20 +569,20 @@ const buySteps = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "2026 年 JR 北陸拱型鐵路周遊券價格是多少？",
-    a: `12 歲以上成人 ${ADULT}，6 至 11 歲兒童 ${CHILD}，連續 7 天，只提供這一種效期。2026 年 3 月 14 日起售出的周遊券由 ¥30,000 與 ¥15,000 調漲。透過海外旅行社、JR-WEST Online Train Reservation、JR-EAST Train Reservation 或日本國內旅行社購買都是同一價格，每位持有人最多可帶 2 名 1 至 5 歲幼兒免費搭乘。${RECHECKED}於 westjr.co.jp 與 jreast.co.jp 確認。`,
+    q: "2026 年北陸拱型鐵路周遊券（JR Pass 北陸拱型）價格是多少？",
+    a: `12 歲以上成人 ${ADULT}，6 至 11 歲兒童 ${CHILD}，連續 7 天，只提供這一種效期。2026 年 3 月 14 日起售出的周遊券由 ¥30,000 與 ¥15,000 調漲（成人漲 ¥5,000，約 17%），同一天起範圍也加入東京地區的 JR 東日本路線、中央線與大糸線。透過海外旅行社、JR-WEST Online Train Reservation、JR-EAST Train Reservation 或日本國內旅行社購買都是同一價格，每位持有人最多可帶 2 名 1 至 5 歲幼兒免費搭乘。${RECHECKED}於 westjr.co.jp 與 jreast.co.jp 確認。`,
   },
   {
     q: "北陸拱型鐵路周遊券的適用範圍有哪些？",
     a: "可搭東京–敦賀的北陸新幹線指定席、從敦賀到京都與大阪的特急雷鳥號、往關西機場的 HARUKA、成田特快、往羽田的東京單軌電車，以及路線圖範圍內的 JR 普通與快速列車。不能搭東海道與山陽新幹線，綠色車廂與 GranClass 需另付費，隼號與小町號需另購車票。",
   },
   {
-    q: "東京 → 金澤 → 京都 → 大阪買北陸拱型鐵路周遊券划算嗎？",
-    a: `單程不划算。單獨購票合計 ¥21,480（東京–金澤電子車票 ¥14,400、到京都的 HOKURIKU One-way ¥6,500、京都–大阪 ¥580），比 ${ADULT} 的周遊券便宜 ¥13,520。7 天內循原路回東京則為 ¥42,960，周遊券省 ¥7,960；加上金澤 ⇄ 長野來回（單程 ¥8,970）這類長途搭乘也會讓周遊券划算。Nozomi 來回（¥29,440）更便宜，但周遊券不能搭。${RECHECKED}於 JR 西日本頁面確認。`,
+    q: "北陸拱型鐵路周遊券漲價後還值得買嗎？",
+    a: `只在 7 天內經北陸來回或另有長途搭乘時值得。東京 → 金澤 → 京都 → 大阪單程按區間買票 ¥21,480，比 ${ADULT} 便宜 ¥13,520；7 天內循原路回東京為 ¥42,960，周遊券省 ¥7,960。成田進出的東京 ⇄ 金澤來回 ¥34,000，舊價 ¥30,000 時省 ¥4,000，漲價後反而多 ¥1,000；成田入境、關西出境再加金澤 ⇄ 長野來回為 ¥44,460，周遊券仍省 ¥9,460。${RECHECKED}依 JR 西日本票價確認。`,
   },
   {
-    q: "北陸拱型鐵路周遊券比 JR Pass 便宜嗎？",
-    a: "是的。比官網的 7 天 JAPAN RAIL PASS ¥50,000 便宜 ¥15,000，比旅行社價格 ¥53,000 便宜 ¥18,000。若一週內還要搭東海道或山陽新幹線，例如東京 ⇄ 大阪直達或前往廣島，就買 JR Pass；北陸拱型鐵路周遊券不能搭這些路線。",
+    q: "在敦賀轉乘雷鳥號要多久？",
+    a: "JR 西日本的標準轉乘時間是 8 分。新幹線月台在 3 樓、雷鳥號月台在 1 樓，經 2 樓的轉乘閘門移動，紙本車票要全部重疊一起插入閘門。金澤 ⇄ 敦賀約 49 分，敦賀 → 大阪約 1 小時 26 分（2026 年 12 月 14 日時刻表）。",
   },
   {
     q: "北陸拱型鐵路周遊券在哪裡買、在哪裡領？",
@@ -513,7 +605,12 @@ const tours = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE["zh-tw"], { label: "JR 北陸拱型鐵路周遊券" }];
+// 21 Dec 2026 (R02): Google showed "日本景點門票 / …" (the shared first crumb, an attractions hub).
+// This page's own trail starts at the rail-pass guide and ends with the title's lead term.
+const trail: Crumb[] = [
+  { href: "/zh-tw/guides/transport/jr-pass-guide", label: "日本鐵路周遊券" },
+  { label: "北陸拱型鐵路周遊券 2026" },
+];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -599,7 +696,10 @@ export default function ZhTwHokurikuArchPassPage({ updated }: { updated: PageUpd
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR 北陸拱型鐵路周遊券</strong>（Hokuriku Arch Pass）成人 <strong>{ADULT}</strong>，6 至 11 歲兒童 <strong>{CHILD}</strong>，<strong>連續 7 天</strong>有效（JR 西日本、JR 東日本，{RECHECKED}確認）。這是<strong>經由北陸地區往返東京與大阪的周遊券</strong>：可搭<strong>從東京經金澤到敦賀的北陸新幹線</strong>與<strong>從敦賀到京都、大阪的雷鳥號</strong>，另含成田特快、往羽田的東京單軌電車與往關西機場的 HARUKA，但不能搭東海道與山陽新幹線。因此經金澤的單程買單程票（<strong>¥21,480</strong>）比較便宜，周遊券要在<strong>來回都經北陸</strong>（單程票合計 ¥42,960，省 ¥7,960）或另有長途搭乘時才划算。
+              <strong>北陸拱型鐵路周遊券</strong>（JR Pass 北陸拱型・Hokuriku Arch Pass）2026 年價格為成人 <strong>{ADULT}</strong>、6 至 11 歲兒童 <strong>{CHILD}</strong>，<strong>連續 7 天</strong>有效；<strong>2026 年 3 月 14 日</strong>起售出的周遊券由 <strong>¥30,000 漲到 ¥35,000</strong>（JR 西日本繁中頁面，{dateLabel(TODAY_ISO, LOCALE)}再確認）。漲價後，東京 → 金澤 → 京都 → 大阪單程按區間買票只要 <strong>¥21,480</strong>，周遊券不划算；要在 7 天內<strong>經北陸來回</strong>（¥42,960，省 ¥7,960）或成田入境、關西出境再加金澤 ⇄ 長野來回（¥44,460，省 ¥9,460）才回本。
+            </p>
+            <p className={styles.verdictText}>
+              這是<strong>經由北陸地區往返東京與大阪的周遊券</strong>：可搭<strong>從東京經金澤到敦賀的北陸新幹線</strong>與<strong>從敦賀到京都、大阪的雷鳥號</strong>，另含成田特快、往羽田的東京單軌電車與往關西機場的 HARUKA，但不能搭東海道與山陽新幹線。
             </p>
             <p className={styles.verdictText}>
               這是一張經北陸往返東京與大阪的周遊券；若只在北陸地區內移動，<Link href="/guides/transport/hokuriku-area-pass" hrefLang="en">JR 北陸地區鐵路周遊券（英文）</Link>（只含富山、石川、福井）與<Link href="/zh-tw/guides/transport/kansai-hokuriku-area-pass">關西&北陸地區鐵路周遊券</Link>（關西到金澤與富山，不含東京）是較便宜的 JR 西日本周遊券。它比 7 天 JR Pass（官網 ¥50,000，代理商 ¥53,000；見 <Link href="/zh-tw/guides/transport/jr-pass-guide">JR Pass 價格攻略</Link>）便宜 ¥15,000 至 ¥18,000，而且到 2027 年 5 月 5 日為止，還能在富山、石川、福井的景點享有 JR 東日本的持券優惠。{RECHECKED}依 JR 西日本與 JR 東日本頁面確認。
@@ -616,6 +716,33 @@ export default function ZhTwHokurikuArchPassPage({ updated }: { updated: PageUpd
         </div>
 
         <EsimCtaTop />
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>漲價後</span>
+          <h2 className={styles.sectionTitle}>JR Pass 北陸拱型漲價後還值得買嗎？依入境機場看回本條件</h2>
+          <p className={styles.bodyText}>
+            值不值得，取決於 7 天內有沒有「經北陸來回」或「再加一段長途」。成人價由 ¥30,000 漲到 {ADULT}（漲 ¥5,000，約 17%），舊價時成田進出、東京 ⇄ 金澤來回（¥34,000）就能省 ¥4,000，漲價後反而多 ¥1,000。從台灣或韓國出發時，用哪個機場進出會決定路線，下表依入境機場整理，票價全部取自下方的損益表。
+          </p>
+          <Table head={["進出機場", "路線", "單獨購票合計", `現價 ${ADULT}`, "舊價 ¥30,000"]}>
+            {entryRows.map((row) => (
+              <tr key={row.entry}>
+                <td className={styles.tdProvider}>{row.entry}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.route}</td>
+                <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{row.total}</td>
+                <td style={{ fontSize: "0.88rem" }}>{row.now}</td>
+                <td style={{ fontSize: "0.88rem" }}>{row.old}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={noteStyle}>
+            最後確認：{TODAY_ISO}（周遊券價格與漲價日期，<a href={WEST_TC_URL} target="_blank" rel="noopener noreferrer">{WEST_TC_URL}</a>；舊價依 <a href={EAST_JAN_PRESS_URL} target="_blank" rel="noopener noreferrer">JR 東日本 2026 年 1 月 28 日新聞稿</a>）。各區間票價與確認日見下方「是否划算」一節。反方向（關西入境、成田出境）的區間票價相同。小松機場與小松站、金澤站之間的機場巴士不是 JR，不在周遊券範圍內。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+            <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              在 Klook 查看北陸拱型鐵路周遊券 →
+            </KlookLink>
+          </div>
+        </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>價格</span>
@@ -710,9 +837,21 @@ export default function ZhTwHokurikuArchPassPage({ updated }: { updated: PageUpd
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              在 Klook 查看 JR 北陸拱型鐵路周遊券 →
+              在 Klook 查看北陸拱型鐵路周遊券 →
             </KlookLink>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            <strong>金澤住一晚：</strong>周遊券不含住宿，金澤站周邊方便早上搭新幹線或往敦賀轉雷鳥號。
+          </p>
+          <Stay22Button place="kanazawa" locale={LOCALE} />
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
+            <KlookLink href={KANAZAWA_HOTELS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              在 Klook 查看金澤飯店 →
+            </KlookLink>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.88rem" }}>
+            白川鄉不在周遊券範圍內，從金澤出發可參加 <KlookLink href={DAY_TOUR_URL} target="_blank" rel={KLOOK_REL} style={linkStyle}>金澤出發白川鄉一日遊</KlookLink>。
+          </p>
           <div style={{ marginTop: "1.5rem" }}>
             <Table head={["您的行程", "建議", "原因"]}>
               {worthRows.map((row) => (
@@ -760,6 +899,26 @@ export default function ZhTwHokurikuArchPassPage({ updated }: { updated: PageUpd
         {/* 14 Dec 2026 (R02): same tables as the English page. */}
         <HokurikuArchExtras locale="zh-tw" part="tokaido" />
         <HokurikuArchExtras locale="zh-tw" part="stops" />
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>敦賀轉乘</span>
+          <h2 className={styles.sectionTitle}>在敦賀怎麼轉乘？轉乘時間與金澤–敦賀–大阪所需時間</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            JR 西日本的標準轉乘時間是 8 分：從 3 樓的北陸新幹線月台經 2 樓的轉乘閘門，下到 1 樓的雷鳥號月台。北陸拱型鐵路周遊券兩段都能搭，坐指定席時兩班車要各自先劃位。
+          </p>
+          <Table head={["項目", "時間／位置", "說明"]}>
+            {tsurugaRows.map((row) => (
+              <tr key={row.item}>
+                <td className={styles.tdProvider}>{row.item}</td>
+                <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.value}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.note}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={noteStyle}>
+            最後確認：{TODAY_ISO}。轉乘時間與樓層：<a href={TSURUGA_PRESS_URL} target="_blank" rel="noopener noreferrer">JR 西日本新聞稿（別紙 3 敦賀站轉乘示意圖）</a>；閘門通行方式：<a href={TSURUGA_URL} target="_blank" rel="noopener noreferrer">{TSURUGA_URL}</a>。各班次時間依 JR 西日本 2026 年 12 月 14 日的時刻表（timetable.jr-odekake.net）。
+          </p>
+        </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>比較</span>
@@ -868,7 +1027,7 @@ export default function ZhTwHokurikuArchPassPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>路線途中的主要停留地：金澤</span>
           <h2 className={styles.sectionTitle}>在金澤要住哪裡、預訂什麼？</h2>
           <p className={styles.bodyText}>
-            周遊券只涵蓋列車交通，不包含住宿與沿途觀光行程，因此請先安排好住宿與行程。一般會在金澤過夜。富山是往東京方向的下一個新幹線停靠站。白川鄉不在周遊券範圍內，從金澤出發的導覽一日遊最簡單。其他方式的比較請看<Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en" style={linkStyle}>高山與白川鄉攻略（英文）</Link>。
+            周遊券只涵蓋列車交通，不包含住宿與沿途觀光行程，因此請先安排好住宿與行程。一般會在金澤過夜。富山是往東京方向的下一個新幹線停靠站。金澤市內的兼六園門票與開放時間請看<Link href="/zh-tw/guides/attractions/kenrokuen-garden-tickets" style={linkStyle}>兼六園門票攻略</Link>。白川鄉不在周遊券範圍內，從金澤出發的導覽一日遊最簡單。其他方式的比較請看<Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en" style={linkStyle}>高山與白川鄉攻略（英文）</Link>。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={KANAZAWA_HOTELS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -886,7 +1045,7 @@ export default function ZhTwHokurikuArchPassPage({ updated }: { updated: PageUpd
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            從大阪而不是東京出發？<Link href="/zh-tw/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>關西&北陸地區鐵路周遊券</Link>7 天可從關西到金澤與富山，<Link href="/guides/transport/hokuriku-area-pass" hrefLang="en" style={linkStyle}>JR 北陸地區鐵路周遊券（英文）</Link>4 天只限北陸地區內，<Link href="/guides/transport/takayama-hokuriku-area-pass" hrefLang="en" style={linkStyle}>高山北陸地區周遊券（英文）</Link>加上往白川鄉的巴士，<Link href="/guides/transport/jr-west-all-area-pass" hrefLang="en" style={linkStyle}>JR 西日本全地區鐵路周遊券（英文）</Link>則可到廣島與博多。
+            從大阪而不是東京出發？<Link href="/zh-tw/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>關西&北陸地區鐵路周遊券</Link>7 天可從關西到金澤與富山，<Link href="/guides/transport/hokuriku-area-pass" hrefLang="en" style={linkStyle}>JR 北陸地區鐵路周遊券（英文）</Link>4 天只限北陸地區內，<Link href="/guides/transport/takayama-hokuriku-area-pass" hrefLang="en" style={linkStyle}>高山北陸地區周遊券（英文）</Link>加上往白川鄉的巴士，<Link href="/guides/transport/jr-west-all-area-pass" hrefLang="en" style={linkStyle}>JR 西日本全地區鐵路周遊券（英文）</Link>則可到廣島與博多。只在京都、大阪、奈良、神戶之間移動的話，<Link href="/zh-tw/guides/attractions/kansai-area-pass" style={linkStyle}>JR 關西地區鐵路周遊券</Link>就夠了。
           </p>
         </section>
         <EsimCtaBottom />

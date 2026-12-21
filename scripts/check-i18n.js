@@ -613,11 +613,12 @@ const SEARCH_TERMS = {
   // pages write it — 호쿠리쿠 아치 패스 (westjr.co.jp kr "호쿠리쿠 아치 패스 안내", jreast.co.jp/ko),
   // 北陸拱型鐵路周遊券 (westjr.co.jp tc, jreast.co.jp/zh-CHT, livejapan.com/zh-tw), 北陆拱型铁路周游券
   // (westjr.co.jp sc, jreast.co.jp/zh-CHS). Both operators' Thai pages and Thai results keep the
-  // Latin name.
+  // Latin name. 2026-12-21 (R02): ko now 호쿠리쿠 아치패스 — Search Console shows the closed-up form
+  // (호쿠리쿠아치패스 / 호쿠리쿠 아치패스) more often; the spaced form stays in the ko body.
   "/guides/transport/hokuriku-arch-pass": {
     "zh-tw": "北陸拱型鐵路周遊券",
     "zh-cn": "北陆拱型铁路周游券",
-    ko: "호쿠리쿠 아치 패스",
+    ko: "호쿠리쿠 아치패스",
     th: "Hokuriku Arch Pass",
   },
   // Added 2026-12-05 (TR02): Tsugaike Kogen lift ticket as Korean results (haveagood-holiday.com/ko

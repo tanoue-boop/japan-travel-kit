@@ -123,7 +123,8 @@ export default function ZhTwKenrokuenGardenTicketsPage({ updated }: { updated: P
           <Link href="/zh-tw/guides/attractions/shirakawago-winter-light-up" style={linkStyle}>白川鄉</Link>欣賞冬季點燈；從金澤出發的
           <Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en" style={linkStyle}>白川鄉與高山一日遊（英文）</Link>
           行程長達 8～10 小時，由英語導遊帶領；
-          持<Link href="/guides/transport/hokuriku-area-pass" hrefLang="en" style={linkStyle}>北陸地區鐵路周遊券（英文）</Link>即可搭乘這一帶的列車。
+          持<Link href="/guides/transport/hokuriku-area-pass" hrefLang="en" style={linkStyle}>北陸地區鐵路周遊券（英文）</Link>即可搭乘這一帶的列車。從東京經金澤到大阪的 7 天行程，則可比較
+          <Link href="/zh-tw/guides/transport/hokuriku-arch-pass" style={linkStyle}>北陸拱型鐵路周遊券（JR Pass 北陸拱型，¥35,000）</Link>是否划算。
         </p>
       }
       faq={[
