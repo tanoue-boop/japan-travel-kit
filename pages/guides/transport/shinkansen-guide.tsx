@@ -933,7 +933,7 @@ export default function ShinkansenGuidePage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Tokyo to Kyoto Shinkansen Ticket Booking (2026)</p>
+                <p className={styles.relatedTitle}>Tokyo to Kyoto Shinkansen Price &amp; Booking 2026: ¥13,970</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

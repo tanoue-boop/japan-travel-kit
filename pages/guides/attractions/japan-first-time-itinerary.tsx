@@ -171,7 +171,9 @@ const days: Day[] = [
         train is about 2 hours on a Nozomi on JR Central&apos;s own figure, at ¥13,970 on smartEX. Seat E
         is the Mt Fuji side. A case over 160 cm needs a seat with a baggage area, reserved in advance. First
         time on the bullet train? Our <Link href="/guides/transport/shinkansen-guide">Shinkansen guide</Link> covers
-        how to buy, reserve and board.
+        how to buy, reserve and board, and{" "}
+        <Link href="/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking">Tokyo to Kyoto shinkansen price and booking</Link> has every seat&apos;s fare and the
+        New Year dates for this leg.
       </>
     ),
     stops: [

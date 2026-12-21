@@ -11,7 +11,7 @@ import { kyotoArrivalShinkansenPrep, shinkansenTokyoKyoto, tokyoToKyotoTripPrep 
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
 import { hreflangLinks } from "../../../components/Hreflang";
-import ShinkansenWhereToBuy, { JbtButton } from "../../../components/ShinkansenWhereToBuy";
+import { JbtButton } from "../../../components/ShinkansenWhereToBuy";
 
 /**
  * Tokyo to Kyoto: how to make the journey, and what to book around it. Rebuilt on
@@ -93,13 +93,6 @@ const optionsTable = [
   },
 ];
 
-/** Shinkansen fares by seat. The non-reserved fare is the same on every train. */
-const seatTable = [
-  { seat: "Non-reserved", nozomi: NON_RESERVED, hikari: NON_RESERVED, note: "No guaranteed seat" },
-  { seat: "Reserved Ordinary", nozomi: NOZOMI_RESERVED, hikari: HIKARI_RESERVED, note: "Your own seat on a named train" },
-  { seat: "Green Car", nozomi: NOZOMI_GREEN, hikari: HIKARI_GREEN, note: "Reserved only, with a wider seat" },
-];
-
 const passTable = [
   { days: "7 days", agent: "¥53,000", site: "¥50,000" },
   { days: "14 days", agent: "¥84,000", site: "¥80,000" },
@@ -108,7 +101,6 @@ const passTable = [
 
 /** Still to come, from JR Central's list of periods running to March 2027. */
 const nozomiAllReservedPeriods = [
-  "21–23 November 2026",
   "25 December 2026 – 5 January 2027",
   "9–11 January 2027",
   "20–22 March 2027",
@@ -371,57 +363,21 @@ export default function TokyoToKyotoPage({ updated }: { updated: PageUpdated }) 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Shinkansen fares</span>
           <h2 className={styles.sectionTitle}>How much is the Shinkansen from Tokyo to Kyoto?</h2>
+          {/* 21 Dec 2026 (jtk-20261221-R05): the seat table, where-to-buy table and card notes moved to
+              tokyo-to-kyoto-shinkansen-ticket-booking, which now owns "price" and "booking"; this page keeps
+              the comparison of ways to travel and a summary. */}
           <p className={styles.bodyText}>
-            On smartEX, <strong>{NOZOMI_RESERVED}</strong> for a reserved Nozomi seat and{" "}
-            <strong>{HIKARI_RESERVED}</strong> on the Hikari or Kodama. Off-peak dates take ¥200 off a reserved
-            or Green seat, peak dates add ¥200 and the busiest dates add ¥400.
-          </p>
-          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Seat", "Nozomi", "Hikari / Kodama", "What you get"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {seatTable.map((row) => (
-                    <tr key={row.seat}>
-                      <td className={styles.tdProvider}>{row.seat}</td>
-                      <td className={styles.tdPrice}>{row.nozomi}</td>
-                      <td className={styles.tdPrice}>{row.hikari}</td>
-                      <td className={styles.tdBestFor}>{row.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Adult, one way, regular season. Source: {SMARTEX_SOURCE}.
-          </p>
-          <ShinkansenWhereToBuy route="tokyoKyoto" />
-          <p className={styles.bodyText}>
-            Tickets from a station window cost a little more. On the{" "}
-            <Link href="/guides/transport/tokyo-to-osaka-shinkansen">Tokyo to Osaka Shinkansen</Link>, JR gives
-            ¥14,720 for a reserved Nozomi seat against ¥14,520 on smartEX, so allow about ¥200 extra for Kyoto. JR does not
-            publish a Tokyo–Kyoto window fare in a readable table, so none is printed here.
+            On smartEX, <strong>{NOZOMI_RESERVED}</strong> for a reserved Nozomi seat, <strong>{NON_RESERVED}</strong>{" "}
+            non-reserved and <strong>{NOZOMI_GREEN}</strong> in the Green Car (Hikari / Kodama {HIKARI_RESERVED} /{" "}
+            {HIKARI_GREEN}); reserved seats go on sale at 10:00 JST one month ahead. Every seat and train with its
+            journey time, the EX Hayatoku early-booking fares, the New Year dates and how to book in English are in{" "}
+            <Link href="/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking">Tokyo to Kyoto shinkansen price
+            and booking</Link>.
           </p>
           <p className={styles.bodyText}>
             <strong>Prices change in 2027.</strong> JR Central and JR West announced on 16 October 2026 that
             the reserved Nozomi charge for Tokyo–Kyoto will rise by ¥700 on tickets bought from 1 July 2027.
             Non-reserved stays the same, and Green Car charges rise for travel from 15 December 2027.
-          </p>
-          <p className={styles.bodyText}>
-            <strong>Foreign cards on smartEX.</strong> smartEX accepts Visa, Mastercard, JCB, American Express,
-            Diners Club and Discover, and you can book from outside Japan. The card must work with 3-D Secure,
-            and debit or prepaid cards may be refused. If yours will not register, Klook sells the same route
-            by date and seat class. The{" "}
-            <Link href="/guides/transport/shinkansen-guide">how to buy shinkansen tickets</Link> table in our
-            shinkansen guide compares smartEX, the station counter, Klook and the JR Pass on payment, seat choice
-            and refunds.
           </p>
           <p className={styles.bodyText}>
             Going further along the line? Our{" "}
@@ -684,7 +640,7 @@ export default function TokyoToKyotoPage({ updated }: { updated: PageUpdated }) 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Tokyo to Kyoto Shinkansen Ticket Booking (2026)</p>
+                <p className={styles.relatedTitle}>Tokyo to Kyoto Shinkansen Price &amp; Booking 2026: ¥13,970</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

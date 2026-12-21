@@ -512,7 +512,9 @@ export default function WhereToStayInKyotoPage({ updated }: { updated: PageUpdat
             Line to Arashiyama all start at Kyoto Station, so from Gion each of those days begins with a bus
             or a subway ride first. If you are arriving on the Tokaido Shinkansen, our{" "}
             <Link href="/guides/transport/tokyo-to-kyoto">Tokyo to Kyoto guide</Link> covers which train and
-            which seat.
+            which seat, and{" "}
+            <Link href="/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking">Tokyo to Kyoto shinkansen price and booking</Link> gives the fares (¥13,970
+            reserved Nozomi) and how to book.
           </p>
           <p className={styles.bodyText}>
             Renting a kimono for the day works from either base: five{" "}

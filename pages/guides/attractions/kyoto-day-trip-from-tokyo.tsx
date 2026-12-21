@@ -350,7 +350,9 @@ export default function KyotoDayTripFromTokyoPage({ updated }: { updated: PageUp
             hotel it is, and our{" "}
             <Link href="/guides/attractions/amanohashidate-ine-day-trip" style={LINK}>Amanohashidate day trip</Link>{" "}
             guide compares the tour with the train. For other ways to make the journey, see{" "}
-            <Link href="/guides/transport/tokyo-to-kyoto" style={LINK}>Tokyo to Kyoto compared</Link>.
+            <Link href="/guides/transport/tokyo-to-kyoto" style={LINK}>Tokyo to Kyoto compared</Link>; for the
+            fare on each seat, the EX Hayatoku early-booking fares and when seats open, see{" "}
+            <Link href="/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking" style={LINK}>Tokyo to Kyoto shinkansen price and booking</Link>.
           </p>
           <Stay22Map place="tokyoStation" />
         </section>

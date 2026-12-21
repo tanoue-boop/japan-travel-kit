@@ -15,7 +15,13 @@ import { InboundCta, ext, note } from "../../../../components/InboundGuide";
 import { InboundGuideIntlShell, IntlFactTable } from "../../../../components/InboundGuideIntl";
 import { KLOOK_REL, type FaqItem, type RelatedItem } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
-import Stay22Map from "../../../../components/Stay22Map";
+import HotelStayBlock from "../../../../components/HotelStayBlock";
+import {
+  TK_FARES_CHECKED,
+  TokyoKyotoBuyButtons,
+  TokyoKyotoPeakDates,
+  TokyoKyotoSeatFares,
+} from "../../../../components/TokyoKyotoShinkansenFares";
 import { shinkansenTokyoKyoto } from "../../../../lib/klook-links";
 import { klookFor } from "../../../../lib/klook-locale";
 
@@ -28,6 +34,7 @@ import { klookFor } from "../../../../lib/klook-locale";
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking";
 const CHECKED = dateLabel(INBOUND_CHECKED, LOCALE);
+const FARES = dateLabel(TK_FARES_CHECKED, LOCALE);
 const SMARTEX_PDF = "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_reserved.pdf";
 const KLOOK_URL = klookFor(shinkansenTokyoKyoto.url, LOCALE);
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
@@ -38,23 +45,23 @@ const DESC = `도쿄 교토 신칸센 예매: smartEX 노조미 ¥13,970, Japan 
 const faq: FaqItem[] = [
   {
     q: "도쿄 교토 신칸센 가격은 얼마인가요?",
-    a: `JR의 smartEX에서 노조미 지정석은 ¥13,970, 히카리는 ¥13,650입니다(성인, 평상시. 어린이 ¥6,980 / ¥6,820). Japan Bullet Train의 도쿄–교토 페이지에는 ${JBT_TOKYO_KYOTO_FROM}부터로 나와 있으며, 약관에 따라 JR 요금에 1인·편도 1회당 ${JBT_FEE}의 발권 수수료가 더해집니다. ${CHECKED} 확인.`,
+    a: `JR의 smartEX에서 편도 노조미 지정석 ¥13,970, 자유석 ¥13,320, 그린카 ¥18,840입니다(성인, 평상시). 히카리·고다마는 지정석 ¥13,650, 그린카 ¥18,520이고, 어린이(6~11세) 노조미 지정석은 ¥6,980입니다. 지정석·그린카는 성수기 ¥200, 최성수기 ¥400 더 비싸고 역 창구는 ¥200 더 비쌉니다. Japan Bullet Train 노선 페이지는 ${JBT_TOKYO_KYOTO_FROM}부터이며 JR 요금에 1인·편도 1회당 ${JBT_FEE}의 수수료가 더해집니다. ${FARES} 확인.`,
   },
   {
-    q: "도쿄 교토 신칸센은 얼마나 미리 예매할 수 있나요? 예약 방법은?",
-    a: "좌석은 승차일 1개월 전 일본 시간 10:00에 판매가 시작됩니다. Japan Bullet Train은 최대 5개월 전부터 신청을 받고 판매 시작 시점에 예매를 진행하며, JR의 smartEX도 같은 날부터 판매합니다.",
+    q: "도쿄에서 교토 신칸센은 어떻게 예매하나요?",
+    a: `좌석은 승차일 1개월 전 일본 시간 10:00에 판매가 시작됩니다. JR의 smartEX 사이트·앱에서 직접 예매하거나(가입 무료, 3-D Secure 인증 카드 필요, 수수료 없음, 개찰구에서 QR 승차권), Japan Bullet Train에 최대 5개월 전부터 신청하면 1개월 전 10:00에 대신 예매하고 QR 코드를 이메일로 보내 줍니다(1인·편도당 ${JBT_FEE}). JR 패스가 있다면 JR 매표소나 발매기에서 히카리 좌석을 지정하세요.`,
   },
   {
-    q: "도쿄 교토 신칸센을 당일에 예매할 수 있나요?",
-    a: "네. 도쿄에서 06:00경부터 21:24까지 하루 154편이 운행합니다. Japan Bullet Train은 일본 시간 00:00~21:00에 당일 주문을 받으며, 1시간 이상 뒤에 출발하는 열차가 대상입니다(10:00 전에 주문하면 11:00 이후 열차). 역 자동발매기에서는 막차까지 살 수 있습니다.",
+    q: "도쿄 교토 신칸센을 더 싸게 타는 방법이 있나요?",
+    a: `smartEX에서 미리 예매하면 있습니다. EX하야토쿠 21은 21일 전까지 예매한 노조미가 ¥12,430, EX하야토쿠 7은 7일 전까지 예매한 히카리·고다마가 ¥11,940입니다. 좌석 수가 한정되어 있고 연말연시 등 혼잡기에는 판매하지 않으며, EX하야토쿠 21은 변경할 수 없습니다. 미리 예매하지 않는다면 자유석 ¥13,320이 가장 저렴합니다. ${FARES} 확인.`,
+  },
+  {
+    q: "연말연시에는 도쿄 교토 신칸센을 미리 예매해야 하나요?",
+    a: "네. 2026년 12월 25일부터 2027년 1월 5일까지 노조미는 전석 지정석이라 자유석 승차권으로는 데크에 서서 가야 합니다. 지정석은 12월 25~28일·31일·1월 4일에 ¥200, 12월 29~30일·1월 2~3일에 ¥400 더 비쌉니다. JR 도카이의 12월 9일 집계에서는 12월 26·29·30일 오전 도쿄발 열차가 붐볐습니다. 1~2월 평일 대부분은 ¥200 저렴한 한산기이고, 2027년 설 연휴 주말(2월 6~7일)은 평상시 가격입니다.",
   },
   {
     q: "도쿄 교토 신칸센은 종이 승차권이 필요한가요?",
-    a: "아니요. 도카이도 신칸센은 QR 마크가 있는 개찰구에서 QR 코드를 받으므로, Japan Bullet Train으로 예매한 티켓은 도쿄역이나 시나가와역에서 스캔하고 교토역에서 다시 스캔합니다.",
-  },
-  {
-    q: "도쿄에서 교토로 갈 때 후지산은 어느 쪽에 보이나요?",
-    a: `서쪽으로 갈 때 진행 방향 오른쪽입니다. 일반실은 E석, 그린카는 D석입니다. Japan Bullet Train은 1인당 ${JBT_OPTION_FUJI}의 후지산 쪽 좌석 옵션을 판매합니다.`,
+    a: "아니요. 도카이도 신칸센은 QR 마크가 있는 개찰구에서 QR 코드를 받으므로, smartEX나 Japan Bullet Train으로 예매한 티켓은 도쿄역이나 시나가와역에서 스캔하고 교토역에서 다시 스캔합니다.",
   },
 ];
 
@@ -77,9 +84,9 @@ export default function KoTokyoKyotoTicketBookingPage({ updated }: { updated: Pa
       title={TITLE}
       desc={DESC}
       crumb="도쿄 교토 신칸센 예매"
-      h1={<>도쿄 교토 신칸센 예매: <br />가격, 예매 시기, 탑승 방법</>}
-      subtitle="어디서 사는지, 구매처별 가격, 좌석 판매가 시작되는 시점, 개찰구에서 보여 줄 것을 정리했습니다."
-      badges={[`${CHECKED} 확인`, "smartEX 요금", "QR 코드 탑승"]}
+      h1={<>{TITLE}</>}
+      subtitle="좌석·열차별 요금과 소요 시간, 구매처, 좌석 판매 시작 시점, 연말연시 날짜, 개찰구에서 보여 줄 것을 정리했습니다."
+      badges={[`${FARES} 요금 확인`, "smartEX 요금", "QR 코드 탑승"]}
       updated={updated}
       faq={faq}
       related={related}
@@ -95,20 +102,21 @@ export default function KoTokyoKyotoTicketBookingPage({ updated }: { updated: Pa
               <p className={styles.verdictStatValue}>노조미 ¥13,970</p>
             </div>
             <div className={styles.verdictStat}>
-              <p className={styles.verdictStatLabel}>Japan Bullet Train</p>
-              <p className={styles.verdictStatValue}>{JBT_TOKYO_KYOTO_FROM}부터</p>
+              <p className={styles.verdictStatLabel}>자유석 / 그린카</p>
+              <p className={styles.verdictStatValue}>¥13,320 / ¥18,840</p>
             </div>
             <div className={styles.verdictStat}>
-              <p className={styles.verdictStatLabel}>하루 열차 수</p>
-              <p className={styles.verdictStatValue}>154편, 06:00~21:24</p>
+              <p className={styles.verdictStatLabel}>노조미 소요 시간</p>
+              <p className={styles.verdictStatValue}>약 2시간 12분</p>
             </div>
           </div>
           <p className={styles.verdictText}>
-            <strong>도쿄 교토 신칸센 예매</strong>는 JR의 smartEX에서 승차일 1개월 전부터 노조미 지정석을 ¥13,970(히카리
-            ¥13,650)에 살 수 있으며, 판매 시작일 일본 시간 10:00에 직접 예매합니다. <strong>Japan Bullet Train</strong>은
-            최대 5개월 전부터 영어로 신청을 받아 판매 시작 시점에 예매하고, 도쿄역과 교토역 개찰구에서 스캔하는 QR 코드를
-            이메일로 보냅니다. 노선 페이지의 가격은 {JBT_TOKYO_KYOTO_FROM}부터입니다. JR 계정을 만들지 않고 좌석(후지산 쪽,
-            대형 수하물 공간)을 대신 확보받고 싶다면 차액을 내고 이용하세요. {CHECKED} 확인.
+            <strong>도쿄 교토 신칸센 가격</strong>은 노조미 지정석 <strong>¥13,970</strong>, 자유석 <strong>¥13,320</strong>,
+            그린카 <strong>¥18,840</strong>이며(JR smartEX, 성인, 편도, 평상시) 노조미로 <strong>약 2시간 12분</strong>
+            걸립니다. 지정석은 승차일 <strong>1개월 전 일본 시간 10:00</strong>에 판매가 시작됩니다. 카드가 3-D Secure
+            인증을 통과한다면 JR의 smartEX로 직접 <strong>도쿄 교토 신칸센 예매</strong>를 하는 것이 가장 간단하고 수수료도
+            없으며, 그렇지 않다면 <strong>Japan Bullet Train</strong>이 최대 5개월 전부터 영어로 신청을 받아 {JBT_FEE}의
+            수수료로 대신 예매하고 개찰구에서 스캔할 QR 코드를 이메일로 보내 줍니다. {FARES} 요금 확인.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={KLOOK_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -130,18 +138,20 @@ export default function KoTokyoKyotoTicketBookingPage({ updated }: { updated: Pa
         환불됩니다.
       </InboundCta>
 
+      <TokyoKyotoSeatFares locale={LOCALE} />
+
       <section className={styles.comparisonSection}>
-        <span className={styles.sectionLabel}>가격</span>
-        <h2 className={styles.sectionTitle}>도쿄 교토 신칸센 가격은 얼마인가요?</h2>
+        <span className={styles.sectionLabel}>구매처별</span>
+        <h2 className={styles.sectionTitle}>도쿄 교토 신칸센은 구매처별로 얼마인가요?</h2>
         <p className={styles.bodyText}>
-          <strong>JR 요금 기준 노조미 지정석은 ¥13,970입니다.</strong> 히카리는 ¥320 저렴하고 약 25분 더 걸립니다. 예매
+          <strong>JR 요금 기준 노조미 지정석은 ¥13,970입니다.</strong> 히카리는 ¥320 저렴하고 약 27분 더 걸립니다. 예매
           대행을 이용해도 JR 요금은 같고, 1인·편도 1회당 {JBT_FEE}의 발권 수수료가 더해집니다. Japan Bullet Train 노선
           페이지의 시작 가격은 {JBT_TOKYO_KYOTO_FROM}입니다.
         </p>
         <IntlFactTable
           locale={LOCALE}
           head={["티켓(성인, 편도)", "smartEX(JR)", "어린이(6~11세)", "Japan Bullet Train"]}
-          verdict={["노조미 지정석", "¥13,970", "¥6,980", `${JBT_TOKYO_KYOTO_FROM}부터`]}
+          verdict={["노조미 지정석 ¥13,970", "¥6,980", `${JBT_TOKYO_KYOTO_FROM}부터`]}
           rows={[
             ["노조미 지정석", "¥13,970", "¥6,980", `JR 요금 + ${JBT_FEE}`],
             ["히카리·고다마 지정석", "¥13,650", "¥6,820", `JR 요금 + ${JBT_FEE}`],
@@ -159,8 +169,8 @@ export default function KoTokyoKyotoTicketBookingPage({ updated }: { updated: Pa
       </section>
 
       <section className={styles.bodySection}>
-        <span className={styles.sectionLabel}>예매 시기</span>
-        <h2 className={styles.sectionTitle}>도쿄 교토 신칸센은 언제 예매해야 하나요?</h2>
+        <span className={styles.sectionLabel}>예매 방법·시기</span>
+        <h2 className={styles.sectionTitle}>도쿄 교토 신칸센은 어떻게, 언제 예매하나요?</h2>
         <p className={styles.bodyText}>
           <strong>연말연시, 골든위크, 교토의 벚꽃철과 단풍철에는 1개월 전, 그 밖에는 며칠 전에 예매하세요.</strong> 하루
           154편이 있어 보통은 좌석이 남아 있지만, 두 명이 나란히 앉는 좌석, 후지산 쪽 좌석, 대형 수하물 공간이 있는 좌석이
@@ -182,12 +192,16 @@ export default function KoTokyoKyotoTicketBookingPage({ updated }: { updated: Pa
           {ext(jbtSources.cancellation, "취소 규정")},{" "}
           {ext("https://smart-ex.jp/en/product/plan/service/", "smartEX Service")}(사전 신청, 2026년 12월 12일 확인).
         </p>
+        <TokyoKyotoBuyButtons locale={LOCALE} />
         <p className={styles.bodyText}>
           smartEX에서 직접 예매하려면 먼저 3-D Secure 인증을 통과하는 카드로 회원 가입해야 합니다. 가입 방법, 사용할 수
           있는 카드, QR 코드·IC 카드 탑승은{" "}
           <Link href="/guides/transport/smartex-guide" style={linkStyle}>smartEX 이용 가이드(영어)</Link>에 정리했습니다.
         </p>
+        <HotelStayBlock city="kyoto" as="h3" locale={LOCALE} />
       </section>
+
+      <TokyoKyotoPeakDates locale={LOCALE} />
 
       <section className={styles.comparisonSection}>
         <span className={styles.sectionLabel}>탑승</span>
@@ -207,9 +221,28 @@ export default function KoTokyoKyotoTicketBookingPage({ updated }: { updated: Pa
           <Link href="/ko/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>도쿄 오사카 신칸센</Link> 가이드에서
           확인하세요. 교토 전에 나고야에서 내린다면 같은 방법으로 예매하며, 요금과 소요 시간은{" "}
           <Link href="/ko/guides/transport/tokyo-to-nagoya-shinkansen" style={linkStyle}>도쿄 나고야 신칸센</Link> 가이드에
-          있습니다.
+          있습니다. 신칸센·야간버스·비행기를 비교하려면{" "}
+          <Link href="/ko/guides/transport/tokyo-to-kyoto" style={linkStyle}>도쿄에서 교토 가는 법</Link>을 보세요.
         </p>
-        <Stay22Map place="kyotoStation" />
+      </section>
+
+      <section className={styles.bodySection}>
+        <span className={styles.sectionLabel}>교토 일정</span>
+        <h2 className={styles.sectionTitle}>교토 일정에 맞춰 어떤 열차를 예매해야 하나요?</h2>
+        <p className={styles.bodyText}>
+          <strong>1박 이상이면 오전 노조미, 당일치기라면 첫차입니다.</strong> JR 도카이의 2026년 12월 21일 시간표에서 08:00
+          노조미는 10:15에 교토에 도착해 오후를{" "}
+          <Link href="/guides/attractions/kyoto-2-day-itinerary" style={linkStyle}>교토 2일 일정(영어)</Link>의 첫날로 쓸 수
+          있습니다.{" "}
+          <Link href="/guides/attractions/kyoto-day-trip-from-tokyo" style={linkStyle}>도쿄에서 교토 당일치기(영어)</Link>라면
+          06:00 노조미가 08:08에 도착하며, 왕복 지정석은 ¥27,940입니다.{" "}
+          <Link href="/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary" style={linkStyle}>도쿄·교토·오사카 7일 일정(영어)</Link>
+          과 9일짜리{" "}
+          <Link href="/guides/attractions/japan-first-time-itinerary" style={linkStyle}>첫 일본 여행 일정(영어)</Link>은 모두 이
+          열차를 4일째에 넣습니다. 숙소 지역은{" "}
+          <Link href="/guides/attractions/where-to-stay-in-kyoto" style={linkStyle}>교토 숙소 지역 비교(영어)</Link>에서
+          먼저 정하세요.
+        </p>
       </section>
 
       <InboundCta

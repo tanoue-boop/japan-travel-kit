@@ -388,7 +388,9 @@ const days: Day[] = [
         oversized-baggage rows do, and they are reserved separately, which is the one reservation a
         traveller moving cities with a large case should not leave to the platform. Train types and
         fares for this leg are compared in our{" "}
-        <Link href="/guides/transport/tokyo-to-kyoto">Tokyo to Kyoto guide</Link>, and the seat
+        <Link href="/guides/transport/tokyo-to-kyoto">Tokyo to Kyoto guide</Link>; the fare for every seat
+        and train, the New Year all-reserved dates and how to book in English are in{" "}
+        <Link href="/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking">Tokyo to Kyoto shinkansen price and booking</Link>, and the seat
         classes and luggage rules in our{" "}
         <Link href="/guides/transport/shinkansen-guide">shinkansen guide</Link>. The other thing worth
         booking today is tomorrow: a Kyoto kimono fitting runs on appointments, and the Kyoto Station

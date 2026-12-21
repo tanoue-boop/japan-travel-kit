@@ -319,8 +319,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
     badge: "Guide",
-    title: "Tokyo to Kyoto Shinkansen Ticket Booking (2026)",
-    desc: "Where to buy the Tokyo–Kyoto ticket: ¥13,970 reserved Nozomi on smartEX, from ¥16,550 through Japan Bullet Train in English, when seats open, and QR boarding at the Tokaido gates.",
+    title: "Tokyo to Kyoto Shinkansen Price & Booking 2026: ¥13,970",
+    desc: "¥13,970 reserved Nozomi, ¥13,320 non-reserved, ¥18,840 Green, about 2h12m; EX Hayatoku early fares, seats on sale 10:00 a month ahead, New Year all-reserved dates, and booking in English (smartEX or Japan Bullet Train).",
     group: "passes",
     city: "tokyo",
   },
