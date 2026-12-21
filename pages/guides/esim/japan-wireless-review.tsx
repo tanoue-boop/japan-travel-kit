@@ -236,7 +236,9 @@ export default function JapanWirelessReviewPage({ updated }: { updated: PageUpda
           <Link href="/guides/esim/pocket-wifi-vs-esim-japan" className={tools.inlineLink}>pocket WiFi vs eSIM</Link>. For a
           group, the{" "}
           <Link href="/guides/esim/best-pocket-wifi-japan" className={tools.inlineLink}>pocket WiFi Japan price</Link>{" "}
-          of each rental company, with its device limit and pickup counters, is compared side by side.
+          of each rental company, with its device limit and pickup counters, is compared side by side, and 1-, 2- and
+          3-month totals against Sakura Mobile are under{" "}
+          <Link href="/guides/esim/best-pocket-wifi-japan#long-term" className={tools.inlineLink}>long-term pocket WiFi</Link>.
         </p>
       </section>
 

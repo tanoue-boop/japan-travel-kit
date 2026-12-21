@@ -231,7 +231,10 @@ export default function NaritaAirportTaxiPage({ updated }: { updated: PageUpdate
           at 23:05, and immigration and baggage take 60–90 minutes after an international landing (Airport
           Taxi&apos;s own estimate). A taxi from the stand then costs the zone fare plus tolls plus the 22:00–5:00
           surcharge; the booked car to Shinjuku is {AT_NARITA_SHINJUKU} + {AT_NIGHT}. The driver waits 30 minutes free from the booked
-          time, so set the pick-up time with the arrival formalities in mind.
+          time, so set the pick-up time with the arrival formalities in mind. To message the driver from the arrivals
+          hall you need data from the moment you land: Narita&apos;s rental counters for{" "}
+          <Link href="/guides/esim/best-pocket-wifi-japan">pocket WiFi in Japan</Link> are listed with their opening
+          hours, or have the router delivered to your hotel.
         </p>
       </section>
 

@@ -267,7 +267,10 @@ export default function JapanWirelessVsNinjaWifiPage({ updated }: { updated: Pag
           {COUPON_PCT}% off the Japan Wireless rental (the ¥{JW_DELIVERY_FEE} delivery fee is not discounted), so a week
           comes to {yen(JW7_COUPON)}. Ninja WiFi&apos;s 10GB-a-day plan at {yen(NINJA_10GB_DAY)} a day ({yen(NINJA_10GB_DAY * 7)}{" "}
           for 7 days) undercuts Japan Wireless only without the code, and only if 10GB a day is enough. Ninja WiFi adds{" "}
-          {yen(NINJA_DELIVERY)} each way for hotel delivery; both charge extra for loss-and-damage cover.
+          {yen(NINJA_DELIVERY)} each way for hotel delivery; both charge extra for loss-and-damage cover. With Sakura
+          Mobile and month-long rentals added, every company&apos;s{" "}
+          <Link href="/guides/esim/best-pocket-wifi-japan" className={tools.inlineLink}>Japan WiFi rental</Link>{" "}
+          price is in one table.
         </p>
       </section>
 

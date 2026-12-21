@@ -237,7 +237,9 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
           <Link href="/guides/esim/japan-wireless-review" className={tools.inlineLink}>Japan Wireless pocket WiFi</Link>{" "}
           (up to 8 devices, no daily cap, {yen(jwPrice(7))} for 7 days with delivery) is the same company&apos;s answer
           (how it stacks up against the airport-counter rental:{" "}
-          <Link href="/guides/esim/japan-wireless-vs-ninja-wifi" className={tools.inlineLink}>Japan Wireless vs Ninja WiFi</Link>).
+          <Link href="/guides/esim/japan-wireless-vs-ninja-wifi" className={tools.inlineLink}>Japan Wireless vs Ninja WiFi</Link>;
+          against every rental company:{" "}
+          <Link href="/guides/esim/best-pocket-wifi-japan" className={tools.inlineLink}>pocket WiFi in Japan</Link>).
           How its daily cap compares with Saily, Airalo, Simbye and Holafly is in our{" "}
           <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>best Japan eSIM Reddit picks</Link> table.
         </p>

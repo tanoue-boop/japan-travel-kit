@@ -409,12 +409,13 @@ export default function PocketWifiVsEsimPage({ updated }: { updated: PageUpdated
             japan-wireless.com, checked {JW_CHECKED}).
           </p>
           <JapanWirelessPick placement="jw-pick-group" review />
+          {/* W21 (21 Dec 2026): router rental prices are best-pocket-wifi-japan's job — two sentences and a link here. */}
           <p className={styles.bodyText}>
-            Book {AIRPORT.name} on Klook to collect the router at an airport counter ({AIRPORT.maxDevices} devices),
-            or the Klook hotel-delivery router for up to {HOTEL.maxDevices} devices; both are unlimited on{" "}
-            {AIRPORT.network} (Klook listings, read {specsCheckedAt}). Per-day prices by company, the Narita, Haneda
-            and Kansai counters with their hours, and how each router goes back are compared in{" "}
-            <Link href="/guides/esim/best-pocket-wifi-japan" style={linkStyle}>Japan WiFi rental</Link>.
+            On Klook, {AIRPORT.name} hands the router over at an airport counter ({AIRPORT.maxDevices} devices) and the
+            hotel-delivery router takes up to {HOTEL.maxDevices} devices (Klook listings, read {specsCheckedAt}). Every
+            company&apos;s 5-to-14-day price, the airport counters and the 1-to-3-month totals are compared in{" "}
+            <Link href="/guides/esim/best-pocket-wifi-japan" style={linkStyle}>Japan WiFi rental</Link> and{" "}
+            <Link href="/guides/esim/best-pocket-wifi-japan#long-term" style={linkStyle}>long-term pocket WiFi</Link>.
           </p>
           <div style={btnRow}>
             <KlookLink href={AIRPORT.affiliateUrl} target="_blank" rel="noopener noreferrer nofollow" className={styles.pickCta}>

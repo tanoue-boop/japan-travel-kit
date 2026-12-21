@@ -8,10 +8,21 @@ import { cheapestUnlimited, formatUsd, pricesCheckedLabel } from "../../../lib/e
 import { pocketWifi, pocketWifis, specsCheckedAt } from "../../../lib/pocket-wifi";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd, productOfferJsonLd } from "../../../lib/structured-data";
-import BookingEsimCard from "../../../components/BookingEsimCard";
 import { hreflangLinks } from "../../../components/Hreflang";
-import { JW_REL, JW_MAX_DEVICES, jwPocketWifiUrl, jwPrice } from "../../../lib/japan-wireless";
+import {
+  JW_ESIM_PLANS_URL,
+  JW_ESIM_READ_1216,
+  JW_REL,
+  JW_MAX_DEVICES,
+  jwEsim5g,
+  jwEsimLabel,
+  jwPocketWifiUrl,
+  jwPrice,
+} from "../../../lib/japan-wireless";
 import JapanWirelessPick from "../../../components/JapanWirelessPick";
+import JwCouponNote from "../../../components/JwCouponNote";
+import { pageTag } from "../../../lib/esim-placement";
+import { SIMBYE_DISCOUNT_CODE, simbyeTrackedUrl } from "../../../lib/simbye";
 
 // Rental specs for the two Klook products come from lib/pocket-wifi.ts (what each Klook
 // listing states). Klook rental prices are deliberately NOT shown on this page (site rule
@@ -19,7 +30,9 @@ import JapanWirelessPick from "../../../components/JapanWirelessPick";
 // company's own site are, with the date they were read. eSIM prices come from
 // data/esim-prices.json. "Router or eSIM" in depth belongs to pocket-wifi-vs-esim-japan;
 // this page answers it in one short section (#esim-instead, the page's only eSIM CTA) and
-// links there with the "eSIM vs pocket WiFi in Japan" anchor.
+// links there with the "eSIM vs pocket WiFi in Japan" anchor. The two-company head-to-head
+// belongs to japan-wireless-vs-ninja-wifi (W21: linked from #compare with the
+// "Japan Wireless vs Ninja WiFi" anchor); this page keeps the all-company comparison.
 const ROUTE = "/guides/esim/best-pocket-wifi-japan";
 const AIRPORT = pocketWifi("ninja-wifi");
 const HOTEL = pocketWifi("hotel-delivery");
@@ -88,9 +101,47 @@ const SAKURA_PRICES: { days: number; yen: number; regular: number }[] = [
   { days: 7, yen: 8558, regular: 9900 },
   { days: 14, yen: 11616, regular: 18300 },
 ];
+/**
+ * W21 (jtk-20261221-21): every short-term figure above and below was re-read on 2026-12-21
+ * (Sakura Mobile pricing3.1.js?20261202, same totals; Japan Wireless /api/booking-info for an
+ * airport pickup from 10 Jan 2027, same totals as lib/japan-wireless.ts) and the long-term
+ * lengths were added from the same two sources (script .w1221-21tmp/jw.mjs, sakura3.mjs).
+ * Sakura Mobile, tax included after its long-term discount: 30 days ¥18,579 (regular ¥37,500
+ * before tax), 60 days ¥24,189 (¥73,500), 90 days ¥29,689 (¥109,500). Japan Wireless, tax and
+ * the ¥500 delivery fee included: 30 days ¥22,016, 60 days ¥35,216, 90 days ¥48,416; with
+ * coupon JTK10 (10% off the rental, not the delivery fee) 7 days ¥9,014, 14 days ¥12,311,
+ * 30 days ¥19,865, 60 days ¥31,745, 90 days ¥43,625.
+ */
+const PRICES_CHECKED = "2026-12-21";
+const SAKURA_LONG: { days: number; yen: number }[] = [
+  { days: 30, yen: 18579 },
+  { days: 60, yen: 24189 },
+  { days: 90, yen: 29689 },
+];
+/**
+ * Japan Wireless has two pocket WiFi plans (/en/pocket-wifi, 2026-12-21): Short Term "Up to 30
+ * days" (from US$4.61 a day) and Long Term "3 months and over" (from US$1.41 a day). So 1 month
+ * is the short-term plan (¥22,016 with delivery, ¥19,865 with JTK10) and 2 months is not sold as
+ * one plan. The Long Term plan's order page (product_id=22, "Super Long Plan (Premium Wi-Fi)")
+ * lists 3 months ¥19,800 (¥6,600/month), 6 months ¥36,000 (¥6,000/month) and one year ¥66,960
+ * (¥5,580/month), tax included; its price call quotes ¥19,800 for 3 months with or without
+ * JTK10, so no coupon price is written for it. The order page does not state a daily data limit
+ * for the Long Term router, so none is written.
+ */
+const JW_LONG = { m1: 22016, m1Coupon: 19865, m3: 19800, m3Month: 6600, m6: 36000, y1: 66960 };
+const JW_LONG_SRC = "https://www.japan-wireless.com/en/product/order?product_id=22&num_of_month=3";
+/** Japan Wireless with JTK10 (booking-info coupon_code=JTK10, 2026-12-21). */
+const JW_COUPON: Record<number, number> = { 5: 7312, 7: 9014, 14: 12311 };
+/**
+ * Sakura Mobile travel eSIM, /travel/esim/ "Popular Japan Travel eSIM Price Plans" table,
+ * read 2026-12-21: 3GB/day eSIM 30 days ¥9,900, 60 days ¥18,150, 90 days ¥26,400 tax
+ * included; the Unlimited eSIM is ¥14,575 for 30 days and is sold up to 31 days only.
+ */
+const SAKURA_ESIM_SRC = "https://www.sakuramobile.jp/travel/esim/";
+const SAKURA_ESIM_3GB = { 30: 9900, 60: 18150, 90: 26400 } as Record<number, number>;
+const SAKURA_ESIM_UNL_30 = 14575;
 const yen = (n: number) => `¥${n.toLocaleString("en-US")}`;
 const perDay = (p: { days: number; yen: number }) => yen(Math.round(p.yen / p.days));
-const SAKURA_5 = yen(SAKURA_PRICES[0].yen);
 const SAKURA_7 = yen(SAKURA_PRICES[1].yen);
 const SAKURA_14 = yen(SAKURA_PRICES[2].yen);
 /** Sakura Mobile per-day cost on its 14-day rental (its own total ÷ 14) — the "from ¥830" in the title. */
@@ -98,32 +149,58 @@ const SAKURA_DAY_LOW = perDay(SAKURA_PRICES[2]);
 const NINJA_DAY = yen(1980);
 /**
  * Japan Wireless: site headline (short-term plan) and its own airport-pickup totals, tax and
- * ¥500 delivery included (lib/japan-wireless.ts; unchanged when re-read 2026-12-09).
- * A46 (9 Dec 2026): Japan Wireless is the site's affiliate (10%) — its row leads the table
- * and its button leads the CTA row; the Klook and Sakura buttons keep their order below it.
+ * ¥500 delivery included (lib/japan-wireless.ts; unchanged when re-read 2026-12-21).
+ * A46 (9 Dec 2026): Japan Wireless is the site's affiliate; from 14 Dec 2026 pocket WiFi pays
+ * 20% and reader coupon JTK10 takes 10% off (lib/partners.ts). W21 (21 Dec 2026): it is the
+ * main CTA under the lead answer and under the price table, with Klook WiFi beside it.
  */
-const JW_FROM = "US$4.62";
+const JW_FROM = "US$4.61";
 const JW_PRICES = [5, 7, 14].map((days) => ({ days, yen: jwPrice(days) }));
 const JW_7 = yen(JW_PRICES[1].yen);
 const JW_14 = yen(JW_PRICES[2].yen);
 const JW_URL = jwPocketWifiUrl("en");
 const NINJA_7 = yen(1980 * 7);
+const TAG = pageTag(ROUTE);
 
 /**
- * Main comparison: rental routers only — the two Klook products and the companies whose own
- * site gave a price on 2026-12-07. Price column is the 7-day rental ÷ 7. First row is the
- * conclusion (lowest confirmed 7-day price, unlimited data, counters at all three airports).
- * A blank ("—") is a value no official page or Klook listing states.
+ * The main buttons (W21): Japan Wireless first (pocket WiFi 20%, reader coupon JTK10 shown
+ * under it), Klook WiFi airport pickup beside it. `placement` goes on the Japan Wireless link
+ * (data-placement → affiliate_click) so the two positions have their own GA4 line.
  */
+function RentalCtaRow({ placement }: { placement: string }) {
+  return (
+    <div style={{ margin: "1.25rem 0 1.5rem" }}>
+      <div className={styles.pickCtaRow}>
+        <a href={JW_URL} target="_blank" rel={JW_REL} className={styles.pickCta} data-placement={placement}>
+          Book Japan Wireless: unlimited, no daily cap →
+        </a>
+        <KlookLink href={AIRPORT.affiliateUrl} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
+          Klook WiFi: airport pickup →
+        </KlookLink>
+      </div>
+      <JwCouponNote />
+    </div>
+  );
+}
+
+/**
+ * Main price table (W21: the former per-day table and the 5/7/14-day totals table merged into
+ * one). Rental routers only — the companies whose own site gave a price on 2026-12-21 plus the
+ * Klook hotel-delivery router (its Klook price is not shown, site rule). First row is the
+ * conclusion: the cheapest 7- and 14-day totals. "—" = no official page states it.
+ */
+const ninjaTotal = (days: number) => `${yen(1980 * days)}*`;
 const compareRows = [
   {
-    name: "Japan Wireless",
-    verdict: "Families & groups: one router for up to 8 devices · no daily cap",
-    price: `${perDay(JW_PRICES[1])} (${JW_7} for 7 days incl. ¥500 delivery, tax incl.)`,
-    data: `Unlimited, no daily cap or fair-usage policy · ${JW_MAX_DEVICES} devices · free power bank`,
-    narita: "T1, T2",
-    haneda: "T3",
-    kansai: "T1 (n・e・s・t counter)",
+    name: "Japan Wireless (our pick)",
+    verdict: `No daily cap at all · up to ${JW_MAX_DEVICES} devices · JTK10 = 10% off`,
+    d5: yen(JW_PRICES[0].yen),
+    d7: JW_7,
+    d14: JW_14,
+    day: `${perDay(JW_PRICES[1])} (7 days) · ${perDay(JW_PRICES[2])} (14 days)`,
+    coupon: `${yen(JW_COUPON[7])} (7 days) · ${yen(JW_COUPON[14])} (14 days)`,
+    data: `Unlimited, no daily cap, no fair-usage policy, no throttling · ${JW_MAX_DEVICES} devices · free power bank`,
+    pickup: "Narita T1 & T2 · Haneda T3 · Kansai T1 (n・e・s・t counter)",
     hotel: "Yes (hotels, post offices, homes; no Airbnb)",
     ret: "Prepaid envelope in any post box by noon the day after the rental ends",
     href: JW_URL,
@@ -131,25 +208,29 @@ const compareRows = [
   },
   {
     name: "Sakura Mobile",
-    verdict: "Cheapest 7 days · unlimited · Narita, Haneda & Kansai counters",
-    price: `${perDay(SAKURA_PRICES[1])} (${SAKURA_7} for 7 days, tax incl.)`,
+    verdict: "Cheapest at every length · 10GB a day at full speed",
+    d5: yen(SAKURA_PRICES[0].yen),
+    d7: SAKURA_7,
+    d14: SAKURA_14,
+    day: `${perDay(SAKURA_PRICES[1])} (7 days) · ${SAKURA_DAY_LOW} (14 days)`,
+    coupon: "—",
     data: "Unlimited · docomo 4G/LTE · 10GB a day guaranteed at high speed · 15 devices",
-    narita: "T1 South Wing, T2",
-    haneda: "T2, T3",
-    kansai: "T1",
+    pickup: "Narita T1 South Wing & T2 · Haneda T2 & T3 · Kansai T1",
     hotel: "Yes (anywhere in Japan)",
     ret: "Prepaid envelope in any Japan Post box by midnight on the last day",
     href: SAKURA_URL,
     kind: "sakura" as const,
   },
   {
-    name: `${AIRPORT.name} (Klook WiFi)`,
-    verdict: "Airport counter pickup, most booked on Klook",
-    price: `${NINJA_DAY} on ninjawifi.com (Infinite Unlimited); Klook price on the listing`,
-    data: `${AIRPORT.data} · ${AIRPORT.network} · ${AIRPORT.maxDevices} devices (Klook listing)`,
-    narita: "T1, T2",
-    haneda: "T3",
-    kansai: "T1",
+    name: `${AIRPORT.name} (also on Klook WiFi)`,
+    verdict: "Airport counter pickup and return",
+    d5: ninjaTotal(5),
+    d7: ninjaTotal(7),
+    d14: ninjaTotal(14),
+    day: `${NINJA_DAY} (Infinite Unlimited)`,
+    coupon: "—",
+    data: `Unlimited · may be suspended temporarily above 15GB a day · ${AIRPORT.maxDevices} devices (Klook listing)`,
+    pickup: "Narita T1 & T2 · Haneda T3 · Kansai T1 (return box)",
     hotel: "—",
     ret: `${AIRPORT.returnBy} (Kansai also has a return box)`,
     href: AIRPORT.affiliateUrl,
@@ -158,16 +239,61 @@ const compareRows = [
   {
     name: `${HOTEL.name} (Klook WiFi)`,
     verdict: "Waiting at your hotel, posted back",
-    price: "— (Klook price on the listing; changes by date)",
+    d5: "—",
+    d7: "—",
+    d14: "—",
+    day: "Price on the Klook listing (changes by date)",
+    coupon: "—",
     data: `${HOTEL.data} · ${HOTEL.network} · ${HOTEL.maxDevices} devices`,
-    narita: "No",
-    haneda: "No",
-    kansai: "No",
+    pickup: "No",
     hotel: "Tokyo, Osaka, Nagoya, Fukuoka, Hokkaido",
     ret: HOTEL.returnBy,
     href: HOTEL.affiliateUrl,
     kind: "klook" as const,
   },
+];
+
+/**
+ * Long-term rental (1–3 months), W21. Official totals read 2026-12-21; first row is the
+ * conclusion (cheapest at each length). Ninja WiFi's plan page gives a day rate only and its
+ * blog articles quote other long-stay rates, so no monthly total is written for it.
+ */
+const longRows = [
+  {
+    name: "Cheapest",
+    m1: `${yen(SAKURA_LONG[0].yen)} (Sakura Mobile)`,
+    m2: `${yen(SAKURA_LONG[1].yen)} (Sakura Mobile)`,
+    m3: `${yen(JW_LONG.m3)} (Japan Wireless Long Term)`,
+    cap: "—",
+  },
+  {
+    name: "Japan Wireless",
+    m1: `${yen(JW_LONG.m1)} incl. ¥500 delivery (${yen(JW_LONG.m1Coupon)} with JTK10)`,
+    m2: "Not sold as one plan (Short Term ends at 30 days)",
+    m3: `${yen(JW_LONG.m3)} on the Long Term plan (${yen(JW_LONG.m3Month)} a month)`,
+    cap: "Short Term: no daily cap, no fair-usage policy · Long Term: not stated",
+  },
+  {
+    name: "Sakura Mobile",
+    m1: yen(SAKURA_LONG[0].yen),
+    m2: yen(SAKURA_LONG[1].yen),
+    m3: yen(SAKURA_LONG[2].yen),
+    cap: "10GB a day at full speed, then slower until midnight",
+  },
+  {
+    name: "Ninja WiFi",
+    m1: "Not stated",
+    m2: "Not stated",
+    m3: "Not stated",
+    cap: `${NINJA_DAY} a day on its plan page; may be suspended above 15GB a day`,
+  },
+];
+
+/** Three-company head-to-head (W21). First row is the conclusion. */
+const vsRows = [
+  { name: "Japan Wireless", best: "Groups that stream or work all day: no daily cap", d7: `${JW_7} (${yen(JW_COUPON[7])} with JTK10)`, m1: `${yen(JW_LONG.m1)} (${yen(JW_LONG.m1Coupon)} with JTK10)`, cap: "None (Short Term plan)", devices: String(JW_MAX_DEVICES), ret: "Post box" },
+  { name: "Sakura Mobile", best: "Lowest price, 1 week to 3 months", d7: SAKURA_7, m1: yen(SAKURA_LONG[0].yen), cap: "10GB a day at full speed", devices: "15", ret: "Post box" },
+  { name: "Ninja WiFi", best: "Counter pickup and return at the airport", d7: `${NINJA_7}*`, m1: "Not stated", cap: "Suspension possible above 15GB a day", devices: `${AIRPORT.maxDevices} (Klook listing)`, ret: "Airport counter or Kansai return box" },
 ];
 
 /**
@@ -195,9 +321,10 @@ const pickupRows = [
 
 /** What "unlimited" means at each rental company, in its own words. First row is the conclusion. */
 const unlimitedRows = [
-  { name: "Japan Wireless", rule: "No fair-usage policy, no daily cap and no throttling; it credits the rental if policy throttling ever happens", src: JW_RATES_SRC, srcLabel: "japan-wireless.com/en/pocket-wifi" },
-  { name: "Sakura Mobile", rule: "10GB a day guaranteed at high speed; above that the speed may drop, and the allowance resets at midnight", src: SAKURA_FUP_SRC, srcLabel: "Sakura Mobile support" },
-  { name: "Ninja WiFi", rule: "Unlimited plans may be suspended temporarily above 15GB in a day; the 10GB-a-day plan (¥1,320) slows after 10GB", src: NINJA_HOME_SRC, srcLabel: "ninjawifi.com" },
+  { name: "Japan Wireless", allowance: "No daily cap", after: "No throttling; no fair-usage policy (it credits the rental if policy throttling ever happens)", reset: "—", src: JW_RATES_SRC, srcLabel: "japan-wireless.com/en/pocket-wifi" },
+  { name: "Sakura Mobile", allowance: "10GB a day guaranteed at high speed", after: "Speed reduced for the rest of the day", reset: "Midnight (JST)", src: SAKURA_FUP_SRC, srcLabel: "Sakura Mobile support" },
+  { name: "Ninja WiFi (Infinite Unlimited)", allowance: "About 15GB a day", after: "Service may be suspended temporarily", reset: "—", src: NINJA_HOME_SRC, srcLabel: "ninjawifi.com" },
+  { name: "Ninja WiFi (10GB plan, ¥1,320 a day)", allowance: "10GB a day", after: "Speed reduced", reset: "—", src: NINJA_HOME_SRC, srcLabel: "ninjawifi.com" },
 ];
 
 /** Who rents at the three main gateways, off each airport's own listing. */
@@ -211,19 +338,19 @@ const counterRows = [
 const faqItems = [
   {
     q: "How much does pocket WiFi rental cost in Japan?",
-    a: `From ${SAKURA_DAY_LOW} to ${NINJA_DAY} a day for unlimited data, tax included. For 7 days, Sakura Mobile charges ${SAKURA_7} (${perDay(SAKURA_PRICES[1])} a day), Japan Wireless ${JW_7} including its ¥500 delivery fee (${perDay(JW_PRICES[1])} a day) and Ninja WiFi ${NINJA_DAY} a day, ${NINJA_7} for the week (each company's own site, ${OFFICIAL_CHECKED}). The price is per router, not per person.`,
+    a: `From ${SAKURA_DAY_LOW} to ${NINJA_DAY} a day for unlimited data, tax included. For 7 days, Sakura Mobile charges ${SAKURA_7} (${perDay(SAKURA_PRICES[1])} a day), Japan Wireless ${JW_7} including its ¥500 delivery fee (${yen(JW_COUPON[7])} with reader code JTK10) and Ninja WiFi ${NINJA_DAY} a day, ${NINJA_7} for the week (each company's own site, ${PRICES_CHECKED}). The price is per router, not per person.`,
+  },
+  {
+    q: "How much is long-term pocket WiFi in Japan for a month or more?",
+    a: `For 1 or 2 months Sakura Mobile is the cheapest: ${yen(SAKURA_LONG[0].yen)} for 30 days and ${yen(SAKURA_LONG[1].yen)} for 60 days, tax included. For 3 months Japan Wireless's Long Term plan is ${yen(JW_LONG.m3)} (${yen(JW_LONG.m3Month)} a month) against ${yen(SAKURA_LONG[2].yen)} at Sakura Mobile. Japan Wireless's 30-day rental with no daily cap is ${yen(JW_LONG.m1)} including delivery, ${yen(JW_LONG.m1Coupon)} with code JTK10 (official sites, ${PRICES_CHECKED}).`,
   },
   {
     q: "Where do I pick up pocket WiFi at Narita, Haneda or Kansai?",
     a: `At the rental company's airport counter, booked before you fly. Sakura Mobile uses the JAL ABC counters at Narita Terminal 1 (South Wing) and Terminal 2 from 06:30, Haneda's Mobile Center (Terminal 2, 07:00–22:00) and JAL ABC counter (Terminal 3) and its own counter at Kansai Terminal 1 (06:00–23:00); Ninja WiFi has counters at Narita Terminals 1 and 2, Haneda Terminal 3 (06:30–23:00) and Kansai Terminal 1 (06:30–22:30) (official sites, ${OFFICIAL_CHECKED}).`,
   },
   {
-    q: "How do I return a pocket WiFi in Japan?",
-    a: `Sakura Mobile and Japan Wireless send a prepaid return envelope: drop it in any Japan Post box, including the ones in the airport departure lobbies before security — Sakura Mobile by midnight on the last day, Japan Wireless by noon the next day. ${AIRPORT.name} on Klook goes back at an airport counter, and Kansai Terminal 1 also has a return box (official sites and Klook listing).`,
-  },
-  {
     q: "Is unlimited pocket WiFi really unlimited?",
-    a: `Not always. Japan Wireless states no fair-usage policy and no throttling; Sakura Mobile guarantees 10GB a day at high speed and may slow the router above that; Ninja WiFi says its unlimited plans may be suspended temporarily above 15GB in a day (each company's own site, ${OFFICIAL_CHECKED}). The limit matters most when several people stream or run a laptop on one router.`,
+    a: `Not always. Japan Wireless states no fair-usage policy, no daily cap and no throttling; Sakura Mobile guarantees 10GB a day at high speed and slows the router above that until midnight; Ninja WiFi says its unlimited plans may be suspended temporarily above 15GB in a day (each company's own site, ${PRICES_CHECKED}). The limit matters most when several people stream or run a laptop on one router.`,
   },
   {
     q: "Pocket WiFi or eSIM — which is better for Japan?",
@@ -250,6 +377,11 @@ export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } })
 // 24.3). H1 now matches the title word for word; the first paragraph answers price, pickup
 // and return for a rental; the eSIM is one line there and one CTA in its own section; the
 // first H2 is the rental price table (routers only), then the airport counter table.
+// 2026-12-21 (W21, jtk-20261221-21): "wifi" queries 1,490 impressions, 0 clicks, 23.4 avg
+// (28 days to 12/18). Title kept (changed 6 times already; H1 and breadcrumb already match).
+// The lead now opens "not sure → Japan Wireless (JTK10); cheapest → Sakura Mobile"; the two
+// price tables are one; new sections for long-term (1–3 months), cheapest and the
+// three-company comparison; Japan Wireless + Klook WiFi buttons under the lead and the table.
 const TITLE = "Pocket WiFi Japan 2026: WiFi Rental from ¥830/Day Compared";
 const HEADLINE = TITLE;
 const DESCRIPTION =
@@ -353,11 +485,12 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
             Pocket WiFi Japan 2026: <br />WiFi Rental from ¥830/Day Compared
           </h1>
           <p className={styles.heroSubtitle}>
-            Unlimited-data routers from Sakura Mobile, Japan Wireless and Ninja WiFi (on Klook),
-            compared on price per day, airport pickup at Narita, Haneda and Kansai, and return.
+            Unlimited-data routers from Japan Wireless, Sakura Mobile and Ninja WiFi (on Klook),
+            compared on price for 5 days to 3 months, daily data limits, airport pickup at Narita,
+            Haneda and Kansai, and return.
           </p>
           <div className={styles.heroBadges}>
-            {[`Official prices checked ${OFFICIAL_CHECKED}`, `Klook listings read ${specsCheckedAt}`, "All options unlimited data"].map((t) => (
+            {[`Official prices checked ${PRICES_CHECKED}`, `Klook listings read ${specsCheckedAt}`, "All options unlimited data"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -380,35 +513,43 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
         {/* Lead answer for a reader who wants to rent: price per day, pickup, return. eSIM is one line after it. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Pocket WiFi rental in Japan costs from {SAKURA_DAY_LOW} a day (Sakura Mobile, {SAKURA_14} for 14 days)
-            to {NINJA_DAY} a day (Ninja WiFi) for unlimited data, tax included, and a 7-day rental is{" "}
-            {SAKURA_7}–{NINJA_7} on the companies&apos; own sites (checked {OFFICIAL_CHECKED}). You book online
-            before you fly and collect the router at an airport counter at Narita, Haneda or Kansai, or have it
-            delivered to your hotel. You return it by dropping the prepaid envelope in any Japan Post box — the
-            airports have post boxes before security — or, with Ninja WiFi, at the airport counter.
+            Not sure which pocket WiFi to rent in Japan? Japan Wireless — truly unlimited with no daily cap, {JW_7} for
+            7 days ({perDay(JW_PRICES[1])} a day) or {JW_14} for 14 days ({perDay(JW_PRICES[2])} a day), and{" "}
+            {yen(JW_COUPON[7])} / {yen(JW_COUPON[14])} with our reader code JTK10 (10% off); the cheapest is Sakura
+            Mobile at {SAKURA_7} for 7 days ({perDay(SAKURA_PRICES[1])} a day) and {SAKURA_14} for 14 days
+            ({SAKURA_DAY_LOW} a day), unlimited with 10GB a day at full speed (tax included, companies&apos; own
+            sites, checked {PRICES_CHECKED}). Both hand the router over at an airport counter at Narita, Haneda or
+            Kansai or deliver it to your hotel or home, and it goes back in a prepaid envelope in any post box.
           </p>
+          <RentalCtaRow placement="jw-cta-lead" />
           <p className={styles.bodyText}>
+            Staying a month or more? See{" "}
+            <a href="#long-term" style={{ color: "var(--accent)", fontWeight: 600 }}>long-term pocket WiFi prices for 1 to 3 months</a>.
             Travelling alone with an iPhone or another eSIM phone? An eSIM costs less than any router —{" "}
             <a href="#esim-instead" style={{ color: "var(--accent)", fontWeight: 600 }}>who should buy an eSIM instead</a>.
           </p>
         </section>
 
-        {/* Main comparison — routers only; first row is the conclusion */}
+        {/* Main price table — W21: the per-day table and the 5/7/14-day totals are one table now; first row is the conclusion */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Prices</span>
           <h2 className={styles.sectionTitle}>How Much Does Pocket WiFi Rental Cost in Japan?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            A week of unlimited pocket WiFi costs {perDay(SAKURA_PRICES[1])}–{NINJA_DAY} a day: Sakura Mobile is the
-            cheapest 7-day rental at {SAKURA_7} ({perDay(SAKURA_PRICES[1])} a day, tax included) and has counters at
-            Narita, Haneda and Kansai. The price is for the router, however many people share it.
+            Japan WiFi rental costs {SAKURA_DAY_LOW}–{NINJA_DAY} a day for unlimited data, tax included: a week is{" "}
+            {SAKURA_7} at Sakura Mobile, {JW_7} at Japan Wireless ({yen(JW_COUPON[7])} with JTK10) and {NINJA_7} at
+            Ninja WiFi&apos;s day rate. The price is for the router, however many people share it — the break-even
+            headcount against an eSIM each is worked out in our{" "}
+            <Link href="/guides/esim/japan-esim-family-group" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              family and group guide
+            </Link>
+            .
           </p>
-          <JapanWirelessPick placement="jw-pick-top" review />
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Company", "Best for", "Per day (7-day rental)", "Data", "Narita", "Haneda", "Kansai", "Hotel delivery", "Return", "Book"].map((h) => (
+                    {["Company", "Best for", "5 days", "7 days", "14 days", "Per day", "With JTK10", "Data", "Airport pickup", "Hotel delivery", "Return", "Book"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -418,11 +559,13 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
                     <tr key={row.name}>
                       <td className={styles.tdProvider}>{row.name}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.verdict}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.price}</td>
+                      <td className={styles.tdPrice}>{row.d5}</td>
+                      <td className={styles.tdPrice}>{row.d7}</td>
+                      <td className={styles.tdPrice}>{row.d14}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.day}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.coupon}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.data}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.narita}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.haneda}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.kansai}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.pickup}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.hotel}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.ret}</td>
                       <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>
@@ -447,73 +590,63 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.8rem", color: "var(--text-muted)" }}>
-            Last checked: {OFFICIAL_CHECKED}. Sources:{" "}
-            <a href={SAKURA_SRC} target="_blank" rel="noopener noreferrer nofollow">sakuramobile.jp/travel/wifi/</a>{" "}
-            (price simulator, long-term discount applied),{" "}
-            <a href={SAKURA_PICKUP_SRC} target="_blank" rel="noopener noreferrer nofollow">its pickup and return page</a> and{" "}
-            <a href={SAKURA_FUP_SRC} target="_blank" rel="noopener noreferrer nofollow">its unlimited-data FAQ</a>;{" "}
+            Last checked: {PRICES_CHECKED}. Sources:{" "}
             <a href={JW_RATES_SRC} target="_blank" rel="noopener noreferrer nofollow">japan-wireless.com/en/pocket-wifi</a>{" "}
-            (7-day total from its order page for an airport pickup, including the ¥500 delivery fee; site headline from{" "}
-            {JW_FROM} a day) and{" "}
-            <a href={JW_PICKUP_SRC} target="_blank" rel="noopener noreferrer nofollow">its counter list</a>;{" "}
-            <a href={NINJA_PLAN_SRC} target="_blank" rel="noopener noreferrer nofollow">ninjawifi.com/en/plan</a> and{" "}
-            <a href={NINJA_PICKUP_SRC} target="_blank" rel="noopener noreferrer nofollow">its airport counters</a>{" "}
-            (read through the search index, {NINJA_CHECKED}). Per-day figures are each 7-day total divided by 7.
-            Devices, data and return for the two Klook WiFi rows are what their Klook listings state (read{" "}
-            {specsCheckedAt}); Klook rental prices change by date and currency, so they are not shown here. &ldquo;—&rdquo;
-            means the company&apos;s own page does not state it.
+            (totals its order page quotes for an airport pickup, tax and the ¥500 delivery fee included, without its
+            optional cover plan; JTK10 takes 10% off the rental, not the delivery fee; site headline from {JW_FROM} a
+            day; a lost router and SIM without cover is charged ¥40,000);{" "}
+            <a href={SAKURA_SRC} target="_blank" rel="noopener noreferrer nofollow">sakuramobile.jp/travel/wifi/</a>{" "}
+            (price simulator, long-term discount on regular prices of{" "}
+            {SAKURA_PRICES.map((p) => `${yen(p.regular)} for ${p.days} days`).join(", ")} before tax; 10% off when
+            renting two or more devices; a shipping fee applies to delivery ordered less than 3 days ahead);{" "}
+            <a href={NINJA_PLAN_SRC} target="_blank" rel="noopener noreferrer nofollow">ninjawifi.com/en/plan</a>{" "}
+            (Infinite Unlimited, {NINJA_DAY} a day tax included, read through the search index on {PRICES_CHECKED};
+            * = that day rate × days, our arithmetic; options cost extra). Per-day figures are each total divided by
+            the days. The Klook WiFi rows show what their Klook listings state (read {specsCheckedAt}); Klook rental
+            prices change by date and currency, so they are not shown here.
           </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1rem" }}>
-            <a href={JW_URL} target="_blank" rel={JW_REL} className={styles.pickCta} data-placement="jw-cta-row">
-              Book Japan Wireless: airport or hotel →
-            </a>
-            <KlookLink href={AIRPORT.affiliateUrl} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
-              Book Klook WiFi: airport pickup →
+          <RentalCtaRow placement="jw-cta-row" />
+          <p className={styles.bodyText} style={{ fontSize: "0.88rem" }}>
+            Also compare:{" "}
+            <a href={SAKURA_URL} target="_blank" rel={SAKURA_REL} style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Sakura Mobile pocket WiFi
+            </a>{" "}
+            ·{" "}
+            <KlookLink href={HOTEL.affiliateUrl} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Klook WiFi hotel delivery
             </KlookLink>
-            <KlookLink href={HOTEL.affiliateUrl} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
-              Book Klook WiFi: hotel delivery →
-            </KlookLink>
-            <a href={SAKURA_URL} target="_blank" rel={SAKURA_REL} className={styles.pickCta}>
-              Check Sakura Mobile pocket WiFi →
-            </a>
-          </div>
+          </p>
         </section>
 
-        {/* Totals by rental length — official prices only (no Klook prices on this page) */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>By trip length</span>
-          <h2 className={styles.sectionTitle}>How Much Is Pocket WiFi for 5, 7 or 14 Days?</h2>
+        {/* Long-term rental — W21 */}
+        <section className={styles.bodySection} id="long-term">
+          <span className={styles.sectionLabel}>1 to 3 months</span>
+          <h2 className={styles.sectionTitle}>How Much Is Long-Term Pocket WiFi in Japan (1 Month or More)?</h2>
           <p className={styles.bodyText}>
-            A week of pocket WiFi from Sakura Mobile costs {SAKURA_7} in total, 5 days cost{" "}
-            {SAKURA_5} and two weeks cost {SAKURA_14}, tax included; Japan Wireless charges {JW_7} for a week
-            and {JW_14} for two, delivery included, and Ninja WiFi&apos;s unlimited plan at {NINJA_DAY} a day
-            comes to {NINJA_7} for a week. That is one price for the router, not per person: the total is the
-            same whether one phone uses it or 15 devices do — the break-even headcount is worked out in our{" "}
-            <Link href="/guides/esim/japan-esim-family-group" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              family and group guide
-            </Link>
-            .
+            For 1 or 2 months Sakura Mobile is the cheapest long-term pocket WiFi in Japan ({yen(SAKURA_LONG[0].yen)}{" "}
+            and {yen(SAKURA_LONG[1].yen)}, tax included); from 3 months Japan Wireless&apos;s Long Term plan is
+            cheaper at {yen(JW_LONG.m3)} ({yen(JW_LONG.m3Month)} a month) against {yen(SAKURA_LONG[2].yen)}. For one
+            month with no daily cap — remote work, or a household streaming on one router — Japan Wireless is{" "}
+            {yen(JW_LONG.m1Coupon)} with JTK10.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Rental length", "Sakura Mobile (tax incl.)", "Per day", "Per person, 3 sharing", "Per person, 4 sharing", "Japan Wireless (incl. delivery)", `Ninja WiFi at ${NINJA_DAY}/day`].map((h) => (
+                    {["Company", "1 month (30 days)", "2 months (60 days)", "3 months (90 days)", "Daily limit"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {[SAKURA_PRICES[1], SAKURA_PRICES[0], SAKURA_PRICES[2]].map((p) => (
-                    <tr key={p.days}>
-                      <td className={styles.tdProvider}>{p.days} days{p.days === 7 ? " (most common trip)" : ""}</td>
-                      <td className={styles.tdPrice}>{yen(p.yen)}</td>
-                      <td>{perDay(p)}</td>
-                      <td>{yen(Math.round(p.yen / 3))}</td>
-                      <td>{yen(Math.round(p.yen / 4))}</td>
-                      <td>{yen(JW_PRICES.find((j) => j.days === p.days)?.yen ?? 0)}</td>
-                      <td>{yen(1980 * p.days)}</td>
+                  {longRows.map((row) => (
+                    <tr key={row.name}>
+                      <td className={styles.tdProvider}>{row.name}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.m1}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.m2}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.m3}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.cap}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -521,20 +654,93 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.8rem", color: "var(--text-muted)" }}>
-            Last checked: {OFFICIAL_CHECKED}. Sakura Mobile: tax-included totals from its{" "}
-            <a href={SAKURA_SRC} target="_blank" rel="noopener noreferrer nofollow">price simulator</a>, after the
-            long-term discount on regular prices of{" "}
-            {SAKURA_PRICES.map((p) => `${yen(p.regular)} for ${p.days} days`).join(", ")} before tax; JPY only; 10% off
-            when renting two or more devices; a shipping fee applies to hotel or home delivery ordered less than 3 days
-            ahead. Japan Wireless: totals its order page quotes for an airport pickup, tax and the ¥500 delivery fee
-            included, without its optional cover plan; it lists a ¥40,000 charge for a lost router and SIM without
-            cover (
-            <a href={JW_RATES_SRC} target="_blank" rel="noopener noreferrer nofollow">japan-wireless.com</a>). Ninja WiFi:{" "}
+            Last checked: {PRICES_CHECKED}. Sources:{" "}
+            <a href={SAKURA_SRC} target="_blank" rel="noopener noreferrer nofollow">sakuramobile.jp/travel/wifi/</a>{" "}
+            (price simulator, tax included after its long-term discount on regular prices of ¥37,500, ¥73,500 and
+            ¥109,500 before tax),{" "}
+            <a href={JW_RATES_SRC} target="_blank" rel="noopener noreferrer nofollow">japan-wireless.com/en/pocket-wifi</a>{" "}
+            (Short Term &ldquo;up to 30 days&rdquo;, Long Term &ldquo;3 months and over&rdquo;; 30-day total from its
+            order page for an airport pickup with the ¥500 delivery fee) and{" "}
+            <a href={JW_LONG_SRC} target="_blank" rel="noopener noreferrer nofollow">its Long Term order page</a>{" "}
+            (3 months {yen(JW_LONG.m3)}, 6 months {yen(JW_LONG.m6)}, one year {yen(JW_LONG.y1)}, tax included; the
+            JTK10 quote for 3 months was the same {yen(JW_LONG.m3)}), and{" "}
             <a href={NINJA_PLAN_SRC} target="_blank" rel="noopener noreferrer nofollow">ninjawifi.com/en/plan</a>{" "}
-            (Infinite Unlimited, SoftBank, {NINJA_DAY} a day tax included, {NINJA_CHECKED}; options cost extra).
-            Per-day, per-person and Ninja WiFi totals are our arithmetic on those figures — check any company&apos;s
-            loss and damage terms before you decline cover.
+            (a day rate only; its blog articles quote other long-stay rates, so check its order page for your dates).
           </p>
+          <p className={styles.bodyText}>
+            <strong>Long stay with an eSIM phone?</strong> For one person for a month, Sakura Mobile&apos;s own
+            3GB-a-day eSIM at {yen(SAKURA_ESIM_3GB[30])} is about half its router&apos;s {yen(SAKURA_LONG[0].yen)} (its
+            unlimited eSIM is {yen(SAKURA_ESIM_UNL_30)} and stops at 31 days); at 3 months the eSIM is{" "}
+            {yen(SAKURA_ESIM_3GB[90])}, more than Japan Wireless&apos;s {yen(JW_LONG.m3)} Long Term router (
+            <a href={SAKURA_ESIM_SRC} target="_blank" rel="noopener noreferrer nofollow">sakuramobile.jp/travel/esim/</a>,{" "}
+            {PRICES_CHECKED}). Living in Japan on a visa rather than visiting? A resident SIM with a phone number is
+            compared in{" "}
+            <Link href="/guides/esim/japan-sim-card-long-term-stay" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Japan SIM cards for a long-term stay
+            </Link>
+            .
+          </p>
+        </section>
+
+        {/* Cheapest + three-company comparison — W21. The two-company head-to-head is japan-wireless-vs-ninja-wifi. */}
+        <section className={styles.comparisonSection} id="compare">
+          <span className={styles.sectionLabel}>Compare</span>
+          <h2 className={styles.sectionTitle}>Which Pocket WiFi Is Cheapest in Japan?</h2>
+          <p className={styles.bodyText}>
+            Sakura Mobile, from 5 days to 2 months: {SAKURA_7} for 7 days, {SAKURA_14} for 14 days and{" "}
+            {yen(SAKURA_LONG[0].yen)} for 30 days, tax included. Japan Wireless with JTK10 is next ({yen(JW_COUPON[7])},{" "}
+            {yen(JW_COUPON[14])} and {yen(JW_LONG.m1Coupon)}) and is the cheapest from 3 months ({yen(JW_LONG.m3)} on
+            its Long Term plan); Ninja WiFi&apos;s {NINJA_DAY} day rate is the most expensive over a week
+            ({PRICES_CHECKED}). Cheapest is not the same as unlimited: Sakura Mobile slows after 10GB a day, Japan
+            Wireless&apos;s short-term router never does.
+          </p>
+          <h2 className={styles.sectionTitle} style={{ marginTop: "2rem" }}>Japan Wireless vs Ninja WiFi vs Sakura Mobile: Which Should You Rent?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Japan Wireless for a family or group that streams all day (no daily cap), Sakura Mobile for the lowest
+            price, Ninja WiFi if you want to hand the router back at an airport counter.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Company", "Best for", "7 days", "1 month", "Daily limit", "Devices", "Return"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {vsRows.map((row) => (
+                    <tr key={row.name}>
+                      <td className={styles.tdProvider}>{row.name}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.best}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.d7}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.m1}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.cap}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.devices}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.ret}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.8rem", color: "var(--text-muted)" }}>
+            Last checked: {PRICES_CHECKED}. Sources:{" "}
+            <a href={JW_RATES_SRC} target="_blank" rel="noopener noreferrer nofollow">japan-wireless.com</a>,{" "}
+            <a href={SAKURA_SRC} target="_blank" rel="noopener noreferrer nofollow">sakuramobile.jp</a>,{" "}
+            <a href={NINJA_PLAN_SRC} target="_blank" rel="noopener noreferrer nofollow">ninjawifi.com</a> (search
+            index). * = {NINJA_DAY} × 7, our arithmetic.
+          </p>
+          <p className={styles.bodyText}>
+            Deciding between just the two airport-counter companies? Coupon, cover, counters and return are set side
+            by side in{" "}
+            <Link href="/guides/esim/japan-wireless-vs-ninja-wifi" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Japan Wireless vs Ninja WiFi
+            </Link>
+            .
+          </p>
+          <JapanWirelessPick placement="jw-pick-top" review />
         </section>
 
         {/* Pickup — airport × terminal × counter × hours */}
@@ -692,17 +898,17 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>Unlimited data</span>
           <h2 className={styles.sectionTitle}>Is Unlimited Pocket WiFi Really Unlimited?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Only at Japan Wireless, which states no fair-usage policy and no throttling; Sakura Mobile
-            guarantees 10GB a day at high speed, and Ninja WiFi says its unlimited plans may be suspended
-            temporarily above 15GB in a day. The limit matters most when several people stream, take video
-            calls or run a laptop on one router all day.
+            Only at Japan Wireless, which states no daily cap, no fair-usage policy and no throttling; Sakura
+            Mobile guarantees 10GB a day at high speed and slows the router after that until midnight, and Ninja
+            WiFi says its unlimited plans may be suspended temporarily above 15GB in a day. The limit matters most
+            when several people stream, take video calls or run a laptop on one router all day.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Company", "What “unlimited” means", "Source"].map((h) => (
+                    {["Company", "Full-speed data a day", "Above that", "Resets", "Source"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -710,8 +916,10 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
                 <tbody>
                   {unlimitedRows.map((row) => (
                     <tr key={row.name}>
-                      <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{row.name}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.rule}</td>
+                      <td className={styles.tdProvider}>{row.name}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.allowance}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.after}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.reset}</td>
                       <td style={{ fontSize: "0.88rem" }}>
                         <a href={row.src} target="_blank" rel="noopener noreferrer nofollow">{row.srcLabel}</a>
                       </td>
@@ -722,7 +930,8 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.8rem", color: "var(--text-muted)" }}>
-            Last checked: {OFFICIAL_CHECKED} (Japan Wireless) and 2026-12-04 (Sakura Mobile, Ninja WiFi). Sources:{" "}
+            Last checked: {PRICES_CHECKED} (Japan Wireless, Sakura Mobile) and 2026-12-04 (Ninja WiFi&apos;s 15GB and
+            10GB thresholds). Sources:{" "}
             <a href={JW_RATES_SRC} target="_blank" rel="noopener noreferrer nofollow">Japan Wireless pocket WiFi and FAQ</a>,{" "}
             <a href={SAKURA_FUP_SRC} target="_blank" rel="noopener noreferrer nofollow">Sakura Mobile unlimited-data FAQ</a>,{" "}
             <a href={NINJA_HOME_SRC} target="_blank" rel="noopener noreferrer nofollow">Ninja WiFi</a> (its pages
@@ -848,9 +1057,21 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
             </Link>{" "}
             comparison works out the cost per person for 1 to 4 people, battery and what happens when you split up.
           </p>
-          <div style={{ marginTop: "1rem" }}>
-            <BookingEsimCard lead="Travelling alone or as a couple? One eSIM per phone:" />
+          {/* W21: the page's only eSIM CTA — Simbye (code price) and Japan Wireless eSIM (JTK10). */}
+          <p className={styles.bodyText}>
+            Japan Wireless sells an eSIM as well: 5G Unlimited on KDDI with no daily cap is{" "}
+            {jwEsimLabel(jwEsim5g(7))} for 7 days (japan-wireless.com, read {JW_ESIM_READ_1216}), and JTK10 takes 10%
+            off it too.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <a href={simbyeTrackedUrl("pocket-wifi-esim", TAG)} target="_blank" rel="sponsored noopener noreferrer nofollow" className={styles.pickCta}>
+              Simbye eSIM with code {SIMBYE_DISCOUNT_CODE} →
+            </a>
+            <a href={JW_ESIM_PLANS_URL} target="_blank" rel={JW_REL} className={styles.pickCta} data-placement="jw-esim-pocket-wifi">
+              Japan Wireless eSIM: 5G unlimited →
+            </a>
           </div>
+          <JwCouponNote product="esim" />
           <p className={styles.bodyText}>
             If you land on the eSIM side,{" "}
             <Link href="/guides/esim/best-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>

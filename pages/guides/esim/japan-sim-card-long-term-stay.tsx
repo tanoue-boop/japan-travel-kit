@@ -701,7 +701,13 @@ export default function JapanSimCardLongTermStayPage({ updated }: { updated: Pag
             <Link href="/guides/esim/japan-home-internet-for-foreigners" style={{ color: "var(--accent)", fontWeight: 600 }}>
               home internet in Japan for foreigners
             </Link>{" "}
-            guide sets the monthly cost against the wait before each line is live.
+            guide sets the monthly cost against the wait before each line is live. Staying 1 to 3 months on a
+            visitor&apos;s passport instead? Travel rental routers for 30, 60 and 90 days are priced company by
+            company under{" "}
+            <Link href="/guides/esim/best-pocket-wifi-japan#long-term" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              long-term pocket WiFi
+            </Link>
+            .
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <a href={SAKURA_AFFILIATE} target="_blank" rel={SAKURA_REL} className={styles.pickCta}>
