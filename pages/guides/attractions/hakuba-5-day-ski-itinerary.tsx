@@ -191,7 +191,7 @@ const related = [
   { href: "/guides/transport/tokyo-to-hakuba", title: "Tokyo to Hakuba 2026-27: Bus vs Shinkansen vs Airport Bus" },
   { href: "/guides/attractions/where-to-stay-in-hakuba", title: "Where to Stay in Hakuba: Hakuba Accommodation 2026-27" },
   { href: "/guides/attractions/hakuba-ski-tours", title: "Hakuba Ski Tours (2026-27): Tokyo Access, Lifts & Resorts" },
-  { href: "/guides/attractions/hakuba-happo-one-lift-ticket", title: "Hakuba Happo-One Lift Pass 2026-27: ¥9,800/Day & Early Bird" },
+  { href: "/guides/attractions/hakuba-happo-one-lift-ticket", title: "Hakuba Happo-One Lift Pass 2026-27: ¥9,800/Day" },
   { href: "/guides/attractions/hakuba-goryu-47-lift-ticket", title: "Hakuba Goryu & 47 Lift Pass 2026-27" },
   { href: "/guides/attractions/hakuba-iwatake-lift-ticket", title: "Hakuba Iwatake Lift Ticket Prices" },
   { href: "/guides/attractions/jigokudani-snow-monkey-tour", title: "Snow Monkey Tour from Tokyo: Jigokudani Park Guide 2027" },

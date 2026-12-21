@@ -16,7 +16,10 @@ import { kandatsuLiftRental } from "../../../lib/klook-links-a35";
 // 10 Dec, valid to 28 Mar; night 4,900 / 3,500; night 4-hour 3,900 / 3,000; 1 ride 1,000; free on your birthday).
 // No Klook price (403).
 const ROUTE = "/guides/attractions/kandatsu-lift-ticket";
-const CHECKED = checkedLabel("2026-11-28");
+// Task jtk-20261221-F01 (21 Dec 2026): kandatsu.com/price/ re-read with Playwright, every price above unchanged; the
+// early-bird (sold to 10 Dec) has ended. Also on the page: 40th-anniversary weeks (12-15 Jan, 23-26 Mar) 1-day 4,400 /
+// child 3,000; special weeks (18-22 Jan, 1-5 Feb) 6,300 / 3,800.
+const CHECKED = checkedLabel("2026-12-21");
 const OFFICIAL = "https://www.kandatsu.com/price/";
 const HOURS = "https://www.kandatsu.com/price/";
 
@@ -44,7 +47,7 @@ export default function KandatsuLiftTicketPage({ updated }: { updated: PageUpdat
             Elementary school children pay ¥3,500. Night skiing, 6 p.m. to 2 a.m. on Fridays and Saturdays, is ¥4,900.
           </p>
           <p className={styles.bodyText}>
-            Pre-season skiing starts on 11 December 2026 and the top season runs from 19 December to 28 March 2027. On
+            Pre-season skiing was scheduled from 11 December 2026 and the top season runs from 19 December to 28 March 2027. On
             your birthday, a day ticket is free with photo ID. Klook sells a Kandatsu day ticket with ski or snowboard
             gear and ski wear. Kandatsu Snow Resort, checked {CHECKED}.
           </p>
@@ -69,23 +72,27 @@ export default function KandatsuLiftTicketPage({ updated }: { updated: PageUpdat
           title: "How much is it?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              Adult and child (elementary school) prices for 2026-27. Online day tickets go on sale from 19 December. An
-              early-bird ticket at ¥4,500, valid to 28 March, is on sale until 10 December.
+              Adult and child (elementary school) prices for 2026-27. Online day tickets are on sale from 19 December and
+              are the cheapest way to buy now: ¥5,300 if you buy by the day before a weekday or Sunday. The ¥4,500
+              early-bird ticket ended on 10 December 2026.
             </p>
           ),
           table: {
             head: ["Ticket", "Weekday / Sun / holiday", "Saturday / special", "Child (Sat)"],
             rows: [
-              ["1 day, window", "¥5,800", "¥6,800", "¥3,500 (¥4,000)"],
-              ["1 day, online by the day before", "¥5,300", "¥5,800", "¥3,000 (¥3,500)"],
+              ["1 day, online by the day before (cheapest now)", "¥5,300", "¥5,800", "¥3,000 (¥3,500)"],
               ["1 day, online same day", "¥5,500", "¥6,000", "¥3,000 (¥3,500)"],
+              ["1 day, window", "¥5,800", "¥6,800", "¥3,500 (¥4,000)"],
               ["4 hours (daytime)", "¥4,700", "¥4,900", "¥3,000 (¥3,500)"],
               ["Night (18:00–2:00)", "¥4,900", "¥4,900", "¥3,500"],
               ["Night 4 hours", "¥3,900", "¥3,900", "¥3,000"],
+              ["40th-anniversary weeks, 1 day (12–15 Jan, 23–26 Mar)", "¥4,400", "—", "¥3,000"],
+              ["Special weeks, 1 day (18–22 Jan, 1–5 Feb)", "¥6,300", "—", "¥3,800"],
+              ["Early bird (ended 10 Dec 2026)", "¥4,500", "—", "—"],
             ],
             note: (
               <>
-                Official prices, checked {CHECKED}.{" "}
+                Last checked: 21 December 2026.{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.{" "}
                 Klook sells the day ticket with gear and ski wear at its own price; unused tickets or rentals are not refunded.
               </>
@@ -127,8 +134,8 @@ export default function KandatsuLiftTicketPage({ updated }: { updated: PageUpdat
           a: `A one-day adult ticket is ¥5,800 on weekdays, Sundays and holidays and ¥6,800 on Saturdays and special days in 2026-27. Online the day before, it is ¥5,300 and ¥5,800. Checked ${CHECKED}.`,
         },
         {
-          q: "When does Kandatsu open?",
-          a: "Pre-season skiing starts on 11 December 2026, and the top season runs from 19 December 2026 to 28 March 2027.",
+          q: "When is Kandatsu open in 2026-27?",
+          a: "Pre-season skiing was scheduled from 11 December 2026, and the top season runs from 19 December 2026 to 28 March 2027, then spring to 11 April.",
         },
         {
           q: "Is there night skiing?",

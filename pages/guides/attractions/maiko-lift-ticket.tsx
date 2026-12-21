@@ -30,10 +30,10 @@ export default function MaikoLiftTicketPage({ updated }: { updated: PageUpdated 
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Maiko lift ticket"
       title="Maiko Snow Resort Lift Ticket Prices 2026-27"
-      description="Maiko Snow Resort 2026-27: ¥7,300 a day for adults, ¥6,300 for high school students, ¥3,600 for children, 5 days ¥30,100. Opens 19 December 2026."
+      description="Maiko Snow Resort 2026-27: ¥7,300 a day for adults, ¥6,300 for high school students, ¥3,600 for children, 5 days ¥30,100. Season from 19 December 2026."
       h1={<>Maiko Snow Resort Lift Ticket <br />Prices 2026-27</>}
       subtitle="What a day at Maiko costs in 2026-27, the multi-day and 5-hour tickets, night skiing and the gondola priority lane."
-      badges={[`Checked ${CHECKED}`, "¥7,300 a day", "Opens 19 Dec"]}
+      badges={[`Checked ${CHECKED}`, "¥7,300 a day", "Season from 19 Dec"]}
       updated={updated}
       answer={
         <>

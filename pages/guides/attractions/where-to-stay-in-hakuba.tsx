@@ -242,7 +242,7 @@ const crumbSep = (
 const related = [
   { href: "/guides/transport/tokyo-to-hakuba", title: "Tokyo to Hakuba 2026-27: Bus vs Shinkansen vs Airport Bus" },
   { href: "/guides/attractions/hakuba-ski-tours", title: "Hakuba Ski Tours (2026-27): Tokyo Access, Lifts & Resorts" },
-  { href: "/guides/attractions/hakuba-happo-one-lift-ticket", title: "Hakuba Happo-One Lift Pass 2026-27: ¥9,800/Day & Early Bird" },
+  { href: "/guides/attractions/hakuba-happo-one-lift-ticket", title: "Hakuba Happo-One Lift Pass 2026-27: ¥9,800/Day" },
   { href: "/guides/attractions/hakuba-goryu-47-lift-ticket", title: "Hakuba Goryu & 47 Lift Pass 2026-27" },
   { href: "/guides/attractions/tsugaike-kogen-lift-ticket", title: "Tsugaike Lift Ticket Prices" },
   { href: "/guides/attractions/japan-ski-trip-itinerary", title: "Japan Ski Trip Itinerary" },
@@ -616,8 +616,8 @@ export default function WhereToStayInHakubaPage({ updated }: { updated: PageUpda
               ],
               [
                 "Early season",
-                "Happo-one 1–18 Dec 2026 (grand opening 22 Nov)",
-                "Lower lift price (¥6,400); Happo-one paused for lack of snow and reopens 19 Dec",
+                "Happo-one to 25 Dec 2026 (first-ski rate extended)",
+                "Lower lift price (¥6,400); from 21 Dec only the upper slopes are open, reached by gondola",
                 "Check the snow report before you book",
               ],
               [

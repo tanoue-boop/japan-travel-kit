@@ -1,22 +1,23 @@
 import Link from "next/link";
 import styles from "../../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../../components/ProductTicketGuide";
+import HakubaLiftNextSteps from "../../../../components/HakubaLiftNextSteps";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { dateLabel } from "../../../../lib/i18n";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { hakubaHapponeBusLiftRental, hakubaExpressBusTokyo } from "../../../../lib/klook-links";
 import { hakubaGoryu47LiftRental, tsugaikeLiftTicketRental } from "../../../../lib/klook-links-a35";
 
-// Mirrors the English page (/guides/attractions/hakuba-goryu-47-lift-ticket) as of 2026-12-13 (task
-// jtk-20261213-TR03): same answer, stats, verdict, three sections, one table, same-day cards, links, five FAQ,
-// related cards and banner, in the same order. Every figure is the English page's, read from
-// hakuba47.co.jp/en/lift-tickets/ and /ja/lift-tickets/ (checked 11 Dec 2026) and the 2025-26 night-skiing notice
-// hakubavalley.com/info_en/5844/; nothing is added. Title term: Hakuba Goryu บัตรลิฟต์สกี ราคา (Thailand), with
-// ลานสกีฮาคุบะโกริว in the description and H1; Latin resort names and ฮาคุบะ as on the th hakuba-happo-one and
-// tsugaike-kogen editions.
+// Mirrors the English page (/guides/attractions/hakuba-goryu-47-lift-ticket) as of 2026-12-21 (task
+// jtk-20261221-F01): same answer, stats, verdict, three sections, one table (early bird last, ended), same-day
+// cards, links, five FAQ, related cards and banner, in the same order. Figures are the English page's:
+// hakuba47.co.jp/en/ and /ja/lift-tickets/ re-read 21 Dec 2026 (online early bird and window early rate both
+// ended 15 Dec), hakuba47.co.jp/ja/news/news-3493/ (Hakuba47 reopens almost fully 22 Dec) and the 2025-26
+// night-skiing notice hakubavalley.com/info_en/5844/; nothing is added. Title term: Hakuba Goryu บัตรลิฟต์สกี
+// ราคา (Thailand), title and H1 unchanged; Latin resort names and ฮาคุบะ as on the other th Hakuba editions.
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/attractions/hakuba-goryu-47-lift-ticket";
-const CHECKED = dateLabel("2026-12-11", LOCALE);
+const CHECKED = dateLabel("2026-12-21", LOCALE);
 const NIGHT = "https://www.hakubavalley.com/info_en/5844/";
 const OFFICIAL = "https://hakuba47.co.jp/en/lift-tickets/";
 const HOURS = "https://hakuba47.co.jp/en/lift-tickets/";
@@ -34,18 +35,19 @@ export default function ThHakubaGoryu47LiftTicketPage({ updated }: { updated: Pa
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="บัตรลิฟต์สกี Hakuba Goryu และ Hakuba47"
       title="Hakuba Goryu บัตรลิฟต์สกี ราคา 2026-27 วันละ ¥10,000"
-      description="Hakuba Goryu บัตรลิฟต์สกี ราคา: บัตรร่วมของลานสกีฮาคุบะโกริวและ Hakuba47 วันละ ¥10,000 ที่เคาน์เตอร์ หรือ ¥9,500 ออนไลน์ Early Bird ออนไลน์ ¥7,500 ถึง 15 ธ.ค."
+      description="Hakuba Goryu บัตรลิฟต์สกี ราคา: บัตรร่วมกับ Hakuba47 วันละ ¥10,000 ออนไลน์ ¥9,500 3 วัน ¥25,000"
       h1={<>Hakuba Goryu บัตรลิฟต์สกี ราคา 2026-27: <br />ลานสกีฮาคุบะโกริวและ Hakuba47 วันละ ¥10,000</>}
-      subtitle="ราคาบัตรร่วม Hakuba47 และ Goryu ฤดูกาล 2026-27 ที่เคาน์เตอร์และออนไลน์ แยกตามอายุ พร้อมรายละเอียดราคา Early Bird ราคาฤดูใบไม้ผลิ และสกีกลางคืน"
+      subtitle="ราคาบัตรร่วม Hakuba47 และ Goryu ตอนนี้ ที่เคาน์เตอร์และออนไลน์ แยกตามอายุ พร้อมรายละเอียดบัตรหลายวัน ราคาฤดูใบไม้ผลิ และสกีกลางคืน"
       badges={[`ตรวจสอบ ${CHECKED}`, "ออนไลน์ ¥9,500", "อายุ 13–22 ปี ¥6,500"]}
       updated={updated}
+      underMainCta={<HakubaLiftNextSteps place="goryu" locale={LOCALE} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>บัตรลิฟต์สกี 1 วันที่ใช้ร่วมกันได้ทั้ง Hakuba Goryu และ Hakuba47 ราคา ¥10,000 สำหรับผู้ใหญ่ (23–64 ปี) ที่เคาน์เตอร์ขายบัตร หรือ ¥9,500 เมื่อซื้อออนไลน์</strong> บัตรใบเดียวใช้ได้กับทั้ง 2 โซนที่เชื่อมถึงกัน <strong>จนถึง 15 ธันวาคม 2026 บัตร Early Bird 1 วันราคา ¥7,500 เมื่อซื้อออนไลน์</strong> (¥9,000 ที่เคาน์เตอร์) และหลัง 10 มีนาคม 2027 บัตร 1 วันช่วงฤดูใบไม้ผลิราคา ¥8,500 เมื่อซื้อออนไลน์ เยาวชนอายุ 13–22 ปีจ่าย ¥6,500 (ขายที่เคาน์เตอร์เท่านั้น ต้องแสดงบัตรประจำตัว) เด็กอายุ 6–12 ปี ¥4,500 และผู้มีอายุ 65–79 ปี ¥9,500 เด็กอายุไม่เกิน 5 ปีและผู้มีอายุ 80 ปีขึ้นไป ขึ้นลิฟต์ได้ฟรี
+            <strong>บัตรลิฟต์สกี 1 วันที่ใช้ร่วมกันได้ทั้ง Hakuba Goryu และ Hakuba47 ราคา ¥10,000 สำหรับผู้ใหญ่ (23–64 ปี) ที่เคาน์เตอร์ขายบัตร หรือ ¥9,500 เมื่อซื้อออนไลน์</strong> บัตรใบเดียวใช้ได้กับทั้ง 2 โซนที่เชื่อมถึงกัน ตอนนี้วิธีที่ถูกที่สุดคือซื้อออนไลน์ บัตร 3 วันราคา ¥25,000 (เฉลี่ยวันละประมาณ ¥8,330 ใช้ในวันที่ไม่ติดกันได้) และหลัง 10 มีนาคม 2027 บัตร 1 วันช่วงฤดูใบไม้ผลิราคา ¥8,500 เมื่อซื้อออนไลน์ เยาวชนอายุ 13–22 ปีจ่าย ¥6,500 (ขายที่เคาน์เตอร์เท่านั้น ต้องแสดงบัตรประจำตัว) เด็กอายุ 6–12 ปี ¥4,500 และผู้มีอายุ 65–79 ปี ¥9,500 บัตร Early Bird ออนไลน์ 1 วันราคา ¥7,500 สิ้นสุดไปแล้วเมื่อวันที่ 15 ธันวาคม 2026
           </p>
           <p className={styles.bodyText}>
-            ทุกราคารวมค่ามัดจำบัตร ¥500 ซึ่งรับคืนได้ที่เครื่องคืนเงินมัดจำในลานสกี ในฮาคุบะ โซนที่เปิดให้เล่นสกีกลางคืนคือ Goryu (ฤดูกาลที่แล้ว 18:00–21:30 น. และบัตร Hakuba Valley ใช้ไม่ได้) Klook ขายบัตรลิฟต์สกีร่วมพร้อมบริการเช่าชุดอุปกรณ์สกีหรือสโนว์บอร์ด ตรวจสอบข้อมูลจากหน้าบัตรลิฟต์สกีบนเว็บไซต์อย่างเป็นทางการของ Hakuba47 เมื่อ {CHECKED}
+            ทุกราคารวมค่ามัดจำบัตร ¥500 ซึ่งรับคืนได้ที่เครื่องคืนเงินมัดจำในลานสกี หลังจากปิดไปเพราะหิมะไม่พอ Hakuba47 จะกลับมาเปิดเกือบทั้งหมดในวันที่ 22 ธันวาคม 2026 ในฮาคุบะ โซนที่เปิดให้เล่นสกีกลางคืนคือ Goryu (ฤดูกาลที่แล้ว 18:00–21:30 น. และบัตร Hakuba Valley ใช้ไม่ได้) Klook ขายบัตรลิฟต์สกีร่วมพร้อมบริการเช่าชุดอุปกรณ์สกีหรือสโนว์บอร์ด ตรวจสอบล่าสุดเมื่อ {CHECKED} จากหน้าบัตรลิฟต์สกีและประกาศบนเว็บไซต์อย่างเป็นทางการของ Hakuba47
           </p>
         </>
       }
@@ -73,19 +75,21 @@ export default function ThHakubaGoryu47LiftTicketPage({ updated }: { updated: Pa
           table: {
             head: ["บัตร", "เด็ก 6–12 ปี", "เยาวชน 13–22 ปี", "ผู้ใหญ่ 23–64 ปี", "อายุ 65–79 ปี"],
             rows: [
-              ["1 วัน ที่เคาน์เตอร์", "¥4,500", "¥6,500", "¥10,000", "¥9,500"],
               ["1 วัน ออนไลน์ (ซื้อครั้งแรก)", "¥4,300", "เฉพาะที่เคาน์เตอร์", "¥9,500", "¥9,000"],
-              ["1 วัน Early Bird ออนไลน์ (ถึง 15 ธ.ค.)", "¥3,800", "เฉพาะที่เคาน์เตอร์", "¥7,500", "—"],
-              ["1 วัน ที่เคาน์เตอร์ ต้นฤดูกาล / ฤดูใบไม้ผลิ", "¥4,000", "¥6,500", "¥9,000", "—"],
-              ["1 วัน ออนไลน์ ฤดูใบไม้ผลิ", "¥3,800", "เฉพาะที่เคาน์เตอร์", "¥8,500", "—"],
+              ["1 วัน ที่เคาน์เตอร์", "¥4,500", "¥6,500", "¥10,000", "¥9,500"],
+              ["2 วัน ออนไลน์", "¥7,800", "เฉพาะที่เคาน์เตอร์", "¥17,500", "¥17,000"],
+              ["3 วัน ออนไลน์", "¥11,300", "เฉพาะที่เคาน์เตอร์", "¥25,000", "¥24,500"],
+              ["1 วัน ออนไลน์ ฤดูใบไม้ผลิ (หลัง 10 มี.ค.)", "¥3,800", "เฉพาะที่เคาน์เตอร์", "¥8,500", "—"],
+              ["1 วัน ที่เคาน์เตอร์ ฤดูใบไม้ผลิ", "¥4,000", "¥6,500", "¥9,000", "—"],
               ["2 วัน ที่เคาน์เตอร์", "¥8,000", "¥11,500", "¥18,500", "¥17,500"],
               ["3 วัน ที่เคาน์เตอร์", "¥11,500", "¥16,500", "¥26,000", "¥25,000"],
+              ["1 วัน Early Bird ออนไลน์ (สิ้นสุดแล้ว 15 ธ.ค. 2026)", "¥3,800", "—", "¥7,500", "—"],
             ],
             note: (
               <>
-                ตรวจสอบ {CHECKED}{" "}
+                ตรวจสอบล่าสุด {CHECKED}{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>hakuba47.co.jp/en/lift-tickets/</a>{" "}
-                บัตรออนไลน์ 2 วันและ 3 วันสำหรับผู้ใหญ่ราคา ¥17,500 และ ¥25,000 ตามลำดับ ราคารวมค่ามัดจำบัตร ¥500 ที่รับคืนได้ Klook ขายบัตรลิฟต์สกีพร้อมอุปกรณ์เช่า โดย Klook กำหนดราคาเอง
+                ราคาต้นฤดูกาลที่เคาน์เตอร์ (¥9,000) ก็ใช้ได้ถึง 15 ธันวาคมเท่านั้นและสิ้นสุดแล้ว ราคารวมค่ามัดจำบัตร ¥500 ที่รับคืนได้ Klook ขายบัตรลิฟต์สกีพร้อมอุปกรณ์เช่า โดย Klook กำหนดราคาเอง
               </>
             ),
           },
@@ -103,11 +107,11 @@ export default function ThHakubaGoryu47LiftTicketPage({ updated }: { updated: Pa
         },
         {
           label: "ช่วงเปิดและการเดินทาง",
-          title: "ราคาต้นฤดูกาลและราคาฤดูใบไม้ผลิใช้ได้เมื่อไร?",
+          title: "ราคาฤดูใบไม้ผลิที่ถูกกว่าเริ่มเมื่อไร?",
           stay22: "goryu",
           body: (
             <p className={styles.bodyText}>
-              ราคาต้นฤดูกาลใช้ได้ถึง 15 ธันวาคม 2026 และราคาฤดูใบไม้ผลิใช้ได้หลัง 10 มีนาคม 2027 (ประกาศราคาที่เคาน์เตอร์ฉบับภาษาญี่ปุ่นระบุว่าราคาฤดูใบไม้ผลิเริ่มตั้งแต่ 15 มีนาคม) บัตรครึ่งวันใช้ได้ตั้งแต่เวลาเปิดถึง 13:00 น. หรือตั้งแต่ 12:00 น. ถึงเวลาปิด และเติมบัตรลิฟต์ทางออนไลน์เพื่อใช้ในวันถัดไปหรือที่ลานสกีอื่นใน Hakuba Valley ได้{" "}
+              ราคาฤดูใบไม้ผลิแบบออนไลน์เริ่มหลัง 10 มีนาคม 2027 (ประกาศราคาที่เคาน์เตอร์ฉบับภาษาญี่ปุ่นระบุว่าราคาที่เคาน์เตอร์เริ่มตั้งแต่ 15 มีนาคม) ส่วนราคาต้นฤดูกาลและบัตร Early Bird ออนไลน์สิ้นสุดแล้วทั้งคู่เมื่อวันที่ 15 ธันวาคม 2026 บัตรครึ่งวันใช้ได้ตั้งแต่เวลาเปิดถึง 13:00 น. หรือตั้งแต่ 12:00 น. ถึงเวลาปิด และเติมบัตรลิฟต์ทางออนไลน์เพื่อใช้ในวันถัดไปหรือที่ลานสกีอื่นใน Hakuba Valley ได้{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>ปฏิทินเปิดให้บริการอย่างเป็นทางการ</a>
             </p>
           ),
@@ -144,11 +148,11 @@ export default function ThHakubaGoryu47LiftTicketPage({ updated }: { updated: Pa
       faq={[
         {
           q: "บัตรลิฟต์สกี Hakuba Goryu หรือ Hakuba47 ราคาเท่าไร?",
-          a: `บัตรร่วม Hakuba47 และ Goryu 1 วันสำหรับผู้ใหญ่ราคา ¥10,000 ที่เคาน์เตอร์ หรือ ¥9,500 ออนไลน์ และ ¥9,000 ที่เคาน์เตอร์ในช่วงถึง 15 ธันวาคม 2026 และหลัง 10 มีนาคม 2027 ตรวจสอบ ${CHECKED}`,
+          a: `บัตรร่วม Hakuba47 และ Goryu 1 วันสำหรับผู้ใหญ่ราคา ¥10,000 ที่เคาน์เตอร์ หรือ ¥9,500 ออนไลน์ บัตร 3 วันออนไลน์ ¥25,000 และช่วงฤดูใบไม้ผลิ (หลัง 10 มีนาคม 2027) 1 วันราคา ¥8,500 ออนไลน์ หรือ ¥9,000 ที่เคาน์เตอร์ ตรวจสอบ ${CHECKED}`,
         },
         {
-          q: "Goryu มีบัตร Early Bird ไหม?",
-          a: `มี ขายออนไลน์ถึง 15 ธันวาคม 2026 บัตร Early Bird 1 วันราคา ¥7,500 สำหรับผู้ใหญ่ และ ¥3,800 สำหรับเด็ก ในร้านค้าออนไลน์ของ Hakuba47 ตรวจสอบ ${CHECKED}`,
+          q: "ยังมีบัตร Early Bird ของ Goryu อยู่ไหม?",
+          a: `ไม่มีแล้ว บัตร Early Bird ออนไลน์ 1 วัน (ผู้ใหญ่ ¥7,500 เด็ก ¥3,800) สิ้นสุดเมื่อวันที่ 15 ธันวาคม 2026 ตอนนี้ถูกที่สุดคือซื้อออนไลน์ 1 วัน ¥9,500 หรือ 3 วัน ¥25,000 ตรวจสอบ ${CHECKED}`,
         },
         {
           q: "Hakuba Goryu มีสกีกลางคืนไหม?",

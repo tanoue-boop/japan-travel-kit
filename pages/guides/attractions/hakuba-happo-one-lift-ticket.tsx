@@ -2,6 +2,7 @@ import Link from "next/link";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../components/ProductTicketGuide";
 import WinterSkiSameDayCards from "../../../components/WinterSkiSameDayCards";
+import HakubaLiftNextSteps from "../../../components/HakubaLiftNextSteps";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { hakubaHapponeBusLiftRental, hakubaSkiSnowboardRental, naganoHakubaShuttleBus } from "../../../lib/klook-links";
@@ -27,12 +28,17 @@ import { hakubaGoryu47LiftRental } from "../../../lib/klook-links-a35";
 // the ski area stays closed for lack of snow from 12 Dec, reopening date to be announced; the gondola and Alpen Quad
 // run for sightseeing. Lift hours from happo-one.jp/gelande/lift (status of 8 Dec 2026, 8:00).
 // hakubavalley.com/info_en/5844/: Goryu night skiing 2025-26, 18:00-21:30, Toomi and Iimori slopes.
+// Task jtk-20261221-F01 (21 Dec 2026): happo-one.jp/en/ticket/ re-read with Playwright, prices unchanged.
+// happo-one.jp/news/39887/ (20 Dec 2026, "12月21日(月)～スキー場営業情報"): open runs Usagidaira, Kurobishi (No. 2
+// lift side) and the Usagidaira Bunny Area, lower area closed (ride the gondola down); 初滑り料金 to 25 Dec: adult
+// 6,400 / child 3,200 / senior 6,000; Bunny Area (gondola round trip) 4,100 / 2,800. Title: "& Early Bird" removed
+// (factual correction; 2 earlier title changes).
 const ROUTE = "/guides/attractions/hakuba-happo-one-lift-ticket";
-const CHECKED = checkedLabel("2026-12-11");
+const CHECKED = checkedLabel("2026-12-21");
 const OFFICIAL = "https://www.happo-one.jp/en/ticket/";
 const HOURS = "https://www.happo-one.jp/en/ticket/";
 const LIFTS = "https://www.happo-one.jp/gelande/lift";
-const NEWS = "https://www.happo-one.jp/news/40106/";
+const NEWS = "https://www.happo-one.jp/news/39887/";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -43,40 +49,41 @@ export default function HakubaHappoOneLiftTicketPage({ updated }: { updated: Pag
     <ProductTicketGuide
       // Task jtk-20261208-P01: Simbye-first eSIM line on the first screen, ski cards under the main CTA.
       quickEsim
-      underMainCta={<WinterSkiSameDayCards page="hakuba" />}
+      underMainCta={<><HakubaLiftNextSteps place="hakuba" /><WinterSkiSameDayCards page="hakuba" /></>}
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Hakuba Happo-One lift pass"
-      title="Hakuba Happo-One Lift Pass 2026-27: ¥9,800/Day & Early Bird"
-      description="Happo-One lift pass (ski pass) 2026-27: ¥9,800 a day for adults at peak, ¥6,400 to 18 Dec and in spring. Early bird closed 30 Nov; no night skiing listed."
-      h1={<>Hakuba Happo-One Lift Pass 2026-27: <br />¥9,800/Day &amp; Early Bird</>}
-      subtitle="What a day at Happo-one costs in each season of 2026-27, the child and senior rates, night skiing, and when the Hakuba Valley ticket is worth it."
-      badges={[`Checked ${CHECKED}`, "¥9,800 at peak", "Early bird closed 30 Nov"]}
+      title="Hakuba Happo-One Lift Pass 2026-27: ¥9,800/Day"
+      description="Happo-One lift pass (ski pass) 2026-27: ¥6,400 a day to 25 Dec (extended first-ski rate), then ¥9,800 at peak; ¥9,500 web top-up. Early bird ended 30 Nov."
+      h1={<>Hakuba Happo-One Lift Pass 2026-27: <br />¥9,800/Day</>}
+      subtitle="What a day at Happo-one costs now and in each season of 2026-27, the child and senior rates, what is open, and when the Hakuba Valley ticket is worth it."
+      badges={[`Checked ${CHECKED}`, "¥6,400 to 25 Dec", "¥9,800 at peak"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            A <strong>Happo-One 1-day lift pass is ¥9,800 for adults (18–64) in peak season</strong> (19 December 2026
-            to 22 March 2027) and ¥6,400 in the early season (1–18 December) and in spring. <strong>The early-bird web
-            tickets were sold from 1 October to 30 November 2026 and have closed</strong>; the only one open to visitors
-            without a Japanese My Number card was a 2-day ticket at ¥16,600. Happo-one lists no night skiing for
-            2026-27. Children aged 6–17 pay half (¥4,900 at peak), seniors over 65 pay ¥9,500 and children aged 5 and
-            under ride free.
+            <strong>A Happo-One 1-day lift pass is ¥6,400 for adults (18–64) until 25 December 2026</strong> — Happo-one
+            has extended its first-ski rate while only part of the mountain is open — and then <strong>¥9,800 in peak
+            season</strong> to 22 March 2027, with ¥6,400 again in spring (23 March – 5 May). A web top-up on an
+            existing IC card is ¥9,500 a day at peak. Children aged 6–17 pay half (¥3,200 now, ¥4,900 at peak), seniors
+            over 65 pay ¥6,000 / ¥9,500 and children aged 5 and under ride free. The early-bird web tickets ended on 30
+            November 2026.
           </p>
           <p className={styles.bodyText}>
-            <strong>Snow status:</strong> on 11 December 2026 Happo-one postponed reopening the ski slopes for lack of
-            snow and will announce the date on its site; the gondola and Alpen Quad still run for sightseeing (
-            <a href={NEWS} target="_blank" rel="noopener" style={linkStyle}>official notice</a>). If you want to ski
-            other resorts in the valley, the Hakuba Valley ticket is ¥11,100 a day for adults and covers ten ski areas
-            plus the Hakuba Valley bus. Klook sells a Happo-one package with the round-trip bus from Tokyo, the lift
-            ticket and rental. Last checked: 2026-12-11 (Hakuba Happo-one official ticket pages).
+            <strong>Snow status:</strong> from 21 December 2026 the Usagidaira and Kurobishi slopes and the beginner
+            Bunny Area are open, reached by gondola; the lower slopes are not skiable yet (
+            <a href={NEWS} target="_blank" rel="noopener" style={linkStyle}>official notice</a>). Happo-one lists no night
+            skiing for 2026-27. If you want to ski other resorts in the valley, the Hakuba Valley ticket is ¥11,100 a day
+            for adults and covers ten ski areas plus the Hakuba Valley bus. Klook sells a Happo-one package with the
+            round-trip bus from Tokyo, the lift ticket and rental. Last checked: 21 December 2026 (Hakuba Happo-one
+            official ticket page and notice).
           </p>
         </>
       }
       main={{ href: hakubaHapponeBusLiftRental.url, label: "Check the Happo-one package on Klook →" }}
       stats={[
+        { label: "1 day, to 25 Dec", value: "¥6,400" },
         { label: "1 day, peak", value: "¥9,800" },
-        { label: "1 day, early / spring", value: "¥6,400" },
         { label: "Child 6–17, peak", value: "¥4,900" },
         { label: "Valley ticket", value: "¥11,100" },
       ]}
@@ -101,15 +108,17 @@ export default function HakubaHappoOneLiftTicketPage({ updated }: { updated: Pag
           table: {
             head: ["Ticket", "Adult 18–64", "Child 6–17", "Senior 65+"],
             rows: [
-              ["1 day, peak", "¥9,800", "¥4,900", "¥9,500"],
+              ["1 day now — first-ski rate (extended to 25 Dec)", "¥6,400", "¥3,200", "¥6,000"],
+              ["1 day, peak (to 22 Mar)", "¥9,800", "¥4,900", "¥9,500"],
               ["2 days, peak", "¥19,600", "¥9,800", "¥19,000"],
               ["Half day, peak", "¥8,100", "¥4,050", "—"],
-              ["1 day, early (1–18 Dec)", "¥6,400", "¥3,200", "¥6,000"],
               ["1 day, spring (from 23 Mar)", "¥6,400", "¥3,200", "¥6,000"],
+              ["Bunny Area (beginners, gondola round trip)", "¥4,100", "¥2,800", "—"],
+              ["Early-bird web tickets (ended 30 Nov 2026)", "2 days ¥16,600", "—", "—"],
             ],
             note: (
               <>
-                Last checked: 2026-12-11.{" "}
+                Last checked: 21 December 2026.{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>happo-one.jp/en/ticket/</a>.{" "}
                 The Hakuba Valley ticket uses different age groups: ¥11,100 a day for ages 13 and over, ¥6,400 for ages 6–12. Klook sells its package at its own price.
               </>
@@ -153,8 +162,9 @@ export default function HakubaHappoOneLiftTicketPage({ updated }: { updated: Pag
           stay22: "hakuba",
           body: (
             <p className={styles.bodyText}>
-              The early season runs from 1 to 18 December 2026, the peak season from 19 December 2026 to 22 March 2027,
-              and the spring season from 23 March to 5 May 2027. Early-bird web tickets were sold from 1 October to 30 November 2026 and have closed.
+              The first-ski rate was set for 1 to 18 December 2026 and has been extended to 25 December; the peak price
+              then runs to 22 March 2027, and the spring season from 23 March to 5 May 2027. Early-bird web tickets were
+              sold from 1 October to 30 November 2026 and have ended.
               The Hakuba Valley ticket also covers the Hakuba Valley bus on the days you ski. Getting there, both the
               Shinjuku highway bus and the Nagano bus stop at Happo Bus Terminal, the Happo-one stop — the{" "}
               <Link href="/guides/transport/tokyo-to-hakuba" style={linkStyle}>Tokyo to Hakuba bus vs shinkansen</Link>{" "}
@@ -186,15 +196,15 @@ export default function HakubaHappoOneLiftTicketPage({ updated }: { updated: Pag
       faq={[
         {
           q: "How much is a Happo-one lift ticket?",
-          a: `A one-day adult ticket is ¥9,800 from 19 Dec 2026 to 22 Mar 2027 and ¥6,400 in the early season (1–18 Dec) and from 23 Mar 2027. Checked ${CHECKED}.`,
+          a: `A one-day adult ticket is ¥6,400 until 25 December 2026 (the extended first-ski rate), ¥9,800 at peak to 22 March 2027 and ¥6,400 again from 23 March 2027. Checked ${CHECKED}.`,
         },
         {
-          q: "Is there a Happo-One early bird lift pass?",
-          a: `Not any more for 2026-27. Happo-One sold early-bird web tickets from 1 October to 30 November 2026, and the sale has ended. Most were for My Number card holders (Japanese residents); the 2-day early-bird ticket open to anyone was ¥16,600. A new 1-day pass bought online now costs the same as at the window (¥9,800 at peak), and a top-up on an existing IC card is ¥9,500. Checked ${CHECKED}.`,
+          q: "Is there still a Happo-One early bird lift pass?",
+          a: `No — Happo-One's early-bird web tickets ended on 30 November 2026. Most were for My Number card holders (Japanese residents); the 2-day early-bird ticket open to anyone was ¥16,600. The cheapest now is the ¥6,400 first-ski rate to 25 December; at peak a new 1-day pass is ¥9,800 online or at the window, and a top-up on an existing IC card is ¥9,500. Checked ${CHECKED}.`,
         },
         {
           q: "Is Happo-One open now?",
-          a: "Not for skiing as of 11 December 2026: Happo-one postponed reopening the slopes for lack of snow and will post the date on its site, while the gondola and Alpen Quad run for sightseeing. The season is set as early (1–18 Dec), peak (19 Dec 2026 – 22 Mar 2027) and spring (to 5 May 2027).",
+          a: "Partly. From 21 December 2026 the Usagidaira and Kurobishi slopes and the beginner Bunny Area are open, reached by the gondola, which you also ride down; the lower slopes are not skiable yet. The day ticket is ¥6,400 until 25 December, then ¥9,800 at peak to 22 March 2027 and ¥6,400 in spring (to 5 May 2027).",
         },
         {
           q: "Is there night skiing at Happo-One?",

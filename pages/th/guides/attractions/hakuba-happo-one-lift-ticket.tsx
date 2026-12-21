@@ -2,28 +2,28 @@ import Link from "next/link";
 import styles from "../../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../../components/ProductTicketGuide";
 import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
+import HakubaLiftNextSteps from "../../../../components/HakubaLiftNextSteps";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { dateLabel } from "../../../../lib/i18n";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { hakubaHapponeBusLiftRental, hakubaSkiSnowboardRental, naganoHakubaShuttleBus } from "../../../../lib/klook-links";
 import { hakubaGoryu47LiftRental } from "../../../../lib/klook-links-a35";
 
-// Mirrors the English page (/guides/attractions/hakuba-happo-one-lift-ticket) as of 2026-12-11 (task
-// jtk-20261211-TR02): same answer, stats, two sections, one table, ski cards under the main CTA,
-// same-day cards, links, five FAQ, related cards and banner, in the same order. Every figure is the
-// English page's, read from happo-one.jp/en/ticket/ and happo-one.jp/ticket/ (checked 3 Dec 2026);
-// nothing is added. Title term: บัตรลิฟต์สกี Happo-one — Thai results keep the resort name in Latin
-// (Klook "Hakuba Happo-One Ski Resort Lift Ticket", todolist-japan.com/th); Thai spellings vary
-// (ฮัปโปะโอเนะ on gltjp.com/th), so the Latin name leads and ฮาคุบะ follows, as on the th tsugaike edition.
+// Mirrors the English page (/guides/attractions/hakuba-happo-one-lift-ticket) as of 2026-12-21 (task
+// jtk-20261221-F01): same answer, stats, verdict, three sections, two tables (early bird last, ended), next-step
+// and ski cards under the main CTA, same-day cards, links, five FAQ, related cards and banner, in the same order.
+// Figures are the English page's: happo-one.jp/en/ticket/ re-read 21 Dec 2026 and happo-one.jp/news/39887/
+// (20 Dec 2026: first-ski rate extended to 25 Dec; Usagidaira, Kurobishi and the Usagidaira Bunny Area open from
+// 21 Dec, lower area closed); lift hours as posted on 8 Dec 2026; nothing is added. Title term: บัตรลิฟต์สกี
+// Happo-one — the Latin name leads and ฮาคุบะ follows, as on the th tsugaike edition. Title unchanged; H1 no
+// longer mentions Early Bird.
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/attractions/hakuba-happo-one-lift-ticket";
-// 11 Dec 2026 (task jtk-20261211-C02): follows the English page's CTR edit — ¥9,800 in the title, night-skiing
-// section with the lift-hours table, snow status (happo-one.jp/news/40106/), FAQ on current status and night skiing.
-const CHECKED = dateLabel("2026-12-11", LOCALE);
+const CHECKED = dateLabel("2026-12-21", LOCALE);
 const OFFICIAL = "https://www.happo-one.jp/en/ticket/";
 const HOURS = "https://www.happo-one.jp/en/ticket/";
 const LIFTS = "https://www.happo-one.jp/gelande/lift";
-const NEWS = "https://www.happo-one.jp/news/40106/";
+const NEWS = "https://www.happo-one.jp/news/39887/";
 const TICKET_URL = klookFor(hakubaHapponeBusLiftRental.url, LOCALE);
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -35,32 +35,32 @@ export default function ThHakubaHappoOneLiftTicketPage({ updated }: { updated: P
     <ProductTicketGuide
       // Task jtk-20261208-P01: Simbye-first eSIM line on the first screen, ski cards under the main CTA.
       quickEsim
-      underMainCta={<WinterSkiSameDayCards page="hakuba" />}
+      underMainCta={<><HakubaLiftNextSteps place="hakuba" locale={LOCALE} /><WinterSkiSameDayCards page="hakuba" /></>}
       locale={LOCALE}
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="บัตรลิฟต์สกี Happo-one"
       title="บัตรลิฟต์สกี Happo-one 2026-27 วันละ ¥9,800"
-      description="บัตรลิฟต์สกี Happo-one ฮาคุบะ ไฮซีซันวันละ ¥9,800 ต้นฤดูและฤดูใบไม้ผลิ ¥6,400 Early Bird ปิดขายแล้ว ไม่เปิดให้เล่นสกีกลางคืน"
-      h1={<>บัตรลิฟต์สกี Happo-one 2026-27 วันละ ¥9,800: <br />ราคา และ Early Bird</>}
-      subtitle="ค่าเล่นสกี 1 วันที่ Happo-one ในแต่ละช่วงของฤดูกาล 2026-27 ราคาเด็กและผู้สูงอายุ สกีกลางคืน และกรณีที่บัตร Hakuba Valley คุ้มกว่า"
-      badges={[`ตรวจสอบเมื่อวันที่ ${CHECKED}`, "ไฮซีซัน ¥9,800", "บัตร Early Bird สิ้นสุดการจำหน่ายวันที่ 30 พ.ย."]}
+      description="บัตรลิฟต์สกี Happo-one ฮาคุบะ ¥6,400 ถึง 25 ธ.ค. (ราคาต้นฤดูขยายเวลา) ไฮซีซัน ¥9,800 เติมออนไลน์ ¥9,500"
+      h1={<>บัตรลิฟต์สกี Happo-one 2026-27 วันละ ¥9,800: <br />ราคาแต่ละช่วงฤดูกาล</>}
+      subtitle="ค่าเล่นสกี 1 วันที่ Happo-one ตอนนี้และในแต่ละช่วงของฤดูกาล 2026-27 ราคาเด็กและผู้สูงอายุ ลานที่เปิดอยู่ และกรณีที่บัตร Hakuba Valley คุ้มกว่า"
+      badges={[`ตรวจสอบเมื่อวันที่ ${CHECKED}`, "¥6,400 ถึง 25 ธ.ค.", "ไฮซีซัน ¥9,800"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>บัตร 1 วันของ Happo-one ราคา ¥9,800 สำหรับผู้ใหญ่ (18–64 ปี) ช่วงไฮซีซัน</strong> (19 ธันวาคม 2026 ถึง 22 มีนาคม 2027) และ ¥6,400 ช่วงต้นฤดูกาล (1–18 ธันวาคม) และฤดูใบไม้ผลิ <strong>บัตร Early Bird ออนไลน์ขายตั้งแต่ 1 ตุลาคม ถึง 30 พฤศจิกายน 2026 และปิดขายแล้ว</strong> บัตร Early Bird ประเภทเดียวที่นักท่องเที่ยวซึ่งไม่มีบัตรมายนัมเบอร์ (My Number Card) ของญี่ปุ่นซื้อได้ คือบัตร 2 วัน ราคา ¥16,600 ในฤดูกาล 2026-27 Happo-one ไม่เปิดให้เล่นสกีกลางคืน เด็กอายุ 6–17 ปีจ่ายครึ่งหนึ่งของราคาผู้ใหญ่ (¥4,900 ช่วงไฮซีซัน) ผู้มีอายุ 65 ปีขึ้นไปจ่าย ¥9,500 และเด็กอายุไม่เกิน 5 ปีขึ้นลิฟต์ฟรี
+            <strong>บัตร 1 วันของ Happo-one ราคา ¥6,400 สำหรับผู้ใหญ่ (18–64 ปี) จนถึง 25 ธันวาคม 2026</strong> เพราะ Happo-one ขยายเวลาราคาต้นฤดูกาลระหว่างที่เปิดลานได้เพียงบางส่วน จากนั้น<strong>ช่วงไฮซีซันราคา ¥9,800</strong> ถึง 22 มีนาคม 2027 และกลับเป็น ¥6,400 ในฤดูใบไม้ผลิ (23 มีนาคม – 5 พฤษภาคม) การเติมบัตรลิฟต์ทางออนไลน์ลงในบัตร IC ที่มีอยู่แล้วราคาวันละ ¥9,500 ช่วงไฮซีซัน เด็กอายุ 6–17 ปีจ่ายครึ่งราคา (ตอนนี้ ¥3,200 ไฮซีซัน ¥4,900) ผู้มีอายุ 65 ปีขึ้นไปจ่าย ¥6,000 / ¥9,500 และเด็กอายุไม่เกิน 5 ปีขึ้นลิฟต์ฟรี บัตร Early Bird ออนไลน์สิ้นสุดไปแล้วเมื่อวันที่ 30 พฤศจิกายน 2026
           </p>
           <p className={styles.bodyText}>
-            <strong>สถานการณ์หิมะ:</strong> เมื่อ 11 ธันวาคม 2026 Happo-one เลื่อนการกลับมาเปิดให้เล่นสกีเนื่องจากปริมาณหิมะไม่เพียงพอ และจะแจ้งวันเปิดให้เล่นสกีผ่านเว็บไซต์ ส่วนกระเช้า Adam Gondola และลิฟต์ Alpen Quad ยังคงเปิดให้บริการสำหรับการขึ้นชมวิวตามปกติ (
-            <a href={NEWS} target="_blank" rel="noopener" style={linkStyle}>ประกาศอย่างเป็นทางการ</a>) หากต้องการเล่นสกีที่สกีรีสอร์ตแห่งอื่นในพื้นที่ฮาคุบะด้วย บัตร Hakuba Valley ราคาวันละ ¥11,100 สำหรับผู้ใหญ่ ใช้ได้กับสกีรีสอร์ต 10 แห่ง และขึ้นรถบัส Hakuba Valley ได้ Klook ขายแพ็กเกจ Happo-one ที่รวมรถบัสไปกลับจากโตเกียว บัตรลิฟต์สกี และการเช่าอุปกรณ์ ตรวจสอบข้อมูลจากหน้าบัตรลิฟต์อย่างเป็นทางการของ Hakuba Happo-one เมื่อ {CHECKED}
+            <strong>สถานการณ์หิมะ:</strong> ตั้งแต่ 21 ธันวาคม 2026 ลาน Usagidaira และ Kurobishi รวมถึงพื้นที่ผู้เริ่มต้น Bunny Area เปิดแล้ว โดยขึ้นไปด้วยกระเช้า ส่วนลานช่วงล่างยังเล่นสกีไม่ได้ (
+            <a href={NEWS} target="_blank" rel="noopener" style={linkStyle}>ประกาศอย่างเป็นทางการ</a>) ในฤดูกาล 2026-27 Happo-one ไม่เปิดให้เล่นสกีกลางคืน หากต้องการเล่นสกีที่สกีรีสอร์ตแห่งอื่นในหุบเขาฮาคุบะด้วย บัตร Hakuba Valley ราคาวันละ ¥11,100 สำหรับผู้ใหญ่ ใช้ได้กับสกีรีสอร์ต 10 แห่ง และขึ้นรถบัส Hakuba Valley ได้ Klook ขายแพ็กเกจ Happo-one ที่รวมรถบัสไปกลับจากโตเกียว บัตรลิฟต์สกี และการเช่าอุปกรณ์ ตรวจสอบล่าสุดเมื่อ {CHECKED} จากหน้าบัตรลิฟต์และประกาศอย่างเป็นทางการของ Hakuba Happo-one
           </p>
         </>
       }
       main={{ href: TICKET_URL, label: "ดูแพ็กเกจ Happo-one ใน Klook →" }}
       stats={[
+        { label: "1 วัน ถึง 25 ธ.ค.", value: "¥6,400" },
         { label: "1 วัน ไฮซีซัน", value: "¥9,800" },
-        { label: "1 วัน ต้นฤดูกาล / ฤดูใบไม้ผลิ", value: "¥6,400" },
         { label: "เด็ก 6–17 ปี ไฮซีซัน", value: "¥4,900" },
         { label: "บัตร Hakuba Valley", value: "¥11,100" },
       ]}
@@ -81,15 +81,17 @@ export default function ThHakubaHappoOneLiftTicketPage({ updated }: { updated: P
           table: {
             head: ["ประเภทบัตรลิฟต์", "ผู้ใหญ่ 18–64 ปี", "เด็ก 6–17 ปี", "ผู้สูงอายุ 65 ปีขึ้นไป"],
             rows: [
-              ["1 วัน ไฮซีซัน", "¥9,800", "¥4,900", "¥9,500"],
+              ["1 วัน ตอนนี้ — ราคาต้นฤดูกาล (ขยายเวลาถึง 25 ธ.ค.)", "¥6,400", "¥3,200", "¥6,000"],
+              ["1 วัน ไฮซีซัน (ถึง 22 มี.ค.)", "¥9,800", "¥4,900", "¥9,500"],
               ["2 วัน ไฮซีซัน", "¥19,600", "¥9,800", "¥19,000"],
               ["ครึ่งวัน ไฮซีซัน", "¥8,100", "¥4,050", "—"],
-              ["1 วัน ต้นฤดูกาล (1–18 ธ.ค.)", "¥6,400", "¥3,200", "¥6,000"],
               ["1 วัน ฤดูใบไม้ผลิ (ตั้งแต่ 23 มี.ค.)", "¥6,400", "¥3,200", "¥6,000"],
+              ["Bunny Area (ผู้เริ่มต้น รวมกระเช้าไปกลับ)", "¥4,100", "¥2,800", "—"],
+              ["บัตร Early Bird ออนไลน์ (สิ้นสุดแล้ว 30 พ.ย. 2026)", "2 วัน ¥16,600", "—", "—"],
             ],
             note: (
               <>
-                ตรวจสอบล่าสุด: 2026-12-11{" "}
+                ตรวจสอบล่าสุด: 2026-12-21{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>happo-one.jp/en/ticket/</a>{" "}
                 บัตร Hakuba Valley แบ่งกลุ่มอายุต่างออกไป: วันละ ¥11,100 สำหรับอายุ 13 ปีขึ้นไป และ ¥6,400 สำหรับอายุ 6–12 ปี Klook ขายแพ็กเกจในราคาที่ Klook กำหนดเอง
               </>
@@ -130,7 +132,7 @@ export default function ThHakubaHappoOneLiftTicketPage({ updated }: { updated: P
           stay22: "hakuba",
           body: (
             <p className={styles.bodyText}>
-              ต้นฤดูกาลคือ 1 ถึง 18 ธันวาคม 2026 ไฮซีซันคือ 19 ธันวาคม 2026 ถึง 22 มีนาคม 2027 และช่วงเล่นสกีในฤดูใบไม้ผลิคือ 23 มีนาคม ถึง 5 พฤษภาคม 2027 บัตร Early Bird ออนไลน์ขายตั้งแต่ 1 ตุลาคม ถึง 30 พฤศจิกายน 2026 และปิดขายแล้ว ผู้ถือบัตร Hakuba Valley ขึ้นรถบัส Hakuba Valley ได้ในวันที่เล่นสกี ส่วนการเดินทาง รถบัสทางไกลจากชินจูกุและรถบัสจากนากาโนะจอดที่ Happo Bus Terminal ซึ่งเป็นจุดจอดของ Happo-one ราคาค่าโดยสารช่วงฤดูหนาวดูได้ที่{" "}
+              ราคาต้นฤดูกาลเดิมกำหนดไว้ 1 ถึง 18 ธันวาคม 2026 และขยายเวลาถึง 25 ธันวาคม จากนั้นราคาไฮซีซันใช้ถึง 22 มีนาคม 2027 และช่วงเล่นสกีในฤดูใบไม้ผลิคือ 23 มีนาคม ถึง 5 พฤษภาคม 2027 บัตร Early Bird ออนไลน์ขายตั้งแต่ 1 ตุลาคม ถึง 30 พฤศจิกายน 2026 และสิ้นสุดแล้ว ผู้ถือบัตร Hakuba Valley ขึ้นรถบัส Hakuba Valley ได้ในวันที่เล่นสกี ส่วนการเดินทาง รถบัสทางไกลจากชินจูกุและรถบัสจากนากาโนะจอดที่ Happo Bus Terminal ซึ่งเป็นจุดจอดของ Happo-one ราคาค่าโดยสารช่วงฤดูหนาวดูได้ที่{" "}
               <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>คู่มือโตเกียวไปฮาคุบะ: รถบัสเทียบกับชินคันเซ็น (ภาษาอังกฤษ)</Link>{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>ปฏิทินอย่างเป็นทางการ</a>
             </p>
@@ -172,15 +174,15 @@ export default function ThHakubaHappoOneLiftTicketPage({ updated }: { updated: P
       faq={[
         {
           q: "บัตรลิฟต์สกี Happo-one ราคาเท่าไร?",
-          a: `บัตร 1 วันสำหรับผู้ใหญ่ราคา ¥9,800 ตั้งแต่ 19 ธ.ค. 2026 ถึง 22 มี.ค. 2027 และ ¥6,400 ช่วงต้นฤดูกาล (1–18 ธ.ค.) และตั้งแต่ 23 มี.ค. 2027 ตรวจสอบเมื่อวันที่ ${CHECKED}`,
+          a: `บัตร 1 วันสำหรับผู้ใหญ่ราคา ¥6,400 จนถึง 25 ธ.ค. 2026 (ราคาต้นฤดูกาลที่ขยายเวลา) ช่วงไฮซีซัน ¥9,800 ถึง 22 มี.ค. 2027 และกลับเป็น ¥6,400 ตั้งแต่ 23 มี.ค. 2027 ตรวจสอบเมื่อวันที่ ${CHECKED}`,
         },
         {
-          q: "Happo-one มีบัตร Early Bird ไหม?",
-          a: `สิ้นสุดการจำหน่ายแล้วสำหรับฤดูกาล 2026-27 Happo-one ขายบัตร Early Bird ออนไลน์ตั้งแต่ 1 ตุลาคม ถึง 30 พฤศจิกายน 2026 และปิดขายแล้ว บัตร Early Bird ส่วนใหญ่จำหน่ายเฉพาะผู้ถือบัตรมายนัมเบอร์ (My Number Card) ซึ่งเป็นผู้พำนักในญี่ปุ่น ส่วนบัตร Early Bird 2 วันที่ทุกคนซื้อได้ราคา ¥16,600 ตอนนี้บัตร 1 วันใบใหม่ที่ซื้อออนไลน์ราคาเท่ากับที่เคาน์เตอร์ (¥9,800 ช่วงไฮซีซัน) และการซื้อบัตรลิฟต์ทางออนไลน์แล้วโหลดลงในบัตร IC ที่มีอยู่แล้วราคา ¥9,500 ตรวจสอบเมื่อวันที่ ${CHECKED}`,
+          q: "ยังมีบัตร Early Bird ของ Happo-one อยู่ไหม?",
+          a: `ไม่มีแล้ว บัตร Early Bird ออนไลน์ของ Happo-one สิ้นสุดเมื่อวันที่ 30 พฤศจิกายน 2026 บัตรส่วนใหญ่จำหน่ายเฉพาะผู้ถือบัตรมายนัมเบอร์ (My Number Card) ซึ่งเป็นผู้พำนักในญี่ปุ่น ส่วนบัตร Early Bird 2 วันที่ทุกคนซื้อได้ราคา ¥16,600 ตอนนี้ถูกที่สุดคือราคาต้นฤดูกาล ¥6,400 ถึง 25 ธันวาคม ช่วงไฮซีซัน บัตร 1 วันใบใหม่ราคา ¥9,800 ทั้งออนไลน์และที่เคาน์เตอร์ และการเติมลงในบัตร IC ที่มีอยู่แล้วราคา ¥9,500 ตรวจสอบเมื่อวันที่ ${CHECKED}`,
         },
         {
           q: "ตอนนี้ Happo-one เปิดไหม?",
-          a: "ณ 11 ธันวาคม 2026 ยังไม่เปิดให้เล่นสกี Happo-one เลื่อนการกลับมาเปิดให้เล่นสกีเนื่องจากปริมาณหิมะไม่เพียงพอ และจะแจ้งวันเปิดให้เล่นสกีผ่านเว็บไซต์ ส่วนกระเช้าและ Alpen Quad ยังคงเปิดให้บริการสำหรับการขึ้นชมวิวตามปกติ ฤดูกาลแบ่งเป็นต้นฤดูกาล (1–18 ธ.ค.) ไฮซีซัน (19 ธ.ค. 2026 – 22 มี.ค. 2027) และฤดูใบไม้ผลิ (ถึง 5 พ.ค. 2027)",
+          a: "เปิดบางส่วน ตั้งแต่ 21 ธันวาคม 2026 ลาน Usagidaira และ Kurobishi รวมถึงพื้นที่ผู้เริ่มต้น Bunny Area เปิดแล้ว โดยขึ้นและลงด้วยกระเช้า ส่วนลานช่วงล่างยังเล่นสกีไม่ได้ บัตร 1 วันราคา ¥6,400 ถึง 25 ธันวาคม จากนั้น ¥9,800 ช่วงไฮซีซันถึง 22 มี.ค. 2027 และ ¥6,400 ในฤดูใบไม้ผลิ (ถึง 5 พ.ค. 2027)",
         },
         {
           q: "Happo-one เปิดให้เล่นสกีกลางคืนไหม?",

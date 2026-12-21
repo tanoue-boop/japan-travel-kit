@@ -30,10 +30,10 @@ export default function IshiuchiMaruyamaLiftTicketPage({ updated }: { updated: P
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Ishiuchi Maruyama lift ticket"
       title="Ishiuchi Maruyama Lift Ticket Prices 2026-27: Day & Night"
-      description="Ishiuchi Maruyama 2026-27: ¥8,500 a day for adults at the window, ¥7,900 online, ¥9,400 for 8:30–20:00, night ¥3,800. Opens 18 December 2026."
+      description="Ishiuchi Maruyama 2026-27: ¥8,500 a day for adults at the window, ¥7,900 online, ¥9,400 for 8:30–20:00, night ¥3,800. Season from 18 December 2026."
       h1={<>Ishiuchi Maruyama Lift Ticket <br />Prices 2026-27: Day &amp; Night</>}
       subtitle="What a day at Ishiuchi Maruyama costs in 2026-27, the difference between the flex and all-day tickets, and night skiing."
-      badges={[`Checked ${CHECKED}`, "¥8,500 a day", "Opens 18 Dec"]}
+      badges={[`Checked ${CHECKED}`, "¥8,500 a day", "Season from 18 Dec"]}
       updated={updated}
       answer={
         <>

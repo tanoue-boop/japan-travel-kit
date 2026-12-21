@@ -2,28 +2,29 @@ import Link from "next/link";
 import styles from "../../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../../components/ProductTicketGuide";
 import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
+import HakubaLiftNextSteps from "../../../../components/HakubaLiftNextSteps";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { dateLabel } from "../../../../lib/i18n";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { hakubaHapponeBusLiftRental, hakubaSkiSnowboardRental, naganoHakubaShuttleBus } from "../../../../lib/klook-links";
 import { hakubaGoryu47LiftRental } from "../../../../lib/klook-links-a35";
 
-// Mirrors the English page (/guides/attractions/hakuba-happo-one-lift-ticket) as of 2026-12-11 (task
-// jtk-20261211-TR02): same answer, stats, two sections, one table, ski cards under the main CTA,
-// same-day cards, links, five FAQ, related cards and banner, in the same order. Every figure is the
-// English page's, read from happo-one.jp/en/ticket/ and happo-one.jp/ticket/ (checked 3 Dec 2026);
-// nothing is added. Title term: 白马八方尾根滑雪场 — as Simplified Chinese results write it
-// (gs.ctrip.com "白马八方尾根滑雪场", snowmonkeyresorts.com/zh-hans), 缆车票 as on the
-// tsugaike-kogen-lift-ticket edition.
+// Mirrors the English page (/guides/attractions/hakuba-happo-one-lift-ticket) as of 2026-12-21 (task
+// jtk-20261221): same answer, stats, verdict, three sections, two tables (first-ski rate first, early bird as the
+// last row, ended), lift next steps + ski cards under the main CTA, same-day cards, links, five FAQ, related cards
+// and banner, in the same order. Figures are the English page's: happo-one.jp/en/ticket/ re-read 21 Dec 2026
+// (prices unchanged) and happo-one.jp/news/39887/ (20 Dec 2026: Usagidaira, Kurobishi and the Usagidaira Bunny
+// Area open from 21 Dec, lower area closed; first-ski rate extended to 25 Dec ¥6,400 / ¥3,200 / ¥6,000; Bunny Area
+// ¥4,100 / ¥2,800); lift hours from happo-one.jp/gelande/lift (8 Dec 2026). Title term: 白马八方尾根滑雪场 — as
+// Simplified Chinese results write it (gs.ctrip.com "白马八方尾根滑雪场", snowmonkeyresorts.com/zh-hans), 缆车票
+// as on the tsugaike-kogen-lift-ticket edition. 21 Dec 2026: "・早鸟票" removed from the title / H1 (ended).
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket";
-// 11 Dec 2026 (task jtk-20261211-C02): follows the English page's CTR edit — ¥9,800 in the title, night-skiing
-// section with the lift-hours table, snow status (happo-one.jp/news/40106/), FAQ on current status and night skiing.
-const CHECKED = dateLabel("2026-12-11", LOCALE);
+const CHECKED = dateLabel("2026-12-21", LOCALE);
 const OFFICIAL = "https://www.happo-one.jp/en/ticket/";
 const HOURS = "https://www.happo-one.jp/en/ticket/";
 const LIFTS = "https://www.happo-one.jp/gelande/lift";
-const NEWS = "https://www.happo-one.jp/news/40106/";
+const NEWS = "https://www.happo-one.jp/news/39887/";
 const TICKET_URL = klookFor(hakubaHapponeBusLiftRental.url, LOCALE);
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -35,32 +36,32 @@ export default function ZhCnHakubaHappoOneLiftTicketPage({ updated }: { updated:
     <ProductTicketGuide
       // Task jtk-20261208-P01: Simbye-first eSIM line on the first screen, ski cards under the main CTA.
       quickEsim
-      underMainCta={<WinterSkiSameDayCards page="hakuba" />}
+      underMainCta={<><HakubaLiftNextSteps place="hakuba" locale={LOCALE} /><WinterSkiSameDayCards page="hakuba" /></>}
       locale={LOCALE}
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="八方尾根缆车票"
-      title="白马八方尾根缆车票 2026-27：一日 ¥9,800・早鸟票"
-      description="白马八方尾根缆车票 2026-27：旺季成人一日 ¥9,800，12 月 18 日前与春季 ¥6,400。早鸟票 11 月 30 日停售，没有夜间滑雪。"
-      h1="白马八方尾根缆车票 2026-27：一日 ¥9,800・早鸟票"
-      subtitle="2026-27 雪季在八方尾根滑一天、各时期要多少钱，儿童与 65 岁以上票价、夜间滑雪，以及什么情况下白马山谷通用票更划算。"
-      badges={[`${CHECKED} 核实`, "旺季 ¥9,800", "早鸟票 11 月 30 日停售"]}
+      title="白马八方尾根缆车票 2026-27：一日 ¥9,800"
+      description="白马八方尾根缆车票 2026-27：12 月 25 日前一日 ¥6,400（季初价格延长），旺季 ¥9,800，在线充值 ¥9,500。早鸟票已于 11 月 30 日结束。"
+      h1="白马八方尾根缆车票 2026-27：一日 ¥9,800"
+      subtitle="现在和 2026-27 各时期在八方尾根滑一天要多少钱，儿童与 65 岁以上票价、目前开放的雪道，以及什么情况下白马山谷通用票更划算。"
+      badges={[`${CHECKED} 核实`, "12 月 25 日前 ¥6,400", "旺季 ¥9,800"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>八方尾根一日票在旺季（2026 年 12 月 19 日至 2027 年 3 月 22 日）成人（18～64 岁）为 ¥9,800</strong>，雪季初期（12 月 1～18 日）与春季为 ¥6,400。<strong>线上早鸟票在 2026 年 10 月 1 日至 11 月 30 日销售，现已停售</strong>；没有日本个人编号卡（My Number Card）的游客唯一可购买的早鸟票是 ¥16,600 的两日票。2026-27 雪季八方尾根没有夜间滑雪。6～17 岁儿童半价（旺季 ¥4,900），65 岁以上 ¥9,500，5 岁及以下儿童免费。
+            <strong>八方尾根一日票成人（18～64 岁）在 2026 年 12 月 25 日前为 ¥6,400</strong>——由于只开放了部分雪道，八方尾根延长了季初价格——之后<strong>旺季为 ¥9,800</strong>，至 2027 年 3 月 22 日；春季（3 月 23 日至 5 月 5 日）再回到 ¥6,400。旺季给现有 IC 卡在线充值为一天 ¥9,500。6～17 岁儿童半价（现在 ¥3,200，旺季 ¥4,900），65 岁以上 ¥6,000／¥9,500，5 岁及以下儿童免费。线上早鸟票已于 2026 年 11 月 30 日结束。
           </p>
           <p className={styles.bodyText}>
-            <strong>积雪情况：</strong>八方尾根于 2026 年 12 月 11 日因积雪不足宣布推迟雪场重新开放，重新开放日期将在官网公布；Adam 吊厢缆车与 Alpen Quad 四人座吊椅照常向观光游客开放（
-            <a href={NEWS} target="_blank" rel="noopener" style={linkStyle}>官方公告</a>）。如果还想去白马山谷的其他雪场，白马山谷通用票成人一天 ¥11,100，可用于 10 个雪场，并可乘坐白马山谷接驳巴士。Klook 销售包含东京往返巴士、缆车票与滑雪装备租赁的八方尾根套餐。资料来自白马八方尾根官方票价页面，核实日期：{CHECKED}。
+            <strong>积雪情况：</strong>2026 年 12 月 21 日起，兔平、黑菱雪道与兔平初学者区域（Bunny Area）开放，须乘 Adam 吊厢缆车上山；下段雪道暂时还不能滑（
+            <a href={NEWS} target="_blank" rel="noopener" style={linkStyle}>官方公告</a>）。2026-27 雪季八方尾根没有夜间滑雪。如果还想去白马山谷的其他雪场，白马山谷通用票成人一天 ¥11,100，可用于 10 个雪场，并可乘坐白马山谷接驳巴士。Klook 销售包含东京往返巴士、缆车票与滑雪装备租赁的八方尾根套餐。最后核实：{CHECKED}（白马八方尾根官方票价页面与公告）。
           </p>
         </>
       }
       main={{ href: TICKET_URL, label: "在 Klook 查看八方尾根套餐 →" }}
       stats={[
+        { label: "一日票，12 月 25 日前", value: "¥6,400" },
         { label: "一日票，旺季", value: "¥9,800" },
-        { label: "一日票，雪季初期／春季", value: "¥6,400" },
         { label: "儿童 6～17 岁，旺季", value: "¥4,900" },
         { label: "白马山谷通用票", value: "¥11,100" },
       ]}
@@ -81,15 +82,17 @@ export default function ZhCnHakubaHappoOneLiftTicketPage({ updated }: { updated:
           table: {
             head: ["票种", "成人 18～64 岁", "儿童 6～17 岁", "65 岁以上"],
             rows: [
-              ["一日票，旺季", "¥9,800", "¥4,900", "¥9,500"],
+              ["现在的一日票——季初价格（延长至 12 月 25 日）", "¥6,400", "¥3,200", "¥6,000"],
+              ["一日票，旺季（至 3 月 22 日）", "¥9,800", "¥4,900", "¥9,500"],
               ["两日票，旺季", "¥19,600", "¥9,800", "¥19,000"],
               ["半日票，旺季", "¥8,100", "¥4,050", "—"],
-              ["一日票，雪季初期（12 月 1～18 日）", "¥6,400", "¥3,200", "¥6,000"],
               ["一日票，春季（3 月 23 日起）", "¥6,400", "¥3,200", "¥6,000"],
+              ["初学者区域 Bunny Area（含吊厢缆车往返）", "¥4,100", "¥2,800", "—"],
+              ["线上早鸟票（已于 2026 年 11 月 30 日结束）", "两日票 ¥16,600", "—", "—"],
             ],
             note: (
               <>
-                最近核实日期：2026-12-11。{" "}
+                最后核实：{CHECKED}。{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>happo-one.jp/en/ticket/</a>。{" "}
                 白马山谷通用票的年龄划分不同：13 岁及以上一天 ¥11,100，6～12 岁 ¥6,400。Klook 的套餐采用平台价格。
               </>
@@ -130,7 +133,7 @@ export default function ZhCnHakubaHappoOneLiftTicketPage({ updated }: { updated:
           stay22: "hakuba",
           body: (
             <p className={styles.bodyText}>
-              雪季初期为 2026 年 12 月 1 日至 18 日，旺季为 2026 年 12 月 19 日至 2027 年 3 月 22 日，春季为 2027 年 3 月 23 日至 5 月 5 日。线上早鸟票在 2026 年 10 月 1 日至 11 月 30 日销售，现已停售。持白马山谷通用票，滑雪当天也可乘坐白马山谷接驳巴士。交通方面，新宿出发的高速巴士和长野出发的巴士均停靠“八方巴士总站”；冬季票价请见{" "}
+              季初价格原定为 2026 年 12 月 1 日至 18 日，现已延长至 12 月 25 日；之后旺季价格适用至 2027 年 3 月 22 日，春季为 2027 年 3 月 23 日至 5 月 5 日。线上早鸟票曾在 2026 年 10 月 1 日至 11 月 30 日销售，已经结束。持白马山谷通用票，滑雪当天也可乘坐白马山谷接驳巴士。交通方面，新宿出发的高速巴士和长野出发的巴士均停靠“八方巴士总站”；冬季票价请见{" "}
               <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>东京到白马：巴士与新干线比较（英文）</Link>。{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>官方日历</a>。
             </p>
@@ -172,15 +175,15 @@ export default function ZhCnHakubaHappoOneLiftTicketPage({ updated }: { updated:
       faq={[
         {
           q: "八方尾根缆车票多少钱？",
-          a: `成人一日票在 2026 年 12 月 19 日至 2027 年 3 月 22 日为 ¥9,800，雪季初期（12 月 1～18 日）和 2027 年 3 月 23 日起为 ¥6,400。核实日期：${CHECKED}。`,
+          a: `成人一日票在 2026 年 12 月 25 日前为 ¥6,400（延长的季初价格），旺季至 2027 年 3 月 22 日为 ¥9,800，2027 年 3 月 23 日起再回到 ¥6,400。核实日期：${CHECKED}。`,
         },
         {
-          q: "八方尾根有早鸟票吗？",
-          a: `2026-27 雪季的早鸟票已停止销售。八方尾根在 2026 年 10 月 1 日至 11 月 30 日销售线上早鸟票，现已停售。早鸟票大多仅限个人编号卡（My Number Card）持有者（日本居民）购买；所有人都能买的早鸟两日票为 ¥16,600。现在在线新购的一日票与售票处同价（旺季 ¥9,800），为现有 IC 缆车卡在线充值为 ¥9,500。核实日期：${CHECKED}。`,
+          q: "现在还有八方尾根早鸟票吗？",
+          a: `没有。八方尾根的线上早鸟票已于 2026 年 11 月 30 日结束。早鸟票大多仅限个人编号卡（My Number Card）持有者（日本居民）购买；所有人都能买的早鸟两日票曾为 ¥16,600。现在最便宜的是 12 月 25 日前 ¥6,400 的季初价格；旺季在线新购或在售票处购买一日票为 ¥9,800，为现有 IC 缆车卡在线充值为 ¥9,500。核实日期：${CHECKED}。`,
         },
         {
           q: "八方尾根滑雪场现在开放了吗？",
-          a: "截至 2026 年 12 月 11 日，雪场还没有开放滑雪：因积雪不足推迟重新开放，日期将在官网公布；Adam 吊厢缆车与 Alpen Quad 四人座吊椅照常向观光游客开放。雪季分为初期（12 月 1～18 日）、旺季（2026 年 12 月 19 日至 2027 年 3 月 22 日）和春季（至 2027 年 5 月 5 日）。",
+          a: "部分开放。2026 年 12 月 21 日起，兔平、黑菱雪道与兔平初学者区域开放，上下山都须乘坐 Adam 吊厢缆车；下段雪道暂时还不能滑。一日票 12 月 25 日前为 ¥6,400，之后旺季至 2027 年 3 月 22 日为 ¥9,800，春季（至 2027 年 5 月 5 日）为 ¥6,400。",
         },
         {
           q: "八方尾根可以夜间滑雪吗？",

@@ -1,21 +1,23 @@
 import Link from "next/link";
 import styles from "../../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../../components/ProductTicketGuide";
+import HakubaLiftNextSteps from "../../../../components/HakubaLiftNextSteps";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { dateLabel } from "../../../../lib/i18n";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { hakubaHapponeBusLiftRental, hakubaExpressBusTokyo } from "../../../../lib/klook-links";
 import { hakubaGoryu47LiftRental, tsugaikeLiftTicketRental } from "../../../../lib/klook-links-a35";
 
-// Mirrors the English page (/guides/attractions/hakuba-goryu-47-lift-ticket) as of 2026-12-13 (task
-// jtk-20261213-TR03): same answer, stats, verdict, three sections, one table, same-day cards, links, five FAQ,
-// related cards and banner, in the same order. Every figure is the English page's, read from
-// hakuba47.co.jp/en/lift-tickets/ and /ja/lift-tickets/ (checked 11 Dec 2026) and the 2025-26 night-skiing notice
-// hakubavalley.com/info_en/5844/; nothing is added. Title term: 白馬五龍纜車票 價格 (Taiwan / Hong Kong), resort
-// names ABLE 白馬五龍滑雪場 and 白馬47; 白馬 as on the zh-tw hakuba-happo-one and tsugaike-kogen editions.
+// Mirrors the English page (/guides/attractions/hakuba-goryu-47-lift-ticket) as of 2026-12-21: same answer, stats,
+// verdict, three sections, one table, same-day cards, links, five FAQ, related cards and banner, in the same order.
+// Figures are the English page's: hakuba47.co.jp/en/ and /ja/lift-tickets/ re-read 21 Dec 2026 (prices unchanged;
+// online early bird and window early-season rate both ended 15 Dec), hakuba47.co.jp/ja/news/news-3493/ (Hakuba47
+// reopens almost fully 22 Dec 2026) and the 2025-26 night-skiing notice hakubavalley.com/info_en/5844/; nothing is
+// added. Title term: 白馬五龍纜車票 價格 (Taiwan / Hong Kong), resort names ABLE 白馬五龍滑雪場 and 白馬47; 白馬 as
+// on the zh-tw hakuba-happo-one and tsugaike-kogen editions.
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/attractions/hakuba-goryu-47-lift-ticket";
-const CHECKED = dateLabel("2026-12-11", LOCALE);
+const CHECKED = dateLabel("2026-12-21", LOCALE);
 const NIGHT = "https://www.hakubavalley.com/info_en/5844/";
 const OFFICIAL = "https://hakuba47.co.jp/en/lift-tickets/";
 const HOURS = "https://hakuba47.co.jp/en/lift-tickets/";
@@ -33,18 +35,19 @@ export default function ZhTwHakubaGoryu47LiftTicketPage({ updated }: { updated: 
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="白馬五龍與白馬47纜車票"
       title="白馬五龍纜車票價格 2026-27：白馬47共通一日票 ¥10,000"
-      description="ABLE 白馬五龍滑雪場與白馬47共通纜車票價格：成人一日票售票櫃檯 ¥10,000、線上 ¥9,500，12 月 15 日前線上早鳥票 ¥7,500。"
+      description="白馬五龍與白馬47共通纜車票 2026-27：一張票滑兩區，成人一日票售票櫃檯 ¥10,000、線上 ¥9,500，線上三日票 ¥25,000。早鳥票已結束。"
       h1={<>白馬五龍纜車票價格 2026-27：<br />白馬47共通一日票 ¥10,000</>}
-      subtitle="2026-27 雪季白馬47與五龍共通纜車票在售票櫃檯與線上的各年齡票價，以及早鳥票、春季票價與夜間滑雪資訊。"
+      subtitle="白馬47與五龍共通纜車票現在在售票櫃檯與線上的各年齡票價，以及多日票、春季票價與夜間滑雪資訊。"
       badges={[`${CHECKED} 確認`, "線上 ¥9,500", "13～22 歲 ¥6,500"]}
       updated={updated}
+      underMainCta={<HakubaLiftNextSteps place="goryu" locale={LOCALE} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>ABLE 白馬五龍滑雪場（Hakuba Goryu）與白馬47（Hakuba47）共通一日纜車票，成人（23～64 歲）在售票櫃檯為 ¥10,000、線上購票 ¥9,500</strong>，一張票即可使用兩座相連的滑雪場。<strong>2026 年 12 月 15 日前，線上早鳥一日票為 ¥7,500</strong>（售票櫃檯 ¥9,000）；2027 年 3 月 10 日以後，春季一日票線上為 ¥8,500。13～22 歲青少年 ¥6,500（僅在售票櫃檯販售，須出示證件），6～12 歲兒童 ¥4,500，65～79 歲 ¥9,500。5 歲以下兒童與 80 歲以上免費。
+            <strong>ABLE 白馬五龍滑雪場（Hakuba Goryu）與白馬47（Hakuba47）共通一日纜車票，成人（23～64 歲）在售票櫃檯為 ¥10,000、線上購票 ¥9,500</strong>，一張票即可使用兩座相連的滑雪場。現在最便宜的買法是線上購票：三日票 ¥25,000（每天約 ¥8,330，可在不連續的日期使用）；2027 年 3 月 10 日以後，春季一日票線上為 ¥8,500。13～22 歲青少年 ¥6,500（僅在售票櫃檯販售，須出示證件），6～12 歲兒童 ¥4,500，65～79 歲 ¥9,500。¥7,500 的線上早鳥一日票已於 2026 年 12 月 15 日結束。
           </p>
           <p className={styles.bodyText}>
-            所有票價都含 ¥500 IC 卡押金，可在滑雪場的押金退還機退還。在白馬，提供夜間滑雪的是五龍（上一季 18:00～21:30，白馬山谷共通票不適用）。Klook 販售共通纜車票加雙板或單板雪具租借組合。資料出自白馬47官方纜車票頁面，確認日：{CHECKED}。
+            所有票價都含 ¥500 IC 卡押金，可在滑雪場的押金退還機退還。白馬47 先前因積雪不足暫停營業，2026 年 12 月 22 日起幾乎全面重新開放。在白馬，提供夜間滑雪的是五龍（上一季 18:00～21:30，白馬山谷共通票不適用）。Klook 販售共通纜車票加雙板或單板雪具租借組合。最後確認：{CHECKED}（白馬47官方纜車票頁面與公告）。
           </p>
         </>
       }
@@ -72,19 +75,21 @@ export default function ZhTwHakubaGoryu47LiftTicketPage({ updated }: { updated: 
           table: {
             head: ["票種", "兒童 6～12 歲", "青少年 13～22 歲", "成人 23～64 歲", "65～79 歲"],
             rows: [
-              ["一日票，售票櫃檯", "¥4,500", "¥6,500", "¥10,000", "¥9,500"],
               ["一日票，線上（首次購買）", "¥4,300", "僅售票櫃檯", "¥9,500", "¥9,000"],
-              ["一日票，線上早鳥（至 12 月 15 日）", "¥3,800", "僅售票櫃檯", "¥7,500", "—"],
-              ["一日票，售票櫃檯，雪季初期／春季", "¥4,000", "¥6,500", "¥9,000", "—"],
-              ["一日票，線上，春季", "¥3,800", "僅售票櫃檯", "¥8,500", "—"],
+              ["一日票，售票櫃檯", "¥4,500", "¥6,500", "¥10,000", "¥9,500"],
+              ["兩日票，線上", "¥7,800", "僅售票櫃檯", "¥17,500", "¥17,000"],
+              ["三日票，線上", "¥11,300", "僅售票櫃檯", "¥25,000", "¥24,500"],
+              ["一日票，線上，春季（3 月 10 日以後）", "¥3,800", "僅售票櫃檯", "¥8,500", "—"],
+              ["一日票，售票櫃檯，春季", "¥4,000", "¥6,500", "¥9,000", "—"],
               ["兩日票，售票櫃檯", "¥8,000", "¥11,500", "¥18,500", "¥17,500"],
               ["三日票，售票櫃檯", "¥11,500", "¥16,500", "¥26,000", "¥25,000"],
+              ["一日票，線上早鳥（2026 年 12 月 15 日已結束）", "¥3,800", "—", "¥7,500", "—"],
             ],
             note: (
               <>
-                確認日：{CHECKED}。{" "}
+                最後確認：{CHECKED}。{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>hakuba47.co.jp/en/lift-tickets/</a>。{" "}
-                成人兩日票與三日票的線上售價分別為 ¥17,500 與 ¥25,000。票價含可退還的 ¥500 IC 卡押金。Klook 的纜車票與雪具租借套票售價由平台自行訂定。
+                售票櫃檯的雪季初期價格（¥9,000）也只適用到 12 月 15 日。票價含可退還的 ¥500 IC 卡押金。Klook 的纜車票與雪具租借套票售價由平台自行訂定。
               </>
             ),
           },
@@ -102,11 +107,11 @@ export default function ZhTwHakubaGoryu47LiftTicketPage({ updated }: { updated: 
         },
         {
           label: "開放期間與交通",
-          title: "雪季初期與春季票價何時適用？",
+          title: "較便宜的春季票價什麼時候開始？",
           stay22: "goryu",
           body: (
             <p className={styles.bodyText}>
-              雪季初期票價適用至 2026 年 12 月 15 日，春季票價適用於 2027 年 3 月 10 日以後（日文版現場票價公告則標示為 3 月 15 日起）；半日票可從開放到 13:00，或從 12:00 到結束營運使用。纜車 IC 卡可線上儲值，用於之後的日期與白馬山谷的其他雪場。{" "}
+              春季票價線上自 2027 年 3 月 10 日以後適用（日文版現場票價公告則標示售票櫃檯價格為 3 月 15 日起）；雪季初期票價與線上早鳥票都已於 2026 年 12 月 15 日結束。半日票可從開放到 13:00，或從 12:00 到結束營運使用。纜車 IC 卡可線上儲值，用於之後的日期與白馬山谷的其他雪場。{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>官方行事曆</a>。
             </p>
           ),
@@ -143,11 +148,11 @@ export default function ZhTwHakubaGoryu47LiftTicketPage({ updated }: { updated: 
       faq={[
         {
           q: "白馬五龍或白馬47纜車票多少錢？",
-          a: `白馬47與五龍共通一日票，成人在售票櫃檯為 ¥10,000、線上 ¥9,500；2026 年 12 月 15 日前與 2027 年 3 月 10 日以後，售票櫃檯為 ¥9,000。確認日：${CHECKED}。`,
+          a: `白馬47與五龍共通一日票，成人在售票櫃檯為 ¥10,000、線上 ¥9,500；線上三日票 ¥25,000，春季（2027 年 3 月 10 日以後）一日票線上 ¥8,500、售票櫃檯 ¥9,000。確認日：${CHECKED}。`,
         },
         {
-          q: "五龍有早鳥纜車票嗎？",
-          a: `有，2026 年 12 月 15 日前於白馬47官方網路商店販售：早鳥一日票成人 ¥7,500、兒童 ¥3,800。確認日：${CHECKED}。`,
+          q: "現在還有五龍的早鳥纜車票嗎？",
+          a: `沒有，線上早鳥一日票（成人 ¥7,500、兒童 ¥3,800）已於 2026 年 12 月 15 日結束。現在最便宜的是線上購票：一日 ¥9,500，或三日 ¥25,000。確認日：${CHECKED}。`,
         },
         {
           q: "白馬五龍可以夜間滑雪嗎？",

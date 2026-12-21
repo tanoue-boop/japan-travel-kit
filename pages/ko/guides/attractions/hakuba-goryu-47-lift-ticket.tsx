@@ -1,21 +1,22 @@
 import Link from "next/link";
 import styles from "../../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../../components/ProductTicketGuide";
+import HakubaLiftNextSteps from "../../../../components/HakubaLiftNextSteps";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { dateLabel } from "../../../../lib/i18n";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { hakubaHapponeBusLiftRental, hakubaExpressBusTokyo } from "../../../../lib/klook-links";
 import { hakubaGoryu47LiftRental, tsugaikeLiftTicketRental } from "../../../../lib/klook-links-a35";
 
-// Mirrors the English page (/guides/attractions/hakuba-goryu-47-lift-ticket) as of 2026-12-13 (task
-// jtk-20261213-TR03): same answer, stats, verdict, three sections, one table, same-day cards, links, five FAQ,
-// related cards and banner, in the same order. Every figure is the English page's, read from
-// hakuba47.co.jp/en/lift-tickets/ and /ja/lift-tickets/ (checked 11 Dec 2026) and the 2025-26 night-skiing notice
-// hakubavalley.com/info_en/5844/; nothing is added. Title term: 하쿠바 고류 리프트권 (Naver / Google Korea),
-// Hakuba47 as 하쿠바 47, 하쿠바 as on the ko hakuba-happo-one and tsugaike-kogen editions.
+// Mirrors the English page (/guides/attractions/hakuba-goryu-47-lift-ticket) as of 2026-12-21 (task
+// jtk-20261221-F01): same answer, stats, verdict, three sections, one table, same-day cards, links, five FAQ,
+// related cards and banner, in the same order. Figures are the English page's: hakuba47.co.jp/en/ and
+// /ja/lift-tickets/ re-read 21 Dec 2026 (prices unchanged; online early bird and window early rate ended 15 Dec),
+// hakuba47.co.jp/ja/news/news-3493/ (Hakuba47 reopens almost fully on 22 Dec) and the 2025-26 night-skiing notice
+// hakubavalley.com/info_en/5844/. Title term: 하쿠바 고류 리프트권 (Naver / Google Korea), Hakuba47 as 하쿠바 47.
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/hakuba-goryu-47-lift-ticket";
-const CHECKED = dateLabel("2026-12-11", LOCALE);
+const CHECKED = dateLabel("2026-12-21", LOCALE);
 const NIGHT = "https://www.hakubavalley.com/info_en/5844/";
 const OFFICIAL = "https://hakuba47.co.jp/en/lift-tickets/";
 const HOURS = "https://hakuba47.co.jp/en/lift-tickets/";
@@ -33,18 +34,19 @@ export default function KoHakubaGoryu47LiftTicketPage({ updated }: { updated: Pa
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="하쿠바 고류·하쿠바 47 리프트권"
       title="하쿠바 고류 리프트권 가격 2026-27: 하쿠바 47 공통 1일 ¥10,000"
-      description="하쿠바 고류 리프트권 가격: 하쿠바 47과 공통인 1일권은 매표소 ¥10,000, 온라인 ¥9,500이고, 12월 15일까지 온라인 얼리버드는 ¥7,500입니다."
+      description="하쿠바 고류 리프트권 가격: 하쿠바 47 공통 1일권은 매표소 ¥10,000, 온라인 ¥9,500, 온라인 3일권 ¥25,000. 얼리버드는 종료."
       h1={<>하쿠바 고류 리프트권 가격 2026-27: <br />하쿠바 47 공통 1일 ¥10,000</>}
-      subtitle="2026-27 시즌 하쿠바 47·고류 공통 리프트권의 매표소와 온라인 가격을 나이별로 정리하고, 얼리버드·봄 시즌 요금과 야간 스키도 확인했습니다."
+      subtitle="지금 하쿠바 47·고류 공통 리프트권의 매표소와 온라인 가격을 나이별로 정리하고, 다일권·봄 시즌 요금과 야간 스키도 확인했습니다."
       badges={[`${CHECKED} 확인`, "온라인 ¥9,500", "13~22세 ¥6,500"]}
       updated={updated}
+      underMainCta={<HakubaLiftNextSteps place="goryu" locale={LOCALE} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>하쿠바 고류·하쿠바 47 공통 1일 리프트권은 성인(23~64세) 기준 매표소 구매 시 ¥10,000, 온라인 구매 시 ¥9,500</strong>이며, 리프트권 한 장으로 서로 연결된 두 구역을 모두 이용할 수 있습니다. <strong>2026년 12월 15일까지는 온라인 얼리버드 1일권이 ¥7,500</strong>(매표소 ¥9,000)이고, 2027년 3월 10일 이후 봄 시즌 1일권은 온라인 ¥8,500입니다. 13~22세 청소년은 ¥6,500(매표소에서만 판매, 신분증 필요), 6~12세 어린이는 ¥4,500, 65~79세는 ¥9,500입니다. 5세 이하 유아와 80세 이상은 무료입니다.
+            <strong>하쿠바 고류·하쿠바 47 공통 1일 리프트권은 성인(23~64세) 기준 매표소 ¥10,000, 온라인 ¥9,500</strong>이며, 리프트권 한 장으로 서로 연결된 두 구역을 모두 이용할 수 있습니다. 지금 가장 싸게 사는 방법은 온라인 구매입니다. 3일권은 ¥25,000(하루 약 ¥8,330, 연속되지 않은 날에도 사용 가능)이고, 2027년 3월 10일 이후 봄 시즌 1일권은 온라인 ¥8,500입니다. 13~22세 청소년은 ¥6,500(매표소에서만 판매, 신분증 필요), 6~12세 어린이는 ¥4,500, 65~79세는 ¥9,500입니다. ¥7,500 온라인 얼리버드 1일권은 2026년 12월 15일에 판매가 종료되었습니다.
           </p>
           <p className={styles.bodyText}>
-            모든 가격에는 리프트 카드 보증금 ¥500이 포함되어 있으며, 스키장에 있는 보증금 환급기에서 돌려받을 수 있습니다. 하쿠바에서 야간 스키를 운영하는 곳은 고류입니다(지난 시즌 18:00~21:30, 하쿠바 밸리 공통권으로는 이용 불가). 클룩에서는 공통 리프트권에 스키 또는 스노보드 장비 대여가 포함된 세트를 판매합니다. 하쿠바 47 공식 리프트권 페이지를 {CHECKED}에 확인했습니다.
+            모든 가격에는 리프트 카드 보증금 ¥500이 포함되어 있으며, 스키장에 있는 보증금 환급기에서 돌려받을 수 있습니다. 눈 부족으로 휴업했던 하쿠바 47은 2026년 12월 22일에 거의 전면 재개장합니다. 하쿠바에서 야간 스키를 운영하는 곳은 고류입니다(지난 시즌 18:00~21:30, 하쿠바 밸리 공통권으로는 이용 불가). 클룩에서는 공통 리프트권에 스키 또는 스노보드 장비 대여가 포함된 세트를 판매합니다. 최종 확인: {CHECKED}(하쿠바 47 공식 리프트권 페이지와 공지).
           </p>
         </>
       }
@@ -72,19 +74,21 @@ export default function KoHakubaGoryu47LiftTicketPage({ updated }: { updated: Pa
           table: {
             head: ["리프트권", "어린이(6~12세)", "청소년(13~22세)", "성인(23~64세)", "65~79세"],
             rows: [
-              ["1일권, 매표소", "¥4,500", "¥6,500", "¥10,000", "¥9,500"],
               ["1일권, 온라인(첫 구매)", "¥4,300", "매표소에서만 판매", "¥9,500", "¥9,000"],
-              ["1일권, 온라인 얼리버드(12월 15일까지)", "¥3,800", "매표소에서만 판매", "¥7,500", "—"],
-              ["1일권, 매표소, 시즌 초·봄 시즌", "¥4,000", "¥6,500", "¥9,000", "—"],
-              ["1일권, 온라인, 봄 시즌", "¥3,800", "매표소에서만 판매", "¥8,500", "—"],
+              ["1일권, 매표소", "¥4,500", "¥6,500", "¥10,000", "¥9,500"],
+              ["2일권, 온라인", "¥7,800", "매표소에서만 판매", "¥17,500", "¥17,000"],
+              ["3일권, 온라인", "¥11,300", "매표소에서만 판매", "¥25,000", "¥24,500"],
+              ["1일권, 온라인, 봄 시즌(3월 10일 이후)", "¥3,800", "매표소에서만 판매", "¥8,500", "—"],
+              ["1일권, 매표소, 봄 시즌", "¥4,000", "¥6,500", "¥9,000", "—"],
               ["2일권, 매표소", "¥8,000", "¥11,500", "¥18,500", "¥17,500"],
               ["3일권, 매표소", "¥11,500", "¥16,500", "¥26,000", "¥25,000"],
+              ["1일권, 온라인 얼리버드(2026년 12월 15일 종료)", "¥3,800", "—", "¥7,500", "—"],
             ],
             note: (
               <>
-                {CHECKED} 확인.{" "}
+                최종 확인: {CHECKED}.{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>hakuba47.co.jp/en/lift-tickets/</a>.{" "}
-                온라인 2일권과 3일권은 성인 각각 ¥17,500과 ¥25,000입니다. 가격에는 환급 가능한 리프트 카드 보증금 ¥500이 포함되어 있습니다. 클룩은 장비 대여가 포함된 리프트권을 자체 가격으로 판매합니다.
+                매표소 시즌 초 요금(¥9,000)도 12월 15일까지만 적용되었습니다. 가격에는 환급 가능한 리프트 카드 보증금 ¥500이 포함되어 있습니다. 클룩은 장비 대여가 포함된 리프트권을 자체 가격으로 판매합니다.
               </>
             ),
           },
@@ -102,11 +106,11 @@ export default function KoHakubaGoryu47LiftTicketPage({ updated }: { updated: Pa
         },
         {
           label: "운영 기간과 가는 방법",
-          title: "시즌 초·봄 시즌 요금은 언제 적용되나요?",
+          title: "더 싼 봄 시즌 요금은 언제부터인가요?",
           stay22: "goryu",
           body: (
             <p className={styles.bodyText}>
-              시즌 초 요금은 2026년 12월 15일까지, 봄 시즌 요금은 2027년 3월 10일 이후에 적용됩니다(일본어 매표소 공지에는 봄 시즌 요금이 3월 15일부터 적용된다고 나와 있습니다). 반일권은 리프트 운행 시작부터 13:00까지, 또는 12:00부터 운행 종료까지 사용할 수 있습니다. 리프트 카드에 온라인으로 리프트권을 충전해 다른 날이나 하쿠바 밸리의 다른 스키장에서도 사용할 수 있습니다.{" "}
+              봄 시즌 요금은 온라인 기준 2027년 3월 10일 이후에 적용됩니다(일본어 매표소 공지에는 매표소 요금이 3월 15일부터라고 나와 있습니다). 시즌 초 요금과 온라인 얼리버드는 모두 2026년 12월 15일에 종료되었습니다. 반일권은 리프트 운행 시작부터 13:00까지, 또는 12:00부터 운행 종료까지 사용할 수 있습니다. 리프트 카드에 온라인으로 리프트권을 충전해 다른 날이나 하쿠바 밸리의 다른 스키장에서도 사용할 수 있습니다.{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>공식 운영 일정</a>.
             </p>
           ),
@@ -143,11 +147,11 @@ export default function KoHakubaGoryu47LiftTicketPage({ updated }: { updated: Pa
       faq={[
         {
           q: "하쿠바 고류나 하쿠바 47 리프트권은 얼마인가요?",
-          a: `하쿠바 47·고류 공통 1일권은 성인 기준 매표소 구매 시 ¥10,000, 온라인 구매 시 ¥9,500이며, 2026년 12월 15일까지, 그리고 2027년 3월 10일 이후에는 매표소에서 ¥9,000입니다. ${CHECKED} 확인.`,
+          a: `하쿠바 47·고류 공통 1일권은 성인 기준 매표소 ¥10,000, 온라인 ¥9,500입니다. 온라인 3일권은 ¥25,000이고, 봄 시즌(2027년 3월 10일 이후)에는 1일 온라인 ¥8,500, 매표소 ¥9,000입니다. ${CHECKED} 확인.`,
         },
         {
-          q: "고류 얼리버드 리프트권이 있나요?",
-          a: `네. 2026년 12월 15일까지 하쿠바 47 온라인 숍에서 판매하며, 1일 얼리버드 리프트권은 성인 ¥7,500, 어린이 ¥3,800입니다. ${CHECKED} 확인.`,
+          q: "아직 고류 얼리버드 리프트권이 있나요?",
+          a: `아니요. 온라인 얼리버드 1일권(성인 ¥7,500, 어린이 ¥3,800)은 2026년 12월 15일에 판매가 종료되었습니다. 지금 가장 싼 것은 온라인 구매로, 1일 ¥9,500 또는 3일 ¥25,000입니다. ${CHECKED} 확인.`,
         },
         {
           q: "하쿠바 고류에서 야간 스키를 탈 수 있나요?",

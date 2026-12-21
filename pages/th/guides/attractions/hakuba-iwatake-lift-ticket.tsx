@@ -2,6 +2,7 @@ import Link from "next/link";
 import styles from "../../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../../components/ProductTicketGuide";
 import KlookLink from "../../../../components/KlookLink";
+import HakubaLiftNextSteps from "../../../../components/HakubaLiftNextSteps";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { dateLabel } from "../../../../lib/i18n";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
@@ -10,15 +11,16 @@ import { tsugaikeLiftTicketRental } from "../../../../lib/klook-links-a35";
 import { iwatakeLiftTicketRental, hakubaHotelsUrl } from "../../../../lib/klook-links-a43";
 import { tripcomHotelListUrl } from "../../../../lib/tripcom-links";
 
-// Mirrors the English page (/guides/attractions/hakuba-iwatake-lift-ticket) as of 2026-12-19 (task
-// jtk-20261219-TR02): same answer, stats, verdict, four sections, two tables, same-day cards, links, five FAQ,
-// related cards and banner, in the same order. Every figure is the English page's, read on 8 Dec 2026 from
-// iwatake-mountain-resort.com/winter/rates and /access and the Alpico Nagano-Hakuba timetable and fare PDFs;
-// nothing is added. Title term: บัตรลิฟต์สกี Hakuba Iwatake (Thailand), in the same form as the th
-// hakuba-happo-one-lift-ticket edition; ฮาคุบะ อิวาทาเกะ and สกีรีสอร์ตฮาคุบะ appear in the body.
+// Mirrors the English page (/guides/attractions/hakuba-iwatake-lift-ticket) as of 2026-12-21 (task
+// jtk-20261221-F01): same answer, stats, verdict, five sections (new "cheapest by date" table first), three
+// tables, same-day cards, links, five FAQ, related cards and banner, in the same order. Figures are the English
+// page's: iwatake-mountain-resort.com/winter/rates re-read 21 Dec 2026 (early bird ended 13 Dec), the news
+// page (opened 18 Dec for sightseeing only, slopes open in stages), /access and the Alpico timetable and fare
+// PDFs; nothing is added. Title term: บัตรลิฟต์สกี Hakuba Iwatake (Thailand), title and H1 unchanged.
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/attractions/hakuba-iwatake-lift-ticket";
-const CHECKED = dateLabel("2026-12-08", LOCALE);
+const CHECKED = dateLabel("2026-12-21", LOCALE);
+const NEWS = "https://iwatake-mountain-resort.com/news";
 const OFFICIAL = "https://iwatake-mountain-resort.com/winter/rates";
 const ACCESS = "https://iwatake-mountain-resort.com/access";
 const BUS = "https://www.alpico.co.jp/traffic/express/nagano_hakuba/";
@@ -38,69 +40,94 @@ export default function ThHakubaIwatakeLiftTicketPage({ updated }: { updated: Pa
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="บัตรลิฟต์สกี Hakuba Iwatake"
       title="บัตรลิฟต์สกี Hakuba Iwatake 2026-27 วันละ ¥7,500"
-      description="บัตรลิฟต์สกี Hakuba Iwatake 2026-27 ผู้ใหญ่วันละ ¥7,500 ซื้อออนไลน์ล่วงหน้า ¥6,800 Early Bird ¥5,700 ขายถึง 13 ธ.ค. เด็ก ¥4,300 เปิด 18 ธ.ค."
+      description="บัตรลิฟต์สกี Hakuba Iwatake ¥5,500 ถึง 25 ธ.ค. จากนั้นออนไลน์ ¥6,800 / เคาน์เตอร์ ¥7,500"
       h1={<>บัตรลิฟต์สกี Hakuba Iwatake 2026-27 วันละ ¥7,500: <br />ราคา 1 วัน และราคาออนไลน์</>}
-      subtitle="ค่าเล่นสกี 1 วันที่ฮาคุบะ อิวาทาเกะ ในฤดูกาล 2026-27 ราคาออนไลน์และ Early Bird ช่วงเปิดฤดูกาล และรถบัสจากนากาโนะ"
-      badges={[`ตรวจสอบเมื่อวันที่ ${CHECKED}`, "วันละ ¥7,500", "เปิด 18 ธ.ค."]}
+      subtitle="ค่าเล่นสกี 1 วันที่ฮาคุบะ อิวาทาเกะ ตอนนี้ บัตรไหนถูกที่สุดในวันที่คุณไป เล่นสกีได้แล้วหรือยัง และรถบัสจากนากาโนะ"
+      badges={[`ตรวจสอบเมื่อวันที่ ${CHECKED}`, "¥5,500 ถึง 25 ธ.ค.", "เปิดถึง 28 มี.ค."]}
       updated={updated}
+      underMainCta={<HakubaLiftNextSteps place="iwatake" locale={LOCALE} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>บัตร 1 วันของฮาคุบะ อิวาทาเกะ ราคา ¥7,500 สำหรับผู้ใหญ่</strong> ที่เคาน์เตอร์ขายบัตร ¥4,300 สำหรับเด็กชั้นประถม และ ¥7,100 สำหรับผู้มีอายุ 60 ปีขึ้นไป ถ้าซื้อออนไลน์ล่วงหน้าราคา ¥6,800 (เด็ก ¥3,900) บัตร 1 วันแบบ Early Bird (¥5,700) ขายถึงวันที่ 13 ธันวาคม 2026 เท่านั้น
+            <strong>บัตร 1 วันของฮาคุบะ อิวาทาเกะ ที่ถูกที่สุดซึ่งซื้อได้ตอนนี้คือ ¥5,500 สำหรับผู้ใหญ่</strong> เป็นราคาต้นฤดูกาลสำหรับวันที่ 18–25 ธันวาคม 2026 (เด็ก ¥2,800) ตั้งแต่ 26 ธันวาคม <strong>ซื้อออนไลน์ล่วงหน้าราคา ¥6,800</strong> หรือ ¥7,500 ที่เคาน์เตอร์ขายบัตร (เด็ก ¥3,900 / ¥4,300) และตั้งแต่ 15–28 มีนาคม 2027 ราคากลับมาเป็น ¥5,500 บัตร Early Bird ราคา ¥5,700 สิ้นสุดไปแล้วเมื่อวันที่ 13 ธันวาคม 2026
           </p>
           <p className={styles.bodyText}>
-            ฤดูกาล 2026-27 เปิดตั้งแต่ 18 ธันวาคม 2026 ถึง 28 มีนาคม 2027 ระหว่าง 18–25 ธันวาคม และ 15–28 มีนาคม บัตร 1 วันราคา ¥5,500 บัตรลิฟต์ทุกใบมีค่ามัดจำ ¥1,000 ซึ่งจะได้คืนเมื่อคืนบัตร Klook มีบัตร 1 วันที่เลือกเช่าอุปกรณ์เพิ่มได้ ตรวจสอบข้อมูลจากเว็บไซต์ทางการของฮาคุบะ อิวาทาเกะ เมาน์เทน รีสอร์ต เมื่อ {CHECKED}
+            ฤดูกาล 2026-27 กำหนดเปิดตั้งแต่ 18 ธันวาคม 2026 ถึง 28 มีนาคม 2027 แต่ ณ วันที่ 21 ธันวาคม รีสอร์ตเปิดเฉพาะการท่องเที่ยวชมวิว หิมะยังไม่พอสำหรับเล่นสกี และจะทยอยเปิดลานสกีตามที่ประกาศบนเว็บไซต์ บัตรลิฟต์ทุกใบมีค่ามัดจำ ¥1,000 ซึ่งจะได้คืนเมื่อคืนบัตร Klook มีบัตร 1 วันที่เลือกเช่าอุปกรณ์เพิ่มได้ ตรวจสอบข้อมูลจากหน้าราคาอย่างเป็นทางการของฮาคุบะ อิวาทาเกะ เมื่อ {CHECKED}
           </p>
         </>
       }
       main={{ href: TICKET_URL, label: "ดูบัตรลิฟต์สกี Iwatake ใน Klook →" }}
       stats={[
-        { label: "1 วัน ผู้ใหญ่", value: "¥7,500" },
-        { label: "ซื้อออนไลน์ล่วงหน้า", value: "¥6,800" },
-        { label: "Early Bird (ถึง 13 ธ.ค.)", value: "¥5,700" },
-        { label: "ต้นฤดูกาล / ฤดูใบไม้ผลิ", value: "¥5,500" },
+        { label: "1 วัน 18–25 ธ.ค.", value: "¥5,500" },
+        { label: "ออนไลน์ล่วงหน้า (ตั้งแต่ 26 ธ.ค.)", value: "¥6,800" },
+        { label: "เคาน์เตอร์ขายบัตร", value: "¥7,500" },
+        { label: "ฤดูใบไม้ผลิ (15–28 มี.ค.)", value: "¥5,500" },
       ]}
       verdict={
         <>
-          <strong>สรุป:</strong> ซื้อก่อนวันที่ 13 ธันวาคม ได้ราคา ¥5,700 หลังจากนั้น การซื้อออนไลน์ล่วงหน้าถูกกว่าราคาที่เคาน์เตอร์ ¥7,500 อยู่ ¥700
+          <strong>สรุป:</strong> จนถึง 25 ธันวาคม บัตรต้นฤดูกาล ¥5,500 ถูกที่สุด ตั้งแต่ 26 ธันวาคม ควรซื้อออนไลน์ล่วงหน้า (¥6,800 หรือเฉลี่ยวันละ ¥6,150 ถ้าซื้อบัตร 2 วัน) แทนการจ่าย ¥7,500 ที่เคาน์เตอร์
         </>
       }
       sections={[
+        {
+          label: "ราคาถูกสุดตามวันที่",
+          title: "บัตร Iwatake แบบไหนถูกที่สุดในวันที่ฉันไป?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              ขึ้นอยู่กับวันที่เล่นสกี ราคาต้นฤดูกาลและราคาฤดูใบไม้ผลิถูกกว่าราคาออนไลน์ ส่วนช่วงอื่นของฤดูกาล ราคาออนไลน์ถูกกว่าราคาที่เคาน์เตอร์ขายบัตร
+            </p>
+          ),
+          table: {
+            head: ["วันที่เล่นสกี", "บัตร 1 วันผู้ใหญ่ที่ถูกที่สุด", "เด็ก", "แทนที่จะจ่าย"],
+            rows: [
+              ["18–25 ธ.ค. 2026", "1 วัน ต้นฤดูกาล ¥5,500", "¥2,800", "เคาน์เตอร์ ¥7,500"],
+              ["26 ธ.ค. 2026 – 14 มี.ค. 2027", "ออนไลน์ล่วงหน้า ¥6,800 (2 วัน ¥12,300)", "¥3,900", "เคาน์เตอร์ ¥7,500"],
+              ["15–28 มี.ค. 2027", "1 วัน ฤดูใบไม้ผลิ ¥5,500", "¥2,800", "เคาน์เตอร์ ¥7,500"],
+              ["Early Bird (สิ้นสุดแล้ว 13 ธ.ค. 2026)", "¥5,700 — ปิดขายแล้ว", "¥3,600", "—"],
+            ],
+            note: (
+              <>
+                ตรวจสอบล่าสุดเมื่อวันที่ {CHECKED}{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>iwatake-mountain-resort.com/winter/rates</a>
+              </>
+            ),
+          },
+        },
         {
           label: "ราคา",
           title: "บัตรลิฟต์สกี Hakuba Iwatake ราคาเท่าไร?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              ราคาที่เคาน์เตอร์ขายบัตรและราคาออนไลน์ของฤดูกาล 2026-27 เด็กคือนักเรียนชั้นประถม ผู้สูงอายุคือผู้มีอายุ 60 ปีขึ้นไปและต้องแสดงบัตรประจำตัว ผู้ใหญ่ 1 คนพาเด็กก่อนวัยเรียนขึ้นลิฟต์ได้ฟรี 1 คน บัตร 2 วันใช้ในวันที่ติดต่อกัน ในฤดูหนาวต้องจ่ายค่ามัดจำบัตร ¥1,000 เพิ่ม และจะได้คืนเมื่อคืนบัตร
+              ผู้ใหญ่ 1 วัน ¥7,500 ที่เคาน์เตอร์ขายบัตร และ ¥6,800 เมื่อซื้อออนไลน์ล่วงหน้า เด็กคือนักเรียนชั้นประถม ผู้สูงอายุคือผู้มีอายุ 60 ปีขึ้นไปและต้องแสดงบัตรประจำตัว ผู้ใหญ่ 1 คนพาเด็กก่อนวัยเรียนขึ้นลิฟต์ได้ฟรี 1 คน บัตร 2 วันใช้ในวันที่ติดต่อกัน ในฤดูหนาวต้องจ่ายค่ามัดจำบัตร ¥1,000 เพิ่ม และจะได้คืนเมื่อคืนบัตร
             </p>
           ),
           table: {
             head: ["ประเภทบัตรลิฟต์", "ผู้ใหญ่", "เด็ก (ชั้นประถม)", "ผู้สูงอายุ 60 ปีขึ้นไป"],
             rows: [
-              ["1 วัน", "¥7,500", "¥4,300", "¥7,100"],
+              ["1 วัน ต้นฤดูกาล (18–25 ธ.ค.) / ฤดูใบไม้ผลิ (15–28 มี.ค.)", "¥5,500", "¥2,800", "¥5,500"],
               ["1 วัน ซื้อออนไลน์ล่วงหน้า", "¥6,800", "¥3,900", "—"],
+              ["1 วัน เคาน์เตอร์ขายบัตร", "¥7,500", "¥4,300", "¥7,100"],
               ["ครึ่งวัน (ช่วงเช้าหรือช่วงบ่าย)", "¥7,000", "¥3,700", "¥6,500"],
               ["2 วัน (วันติดต่อกัน)", "¥13,200", "¥7,300", "¥12,100"],
               ["2 วัน ซื้อออนไลน์ล่วงหน้า", "¥12,300", "¥6,800", "—"],
-              ["Early Bird 1 วัน (ขายถึง 13 ธ.ค.)", "¥5,700", "¥3,600", "—"],
-              ["1 วัน ต้นฤดูกาล / ฤดูใบไม้ผลิ", "¥5,500", "¥2,800", "¥5,500"],
+              ["Early Bird 1 วัน (สิ้นสุดแล้ว 13 ธ.ค. 2026)", "¥5,700", "¥3,600", "—"],
             ],
             note: (
               <>
-                ราคาทางการ ตรวจสอบเมื่อวันที่ {CHECKED}{" "}
+                ตรวจสอบล่าสุดเมื่อวันที่ {CHECKED}{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>แหล่งข้อมูลทางการ</a>{" "}
-                Klook ขายบัตร 1 วันที่เลือกเช่าอุปกรณ์เพิ่มได้ ในราคาที่ Klook กำหนดเอง
+                บัตร Hakuba Valley (วันละ ¥11,100 สำหรับอายุ 13 ปีขึ้นไป) ใช้ที่ Iwatake ได้ด้วย Klook ขายบัตร 1 วันที่เลือกเช่าอุปกรณ์เพิ่มได้ ในราคาที่ Klook กำหนดเอง
               </>
             ),
           },
         },
         {
           label: "ช่วงเปิดฤดูกาล",
-          title: "Hakuba Iwatake เปิดเมื่อไร?",
+          title: "ตอนนี้ Hakuba Iwatake เล่นสกีได้หรือยัง?",
           body: (
             <p className={styles.bodyText}>
-              ฤดูหนาว 2026-27 เปิดตั้งแต่ 18 ธันวาคม 2026 ถึง 28 มีนาคม 2027 ราคาต้นฤดูกาลใช้กับวันที่ 18–25 ธันวาคม และราคาฤดูใบไม้ผลิใช้กับวันที่ 15–28 มีนาคม บัตรช่วงเช้าใช้ได้ตั้งแต่เปิดจนถึง 13:00 น. และบัตรช่วงบ่ายใช้ได้ตั้งแต่ 12:00 น. ในวัน Kids&apos; Ski Day (20 ธ.ค., 17 ม.ค., 21 ก.พ. และ 21 มี.ค.) บัตร 1 วันสำหรับเด็กฟรี{" "}
-              <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>หน้าราคาอย่างเป็นทางการ</a>
+              ณ วันที่ 21 ธันวาคม 2026 ยังเล่นไม่ได้ ฤดูหนาวเริ่มวันที่ 18 ธันวาคม โดยเปิดเฉพาะการท่องเที่ยวชมวิว ได้แก่ กระเช้า วิวทิวทัศน์ และกิจกรรมต่าง ๆ เพราะลานสกียังมีหิมะไม่พอ รีสอร์ตจะทยอยเปิดลานสกีเมื่อหิมะตก และประกาศทุกการเปลี่ยนแปลงในหน้าข่าว ฤดูกาลกำหนดเปิดถึง 28 มีนาคม 2027 บัตรช่วงเช้าใช้ได้ตั้งแต่เปิดจนถึง 13:00 น. และบัตรช่วงบ่ายใช้ได้ตั้งแต่ 12:00 น. ในวัน Kids&apos; Ski Day (17 ม.ค., 21 ก.พ. และ 21 มี.ค.) บัตร 1 วันสำหรับเด็กฟรี{" "}
+              <a href={NEWS} target="_blank" rel="noopener" style={linkStyle}>ประกาศการเปิดอย่างเป็นทางการ</a>
             </p>
           ),
           ctas: [{ href: TICKET_URL, label: "จองบัตรลิฟต์สกี Iwatake ใน Klook →" }],
@@ -183,15 +210,15 @@ export default function ThHakubaIwatakeLiftTicketPage({ updated }: { updated: Pa
       faq={[
         {
           q: "บัตรลิฟต์สกี Hakuba Iwatake ราคาเท่าไร?",
-          a: `ฤดูกาล 2026-27 บัตร 1 วันสำหรับผู้ใหญ่ราคา ¥7,500 ที่เคาน์เตอร์ขายบัตร และ ¥6,800 เมื่อซื้อออนไลน์ล่วงหน้า เด็กราคา ¥4,300 ตรวจสอบเมื่อวันที่ ${CHECKED}`,
+          a: `บัตร 1 วันสำหรับผู้ใหญ่ราคา ¥5,500 ระหว่าง 18–25 ธันวาคม 2026 จากนั้น ¥6,800 เมื่อซื้อออนไลน์ล่วงหน้า หรือ ¥7,500 ที่เคาน์เตอร์ขายบัตร และกลับเป็น ¥5,500 ระหว่าง 15–28 มีนาคม 2027 เด็กราคา ¥2,800, ¥3,900 หรือ ¥4,300 ตรวจสอบเมื่อวันที่ ${CHECKED}`,
         },
         {
-          q: "มีบัตร Early Bird ไหม?",
-          a: "มี บัตร 1 วันแบบ Early Bird ราคา ¥5,700 สำหรับผู้ใหญ่ และ ¥3,600 สำหรับเด็ก ขายถึงวันที่ 13 ธันวาคม 2026",
+          q: "ยังมีบัตร Early Bird ของ Iwatake อยู่ไหม?",
+          a: "ไม่มีแล้ว บัตร 1 วันแบบ Early Bird (ผู้ใหญ่ ¥5,700 เด็ก ¥3,600) สิ้นสุดเมื่อวันที่ 13 ธันวาคม 2026 ตอนนี้ถูกที่สุดคือบัตรต้นฤดูกาล ¥5,500 ถึง 25 ธันวาคม จากนั้นคือราคาออนไลน์ล่วงหน้า ¥6,800",
         },
         {
-          q: "สกีรีสอร์ตฮาคุบะ อิวาทาเกะ เปิดเมื่อไรในฤดูกาล 2026-27?",
-          a: "เปิดวันที่ 18 ธันวาคม 2026 และเปิดถึง 28 มีนาคม 2027 จนถึง 25 ธันวาคม บัตร 1 วันราคา ¥5,500",
+          q: "ตอนนี้ Hakuba Iwatake เล่นสกีได้หรือยัง?",
+          a: "ณ วันที่ 21 ธันวาคม 2026 ยังเล่นไม่ได้ ฤดูกาลเริ่มวันที่ 18 ธันวาคม โดยเปิดเฉพาะการท่องเที่ยวชมวิว เพราะลานสกียังมีหิมะไม่พอ และจะทยอยเปิดลานสกีเมื่อหิมะตก ฤดูกาลกำหนดเปิดถึง 28 มีนาคม 2027",
         },
         {
           q: "บัตรลิฟต์มีค่ามัดจำไหม?",

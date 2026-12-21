@@ -2,6 +2,7 @@ import Link from "next/link";
 import styles from "../../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../../components/ProductTicketGuide";
 import KlookLink from "../../../../components/KlookLink";
+import HakubaLiftNextSteps from "../../../../components/HakubaLiftNextSteps";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { dateLabel } from "../../../../lib/i18n";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
@@ -10,15 +11,16 @@ import { tsugaikeLiftTicketRental } from "../../../../lib/klook-links-a35";
 import { iwatakeLiftTicketRental, hakubaHotelsUrl } from "../../../../lib/klook-links-a43";
 import { tripcomHotelListUrl } from "../../../../lib/tripcom-links";
 
-// Mirrors the English page (/guides/attractions/hakuba-iwatake-lift-ticket) as of 2026-12-19 (task
-// jtk-20261219-TR02): same answer, stats, verdict, four sections, two tables, same-day cards, links, five FAQ,
-// related cards and banner, in the same order. Every figure is the English page's, read on 8 Dec 2026 from
-// iwatake-mountain-resort.com/winter/rates and /access and the Alpico Nagano-Hakuba timetable and fare PDFs;
-// nothing is added. Title term: 하쿠바 이와타케 리프트권 (Naver / Google Korea), in the same form as the ko
-// hakuba-happo-one-lift-ticket edition; 하쿠바 이와타케 스키장 / 마운틴 리조트 appear in the body and FAQ.
+// Mirrors the English page (/guides/attractions/hakuba-iwatake-lift-ticket) as of 2026-12-21 (task
+// jtk-20261221-F01): same answer, stats, verdict, five sections (new "cheapest by date" table first), three
+// tables, same-day cards, links, five FAQ, related cards and banner, in the same order. Figures are the English
+// page's: iwatake-mountain-resort.com/winter/rates re-read 21 Dec 2026 (prices unchanged; early bird ended
+// 13 Dec), /news (opened 18 Dec for sightseeing only; slopes open in stages), /access and the Alpico
+// Nagano-Hakuba timetable and fare PDFs. Title term: 하쿠바 이와타케 리프트권 (Naver / Google Korea).
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/hakuba-iwatake-lift-ticket";
-const CHECKED = dateLabel("2026-12-08", LOCALE);
+const CHECKED = dateLabel("2026-12-21", LOCALE);
+const NEWS = "https://iwatake-mountain-resort.com/news";
 const OFFICIAL = "https://iwatake-mountain-resort.com/winter/rates";
 const ACCESS = "https://iwatake-mountain-resort.com/access";
 const BUS = "https://www.alpico.co.jp/traffic/express/nagano_hakuba/";
@@ -38,69 +40,94 @@ export default function KoHakubaIwatakeLiftTicketPage({ updated }: { updated: Pa
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="하쿠바 이와타케 리프트권"
       title="하쿠바 이와타케 리프트권 2026-27: 1일 ¥7,500·온라인 예매"
-      description="하쿠바 이와타케 리프트권 2026-27: 성인 1일 ¥7,500, 온라인 사전 예매 ¥6,800, 12월 13일까지 얼리버드 ¥5,700, 어린이 ¥4,300. 12월 18일 개장."
+      description="하쿠바 이와타케 리프트권 2026-27: 12월 25일까지 1일 ¥5,500, 이후 온라인 ¥6,800·현장 ¥7,500. 3월 28일까지 영업, 얼리버드는 종료."
       h1={<>하쿠바 이와타케 리프트권 2026-27: <br />1일권과 온라인 예매 요금</>}
-      subtitle="2026-27 시즌 하쿠바 이와타케 스키장에서 하루 스키를 타는 데 드는 요금, 온라인·얼리버드 요금, 운영 기간, 나가노에서 가는 버스를 정리했습니다."
-      badges={[`${CHECKED} 확인`, "1일 ¥7,500", "12월 18일 개장"]}
+      subtitle="지금 하쿠바 이와타케에서 하루 스키를 타는 데 드는 요금, 날짜별로 가장 싼 리프트권, 지금 스키를 탈 수 있는지, 나가노에서 가는 버스를 정리했습니다."
+      badges={[`${CHECKED} 확인`, "12월 25일까지 ¥5,500", "3월 28일까지 영업"]}
       updated={updated}
+      underMainCta={<HakubaLiftNextSteps place="iwatake" locale={LOCALE} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>하쿠바 이와타케 1일권은 현장 매표소에서 성인 ¥7,500</strong>이고, 초등학생(어린이)은 ¥4,300, 60세 이상은 ¥7,100입니다. 온라인으로 미리 예매하면 ¥6,800(어린이 ¥3,900)입니다. 얼리버드 1일권(¥5,700)은 2026년 12월 13일까지만 판매합니다.
+            <strong>지금 살 수 있는 가장 싼 하쿠바 이와타케 1일권은 성인 ¥5,500</strong>으로, 2026년 12월 18~25일에 적용되는 시즌 초 요금입니다(어린이 ¥2,800). 12월 26일부터는 <strong>온라인 사전 예매 ¥6,800</strong> 또는 현장 매표소 ¥7,500(어린이 ¥3,900 / ¥4,300)이며, 2027년 3월 15~28일에는 다시 ¥5,500으로 내려갑니다. ¥5,700 얼리버드 1일권은 2026년 12월 13일에 판매가 종료되었습니다.
           </p>
           <p className={styles.bodyText}>
-            2026-27 시즌은 2026년 12월 18일부터 2027년 3월 28일까지입니다. 12월 18~25일과 3월 15~28일에는 1일권이 ¥5,500입니다. 모든 리프트권에는 ¥1,000의 보증금이 붙으며, 리프트권을 반납하면 돌려받습니다. 클룩에서는 장비 대여를 선택할 수 있는 1일권을 제공합니다. 하쿠바 이와타케 마운틴 리조트 공식 요금을 {CHECKED}에 확인했습니다.
+            2026-27 시즌은 2026년 12월 18일부터 2027년 3월 28일까지이지만, 12월 21일 현재는 관광 영업만 하고 있습니다. 슬로프는 눈이 더 쌓이면 순차적으로 열며, 공식 사이트에서 공지합니다. 모든 리프트권에는 ¥1,000의 보증금이 붙으며, 리프트권을 반납하면 돌려받습니다. 클룩에서는 장비 대여를 선택할 수 있는 1일권을 제공합니다. 최종 확인: {CHECKED}(하쿠바 이와타케 공식 요금 페이지).
           </p>
         </>
       }
       main={{ href: TICKET_URL, label: "클룩에서 이와타케 리프트권 보기 →" }}
       stats={[
-        { label: "1일권, 성인", value: "¥7,500" },
-        { label: "온라인 사전 예매", value: "¥6,800" },
-        { label: "얼리버드(12월 13일까지)", value: "¥5,700" },
-        { label: "시즌 초·봄 시즌", value: "¥5,500" },
+        { label: "1일권, 12월 18~25일", value: "¥5,500" },
+        { label: "온라인 사전 예매(12월 26일부터)", value: "¥6,800" },
+        { label: "현장 매표소", value: "¥7,500" },
+        { label: "봄 시즌(3월 15~28일)", value: "¥5,500" },
       ]}
       verdict={
         <>
-          <strong>요약:</strong> 12월 13일 전에 사면 ¥5,700입니다. 그 이후에는 온라인으로 미리 예매하면 현장 매표소 요금 ¥7,500보다 ¥700 저렴합니다.
+          <strong>요약:</strong> 12월 25일까지는 ¥5,500 시즌 초 1일권이 가장 쌉니다. 12월 26일부터는 현장에서 ¥7,500을 내기보다 온라인으로 미리 예매하세요(¥6,800, 2일권이면 하루 ¥6,150).
         </>
       }
       sections={[
         {
-          label: "요금",
-          title: "하쿠바 이와타케 리프트권은 얼마인가요?",
+          label: "날짜별 최저가",
+          title: "내 일정에는 어떤 이와타케 리프트권이 가장 싼가요?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              2026-27 시즌 현장 매표소 요금과 온라인 요금입니다. 어린이는 초등학생이며, 60세 이상은 신분증을 제시합니다. 성인 1명당 미취학 유아 1명은 무료로 리프트를 탈 수 있습니다. 2일권은 연속된 이틀에 사용합니다. 겨울 시즌에는 리프트권 보증금 ¥1,000이 추가되며, 반납하면 돌려받습니다.
+              스키를 타는 날짜에 따라 다릅니다. 시즌 초와 봄 시즌 요금은 온라인 요금보다 싸고, 그 밖의 기간에는 온라인 요금이 현장 매표소보다 쌉니다.
             </p>
           ),
           table: {
-            head: ["리프트권", "성인", "초등학생(어린이)", "60세 이상"],
+            head: ["스키 날짜", "가장 싼 성인 1일권", "어린이", "현장 요금"],
             rows: [
-              ["1일권", "¥7,500", "¥4,300", "¥7,100"],
-              ["1일권, 온라인 사전 예매", "¥6,800", "¥3,900", "—"],
-              ["반일권(오전 또는 오후)", "¥7,000", "¥3,700", "¥6,500"],
-              ["2일권(연속 이틀)", "¥13,200", "¥7,300", "¥12,100"],
-              ["2일권, 온라인 사전 예매", "¥12,300", "¥6,800", "—"],
-              ["얼리버드 1일권(12월 13일까지 판매)", "¥5,700", "¥3,600", "—"],
-              ["시즌 초·봄 시즌 1일권", "¥5,500", "¥2,800", "¥5,500"],
+              ["2026년 12월 18~25일", "시즌 초 1일권 ¥5,500", "¥2,800", "현장 ¥7,500"],
+              ["2026년 12월 26일~2027년 3월 14일", "온라인 사전 예매 ¥6,800(2일권 ¥12,300)", "¥3,900", "현장 ¥7,500"],
+              ["2027년 3월 15~28일", "봄 시즌 1일권 ¥5,500", "¥2,800", "현장 ¥7,500"],
+              ["얼리버드(2026년 12월 13일 종료)", "¥5,700 — 판매 종료", "¥3,600", "—"],
             ],
             note: (
               <>
-                공식 요금, {CHECKED} 확인.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>공식 출처</a>.{" "}
-                클룩은 장비 대여를 선택할 수 있는 1일권을 자체 판매가로 제공합니다.
+                최종 확인: {CHECKED}.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>iwatake-mountain-resort.com/winter/rates</a>.
               </>
             ),
           },
         },
         {
-          label: "운영 기간",
-          title: "하쿠바 이와타케는 언제 개장하나요?",
+          label: "요금",
+          title: "하쿠바 이와타케 리프트권은 얼마인가요?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              성인 1일권은 현장 매표소에서 ¥7,500, 온라인 사전 예매로 ¥6,800입니다. 어린이는 초등학생이며, 60세 이상은 신분증을 제시합니다. 성인 1명당 미취학 유아 1명은 무료로 리프트를 탈 수 있습니다. 2일권은 연속된 이틀에 사용합니다. 겨울 시즌에는 리프트권 보증금 ¥1,000이 추가되며, 반납하면 돌려받습니다.
+            </p>
+          ),
+          table: {
+            head: ["리프트권", "성인", "초등학생(어린이)", "60세 이상"],
+            rows: [
+              ["1일권, 시즌 초(12월 18~25일)·봄 시즌(3월 15~28일)", "¥5,500", "¥2,800", "¥5,500"],
+              ["1일권, 온라인 사전 예매", "¥6,800", "¥3,900", "—"],
+              ["1일권, 현장 매표소", "¥7,500", "¥4,300", "¥7,100"],
+              ["반일권(오전 또는 오후)", "¥7,000", "¥3,700", "¥6,500"],
+              ["2일권(연속 이틀)", "¥13,200", "¥7,300", "¥12,100"],
+              ["2일권, 온라인 사전 예매", "¥12,300", "¥6,800", "—"],
+              ["얼리버드 1일권(2026년 12월 13일 종료)", "¥5,700", "¥3,600", "—"],
+            ],
+            note: (
+              <>
+                최종 확인: {CHECKED}.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>공식 출처</a>.{" "}
+                하쿠바 밸리 공통권(13세 이상 1일 ¥11,100)으로도 이와타케를 이용할 수 있습니다. 클룩은 장비 대여를 선택할 수 있는 1일권을 자체 판매가로 제공합니다.
+              </>
+            ),
+          },
+        },
+        {
+          label: "운영 현황",
+          title: "하쿠바 이와타케에서 지금 스키를 탈 수 있나요?",
           body: (
             <p className={styles.bodyText}>
-              2026-27 겨울 시즌은 2026년 12월 18일부터 2027년 3월 28일까지입니다. 시즌 초 요금은 12월 18~25일, 봄 시즌 요금은 3월 15~28일에 적용됩니다. 오전권은 개장부터 13:00까지, 오후권은 12:00부터 사용할 수 있습니다. 키즈 스키 데이(12월 20일, 1월 17일, 2월 21일, 3월 21일)에는 어린이 1일권이 무료입니다.{" "}
-              <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>공식 요금 페이지</a>.
+              2026년 12월 21일 현재는 아직 탈 수 없습니다. 겨울 시즌은 12월 18일에 시작했지만 슬로프에 눈이 부족해 곤돌라, 전망, 액티비티 등 관광 영업만 하고 있습니다. 스키장은 눈이 내리는 대로 슬로프를 순차적으로 열며, 변경 사항은 공식 뉴스 페이지에 공지합니다. 시즌은 2027년 3월 28일까지 예정되어 있습니다. 오전권은 개장부터 13:00까지, 오후권은 12:00부터 사용할 수 있습니다. 키즈 스키 데이(1월 17일, 2월 21일, 3월 21일)에는 어린이 1일권이 무료입니다.{" "}
+              <a href={NEWS} target="_blank" rel="noopener" style={linkStyle}>공식 영업 안내</a>.
             </p>
           ),
           ctas: [{ href: TICKET_URL, label: "클룩에서 이와타케 리프트권 예매하기 →" }],
@@ -183,15 +210,15 @@ export default function KoHakubaIwatakeLiftTicketPage({ updated }: { updated: Pa
       faq={[
         {
           q: "하쿠바 이와타케 리프트권은 얼마인가요?",
-          a: `2026-27 시즌 성인 1일권은 현장 매표소에서 ¥7,500, 온라인 사전 예매로 ¥6,800입니다. 초등학생(어린이)은 ¥4,300입니다. ${CHECKED} 확인.`,
+          a: `성인 1일권은 2026년 12월 18~25일에 ¥5,500, 그 후에는 온라인 사전 예매 ¥6,800 또는 현장 매표소 ¥7,500이며, 2027년 3월 15~28일에는 다시 ¥5,500입니다. 어린이는 ¥2,800, ¥3,900 또는 ¥4,300입니다. ${CHECKED} 확인.`,
         },
         {
-          q: "하쿠바 이와타케 스키장에 얼리버드 리프트권이 있나요?",
-          a: "네. 얼리버드 1일권은 성인 ¥5,700, 초등학생(어린이) ¥3,600이며 2026년 12월 13일까지 판매합니다.",
+          q: "아직 이와타케 얼리버드 리프트권이 있나요?",
+          a: "아니요. 얼리버드 1일권(성인 ¥5,700, 어린이 ¥3,600)은 2026년 12월 13일에 판매가 종료되었습니다. 지금 가장 싼 것은 12월 25일까지의 ¥5,500 시즌 초 1일권이고, 그 후에는 온라인 사전 예매 ¥6,800입니다.",
         },
         {
-          q: "하쿠바 이와타케 마운틴 리조트는 2026-27 시즌에 언제 개장하나요?",
-          a: "2026년 12월 18일에 개장하며 시즌은 2027년 3월 28일까지입니다. 12월 25일까지는 1일권이 ¥5,500입니다.",
+          q: "하쿠바 이와타케에서 지금 스키를 탈 수 있나요?",
+          a: "2026년 12월 21일 현재는 아직 탈 수 없습니다. 슬로프에 눈이 부족해 12월 18일부터 관광 영업만 하고 있으며, 눈이 내리는 대로 슬로프를 순차적으로 엽니다. 시즌은 2027년 3월 28일까지 예정되어 있습니다.",
         },
         {
           q: "리프트권에 보증금이 있나요?",

@@ -2,6 +2,7 @@ import Link from "next/link";
 import styles from "../../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../../components/ProductTicketGuide";
 import KlookLink from "../../../../components/KlookLink";
+import HakubaLiftNextSteps from "../../../../components/HakubaLiftNextSteps";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { dateLabel } from "../../../../lib/i18n";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
@@ -10,15 +11,18 @@ import { tsugaikeLiftTicketRental } from "../../../../lib/klook-links-a35";
 import { iwatakeLiftTicketRental, hakubaHotelsUrl } from "../../../../lib/klook-links-a43";
 import { tripcomHotelListUrl } from "../../../../lib/tripcom-links";
 
-// Mirrors the English page (/guides/attractions/hakuba-iwatake-lift-ticket) as of 2026-12-19 (task
-// jtk-20261219-TR02): same answer, stats, verdict, four sections, two tables, same-day cards, links, five FAQ,
-// related cards and banner, in the same order. Every figure is the English page's, read on 8 Dec 2026 from
-// iwatake-mountain-resort.com/winter/rates and /access and the Alpico Nagano-Hakuba timetable and fare PDFs;
-// nothing is added. Title term: 白马岩岳缆车票 (Singapore / Malaysia), in the same form as the zh-cn
+// Mirrors the English page (/guides/attractions/hakuba-iwatake-lift-ticket) as of 2026-12-21 (task
+// jtk-20261221): same answer, stats, verdict, five sections (new "cheapest by date" table first), same-day
+// cards, links, five FAQ, related cards and banner, in the same order. Figures are the English page's:
+// iwatake-mountain-resort.com/winter/rates re-read 21 Dec 2026 (prices unchanged; early bird ended 13 Dec),
+// news 2026-12-16 (opened 18 Dec for sightseeing only), /winter/course_lift 2026-12-19 (all runs closed),
+// Hakuba Valley ticket ¥11,100 (13+) from happo-one.jp; /access and the Alpico timetable and fare PDFs as
+// read on 8 Dec 2026. Title term: 白马岩岳缆车票, in the same form as the zh-cn
 // hakuba-happo-one-lift-ticket edition (白马八方尾根缆车票); 白马岩岳滑雪场 appears in the body.
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/attractions/hakuba-iwatake-lift-ticket";
-const CHECKED = dateLabel("2026-12-08", LOCALE);
+const CHECKED = dateLabel("2026-12-21", LOCALE);
+const NEWS = "https://iwatake-mountain-resort.com/news";
 const OFFICIAL = "https://iwatake-mountain-resort.com/winter/rates";
 const ACCESS = "https://iwatake-mountain-resort.com/access";
 const BUS = "https://www.alpico.co.jp/traffic/express/nagano_hakuba/";
@@ -38,69 +42,94 @@ export default function ZhCnHakubaIwatakeLiftTicketPage({ updated }: { updated: 
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="白马岩岳缆车票"
       title="白马岩岳缆车票 2026-27：一日 ¥7,500 与网上购票价格"
-      description="白马岩岳缆车票 2026-27：成人一日 ¥7,500，提前网上购票 ¥6,800，早鸟票 ¥5,700 售至 12 月 13 日，儿童 ¥4,300。12 月 18 日开放。"
+      description="白马岩岳缆车票 2026-27：12 月 25 日前一日 ¥5,500，之后网上购票 ¥6,800、售票处 ¥7,500，儿童 ¥4,300。开放至 3 月 28 日，早鸟票已结束。"
       h1={<>白马岩岳缆车票 2026-27：<br />一日票与网上购票价格</>}
-      subtitle="2026-27 雪季在白马岩岳滑雪场滑一天要花多少钱、网上购票与早鸟票价格、开放期间，以及从长野出发的巴士。"
-      badges={[`${CHECKED} 确认`, "一日 ¥7,500", "12 月 18 日开放"]}
+      subtitle="白马岩岳滑雪场现在滑一天要花多少钱、你的日期买哪种票最便宜、现在能不能滑雪，以及从长野出发的巴士。"
+      badges={[`${CHECKED} 确认`, "12 月 25 日前 ¥5,500", "开放至 3 月 28 日"]}
       updated={updated}
+      underMainCta={<HakubaLiftNextSteps place="iwatake" locale={LOCALE} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>白马岩岳一日票在售票处购买，成人为 ¥7,500</strong>，小学生 ¥4,300，60 岁以上 ¥7,100。提前网上购票为 ¥6,800（儿童 ¥3,900）。早鸟一日票（¥5,700）只售至 2026 年 12 月 13 日。
+            <strong>现在能买到的最便宜白马岩岳一日票，成人为 ¥5,500</strong>——这是 2026 年 12 月 18～25 日的雪季初期价格（儿童 ¥2,800）。12 月 26 日起，<strong>提前网上购票为 ¥6,800</strong>，售票处为 ¥7,500（儿童 ¥3,900／¥4,300）；2027 年 3 月 15～28 日再降回 ¥5,500。¥5,700 的早鸟票已于 2026 年 12 月 13 日结束。
           </p>
           <p className={styles.bodyText}>
-            2026-27 雪季为 2026 年 12 月 18 日至 2027 年 3 月 28 日。12 月 18～25 日与 3 月 15～28 日的一日票为 ¥5,500。每张缆车票都需支付 ¥1,000 押金，归还票卡时退还。Klook 提供可加选装备租赁的一日票。数据来自白马岩岳山地度假村（Hakuba Iwatake Mountain Resort）官网，确认日期：{CHECKED}。
+            2026-27 雪季为 2026 年 12 月 18 日至 2027 年 3 月 28 日，但截至 12 月 21 日只开放观光：官网公告雪道积雪不足，将随降雪分阶段开放。每张缆车票都需支付 ¥1,000 押金，归还票卡时退还。Klook 提供可加选装备租赁的一日票。最后确认：{CHECKED}（白马岩岳官方票价页面）。
           </p>
         </>
       }
       main={{ href: TICKET_URL, label: "在 Klook 查看岩岳缆车票 →" }}
       stats={[
-        { label: "一日票，成人", value: "¥7,500" },
-        { label: "提前网上购票", value: "¥6,800" },
-        { label: "早鸟票（至 12 月 13 日）", value: "¥5,700" },
-        { label: "雪季初期／春季", value: "¥5,500" },
+        { label: "一日票，12 月 18～25 日", value: "¥5,500" },
+        { label: "提前网上购票（12 月 26 日起）", value: "¥6,800" },
+        { label: "售票处", value: "¥7,500" },
+        { label: "春季（3 月 15～28 日）", value: "¥5,500" },
       ]}
       verdict={
         <>
-          <strong>总结：</strong>12 月 13 日前购买为 ¥5,700；之后提前网上购票，比售票处的 ¥7,500 便宜 ¥700。
+          <strong>总结：</strong>12 月 25 日前买 ¥5,500 的雪季初期票最便宜；12 月 26 日起提前网上购票（¥6,800，两日票折合每天 ¥6,150），比售票处的 ¥7,500 划算。
         </>
       }
       sections={[
         {
-          label: "票价",
-          title: "白马岩岳缆车票多少钱？",
+          label: "按日期最便宜",
+          title: "我的日期买哪种岩岳缆车票最便宜？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              以下为 2026-27 雪季的售票处价格与网上价格。儿童指小学生；60 岁以上须出示身份证件。每位成人可带 1 名学龄前儿童免费乘坐。两日票须在连续两天使用。冬季每张缆车票另加 ¥1,000 押金，归还时退还。
+              取决于滑雪的日期：雪季初期与春季价格比网上价格便宜；其余时间，网上价格比售票处便宜。
             </p>
           ),
           table: {
-            head: ["票种", "成人", "儿童（小学生）", "60 岁以上"],
+            head: ["滑雪日期", "最便宜的成人一日票", "儿童", "对比"],
             rows: [
-              ["一日票", "¥7,500", "¥4,300", "¥7,100"],
-              ["一日票，提前网上购票", "¥6,800", "¥3,900", "—"],
-              ["半日票（上午或下午）", "¥7,000", "¥3,700", "¥6,500"],
-              ["两日票（连续两天）", "¥13,200", "¥7,300", "¥12,100"],
-              ["两日票，提前网上购票", "¥12,300", "¥6,800", "—"],
-              ["早鸟一日票（售至 12 月 13 日）", "¥5,700", "¥3,600", "—"],
-              ["雪季初期／春季一日票", "¥5,500", "¥2,800", "¥5,500"],
+              ["2026 年 12 月 18～25 日", "雪季初期一日票 ¥5,500", "¥2,800", "售票处 ¥7,500"],
+              ["2026 年 12 月 26 日至 2027 年 3 月 14 日", "提前网上购票 ¥6,800（两日 ¥12,300）", "¥3,900", "售票处 ¥7,500"],
+              ["2027 年 3 月 15～28 日", "春季一日票 ¥5,500", "¥2,800", "售票处 ¥7,500"],
+              ["早鸟票（已于 2026 年 12 月 13 日结束）", "¥5,700——已停售", "¥3,600", "—"],
             ],
             note: (
               <>
-                官方价格，确认日期：{CHECKED}。{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>官方资料来源</a>。{" "}
-                Klook 的一日票可加选装备租赁，价格由 Klook 自行设定。
+                最后确认：{CHECKED}。{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>iwatake-mountain-resort.com/winter/rates</a>。
               </>
             ),
           },
         },
         {
-          label: "开放期间",
-          title: "白马岩岳什么时候开放？",
+          label: "票价",
+          title: "白马岩岳缆车票多少钱？",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              成人一日票在售票处为 ¥7,500，提前网上购票为 ¥6,800。儿童指小学生；60 岁以上须出示身份证件。每位成人可带 1 名学龄前儿童免费乘坐。两日票须在连续两天使用。冬季每张缆车票另加 ¥1,000 押金，归还时退还。
+            </p>
+          ),
+          table: {
+            head: ["票种", "成人", "儿童（小学生）", "60 岁以上"],
+            rows: [
+              ["一日票，雪季初期（12 月 18～25 日）／春季（3 月 15～28 日）", "¥5,500", "¥2,800", "¥5,500"],
+              ["一日票，提前网上购票", "¥6,800", "¥3,900", "—"],
+              ["一日票，售票处", "¥7,500", "¥4,300", "¥7,100"],
+              ["半日票（上午或下午）", "¥7,000", "¥3,700", "¥6,500"],
+              ["两日票（连续两天）", "¥13,200", "¥7,300", "¥12,100"],
+              ["两日票，提前网上购票", "¥12,300", "¥6,800", "—"],
+              ["早鸟一日票（已于 2026 年 12 月 13 日结束）", "¥5,700", "¥3,600", "—"],
+            ],
+            note: (
+              <>
+                最后确认：{CHECKED}。{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>官方资料来源</a>。{" "}
+                白马山谷通票（Hakuba Valley ticket，13 岁以上每天 ¥11,100）也可在岩岳使用。Klook 的一日票可加选装备租赁，价格由 Klook 自行设定。
+              </>
+            ),
+          },
+        },
+        {
+          label: "开放情况",
+          title: "白马岩岳现在能滑雪吗？",
           body: (
             <p className={styles.bodyText}>
-              2026-27 冬季雪季为 2026 年 12 月 18 日至 2027 年 3 月 28 日。雪季初期价格适用于 12 月 18～25 日，春季价格适用于 3 月 15～28 日。上午票从开放至 13:00，下午票从 12:00 起可用。儿童滑雪日（12 月 20 日、1 月 17 日、2 月 21 日与 3 月 21 日）儿童一日票免费。{" "}
-              <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>官方票价页面</a>。
+              截至 2026 年 12 月 21 日还不能。冬季雪季已于 12 月 18 日开始，但因雪道积雪不足，只开放观光（缆车、景观与各项活动）；雪道将随降雪分阶段开放，每次变动都会在官网新闻页公布。雪季预定至 2027 年 3 月 28 日。上午票从开放至 13:00，下午票从 12:00 起可用。儿童滑雪日（1 月 17 日、2 月 21 日与 3 月 21 日）儿童一日票免费。{" "}
+              <a href={NEWS} target="_blank" rel="noopener" style={linkStyle}>官方开放公告</a>。
             </p>
           ),
           ctas: [{ href: TICKET_URL, label: "在 Klook 购买岩岳缆车票 →" }],
@@ -183,15 +212,15 @@ export default function ZhCnHakubaIwatakeLiftTicketPage({ updated }: { updated: 
       faq={[
         {
           q: "白马岩岳缆车票多少钱？",
-          a: `2026-27 雪季成人一日票在售票处为 ¥7,500，提前网上购票为 ¥6,800。儿童为 ¥4,300。确认日期：${CHECKED}。`,
+          a: `成人一日票在 2026 年 12 月 18～25 日为 ¥5,500，之后提前网上购票 ¥6,800、售票处 ¥7,500，2027 年 3 月 15～28 日再降回 ¥5,500。儿童为 ¥2,800、¥3,900 或 ¥4,300。确认日期：${CHECKED}。`,
         },
         {
-          q: "白马岩岳滑雪场有早鸟票吗？",
-          a: "有。早鸟一日票成人 ¥5,700、儿童 ¥3,600，售至 2026 年 12 月 13 日。",
+          q: "现在还有白马岩岳早鸟票吗？",
+          a: "没有。早鸟一日票（成人 ¥5,700、儿童 ¥3,600）已于 2026 年 12 月 13 日结束。现在最便宜的是 12 月 25 日前的 ¥5,500 雪季初期票，之后是提前网上购票 ¥6,800。",
         },
         {
-          q: "白马岩岳 2026-27 雪季什么时候开放？",
-          a: "2026 年 12 月 18 日开放，雪季至 2027 年 3 月 28 日。12 月 25 日前一日票为 ¥5,500。",
+          q: "白马岩岳现在能滑雪吗？",
+          a: "截至 2026 年 12 月 21 日还不能：雪季于 12 月 18 日开始，但因雪道积雪不足只开放观光，雪道将随降雪分阶段开放。雪季预定至 2027 年 3 月 28 日。",
         },
         {
           q: "缆车票需要押金吗？",
