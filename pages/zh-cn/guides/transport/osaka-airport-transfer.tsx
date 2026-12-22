@@ -32,6 +32,7 @@ import {
 import { pocketWifi } from "../../../../lib/pocket-wifi";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
+import { AT_NIGHT, INBOUND_REL, airportTaxiSources, airportTaxiUrls } from "../../../../lib/inbound-partners";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
@@ -51,6 +52,10 @@ import { HOTEL_AREAS, hotelAreaUrl } from "../../../../lib/hotel-stay";
 // 2026-12-11 (task jtk-20261211-R01): the same airport x destination table, Uber / taxi / Klook
 // door-to-door table, question headings and FAQ as the English page; Nankai's ¥970 ordinary fare
 // (kensaku.nankai.co.jp), Kansai Airport's taxi table and Uber's route-page average as read there.
+// 2026-12-22 (task jtk-20261222-R05): mirrors the English rebuild — every transfer mode x
+// destination table (MK flat rates from mk-group.co.jp/osaka/airport/, Airport Taxi's ¥22,790
+// fixed fare), the KIX → Namba group-size table, the late-arrival rows and FAQ. Uber's route-page
+// average is no longer quoted: ride-app fares are not published by an operator.
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/transport/osaka-airport-transfer";
@@ -61,8 +66,10 @@ const DESC =
 
 const CHECKED = dateLabel("2026-11-23", LOCALE);
 const TAXI_CHECKED = dateLabel("2026-12-11", LOCALE);
-const RECHECKED = dateLabel("2026-12-11", LOCALE);
 const OLD_CHECKED = dateLabel("2026-11-06", LOCALE);
+/** 所有交通方式表、人数分摊表和深夜抵达表于此日期再次核实。 */
+const R05_CHECKED = "2026-12-22";
+const MK_URL = "https://www.mk-group.co.jp/osaka/airport/";
 
 const OFFICIAL_SOURCES = [
   { name: "JR 西日本 HARUKA 单程票", url: "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/" },
@@ -113,15 +120,35 @@ const answerRows = [
   { route: "关西机场 → 伊丹机场", fastest: "直达利木津巴士", time: "约 70–75 分钟", fare: "¥2,200", cheapest: "直达利木津巴士，¥2,200", late: "第 1 航站楼末班 19:10；出租车约 ¥28,630" },
 ];
 
-/** 表 2：到酒店门口的方式。Uber、出租车、定额出租车、拼车、专车。不写 Klook 价格。 */
-const doorRows = [
-  { mode: "结论", price: "1–2 人：坐列车。带行李的 3–4 人：选按车计价的定额出租车或专车", per: "—", book: "出发前预订车辆", hours: "0:15 之后：专车或出租车" },
-  { mode: "Uber（关西机场 → 难波）", price: "约 ¥23,339，Uber 过去 12 个月的平均价，并非固定价格", per: "按车", book: "抵达后在 App 内叫车", hours: "全天可叫车，视附近车辆供应情况而定" },
-  { mode: "打表出租车", price: "难波（中央区）约 ¥23,320，梅田（北区）约 ¥24,400，含过路费", per: "按车", book: "出租车乘车处，无需预约", hours: "全天运营；22:00–5:00 加收 20%" },
-  { mode: "定额出租车（MK）", price: "到大阪梅田 ¥16,400 起，高速费另付", per: "按车", book: "必须预约", hours: "24 小时预约电话" },
-  { mode: "拼车接送（Klook）", price: "在 Klook 查看价格", per: "按人", book: "出发前", hours: "接送时间见商品页面" },
-  { mode: "拼车接送（Green Tomato）", price: "¥8,800", per: "按人，2 件行李", book: "至少提前 2 天", hours: "仅限 5:00–20:30 抵达" },
-  { mode: "专车接送（Klook）", price: "在 Klook 查看价格", per: "按车", book: "出发前", hours: "商品页面注明提供 24 小时服务" },
+/**
+ * 表 2（R05，2026-12-22）：所有交通方式 × 目的地（关西机场 → 难波 / 梅田 / 京都、伊丹机场 → 梅田），
+ * 加行李和深夜抵达两列。第一行是结论。不写 Klook 价格；网约车车费没有运营方公布，也不写金额。
+ */
+const transferRows = [
+  { mode: "结论", namba: "列车 ¥970–¥1,410", umeda: "列车 ¥1,210–¥1,900", kyoto: "HARUKA ¥2,700", itami: "巴士 ¥650", bags: "大件行李或 3 人以上：选按车计价的接送", late: "0:15 之后：提前预订的车或出租车" },
+  { mode: "列车（南海 / JR）", namba: "机场急行 ¥970，43 分钟 · Rapi:t ¥1,410，34 分钟", umeda: "JR 快速 ¥1,210，65–70 分钟 · HARUKA ¥1,900，47 分钟", kyoto: "HARUKA ¥2,700，75 分钟", itami: "单轨电车 ¥200 + 阪急", bags: "自己搬；Rapi:t 和 HARUKA 有行李架", late: "HARUKA 末班约 22:16" },
+  { mode: "利木津巴士", namba: "到 OCAT ¥1,400，50 分钟", umeda: "¥1,800，60 分钟", kyoto: "¥2,800，85–90 分钟", itami: "¥650，25–30 分钟", bags: "放进行李舱，无需预约", late: "大阪站 23:45 和 0:15（¥2,700，无现金）；京都 23:20" },
+  { mode: "拼车接送", namba: "Green Tomato 每人 ¥8,800", umeda: "Green Tomato 每人 ¥8,800", kyoto: "Yasaka 每人 ¥4,300", itami: "—", bags: "Green Tomato：每人 2 件行李", late: "Green Tomato 仅限 5:00–20:30 抵达；Yasaka 须提前 2 天 12:00 前预约" },
+  { mode: "定额出租车（MK）", namba: "中央区 ¥15,400，浪速区 ¥14,800", umeda: "北区 ¥16,400", kyoto: "¥23,800 起（八条口）", itami: "北区 ¥5,700", bags: "按车计价；埃尔法（5 座）+¥2,000，海狮（9 座）+¥8,000", late: "必须预约，24 小时预约电话；过路费和机场停车费另付" },
+  { mode: "定额专车（Airport Taxi）", namba: "¥22,790（大阪市内各区）", umeda: "¥22,790", kyoto: "¥32,860（京都市中心各区）", itami: "¥22,790（大阪市内）", bags: "埃尔法：最多 5 人、1–4 件行李箱；无儿童座椅", late: "全天 24 小时；22:00–5:59 加收 ¥3,500；含过路费" },
+  { mode: "打表出租车", namba: "含过路费约 ¥23,320，50 分钟", umeda: "约 ¥24,400，50 分钟", kyoto: "约 ¥43,150，100 分钟", itami: "—", bags: "视车辆后备箱空间而定", late: "出租车乘车处通宵；22:00–5:00 加收 20%" },
+  { mode: "专车接送（Klook）", namba: "在 Klook 查看价格", umeda: "在 Klook 查看价格", kyoto: "在 Klook 查看价格", itami: "在 Klook 查看价格", bags: "预订时选择车型", late: "商品页面注明提供 24 小时服务" },
+  { mode: "Uber、DiDi、GO（App）", namba: "车费以 App 显示为准", umeda: "车费以 App 显示为准", kyoto: "车费以 App 显示为准", itami: "—", bags: "视派来的车辆而定", late: "第 1、第 2 航站楼设有网约车乘车处" },
+];
+
+/**
+ * 表 3（R05）：关西机场 → 难波（中央区），按人数计算的全组费用。MK = 定额 ¥15,400 + 过路费 ¥2,260
+ * （关西机场到大阪市中心的估算）+ 关西机场停车费 ¥1,000；5 人 = 埃尔法（+¥2,000）。Airport Taxi 的
+ * 埃尔法可坐 5 人，含过路费。关西机场没有写明打表出租车的乘坐人数，所以 5 人一栏留空。
+ */
+const groupRows = [
+  { mode: "结论", p1: "列车", p2: "列车", p3: "列车", p4: "列车（坐车每人多 ¥3,255）", p5: "列车（坐车每人多 ¥2,722）" },
+  { mode: "南海机场急行（每人 ¥970）", p1: "¥970", p2: "¥1,940", p3: "¥2,910", p4: "¥3,880", p5: "¥4,850" },
+  { mode: "Rapi:t（每人 ¥1,410）", p1: "¥1,410", p2: "¥2,820", p3: "¥4,230", p4: "¥5,640", p5: "¥7,050" },
+  { mode: "MK 定额出租车，含过路费和停车费", p1: "¥18,660", p2: "¥18,660", p3: "¥18,660", p4: "¥18,660", p5: "¥20,660" },
+  { mode: "— MK 每人", p1: "¥18,660", p2: "¥9,330", p3: "¥6,220", p4: "¥4,665", p5: "¥4,132" },
+  { mode: "Airport Taxi（定额，含过路费）", p1: "¥22,790", p2: "¥22,790", p3: "¥22,790", p4: "¥22,790", p5: "¥22,790" },
+  { mode: "打表出租车（约）", p1: "¥23,320", p2: "¥23,320", p3: "¥23,320", p4: "¥23,320", p5: "—" },
 ];
 
 const kixOptions = [
@@ -177,8 +204,11 @@ const lateRows = [
   { option: "利木津巴士到大阪站", last: "第 1 航站楼 23:45", note: "¥1,800，按普通票价的末班车。" },
   { option: "深夜巴士到大阪站", last: "第 1 航站楼 0:15", note: "约 1:13 到达大阪站。成人 ¥2,700，儿童 ¥1,350（11 月 23 日核实）。只能无现金支付，满员时不加开班次。" },
   { option: "专车（Klook）", last: "提前预订，任何时间", note: "Klook 将其关西机场专车接送商品页面注明提供 24 小时服务。按车计价，出发前预订。" },
+  { option: "定额专车（Airport Taxi）", last: "全天 24 小时，提前预订", note: "到大阪市内各区 ¥22,790，含过路费，22:00 至 5:59 加收 ¥3,500。1:00–4:00 的预订只有在两天前 18:00 之前可以免费取消。" },
+  { option: "定额出租车（MK）", last: "提前预订", note: "到中央区（难波）¥15,400，到北区（梅田）¥16,400，过路费和关西机场停车费 ¥1,000 另付；预约电话 24 小时开放。" },
   { option: "深夜巴士到南海难波", last: "停运", note: "关西机场交通公司显示该线路目前停运。" },
-  { option: "出租车", last: "通宵", note: "根据关西机场的车费页面，22:00 至 5:00 加收 20%。" },
+  { option: "出租车", last: "通宵", note: "根据关西机场的车费页面，22:00 至 5:00 加收 20%，所以到难波约 ¥27,530（车费 ¥21,060 + 20%，再加过路费 ¥2,260）。" },
+  { option: "Uber、DiDi、GO", last: "视附近车辆而定", note: "关西机场在第 1、第 2 航站楼标有网约车乘车处；车费以 App 显示为准。" },
 ];
 
 const harukaVsRapitRows = [
@@ -259,7 +289,7 @@ const tips = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "关西机场怎么去大阪市区？",
+    q: "关西机场去大阪市区最好的方式是什么？",
     a: "大多数酒店坐列车最好：去难波乘南海 Rapi:t，用 Rapi:t 电子车票最快 34 分钟，¥1,410；去大阪站（梅田）或新大阪乘 JR HARUKA，用 HARUKA 单程票约 45 至 50 分钟，¥1,900。利木津巴士到难波（OCAT）¥1,400，到大阪站和日本环球影城 ¥1,800，行李放进行李舱。",
   },
   {
@@ -267,12 +297,12 @@ const faqItems: FaqItem[] = [
     a: "南海机场急行：基本车费 ¥970，约 43 分钟，不需要指定席车票，可以用 ICOCA。Rapi:t 用电子车票 ¥1,410，贵 ¥440，快约 9 分钟；利木津巴士到 OCAT 约 50 分钟，¥1,400。",
   },
   {
-    q: "关西机场专车接送值得吗？",
-    a: "3 至 4 人携带行李同行时，通常值得选择专车接送：专车按车计价，而打表出租车到难波含过路费约 ¥23,320，Uber 关西机场到难波过去 12 个月的平均价约 ¥23,339。MK 定额出租车到梅田 ¥16,400 起（过路费另付），需提前预约。1 至 2 人的话，¥970 至 ¥1,900 的列车便宜得多。",
+    q: "大阪机场专车接送多少钱？",
+    a: "按车计价，不按人计价：从关西机场出发，MK 定额出租车到中央区（难波）¥15,400、到北区（梅田）¥16,400，过路费和停车费 ¥1,000 另付，到难波合计约 ¥18,660；Airport Taxi 的定额车费到大阪市内各区 ¥22,790，含过路费；打表出租车约 ¥23,320。4 人同行时，MK 每人约 ¥4,665，而 Rapi:t 是 ¥1,410，所以坐车换来的是门到门的舒适，而不是省钱。",
   },
   {
-    q: "关西机场的列车运行到几点？",
-    a: "HARUKA 末班车约 22:16 发车（约 23:03 到大阪站）。列车结束后，开往大阪站的利木津巴士 23:45 发车（¥1,800），只能无现金支付的深夜巴士 0:15 发车（¥2,700，约 1:13 到达）；开往京都的末班巴士 23:20。之后只能乘坐提前预订的专车或出租车，出租车 22:00 至 5:00 加收 20%。南海的末班车请按乘车日期查询南海时刻表。",
+    q: "深夜抵达关西机场怎么办？",
+    a: "HARUKA 末班车约 22:16 发车（约 23:03 到大阪站）。列车结束后，开往大阪站的利木津巴士 23:45 发车（¥1,800），只能无现金支付的深夜巴士 0:15 发车（¥2,700，约 1:13 到达）；开往京都的末班巴士 23:20。之后只能乘坐出发前预订的车（Airport Taxi 22:00 至 5:59 加收 ¥3,500）或出租车，出租车 22:00 至 5:00 加收 20%。Green Tomato 等拼车接送只接 20:30 前抵达的旅客。",
   },
   {
     q: "关西机场怎么去伊丹机场？",
@@ -424,10 +454,10 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
           <p className={styles.eyebrow}>{updatedLabel}更新</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            从关西机场（KIX）和伊丹机场到难波、梅田、新大阪、USJ 和京都，列车、巴士、拼车接送和专车中最便宜与最快的方式，一张表看清。
+            从关西机场（KIX）和伊丹机场到难波、梅田、新大阪、USJ 和京都最快的方式，一张表看清；再把专车接送、定额出租车、拼车和网约车放在一起比较，并算出 1 至 5 人的费用。
           </p>
           <div className={styles.heroBadges}>
-            {[`${updatedLabel}更新`, "机场 × 目的地对照表", "Uber、出租车与专车比较"].map((t) => (
+            {[`${updatedLabel}更新`, "机场 × 目的地对照表", "专车、出租车与列车比较"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -440,17 +470,17 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
         <Disclosure />
 
         <p className={styles.bodyText}>
-          <strong>从关西机场到难波，最快的是南海 Rapi:t，用 Rapi:t 电子车票最快 34 分钟，¥1,410；最便宜的是南海机场急行，基本车费 ¥970，约 43 分钟。</strong><strong>从关西机场到梅田（大阪站）和新大阪，最快的是 JR HARUKA，用 HARUKA 单程票约 45 至 50 分钟，¥1,900</strong>；利木津巴士到大阪站约 60 分钟，¥1,800。<strong>从伊丹机场到梅田，利木津巴士约 25 至 30 分钟，¥650。</strong>
+          <strong>从关西机场到难波，最便宜的是南海机场急行，¥970，约 43 分钟；最快的是 Rapi:t，最快 34 分钟，¥1,410</strong>；到梅田乘 JR HARUKA ¥1,900，约 47 分钟；从伊丹机场乘巴士到梅田 ¥650。<strong>提前预订的车按车计价</strong>：MK 定额出租车到难波含过路费和机场停车费约 ¥18,660，Airport Taxi 的定额车费到大阪市内各区 ¥22,790。<strong>所以即使 4 人同行（每人约 ¥4,665，而 Rapi:t 是 ¥1,410），列车仍然更便宜；3 人以上带大件行李箱、带小孩，或 22:00 之后降落时，再选择订车。</strong>
         </p>
         <p className={styles.bodyText}>
-          如果要到酒店门口：从关西机场乘打表出租车含过路费到难波约 ¥23,320、到梅田约 ¥24,400；Uber 到难波过去 12 个月的平均价约 ¥23,339；提前预约的 MK 定额出租车到梅田 ¥16,400 起（过路费另付）。深夜抵达时，HARUKA 末班车约 22:16，开往大阪站的末班巴士 0:15（只能无现金支付）。南海、JR 西日本、关西机场和关西机场交通的票价于{RECHECKED}再次核实；伊丹机场巴士于{CHECKED}核实。
+          深夜抵达时，HARUKA 末班车约 22:16，开往大阪站的末班巴士 0:15（只能无现金支付）；之后只能乘坐提前预订的车，或加收 20% 的出租车。南海、JR 西日本、关西机场、关西机场交通、MK 和 Airport Taxi 的票价于{dateLabel(R05_CHECKED, LOCALE)}再次核实；伊丹机场巴士于{CHECKED}核实。
         </p>
 
         <section className={styles.comparisonSection} id="by-destination">
           <span className={styles.sectionLabel}>机场 × 目的地</span>
-          <h2 className={styles.sectionTitle}>关西机场怎么去大阪市区？</h2>
+          <h2 className={styles.sectionTitle}>关西机场去大阪市区最好的方式是什么？</h2>
           <p className={styles.bodyText}>
-            去难波坐 Rapi:t，去梅田、新大阪或京都坐 HARUKA；去 USJ 或带大件行李坐利木津巴士。在下表找到你的抵达机场和酒店区域：第一行是结论，最后一列列出深夜抵达时仍可搭乘的交通工具。
+            去难波坐 Rapi:t，去梅田、新大阪或京都坐 HARUKA；去 USJ 或带大件行李坐利木津巴士；多人带行李同行或午夜后降落，就提前订车。在下表找到你的抵达机场和酒店区域：第一行是结论，最后一列列出深夜抵达时仍可搭乘的交通工具。
           </p>
           <SimpleTable
             head={["机场 → 区域", "最快方式", "车程", "成人票价", "最便宜方式", "深夜抵达"]}
@@ -549,36 +579,69 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
         </section>
 
         <section className={styles.comparisonSection} id="door-to-door">
-          <span className={styles.sectionLabel}>Uber、出租车与 Klook 接送</span>
-          <h2 className={styles.sectionTitle}>关西机场专车接送值得吗？</h2>
+          <span className={styles.sectionLabel}>专车、拼车、出租车与列车</span>
+          <h2 className={styles.sectionTitle}>大阪机场专车接送多少钱？</h2>
           <p className={styles.bodyText}>
-            3 至 4 人携带行李同行时，通常值得选择专车接送：专车按车计价，而打表出租车到难波约 ¥23,320，同一路线 Uber 过去 12 个月的平均价约 ¥23,339。1 至 2 人的话，每人 ¥970 至 ¥1,900 的列车便宜得多；拼车接送价格介于两者之间，并且送到酒店门口。
+            专车按车计价：从关西机场出发，MK 定额出租车到中央区（难波）¥15,400、到北区（梅田）¥16,400，过路费另付；Airport Taxi 的定额车费到大阪市内各区 ¥22,790，含过路费。拼车接送按人计价（到大阪酒店 ¥8,800，到京都 ¥4,300），列车或巴士每人 ¥650 至 ¥2,800。
           </p>
           <SimpleTable
-            head={["到酒店门口的方式", "价格", "计价方式", "预订", "时间"]}
-            rows={doorRows.map((r) => [r.mode, r.price, r.per, r.book, r.hours])}
+            head={["交通方式", "关西机场 → 难波", "关西机场 → 梅田", "关西机场 → 京都", "伊丹机场 → 梅田", "行李", "深夜抵达"]}
+            rows={transferRows.map((r) => [r.mode, r.namba, r.umeda, r.kyoto, r.itami, r.bags, r.late])}
             boldFirst
           />
           <p className={styles.bodyText} style={note}>
-            最近核实日期：2026-12-11。{ext(OFFICIAL_SOURCES[8].url, "关西机场出租车页面")}（含大桥和高速过路费的打表车费估算、22:00–5:00 加收 20%、MK 定额出租车示例）、{" "}
-            {ext("https://www.uber.com/global/en/r/routes/kix-to-osaka-namba-osaka-osaka-jp/", "Uber 关西机场 → 大阪难波路线页面")}（平均价，并非报价）、{" "}
-            {ext(OFFICIAL_SOURCES[6].url, "Green Tomato 关西机场接送页面")}。Klook 的价格随日期和车型变化，所以本页不列出，请在商品页面查看。
+            最近核实日期：{R05_CHECKED}。{ext(OFFICIAL_SOURCES[8].url, "关西机场出租车页面")}（含过路费的打表车费、22:00–5:00 加收 20%、MK 到京都的示例、Yasaka 拼车和网约车乘车处）、{" "}
+            {ext(MK_URL, "MK 机场定额车费表")}（单程按车计价，过路费另付，关西机场接机停车费 ¥1,000，伊丹机场 ¥300）、{" "}
+            {ext(airportTaxiSources.rates, "Airport Taxi 车费表")}（按车计价，含过路费）、{" "}
+            {ext(OFFICIAL_SOURCES[6].url, "Green Tomato")}、{ext(OFFICIAL_SOURCES[3].url, "关西机场交通")}、{ext(OFFICIAL_SOURCES[1].url, "南海")}和{ext(OFFICIAL_SOURCES[0].url, "JR 西日本")}。Klook 的价格随日期和车型变化，网约车车费在 App 内决定，所以本页都不列出。
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={SHARED_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-              查看价格：关西机场拼车接送（Klook）→
-            </KlookLink>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }} data-placement="r05-transfer-table">
             <KlookLink href={PRIVATE_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-              查看价格：关西机场专车（Klook）→
+              在 Klook 预订关西机场专车接送 →
             </KlookLink>
-            <KlookLink href={LIMO_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-              查看 Klook 利木津巴士 →
+            <KlookLink href={SHARED_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              Klook 关西机场拼车接送 →
             </KlookLink>
+            <a href={airportTaxiUrls.rates} target="_blank" rel={INBOUND_REL} className={styles.pickCta}>
+              Airport Taxi：关西机场到大阪每车 ¥22,790 →
+            </a>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.86rem", color: "var(--text-muted)" }}>
+            Airport Taxi 的埃尔法最多可坐 5 人、放 1–4 件行李箱；司机在机场免费等候 30 分钟，前一天日本时间 18:00 之前可以免费取消，22:00–5:59 加收 {AT_NIGHT}。不提供儿童座椅，带幼儿的家庭请询问 Klook 的商品页面或 MK。（联盟链接。）
+          </p>
           <p className={styles.bodyText}>
             住在乐园附近？我们的{" "}
             <Link href="/guides/attractions/usj-hotels" hrefLang="en" style={linkStyle}>USJ 酒店指南（英文）</Link>介绍了从关西机场到环球城的直达巴士。
           </p>
+        </section>
+
+        <section className={styles.comparisonSection} id="taxi-worth-it">
+          <span className={styles.sectionLabel}>按人数</span>
+          <h2 className={styles.sectionTitle}>关西机场坐出租车到难波值得吗？</h2>
+          <p className={styles.bodyText}>
+            只看价格的话不值得：无论几个人，列车都更便宜。4 人同行时，MK 定额车到难波每人约 ¥4,665（含过路费和停车费共 ¥18,660），而 Rapi:t 是 ¥1,410，坐车每人多花约 ¥3,255；如果带大件行李箱、带小孩、酒店离车站远，或在 22:00 之后降落（出租车乘车处的出租车加收 20%），这笔钱就值得花。
+          </p>
+          <SimpleTable
+            head={["关西机场 → 难波，全组费用", "1 人", "2 人", "3 人", "4 人", "5 人"]}
+            rows={groupRows.map((r) => [r.mode, r.p1, r.p2, r.p3, r.p4, r.p5])}
+            boldFirst
+          />
+          <p className={styles.bodyText} style={note}>
+            最近核实日期：{R05_CHECKED}。成人票价。MK = 到中央区定额 ¥15,400 + 过路费 ¥2,260（关西机场对大阪市中心的估算）+ 关西机场停车费 ¥1,000；5 人 = MK 的埃尔法（+¥2,000）。打表出租车 = 关西机场公布的白天含过路费大致金额。资料来源：{" "}
+            {ext(MK_URL, "MK")}、{ext(airportTaxiSources.rates, "Airport Taxi")}、{ext(OFFICIAL_SOURCES[8].url, "关西机场")}、{ext(OFFICIAL_SOURCES[7].url, "南海车费查询")}、{ext(OFFICIAL_SOURCES[1].url, "南海 Rapi:t")}。
+          </p>
+          <p className={styles.bodyText}>
+            去京都时差距缩小：4 张 HARUKA 单程票 ¥10,800，Yasaka 拼车 4 个座位 ¥17,200，MK 到京都站（八条口）定额 ¥23,800 起，加过路费 ¥4,360 和停车费 ¥1,000，每人约 ¥7,290。伊丹机场是唯一一个坐车和巴士差不多的机场：MK 到北区（梅田）¥5,700，加过路费和停车费 ¥300，而巴士每人 ¥650。也可以先把行李箱寄走——请看{" "}
+            <Link href="/guides/transport/japan-luggage-delivery" hrefLang="en" style={linkStyle}>日本行李寄送指南（英文）</Link>。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }} data-placement="r05-group-table">
+            <KlookLink href={PRIVATE_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              家庭出行的关西机场专车（Klook）→
+            </KlookLink>
+            <KlookLink href={RAPIT_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              Klook Rapi:t 车票 →
+            </KlookLink>
+          </div>
         </section>
 
         <div className={styles.verdictBox}>
@@ -741,7 +804,7 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>两座机场之间</span>
           <h2 className={styles.sectionTitle}>关西机场怎么去伊丹机场？</h2>
           <p className={styles.bodyText}>
-            可搭乘直达利木津巴士：从第 1 航站楼约 1 小时 10 至 15 分钟，成人 ¥2,200。班次不多，第 1 航站楼每天只有 8 班，所以请先对照你的航班时间确认。
+            乘坐直达利木津巴士：从第 1 航站楼约 1 小时 10 至 15 分钟，成人 ¥2,200（末班 19:10，{dateLabel(R05_CHECKED, LOCALE)}再次核实）。班次不多，第 1 航站楼每天只有 8 班，所以请先对照你的航班时间确认；两座机场之间坐打表出租车含过路费约 ¥28,630（关西机场出租车页面）。
           </p>
           <SimpleTable
             head={["关西机场到伊丹机场巴士", `${CHECKED}核实`]}
@@ -782,21 +845,24 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>深夜抵达</span>
-          <h2 className={styles.sectionTitle}>关西机场的列车运行到几点？</h2>
+          <h2 className={styles.sectionTitle} id="late-night">深夜抵达关西机场怎么办？</h2>
           <p className={styles.bodyText}>
-            HARUKA 末班车约 22:16 从关西机场发车（约 23:03 到大阪站）；之后开往大阪站的巴士 23:45 发车，只能无现金支付的深夜巴士 0:15 从第 1 航站楼发车（约 1:13 到大阪站）。0:15 之后进市区，只能乘坐出发前预订的专车或加收 20% 深夜费的出租车；Green Tomato 等拼车接送只接 20:30 前抵达的旅客。
+            HARUKA 末班车约 22:16 从关西机场发车（约 23:03 到大阪站）；之后开往大阪站的巴士 23:45 发车，只能无现金支付的深夜巴士 0:15 从第 1 航站楼发车（约 1:13 到大阪站）。0:15 之后进市区，只能乘坐出发前预订的车（Airport Taxi ¥22,790，深夜加收 {AT_NIGHT}，或 MK 定额出租车），或在出租车乘车处坐加收 20% 的出租车；Green Tomato 等拼车接送只接 20:30 前抵达的旅客。
           </p>
           <SimpleTable
             head={["交通方式", "末班发车", "说明"]}
             rows={lateRows.map((r) => [r.option, r.last, r.note])}
           />
           <p className={styles.bodyText} style={note}>
-            大阪站巴士于 2026-12-03 在{ext("https://www.kate.co.jp/en/timetable/detail/UM", "关西机场交通")}核实；HARUKA 和 OCAT 时间{CHECKED}核实，出租车加价{TAXI_CHECKED}核实（关西机场）。南海的末班车时间本页未能从运营公司页面确认，请在南海的时刻表查询中确认你的出行日期。
+            最近核实日期：{R05_CHECKED}，大阪站和 OCAT 巴士见{ext("https://www.kate.co.jp/en/timetable/detail/UM", "关西机场交通")}，出租车加价和网约车乘车处见{ext(OFFICIAL_SOURCES[8].url, "关西机场出租车页面")}，以及{ext(MK_URL, "MK")}和{ext(airportTaxiSources.home, "Airport Taxi")}；HARUKA 时间{CHECKED}核实。南海的末班车时间本页未能从运营公司页面确认，请在南海的时刻表查询中确认你的出行日期。
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }} data-placement="r05-late-night">
             <KlookLink href={PRIVATE_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
               在 Klook 预订深夜关西机场专车 →
             </KlookLink>
+            <a href={airportTaxiUrls.rates} target="_blank" rel={INBOUND_REL} className={styles.pickCta}>
+              Airport Taxi：定额车费，全天 24 小时 →
+            </a>
           </div>
         </section>
 

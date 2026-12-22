@@ -12,6 +12,7 @@ import { jrHarukaUrl, klookEsim, klookLink, luggageDeliveryCards, nankaiRapitUrl
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { pocketWifi } from "../../../lib/pocket-wifi";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
+import { AT_NIGHT, INBOUND_REL, airportTaxiSources, airportTaxiUrls } from "../../../lib/inbound-partners";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
@@ -94,11 +95,33 @@ import { hreflangLinks } from "../../../components/Hreflang";
  *   uber.com route page KIX → Osaka Namba (search index; 406 on fetch): average about ¥23,339 over
  *     the past 12 months, about 46 min, labelled as not fixed or guaranteed.
  * ICOCA & HARUKA is not linked: JR West ended that set in 2023; the HARUKA One-way Ticket replaced it.
+ *
+ * Re-read 22 Dec 2026 (task jtk-20261222-R05: the page leans to "which transfer to book" — every
+ * mode in one table, the group-size break-even, late arrivals), node fetch:
+ *   kansai-airport.or.jp/en/access/from-airport/taxi  metered totals unchanged (Chuo-ku ¥23,320, Kita-ku
+ *     ¥24,400, JR Kyoto Sta. ¥43,150, Itami ¥28,630; access bridge + expressway tolls ¥2,260 to central
+ *     Osaka, ¥4,360 to Kyoto); +20% 22:00–5:00; MK flat-rate examples (Umeda from ¥16,400, Kyoto Station
+ *     Hachijo Exit from ¥23,800); Yasaka shared shuttle to Kyoto ¥4,300 per person, book by 12:00 two days
+ *     ahead; "Ride App Pickup Uber, DiDi, GO" stands at Terminal 1 and Terminal 2; Uber counter at T1 1F.
+ *   mk-group.co.jp/osaka/airport/  MK flat-rate table "as of 18 Dec 2026", one way per car, tolls extra:
+ *     KIX ⇔ Kita-ku ¥16,400, Chuo-ku / Nishi-ku ¥15,400, Naniwa-ku ¥14,800 (standard car, 4+ seats;
+ *     high-grade Alphard, 5 seats, +¥2,000; HiAce, 9 seats, +¥8,000); Itami ⇔ Kita-ku ¥5,700, Chuo-ku
+ *     ¥6,100; airport pickup adds parking ¥1,000 at KIX, ¥300 at Itami; ¥500 for a timed standard car.
+ *   airport-taxi.tokyo/en/rates  "kansai" block: every Osaka City ward ¥22,790, central Kyoto wards
+ *     ¥32,860; "itami" block: Osaka City ¥22,790. Fixed rate, expressway tolls and gasoline surcharge
+ *     included, per vehicle. Night / meet-and-greet extras as lib/inbound-partners.ts. Whether
+ *     order?from=kansai preselects KIX could not be confirmed (same HTML for every value), so the
+ *     button opens the rates page.
+ *   kate.co.jp UM / OC / ITM, nankai rapit, westjr HARUKA, greentomato KIX: unchanged.
+ * Uber's route-page average is no longer quoted: ride-app fares are not published by an operator.
  */
 const CHECKED = checkedLabel("2026-11-23");
 const TAXI_CHECKED = checkedLabel("2026-12-11");
 /** Rapi:t, Haruka, Nankai's fare, the KIX limousine buses and the taxi table were re-read on this date. */
 const RECHECKED = checkedLabel("2026-12-11");
+/** Every mode table, the break-even table and the late-arrival table were re-read on this date. */
+const R05_CHECKED = "2026-12-22";
+const MK_URL = "https://www.mk-group.co.jp/osaka/airport/";
 
 const ROUTE = "/guides/transport/osaka-airport-transfer";
 const PAGE_URL = `https://www.japan-travel-kit.com${ROUTE}`;
@@ -140,17 +163,36 @@ const answerRows = [
 ];
 
 /**
- * Table 2, door to door: Uber, metered taxi, flat-rate taxi, shared and private transfers.
- * Klook prices are never quoted; its rows carry a "Check price" button instead.
+ * Table 2 (R05, 22 Dec 2026), every transfer mode x destination: KIX → Namba / Umeda / Kyoto and
+ * Itami → Umeda, with luggage and late-night columns. Row 0 is the verdict. Klook prices are never
+ * quoted, and ride-app fares are not published by an operator, so neither has a figure.
  */
-const doorRows = [
-  { mode: "Verdict", price: "1–2 people: the train. 3–4 with bags: a flat-rate or private car, priced per car", per: "—", book: "Book a car before you fly", hours: "After 0:15: a private car or a taxi" },
-  { mode: "Uber (KIX → Namba)", price: "About ¥23,339, Uber's 12-month average; not fixed", per: "Per car", book: "In the app on arrival", hours: "Any hour, subject to cars nearby" },
-  { mode: "Metered taxi", price: "About ¥23,320 to Namba (Chuo-ku), ¥24,400 to Umeda (Kita-ku), tolls included", per: "Per car", book: "Taxi rank, no booking", hours: "All night; +20% 22:00–5:00" },
-  { mode: "Flat-rate taxi (MK)", price: "From ¥16,400 to Osaka Umeda, expressway tolls extra", per: "Per car", book: "Reservation required", hours: "24-hour booking line" },
-  { mode: "Shared transfer (Klook)", price: "Check price on Klook", per: "Per person", book: "Before you fly", hours: "Pickup times on the listing" },
-  { mode: "Shared shuttle (Green Tomato)", price: "¥8,800", per: "Per person, 2 bags", book: "At least 2 days ahead", hours: "Arrivals 5:00–20:30 only" },
-  { mode: "Private transfer (Klook)", price: "Check price on Klook", per: "Per car", book: "Before you fly", hours: "Listed as 24-hour" },
+const transferRows = [
+  { mode: "Verdict", namba: "Train ¥970–¥1,410", umeda: "Train ¥1,210–¥1,900", kyoto: "HARUKA ¥2,700", itami: "Bus ¥650", bags: "Big cases or 3+ people: a per-car transfer", late: "After 0:15: a car booked ahead or a taxi" },
+  { mode: "Train (Nankai / JR)", namba: "Airport Express ¥970, 43 min · Rapi:t ¥1,410, 34 min", umeda: "JR Rapid ¥1,210, 65–70 min · Haruka ¥1,900, 47 min", kyoto: "Haruka ¥2,700, 75 min", itami: "Monorail ¥200 + Hankyu", bags: "You carry them; racks on Rapi:t and Haruka", late: "Last Haruka about 22:16" },
+  { mode: "Limousine bus", namba: "¥1,400 to OCAT, 50 min", umeda: "¥1,800, 60 min", kyoto: "¥2,800, 85–90 min", itami: "¥650, 25–30 min", bags: "In the hold, no reservation", late: "Osaka Sta. 23:45 and 0:15 (¥2,700, cashless); Kyoto 23:20" },
+  { mode: "Shared shuttle", namba: "Green Tomato ¥8,800 a head", umeda: "Green Tomato ¥8,800 a head", kyoto: "Yasaka ¥4,300 a head", itami: "—", bags: "Green Tomato: 2 bags a person", late: "Green Tomato arrivals 5:00–20:30; Yasaka by 12:00 two days ahead" },
+  { mode: "Flat-rate taxi (MK)", namba: "¥15,400 Chuo-ku, ¥14,800 Naniwa-ku", umeda: "¥16,400 Kita-ku", kyoto: "From ¥23,800 (Hachijo Exit)", itami: "¥5,700 Kita-ku", bags: "Per car; Alphard (5 seats) +¥2,000, HiAce (9) +¥8,000", late: "Reservation required, 24-hour line; tolls and airport parking extra" },
+  { mode: "Fixed-fare car (Airport Taxi)", namba: "¥22,790 (any Osaka City ward)", umeda: "¥22,790", kyoto: "¥32,860 (central wards)", itami: "¥22,790 (Osaka City)", bags: "Alphard: up to 5 people, 1–4 cases; no child seats", late: "24/7; +¥3,500 22:00–5:59; tolls included" },
+  { mode: "Metered taxi", namba: "About ¥23,320 with tolls, 50 min", umeda: "About ¥24,400, 50 min", kyoto: "About ¥43,150, 100 min", itami: "—", bags: "Boot space of the car", late: "Taxi rank all night; +20% 22:00–5:00" },
+  { mode: "Private transfer (Klook)", namba: "Check price on Klook", umeda: "Check price on Klook", kyoto: "Check price on Klook", itami: "Check price on Klook", bags: "Car size chosen when you book", late: "Listed as a 24-hour service" },
+  { mode: "Uber, DiDi, GO (apps)", namba: "Fare shown in the app", umeda: "Fare shown in the app", kyoto: "Fare shown in the app", itami: "—", bags: "Depends on the car sent", late: "Ride-app pickup stands at T1 and T2" },
+];
+
+/**
+ * Table 3 (R05), KIX → Namba (Chuo-ku) by group size, whole-group cost. MK = ¥15,400 flat rate +
+ * ¥2,260 tolls (Kansai Airport's estimate to central Osaka) + ¥1,000 KIX parking; 5 people = the
+ * Alphard (+¥2,000). Airport Taxi's Alphard seats 5 with tolls included. A metered taxi's group
+ * size is not stated by Kansai Airport, so 5 is left blank.
+ */
+const groupRows = [
+  { mode: "Verdict", p1: "Train", p2: "Train", p3: "Train", p4: "Train (car +¥3,255 each)", p5: "Train (car +¥2,722 each)" },
+  { mode: "Nankai Airport Express (¥970 each)", p1: "¥970", p2: "¥1,940", p3: "¥2,910", p4: "¥3,880", p5: "¥4,850" },
+  { mode: "Rapi:t (¥1,410 each)", p1: "¥1,410", p2: "¥2,820", p3: "¥4,230", p4: "¥5,640", p5: "¥7,050" },
+  { mode: "MK flat-rate taxi, tolls + parking", p1: "¥18,660", p2: "¥18,660", p3: "¥18,660", p4: "¥18,660", p5: "¥20,660" },
+  { mode: "— MK per person", p1: "¥18,660", p2: "¥9,330", p3: "¥6,220", p4: "¥4,665", p5: "¥4,132" },
+  { mode: "Airport Taxi (fixed, tolls incl.)", p1: "¥22,790", p2: "¥22,790", p3: "¥22,790", p4: "¥22,790", p5: "¥22,790" },
+  { mode: "Metered taxi (about)", p1: "¥23,320", p2: "¥23,320", p3: "¥23,320", p4: "¥23,320", p5: "—" },
 ];
 
 const kixLimousineUrl =
@@ -223,8 +265,11 @@ const lateRows = [
   { option: "Limousine Bus to Osaka Station", last: "23:45, Terminal 1",     note: "¥1,800, the last bus at the normal fare." },
   { option: "Midnight bus to Osaka Station", last: "0:15, Terminal 1",       note: "Reaches Osaka Station at about 1:13. ¥2,700 adult, ¥1,350 child (checked 23 Nov). Cashless only, and no extra bus runs if it is full." },
   { option: "Private car (Klook)",           last: "Any hour, booked ahead", note: "Klook lists its KIX private transfers as a 24-hour service. Priced per car, booked before you fly." },
+  { option: "Fixed-fare car (Airport Taxi)", last: "24/7, booked ahead",     note: "¥22,790 to any Osaka City ward, tolls included, +¥3,500 from 22:00 to 5:59. Bookings for 1:00–4:00 are free to cancel only until 18:00 two days before." },
+  { option: "Flat-rate taxi (MK)",           last: "Booked ahead",           note: "¥15,400 to Chuo-ku (Namba), ¥16,400 to Kita-ku (Umeda), tolls and ¥1,000 KIX parking extra; reservation line open 24 hours." },
   { option: "Midnight bus to Nankai Namba",  last: "Suspended",              note: "Kansai Airport Transportation lists this route as not running." },
-  { option: "Taxi",                          last: "All night",              note: "Kansai Airport's fare page adds 20% between 22:00 and 5:00." },
+  { option: "Taxi",                          last: "All night",              note: "Kansai Airport's fare page adds 20% between 22:00 and 5:00, so about ¥27,530 to Namba (¥21,060 fare + 20%, plus ¥2,260 tolls)." },
+  { option: "Uber, DiDi, GO",                last: "Subject to cars nearby", note: "Kansai Airport marks ride-app pickup stands at Terminal 1 and Terminal 2; the fare is shown in the app." },
 ];
 
 const harukaVsRapitRows = [
@@ -305,7 +350,7 @@ const tips = [
 
 const faqItems = [
   {
-    q: "How do I get from Kansai Airport to Osaka city?",
+    q: "What is the best way to get from Kansai Airport to Osaka?",
     a: "By train for most hotels: the Nankai Rapi:t to Namba from 34 minutes for ¥1,410 (Rapi:t Digital Ticket), and the JR Haruka to Osaka Station (Umeda) or Shin-Osaka in about 45 to 50 minutes for ¥1,900 on the HARUKA One-way Ticket. The limousine bus is ¥1,400 to Namba (OCAT) and ¥1,800 to Osaka Station or Universal Studios Japan, with bags in the hold.",
   },
   {
@@ -313,12 +358,12 @@ const faqItems = [
     a: "Nankai's Airport Express, at the ¥970 ordinary fare in about 43 minutes, with no seat ticket and ICOCA accepted. The Rapi:t is ¥440 more at ¥1,410 on the Digital Ticket and about 9 minutes faster; the limousine bus to OCAT is ¥1,400 in about 50 minutes.",
   },
   {
-    q: "Is a private transfer from KIX worth it?",
-    a: "For three or four people with luggage, often yes: it is priced per car, while a metered taxi to Namba is about ¥23,320 with tolls and Uber's 12-month average for KIX to Namba is about ¥23,339. MK's flat-rate taxi is from ¥16,400 to Umeda plus tolls, booked ahead. For one or two travellers the ¥970–¥1,900 train is far cheaper.",
+    q: "How much is a private airport transfer in Osaka?",
+    a: "Priced per car, not per person: MK's flat-rate taxi from KIX is ¥15,400 to Chuo-ku (Namba) and ¥16,400 to Kita-ku (Umeda) plus tolls and ¥1,000 parking, about ¥18,660 in all to Namba; Airport Taxi's fixed fare is ¥22,790 to any Osaka City ward with tolls included; a metered taxi is about ¥23,320. For four people that is about ¥4,665 each by MK against ¥1,410 on the Rapi:t, so a car buys door-to-door comfort, not a saving.",
   },
   {
-    q: "How late do trains run from Kansai Airport?",
-    a: "The last Haruka leaves at about 22:16 (Osaka Station about 23:03). After the trains, the limousine bus to Osaka Station runs at 23:45 (¥1,800) and a cashless late-night bus at 0:15 (¥2,700, about 1:13 arrival); the last bus to Kyoto is 23:20. After that it is a pre-booked private car or a taxi, which costs 20% more from 22:00 to 5:00. Check Nankai's timetable for its last train on your date.",
+    q: "What if you land at KIX late at night?",
+    a: "The last Haruka leaves at about 22:16 (Osaka Station about 23:03). After the trains, the limousine bus to Osaka Station runs at 23:45 (¥1,800) and a cashless late-night bus at 0:15 (¥2,700, about 1:13 arrival); the last bus to Kyoto is 23:20. After that it is a car booked before you fly (Airport Taxi adds ¥3,500 from 22:00 to 5:59) or a taxi, which costs 20% more from 22:00 to 5:00. Shared shuttles such as Green Tomato's take arrivals only up to 20:30.",
   },
   {
     q: "How do I get from KIX to Itami?",
@@ -416,10 +461,10 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
           </h1>
           <p className={styles.heroSubtitle}>
             The fastest ride from Kansai (KIX) and Itami to Namba, Umeda, Shin-Osaka, USJ and Kyoto in one table, then
-            Uber, taxi and shared or private transfers side by side.
+            private transfers, flat-rate taxis, shuttles and ride apps side by side, with the cost for 1 to 5 people.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "Airport × destination table", "Uber vs taxi vs private car"].map((t) => (
+            {[`Updated ${updated.label}`, "Airport × destination table", "Private transfer vs taxi vs train"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -431,18 +476,19 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
       <div className={styles.content}>
         {/* The answer, in the first body paragraph */}
         <p className={styles.bodyText}>
-          <strong>KIX to Namba is fastest on the Nankai Rapi:t, from 34 minutes for ¥1,410</strong> on the Rapi:t
-          Digital Ticket, and cheapest on Nankai&apos;s Airport Express, about 43 minutes for the ¥970 ordinary fare.{" "}
-          <strong>KIX to Umeda (Osaka Station) and Shin-Osaka is fastest on the JR Haruka, about 45 to 50 minutes for
-          ¥1,900</strong> on the HARUKA One-way Ticket, and the limousine bus to Osaka Station is ¥1,800 in about 60
-          minutes. <strong>From Itami, the limousine bus to Umeda is ¥650 in about 25 to 30 minutes.</strong>
+          <strong>KIX to Namba is cheapest on Nankai&apos;s Airport Express, ¥970 in about 43 minutes, and fastest on
+          the Rapi:t, from 34 minutes for ¥1,410</strong>; Umeda is ¥1,900 and about 47 minutes on the JR Haruka, and
+          from Itami the bus to Umeda is ¥650. <strong>A pre-booked car is priced per car</strong>: MK&apos;s flat-rate
+          taxi to Namba comes to about ¥18,660 with tolls and airport parking, and Airport Taxi&apos;s fixed fare is
+          ¥22,790 to any Osaka City ward. <strong>So even for four people (about ¥4,665 each against ¥1,410 on the
+          Rapi:t) the train stays cheaper; book the car for three or more with big cases, small children or a landing
+          after 22:00.</strong>
         </p>
         <p className={styles.bodyText}>
-          Door to door, a metered taxi from KIX is about ¥23,320 to Namba and ¥24,400 to Umeda with tolls, Uber&apos;s
-          12-month average to Namba is about ¥23,339, and MK&apos;s pre-booked flat-rate taxi is from ¥16,400 to Umeda
-          plus tolls. Landing late, the last Haruka leaves at about 22:16 and the last bus to Osaka Station at 0:15
-          (cashless). Fares from Nankai, JR West, Kansai Airport and Kansai Airport Transportation re-checked{" "}
-          {RECHECKED}; Itami buses {CHECKED}.
+          Landing late, the last Haruka leaves at about 22:16 and the last bus to Osaka Station at 0:15 (cashless);
+          after that it is a car booked ahead or a taxi with 20% added. Fares from Nankai, JR West, Kansai Airport,
+          Kansai Airport Transportation, MK and Airport Taxi re-checked {checkedLabel(R05_CHECKED)}; Itami buses{" "}
+          {CHECKED}.
         </p>
 
         {/* P01 (11 Dec 2026): Simbye-first eSIM line before the first heading; no eSIM link sat above it. */}
@@ -453,10 +499,10 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
         {/* Destination x mode answer table */}
         <section className={styles.comparisonSection} id="by-destination">
           <span className={styles.sectionLabel}>Airport × destination</span>
-          <h2 className={styles.sectionTitle}>How do I get from Kansai Airport to Osaka city?</h2>
+          <h2 className={styles.sectionTitle}>What is the best way to get from Kansai Airport to Osaka?</h2>
           <p className={styles.bodyText}>
             Take the Rapi:t to Namba and the Haruka to Umeda, Shin-Osaka or Kyoto; take the limousine bus to USJ or with
-            big suitcases. Find your airport and hotel area below: the first row is the short answer, and the last
+            big suitcases, and a pre-booked car for a group with bags or a landing after midnight. Find your airport and hotel area below: the first row is the short answer, and the last
             column says what still runs after a late landing.
           </p>
           <div className={styles.tableWrap}>
@@ -563,34 +609,36 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
           </p>
         </section>
 
-        {/* Train vs bus vs private */}
+        {/* R05 (22 Dec 2026): every transfer mode in one table, then the group-size break-even */}
         <section className={styles.comparisonSection} id="door-to-door">
-          <span className={styles.sectionLabel}>Uber vs taxi vs Klook transfer</span>
-          <h2 className={styles.sectionTitle}>Is a private transfer from KIX worth it?</h2>
+          <span className={styles.sectionLabel}>Private transfer vs shuttle vs taxi vs train</span>
+          <h2 className={styles.sectionTitle}>How much is a private airport transfer in Osaka?</h2>
           <p className={styles.bodyText}>
-            For three or four people with luggage, often yes, because a private car is priced per car while a metered
-            taxi to Namba is about ¥23,320 and Uber&apos;s 12-month average for the same ride is about ¥23,339. For one
-            or two travellers the train at ¥970 to ¥1,900 a head is far cheaper; a shared transfer sits in between and
-            takes you to the hotel door.
+            A private car is priced per car: MK&apos;s flat-rate taxi from KIX is ¥15,400 to Chuo-ku (Namba) and ¥16,400
+            to Kita-ku (Umeda) plus tolls, and Airport Taxi&apos;s fixed fare is ¥22,790 to any Osaka City ward with
+            tolls included. Shared shuttles charge per person (¥8,800 to an Osaka hotel, ¥4,300 to Kyoto), and the
+            train or bus is ¥650 to ¥2,800 a head.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Door-to-door option", "Price", "Charged", "Booking", "Hours"].map((h) => (
+                    {["Mode", "KIX → Namba", "KIX → Umeda", "KIX → Kyoto", "Itami → Umeda", "Luggage", "Late arrival"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {doorRows.map((row, i) => (
+                  {transferRows.map((row, i) => (
                     <tr key={row.mode} style={i === 0 ? { fontWeight: 700 } : undefined}>
                       <td className={styles.tdProvider}>{row.mode}</td>
-                      <td className={styles.tdPrice}>{row.price}</td>
-                      <td>{row.per}</td>
-                      <td>{row.book}</td>
-                      <td>{row.hours}</td>
+                      <td>{row.namba}</td>
+                      <td>{row.umeda}</td>
+                      <td>{row.kyoto}</td>
+                      <td>{row.itami}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.bags}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.late}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -598,32 +646,105 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-12-11 —{" "}
+            Last checked: {R05_CHECKED} —{" "}
             <a href={OFFICIAL_SOURCES[8].url} target="_blank" rel="noopener noreferrer">Kansai Airport&apos;s taxi page</a>{" "}
-            (approximate metered totals with bridge and expressway tolls, the 20% night rate and MK&apos;s flat-rate
-            examples),{" "}
-            <a href="https://www.uber.com/global/en/r/routes/kix-to-osaka-namba-osaka-osaka-jp/" target="_blank" rel="noopener noreferrer">Uber&apos;s KIX to Osaka Namba route page</a>{" "}
-            (an average, not a quote) and{" "}
-            <a href={OFFICIAL_SOURCES[6].url} target="_blank" rel="noopener noreferrer">Green Tomato&apos;s KIX shuttle page</a>.
-            Klook prices change by date and car size, so they are not quoted here: check them on the listing.
+            (metered totals with tolls, the 20% night rate, MK&apos;s Kyoto example, the Yasaka shuttle and the ride-app
+            stands),{" "}
+            <a href={MK_URL} target="_blank" rel="noopener noreferrer">MK&apos;s airport flat-rate table</a>{" "}
+            (one way per car, tolls extra, ¥1,000 parking for a KIX pickup and ¥300 at Itami),{" "}
+            <a href={airportTaxiSources.rates} target="_blank" rel="noopener noreferrer">Airport Taxi&apos;s rates</a>{" "}
+            (per vehicle, tolls included),{" "}
+            <a href={OFFICIAL_SOURCES[6].url} target="_blank" rel="noopener noreferrer">Green Tomato</a>,{" "}
+            <a href={OFFICIAL_SOURCES[3].url} target="_blank" rel="noopener noreferrer">Kansai Airport Transportation</a>,{" "}
+            <a href={OFFICIAL_SOURCES[1].url} target="_blank" rel="noopener noreferrer">Nankai</a> and{" "}
+            <a href={OFFICIAL_SOURCES[0].url} target="_blank" rel="noopener noreferrer">JR West</a>. Klook prices change by
+            date and car size, and ride-app fares are set in the app, so neither is quoted here.
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={kixSharedTransferUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
-              Check price: shared KIX transfer (Klook) →
-            </KlookLink>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }} data-placement="r05-transfer-table">
             <KlookLink href={kixPrivateTransferUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
-              Check price: private KIX car (Klook) →
+              Book a private KIX transfer on Klook →
             </KlookLink>
-            <KlookLink href={kixLimousineUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
-              Check the limousine bus on Klook →
+            <KlookLink href={kixSharedTransferUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              Shared KIX transfer on Klook →
             </KlookLink>
+            <a href={airportTaxiUrls.rates} target="_blank" rel={INBOUND_REL} className={styles.pickCta}>
+              Airport Taxi: KIX to Osaka ¥22,790 per car →
+            </a>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.86rem", color: "var(--text-muted)" }}>
+            Airport Taxi&apos;s Alphard takes up to 5 people and 1–4 suitcases; the driver waits 30 minutes free at the
+            airport, cancellation is free until 18:00 JST the day before, and 22:00–5:59 adds {AT_NIGHT}. There are no
+            child seats, so a family with a toddler should ask Klook&apos;s listing or MK. (Affiliate links.)
+          </p>
           <p className={styles.bodyText}>
             Staying near the park? Our <Link href="/guides/attractions/usj-hotels">USJ hotels guide</Link> has the
             direct bus from Kansai Airport to Universal City, and the seven official{" "}
             <Link href="/guides/attractions/usj-hotels#official-hotels">hotels near Universal Studios Japan</Link> are
             all 1 to 4 minutes on foot from the gates.
           </p>
+        </section>
+
+        <section className={styles.comparisonSection} id="taxi-worth-it">
+          <span className={styles.sectionLabel}>Group size</span>
+          <h2 className={styles.sectionTitle}>Is a taxi from KIX to Namba worth it?</h2>
+          <p className={styles.bodyText}>
+            On price, no: the train is cheaper at every group size. With four people a flat-rate MK car to Namba is about
+            ¥4,665 each (¥18,660 with tolls and parking) against ¥1,410 on the Rapi:t, so the car costs about ¥3,255
+            more a head; it is worth that for big cases, small children, a hotel far from the station or a landing after
+            22:00, when a taxi from the rank adds 20%.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["KIX → Namba, whole group", "1 person", "2 people", "3 people", "4 people", "5 people"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {groupRows.map((row, i) => (
+                    <tr key={row.mode} style={i === 0 ? { fontWeight: 700 } : undefined}>
+                      <td className={styles.tdProvider}>{row.mode}</td>
+                      <td className={styles.tdPrice}>{row.p1}</td>
+                      <td className={styles.tdPrice}>{row.p2}</td>
+                      <td className={styles.tdPrice}>{row.p3}</td>
+                      <td className={styles.tdPrice}>{row.p4}</td>
+                      <td className={styles.tdPrice}>{row.p5}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
+            Last checked: {R05_CHECKED}. Adult fares. MK = ¥15,400 flat rate to
+            Chuo-ku + ¥2,260 tolls (Kansai Airport&apos;s estimate to central Osaka) + ¥1,000 KIX parking; 5 people =
+            MK&apos;s Alphard (+¥2,000). Metered taxi = Kansai Airport&apos;s approximate total with tolls, by day.
+            Sources:{" "}
+            <a href={MK_URL} target="_blank" rel="noopener noreferrer">MK</a>,{" "}
+            <a href={airportTaxiSources.rates} target="_blank" rel="noopener noreferrer">Airport Taxi</a>,{" "}
+            <a href={OFFICIAL_SOURCES[8].url} target="_blank" rel="noopener noreferrer">Kansai Airport</a>,{" "}
+            <a href="https://kensaku.nankai.co.jp/pc/U1" target="_blank" rel="noopener noreferrer">Nankai fare search</a>,{" "}
+            <a href={OFFICIAL_SOURCES[1].url} target="_blank" rel="noopener noreferrer">Nankai Rapi:t</a>.
+          </p>
+          <p className={styles.bodyText}>
+            To Kyoto the gap narrows: four HARUKA One-way Tickets are ¥10,800, four seats on the Yasaka shared shuttle
+            ¥17,200, and MK&apos;s flat rate to Kyoto Station (Hachijo Exit) from ¥23,800 plus ¥4,360 tolls and ¥1,000
+            parking, about ¥7,290 each. Itami is the one airport where a car is close to the bus: MK is ¥5,700 to Kita-ku
+            (Umeda) plus tolls and ¥300 parking, against ¥650 a head on the bus. Sending the cases on instead is another
+            way round it — see{" "}
+            <Link href="/guides/transport/japan-luggage-delivery">luggage delivery in Japan</Link>.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }} data-placement="r05-group-table">
+            <KlookLink href={kixPrivateTransferUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              Private KIX car for the family (Klook) →
+            </KlookLink>
+            <KlookLink href={nankaiRapitUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              Rapi:t ticket on Klook →
+            </KlookLink>
+          </div>
         </section>
 
         {/* Quick Answer Box */}
@@ -916,8 +1037,10 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>Between the two airports</span>
           <h2 className={styles.sectionTitle}>How do I get from KIX to Itami?</h2>
           <p className={styles.bodyText}>
-            Yes, a direct limousine bus: about 1 hour 10 to 15 minutes from Terminal 1 and ¥2,200 for an adult. It is
-            infrequent, with 8 departures a day from Terminal 1, so check the times against your flight first.
+            Take the direct limousine bus: about 1 hour 10 to 15 minutes from Terminal 1 and ¥2,200 for an adult (last
+            bus 19:10, rechecked {checkedLabel(R05_CHECKED)}). It is infrequent, with 8 departures a day from Terminal 1,
+            so check the times against your flight first; a metered taxi between the airports is about ¥28,630 with
+            tolls (Kansai Airport&apos;s taxi page).
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1007,12 +1130,13 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
         {/* Late night */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Late arrivals</span>
-          <h2 className={styles.sectionTitle}>How late do trains run from Kansai Airport?</h2>
+          <h2 className={styles.sectionTitle} id="late-night">What if you land at KIX late at night?</h2>
           <p className={styles.bodyText}>
             The last Haruka leaves Kansai Airport at about 22:16 (Osaka Station about 23:03); after it, the bus to Osaka
             Station runs at 23:45 and a cashless late-night bus at 0:15 from Terminal 1 (about 1:13 at Osaka Station).
-            After 0:15 the way in is a private car booked before you fly or a taxi with a 20% night surcharge, and
-            shared shuttles such as Green Tomato&apos;s take arrivals only up to 20:30.
+            After 0:15 the way in is a car booked before you fly (Airport Taxi ¥22,790 + {AT_NIGHT} at night, or
+            MK&apos;s flat rate) or a taxi from the rank with 20% added, and shared shuttles such as Green Tomato&apos;s
+            take arrivals only up to 20:30.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1037,15 +1161,22 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-12-03 for the Osaka Station buses on{" "}
-            <a href="https://www.kate.co.jp/en/timetable/detail/UM" target="_blank" rel="noopener noreferrer">Kansai Airport Transportation</a>;
-            Haruka and OCAT times {CHECKED}, taxi surcharge {TAXI_CHECKED} (Kansai Airport). Nankai&apos;s last train is
-            not confirmed here from an operator page, so check Nankai&apos;s timetable search for your date.
+            Last checked: {R05_CHECKED} for the Osaka Station and OCAT buses on{" "}
+            <a href="https://www.kate.co.jp/en/timetable/detail/UM" target="_blank" rel="noopener noreferrer">Kansai Airport Transportation</a>,
+            the taxi surcharge and ride-app stands on{" "}
+            <a href={OFFICIAL_SOURCES[8].url} target="_blank" rel="noopener noreferrer">Kansai Airport&apos;s taxi page</a>,{" "}
+            <a href={MK_URL} target="_blank" rel="noopener noreferrer">MK</a> and{" "}
+            <a href={airportTaxiSources.home} target="_blank" rel="noopener noreferrer">Airport Taxi</a>; Haruka times{" "}
+            {CHECKED}. Nankai&apos;s last train is not confirmed here from an operator page, so check Nankai&apos;s
+            timetable search for your date.
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }} data-placement="r05-late-night">
             <KlookLink href={kixPrivateTransferUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
               Book a late-night private KIX car on Klook →
             </KlookLink>
+            <a href={airportTaxiUrls.rates} target="_blank" rel={INBOUND_REL} className={styles.pickCta}>
+              Airport Taxi: fixed fare, 24/7 →
+            </a>
           </div>
         </section>
 

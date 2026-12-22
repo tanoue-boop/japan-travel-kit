@@ -665,7 +665,10 @@ export default function Kansai5DayItineraryPage({ updated }: { updated: PageUpda
             <Link href="/guides/transport/kansai-airport-to-kyoto">Kansai Airport to Kyoto</Link>. Four people
             with luggage on Day 1? The{" "}
             <Link href="/guides/transport/osaka-airport-transfer#door-to-door">Osaka airport transfer</Link>{" "}
-            table compares a private car with Uber and the metered taxi.
+            table compares a private car with MK&apos;s flat-rate taxi (¥15,400 to Namba plus tolls), Airport Taxi and the
+            metered taxi, and the{" "}
+            <Link href="/guides/transport/osaka-airport-transfer#taxi-worth-it">Kansai Airport transfer</Link> cost for four people sets it against the
+            Rapi:t.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={nankaiRapitUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

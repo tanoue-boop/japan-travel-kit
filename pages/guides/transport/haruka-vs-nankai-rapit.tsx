@@ -375,6 +375,9 @@ export default function HarukaVsNankaiRapitPage({ updated }: { updated: PageUpda
               <Link href="/guides/transport/osaka-airport-transfer#by-destination" style={{ fontWeight: 600 }}>KIX to Osaka</Link>{" "}
               are there too. Going straight to Kyoto? The HARUKA, the limousine bus and the shared shuttle are compared in{" "}
               <Link href="/guides/transport/kansai-airport-to-kyoto" style={{ fontWeight: 600 }}>Kansai Airport to Kyoto</Link>.
+              Four people with cases? The{" "}
+              <Link href="/guides/transport/osaka-airport-transfer#taxi-worth-it" style={{ fontWeight: 600 }}>Kansai Airport transfer</Link> table works out
+              that a flat-rate car to Namba is about ¥4,665 each against ¥1,410 on the Rapi:t.
             </p>
           </div>
         </div>

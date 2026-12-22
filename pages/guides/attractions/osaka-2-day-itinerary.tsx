@@ -988,7 +988,9 @@ export default function Osaka2DayItineraryPage({ updated }: { updated: PageUpdat
             <Link href="/guides/transport/haruka-vs-nankai-rapit">HARUKA vs Nankai Rapi:t comparison</Link>{" "}
             sets the two airport trains against each other, and our{" "}
             <Link href="/guides/transport/osaka-airport-transfer">Osaka airport transfer</Link> guide sets
-            train, limousine bus and private car against each other for Namba, Umeda and Itami.
+            train, limousine bus and private car against each other for Namba, Umeda and Itami; its{" "}
+            <Link href="/guides/transport/osaka-airport-transfer#taxi-worth-it">Kansai Airport transfer</Link> table shows the train is cheaper even for
+            four (a flat-rate car to Namba is about ¥18,660 with tolls and parking).
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shinkansenTokyoOsaka.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

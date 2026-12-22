@@ -38,6 +38,7 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import { NEXT_STEP_PLACEMENT } from "../../../../lib/next-step";
 import { HOTEL_AREAS, hotelAreaUrl } from "../../../../lib/hotel-stay";
+import { AT_NIGHT, INBOUND_REL, airportTaxiSources, airportTaxiUrls } from "../../../../lib/inbound-partners";
 
 // Korean edition of /guides/transport/osaka-airport-transfer, as of 2026-12-08 (task
 // jtk-20261207-TR02). Same sections, tables, FAQ (5) and Klook CTAs as the English page, in the
@@ -52,6 +53,10 @@ import { HOTEL_AREAS, hotelAreaUrl } from "../../../../lib/hotel-stay";
 // 2026-12-11 (task jtk-20261211-R01): the same airport x destination table, Uber / taxi / Klook
 // door-to-door table, question headings and FAQ as the English page; Nankai's ¥970 ordinary fare
 // (kensaku.nankai.co.jp), Kansai Airport's taxi table and Uber's route-page average as read there.
+// 2026-12-22 (task jtk-20261222-R05): mirrors the English rebuild — every transfer mode x destination
+// table, the group-size break-even table, the late-arrival rows for Airport Taxi / MK / ride apps, and
+// the renamed H2s and FAQ. MK (mk-group.co.jp/osaka/airport/) and Airport Taxi (airport-taxi.tokyo
+// /en/rates) figures as read on the English page. Uber's route-page average is no longer quoted.
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/transport/osaka-airport-transfer";
@@ -64,6 +69,10 @@ const CHECKED = dateLabel("2026-11-23", LOCALE);
 const TAXI_CHECKED = dateLabel("2026-12-11", LOCALE);
 const RECHECKED = dateLabel("2026-12-11", LOCALE);
 const OLD_CHECKED = dateLabel("2026-11-06", LOCALE);
+/** Every mode table, the break-even table and the late-arrival table were re-read on this date. */
+const R05_CHECKED = "2026-12-22";
+const R05_LABEL = dateLabel(R05_CHECKED, LOCALE);
+const MK_URL = "https://www.mk-group.co.jp/osaka/airport/";
 
 const OFFICIAL_SOURCES = [
   { name: "JR 서일본 HARUKA 편도 티켓", url: "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/" },
@@ -114,15 +123,35 @@ const answerRows = [
   { route: "간사이 공항 → 이타미 공항", fastest: "직행 리무진 버스", time: "약 70~75분", fare: "¥2,200", cheapest: "직행 리무진 버스, ¥2,200", late: "제1터미널 막차 19:10, 택시 약 ¥28,630" },
 ];
 
-/** 표 2: 호텔 앞까지 가는 방법. 우버, 택시, 정액 택시, 합승, 전용 차량. 클룩 가격은 적지 않습니다. */
-const doorRows = [
-  { mode: "결론", price: "1~2명: 열차. 짐이 있는 3~4명: 차량 1대당 요금인 정액 택시나 전용 차량", per: "—", book: "출국 전에 차량 예약", hours: "0:15 이후: 전용 차량이나 택시" },
-  { mode: "우버(간사이 공항 → 난바)", price: "약 ¥23,339, 우버의 최근 12개월 평균이며 고정 요금이 아님", per: "차량 1대당", book: "도착 후 앱에서", hours: "시간 제한 없음, 주변 차량 상황에 따라" },
-  { mode: "미터기 요금 택시", price: "난바(주오구) 약 ¥23,320, 우메다(기타구) 약 ¥24,400, 통행료 포함", per: "차량 1대당", book: "택시 승강장, 예약 불필요", hours: "심야에도 운행, 22:00~5:00 20% 할증" },
-  { mode: "정액 택시(MK)", price: "오사카 우메다까지 ¥16,400부터, 고속도로 통행료 별도", per: "차량 1대당", book: "예약 필수", hours: "24시간 전화 예약 가능" },
-  { mode: "합승 픽업(클룩)", price: "클룩에서 가격 확인", per: "1인당", book: "출국 전에", hours: "픽업 시간은 상품 페이지에서" },
-  { mode: "합승 셔틀(그린 토마토)", price: "¥8,800", per: "1인당, 짐 2개", book: "최소 2일 전", hours: "5:00~20:30 도착 편만" },
-  { mode: "전용 차량(클룩)", price: "클룩에서 가격 확인", per: "차량 1대당", book: "출국 전에", hours: "24시간 서비스로 안내" },
+/**
+ * 표 2(R05, 2026-12-22): 교통수단 × 목적지. 간사이 공항 → 난바 / 우메다 / 교토, 이타미 공항 → 우메다,
+ * 짐과 늦은 도착 열 포함. 첫 줄이 결론입니다. 클룩 가격과 차량 호출 앱 요금은 운영사가 공개하지 않으므로 적지 않습니다.
+ */
+const transferRows = [
+  { mode: "결론", namba: "열차 ¥970~¥1,410", umeda: "열차 ¥1,210~¥1,900", kyoto: "하루카 ¥2,700", itami: "버스 ¥650", bags: "큰 캐리어나 3명 이상: 차량 1대당 요금인 픽업", late: "0:15 이후: 미리 예약한 차량이나 택시" },
+  { mode: "열차(난카이 / JR)", namba: "공항급행 ¥970, 43분 · 라피트 ¥1,410, 34분", umeda: "JR 쾌속 ¥1,210, 65~70분 · 하루카 ¥1,900, 47분", kyoto: "하루카 ¥2,700, 75분", itami: "모노레일 ¥200 + 한큐", bags: "직접 운반, 라피트와 하루카에는 짐 보관대", late: "하루카 막차 약 22:16" },
+  { mode: "리무진 버스", namba: "OCAT까지 ¥1,400, 50분", umeda: "¥1,800, 60분", kyoto: "¥2,800, 85~90분", itami: "¥650, 25~30분", bags: "짐칸에 싣고 예약 불필요", late: "오사카역행 23:45, 0:15(¥2,700, 현금 결제 불가), 교토행 23:20" },
+  { mode: "합승 셔틀", namba: "그린 토마토 1인 ¥8,800", umeda: "그린 토마토 1인 ¥8,800", kyoto: "야사카 1인 ¥4,300", itami: "—", bags: "그린 토마토: 1인 짐 2개", late: "그린 토마토는 5:00~20:30 도착 편, 야사카는 2일 전 12:00까지 예약" },
+  { mode: "정액 택시(MK)", namba: "주오구 ¥15,400, 나니와구 ¥14,800", umeda: "기타구 ¥16,400", kyoto: "¥23,800부터(하치조 출구)", itami: "기타구 ¥5,700", bags: "차량 1대당, 알파드(5인승) +¥2,000, 하이에이스(9인승) +¥8,000", late: "예약 필수, 24시간 전화 예약. 통행료와 공항 주차료 별도" },
+  { mode: "정액 차량(Airport Taxi)", namba: "¥22,790(오사카시 전 구)", umeda: "¥22,790", kyoto: "¥32,860(중심부 구)", itami: "¥22,790(오사카시)", bags: "알파드: 최대 5명, 캐리어 1~4개, 유아용 카시트 없음", late: "24시간 연중무휴, 22:00~5:59 +¥3,500, 통행료 포함" },
+  { mode: "미터기 요금 택시", namba: "통행료 포함 약 ¥23,320, 50분", umeda: "약 ¥24,400, 50분", kyoto: "약 ¥43,150, 100분", itami: "—", bags: "차량 트렁크 크기만큼", late: "택시 승강장은 밤새 운영, 22:00~5:00 20% 할증" },
+  { mode: "전용 차량(클룩)", namba: "클룩에서 가격 확인", umeda: "클룩에서 가격 확인", kyoto: "클룩에서 가격 확인", itami: "클룩에서 가격 확인", bags: "예약할 때 차량 크기 선택", late: "24시간 서비스로 안내" },
+  { mode: "우버, DiDi, GO(앱)", namba: "앱에 요금 표시", umeda: "앱에 요금 표시", kyoto: "앱에 요금 표시", itami: "—", bags: "배차되는 차량에 따라 다름", late: "제1·제2터미널에 차량 호출 앱 승차장" },
+];
+
+/**
+ * 표 3(R05): 간사이 공항 → 난바(주오구), 일행 인원별 총액. MK = 정액 ¥15,400 + 통행료 ¥2,260(간사이 공항의
+ * 오사카 중심부 추정치) + 간사이 공항 주차료 ¥1,000, 5명은 알파드(+¥2,000). Airport Taxi 알파드는 5인승, 통행료 포함.
+ * 미터기 택시의 탑승 인원은 간사이 공항이 안내하지 않으므로 5명 칸은 비워 둡니다.
+ */
+const groupRows = [
+  { mode: "결론", p1: "열차", p2: "열차", p3: "열차", p4: "열차(차량은 1인 +¥3,255)", p5: "열차(차량은 1인 +¥2,722)" },
+  { mode: "난카이 공항급행(1인 ¥970)", p1: "¥970", p2: "¥1,940", p3: "¥2,910", p4: "¥3,880", p5: "¥4,850" },
+  { mode: "라피트(1인 ¥1,410)", p1: "¥1,410", p2: "¥2,820", p3: "¥4,230", p4: "¥5,640", p5: "¥7,050" },
+  { mode: "MK 정액 택시, 통행료 + 주차료", p1: "¥18,660", p2: "¥18,660", p3: "¥18,660", p4: "¥18,660", p5: "¥20,660" },
+  { mode: "— MK 1인당", p1: "¥18,660", p2: "¥9,330", p3: "¥6,220", p4: "¥4,665", p5: "¥4,132" },
+  { mode: "Airport Taxi(정액, 통행료 포함)", p1: "¥22,790", p2: "¥22,790", p3: "¥22,790", p4: "¥22,790", p5: "¥22,790" },
+  { mode: "미터기 요금 택시(약)", p1: "¥23,320", p2: "¥23,320", p3: "¥23,320", p4: "¥23,320", p5: "—" },
 ];
 
 const kixOptions = [
@@ -178,8 +207,11 @@ const lateRows = [
   { option: "리무진 버스, 오사카역행", last: "제1터미널 23:45", note: "¥1,800, 일반 요금이 적용되는 마지막 버스입니다." },
   { option: "심야 버스, 오사카역행", last: "제1터미널 0:15", note: "오사카역 약 1:13 도착. 성인 ¥2,700, 어린이 ¥1,350(11월 23일 확인). 현금은 받지 않으며, 만석이어도 추가 버스는 운행하지 않습니다." },
   { option: "전용 차량(클룩)", last: "사전 예약 시 시간 제한 없음", note: "클룩은 간사이 공항 전용 차량을 24시간 서비스로 안내합니다. 차량 1대당 요금이며 출국 전에 예약합니다." },
+  { option: "정액 차량(Airport Taxi)", last: "24시간 연중무휴, 사전 예약", note: "오사카시 모든 구까지 ¥22,790(통행료 포함), 22:00~5:59에는 +¥3,500. 1:00~4:00 예약은 2일 전 18:00까지만 무료로 취소할 수 있습니다." },
+  { option: "정액 택시(MK)", last: "사전 예약", note: "주오구(난바) ¥15,400, 기타구(우메다) ¥16,400이며 통행료와 간사이 공항 주차료 ¥1,000은 별도입니다. 예약 전화는 24시간 받습니다." },
   { option: "심야 버스, 난카이 난바행", last: "운행 중단", note: "간사이 공항 교통은 이 노선을 운행하지 않는다고 안내합니다." },
-  { option: "택시", last: "심야에도 운행", note: "간사이 공항의 요금 안내 페이지에 따르면 22:00~5:00에는 20%가 할증됩니다." },
+  { option: "택시", last: "심야에도 운행", note: "간사이 공항의 요금 안내 페이지에 따르면 22:00~5:00에는 20%가 할증되므로 난바까지 약 ¥27,530입니다(요금 ¥21,060에 20% 할증, 여기에 통행료 ¥2,260)." },
+  { option: "우버, DiDi, GO", last: "주변 차량 상황에 따라", note: "간사이 공항은 제1터미널과 제2터미널에 차량 호출 앱 승차장을 안내하며, 요금은 앱에 표시됩니다." },
 ];
 
 const harukaVsRapitRows = [
@@ -260,7 +292,7 @@ const tips = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "간사이 공항에서 오사카 시내까지 어떻게 가나요?",
+    q: "간사이 공항에서 오사카까지 가장 좋은 방법은 무엇인가요?",
     a: "대부분의 호텔은 열차로 이동하는 것이 편리합니다. 난바까지는 난카이 라피트가 라피트 디지털 티켓으로 최단 34분, ¥1,410이고, 오사카역(우메다)이나 신오사카까지는 JR 하루카가 HARUKA 편도 티켓으로 약 45~50분, ¥1,900입니다. 리무진 버스는 난바(OCAT)까지 ¥1,400, 오사카역과 유니버설 스튜디오 재팬까지 ¥1,800이며 짐은 짐칸에 싣습니다.",
   },
   {
@@ -268,12 +300,12 @@ const faqItems: FaqItem[] = [
     a: "난카이 공항급행입니다. 일반 운임 ¥970로 약 43분 걸리며 지정석 승차권이 필요 없고 ICOCA로 탈 수 있습니다. 라피트는 디지털 티켓 ¥1,410으로 ¥440 비싸고 약 9분 빠르며, OCAT행 리무진 버스는 약 50분, ¥1,400입니다.",
   },
   {
-    q: "간사이 공항 전용 차량은 이용할 만한가요?",
-    a: "짐이 있는 3~4인 일행이라면 대체로 이용할 만합니다. 전용 차량은 차량 1대당 요금인데, 난바까지 미터기 요금 택시는 통행료 포함 약 ¥23,320이고 우버의 간사이 공항 → 난바 최근 12개월 평균은 약 ¥23,339입니다. MK 정액 택시는 우메다까지 ¥16,400부터(통행료 별도)이며 예약이 필요합니다. 1~2명이라면 ¥970~¥1,900인 열차가 훨씬 저렴합니다.",
+    q: "오사카 공항 픽업(전용 차량) 요금은 얼마인가요?",
+    a: "1인당이 아니라 차량 1대당 요금입니다. 간사이 공항에서 MK 정액 택시는 주오구(난바) ¥15,400, 기타구(우메다) ¥16,400에 통행료와 주차료 ¥1,000이 더해져 난바까지 총 약 ¥18,660이고, Airport Taxi 정액 요금은 통행료 포함 오사카시 모든 구까지 ¥22,790, 미터기 요금 택시는 약 ¥23,320입니다. 4명이면 MK가 1인 약 ¥4,665로 라피트 ¥1,410보다 비싸므로, 차량은 돈을 아끼는 방법이 아니라 호텔 앞까지 편하게 가는 방법입니다.",
   },
   {
-    q: "간사이 공항에서 출발하는 열차 막차는 몇 시인가요?",
-    a: "하루카 막차는 약 22:16(오사카역 약 23:03 도착)입니다. 열차 운행이 종료된 후에는 오사카역행 리무진 버스가 23:45(¥1,800), 현금 결제 불가 심야 버스가 0:15(¥2,700, 약 1:13 도착)에 있고, 교토행 버스 막차는 23:20입니다. 그 이후에는 미리 예약한 전용 차량이나 택시를 타야 하며, 택시는 22:00~5:00에 20% 할증됩니다. 난카이 막차는 이용 날짜의 난카이 시간표에서 확인하세요.",
+    q: "간사이 공항에 밤늦게 도착하면 어떻게 하나요?",
+    a: "하루카 막차는 약 22:16(오사카역 약 23:03 도착)입니다. 열차 운행이 종료된 후에는 오사카역행 리무진 버스가 23:45(¥1,800), 현금 결제 불가 심야 버스가 0:15(¥2,700, 약 1:13 도착)에 있고, 교토행 버스 막차는 23:20입니다. 그 이후에는 출국 전에 예약한 차량(Airport Taxi는 22:00~5:59에 ¥3,500 추가)이나 택시를 타야 하며, 택시는 22:00~5:00에 20% 할증됩니다. 그린 토마토 같은 합승 셔틀은 20:30 도착 편까지만 이용할 수 있습니다.",
   },
   {
     q: "간사이 공항에서 이타미 공항까지 어떻게 가나요?",
@@ -425,10 +457,10 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           <p className={styles.eyebrow}>{updatedLabel} 업데이트</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            간사이 공항(KIX)과 이타미 공항에서 난바, 우메다, 신오사카, USJ, 교토까지 열차, 버스, 합승 셔틀, 전용 차량 중 가장 저렴한 방법과 가장 빠른 방법을 표 하나로 정리했습니다.
+            간사이 공항(KIX)과 이타미 공항에서 난바, 우메다, 신오사카, USJ, 교토까지 가장 빠른 방법을 표 하나로 정리하고, 전용 차량, 정액 택시, 합승 셔틀, 차량 호출 앱을 1~5명 기준 비용과 함께 비교했습니다.
           </p>
           <div className={styles.heroBadges}>
-            {[`${updatedLabel} 업데이트`, "공항 × 목적지 표", "우버, 택시, 전용 차량 비교"].map((t) => (
+            {[`${updatedLabel} 업데이트`, "공항 × 목적지 표", "전용 차량, 택시, 열차 비교"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -441,10 +473,10 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
         <Disclosure />
 
         <p className={styles.bodyText}>
-          <strong>간사이 공항에서 난바까지는 난카이 라피트가 라피트 디지털 티켓으로 최단 34분, ¥1,410으로 가장 빠르고, 난카이 공항급행이 일반 운임 ¥970, 약 43분으로 가장 저렴합니다.</strong> <strong>간사이 공항에서 우메다(오사카역)와 신오사카까지는 JR 하루카가 HARUKA 편도 티켓으로 약 45~50분, ¥1,900으로 가장 빠르며</strong>, 오사카역행 리무진 버스는 약 60분, ¥1,800입니다. <strong>이타미 공항에서 우메다까지는 리무진 버스로 약 25~30분, ¥650입니다.</strong>
+          <strong>간사이 공항에서 난바까지는 난카이 공항급행이 ¥970, 약 43분으로 가장 저렴하고, 라피트가 최단 34분, ¥1,410으로 가장 빠릅니다</strong>. 우메다는 JR 하루카로 ¥1,900, 약 47분이며, 이타미 공항에서 우메다까지는 버스로 ¥650입니다. <strong>미리 예약하는 차량은 차량 1대당 요금입니다</strong>. MK 정액 택시는 난바까지 통행료와 공항 주차료를 더해 약 ¥18,660이고, Airport Taxi 정액 요금은 오사카시 모든 구까지 ¥22,790입니다. <strong>그래서 4명이라도(1인 약 ¥4,665, 라피트는 ¥1,410) 열차가 더 저렴합니다. 3명 이상에 큰 캐리어가 있거나, 어린아이와 함께이거나, 22:00 이후에 도착한다면 차량을 예약하세요.</strong>
         </p>
         <p className={styles.bodyText}>
-          호텔 앞까지 간다면 간사이 공항에서 미터기 요금 택시는 통행료 포함 난바 약 ¥23,320, 우메다 약 ¥24,400이고, 우버의 난바행 최근 12개월 평균은 약 ¥23,339, 미리 예약하는 MK 정액 택시는 우메다까지 ¥16,400부터(통행료 별도)입니다. 늦게 도착한다면 하루카 막차는 약 22:16, 오사카역행 버스 막차는 0:15(현금 결제 불가)입니다. 난카이, JR 서일본, 간사이 공항, 간사이 공항 교통의 요금은 {RECHECKED}에 다시 확인했고, 이타미 공항 버스는 {CHECKED}에 확인했습니다.
+          늦게 도착한다면 하루카 막차는 약 22:16, 오사카역행 버스 막차는 0:15(현금 결제 불가)이며, 그 이후에는 미리 예약한 차량이나 20% 할증이 붙는 택시를 타야 합니다. 난카이, JR 서일본, 간사이 공항, 간사이 공항 교통, MK, Airport Taxi의 요금은 {R05_LABEL}에 다시 확인했고, 이타미 공항 버스는 {CHECKED}에 확인했습니다.
         </p>
 
         {/* P01 (13 Dec 2026): arrival block (eSIM + airport transfer) before the first heading. */}
@@ -452,9 +484,9 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
 
         <section className={styles.comparisonSection} id="by-destination">
           <span className={styles.sectionLabel}>공항 × 목적지</span>
-          <h2 className={styles.sectionTitle}>간사이 공항에서 오사카 시내까지 어떻게 가나요?</h2>
+          <h2 className={styles.sectionTitle}>간사이 공항에서 오사카까지 가장 좋은 방법은 무엇인가요?</h2>
           <p className={styles.bodyText}>
-            난바는 라피트, 우메다, 신오사카, 교토는 하루카를 타세요. USJ로 가거나 대형 캐리어를 가지고 있다면 리무진 버스를 타세요. 아래 표에서 도착 공항과 호텔 지역을 찾으면 되고, 첫 줄은 결론, 마지막 열은 늦게 도착했을 때 탈 수 있는 교통편입니다.
+            난바는 라피트, 우메다, 신오사카, 교토는 하루카를 타세요. USJ로 가거나 대형 캐리어를 가지고 있다면 리무진 버스를, 짐이 많은 일행이거나 자정 이후에 도착한다면 미리 예약한 차량을 이용하세요. 아래 표에서 도착 공항과 호텔 지역을 찾으면 되고, 첫 줄은 결론, 마지막 열은 늦게 도착했을 때 탈 수 있는 교통편입니다.
           </p>
           <SimpleTable
             head={["공항 → 지역", "가장 빠른 방법", "소요 시간", "성인 요금", "가장 저렴한 방법", "늦게 도착하는 경우"]}
@@ -554,37 +586,71 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           </p>
         </section>
 
+        {/* R05 (22 Dec 2026): every transfer mode in one table, then the group-size break-even */}
         <section className={styles.comparisonSection} id="door-to-door">
-          <span className={styles.sectionLabel}>우버, 택시, 클룩 픽업</span>
-          <h2 className={styles.sectionTitle}>간사이 공항 전용 차량은 이용할 만한가요?</h2>
+          <span className={styles.sectionLabel}>전용 차량, 셔틀, 택시, 열차</span>
+          <h2 className={styles.sectionTitle}>오사카 공항 픽업(전용 차량) 요금은 얼마인가요?</h2>
           <p className={styles.bodyText}>
-            짐이 있는 3~4인 일행이라면 대체로 이용할 만합니다. 전용 차량은 차량 1대당 요금인데, 난바까지 미터기 요금 택시는 약 ¥23,320, 같은 구간 우버의 최근 12개월 평균은 약 ¥23,339입니다. 1~2명이라면 1인 ¥970~¥1,900인 열차가 훨씬 저렴하고, 합승 픽업은 그 중간 가격으로 호텔 앞까지 갑니다.
+            전용 차량은 차량 1대당 요금입니다. 간사이 공항에서 MK 정액 택시는 주오구(난바) ¥15,400, 기타구(우메다) ¥16,400에 통행료가 별도이고, Airport Taxi 정액 요금은 통행료 포함 오사카시 모든 구까지 ¥22,790입니다. 합승 셔틀은 1인당 요금(오사카 호텔 ¥8,800, 교토 ¥4,300)이며, 열차나 버스는 1인 ¥650~¥2,800입니다.
           </p>
           <SimpleTable
-            head={["호텔 앞까지 가는 방법", "요금", "부과 단위", "예약", "운행 시간"]}
-            rows={doorRows.map((r) => [r.mode, r.price, r.per, r.book, r.hours])}
+            head={["교통수단", "간사이 공항 → 난바", "간사이 공항 → 우메다", "간사이 공항 → 교토", "이타미 공항 → 우메다", "짐", "늦게 도착하는 경우"]}
+            rows={transferRows.map((r) => [r.mode, r.namba, r.umeda, r.kyoto, r.itami, r.bags, r.late])}
             boldFirst
           />
           <p className={styles.bodyText} style={note}>
-            최종 확인: 2026-12-11. {ext(OFFICIAL_SOURCES[8].url, "간사이 공항 택시 페이지")}(다리, 고속도로 통행료 포함 미터 요금 추정, 22:00~5:00 20% 할증, MK 정액 택시 예시),{" "}
-            {ext("https://www.uber.com/global/en/r/routes/kix-to-osaka-namba-osaka-osaka-jp/", "우버 간사이 공항 → 오사카 난바 경로 페이지")}(평균 요금이며 실제 견적 요금은 아님),{" "}
-            {ext(OFFICIAL_SOURCES[6].url, "그린 토마토 간사이 공항 셔틀 페이지")}. 클룩 가격은 날짜와 차량 크기에 따라 달라지므로 여기에 적지 않았습니다. 상품 페이지에서 확인하세요.
+            최종 확인: {R05_CHECKED}. {ext(OFFICIAL_SOURCES[8].url, "간사이 공항 택시 페이지")}(통행료 포함 미터 요금, 20% 심야 할증, MK 교토 예시, 야사카 합승 셔틀, 차량 호출 앱 승차장),{" "}
+            {ext(MK_URL, "MK 공항 정액 요금표")}(차량 1대당 편도, 통행료 별도, 간사이 공항 픽업 시 주차료 ¥1,000, 이타미 공항 ¥300),{" "}
+            {ext(airportTaxiSources.rates, "Airport Taxi 요금")}(차량 1대당, 통행료 포함),{" "}
+            {ext(OFFICIAL_SOURCES[6].url, "그린 토마토")}, {ext(OFFICIAL_SOURCES[3].url, "간사이 공항 교통")}, {ext(OFFICIAL_SOURCES[1].url, "난카이")}, {ext(OFFICIAL_SOURCES[0].url, "JR 서일본")}. 클룩 가격은 날짜와 차량 크기에 따라 달라지고 차량 호출 앱 요금은 앱에서 정해지므로 여기에 적지 않았습니다.
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={SHARED_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-              가격 확인: 간사이 공항 합승 픽업(클룩) →
-            </KlookLink>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }} data-placement="r05-transfer-table">
             <KlookLink href={PRIVATE_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-              가격 확인: 간사이 공항 전용 차량(클룩) →
+              클룩에서 간사이 공항 전용 차량 예약 →
             </KlookLink>
-            <KlookLink href={LIMO_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-              클룩 리무진 버스 보기 →
+            <KlookLink href={SHARED_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              클룩 간사이 공항 합승 픽업 →
             </KlookLink>
+            <a href={airportTaxiUrls.rates} target="_blank" rel={INBOUND_REL} className={styles.pickCta}>
+              Airport Taxi: 간사이 공항 → 오사카 차량 1대 ¥22,790 →
+            </a>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.86rem", color: "var(--text-muted)" }}>
+            Airport Taxi의 알파드는 최대 5명, 캐리어 1~4개까지 탈 수 있습니다. 공항에서는 기사가 30분까지 무료로 기다리고, 전날 18:00(일본 시간)까지 무료로 취소할 수 있으며, 22:00~5:59에는 {AT_NIGHT}이 추가됩니다. 유아용 카시트가 없으므로 어린아이와 함께라면 클룩 상품 페이지나 MK에 문의하세요. (제휴 링크)
+          </p>
           <p className={styles.bodyText}>
             USJ 근처에 숙소를 잡으셨나요?{" "}
             <Link href="/guides/attractions/usj-hotels" hrefLang="en" style={linkStyle}>USJ 호텔 가이드(영어)</Link>에 간사이 공항에서 유니버설 시티까지 가는 직행 버스를 정리했습니다.
           </p>
+        </section>
+
+        <section className={styles.comparisonSection} id="taxi-worth-it">
+          <span className={styles.sectionLabel}>일행 인원별</span>
+          <h2 className={styles.sectionTitle}>간사이 공항에서 난바까지 택시를 탈 만한가요?</h2>
+          <p className={styles.bodyText}>
+            요금만 보면 아닙니다. 몇 명이든 열차가 더 저렴합니다. 4명이면 난바까지 MK 정액 택시가 1인 약 ¥4,665(통행료와 주차료 포함 ¥18,660)로 라피트 ¥1,410보다 1인 약 ¥3,255 비쌉니다. 큰 캐리어가 있거나, 어린아이와 함께이거나, 호텔이 역에서 멀거나, 승강장 택시에 20%가 할증되는 22:00 이후에 도착한다면 그만한 값을 합니다.
+          </p>
+          <SimpleTable
+            head={["간사이 공항 → 난바, 일행 총액", "1명", "2명", "3명", "4명", "5명"]}
+            rows={groupRows.map((r) => [r.mode, r.p1, r.p2, r.p3, r.p4, r.p5])}
+            boldFirst
+          />
+          <p className={styles.bodyText} style={note}>
+            최종 확인: {R05_CHECKED}. 성인 요금입니다. MK = 주오구까지 정액 ¥15,400 + 통행료 ¥2,260(간사이 공항의 오사카 중심부 추정치) + 간사이 공항 주차료 ¥1,000, 5명은 MK 알파드(+¥2,000). 미터기 요금 택시는 간사이 공항이 안내하는 통행료 포함 주간 예상 요금입니다. 출처:{" "}
+            {ext(MK_URL, "MK")}, {ext(airportTaxiSources.rates, "Airport Taxi")}, {ext(OFFICIAL_SOURCES[8].url, "간사이 공항")}, {ext(OFFICIAL_SOURCES[7].url, "난카이 운임 검색")}, {ext(OFFICIAL_SOURCES[1].url, "난카이 라피트")}.
+          </p>
+          <p className={styles.bodyText}>
+            교토까지는 차이가 줄어듭니다. HARUKA 편도 티켓 4장은 ¥10,800, 야사카 합승 셔틀 4명은 ¥17,200, MK 정액 택시는 교토역(하치조 출구)까지 ¥23,800부터에 통행료 ¥4,360과 주차료 ¥1,000이 더해져 1인 약 ¥7,290입니다. 차량과 버스의 차이가 가장 작은 곳은 이타미 공항으로, MK가 기타구(우메다)까지 ¥5,700에 통행료와 주차료 ¥300이 별도이고 버스는 1인 ¥650입니다. 캐리어를 먼저 보내는 방법도 있습니다.{" "}
+            <Link href="/guides/transport/japan-luggage-delivery" hrefLang="en" style={linkStyle}>일본 수하물 배송(영어)</Link>을 참고하세요.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }} data-placement="r05-group-table">
+            <KlookLink href={PRIVATE_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              가족 여행용 간사이 공항 전용 차량(클룩) →
+            </KlookLink>
+            <KlookLink href={RAPIT_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              클룩 라피트 티켓 →
+            </KlookLink>
+          </div>
         </section>
 
         <div className={styles.verdictBox}>
@@ -748,7 +814,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>두 공항 사이</span>
           <h2 className={styles.sectionTitle}>간사이 공항에서 이타미 공항까지 어떻게 가나요?</h2>
           <p className={styles.bodyText}>
-            직행 리무진 버스를 이용하면 됩니다. 제1터미널에서 약 1시간 10~15분, 성인 ¥2,200입니다. 제1터미널 출발 편이 하루 8편뿐이므로 먼저 항공편 시각과 버스 시각이 맞는지 확인하세요.
+            직행 리무진 버스를 이용하세요. 제1터미널에서 약 1시간 10~15분, 성인 ¥2,200입니다(막차 19:10, {R05_LABEL} 재확인). 제1터미널 출발 편이 하루 8편뿐이므로 먼저 항공편 시각과 버스 시각이 맞는지 확인하세요. 두 공항 사이를 미터기 요금 택시로 가면 통행료 포함 약 ¥28,630입니다(간사이 공항 택시 페이지).
           </p>
           <SimpleTable
             head={["간사이 공항 → 이타미 공항 버스", `${CHECKED} 확인`]}
@@ -789,21 +855,24 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>늦게 도착하는 경우</span>
-          <h2 className={styles.sectionTitle}>간사이 공항에서 출발하는 열차 막차는 몇 시인가요?</h2>
+          <h2 className={styles.sectionTitle} id="late-night">간사이 공항에 밤늦게 도착하면 어떻게 하나요?</h2>
           <p className={styles.bodyText}>
-            하루카 막차는 간사이 공항에서 약 22:16(오사카역 약 23:03 도착)입니다. 그 뒤에는 오사카역행 버스가 23:45, 현금 결제 불가 심야 버스가 제1터미널에서 0:15(오사카역 약 1:13 도착)에 출발합니다. 0:15 이후에는 출국 전에 예약한 전용 차량이나 심야 할증 20%가 적용되는 택시로 가야 하며, 그린 토마토 같은 합승 셔틀은 20:30 도착 편까지만 이용할 수 있습니다.
+            하루카 막차는 간사이 공항에서 약 22:16(오사카역 약 23:03 도착)입니다. 그 뒤에는 오사카역행 버스가 23:45, 현금 결제 불가 심야 버스가 제1터미널에서 0:15(오사카역 약 1:13 도착)에 출발합니다. 0:15 이후에는 출국 전에 예약한 차량(Airport Taxi ¥22,790, 심야에는 {AT_NIGHT} 추가, 또는 MK 정액 택시)이나 20%가 할증되는 승강장 택시로 가야 하며, 그린 토마토 같은 합승 셔틀은 20:30 도착 편까지만 이용할 수 있습니다.
           </p>
           <SimpleTable
             head={["교통수단", "막차 시간", "참고"]}
             rows={lateRows.map((r) => [r.option, r.last, r.note])}
           />
           <p className={styles.bodyText} style={note}>
-            오사카역행 버스는 2026-12-03에 {ext("https://www.kate.co.jp/en/timetable/detail/UM", "간사이 공항 교통")}에서 확인했고, 하루카와 OCAT 시각은 {CHECKED}, 택시 할증은 {TAXI_CHECKED}(간사이 공항)에 확인했습니다. 난카이 막차는 운영사 페이지에서 확인하지 못했으므로 난카이 시간표 검색에서 이용 날짜를 확인하세요.
+            최종 확인: {R05_CHECKED}. 오사카역과 OCAT행 버스는 {ext("https://www.kate.co.jp/en/timetable/detail/UM", "간사이 공항 교통")}, 택시 할증과 차량 호출 앱 승차장은 {ext(OFFICIAL_SOURCES[8].url, "간사이 공항 택시 페이지")}, {ext(MK_URL, "MK")}, {ext(airportTaxiSources.home, "Airport Taxi")}에서 확인했고, 하루카 시각은 {CHECKED}에 확인했습니다. 난카이 막차는 운영사 페이지에서 확인하지 못했으므로 난카이 시간표 검색에서 이용 날짜를 확인하세요.
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }} data-placement="r05-late-night">
             <KlookLink href={PRIVATE_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
               클룩에서 심야 간사이 공항 전용 차량 예약 →
             </KlookLink>
+            <a href={airportTaxiUrls.rates} target="_blank" rel={INBOUND_REL} className={styles.pickCta}>
+              Airport Taxi: 정액 요금, 24시간 →
+            </a>
           </div>
         </section>
 

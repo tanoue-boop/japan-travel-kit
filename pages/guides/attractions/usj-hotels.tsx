@@ -681,7 +681,9 @@ export default function UsjHotelsPage({ updated }: { updated: PageUpdated }) {
             <Link href="/guides/transport/osaka-airport-transfer">Osaka airport transfer</Link> guide compares the
             train, bus and private car from Kansai Airport to each area; its{" "}
             <Link href="/guides/transport/osaka-airport-transfer#door-to-door">Osaka airport transfer</Link> table
-            for a family also has the taxi to USJ (about ¥21,970 with tolls, Kansai Airport&apos;s estimate).
+            for a family also has the taxi to USJ (about ¥21,970 with tolls, Kansai Airport&apos;s estimate), and a{" "}
+            <Link href="/guides/transport/osaka-airport-transfer#late-night">Kansai Airport transfer after a late landing</Link> is a car booked ahead
+            once the 17:10 USJ bus has gone.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kansaiAirportLimousineBus.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

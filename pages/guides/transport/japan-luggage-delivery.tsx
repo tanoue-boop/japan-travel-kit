@@ -735,7 +735,10 @@ export default function JapanLuggageDeliveryPage({ updated }: { updated: PageUpd
             </Link>{" "}
             covers the HARUKA and the Rapi:t from Kansai Airport, and{" "}
             <Link href="/guides/transport/kansai-airport-to-kyoto" style={linkStyle}>Kansai Airport to Kyoto</Link>{" "}
-            compares the HARUKA with the limousine bus, which takes cases in the hold.
+            compares the HARUKA with the limousine bus, which takes cases in the hold. Keeping the cases with you
+            instead, the{" "}
+            <Link href="/guides/transport/osaka-airport-transfer#taxi-worth-it" style={linkStyle}>Osaka airport transfer</Link> cost for 1 to 5 people
+            prices a flat-rate car from KIX to Namba at about ¥18,660 with tolls and parking.
           </p>
         </section>
 

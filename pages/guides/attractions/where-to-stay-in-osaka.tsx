@@ -735,7 +735,9 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
             <Link href="/guides/transport/haruka-vs-nankai-rapit">Haruka vs Nankai Rapi:t comparison</Link>{" "}
             takes the two head to head; for a group, the{" "}
             <Link href="/guides/transport/osaka-airport-transfer#door-to-door">Osaka airport transfer</Link>{" "}
-            comparison of Uber, taxi and private cars prices the door-to-door ride to each area. Our{" "}
+            comparison of private cars, flat-rate taxis and shuttles prices the door-to-door ride to each area (MK&apos;s
+            flat rate from KIX is ¥15,400 to Chuo-ku and ¥16,400 to Kita-ku), and the{" "}
+            <Link href="/guides/transport/osaka-airport-transfer#taxi-worth-it">Kansai Airport transfer</Link> cost for 1 to 5 people shows when it pays. Our{" "}
             <Link href="/guides/attractions/japan-10-day-itinerary">10 days in Japan itinerary</Link>{" "}
             ends on exactly this run: two Osaka nights in Namba and the flight home from Kansai on Day 10.
           </p>

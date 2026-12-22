@@ -365,7 +365,9 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
               <Link href="/guides/transport/osaka-airport-transfer#by-destination">KIX to Osaka</Link> is set out by
               destination (Namba, Umeda, Shin-Osaka, USJ) and by train, bus or car; the two airport trains head to head
               are in{" "}
-              <Link href="/guides/transport/haruka-vs-nankai-rapit">HARUKA vs Nankai Rapi:t fares and times</Link>.
+              <Link href="/guides/transport/haruka-vs-nankai-rapit">HARUKA vs Nankai Rapi:t fares and times</Link>. For a
+              group, the <Link href="/guides/transport/osaka-airport-transfer#taxi-worth-it">Kansai Airport transfer</Link> table prices four HARUKA tickets
+              (¥10,800) against MK&apos;s flat-rate car to Kyoto Station (from ¥23,800 plus tolls).
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={jrHarukaUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
