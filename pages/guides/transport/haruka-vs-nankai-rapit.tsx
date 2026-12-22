@@ -450,7 +450,10 @@ export default function HarukaVsNankaiRapitPage({ updated }: { updated: PageUpda
             {s.id === "jr-pass" && (
               <p className={styles.bodyText}>
                 If you will ride JR to Kyoto, Nara or Himeji on the same days, compare the{" "}
-                <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link> against single tickets. Inside
+                <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link> against single tickets; if the
+                same five days also reach Okayama, Kinosaki Onsen or Shirahama, the{" "}
+                <Link href="/guides/transport/kansai-wide-area-pass">JR Kansai Wide Area Pass</Link> (¥12,000) includes
+                reserved seats on the Haruka as well as those trains. Inside
                 the city, neither airport train is covered by an{" "}
                 <Link href="/guides/transport/osaka-metro-pass">Osaka Metro pass</Link>, which starts once you are on the
                 subway.

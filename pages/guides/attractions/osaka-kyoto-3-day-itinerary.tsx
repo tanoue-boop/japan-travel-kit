@@ -1160,7 +1160,9 @@ export default function OsakaKyotoThreeDayItineraryPage({ updated }: { updated: 
             as an exchange order through an overseas agency or on the JR-WEST online reservation with a card.
             Read {OWN}. And the nationwide <strong>JR Pass does not cover Nozomi</strong>, the fast
             Tokyo–Kyoto service, which is normally what decides whether a pass helps a three-day Kansai leg
-            inside a longer trip. Our{" "}
+            inside a longer trip. Adding Himeji and a night in Kinosaki Onsen or Okayama to make it five days? The{" "}
+            <Link href="/guides/transport/kansai-wide-area-pass">JR Kansai Wide Area Pass</Link> (¥12,000 for 5 days)
+            covers the HARUKA, the Sanyo Shinkansen to Okayama and the limited express to Kinosaki. Our{" "}
             <Link href="/guides/transport/haruka-vs-nankai-rapit">HARUKA vs Nankai Rapi:t guide</Link>{" "}
             compares the two airport trains, our{" "}
             <Link href="/guides/transport/osaka-airport-transfer">Osaka airport transfer</Link>{" "}

@@ -610,7 +610,7 @@ export default function KinosakiOnsenDayTripPage({ updated }: { updated: PageUpd
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            On a rail pass, the <Link href="/guides/transport/kansai-wide-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai WIDE Area Pass</Link> lists Kinosaki Onsen among its day trips, and the <Link href="/guides/transport/kansai-sanin-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai-San&apos;in Area Pass</Link> carries on to Tottori and Matsue. For a week that also takes in Hiroshima and Kanazawa, the <Link href="/guides/transport/jr-west-all-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>JR-WEST All Area Pass</Link> (¥26,000, 7 days) covers the KONOTORI to Kinosaki Onsen.
+            On a rail pass, the <Link href="/guides/transport/kansai-wide-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>JR Kansai Wide Area Pass</Link> (¥12,000 for 5 days) lists Kinosaki Onsen among its day trips and covers the KONOTORI, whose Osaka–Kinosaki Onsen return is ¥12,280 in single tickets, and the <Link href="/guides/transport/kansai-sanin-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai-San&apos;in Area Pass</Link> carries on to Tottori and Matsue. For a week that also takes in Hiroshima and Kanazawa, the <Link href="/guides/transport/jr-west-all-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>JR-WEST All Area Pass</Link> (¥26,000, 7 days) covers the KONOTORI to Kinosaki Onsen.
           </p>
         </section>
         <EsimCtaBottom />

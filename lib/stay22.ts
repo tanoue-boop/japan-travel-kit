@@ -101,6 +101,8 @@ export const STAY22_PLACES = {
   yudanaka: { address: "Yudanaka Onsen, Yamanouchi, Japan", name: { en: "Yudanaka and Shibu Onsen", ko: "유다나카・시부 온천", "zh-tw": "湯田中・澀溫泉", "zh-cn": "汤田中・涩温泉", th: "ยุดานากะและชิบุออนเซ็น" } },
   ginzan: { address: "Ginzan Onsen, Obanazawa, Japan", name: { en: "Ginzan Onsen", ko: "긴잔 온천", "zh-tw": "銀山溫泉", "zh-cn": "银山温泉", th: "กินซังออนเซ็น" } },
   kinosaki: { address: "Kinosaki Onsen, Toyooka, Japan", name: { en: "Kinosaki Onsen", ko: "기노사키 온천", "zh-tw": "城崎溫泉", "zh-cn": "城崎温泉", th: "คิโนะซากิออนเซ็น" } },
+  amanohashidate: { address: "Amanohashidate Station, Miyazu, Kyoto, Japan", name: { en: "Amanohashidate", ko: "아마노하시다테", "zh-tw": "天橋立", "zh-cn": "天桥立", th: "อามาโนะฮาชิดาเตะ" } },
+  shirahama: { address: "Shirahama Onsen, Shirahama, Wakayama, Japan", name: { en: "Shirahama Onsen", ko: "시라하마 온천", "zh-tw": "白濱溫泉", "zh-cn": "白滨温泉", th: "ชิราฮามะออนเซ็น" } },
   ikebukuro: { address: "Ikebukuro, Tokyo, Japan", name: { en: "Ikebukuro", ko: "이케부쿠로", "zh-tw": "池袋", "zh-cn": "池袋", th: "อิเคะบุคุโระ" } },
   kusatsu: { address: "Kusatsu Onsen, Gunma, Japan", name: { en: "Kusatsu Onsen", ko: "구사쓰 온천", "zh-tw": "草津溫泉", "zh-cn": "草津温泉", th: "คุซัทสึออนเซ็น" } },
   nagasaki: { address: "Nagasaki Station, Nagasaki, Japan", name: { en: "Nagasaki Station", ko: "나가사키역", "zh-tw": "長崎站", "zh-cn": "长崎站", th: "สถานีนางาซากิ" } },

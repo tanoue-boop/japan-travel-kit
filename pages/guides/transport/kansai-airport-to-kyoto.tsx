@@ -434,7 +434,10 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
             the bus return ticket is ¥5,100 within 14 days against ¥5,600 for two singles. On a same-day KIX–Kyoto
             round trip the HARUKA singles come to ¥5,400 against ¥2,700 on the 1-day{" "}
             <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link>; flying home the next day,
-            the 2-day pass (¥4,700) is ¥700 under two singles. Pass price{" "}
+            the 2-day pass (¥4,700) is ¥700 under two singles. Starting five days that go on to Okayama, Kinosaki Onsen
+            or Amanohashidate? The{" "}
+            <Link href="/guides/transport/kansai-wide-area-pass">Kansai Wide Area Pass</Link> (¥12,000) includes the
+            HARUKA&apos;s reserved seats, so the airport ride is day 1 of the pass. Pass price{" "}
             {ext(PASS_URL, "westjr.co.jp")}, {CHECKED_LONG}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
