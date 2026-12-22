@@ -663,6 +663,15 @@ const SEARCH_TERMS = {
     ko: "도마무 아이스 빌리지",
     th: "หมู่บ้านน้ำแข็ง โทมามุ",
   },
+  // Added 2026-12-23 (jtk-20261223-TR01): Tokyo sightseeing bus tour as each market searches it — 도쿄 시티투어 버스
+  // (Naver / Google Korea), 東京觀光巴士 (Taiwan / Hong Kong), 东京观光巴士 (Singapore / Malaysia) and
+  // รถบัสนำเที่ยวโตเกียว (Thailand).
+  "/guides/attractions/tokyo-sightseeing-bus-tour": {
+    "zh-tw": "東京觀光巴士",
+    "zh-cn": "东京观光巴士",
+    ko: "도쿄 시티투어 버스",
+    th: "รถบัสนำเที่ยวโตเกียว",
+  },
   // Added 2026-12-22 (jtk-20261222-TR03): smartEX guide as each market searches it — 스마트EX 예약 방법 (Korea),
   // smartEX 教學 (Taiwan / Hong Kong), smartEX 新干线订票教程 (Singapore / Malaysia) and SmartEX วิธีจองตั๋วชินคันเซ็น
   // (Thailand).

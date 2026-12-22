@@ -20,6 +20,7 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { GygCompareButton } from "../../../components/GygCompare";
+import { hreflangLinks } from "../../../components/Hreflang";
 import type { GygListing } from "../../../lib/gyg-links";
 
 /**
@@ -392,6 +393,7 @@ export default function TokyoSightseeingBusTourPage({ updated }: { updated: Page
         <meta name="description" content={DESCRIPTION} />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/attractions/tokyo-sightseeing-bus-tour" />
+        {hreflangLinks("/guides/attractions/tokyo-sightseeing-bus-tour")}
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/attractions/tokyo-sightseeing-bus-tour" />
         <meta property="og:description" content={DESCRIPTION} />

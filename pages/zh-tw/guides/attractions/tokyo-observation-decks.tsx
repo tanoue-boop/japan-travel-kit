@@ -79,7 +79,7 @@ const PAGES = {
   thingsToDo: "/zh-tw/guides/attractions/things-to-do-tokyo",
   bayCruise: "/guides/attractions/tokyo-bay-cruise",
   planets: "/zh-tw/guides/attractions/teamlab-planets-tickets",
-  busTour: "/guides/attractions/tokyo-sightseeing-bus-tour",
+  busTour: "/zh-tw/guides/attractions/tokyo-sightseeing-bus-tour",
   threeDay: "/guides/attractions/tokyo-3-day-itinerary",
   whereToStay: "/guides/attractions/where-to-stay-in-tokyo",
 };
@@ -703,7 +703,7 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
           </p>
           <p className={styles.bodyText}>
             晴空塔高 634 公尺，是較高的建築；東京鐵塔 333 公尺，從晴空塔展望台或東京都廳望出去，東京鐵塔就是視野中的地標之一。晴空塔適合與淺草排在同一天，東京鐵塔適合與芝公園、六本木一起安排。兩座都是
-            <Link href={PAGES.busTour}>東京觀光巴士（英文）</Link>（SKY HOP BUS）的停靠站：晴空塔在紅線，東京鐵塔在藍線與綠線。巴士車票不含展望台門票。
+            <Link href={PAGES.busTour}>東京觀光巴士</Link>（SKY HOP BUS）的停靠站：晴空塔在紅線，東京鐵塔在藍線與綠線。巴士車票不含展望台門票。
           </p>
           <div className={styles.pickCtaRow}>
             <KlookLink href={SKYTREE_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

@@ -820,12 +820,12 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
           tours={bundleTours}
         />
         <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.88rem" }}>
-          พาสหรือรถบัสนำเที่ยว? ทัวร์ครึ่งวันพร้อมไกด์แพงกว่าพาสรถไฟใต้ดินแบบ 3 วัน แต่ไม่ต้องวางแผนเส้นทางเอง <Link href="/guides/attractions/tokyo-sightseeing-bus-tour" style={linkStyle}>คู่มือรถบัสนำเที่ยวโตเกียว (ภาษาอังกฤษ)</Link> เปรียบเทียบ Hato Bus, Sky Hop Bus และรถไฟใต้ดินทั้งด้านค่าใช้จ่ายและความอิสระ
+          พาสหรือรถบัสนำเที่ยว? ทัวร์ครึ่งวันพร้อมไกด์แพงกว่าพาสรถไฟใต้ดินแบบ 3 วัน แต่ไม่ต้องวางแผนเส้นทางเอง <Link href="/th/guides/attractions/tokyo-sightseeing-bus-tour" style={linkStyle}>คู่มือรถบัสนำเที่ยวโตเกียว</Link> เปรียบเทียบ Hato Bus, Sky Hop Bus และรถไฟใต้ดินทั้งด้านค่าใช้จ่ายและความอิสระ
         </p>
 
         <Related
           items={[
-            { href: "/guides/attractions/tokyo-sightseeing-bus-tour", title: "รถบัสนำเที่ยวโตเกียว 2026: Hop-On Hop-Off และ Hato Bus ราคา (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/tokyo-sightseeing-bus-tour", title: "รถบัสนำเที่ยวโตเกียว 2026: ราคา Hato Bus และ SKY HOP BUS" },
             { href: "/guides/attractions/tokyo-2-day-itinerary", title: "แผนเที่ยวโตเกียว 2 วัน (2026): รายวัน และสิ่งที่ควรจอง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "แผนเที่ยวโตเกียว 5 วัน (2026): รายวัน (ภาษาอังกฤษ)" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "รถบัสลีมูซีนสนามบินโตเกียว 2026: ค่าโดยสาร เวลา และการจอง (ภาษาอังกฤษ)" },

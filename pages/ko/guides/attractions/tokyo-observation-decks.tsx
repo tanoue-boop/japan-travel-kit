@@ -80,7 +80,7 @@ const PAGES = {
   thingsToDo: "/guides/attractions/things-to-do-tokyo",
   bayCruise: "/guides/attractions/tokyo-bay-cruise",
   planets: "/ko/guides/attractions/teamlab-planets-tickets",
-  busTour: "/guides/attractions/tokyo-sightseeing-bus-tour",
+  busTour: "/ko/guides/attractions/tokyo-sightseeing-bus-tour",
   threeDay: "/guides/attractions/tokyo-3-day-itinerary",
   whereToStay: "/guides/attractions/where-to-stay-in-tokyo",
 };
@@ -702,7 +702,7 @@ export default function KoTokyoObservationDecksPage({ updated }: { updated: Page
           </p>
           <p className={styles.bodyText}>
             높이 634m인 스카이트리가 더 높은 건축물이며, 도쿄 타워는 333m입니다. 스카이트리 전망대나 도쿄도청에서 보면 도쿄 타워가 눈앞의 랜드마크 중 하나입니다. 스카이트리는 아사쿠사 관광과, 도쿄 타워는 시바 공원, 롯폰기 관광과 함께 일정을 짜기 좋습니다. 두 곳 모두{" "}
-            <Link href={PAGES.busTour}>도쿄 시티투어 버스(영어)</Link>(SKY HOP BUS)의 정류장이 있습니다. 스카이트리는 레드 루트, 도쿄 타워는 블루 루트와 그린 루트이며, 버스 승차권에 전망대 입장은 포함되지 않습니다.
+            <Link href={PAGES.busTour}>도쿄 시티투어 버스</Link>(SKY HOP BUS)의 정류장이 있습니다. 스카이트리는 레드 루트, 도쿄 타워는 블루 루트와 그린 루트이며, 버스 승차권에 전망대 입장은 포함되지 않습니다.
           </p>
           <div className={styles.pickCtaRow}>
             <KlookLink href={SKYTREE_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

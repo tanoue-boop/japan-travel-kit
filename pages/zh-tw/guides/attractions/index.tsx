@@ -74,6 +74,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/attractions/shibuya-sky-tickets",
       "/zh-tw/guides/attractions/japan-attraction-ticket-prices",
       "/zh-tw/guides/attractions/tokyo-observation-decks",
+      "/zh-tw/guides/attractions/tokyo-sightseeing-bus-tour",
       "/zh-tw/guides/attractions/teamlab-planets-tickets",
       "/zh-tw/guides/attractions/teamlab-borderless-tickets",
       "/zh-tw/guides/attractions/teamlab-botanical-garden-osaka-tickets",
@@ -246,6 +247,8 @@ const BLURBS: Record<string, string> = {
     "日本景點門票價格總表：東京鐵塔 ¥1,500、澀谷 SKY ¥2,700、teamLab ¥3,400 起、USJ ¥8,400–¥11,900、東京迪士尼 ¥8,900–¥12,400，以及東京、大阪、京都與其他地區共 73 處的官方票價、兒童票、現場購票與預約規則。",
   "/zh-tw/guides/attractions/tokyo-observation-decks":
     "澀谷 SKY、晴空塔、東京鐵塔與免費的東京都廳並排比較：成人線上 ¥2,700–¥3,400、¥1,800 起、¥1,500 與免費，附 12 月日落時間與最晚入場時間。",
+  "/zh-tw/guides/attractions/tokyo-sightseeing-bus-tour":
+    "東京觀光巴士 2026：SKY HOP BUS 敞篷雙層巴士 1 日券 ¥4,800、2 日券 ¥7,000，3 條路線 19 個站，從東京車站丸之內出發；哈多巴士（Hato Bus）英語導覽半日遊 ¥6,300、含午餐一日遊 ¥13,000～¥15,000，附冬季出團日。",
   "/zh-tw/guides/attractions/teamlab-planets-tickets":
     "豐洲的 Planets：官方票價、每 30 分鐘劃分的入場時段、參觀需要赤腳涉水的區域時，該穿什麼，以及和無界的完整比較。",
   "/zh-tw/guides/attractions/teamlab-borderless-tickets":

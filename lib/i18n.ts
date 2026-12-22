@@ -1737,6 +1737,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "หมู่บ้านน้ำแข็ง โทมามุ (Ice Village) 2026-27: วันเปิด เวลา และวิธีเดินทาง",
     thLabel: "หมู่บ้านน้ำแข็ง โทมามุ",
   },
+  // Added 2026-12-23 (task jtk-20261223-TR01): Tokyo sightseeing bus tour (Klook ad id 1554749: two tickets and
+  // ¥1,630 on 21 Dec 2026; GSC 714 impressions in 28 days), linked from the tokyo-observation-decks and
+  // tokyo-subway-ticket editions. Titles lead with the task's search terms: 도쿄 시티투어 버스 (Naver / Google Korea),
+  // 東京觀光巴士 (Taiwan / Hong Kong), 东京观光巴士 (Singapore / Malaysia) and รถบัสนำเที่ยวโตเกียว (Thailand).
+  {
+    en: "/guides/attractions/tokyo-sightseeing-bus-tour",
+    zhTw: "/zh-tw/guides/attractions/tokyo-sightseeing-bus-tour",
+    zhTitle: "東京觀光巴士 2026：哈多巴士與敞篷雙層巴士一日遊比較",
+    zhLabel: "東京觀光巴士",
+    zhCn: "/zh-cn/guides/attractions/tokyo-sightseeing-bus-tour",
+    zhCnTitle: "东京观光巴士 2026：哈多巴士与敞篷双层巴士一日游比较",
+    zhCnLabel: "东京观光巴士",
+    ko: "/ko/guides/attractions/tokyo-sightseeing-bus-tour",
+    koTitle: "도쿄 시티투어 버스 2026: 하토버스·스카이 홉 버스 예약",
+    koLabel: "도쿄 시티투어 버스",
+    th: "/th/guides/attractions/tokyo-sightseeing-bus-tour",
+    thTitle: "รถบัสนำเที่ยวโตเกียว 2026: ราคา Hato Bus และ SKY HOP BUS",
+    thLabel: "รถบัสนำเที่ยวโตเกียว",
+  },
   // Added 2026-12-22 (task jtk-20261222-TR03): smartEX guide (GSC 28 days 925 impressions at 7.0, the most of the
   // untranslated shinkansen pages; Klook 2% shinkansen + Japan Bullet Train), linked from the tokyo-to-kyoto-shinkansen-
   // ticket-booking, jr-pass-guide and ShinkansenWhereToBuy editions. Titles lead with the task's search terms:

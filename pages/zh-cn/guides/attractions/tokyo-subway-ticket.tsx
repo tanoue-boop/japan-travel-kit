@@ -877,15 +877,15 @@ export default function ZhCnTokyoSubwayTicketPage({ updated }: { updated: PageUp
         />
         <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.88rem" }}>
           通票还是观光巴士？有导游陪同的半日游费用比这张 3 天通票的价格还高，但无需自行规划路线。
-          <Link href="/guides/attractions/tokyo-sightseeing-bus-tour" style={linkStyle}>
-            东京观光巴士攻略（英文）
+          <Link href="/zh-cn/guides/attractions/tokyo-sightseeing-bus-tour" style={linkStyle}>
+            东京观光巴士攻略
           </Link>
           从费用与自由度比较了 Hato Bus、Sky Hop Bus 与地铁。
         </p>
 
         <Related
           items={[
-            { href: "/guides/attractions/tokyo-sightseeing-bus-tour", title: "东京观光巴士 2026：随上随下巴士与 Hato Bus 价格比较（英文）" },
+            { href: "/zh-cn/guides/attractions/tokyo-sightseeing-bus-tour", title: "东京观光巴士 2026：哈多巴士与敞篷双层巴士一日游比较" },
             { href: "/guides/attractions/tokyo-2-day-itinerary", title: "东京 2 天行程（2026）：每日安排与该预订什么（英文）" },
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "东京 5 天行程（2026）：每日安排（英文）" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "东京机场利木津巴士 2026：票价、时刻与预订（英文）" },

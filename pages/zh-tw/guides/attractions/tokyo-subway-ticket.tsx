@@ -878,15 +878,15 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
         />
         <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.88rem" }}>
           周遊卡還是觀光巴士？半日導覽行程的費用比這張 3 天票券還高，但不需要自己規劃路線。
-          <Link href="/guides/attractions/tokyo-sightseeing-bus-tour" style={linkStyle}>
-            東京觀光巴士攻略（英文）
+          <Link href="/zh-tw/guides/attractions/tokyo-sightseeing-bus-tour" style={linkStyle}>
+            東京觀光巴士攻略
           </Link>
           從費用與自由度比較 Hato Bus、Sky Hop Bus 與地鐵。
         </p>
 
         <Related
           items={[
-            { href: "/guides/attractions/tokyo-sightseeing-bus-tour", title: "東京觀光巴士 2026：隨上隨下巴士與 Hato Bus 價格比較（英文）" },
+            { href: "/zh-tw/guides/attractions/tokyo-sightseeing-bus-tour", title: "東京觀光巴士 2026：哈多巴士與敞篷雙層巴士一日遊比較" },
             { href: "/guides/attractions/tokyo-2-day-itinerary", title: "東京 2 天行程（2026）：每日安排與該預訂什麼（英文）" },
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "東京 5 天行程（2026）：每日安排（英文）" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "東京機場利木津巴士 2026：票價、時刻與預訂（英文）" },

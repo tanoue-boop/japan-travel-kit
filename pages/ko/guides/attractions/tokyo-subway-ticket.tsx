@@ -928,15 +928,15 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
         <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.88rem" }}>
           패스와 관광버스 중 무엇이 나을까요? 가이드가 함께하는 반나절 투어는 이 티켓의 72시간권보다 비싸지만 이동 경로를 직접 짤 필요가
           없습니다.{" "}
-          <Link href="/guides/attractions/tokyo-sightseeing-bus-tour" style={linkStyle}>
-            도쿄 관광버스 투어 가이드(영어)
+          <Link href="/ko/guides/attractions/tokyo-sightseeing-bus-tour" style={linkStyle}>
+            도쿄 시티투어 버스 가이드
           </Link>
           에서 하토버스, 스카이 홉 버스, 지하철을 비용과 자유도로 비교했습니다.
         </p>
 
         <Related
           items={[
-            { href: "/guides/attractions/tokyo-sightseeing-bus-tour", title: "도쿄 버스 투어 2026: 홉온 홉오프와 하토버스 가격 비교(영어)" },
+            { href: "/ko/guides/attractions/tokyo-sightseeing-bus-tour", title: "도쿄 시티투어 버스 2026: 하토버스·스카이 홉 버스 예약" },
             { href: "/guides/attractions/tokyo-2-day-itinerary", title: "도쿄 2일 일정(2026): 일차별 코스와 예약할 것(영어)" },
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "도쿄 5일 일정(2026): 일차별 코스(영어)" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "도쿄 공항 리무진 버스 2026: 요금, 시간, 예약(영어)" },

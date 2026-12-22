@@ -79,7 +79,7 @@ const PAGES = {
   thingsToDo: "/guides/attractions/things-to-do-tokyo",
   bayCruise: "/guides/attractions/tokyo-bay-cruise",
   planets: "/th/guides/attractions/teamlab-planets-tickets",
-  busTour: "/guides/attractions/tokyo-sightseeing-bus-tour",
+  busTour: "/th/guides/attractions/tokyo-sightseeing-bus-tour",
   threeDay: "/guides/attractions/tokyo-3-day-itinerary",
   whereToStay: "/guides/attractions/where-to-stay-in-tokyo",
 };
@@ -692,7 +692,7 @@ export default function ThTokyoObservationDecksPage({ updated }: { updated: Page
             และปฏิทินจำหน่ายตั๋วออนไลน์บนเว็บไซต์ทางการของ Skytree สำหรับเดือนธันวาคม ราคา Skytree วันเสาร์–อาทิตย์และวันหยุดสูงกว่าวันธรรมดา ส่วนต่างจึงขึ้นอยู่กับวันที่คุณไป
           </p>
           <p className={styles.bodyText}>
-            Skytree มีความสูง 634 ม. จึงเป็นหอคอยที่สูงกว่า ส่วน Tokyo Tower สูง 333 ม. และเมื่อมองจากจุดชมวิวของ Skytree หรือศาลาว่าการ คุณจะมองเห็น Tokyo Tower เป็นหนึ่งในแลนด์มาร์กของเมือง การเที่ยว Skytree สามารถจัดไว้ในวันเดียวกับการเที่ยวอาซากุสะได้อย่างลงตัว ส่วนการเที่ยว Tokyo Tower เหมาะกับการจัดทริปควบคู่กับสวนชิบะและรปปงงิ ทั้งสองแห่งเป็นจุดจอดของ<Link href={PAGES.busTour}>รถบัส hop-on hop-off โตเกียว (ภาษาอังกฤษ)</Link> (SKY HOP BUS) โดยมี Skytree เป็นจุดจอดในเส้นทางสีแดง และ Tokyo Tower อยู่ในเส้นทางสีน้ำเงินและสีเขียว ตั๋วรถบัสไม่รวมค่าเข้าจุดชมวิว
+            Skytree มีความสูง 634 ม. จึงเป็นหอคอยที่สูงกว่า ส่วน Tokyo Tower สูง 333 ม. และเมื่อมองจากจุดชมวิวของ Skytree หรือศาลาว่าการ คุณจะมองเห็น Tokyo Tower เป็นหนึ่งในแลนด์มาร์กของเมือง การเที่ยว Skytree สามารถจัดไว้ในวันเดียวกับการเที่ยวอาซากุสะได้อย่างลงตัว ส่วนการเที่ยว Tokyo Tower เหมาะกับการจัดทริปควบคู่กับสวนชิบะและรปปงงิ ทั้งสองแห่งเป็นจุดจอดของ<Link href={PAGES.busTour}>รถบัสนำเที่ยวโตเกียว</Link> (SKY HOP BUS) โดยมี Skytree เป็นจุดจอดในเส้นทางสีแดง และ Tokyo Tower อยู่ในเส้นทางสีน้ำเงินและสีเขียว ตั๋วรถบัสไม่รวมค่าเข้าจุดชมวิว
           </p>
           <div className={styles.pickCtaRow}>
             <KlookLink href={SKYTREE_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
