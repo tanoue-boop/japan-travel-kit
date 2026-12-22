@@ -91,41 +91,41 @@ const resortRows = [
 ];
 
 const tourRows = [
-  { type: "只含巴士", what: "滑雪巴士座位；缆车票自己买，滑雪装备自带或租借", fits: "自带滑雪装备的人", url: teineSharedBusTransfer.url, label: "手稻滑雪巴士" },
+  { type: "只含巴士", what: "滑雪巴士座位；缆车票自己买，滑雪装备自带或租赁", fits: "自带滑雪装备的人", url: teineSharedBusTransfer.url, label: "手稻滑雪巴士" },
   { type: "缆车票 + 巴士", what: "往返巴士和 6 小时缆车票一次订好", fits: "喜乐乐的粉雪，或去二世谷一天", url: kiroroLiftPassShuttleFromSapporo.url, label: "喜乐乐缆车票 + 巴士" },
-  { type: "全包（含租借）", what: "接送、缆车票、双板或单板、雪靴和滑雪服", fits: "没带滑雪装备的人、第一次滑雪的人", url: teineAllInclusiveSkiDayTrip.url, label: "手稻全包一日游" },
+  { type: "全包（含租赁）", what: "接送、缆车票、双板或单板、雪靴和滑雪服", fits: "没带滑雪装备的人、第一次滑雪的人", url: teineAllInclusiveSkiDayTrip.url, label: "手稻全包一日游" },
   { type: "含团体课", what: "接驳车、滑雪装备、缆车票和中文教练授课", fits: "想上团体课的初学者", url: teineChineseLessonDayTour.url, label: "手稻含滑雪课程" },
   { type: "私人课程", what: "一整天的私人教练，可选含或不含接送", fits: "家庭出游、第一天学滑雪", url: teinePrivateSkiDayWithTransfer.url, label: "手稻私人一日课程" },
-  { type: "夜间滑雪", what: "傍晚到手稻滑雪，含接送、租借和缆车票", fits: "白天先逛札幌市区的人", url: teineNightSkiingTour.url, label: "手稻夜滑行程" },
+  { type: "夜间滑雪", what: "傍晚到手稻滑雪，含接送、租赁和缆车票", fits: "白天先逛札幌市区的人", url: teineNightSkiingTour.url, label: "手稻夜滑行程" },
   { type: "滑雪 + 观光", what: "半天滑雪，半天逛小樽", fits: "有人滑雪、有人不滑雪的同行团体", url: sapporoKokusaiSkiOtaruAquariumDayTour.url, label: "札幌国际滑雪场 + 小樽" },
 ];
 
 const seasonRows = [
-  { resort: "札幌手稻", open: "2026 年 11 月 22 日（已开放）", close: "2027 年 5 月 5 日（3 月 29 日起只开放 Highland 区）", note: "常规季 12 月 19 日～3 月 7 日" },
+  { resort: "札幌手稻", open: "2026 年 11 月 22 日（已开放）", close: "2027 年 5 月 5 日（3 月 29 日起只开放 Highland 区）", note: "常规雪季 12 月 19 日～3 月 7 日" },
   { resort: "喜乐乐", open: "2026 年 11 月 28 日", close: "2027 年 5 月 5 日", note: "旺季 12 月 12 日～4 月 11 日" },
-  { resort: "留寿都", open: "2026 年 11 月 28 日（预定）", close: "2027 年 3 月 31 日", note: "常规季 12 月 19 日～3 月 14 日" },
+  { resort: "留寿都", open: "2026 年 11 月 28 日（预定）", close: "2027 年 3 月 31 日", note: "常规雪季 12 月 19 日～3 月 14 日" },
 ];
 
 const faqItems = [
   {
     q: "可以从札幌出发滑雪一日游吗？",
-    a: `可以。札幌手稻从札幌市中心开车约 40 分钟；按 Klook 套餐的时间表（札幌站 7:00 出发，喜乐乐 8:15 到达），喜乐乐约 1 小时 15 分钟；留寿都乘 RUSUTSU EXPRESS 巴士 105 分钟。手稻已于 2026 年 11 月 22 日开放，喜乐乐和留寿都于 2026 年 11 月 28 日开放（各雪场官网，手稻确认于 ${TEINE_REREAD}，喜乐乐和留寿都确认于 ${REREAD}）。一日游行程把巴士、缆车票一起打包，全包行程还含租借和滑雪服。`,
+    a: `可以。札幌手稻从札幌市中心开车约 40 分钟；按 Klook 套餐的时间表（札幌站 7:00 出发，喜乐乐 8:15 到达），喜乐乐约 1 小时 15 分钟；留寿都乘 RUSUTSU EXPRESS 巴士 105 分钟。手稻已于 2026 年 11 月 22 日开放，喜乐乐和留寿都于 2026 年 11 月 28 日开放（各雪场官网，手稻确认于 ${TEINE_REREAD}，喜乐乐和留寿都确认于 ${REREAD}）。一日游行程把巴士、缆车票一起打包，全包行程还含租赁和滑雪服。`,
   },
   {
     q: "离札幌最近的滑雪场是哪一个？",
-    a: `札幌手稻。按雪场自己的说法，从札幌市中心开车约 40 分钟，从 JR 札幌站乘出租车约 45 分钟（确认于 ${TEINE_REREAD}）。常规季（2026 年 12 月 19 日至 2027 年 3 月 7 日）的成人一日缆车票，售票处 ¥9,800，网上购票 ¥8,800。`,
+    a: `札幌手稻。根据滑雪场官网公布的信息，从札幌市中心开车约 40 分钟，从 JR 札幌站乘出租车约 45 分钟（确认于 ${TEINE_REREAD}）。常规雪季（2026 年 12 月 19 日至 2027 年 3 月 7 日）的成人一日缆车票，售票处 ¥9,800，网上购票 ¥8,800。`,
   },
   {
     q: "札幌的滑雪季什么时候开始（2026-27）？",
-    a: `札幌手稻于 2026 年 11 月 22 日开放，比最初预定晚了一天；喜乐乐和留寿都于 2026 年 11 月 28 日开放（留寿都的日期标注为预定）。开放雪道最多的常规季，喜乐乐从 12 月 12 日开始，手稻和留寿都从 12 月 19 日开始。以上于 ${REREAD} 在各雪场官网确认；开放日期取决于降雪。`,
+    a: `札幌手稻于 2026 年 11 月 22 日开放，比原定开放日期晚了一天；喜乐乐和留寿都于 2026 年 11 月 28 日开放（留寿都的开放日期标注为预计开放日期）。开放雪道最多的常规雪季，喜乐乐从 12 月 12 日开始，手稻和留寿都从 12 月 19 日开始。以上于 ${REREAD} 在各雪场官网确认；开放日期取决于降雪。`,
   },
   {
     q: "手稻、喜乐乐、留寿都，一日游选哪个？",
-    a: "想要行程最短、还想夜滑，选手稻；想去车程约 1 小时 15 分钟的雪场，并用一张票订好缆车票和巴士，选喜乐乐；想玩得最尽兴，选留寿都，但缆车票更贵（常规季售票处 ¥16,700），单程 105 分钟。",
+    a: "想缩短交通时间，又想体验夜间滑雪，就选手稻；想去车程约 1 小时 15 分钟的雪场，并一次订好缆车票和巴士车票，选喜乐乐；想玩得最尽兴，选留寿都，但缆车票更贵（常规雪季现场购票价为 ¥16,700），单程 105 分钟。",
   },
   {
-    q: "札幌滑雪一日游包含租借和滑雪课程吗？",
-    a: "有些包含。手稻全包行程包含接送、缆车票、双板或单板、雪靴和滑雪服；还有一些行程另加团体课或私人课程。只含巴士、缆车票 + 巴士的套餐不含租借，请在商品页确认包含内容。",
+    q: "札幌滑雪一日游包含租赁和滑雪课程吗？",
+    a: "有些包含。手稻全包行程包含接送、缆车票、双板或单板、雪靴和滑雪服；部分套餐还包含团体滑雪课或私人滑雪课。只含巴士、缆车票 + 巴士的套餐不含租赁，请在商品页确认包含内容。",
   },
 ];
 
@@ -137,7 +137,7 @@ const tripPrep: KlookTripPrepItem[] = [
     why: "本页所有滑雪行程和巴士都在清晨从札幌市中心出发，住在集合地点附近，7:00 或 8:00 出发就很轻松。",
   },
   {
-    label: "新千岁机场合乘接送（札幌、星野度假村）",
+    label: "新千岁机场拼车接送服务（札幌、星野度假村）",
     ctaLabel: "查看机场接送 →",
     url: klookFor(newChitoseSapporoSharedTransfer.url, LOCALE),
     why: "带着行李从新千岁机场到市区，提前订好座位，出发前买好，不必到了到达大厅再买。",
@@ -146,7 +146,7 @@ const tripPrep: KlookTripPrepItem[] = [
     label: "Klook 日本 eSIM",
     ctaLabel: "在 Klook 查看 eSIM →",
     url: klookFor(klookEsim.url, LOCALE),
-    why: "缆车会因大风停运，巴士会因下雪延误；行程方的通知和雪场的缆车运行状态都会发到你的手机上，而不是贴在告示板上。",
+    why: "缆车会因大风停运，巴士会因下雪延误；旅游服务提供商发出的通知会发到你的手机上，也可通过手机查看滑雪场的缆车运行状态，不必查看告示板。",
   },
 ];
 
@@ -220,7 +220,7 @@ export default function SapporoSkiDayTripZhCnPage({ updated }: { updated: PageUp
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>札幌滑雪一日游</strong>的话，<strong>札幌手稻（Sapporo Teine）</strong>从札幌市中心<strong>开车约 40 分钟</strong>，2026-27 雪季已于 <strong>2026 年 11 月 22 日</strong>开放；<strong>喜乐乐（Kiroro）</strong>（按滑雪套餐的时间表约 1 小时 15 分钟）和<strong>留寿都（Rusutsu）</strong>（乘 RUSUTSU EXPRESS 巴士 <strong>105 分钟</strong>）于 <strong>2026 年 11 月 28 日</strong>开放。冬季主要雪季的成人一日缆车票，手稻售票处 ¥9,800（网上购票 ¥8,800），喜乐乐 ¥9,200，留寿都售票处 ¥16,700（手稻确认于 {TEINE_REREAD}，喜乐乐和留寿都确认于 {REREAD}）。<strong>手稻全包一日游</strong>包含接送、缆车票、租借和滑雪服，什么都不用带就能去。从札幌一天往返二世谷也可以，但路程更长，另有专门的攻略。
+              <strong>札幌滑雪一日游</strong>的话，<strong>札幌手稻（Sapporo Teine）</strong>从札幌市中心<strong>开车约 40 分钟</strong>，2026-27 雪季已于 <strong>2026 年 11 月 22 日</strong>开放；<strong>喜乐乐（Kiroro）</strong>（按滑雪套餐的时间表约 1 小时 15 分钟）和<strong>留寿都（Rusutsu）</strong>（乘 RUSUTSU EXPRESS 巴士 <strong>105 分钟</strong>）于 <strong>2026 年 11 月 28 日</strong>开放。冬季主要雪季的成人一日缆车票，手稻售票处 ¥9,800（网上购票 ¥8,800），喜乐乐 ¥9,200，留寿都售票处 ¥16,700（手稻确认于 {TEINE_REREAD}，喜乐乐和留寿都确认于 {REREAD}）。<strong>手稻全包一日游</strong>包含接送、缆车票、租赁和滑雪服，无需自备滑雪装备即可参加。从札幌一天往返二世谷也可以，但路程更长，另有专门的攻略。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={klookFor(teineAllInclusiveSkiDayTrip.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -239,7 +239,7 @@ export default function SapporoSkiDayTripZhCnPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>滑雪场</span>
           <h2 className={styles.sectionTitle}>离札幌最近的滑雪场是哪一个？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>札幌手稻</strong>，从市中心开车约 40 分钟。三个雪场中，也只有手稻可以买夜间缆车票，从札幌酒店出发轻松滑一个晚上。喜乐乐和留寿都路程更长，留寿都的缆车票是三者中最贵的。
+            <strong>札幌手稻</strong>，从市中心开车约 40 分钟。三个滑雪场中，也只有手稻适合从札幌市内酒店出发，用夜场缆车票轻松安排一晚的滑雪。喜乐乐和留寿都路程更长，留寿都的缆车票是三者中最贵的。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -293,9 +293,9 @@ export default function SapporoSkiDayTripZhCnPage({ updated }: { updated: PageUp
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>札幌手稻滑雪行程</span>
-          <h2 className={styles.sectionTitle}>札幌滑雪一日游包含租借和滑雪课程吗？</h2>
+          <h2 className={styles.sectionTitle}>札幌滑雪一日游包含租赁和滑雪课程吗？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>有的包含，有的不包含。</strong>手稻全包行程把接送、缆车票、双板或单板、雪靴和滑雪服一起打包；含课程的行程还加上教练。只含巴士、缆车票 + 巴士的套餐需要你自己安排租借。
+            <strong>有的包含，有的不包含。</strong>手稻全包行程把接送、缆车票、双板或单板、雪靴和滑雪服一起打包；包含滑雪课程的套餐还提供教练指导。只含巴士、缆车票 + 巴士的套餐需要你自己安排租赁。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -325,7 +325,7 @@ export default function SapporoSkiDayTripZhCnPage({ updated }: { updated: PageUp
             </div>
           </div>
           <p className={styles.bodyText} style={noteStyle}>
-            根据各 Klook 商品页，确认于 {OWN}。Klook 的价格随日期变动，所以这里不写价格。集合地点、授课语言、年龄限制，以及缆车因大风停运时如何处理，都由各商品页规定。不含接送的私人课程（手稻、藻岩山或盘溪）要求你自己安排租借，并在上课前购买意外保险。
+            根据各 Klook 商品页，确认于 {OWN}。Klook 的价格随日期变动，所以这里不写价格。集合地点、授课语言、年龄限制，以及缆车因大风停运时如何处理，都由各商品页规定。不含接送的私人课程（手稻、藻岩山或盘溪）要求你自己安排租赁，并在上课前购买意外保险。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(teinePrivateSkiLessons.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -341,10 +341,10 @@ export default function SapporoSkiDayTripZhCnPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>怎么选</span>
           <h2 className={styles.sectionTitle}>手稻、喜乐乐、留寿都，选哪个？</h2>
           <p className={styles.bodyText}>
-            时间不多、刚开始学滑雪，或者想下午逛完市区再去夜滑，选<strong>手稻</strong>。想去车程约 1 小时 15 分钟的雪场，并用一个套餐订好巴士和 6 小时缆车票，选<strong>喜乐乐</strong>。想花一整天尽情滑，选<strong>留寿都</strong>，但售票处价格最高（常规季成人 ¥16,700，网上购票 ¥13,200），巴士单程 105 分钟。全家出游的话，手稻常规季的儿童票（4～12 岁）售票处 ¥6,500，3 岁及以下免费乘坐缆车。
+            时间不多、刚开始学滑雪，或者想下午逛完市区再去夜滑，选<strong>手稻</strong>。想去车程约 1 小时 15 分钟的雪场，并用一个套餐订好巴士和 6 小时缆车票，选<strong>喜乐乐</strong>。想花一整天尽情滑，选<strong>留寿都</strong>，但售票处价格最高（常规雪季成人 ¥16,700，网上购票 ¥13,200），巴士单程 105 分钟。全家出游的话，手稻常规雪季的儿童票（4～12 岁）售票处 ¥6,500，3 岁及以下免费乘坐缆车。
           </p>
           <p className={styles.bodyText}>
-            同行有人滑雪、有人不滑雪：札幌国际滑雪场 + 小樽的一日游把时间分给雪场和运河小镇；小樽自己的朝里川滑雪场是这一带路程最短的滑雪选择。小樽半天怎么逛，请看<Link href="/zh-cn/guides/attractions/otaru-day-trip-from-sapporo">小樽一日游攻略</Link>。
+            同行有人滑雪、有人不滑雪：札幌国际滑雪场 + 小樽的一日游兼顾滑雪场体验及小樽运河小镇观光；位于小樽的朝里川滑雪场是这一带路程最短的滑雪选择。小樽半天怎么逛，请看<Link href="/zh-cn/guides/attractions/otaru-day-trip-from-sapporo">小樽一日游攻略</Link>。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(sapporoKokusaiSkiOtaruAquariumDayTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -360,7 +360,7 @@ export default function SapporoSkiDayTripZhCnPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>夜间滑雪</span>
           <h2 className={styles.sectionTitle}>手稻的夜间滑雪值得去吗？</h2>
           <p className={styles.bodyText}>
-            <strong>如果白天先在札幌市区玩，值得。</strong>手稻的夜间滑雪在 Olympia 区，时间为 <strong>16:00～20:00</strong>（末班缆车 19:40），期间为 2026 年 12 月 5 日至 2027 年 3 月 28 日。夜间缆车票成人售票处 ¥3,900，网上购票 ¥2,900；儿童 ¥2,800／¥1,800。夜间只开放山下的 Olympia 区，山上的 Highland 区没有夜间营运。留寿都 12 月中旬起也有 16:00～20:00 的夜间滑雪，但单程 105 分钟，晚上来回会很晚。
+            <strong>如果白天先在札幌市区玩，值得。</strong>手稻的夜间滑雪在 Olympia 区，时间为 <strong>16:00～20:00</strong>（末班缆车 19:40），期间为 2026 年 12 月 5 日至 2027 年 3 月 28 日。夜间缆车票成人售票处 ¥3,900，网上购票 ¥2,900；儿童 ¥2,800／¥1,800。夜间只开放山下的 Olympia 区，位于山上的 Highland 滑雪区不提供夜间滑雪服务。留寿都 12 月中旬起也有 16:00～20:00 的夜间滑雪，但单程 105 分钟，夜间往返会导致返回札幌的时间较晚。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(teineNightSkiingTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -373,7 +373,7 @@ export default function SapporoSkiDayTripZhCnPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>雪季</span>
           <h2 className={styles.sectionTitle}>札幌的滑雪季什么时候开始？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>11 月下旬。</strong>手稻于 2026 年 11 月 22 日开放，喜乐乐和留寿都于 11 月 28 日开放。雪季初期价格更便宜，但开放的雪道较少；常规季从 12 月中旬开始。
+            <strong>11 月下旬。</strong>手稻于 2026 年 11 月 22 日开放，喜乐乐和留寿都于 11 月 28 日开放。雪季初期价格更便宜，但开放的雪道较少；常规雪季从 12 月中旬开始。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -410,10 +410,10 @@ export default function SapporoSkiDayTripZhCnPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>预订</span>
           <h2 className={styles.sectionTitle}>什么时候预订？刮大风怎么办？</h2>
           <p className={styles.bodyText}>
-            最晚在前一天预订。RUSUTSU EXPRESS 在前一天 15:00 截止预订，手稻的网上缆车票比售票处便宜 ¥1,000。如果你的日期和 2 月的札幌冰雪节重叠，请先订札幌的酒店；冰雪节日期请看<Link href="/zh-cn/guides/attractions/sapporo-snow-festival-tours">札幌冰雪节指南</Link>，<Link href="/zh-cn/guides/attractions/sapporo-snow-festival-itinerary">札幌冰雪节 3 日行程</Link>把第 3 天留给了滑雪。刮大风的日子，山上的缆车可能停运，手稻也说明营业时间会因天气变动；行程退款或改期的规定由各商品页决定，选日期前请先看取消条款。
+            最晚在前一天预订。RUSUTSU EXPRESS 在前一天 15:00 截止预订，手稻的网上缆车票比售票处便宜 ¥1,000。如果你的出行日期与 2 月的札幌冰雪节重合，请先订札幌的酒店；冰雪节日期请看<Link href="/zh-cn/guides/attractions/sapporo-snow-festival-tours">札幌冰雪节指南</Link>，<Link href="/zh-cn/guides/attractions/sapporo-snow-festival-itinerary">札幌冰雪节 3 日行程</Link>将滑雪活动安排在第 3 天。刮大风的日子，山上的缆车可能停运，手稻也说明营业时间会因天气变动；行程退款或改期的规定由各商品页决定，选日期前请先看取消条款。
           </p>
           <p className={styles.bodyText}>
-            <strong>保险：</strong>有些课程商品要求购买意外保险，而一般旅游保险可能不保滑雪。请看我们的<Link href="/zh-cn/guides/money/japan-ski-travel-insurance">日本滑雪旅游保险</Link>指南，了解需要确认的事项，包括全家去北海道滑雪需要的保障。
+            <strong>保险：</strong>部分滑雪课程要求学员购买意外伤害保险，而普通旅游保险可能不涵盖滑雪活动。请看我们的<Link href="/zh-cn/guides/money/japan-ski-travel-insurance">日本滑雪旅游保险</Link>指南，了解需要确认的事项，包括全家去北海道滑雪需要的保障。
           </p>
         </section>
 
@@ -428,7 +428,7 @@ export default function SapporoSkiDayTripZhCnPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>穿什么</span>
           <h2 className={styles.sectionTitle}>没有滑雪装备，应该穿什么？</h2>
           <p className={styles.bodyText}>
-            预订含滑雪服的行程：手稻全包一日游列明包含双板或单板、雪靴和滑雪服。手套、帽子、滑雪镜（有的话）和穿在里面的保暖衣物请自己带。缆车票 + 巴士的套餐不含租借，请在雪场租借，或选择全包行程。
+            预订含滑雪服的行程：手稻全包一日游列明包含双板或单板、雪靴和滑雪服。手套、帽子、滑雪镜（有的话）和穿在里面的保暖衣物请自己带。缆车票 + 巴士的套餐不含租赁，请在雪场租赁，或选择全包行程。
           </p>
         </section>
 
@@ -453,7 +453,7 @@ export default function SapporoSkiDayTripZhCnPage({ updated }: { updated: PageUp
             }),
             withKlookLocale(teineNightSkiingTour, LOCALE, {
               title: "札幌出发手稻夜间滑雪行程",
-              desc: "傍晚到手稻滑雪，含接送、租借和缆车票，适合白天先逛市区的人",
+              desc: "傍晚到手稻滑雪，含接送、租赁和缆车票，适合白天先逛市区的人",
             }),
             withKlookLocale(teinePrivateSkiDayWithTransfer, LOCALE, {
               title: "札幌手稻私人滑雪一日课程（含接送）",

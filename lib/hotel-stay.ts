@@ -279,7 +279,7 @@ export const HOTEL_AREAS = {
       en: "Walking distance to Kiyomizudera and the old lanes, before the tour buses arrive.",
       ko: "기요미즈데라와 옛 골목까지 걸어서 갈 수 있어 단체 관광객이 버스로 도착하기 전에 둘러볼 수 있습니다.",
       "zh-tw": "步行可到清水寺與老街，能在旅行團遊覽車抵達前逛完。",
-      "zh-cn": "步行可到清水寺和老街，能在旅游团大巴到达前逛完。",
+      "zh-cn": "步行可到清水寺和老街，可以在旅游团大巴抵达前游览完毕。",
       th: "เดินไปวัดคิโยมิซุและตรอกเก่าได้ ก่อนรถบัสทัวร์จะมาถึง",
     },
     path: "destination/p50294481-gion/3-hotel/",

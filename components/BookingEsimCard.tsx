@@ -71,7 +71,7 @@ const COPY: Record<Locale, Copy> = {
     simbyeCta: "查看 Simbye，{price} 起 →",
     klookTag: "可與其他 Klook 訂單一起管理",
     klookCta: "查看 Klook eSIM →",
-    note: "以上為聯盟連結，您支付的價格不變，我們可能獲得分潤。Simbye 價格查核日：{date}。Klook 的起價未標明方案，因此無法以相同方案條件比較兩者的價格。",
+    note: "以上為聯盟行銷連結，您支付的價格不變，我們可能獲得分潤。Simbye 價格查核日：{date}。Klook 未註明最低價格適用的方案，因此無法以相同方案條件比較兩者的價格。",
     days: "{n} 天",
   },
   "zh-cn": {

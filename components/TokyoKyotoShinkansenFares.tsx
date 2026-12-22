@@ -59,6 +59,10 @@ type Copy = {
   lead: ReactNode;
   head: string[];
   verdictLabel: string;
+  /** Label for the peak-dates table's first row; defaults to verdictLabel. */
+  peakVerdictLabel?: string;
+  /** Separator after a label ("Verdict: …", "Last checked: …"); defaults to ": ". */
+  colon?: string;
   verdict: string[];
   rows: string[][];
   note: string;
@@ -221,19 +225,19 @@ const COPY: Record<Loc, Copy> = {
     ),
     head: ["列車", "東京 → 京都所需時間", "自由席", "指定席", "綠色車廂", "提早預訂（smartEX EX 早特）"],
     verdictLabel: "結論",
-    verdict: ["希望號", "約 2 小時 12 分", `${P.nonReserved}，不保證有座`, `${P.nozomi}：最常見的選擇`, P.greenNozomi, `提前 21 天以上預訂 ${P.hayatoku21}`],
+    verdict: ["希望號", "約 2 小時 12 分", `${P.nonReserved}，不保證有座位`, `${P.nozomi}：最常見的選擇`, P.greenNozomi, `提前 21 天以上預訂 ${P.hayatoku21}`],
     rows: [
       ["希望號 Nozomi", "2 小時 7 分～2 小時 15 分（多為 2 小時 12 分）", P.nonReserved, P.nozomi, P.greenNozomi, `${P.hayatoku21}（EX 早特 21，21 天前）`],
       ["光號 Hikari", "2 小時 34 分～2 小時 51 分（多為 2 小時 39 分）", P.nonReserved, P.hikari, P.greenHikari, `${P.hayatoku7}（EX 早特 7，7 天前）`],
-      ["回聲號 Kodama", "3 小時 28 分～3 小時 37 分（每站停）", P.nonReserved, P.hikari, P.greenHikari, `${P.hayatoku7}（EX 早特 7）`],
+      ["回聲號 Kodama", "3 小時 28 分～3 小時 37 分（每站皆停靠）", P.nonReserved, P.hikari, P.greenHikari, `${P.hayatoku7}（EX 早特 7）`],
       ["兒童（6～11 歲）", "—", "¥6,660", "希望號 ¥6,980 / ¥6,820", "¥12,120 / ¥11,960", "¥6,210 / ¥5,970"],
     ],
     note:
-      "成人、單程、東京或品川 → 京都。指定席與綠色車廂在淡季便宜 ¥200、旺季加 ¥200、最旺季加 ¥400；自由席全年同價。車站窗口比 smartEX 貴 ¥200（希望號指定席 ¥14,170）。EX 早特座位有限，1 個月前 10:00 開賣，過年等尖峰日不販售；EX 早特 21 不能變更。所需時間依 JR 東海 2026 年 12 月 21 日（一）由東京出發、停靠京都的全部列車。",
+      "成人、單程、東京或品川 → 京都。指定席與綠色車廂在淡季便宜 ¥200、旺季加 ¥200、最旺季加 ¥400；自由席全年同價。在車站售票櫃檯購票比 smartEX 貴 ¥200（希望號指定席 ¥14,170）。EX 早特座位有限，1 個月前 10:00 開賣，日本年末年始等尖峰日期不販售；EX 早特 21 車票無法變更。車程依據 JR 東海 2026 年 12 月 21 日（一）所有自東京出發並停靠京都的列車時刻表整理。",
     checked: "最後確認",
     srcLabels: ["smartEX 指定席票價表", "自由席票價表", "綠色車廂票價表", "EX 早特 21", "EX 早特 7", "JR 東海列車資訊", "JR 東海季節月曆（日文）"],
-    peakLabel: "過年・農曆新年",
-    peakH2: "過年和 1～2 月東京到京都新幹線會很擠嗎？",
+    peakLabel: "日本年末年始・農曆新年",
+    peakH2: "日本年末年始和 1～2 月東京到京都新幹線會很擠嗎？",
     peakLead: (
       <>
         <strong>12 月 25 日～1 月 5 日希望號全車指定席，指定席價格加 ¥200～¥400。</strong>1 月 4 日之後恢復平常：1～2 月大多數平日是淡季（便宜 ¥200），2027
@@ -245,9 +249,9 @@ const COPY: Record<Loc, Copy> = {
     peakRows: [
       ["12/25～28、12/31、1/4", "全車指定席", "¥14,170（旺季 +¥200）", "持自由席票搭希望號只能站在車廂連接處"],
       ["12/29～30、1/2～3", "全車指定席", "¥14,370（最旺季 +¥400）", "最擠的日子，一開賣就訂"],
-      ["12/26、29、30 上午從東京出發", "全車指定席", "同上", "JR 東海 12/9 統計中擁擠的西行列車，其他班次多半還有座位"],
-      ["1/2～3 下午往東京", "全車指定席", "¥14,370", "擁擠的回程列車，京都 → 東京也要早訂"],
-      ["1/1、1/5", "全車指定席", `${P.nozomi}（一般期）`, "全車指定席期間中較空的日子"],
+      ["12/26、29、30 上午從東京出發", "全車指定席", "同上", "JR 東海 12/9 的統計顯示，這些往京都方向的列車較為擁擠，其他班次多半還有座位"],
+      ["1/2～3 下午往東京", "全車指定席", "¥14,370", "回程列車較為擁擠，京都 → 東京的車票也應提早預訂"],
+      ["1/1、1/5", "全車指定席", `${P.nozomi}（一般期）`, "全車指定席期間內乘客較少的日期"],
       ["2027/1/9～11（連假）", "全車指定席", `${P.nozomi}（一般期）`, "建議訂位；光號・回聲號仍有自由席"],
       ["1/6～2/26 大多數平日", "自由席照常", "¥13,770（淡季 −¥200）", "冬季最便宜的時段，幾天前訂即可"],
       ["2027/2/6～7（農曆新年週末）", "自由席照常", `${P.nozomi}（一般期）`, "不是 JR 的旺季；想坐在一起提早幾天訂"],
@@ -256,23 +260,23 @@ const COPY: Record<Loc, Copy> = {
     buyHeading: "預訂東京 → 京都座位",
     vsSmartex: (
       <>
-        <strong>Japan Bullet Train 和 smartEX 的差別：</strong>Japan Bullet Train 每人每趟單程加收 {JBT_FEE}。換來的是不必註冊
+        <strong>Japan Bullet Train 和 smartEX 的差別：</strong>Japan Bullet Train 每人每趟單程加收 {JBT_FEE}。透過此服務，您不必註冊
         smartEX、不必通過 3-D Secure 信用卡驗證、可用英文下單與詢問，且最早 5 個月前就能送出申請，由對方在 1 個月前日本時間 10:00
-        代訂並以電子郵件寄送 QR 碼。信用卡能註冊的話，smartEX 沒有手續費。
+        代訂並以電子郵件寄送 QR Code。信用卡能註冊的話，smartEX 沒有手續費。
       </>
     ),
     jbtBtn: "在 Japan Bullet Train 預訂東京 → 京都 →",
     klookBtn: "在 Klook 查看東京 → 京都新幹線座位 →",
-    sameDayHeading: "訂好座位的同一天，把京都這頭也訂好",
+    sameDayHeading: "訂好新幹線車票後，也一併預訂京都的住宿及行程",
     sameDay: [
       { kind: "飯店", label: "京都車站周邊飯店", ctaLabel: "在 Klook 看京都車站飯店 →", why: "新幹線停在京都車站八條口一側，住車站附近就不必拖著行李搭計程車。" },
       { kind: "夜間導覽", label: "京都祇園夜間導覽步行團（3 小時）", ctaLabel: "查看祇園夜間導覽 →", why: "搭希望號下午前抵達，第一晚就能排進 3 小時的祇園夜間步行導覽。" },
-      { kind: "上網", label: "Klook 日本 eSIM", ctaLabel: "在 Klook 看 eSIM →", why: "QR 車票、座位號碼和京都車站出發的市營巴士路線都在手機上。" },
+      { kind: "上網", label: "Klook 日本 eSIM", ctaLabel: "在 Klook 看 eSIM →", why: "可直接用手機查看 QR Code 電子車票、座位號碼及從京都車站出發的市營巴士路線。" },
     ],
   },
   "zh-cn": {
     label: "各座位价格",
-    h2: "东京到京都新干线各车次、各座位多少钱？",
+    h2: "东京到京都的新干线，不同列车类型和座席类别的票价是多少？",
     lead: (
       <>
         <strong>希望号指定席 {P.nozomi}、自由席 {P.nonReserved}、绿色车厢 {P.greenNozomi}</strong>（smartEX，成人，平常期）。光号和回声号的指定席与绿色车厢便宜
@@ -280,19 +284,21 @@ const COPY: Record<Loc, Copy> = {
       </>
     ),
     head: ["列车", "东京 → 京都所需时间", "自由席", "指定席", "绿色车厢", "提前预订（smartEX EX 早特）"],
-    verdictLabel: "结论",
-    verdict: ["希望号", "约 2 小时 12 分", `${P.nonReserved}，不保证有座`, `${P.nozomi}：最常见的选择`, P.greenNozomi, `提前 21 天以上预订 ${P.hayatoku21}`],
+    verdictLabel: "推荐选择",
+    peakVerdictLabel: "重点关注",
+    colon: "：",
+    verdict: ["希望号", "约 2 小时 12 分", `${P.nonReserved}，不保证有座位`, `${P.nozomi}：最常见的选择`, P.greenNozomi, `提前 21 天以上预订 ${P.hayatoku21}`],
     rows: [
       ["希望号 Nozomi", "2 小时 7 分～2 小时 15 分（多为 2 小时 12 分）", P.nonReserved, P.nozomi, P.greenNozomi, `${P.hayatoku21}（EX 早特 21，21 天前）`],
       ["光号 Hikari", "2 小时 34 分～2 小时 51 分（多为 2 小时 39 分）", P.nonReserved, P.hikari, P.greenHikari, `${P.hayatoku7}（EX 早特 7，7 天前）`],
-      ["回声号 Kodama", "3 小时 28 分～3 小时 37 分（每站停）", P.nonReserved, P.hikari, P.greenHikari, `${P.hayatoku7}（EX 早特 7）`],
-      ["儿童（6～11 岁）", "—", "¥6,660", "希望号 ¥6,980 / ¥6,820", "¥12,120 / ¥11,960", "¥6,210 / ¥5,970"],
+      ["回声号 Kodama", "3 小时 28 分～3 小时 37 分（每站均停靠）", P.nonReserved, P.hikari, P.greenHikari, `${P.hayatoku7}（EX 早特 7）`],
+      ["儿童（6～11 岁）", "—", "¥6,660", "¥6,980（希望号）/ ¥6,820", "¥12,120 / ¥11,960", "¥6,210 / ¥5,970"],
     ],
     note:
-      "成人、单程、东京或品川 → 京都。指定席和绿色车厢在淡季便宜 ¥200、旺季加 ¥200、最旺季加 ¥400；自由席全年同价。车站窗口比 smartEX 贵 ¥200（希望号指定席 ¥14,170）。EX 早特座位有限，1 个月前 10:00 开售，日本新年等高峰日不售；EX 早特 21 不能改签。所需时间依据 JR 东海 2026 年 12 月 21 日（周一）从东京出发、停靠京都的全部列车。",
-    checked: "最后确认",
+      "成人、单程、东京或品川 → 京都。指定席和绿色车厢在淡季便宜 ¥200、旺季加 ¥200、最旺季加 ¥400；自由席全年同价。车站窗口比 smartEX 贵 ¥200（希望号指定席 ¥14,170）。EX 早特座位有限，1 个月前 10:00 开售，日本新年假期等客流高峰日期不发售；EX 早特 21 不能改签。所需时间依据 JR 东海 2026 年 12 月 21 日（周一）从东京出发、停靠京都的全部列车。",
+    checked: "最后核实",
     srcLabels: ["smartEX 指定席票价表", "自由席票价表", "绿色车厢票价表", "EX 早特 21", "EX 早特 7", "JR 东海列车信息", "JR 东海季节日历（日文）"],
-    peakLabel: "日本新年・春节",
+    peakLabel: "日本新年与春节",
     peakH2: "日本新年和 1～2 月东京到京都新干线会很挤吗？",
     peakLead: (
       <>
@@ -300,15 +306,15 @@ const COPY: Record<Loc, Copy> = {
         年春节周末（2 月 6～7 日）为平常期价格，自由席照常。
       </>
     ),
-    peakHead: ["日期", "希望号座位", "smartEX 希望号指定席", "怎么做"],
+    peakHead: ["日期", "希望号座位", "smartEX 希望号指定席", "订票建议"],
     peakVerdict: ["12/25～1/5", "全车指定席", "¥14,170～¥14,370", "1 个月前日本时间 10:00 订票；EX 早特不售"],
     peakRows: [
       ["12/25～28、12/31、1/4", "全车指定席", "¥14,170（旺季 +¥200）", "持自由席票乘希望号只能站在车厢连接处"],
-      ["12/29～30、1/2～3", "全车指定席", "¥14,370（最旺季 +¥400）", "最挤的日子，一开售就订"],
+      ["12/29～30、1/2～3", "全车指定席", "¥14,370（最旺季 +¥400）", "客流量最大的日期，建议车票一开售就预订"],
       ["12/26、29、30 上午从东京出发", "全车指定席", "同上", "JR 东海 12/9 统计中拥挤的西行列车，其他车次大多还有座位"],
-      ["1/2～3 下午开往东京", "全车指定席", "¥14,370", "拥挤的返程列车，京都 → 东京也要早订"],
-      ["1/1、1/5", "全车指定席", `${P.nozomi}（平常期）`, "全车指定席期间里相对空的日子"],
-      ["2027/1/9～11（连休）", "全车指定席", `${P.nozomi}（平常期）`, "建议订座；光号・回声号仍有自由席"],
+      ["1/2～3 下午开往东京", "全车指定席", "¥14,370", "返程列车客流量大，京都至东京的车票也需提前预订"],
+      ["1/1、1/5", "全车指定席", `${P.nozomi}（平常期）`, "全车指定席期间客流量相对较少的日期"],
+      ["2027/1/9～11（连续假期）", "全车指定席", `${P.nozomi}（平常期）`, "建议订座；光号和回声号仍有自由席"],
       ["1/6～2/26 大多数工作日", "自由席照常", "¥13,770（淡季 −¥200）", "冬季最便宜的时段，提前几天订即可"],
       ["2027/2/6～7（春节周末）", "自由席照常", `${P.nozomi}（平常期）`, "不是 JR 的旺季；想坐在一起就提前几天订"],
     ],
@@ -316,18 +322,18 @@ const COPY: Record<Loc, Copy> = {
     buyHeading: "预订东京 → 京都座位",
     vsSmartex: (
       <>
-        <strong>Japan Bullet Train 和 smartEX 的区别：</strong>Japan Bullet Train 每人每趟单程加收 {JBT_FEE}。换来的是不用注册
-        smartEX、不用通过 3-D Secure 信用卡验证、可以用英文下单和咨询，而且最早 5 个月前就能提交申请，由对方在 1 个月前日本时间 10:00
-        代订并通过电子邮件发送 QR 码。信用卡能注册的话，smartEX 没有手续费。
+        <strong>Japan Bullet Train 和 smartEX 的区别：</strong>Japan Bullet Train 每人每趟单程加收 {JBT_FEE}。使用该服务的好处是无需注册
+        smartEX、不用通过 3-D Secure 信用卡验证、可以用英文下单和咨询，而且最早 5 个月前就能提交申请，由平台于乘车日期前 1 个月的日本时间 10:00
+        代为订票并通过电子邮件发送乘车二维码。信用卡能注册的话，smartEX 没有手续费。
       </>
     ),
     jbtBtn: "在 Japan Bullet Train 预订东京 → 京都 →",
     klookBtn: "在 Klook 查看东京 → 京都新干线座位 →",
-    sameDayHeading: "订好座位的同一天，把京都这头也订好",
+    sameDayHeading: "预订新干线车票时，也可以一并安排京都的住宿和行程",
     sameDay: [
       { kind: "酒店", label: "京都站周边酒店", ctaLabel: "在 Klook 看京都站酒店 →", why: "新干线停在京都站八条口一侧，住车站附近就不用拖着行李打车。" },
       { kind: "夜间导览", label: "京都祇园夜间导览步行团（3 小时）", ctaLabel: "查看祇园夜间导览 →", why: "乘希望号下午前到达，第一晚就能安排 3 小时的祇园夜间步行导览。" },
-      { kind: "上网", label: "Klook 日本 eSIM", ctaLabel: "在 Klook 看 eSIM →", why: "QR 车票、座位号和京都站出发的市营巴士路线都在手机上。" },
+      { kind: "上网", label: "Klook 日本 eSIM", ctaLabel: "在 Klook 看 eSIM →", why: "二维码车票、座位号和京都站出发的市营巴士路线都在手机上。" },
     ],
   },
   th: {
@@ -401,7 +407,7 @@ const lk = (href: string, label: string) => (
 const cell = { fontSize: "0.86rem" } as const;
 const noteStyle = { marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
 
-function Table({ head, verdictLabel, verdict, rows }: { head: string[]; verdictLabel: string; verdict: string[]; rows: string[][] }) {
+function Table({ head, verdictLabel, colon = ": ", verdict, rows }: { head: string[]; verdictLabel: string; colon?: string; verdict: string[]; rows: string[][] }) {
   return (
     <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
       <div className={styles.tableScroll}>
@@ -411,7 +417,7 @@ function Table({ head, verdictLabel, verdict, rows }: { head: string[]; verdictL
           </thead>
           <tbody>
             <tr>
-              <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{verdictLabel}: {verdict[0]}</td>
+              <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{verdictLabel}{colon}{verdict[0]}</td>
               {verdict.slice(1).map((v, i) => <td key={i} style={cell}><strong>{v}</strong></td>)}
             </tr>
             {rows.map((r) => (
@@ -436,10 +442,10 @@ export function TokyoKyotoSeatFares({ locale = "en" }: { locale?: Loc }) {
       <span className={styles.sectionLabel}>{t.label}</span>
       <h2 className={styles.sectionTitle}>{t.h2}</h2>
       <p className={styles.bodyText}>{t.lead}</p>
-      <Table head={t.head} verdictLabel={t.verdictLabel} verdict={t.verdict} rows={t.rows} />
+      <Table head={t.head} verdictLabel={t.verdictLabel} colon={t.colon} verdict={t.verdict} rows={t.rows} />
       <p className={styles.bodyText} style={noteStyle}>{t.note}</p>
       <p className={styles.bodyText} style={noteStyle}>
-        {t.checked}: {fmtDate[locale]} — {lk(SRC.reserved, s[0])}, {lk(SRC.nonReserved, s[1])}, {lk(SRC.green, s[2])},{" "}
+        {t.checked}{t.colon ?? ": "}{fmtDate[locale]} — {lk(SRC.reserved, s[0])}, {lk(SRC.nonReserved, s[1])}, {lk(SRC.green, s[2])},{" "}
         {lk(SRC.h21, s[3])}, {lk(SRC.h7, s[4])}, {lk(SRC.traininfo, s[5])}, {lk(SRC.season, s[6])}.
       </p>
     </section>
@@ -455,9 +461,9 @@ export function TokyoKyotoPeakDates({ locale = "en" }: { locale?: Loc }) {
       <span className={styles.sectionLabel}>{t.peakLabel}</span>
       <h2 className={styles.sectionTitle}>{t.peakH2}</h2>
       <p className={styles.bodyText}>{t.peakLead}</p>
-      <Table head={t.peakHead} verdictLabel={t.verdictLabel} verdict={t.peakVerdict} rows={t.peakRows} />
+      <Table head={t.peakHead} verdictLabel={t.peakVerdictLabel ?? t.verdictLabel} colon={t.colon} verdict={t.peakVerdict} rows={t.peakRows} />
       <p className={styles.bodyText} style={noteStyle}>
-        {t.checked}: {fmtDate[locale]} — {lk(SRC.nozomi, s[0])}, {lk(SRC.season, s[1])}; {lk(SRC.bookings, s[2])} ({s[3]}{" "}
+        {t.checked}{t.colon ?? ": "}{fmtDate[locale]} — {lk(SRC.nozomi, s[0])}, {lk(SRC.season, s[1])}; {lk(SRC.bookings, s[2])} ({s[3]}{" "}
         {fmtDate20[locale]}).
       </p>
     </section>
