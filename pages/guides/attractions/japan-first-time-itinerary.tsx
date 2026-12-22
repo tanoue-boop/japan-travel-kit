@@ -617,6 +617,12 @@ export default function JapanFirstTimeItineraryPage({ updated }: { updated: Page
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            Travelling in late March or early April? Normal full bloom is 31 March in Tokyo and 4 April in
+            Kyoto; check the dates and the first 2027 forecast in our{" "}
+            <Link href="/guides/attractions/japan-cherry-blossom-season">Japan cherry blossom season guide</Link>{" "}
+            before you fix the hotels.
+          </p>
         </section>
 
         <KlookTripPrep

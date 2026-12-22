@@ -752,6 +752,11 @@ export default function Kyoto3DayItineraryPage({ updated }: { updated: PageUpdat
               </div>
             ))}
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            Going in spring? Kyoto&apos;s normal full bloom is 4 April; the first 2027 forecast and the
+            Maruyama Park light-up are in our{" "}
+            <Link href="/guides/attractions/japan-cherry-blossom-season">Japan cherry blossom season guide</Link>.
+          </p>
         </section>
 
         <KlookTripPrep

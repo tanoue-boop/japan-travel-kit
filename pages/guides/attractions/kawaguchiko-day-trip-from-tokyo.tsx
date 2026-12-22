@@ -840,7 +840,10 @@ export default function KawaguchikoDayTripFromTokyoPage({ updated }: { updated: 
           <h2 className={styles.sectionTitle}>What Is There to Do in Kawaguchiko in One Day?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Five stops carry the area, and a day holds two or three of them. Every price and hour below
-            is the operator&apos;s own, with the site it came from.
+            is the operator&apos;s own, with the site it came from. In spring, the north-shore walking trail
+            holds the free Fuji-Kawaguchiko Sakura Festival, lit from sunset to 21:00 — timing against
+            Tokyo&apos;s bloom is in our{" "}
+            <Link href="/guides/attractions/japan-cherry-blossom-season">Japan cherry blossom season guide</Link>.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

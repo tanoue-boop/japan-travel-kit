@@ -758,7 +758,9 @@ export default function HimejiCastleDayTripPage({ updated }: { updated: PageUpda
             <strong>27 March to 5 April</strong>, 18:30 to 21:00, with entry until 20:30 and its own ¥600
             adult ticket. As of {CHECKED} the 2027 dates had not been announced, so if an evening under the
             blossom is the reason for the trip, check the castle&apos;s own event pages before you book
-            flights around it rather than assuming the same fortnight.
+            flights around it rather than assuming the same fortnight. How Himeji compares with Osaka Castle,
+            Yoshino and the other Kansai spots, and the first 2027 forecast, is in our{" "}
+            <Link href="/guides/attractions/japan-cherry-blossom-season">Japan cherry blossom season guide</Link>.
           </p>
         </section>
 

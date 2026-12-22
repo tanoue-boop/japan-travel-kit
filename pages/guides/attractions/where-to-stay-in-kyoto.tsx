@@ -583,6 +583,8 @@ export default function WhereToStayInKyotoPage({ updated }: { updated: PageUpdat
             invented. What is published is what you are booking against: the cherry-blossom weeks from late
             March into early April, and the autumn-leaf weeks of mid to late November. In both, Japanese
             domestic demand lands on top of international demand for the same rooms and the same buses.
+            Kyoto&apos;s normal full-bloom date and the first 2027 forecast are in our{" "}
+            <Link href="/guides/attractions/japan-cherry-blossom-season">Japan cherry blossom season guide</Link>.
           </p>
           <p className={styles.bodyText}>
             One thing about those dates does have a published number, and it is worth knowing before you

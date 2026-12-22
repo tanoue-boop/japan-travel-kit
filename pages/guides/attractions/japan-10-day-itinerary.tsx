@@ -599,7 +599,10 @@ const days: Day[] = [
         forecast. What to see and in what order is in our{" "}
         <Link href="/guides/attractions/things-to-do-kyoto">Kyoto round-up</Link>, and the buses and
         the two subway lines in our{" "}
-        <Link href="/guides/transport/kyoto-transportation">getting around Kyoto guide</Link>.
+        <Link href="/guides/transport/kyoto-transportation">getting around Kyoto guide</Link>. In blossom
+        season, Kyoto&apos;s normal full bloom is 4 April; Maruyama Park, the Philosopher&apos;s Path and
+        Arashiyama are compared in our{" "}
+        <Link href="/guides/attractions/japan-cherry-blossom-season">Japan cherry blossom season guide</Link>.
       </>
     ),
     picks: [

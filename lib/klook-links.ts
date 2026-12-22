@@ -14163,3 +14163,46 @@ export const miyajimaHotels = {
   title: "Hotels near Itsukushima Shrine on Miyajima",
   url: klookLink("https://www.klook.com/en-US/destination/p50001702-miyajima-itsukushima-shrine/3-hotel/"),
 };
+
+// ---------------------------------------------------------------------------
+// Japan cherry blossom season (task jtk-20261222-01, 22 Dec 2026).
+// Each activity id below was found in the www.klook.com search index on 22 Dec 2026
+// (Klook answers automated reads of /activity/ pages with 403), and the desc repeats
+// only what the listing title and index snippet say. No Klook price on the page.
+// No ad id: data/klook-adids.json had spare 0, so these fall back to ?aid=119070.
+// ---------------------------------------------------------------------------
+
+/** Fuji lakes + Hakone in blossom season, with Arakurayama Sengen Park and Oishi Park. */
+export const fujiCherryBlossomHakoneTour: KlookTour = {
+  title: "Mt. Fuji cherry blossoms & Hakone day tour from Tokyo",
+  desc: "A coach day from Tokyo with Arakurayama Sengen Park, Lake Kawaguchi's Oishi Park, Oshino Hakkai and Hakone, with optional hotel pick-up",
+  url: klookLink("https://www.klook.com/en-US/activity/108537-mount-fuji-cherry-blossom-lake-kawaguchi-hakone-tour-from-tokyo/"),
+};
+
+/** Mt. Fuji and Lake Kawaguchi seasonal flower day tour. */
+export const fujiKawaguchikoFlowerTour: KlookTour = {
+  title: "Mt. Fuji & Lake Kawaguchiko seasonal flower day tour",
+  desc: "A Tokyo day tour to the Fuji lakes built around what is in flower, cherry blossom in spring",
+  url: klookLink("https://www.klook.com/en-US/activity/18927-mt-fuji-kawaguchi-lake-cherry-blossom-tokyo/"),
+};
+
+/** Yoshino's hillside of cherry trees with Nara Park and Todai-ji, from Osaka, blossom season only. */
+export const yoshinoCherryBlossomTour: KlookTour = {
+  title: "Nara Park, Todai-ji & Yoshinoyama cherry blossom day tour from Osaka",
+  desc: "Sold for cherry blossom season only: Nara Park and Todai-ji, then the slopes of Mt. Yoshino, departing from Osaka",
+  url: klookLink("https://www.klook.com/en-US/activity/142421-cherry-blossom-nara-park-yoshino-mountain-tour-from-osaka/"),
+};
+
+/** Kyoto blossom by coach: Shogunzuka Seiryuden, Maruyama Park, Kodai-ji, Keage Incline. */
+export const kyotoCherryBlossomTour: KlookTour = {
+  title: "Kyoto cherry blossom tour: Maruyama Park, Keage Incline & more",
+  desc: "A Kyoto day of blossom spots: Shogunzuka Seiryuden, Maruyama Park, Kodai-ji and the Keage Incline",
+  url: klookLink("https://www.klook.com/en-US/activity/19163-maruyama-park-cherry-blossoms-kyoto/"),
+};
+
+/** An evening tour of Kyoto's illuminated blossom at To-ji and Nijo Castle. */
+export const kyotoNightCherryBlossomTour: KlookTour = {
+  title: "Kyoto To-ji & Nijo Castle cherry blossom night tour",
+  desc: "An evening tour of the cherry blossom light-ups at To-ji and Nijo Castle",
+  url: klookLink("https://www.klook.com/en-US/activity/19064-toji-temple-nijo-castle-kyoto/"),
+};

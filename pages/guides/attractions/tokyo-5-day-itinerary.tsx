@@ -801,7 +801,10 @@ export default function Tokyo5DayItineraryPage({ updated }: { updated: PageUpdat
             The low-rise, pre-war side of the city, and the day where five days earns its keep: Ueno
             Park and the Yanaka lanes are the first things a three-day plan has to drop. Senso-ji&apos;s
             main hall opens at 06:00 — 06:30 from October to March — so an early start here costs less
-            in crowds than anywhere else in the itinerary.
+            in crowds than anywhere else in the itinerary. In late March, Ueno Park is one of Tokyo&apos;s
+            main blossom spots (normal full bloom 31 March); it, the Meguro River on Day 1 and Shinjuku Gyoen
+            are compared in our{" "}
+            <Link href="/guides/attractions/japan-cherry-blossom-season">Japan cherry blossom season guide</Link>.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

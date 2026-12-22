@@ -418,6 +418,16 @@ export const attractionArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    // Added 22 Dec 2026 (task jtk-20261222-01): when and where for sakura; the tours sit inside it.
+    href: "/guides/attractions/japan-cherry-blossom-season",
+    badge: "Cherry blossom",
+    title: "Japan Cherry Blossom Season 2027: Dates, Best Spots & Tours",
+    desc: "Normal full bloom 31 March in Tokyo and 4 April in Kyoto and Osaka; the first 2027 forecast puts Tokyo's bloom about 19 March. 11 spots with fees and night viewing, and the sakura tours.",
+    group: "daytrips",
+    // Nationwide, like the ski pages above.
+    city: "other",
+  },
+  {
     // Added 8 Dec 2026 (task jtk-20261208-01).
     href: "/guides/attractions/niseko-5-day-itinerary",
     badge: "Ski itinerary",

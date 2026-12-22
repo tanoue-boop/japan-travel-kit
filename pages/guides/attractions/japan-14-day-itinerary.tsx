@@ -1927,7 +1927,9 @@ export default function Japan14DayItineraryPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             The route stays the same in every season; what changes is which day you swap and what you book
             first. In spring, line the Kyoto days up with full bloom, which the Japan Meteorological
-            Agency&apos;s normals put at 31 March in Tokyo and 4 April in Kyoto and Osaka.
+            Agency&apos;s normals put at 31 March in Tokyo and 4 April in Kyoto and Osaka. City-by-city dates,
+            the first 2027 forecast and the spots worth the day are in our{" "}
+            <Link href="/guides/attractions/japan-cherry-blossom-season">Japan cherry blossom season guide</Link>.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
