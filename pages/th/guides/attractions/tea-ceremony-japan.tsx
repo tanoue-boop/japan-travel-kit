@@ -45,12 +45,18 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 // section for section (task jtk-20261218-TR03). Every price, time and source comes from that page
 // (venues checked 11 December 2026); none was added for this edition. The title leads with
 // พิธีชงชาญี่ปุ่น โตเกียว (Thailand); ชงชา, มัทฉะ and ใส่กิโมโน are in the body and FAQ.
+//
+// 22 Dec 2026 (task jtk-20261222-R04): mirrors the English page as of 22 December 2026. Venues re-checked
+// 22 Dec: Chazen Ginza's kimono plan paused (Asakusa ¥8,000), Hotel Chinzanso tea-ceremony page (7–12
+// guests ¥180,000, kimono dressing from ¥22,000), Imperial Hotel Toko-an added (¥5,000 / ¥8,000), new
+// "free tea ceremony" section and the flow-and-manners lists. The table is re-sorted by published price.
+// The "what to wear" FAQ is gone; ใส่กิโมโน stays in the kimono section.
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/attractions/tea-ceremony-japan";
 const trail: Crumb[] = [...TRAIL_BASE[LOCALE], { label: "พิธีชงชาญี่ปุ่น โตเกียว" }];
 
-const CHECKED = dateLabel("2026-12-11", LOCALE);
+const CHECKED = dateLabel("2026-12-22", LOCALE);
 
 // The Kyoto CTA of the English page (Klook 160630, near Kinkaku-ji), on the Thai locale path.
 const TEA_CEREMONY_URL = klookFor(
@@ -64,9 +70,12 @@ const MAIKOYA_SHINJUKU_URL = "https://mai-ko.com/tour/tea-ceremony-at-shinjuku-c
 const CHAZEN_GINZA_URL = "https://www.chazen-co.jp/ginza/";
 const CHAZEN_ASAKUSA_URL = "https://www.chazen-co.jp/asakusa/";
 const CHIKUSUIAN_URL = "https://www.chikusuian.com/exp/harajuku/";
-const CHINZANSO_URL = "https://hotel-chinzanso-tokyo.com/garden/activity/";
+const CHINZANSO_URL = "https://hotel-chinzanso-tokyo.com/activities/tea-ceremony-experience/";
+const IMPERIAL_TOKOAN_URL = "https://www.tablecheck.com/en/shops/imperial-tokyo-tokoan/reserve";
 const HAMARIKYU_URL = "https://www.tokyo-park.or.jp/park/hama-rikyu/facility/";
+const HAMARIKYU_TOP_URL = "https://www.tokyo-park.or.jp/park/hama-rikyu/index.html";
 const RIKUGIEN_URL = "https://www.tokyo-park.or.jp/park/rikugien/facility/";
+const RIKUGIEN_TOP_URL = "https://www.tokyo-park.or.jp/park/rikugien/index.html";
 
 const TITLE = "พิธีชงชาญี่ปุ่น โตเกียว 2026: 10 แห่ง ราคาและเวลา";
 const DESC =
@@ -109,7 +118,7 @@ const tokyoRows: TokyoRow[] = [
     area: "กินซ่า",
     venue: "Chazen กินซ่า เดิน 1 นาทีจากสถานีฮิกาชิกินซ่า",
     kind: "คลาสประสบการณ์ในห้องชงชาขนาด 4 เสื่อครึ่ง",
-    kimono: "แพ็กเกจกิโมโน ¥8,000 (ประมาณ 2 ชม. แต่งตัวที่ร้านกิโมโนห่างไป 10 นาที)",
+    kimono: "แพ็กเกจกิโมโนที่กินซ่างดชั่วคราว (ใช้ Chazen อาซากุสะแทน)",
     english: "ญี่ปุ่นหรืออังกฤษ",
     time: "ประมาณ 45 นาที",
     price: "แบบรวมกลุ่ม ¥3,500 แบบส่วนตัว ¥5,000 (2 คนขึ้นไป)",
@@ -120,12 +129,23 @@ const tokyoRows: TokyoRow[] = [
     area: "อาซากุสะ",
     venue: "Chazen อาซากุสะ เดิน 2 นาทีจากประตูคามินาริมง",
     kind: "คลาสประสบการณ์ในห้องชงชา",
-    kimono: "แพ็กเกจกิโมโน ¥8,000 (ประมาณ 2 ชม. ร้านห่างไป 5 นาที)",
+    kimono: "แพ็กเกจกิโมโน ¥8,000 (ประมาณ 2 ชม. ร้านห่างไป 5 นาที คืนกิโมโนภายใน 17:30)",
     english: "ญี่ปุ่นหรืออังกฤษ",
     time: "ประมาณ 45 นาที",
     price: "แบบรวมกลุ่ม ¥3,500 แบบส่วนตัว ¥5,000 (2 คนขึ้นไป)",
     booking: "แบบฟอร์มทางการ ทุกต้นชั่วโมง 10:00–17:00",
     book: { label: "หน้า Chazen อาซากุสะ →", href: CHAZEN_ASAKUSA_URL, klook: false },
+  },
+  {
+    area: "โทราโนมง",
+    venue: "The Okura Tokyo ห้อง Chosho-an",
+    kind: "ห้องชงชาแบบดั้งเดิมในโรงแรม",
+    kimono: "ไม่มี",
+    english: "ไม่ได้ระบุ",
+    time: "ประมาณ 60 นาที (หรือ 30 นาที เฉพาะชาและขนม)",
+    price: "คนละ ¥5,000 ขั้นต่ำ 2 คน (30 นาที: ¥3,000)",
+    booking: "จองกับโรงแรมล่วงหน้า 7 วันขึ้นไป อังคาร พฤหัสบดี เสาร์ 12:00, 13:30, 15:00",
+    book: { label: "หน้าจองของโรงแรม →", href: OKURA_URL, klook: false },
   },
   {
     area: "ฮาราจูกุ",
@@ -137,6 +157,17 @@ const tokyoRows: TokyoRow[] = [
     price: "¥5,720 (มัทฉะ 30 นาที ¥3,300 แบบไม่ต้องจอง 1 ถ้วย ¥1,600)",
     booking: "จองทางการ วันและเวลาที่กำหนด แบบไม่ต้องจองไม่ต้องจองล่วงหน้า",
     book: { label: "หน้า Chikusuian →", href: CHIKUSUIAN_URL, klook: false },
+  },
+  {
+    area: "บุงเกียว (เมจิโระ)",
+    venue: "Hotel Chinzanso Tokyo",
+    kind: "ห้องชงชาแบบดั้งเดิมในสวนของโรงแรม แบบส่วนตัว",
+    kimono: "แต่งกิโมโนเพิ่มได้ เริ่มที่คนละ ¥22,000",
+    english: "อังกฤษ จีน หรือญี่ปุ่น",
+    time: "ประมาณ 1 ชม.",
+    price: "¥90,000 ต่อกลุ่ม 1–3 คน",
+    booking: "จองกับโรงแรมล่วงหน้า 10 วันขึ้นไป วันธรรมดา 13:00–17:00",
+    book: { label: "หน้าพิธีชงชาของโรงแรม →", href: CHINZANSO_URL, klook: false },
   },
   {
     area: "ชินจูกุ",
@@ -182,38 +213,18 @@ const tokyoRows: TokyoRow[] = [
     booking: "เลือกรอบเวลาบน Klook",
     book: { label: "ดูบน Klook →", href: toyosuTea, klook: true },
   },
-  {
-    area: "โทราโนมง",
-    venue: "The Okura Tokyo ห้อง Chosho-an",
-    kind: "ห้องชงชาแบบดั้งเดิมในโรงแรม",
-    kimono: "ไม่มี",
-    english: "ไม่ได้ระบุ",
-    time: "ประมาณ 60 นาที (หรือ 30 นาที เฉพาะชาและขนม)",
-    price: "คนละ ¥5,000 ขั้นต่ำ 2 คน (30 นาที: ¥3,000)",
-    booking: "จองกับโรงแรมล่วงหน้า 7 วันขึ้นไป อังคาร พฤหัสบดี เสาร์ 12:00, 13:30, 15:00",
-    book: { label: "หน้าจองของโรงแรม →", href: OKURA_URL, klook: false },
-  },
-  {
-    area: "บุงเกียว (เมจิโระ)",
-    venue: "Hotel Chinzanso Tokyo",
-    kind: "ห้องชงชาแบบดั้งเดิมในสวนของโรงแรม แบบส่วนตัว",
-    kimono: "ไม่มี",
-    english: "อังกฤษ จีน หรือญี่ปุ่น",
-    time: "ประมาณ 1 ชม.",
-    price: "¥90,000 ต่อกลุ่ม 1–3 คน",
-    booking: "จองกับโรงแรมล่วงหน้า 10 วันขึ้นไป วันธรรมดา 13:00–17:00",
-    book: { label: "หน้ากิจกรรมของโรงแรม →", href: CHINZANSO_URL, klook: false },
-  },
 ];
 
 const tokyoPriceRows = [
   { venue: "Chazen กินซ่าหรืออาซากุสะ", session: "ประมาณ 45 นาที: บรรยาย บดชาด้วยโม่หิน สาธิต ขนม และตีชาเอง", price: "แบบรวมกลุ่ม ¥3,500 แบบส่วนตัว ¥5,000 (2 คนขึ้นไป)", note: "รวมภาษี ญี่ปุ่นหรืออังกฤษ ทุกต้นชั่วโมง 10:00–17:00" },
-  { venue: "Chazen กินซ่าหรืออาซากุสะ พร้อมกิโมโน", session: "ประมาณ 2 ชม. สำหรับ 2 คน แต่งตัวที่ร้านกิโมโนก่อน", price: "แบบรวมกลุ่ม ¥8,000 (อายุ 6 ปีลงมา ¥7,000) แบบส่วนตัว ¥9,000", note: "รวมภาษี" },
+  { venue: "Chazen อาซากุสะ พร้อมกิโมโน", session: "ประมาณ 2 ชม. สำหรับ 2 คน แต่งตัวที่ร้านกิโมโนก่อน คืนกิโมโนภายใน 17:30", price: "แบบรวมกลุ่ม ¥8,000 (อายุ 6 ปีลงมา ¥7,000) แบบส่วนตัว ¥9,000", note: "รวมภาษี แพ็กเกจกิโมโนที่กินซ่างดชั่วคราว" },
   { venue: "Chikusuian ฮาราจูกุ", session: "ประมาณ 80 นาที บทเรียนกับผู้สอน ชา 2 ถ้วยและขนมตามฤดูกาล สูงสุด 6 คน", price: "¥5,720", note: "รวมภาษี ภาษาอังกฤษเมื่อจองผ่านหน้าภาษาอังกฤษ" },
   { venue: "Chikusuian ฮาราจูกุ", session: "ประมาณ 30 นาที ตีชาเอง 1 ถ้วย (ต้องจอง) หรือรับชา 1 ถ้วย 15–20 นาที (ไม่ต้องจอง)", price: "¥3,300 (จอง) ¥1,600 (ไม่ต้องจอง)", note: "รวมภาษี ¥3,300 เป็นราคาช่วงเวลาจำกัด ปกติ ¥3,500" },
   { venue: "The Okura Tokyo ห้อง Chosho-an (โทราโนมง)", session: "ประมาณ 60 นาที ชงชาเอง ขั้นต่ำ 2 คน", price: "คนละ ¥5,000", note: "รวมภาษีและค่าบริการ 15% จองล่วงหน้า 7 วันขึ้นไป" },
   { venue: "The Okura Tokyo ห้อง Chosho-an", session: "ประมาณ 30 นาที มัทฉะและขนม ไม่ได้ชงเอง", price: "คนละ ¥3,000", note: "จองทางโทรศัพท์เท่านั้น" },
-  { venue: "Hotel Chinzanso Tokyo (บุงเกียว)", session: "ประมาณ 1 ชม. แบบส่วนตัว ราคาต่อกลุ่ม", price: "1–3 คน ¥90,000, 4–6 คน ¥120,000, 7–12 คน ¥155,000", note: "รวมภาษีและค่าบริการ วันธรรมดา จองล่วงหน้า 10 วันขึ้นไป" },
+  { venue: "Imperial Hotel Tokyo ห้อง Toko-an (ฮิบิยะ)", session: "แพ็กเกจชา: มัทฉะและขนม ประมาณ 30 นาที สำหรับ 1–5 คน", price: "คนละ ¥5,000 (แขกของโรงแรม ¥4,750)", note: "รวมภาษี ไม่มีข้อกำหนดเรื่องการแต่งกาย จองออนไลน์ได้ถึง 2 วันก่อน หลังจากนั้นจองทางโทรศัพท์" },
+  { venue: "Imperial Hotel Tokyo ห้อง Toko-an", session: "ประสบการณ์พิธีชงชา: ฟังคำอธิบายแล้วชงชาเอง ประมาณ 60 นาที สำหรับ 1–4 คน สูงสุด 8 คน", price: "คนละ ¥8,000 (แขกของโรงแรม ¥7,600)", note: "รวมภาษี นำถุงเท้ามาเอง ถ้ามีสีขาวให้ใส่สีขาว" },
+  { venue: "Hotel Chinzanso Tokyo (บุงเกียว)", session: "ประมาณ 1 ชม. แบบส่วนตัว ราคาต่อกลุ่ม", price: "1–3 คน ¥90,000, 4–6 คน ¥120,000, 7–12 คน ¥180,000", note: "รวมภาษีและค่าบริการ วันธรรมดา จองล่วงหน้า 10 วันขึ้นไป แต่งกิโมโนเพิ่มเริ่มที่ ¥22,000" },
   { venue: "Maikoya อาซากุสะ / ชินจูกุ", session: "ประมาณ 90 นาทีพร้อมกิโมโน (อาซากุสะ) 45–60 นาทีใส่ชุดของตัวเอง (ชินจูกุ)", price: "ตามวันที่", note: "ราคาต่อคนแสดงในปฏิทินการจอง รวมภาษี" },
   { venue: "คลาสบน Klook (อาซากุสะ ชิบูย่า เมกุโระ โทโยสุ)", session: "40 นาที ถึง 1 ชม. 30 นาที", price: "แสดงในหน้าจองแต่ละรายการ", note: "ราคาเปลี่ยนตามวันที่" },
   { venue: "ร้านชาในสวนฮามะริคิวและริคุกิเอ็น", session: "มัทฉะ (ริคุกิเอ็นมีขนมสด) ไม่มีคลาส", price: "ค่าเข้าสวน ¥300 (65 ปีขึ้นไป ¥150) บวกชุดชา", note: "ราคาชุดชาติดไว้ที่ร้านชา ไม่มีในหน้าของสวน" },
@@ -221,11 +232,37 @@ const tokyoPriceRows = [
 
 const tokyoTimeRows = [
   { format: "คลาสสั้นแบบลงมือทำ (พบบ่อยที่สุด)", example: "Chazen กินซ่าหรืออาซากุสะ (45 นาที) Cha An ชิบูย่า (40–50 นาที) Aeru เมกุโระ (45 นาที) Maikoya ชินจูกุ (45–60 นาที)", time: "40–60 นาที" },
-  { format: "เฉพาะชาและขนม", example: "คลาสสั้นของ The Okura Tokyo แพ็กเกจมัทฉะของ Chikusuian ฮาราจูกุ", time: "ประมาณ 30 นาที" },
-  { format: "ห้องชงชาในโรงแรม", example: "The Okura Tokyo, Hotel Chinzanso Tokyo", time: "ประมาณ 60 นาที" },
+  { format: "เฉพาะชาและขนม", example: "คลาสสั้นของ The Okura Tokyo แพ็กเกจชาของ Imperial Hotel ห้อง Toko-an แพ็กเกจมัทฉะของ Chikusuian ฮาราจูกุ", time: "ประมาณ 30 นาที" },
+  { format: "ห้องชงชาในโรงแรม", example: "The Okura Tokyo, Imperial Hotel ห้อง Toko-an (1–4 คน), Hotel Chinzanso Tokyo", time: "ประมาณ 60 นาที" },
   { format: "บทเรียนเต็มรูปแบบกับผู้สอน", example: "Chikusuian ฮาราจูกุ", time: "ประมาณ 80 นาที" },
   { format: "ใส่กิโมโนและพิธีชงชา", example: "Maikoya อาซากุสะ คลาสแบบนั่งโต๊ะใกล้วัดเซ็นโซจิ เวิร์กช็อปมัทฉะและกิโมโน", time: "ประมาณ 90 นาที" },
-  { format: "ร้านกิโมโนก่อน แล้วเข้าห้องชงชา", example: "แพ็กเกจกิโมโนของ Chazen (กินซ่าหรืออาซากุสะ)", time: "ประมาณ 2 ชม." },
+  { format: "ร้านกิโมโนก่อน แล้วเข้าห้องชงชา", example: "แพ็กเกจกิโมโนของ Chazen อาซากุสะ (ที่กินซ่างดชั่วคราว)", time: "ประมาณ 2 ชม." },
+];
+
+// "Is there a free tea ceremony in Tokyo?" — same rows and figures as the English page.
+const freeRows = [
+  { place: "คำตอบ: ไม่มีคลาสฟรีที่ประกาศไว้", what: "ไม่มีสถานที่ในโตเกียวในคู่มือนี้ที่ประกาศพิธีชงชาฟรี มัทฉะที่ถูกที่สุดอยู่ที่ร้านชาในสวนของเมือง", price: "ค่าเข้าสวน ¥300 บวกชุดชา", note: "ร้านชาในสวนไม่รับจอง" },
+  { place: "สวนฮามะริคิว Nakajima no Ochaya", what: "มัทฉะในร้านชาบนเกาะกลางสระ ไม่มีคลาส", price: "ค่าเข้าสวน ¥300 (65 ปีขึ้นไป ¥150 วัยประถมลงมาฟรี) บวกชุดชา", note: "9:00–16:45 สั่งได้ถึง 16:30 ปิด 29 ธ.ค.–1 ม.ค." },
+  { place: "สวนฮามะริคิว ทัวร์นำชมร้านชา", what: "ทัวร์นำชมร้านชาในสวนโดยอาสาสมัคร ประมาณ 40 นาที ไม่มีการเสิร์ฟชา", price: "ฟรีเมื่อจ่ายค่าเข้าสวน", note: "วันพฤหัสบดี 11:00, 12:00, 13:00, 14:00 รับ 25 คนแรก อายุระดับมัธยมต้นขึ้นไป ต้องใส่ถุงเท้าเมื่อเข้าด้านใน" },
+  { place: "สวนริคุกิเอ็น Fukiage-chaya", what: "ชุดมัทฉะพร้อมขนม ไม่มีคลาส", price: "ค่าเข้าสวน ¥300 (65 ปีขึ้นไป ¥150) บวกชุดชา", note: "9:00–16:45 สั่งได้ถึง 16:30 จ่ายเงินสดหรือบัตรเครดิต" },
+  { place: "Chikusuian ฮาราจูกุ แบบไม่ต้องจอง", what: "รับมัทฉะ 1 ถ้วยและขนมสดในห้องชงชา 15–20 นาที", price: "¥1,600", note: "ไม่ต้องจอง ญี่ปุ่นหรืออังกฤษ" },
+  { place: "The Okura Tokyo คลาสสั้น", what: "มัทฉะและขนมตามฤดูกาล ประมาณ 30 นาที ไม่ได้ชงเอง", price: "¥3,000", note: "จองทางโทรศัพท์เท่านั้น" },
+];
+
+// "What happens at a Japanese tea ceremony?" — Chazen's 45-minute programme and the etiquette each venue states.
+const flowSteps = [
+  "ฟังบรรยายสั้น ๆ เรื่องชาและห้องชงชา (Chazen) ส่วนที่ Chikusuian บทเรียนเริ่มด้วยวิธีโค้งคำนับและวิธีชมโทโคโนมะ (ช่องประดับในห้อง)",
+  "บดใบชาเป็นมัทฉะด้วยโม่หิน (Chazen)",
+  "เจ้าภาพชงมัทฉะ 1 ถ้วยให้ดูตรงหน้าเป็นการสาธิต พร้อมอธิบายอุปกรณ์ไปด้วย",
+  "ทานขนมตามฤดูกาลก่อน แล้วจึงดื่มมัทฉะ และชมถ้วยกับอุปกรณ์ (Chikusuian สอนวิธีชม)",
+  "ตีมัทฉะในถ้วยของตัวเองแล้วดื่ม",
+];
+
+const mannersPoints = [
+  "ต้องถอดรองเท้า จึงควรใส่ถุงเท้า: Chikusuian ขอให้ใส่ถุงเท้าสีขาว (ซื้อที่ร้านได้ ¥300) และ Imperial Hotel ขอให้นำถุงเท้ามาเอง ถ้ามีสีขาวให้ใส่สีขาว",
+  "Chazen และ Imperial Hotel ไม่มีข้อกำหนดเรื่องการแต่งกาย ส่วน Maikoya ขอให้งดหมวก กางเกงยีนส์ขาด และเสื้อแขนกุด",
+  "มาถึงก่อน 10 นาที: Maikoya ชินจูกุให้ผู้ที่มาสายเข้าได้ไม่เกิน 5 นาทีหลังเวลาเริ่ม",
+  "ไม่ต้องนั่งคุกเข่าตลอดเวลา: Maikoya ระบุว่าไม่จำเป็นต้องนั่งเซซะตลอด และมีเก้าอี้ให้เมื่อขอ ตามที่ว่าง",
 ];
 
 const steps = [
@@ -235,7 +272,7 @@ const steps = [
   },
   {
     title: "จองรอบเวลา",
-    desc: `คลาสบน Klook และ Maikoya จองตามวันและเวลาในปฏิทิน โดยแสดงราคาของวันที่คุณเลือก Chazen และ Chikusuian รับจองบนเว็บไซต์ของตัวเองในราคาคงที่ The Okura Tokyo ต้องจองล่วงหน้าอย่างน้อย 7 วัน และ Hotel Chinzanso Tokyo อย่างน้อย 10 วัน ตรวจสอบเมื่อ ${CHECKED}`,
+    desc: `คลาสบน Klook และ Maikoya จองตามวันและเวลาในปฏิทิน โดยแสดงราคาของวันที่คุณเลือก Chazen และ Chikusuian รับจองบนเว็บไซต์ของตัวเองในราคาคงที่ ห้อง Toko-an ของ Imperial Hotel จองออนไลน์ได้ถึง 2 วันก่อน หลังจากนั้นจองทางโทรศัพท์ The Okura Tokyo ต้องจองล่วงหน้าอย่างน้อย 7 วัน และ Hotel Chinzanso Tokyo อย่างน้อย 10 วัน ตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
     title: "ตรวจสอบที่นั่งและข้อจำกัด",
@@ -250,19 +287,19 @@ const steps = [
 const faqItems = [
   {
     q: "พิธีชงชาญี่ปุ่นในโตเกียวราคาเท่าไร",
-    a: `¥3,500 ถึง ¥5,720 ต่อคน สำหรับ 45–90 นาที ในสถานที่ในโตเกียวที่ประกาศราคา: ¥3,500 สำหรับประมาณ 45 นาทีที่ Chazen กินซ่าหรืออาซากุสะ (แบบส่วนตัว ¥5,000) ¥5,000 สำหรับประมาณ 60 นาทีที่ The Okura Tokyo (ขั้นต่ำ 2 คน) และ ¥5,720 สำหรับประมาณ 80 นาทีที่ Chikusuian ฮาราจูกุ ถ้าใส่กิโมโน Chazen คิด ¥8,000 สำหรับประมาณ 2 ชม. Maikoya และคลาสบน Klook ราคาตามวันที่ ส่วน Hotel Chinzanso Tokyo คิดราคาต่อกลุ่ม เริ่มที่ ¥90,000 ตรวจสอบเมื่อ ${CHECKED}`,
+    a: `¥3,500 ถึง ¥5,720 ต่อคน สำหรับคลาส 45–80 นาที ในสถานที่ในโตเกียวที่ประกาศราคา: ¥3,500 สำหรับประมาณ 45 นาทีที่ Chazen กินซ่าหรืออาซากุสะ (แบบส่วนตัว ¥5,000) ¥5,000 สำหรับประมาณ 60 นาทีที่ The Okura Tokyo (ขั้นต่ำ 2 คน) และ ¥5,720 สำหรับประมาณ 80 นาทีที่ Chikusuian ฮาราจูกุ ห้อง Toko-an ของ Imperial Hotel คิด ¥8,000 สำหรับประมาณ 60 นาที ถ้าใส่กิโมโน Chazen อาซากุสะคิด ¥8,000 สำหรับประมาณ 2 ชม. Maikoya และคลาสบน Klook ราคาตามวันที่ ส่วน Hotel Chinzanso Tokyo คิดราคาต่อกลุ่ม เริ่มที่ ¥90,000 ตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
-    q: "นักท่องเที่ยวร่วมพิธีชงชาในโตเกียวได้ที่ไหน",
-    a: `อาซากุสะ (Maikoya พร้อมกิโมโน และ Chazen ใกล้ประตูคามินาริมง) กินซ่า (Chazen เดิน 1 นาทีจากสถานีฮิกาชิกินซ่า) ฮาราจูกุ (Chikusuian เดิน 1 นาทีจากสถานีฮาราจูกุ) ชินจูกุ (Maikoya ภาษาอังกฤษ) ชิบูย่า เมกุโระ และโทโยสุ หรือห้องชงชาในโรงแรม The Okura Tokyo และ Hotel Chinzanso Tokyo ถ้าเป็นครั้งแรก Maikoya อาซากุสะรวมกิโมโนและสอนเป็นภาษาอังกฤษ ตรวจสอบเมื่อ ${CHECKED}`,
+    q: "ร่วมพิธีชงชาในโตเกียวได้ที่ไหน",
+    a: `อาซากุสะ (Maikoya พร้อมกิโมโน และ Chazen ใกล้ประตูคามินาริมง) กินซ่า (Chazen เดิน 1 นาทีจากสถานีฮิกาชิกินซ่า) ฮาราจูกุ (Chikusuian เดิน 1 นาทีจากสถานีฮาราจูกุ) ชินจูกุ (Maikoya ภาษาอังกฤษ) ชิบูย่า เมกุโระ และโทโยสุ หรือห้องชงชาในโรงแรม The Okura Tokyo, Imperial Hotel และ Hotel Chinzanso Tokyo ใน 10 แห่งที่เทียบไว้ มี 8 แห่งที่จัดคลาสเป็นภาษาอังกฤษ ถ้าเป็นครั้งแรก Maikoya อาซากุสะรวมกิโมโนและสอนเป็นภาษาอังกฤษ ตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
-    q: "ต้องจองพิธีชงชาล่วงหน้าไหม",
-    a: `ต้องจองทุกคลาส: Klook และ Maikoya ขายรอบเวลาตามวันที่ Chazen และ Chikusuian รับจองบนเว็บไซต์ของตัวเอง The Okura Tokyo ต้องแจ้งล่วงหน้า 7 วัน และ Hotel Chinzanso Tokyo 10 วัน ที่ไม่ต้องจองมีเพียงแบบรับชา 1 ถ้วย คือแพ็กเกจ ¥1,600 ของ Chikusuian และร้านชาในสวนฮามะริคิวและริคุกิเอ็น (9:00 ถึง 16:45) ตรวจสอบเมื่อ ${CHECKED}`,
+    q: "มีพิธีชงชาฟรีในโตเกียวไหม",
+    a: `ไม่มีสถานที่ในคู่มือนี้ที่ประกาศพิธีชงชาฟรี มัทฉะที่ถูกที่สุดอยู่ที่ร้านชาในสวนฮามะริคิวและริคุกิเอ็น จ่ายค่าเข้าสวน ¥300 บวกชุดชา เปิด 9:00 ถึง 16:45 ไม่ต้องจอง ส่วน Chikusuian ฮาราจูกุเสิร์ฟมัทฉะ 1 ถ้วยแบบไม่ต้องจองในราคา ¥1,600 นอกจากนี้สวนฮามะริคิวมีทัวร์นำชมร้านชาฟรีโดยอาสาสมัครทุกวันพฤหัสบดี เวลา 11:00, 12:00, 13:00 และ 14:00 (ประมาณ 40 นาที ไม่มีการเสิร์ฟชา) ตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
-    q: "ควรแต่งตัวอย่างไรไปร่วมพิธีชงชาญี่ปุ่น ต้องใส่กิโมโนไหม",
-    a: `ใส่ชุดของตัวเองและถุงเท้าที่สะอาด เพราะต้องถอดรองเท้าบนเสื่อทาทามิ ไม่จำเป็นต้องใส่กิโมโน Chazen ไม่มีข้อกำหนดเรื่องการแต่งกาย Chikusuian ขอให้ใส่ถุงเท้าสีขาว (ลืมมาซื้อได้ที่ร้าน ¥300) และ Maikoya ขอให้งดหมวก กางเกงยีนส์ขาด และเสื้อแขนกุด ถ้าอยากใส่กิโมโน ให้จองแพ็กเกจที่รวมกิโมโน คือ Maikoya อาซากุสะ หรือแพ็กเกจกิโมโน ¥8,000 ของ Chazen ตรวจสอบเมื่อ ${CHECKED}`,
+    q: "ต้องจองพิธีชงชาในโตเกียวล่วงหน้าไหม",
+    a: `ต้องจองทุกคลาส: Klook และ Maikoya ขายรอบเวลาตามวันที่ Chazen และ Chikusuian รับจองบนเว็บไซต์ของตัวเอง Imperial Hotel จองออนไลน์ได้ถึง 2 วันก่อน The Okura Tokyo ต้องแจ้งล่วงหน้า 7 วัน และ Hotel Chinzanso Tokyo 10 วัน ที่ไม่ต้องจองมีเพียงแบบรับชา 1 ถ้วย คือแพ็กเกจ ¥1,600 ของ Chikusuian และร้านชาในสวนฮามะริคิวและริคุกิเอ็น (9:00 ถึง 16:45) ตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
     q: "ควรร่วมพิธีชงชาที่โตเกียวหรือเกียวโต",
@@ -376,7 +413,8 @@ function LastChecked() {
       <a href={CHIKUSUIAN_URL} target="_blank" rel="noopener" style={linkStyle}>Chikusuian ฮาราจูกุ</a>,{" "}
       <a href={MAIKOYA_SHINJUKU_URL} target="_blank" rel="noopener" style={linkStyle}>Maikoya ชินจูกุ</a>,{" "}
       <a href={OKURA_URL} target="_blank" rel="noopener" style={linkStyle}>พิธีชงชา The Okura Tokyo</a>,{" "}
-      <a href={CHINZANSO_URL} target="_blank" rel="noopener" style={linkStyle}>กิจกรรม Hotel Chinzanso Tokyo</a>,{" "}
+      <a href={CHINZANSO_URL} target="_blank" rel="noopener" style={linkStyle}>พิธีชงชา Hotel Chinzanso Tokyo</a>,{" "}
+      <a href={IMPERIAL_TOKOAN_URL} target="_blank" rel="noopener" style={linkStyle}>จองห้อง Toko-an ของ Imperial Hotel</a>,{" "}
       <a href={MAIKOYA_TOKYO_URL} target="_blank" rel="noopener" style={linkStyle}>Maikoya อาซากุสะ</a>,{" "}
       <a href={HAMARIKYU_URL} target="_blank" rel="noopener" style={linkStyle}>สวนฮามะริคิว</a>,{" "}
       <a href={RIKUGIEN_URL} target="_blank" rel="noopener" style={linkStyle}>สวนริคุกิเอ็น</a>
@@ -425,7 +463,7 @@ export default function TeaCeremonyJapanThPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>พิธีชงชาญี่ปุ่นในโตเกียว</strong>ราคา <strong>¥3,500 ถึง ¥5,720 ต่อคน</strong> สำหรับ 45–90 นาที ในสถานที่ที่ประกาศราคา: ¥3,500 สำหรับประมาณ 45 นาทีที่ Chazen ¥5,000 สำหรับประมาณ 60 นาทีที่ The Okura Tokyo และ ¥5,720 สำหรับประมาณ 80 นาทีที่ Chikusuian คลาสอยู่ที่อาซากุสะ (Maikoya ใส่กิโมโนประมาณ 90 นาที หรือ Chazen) กินซ่า (Chazen) ชินจูกุ (Maikoya 45–60 นาที ภาษาอังกฤษ) และฮาราจูกุ (Chikusuian เดิน 1 นาทีจากสถานี) ทุกแห่งต้องจองล่วงหน้า ตรวจสอบเมื่อ {CHECKED} จากเว็บไซต์ทางการของแต่ละแห่ง
+            <strong>พิธีชงชาญี่ปุ่นในโตเกียว</strong>ราคา <strong>¥3,500 ถึง ¥5,720 ต่อคน</strong> สำหรับคลาส 45–80 นาที ในสถานที่ที่ประกาศราคา: ¥3,500 สำหรับประมาณ 45 นาทีที่ Chazen ¥5,000 สำหรับประมาณ 60 นาทีที่ The Okura Tokyo และ ¥5,720 สำหรับประมาณ 80 นาทีที่ Chikusuian ถ้าอยากดื่มมัทฉะ 1 ถ้วยโดยไม่เข้าคลาส เริ่มที่ ¥1,600 (Chikusuian แบบไม่ต้องจอง) หรือค่าเข้าสวน ¥300 บวกชุดชาที่สวนฮามะริคิว ถ้าใส่กิโมโนใช้เวลาประมาณ 90 นาทีถึง 2 ชม. (Chazen อาซากุสะ ¥8,000) และใน 10 แห่งที่เทียบไว้ด้านล่าง มี 8 แห่งที่จัดคลาสเป็นภาษาอังกฤษ ทุกคลาสต้องจองล่วงหน้า ตรวจสอบเมื่อ {CHECKED} จากเว็บไซต์ทางการของแต่ละแห่ง
           </p>
         </section>
 
@@ -475,9 +513,9 @@ export default function TeaCeremonyJapanThPage({ updated }: { updated: PageUpdat
 
         <section className={styles.comparisonSection} id="tokyo-places">
           <span className={styles.sectionLabel}>10 แห่ง</span>
-          <h2 className={styles.sectionTitle}>นักท่องเที่ยวร่วมพิธีชงชาในโตเกียวได้ที่ไหน</h2>
+          <h2 className={styles.sectionTitle}>ร่วมพิธีชงชาในโตเกียวได้ที่ไหน</h2>
           <p className={styles.bodyText}>
-            ในคลาสมือใหม่ที่อาซากุสะ กินซ่า ฮาราจูกุ ชินจูกุ ชิบูย่า เมกุโระ หรือโทโยสุ หรือในห้องชงชาแบบดั้งเดิมของ The Okura Tokyo และ Hotel Chinzanso ซึ่งต้องจองล่วงหน้าทั้งหมด ถ้าเป็นครั้งแรก ให้จอง Maikoya อาซากุสะ ซึ่งรวมกิโมโน สอนเป็นภาษาอังกฤษ และยกเลิกฟรีได้ถึง 24 ชม. ก่อนเวลาบน Klook
+            ในคลาสมือใหม่ที่อาซากุสะ กินซ่า ฮาราจูกุ ชินจูกุ ชิบูย่า เมกุโระ หรือโทโยสุ หรือในห้องชงชาแบบดั้งเดิมของ The Okura Tokyo และ Hotel Chinzanso ซึ่งต้องจองล่วงหน้าทั้งหมด ถ้าเป็นครั้งแรก ให้จอง Maikoya อาซากุสะ ซึ่งรวมกิโมโน สอนเป็นภาษาอังกฤษ และยกเลิกฟรีได้ถึง 24 ชม. ก่อนเวลาบน Klook ตารางเรียงจากราคาที่ประกาศไว้ถูกที่สุด ไปจนถึงแห่งที่ราคาเปลี่ยนตามวันที่
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -520,9 +558,6 @@ export default function TeaCeremonyJapanThPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             <LastChecked /> ราคาเงินเยนมาจากหน้าทางการของแต่ละแห่งและรวมภาษีแล้ว แถวของ Klook ระบุเฉพาะเวลา สิ่งที่รวม และเงื่อนไขที่หน้าจองเขียนไว้ ไม่ระบุราคาบน Klook ส่วน &ldquo;แสดงในหน้าจอง&rdquo; หมายถึงรายละเอียดไม่ได้ระบุไว้ จึงควรตรวจสอบในหน้าจองสำหรับวันที่คุณไป
           </p>
-          <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
-            ดื่มมัทฉะโดยไม่เข้าคลาส: ร้านชาในสวนฮามะริคิว (Nakajima no Ochaya) และสวนริคุกิเอ็น (Fukiage-chaya) เสิร์ฟชา 9:00 ถึง 16:45 สั่งได้ถึง 16:30 จ่ายค่าเข้าสวน ¥300 บวกชุดชาตามราคาที่ติดไว้ที่ร้าน ไม่รับจอง
-          </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={asakusaTea} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               จองพิธีชงชาใส่กิโมโนที่อาซากุสะ →
@@ -530,7 +565,58 @@ export default function TeaCeremonyJapanThPage({ updated }: { updated: PageUpdat
             <KlookLink href={chaAnTea} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               จอง Cha An ที่ชิบูย่า →
             </KlookLink>
+            <GygCompareButton slug="tea-ceremony-japan" listing={gygTokyoTeaCeremonies} />
             <KimonoRentalCtas />
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
+            จองคลาสที่ไม่มีกิโมโนแต่อยากใส่กิโมโน ให้เช่าที่อาซากุสะก่อน คู่มือ{" "}
+            <Link href="/guides/attractions/asakusa-kimono-rental" hrefLang="en" style={linkStyle}>เช่ากิโมโนอาซากุสะ (ภาษาอังกฤษ)</Link>{" "}
+            บอกเวลาคืนชุด ซึ่งกำหนดว่ารอบพิธีชงชาจะช้าได้ถึงกี่โมง
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection} id="tokyo-free">
+          <span className={styles.sectionLabel}>ฟรีและราคาประหยัด</span>
+          <h2 className={styles.sectionTitle}>มีพิธีชงชาฟรีในโตเกียวไหม</h2>
+          <p className={styles.bodyText}>
+            ไม่มีสถานที่ในคู่มือนี้ที่ประกาศคลาสฟรี มัทฉะที่ถูกที่สุดอยู่ที่ร้านชาในสวนฮามะริคิวหรือริคุกิเอ็น จ่ายค่าเข้าสวน ¥300 บวกชุดชา ไม่ต้องจอง ส่วนทัวร์นำชมร้านชาฟรีวันพฤหัสบดีของสวนฮามะริคิวพาชมตัวอาคาร ไม่ใช่พิธีชงชา
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["สถานที่", "ได้อะไร", "ค่าใช้จ่าย", "เวลาและเงื่อนไข"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {freeRows.map((row) => (
+                    <tr key={row.place}>
+                      <td className={styles.tdProvider}>{row.place}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.what}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            ตรวจสอบล่าสุด: {CHECKED} หน้าทางการ:{" "}
+            <a href={HAMARIKYU_TOP_URL} target="_blank" rel="noopener" style={linkStyle}>สวนฮามะริคิว (ค่าเข้าสวน ทัวร์นำชม)</a>,{" "}
+            <a href={HAMARIKYU_URL} target="_blank" rel="noopener" style={linkStyle}>Nakajima no Ochaya</a>,{" "}
+            <a href={RIKUGIEN_TOP_URL} target="_blank" rel="noopener" style={linkStyle}>สวนริคุกิเอ็น (ค่าเข้าสวน)</a>,{" "}
+            <a href={RIKUGIEN_URL} target="_blank" rel="noopener" style={linkStyle}>Fukiage-chaya</a>,{" "}
+            <a href={CHIKUSUIAN_URL} target="_blank" rel="noopener" style={linkStyle}>Chikusuian ฮาราจูกุ</a>,{" "}
+            <a href={OKURA_URL} target="_blank" rel="noopener" style={linkStyle}>The Okura Tokyo</a> สวนไม่ได้ประกาศราคาชุดชา ราคาติดไว้ที่ร้านชาแต่ละแห่ง
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={meguroTea} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              หรือคลาส 45 นาทีที่เมกุโระ →
+            </KlookLink>
           </div>
         </section>
 
@@ -538,7 +624,7 @@ export default function TeaCeremonyJapanThPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>ราคา</span>
           <h2 className={styles.sectionTitle}>พิธีชงชาในโตเกียวราคาเท่าไร</h2>
           <p className={styles.bodyText}>
-            ¥3,500 ถึง ¥5,720 ต่อคน: ¥3,500 สำหรับคลาสรวมกลุ่ม 45 นาทีที่ Chazen กินซ่าหรืออาซากุสะ ¥5,000 สำหรับประมาณ 60 นาทีที่ The Okura Tokyo และ ¥5,720 สำหรับบทเรียน 80 นาทีที่ Chikusuian ฮาราจูกุ แพ็กเกจกิโมโนของ Chazen ราคา ¥8,000 ส่วน Hotel Chinzanso คิดราคาต่อกลุ่มส่วนตัว เริ่มที่ ¥90,000 และ Maikoya กับคลาสบน Klook ราคาตามวันที่
+            ¥3,500 ถึง ¥5,720 ต่อคน: ¥3,500 สำหรับคลาสรวมกลุ่ม 45 นาทีที่ Chazen กินซ่าหรืออาซากุสะ ¥5,000 สำหรับประมาณ 60 นาทีที่ The Okura Tokyo และ ¥5,720 สำหรับบทเรียน 80 นาทีที่ Chikusuian ฮาราจูกุ ห้อง Toko-an ของ Imperial Hotel ราคา ¥5,000 สำหรับมัทฉะและขนม และ ¥8,000 ถ้าชงชาเอง แพ็กเกจกิโมโนของ Chazen อาซากุสะราคา ¥8,000 ส่วน Hotel Chinzanso คิดราคาต่อกลุ่มส่วนตัว เริ่มที่ ¥90,000 และ Maikoya กับคลาสบน Klook ราคาตามวันที่
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -579,9 +665,9 @@ export default function TeaCeremonyJapanThPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection} id="tokyo-booking">
           <span className={styles.sectionLabel}>การจอง</span>
-          <h2 className={styles.sectionTitle}>ต้องจองพิธีชงชาล่วงหน้าไหม</h2>
+          <h2 className={styles.sectionTitle}>ต้องจองพิธีชงชาในโตเกียวล่วงหน้าไหม</h2>
           <p className={styles.bodyText}>
-            ต้อง ทุกคลาสพิธีชงชาในโตเกียวต้องจองล่วงหน้า: Klook และ Maikoya ขายรอบเวลาตามวันที่ Chazen และ Chikusuian รับจองบนเว็บไซต์ของตัวเอง The Okura Tokyo ต้องแจ้งล่วงหน้า 7 วัน และ Hotel Chinzanso Tokyo 10 วัน ที่ไม่ต้องจองมีเพียงแบบรับชา 1 ถ้วย คือแพ็กเกจ ¥1,600 ของ Chikusuian และร้านชาในสวนฮามะริคิวและริคุกิเอ็น เปิด 9:00 ถึง 16:45 (สั่งได้ถึง 16:30) ตรวจสอบเมื่อ {CHECKED}
+            ต้อง ทุกคลาสพิธีชงชาในโตเกียวต้องจองล่วงหน้า: Klook และ Maikoya ขายรอบเวลาตามวันที่ Chazen และ Chikusuian รับจองบนเว็บไซต์ของตัวเอง ห้อง Toko-an ของ Imperial Hotel จองออนไลน์ได้ถึง 2 วันก่อน (หลังจากนั้นจองทางโทรศัพท์) The Okura Tokyo ต้องแจ้งล่วงหน้า 7 วัน และ Hotel Chinzanso Tokyo 10 วัน ที่ไม่ต้องจองมีเพียงแบบรับชา 1 ถ้วย คือแพ็กเกจ ¥1,600 ของ Chikusuian และร้านชาในสวนฮามะริคิวและริคุกิเอ็น เปิด 9:00 ถึง 16:45 (สั่งได้ถึง 16:30) ตรวจสอบเมื่อ {CHECKED}
           </p>
           <p className={styles.bodyText}>
             Chazen เริ่มคลาสทุกต้นชั่วโมงตั้งแต่ 10:00 ถึง 17:00 และคิดค่ายกเลิก 50% ตั้งแต่ 7 วันก่อนสำหรับการจองแบบรวมกลุ่ม (100% ในวันก่อนหน้า) The Okura Tokyo จัดคลาส 60 นาทีวันอังคาร พฤหัสบดี และเสาร์ เวลา 12:00, 13:30 และ 15:00 ทริป 1 สัปดาห์จึงมีวันให้เลือก 3 วัน คลาสบน Klook ขายรอบเวลาตามวันที่ และแสดงราคาของวันที่คุณเลือกก่อนชำระเงิน
@@ -600,7 +686,7 @@ export default function TeaCeremonyJapanThPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>กิโมโน</span>
           <h2 className={styles.sectionTitle}>ควรแต่งตัวอย่างไรไปร่วมพิธีชงชาญี่ปุ่น</h2>
           <p className={styles.bodyText}>
-            ใส่ชุดของตัวเองและถุงเท้าที่สะอาด เพราะต้องถอดรองเท้าบนเสื่อทาทามิ จะใส่กิโมโนหรือไม่ก็ได้ Chazen ไม่มีข้อกำหนดเรื่องการแต่งกาย Chikusuian ฮาราจูกุขอให้ใส่ถุงเท้าสีขาว และขายให้คู่ละ ¥300 ถ้าลืม ส่วนแพ็กเกจกิโมโนของ Chazen (¥8,000 ประมาณ 2 ชม.) จะแต่งตัวให้ที่ร้านกิโมโนก่อน ตรวจสอบเมื่อ {CHECKED}
+            ใส่ชุดของตัวเองและถุงเท้าที่สะอาด เพราะต้องถอดรองเท้าบนเสื่อทาทามิ จะใส่กิโมโนหรือไม่ก็ได้ Chazen ไม่มีข้อกำหนดเรื่องการแต่งกาย Chikusuian ฮาราจูกุขอให้ใส่ถุงเท้าสีขาว และขายให้คู่ละ ¥300 ถ้าลืม ส่วนแพ็กเกจกิโมโนของ Chazen อาซากุสะ (¥8,000 ประมาณ 2 ชม. ที่กินซ่างดชั่วคราว) จะแต่งตัวให้ที่ร้านกิโมโนก่อน ตรวจสอบเมื่อ {CHECKED}
           </p>
           <p className={styles.bodyText}>
             ถ้าอยากใส่กิโมโนร่วมพิธีชงชาในการจองครั้งเดียว ให้เลือกคลาสที่อาซากุสะที่รวมกิโมโน ที่ Maikoya อาซากุสะ เวลาที่จองคือเวลาเริ่มแต่งตัว พิธีชงชาเริ่มประมาณ 30 นาทีหลังจากนั้น ใช้เวลาทั้งหมดประมาณ 90 นาที และใส่กิโมโนต่อได้ถึง 18:00 ผู้ร่วมต้องอายุ 7 ปีขึ้นไป ตรวจสอบเมื่อ {CHECKED} จาก{" "}
@@ -674,7 +760,27 @@ export default function TeaCeremonyJapanThPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>ภาพรวม</span>
           <h2 className={styles.sectionTitle}>ในพิธีชงชาญี่ปุ่นทำอะไรบ้าง</h2>
           <p className={styles.bodyText}>
-            เจ้าภาพชงมัทฉะ 1 ถ้วย คือชาเขียวผงที่ตีจนเป็นฟอง แล้วเสิร์ฟพร้อมขนมตามฤดูกาล คลาสสำหรับนักท่องเที่ยวส่วนใหญ่จะให้คุณได้ชงมัทฉะเองต่อจากนั้น พิธีชงชาญี่ปุ่น หรือ <strong>chanoyu</strong> หรือ <strong>sado</strong> แปลว่า &ldquo;วิถีแห่งชา&rdquo; เป็นศาสตร์แห่งการต้อนรับและความงามตามฤดูกาลที่ขัดเกลามาหลายศตวรรษ และคลาสสำหรับนักท่องเที่ยวในโตเกียวออกแบบมาสำหรับมือใหม่
+            เจ้าภาพชงมัทฉะ 1 ถ้วย คือชาเขียวผงที่ตีจนเป็นฟอง แล้วเสิร์ฟพร้อมขนมตามฤดูกาล คลาสสำหรับนักท่องเที่ยวส่วนใหญ่จะให้คุณได้ชงมัทฉะเองต่อจากนั้น พิธีชงชาญี่ปุ่น หรือ <strong>chanoyu</strong> หรือ <strong>sado</strong> แปลว่า &ldquo;วิถีแห่งชา&rdquo; เป็นศาสตร์แห่งการต้อนรับและความงามตามฤดูกาลที่ขัดเกลามาหลายศตวรรษ และคลาสสำหรับนักท่องเที่ยวในโตเกียวออกแบบมาสำหรับมือใหม่ คลาส 45 นาทีทั่วไปที่ Chazen มีลำดับดังนี้
+          </p>
+          <ol className={styles.bodyText} style={{ paddingLeft: "1.4rem" }}>
+            {flowSteps.map((s) => (
+              <li key={s} style={{ marginBottom: "0.35rem" }}>{s}</li>
+            ))}
+          </ol>
+          <p className={styles.bodyText}>
+            ใช้เวลาประมาณ 45 นาทีที่ Chazen 60 นาทีที่ The Okura Tokyo และ Imperial Hotel และ 80 นาทีสำหรับบทเรียนเต็มรูปแบบของ Chikusuian มารยาทที่แต่ละแห่งขอไว้:
+          </p>
+          <ol className={styles.bodyText} style={{ paddingLeft: "1.4rem" }}>
+            {mannersPoints.map((s) => (
+              <li key={s} style={{ marginBottom: "0.35rem" }}>{s}</li>
+            ))}
+          </ol>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            ตรวจสอบล่าสุด: {CHECKED} หน้าทางการ:{" "}
+            <a href={CHAZEN_GINZA_URL} target="_blank" rel="noopener" style={linkStyle}>Chazen (ลำดับคลาส)</a>,{" "}
+            <a href={CHIKUSUIAN_URL} target="_blank" rel="noopener" style={linkStyle}>Chikusuian (ตารางเวลา)</a>,{" "}
+            <a href={IMPERIAL_TOKOAN_URL} target="_blank" rel="noopener" style={linkStyle}>Imperial Hotel ห้อง Toko-an</a>,{" "}
+            <a href={MAIKOYA_SHINJUKU_URL} target="_blank" rel="noopener" style={linkStyle}>Maikoya ชินจูกุ</a>
           </p>
           <p className={styles.bodyText}>
             คู่มือนี้พูดถึงตัวพิธีชงชา คือที่ไหน ใช้เวลาเท่าไร และจองอย่างไร ส่วนเรื่องตัวชา เช่น อุจิ วาซุกะ และการบดมัทฉะด้วยโม่หิน ดู{" "}

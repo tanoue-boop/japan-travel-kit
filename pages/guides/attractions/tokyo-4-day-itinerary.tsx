@@ -496,7 +496,8 @@ export default function Tokyo4DayItineraryPage({ updated }: { updated: PageUpdat
             <Link href="/guides/attractions/tokyo-skytree-tickets">which Tokyo Skytree ticket to buy</Link>{" "}
             table compares the 350 m deck, the 450 m combo and the door price. With an hour to spare in Asakusa, a{" "}
             <Link href="/guides/attractions/tea-ceremony-japan">tea ceremony in Tokyo</Link> near Senso-ji
-            takes about 90 minutes with a kimono included, and{" "}
+            takes about 90 minutes with a kimono included (or about 45 minutes and ¥3,500 at Chazen by
+            Kaminarimon, without one), and{" "}
             <Link href="/guides/attractions/asakusa-kimono-rental">Asakusa kimono rental</Link> shops near
             Kaminarimon dress you for the whole Senso-ji morning; an{" "}
             <Link href="/guides/attractions/asakusa-rickshaw-tour">Asakusa rickshaw tour</Link> leaves from the same

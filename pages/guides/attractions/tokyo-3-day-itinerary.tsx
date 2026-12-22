@@ -617,7 +617,8 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
             shows the 450 m skywalk adds ¥1,200 in the online combo against ¥1,400 added on the day.
             Day 2 is also the day for a{" "}
             <Link href="/guides/attractions/tea-ceremony-japan">tea ceremony in Tokyo</Link>: the kimono
-            sessions are in Asakusa, and one private-room session is in Toyosu near teamLab Planets.
+            sessions are in Asakusa, the shortest is about 45 minutes for ¥3,500 at Chazen by Kaminarimon, and
+            one private-room session is in Toyosu near teamLab Planets.
             The Samurai Ninja Museum is a two-minute walk from Tawaramachi, one stop from Asakusa on the
             Ginza Line, and its basic ticket runs about 60 minutes indoors — our{" "}
             <Link href="/guides/attractions/samurai-ninja-experience-tokyo">samurai and ninja experience in Tokyo</Link>{" "}

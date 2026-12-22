@@ -285,9 +285,9 @@ export default function TokyoCookingClassPage({ updated }: { updated: PageUpdate
             nigiri or temari sushi; a combo adds ramen broth and noodles, and other formats teach gyoza or
             wagashi sweets with matcha. Most of the 1.5 to 3 hours is hands-on, and the class ends with you
             eating what you made. If it is the matcha you are after rather than the cooking, a{" "}
-            <Link href="/guides/attractions/tea-ceremony-japan">Japanese tea ceremony in Tokyo</Link> takes 45 to
+            <Link href="/guides/attractions/tea-ceremony-japan">tea ceremony in Tokyo</Link> takes 45 to
             90 minutes and costs ¥3,500 to ¥5,720 in Asakusa, Ginza, Harajuku or a hotel tea room, where you whisk
-            your own bowl.
+            your own bowl; 8 of the 10 places compared there run sessions in English.
           </p>
         </section>
 

@@ -45,12 +45,17 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 // section for section (task jtk-20261218-TR03). Every price, time and source comes from that page
 // (venues checked 11 December 2026); none was added for this edition. The title leads with 东京茶道体验
 // (Singapore / Malaysia); 日本茶道体验, 京都茶道体验 and 和服 are in the body and FAQ.
+//
+// 22 Dec 2026 (task jtk-20261222-R04): mirrors the English page as of 22 December 2026. Venues re-read
+// 22 Dec: Chazen Ginza's kimono plan paused (Asakusa ¥8,000), Chinzanso 7–12 guests ¥180,000 plus
+// optional kimono from ¥22,000, Imperial Hotel Toko-an added, new free-tea-ceremony H2 and flow / manners
+// lists. The "what to wear" FAQ was dropped as in English; 和服 stays in the body (kimono section).
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/attractions/tea-ceremony-japan";
 const trail: Crumb[] = [...TRAIL_BASE[LOCALE], { label: "东京茶道体验" }];
 
-const CHECKED = dateLabel("2026-12-11", LOCALE);
+const CHECKED = dateLabel("2026-12-22", LOCALE);
 
 // The Kyoto CTA of the English page (Klook 160630, near Kinkaku-ji), on the zh-CN locale path.
 const TEA_CEREMONY_URL = klookFor(
@@ -64,9 +69,12 @@ const MAIKOYA_SHINJUKU_URL = "https://mai-ko.com/tour/tea-ceremony-at-shinjuku-c
 const CHAZEN_GINZA_URL = "https://www.chazen-co.jp/ginza/";
 const CHAZEN_ASAKUSA_URL = "https://www.chazen-co.jp/asakusa/";
 const CHIKUSUIAN_URL = "https://www.chikusuian.com/exp/harajuku/";
-const CHINZANSO_URL = "https://hotel-chinzanso-tokyo.com/garden/activity/";
+const CHINZANSO_URL = "https://hotel-chinzanso-tokyo.com/activities/tea-ceremony-experience/";
+const IMPERIAL_TOKOAN_URL = "https://www.tablecheck.com/en/shops/imperial-tokyo-tokoan/reserve";
 const HAMARIKYU_URL = "https://www.tokyo-park.or.jp/park/hama-rikyu/facility/";
+const HAMARIKYU_TOP_URL = "https://www.tokyo-park.or.jp/park/hama-rikyu/index.html";
 const RIKUGIEN_URL = "https://www.tokyo-park.or.jp/park/rikugien/facility/";
+const RIKUGIEN_TOP_URL = "https://www.tokyo-park.or.jp/park/rikugien/index.html";
 
 const TITLE = "东京茶道体验 2026：10 个地点价格与时间比较";
 const DESC =
@@ -109,7 +117,7 @@ const tokyoRows: TokyoRow[] = [
     area: "银座",
     venue: "Chazen 银座，距东银座站 1 分钟",
     kind: "在四叠半茶室进行的体验课程",
-    kimono: "和服套餐 ¥8,000（约 2 小时，在步行 10 分钟的和服店换装）",
+    kimono: "银座的和服套餐暂停（请选 Chazen 浅草）",
     english: "日语或英语",
     time: "约 45 分钟",
     price: "拼桌 ¥3,500；包场 ¥5,000（2 人以上）",
@@ -120,12 +128,23 @@ const tokyoRows: TokyoRow[] = [
     area: "浅草",
     venue: "Chazen 浅草，距雷门 2 分钟",
     kind: "在茶室进行的体验课程",
-    kimono: "和服套餐 ¥8,000（约 2 小时，和服店步行 5 分钟）",
+    kimono: "和服套餐 ¥8,000（约 2 小时，和服店步行 5 分钟，和服 17:30 前归还）",
     english: "日语或英语",
     time: "约 45 分钟",
     price: "拼桌 ¥3,500；包场 ¥5,000（2 人以上）",
     booking: "官方表单；10:00–17:00 每个整点",
     book: { label: "Chazen 浅草页面 →", href: CHAZEN_ASAKUSA_URL, klook: false },
+  },
+  {
+    area: "虎之门",
+    venue: "东京大仓酒店（The Okura Tokyo）听松庵",
+    kind: "酒店内的传统茶室",
+    kimono: "无",
+    english: "未说明",
+    time: "约 60 分钟（或只喝茶吃点心的 30 分钟）",
+    price: "每人 ¥5,000，2 人以上（30 分钟：¥3,000）",
+    booking: "向酒店预约，需提前 7 天以上；周二、四、六 12:00、13:30、15:00",
+    book: { label: "酒店预约页面 →", href: OKURA_URL, klook: false },
   },
   {
     area: "原宿",
@@ -137,6 +156,17 @@ const tokyoRows: TokyoRow[] = [
     price: "¥5,720（30 分钟抹茶 ¥3,300；免预约一碗 ¥1,600）",
     booking: "官方预约，固定日期与时段；免预约套餐无需预约",
     book: { label: "Chikusuian 页面 →", href: CHIKUSUIAN_URL, klook: false },
+  },
+  {
+    area: "文京区（目白）",
+    venue: "东京椿山庄大酒店（Hotel Chinzanso Tokyo）",
+    kind: "酒店庭园内的传统茶室，包场",
+    kimono: "可另付费穿和服，每人 ¥22,000 起",
+    english: "英语、中文或日语",
+    time: "约 1 小时",
+    price: "1–3 人一组 ¥90,000",
+    booking: "向酒店预约，需提前 10 天以上；工作日 13:00–17:00",
+    book: { label: "酒店茶道页面 →", href: CHINZANSO_URL, klook: false },
   },
   {
     area: "新宿",
@@ -182,38 +212,18 @@ const tokyoRows: TokyoRow[] = [
     booking: "在 Klook 选择时段",
     book: { label: "在 Klook 查看 →", href: toyosuTea, klook: true },
   },
-  {
-    area: "虎之门",
-    venue: "东京大仓酒店（The Okura Tokyo）听松庵",
-    kind: "酒店内的传统茶室",
-    kimono: "无",
-    english: "未说明",
-    time: "约 60 分钟（或只喝茶吃点心的 30 分钟）",
-    price: "每人 ¥5,000，2 人以上（30 分钟：¥3,000）",
-    booking: "向酒店预约，需提前 7 天以上；周二、四、六 12:00、13:30、15:00",
-    book: { label: "酒店预约页面 →", href: OKURA_URL, klook: false },
-  },
-  {
-    area: "文京区（目白）",
-    venue: "东京椿山庄大酒店（Hotel Chinzanso Tokyo）",
-    kind: "酒店庭园内的传统茶室，包场",
-    kimono: "无",
-    english: "英语、中文或日语",
-    time: "约 1 小时",
-    price: "1–3 人一组 ¥90,000",
-    booking: "向酒店预约，需提前 10 天以上；工作日 13:00–17:00",
-    book: { label: "酒店体验页面 →", href: CHINZANSO_URL, klook: false },
-  },
 ];
 
 const tokyoPriceRows = [
   { venue: "Chazen 银座或浅草", session: "约 45 分钟：讲解、石臼磨茶、示范、和果子、亲手刷茶", price: "拼桌 ¥3,500；包场 ¥5,000（2 人以上）", note: "含税；日语或英语；10:00–17:00 每个整点" },
-  { venue: "Chazen 银座或浅草，含和服", session: "2 人约 2 小时，先到和服店换装", price: "拼桌 ¥8,000（6 岁及以下 ¥7,000）；包场 ¥9,000", note: "含税" },
+  { venue: "Chazen 浅草，含和服", session: "2 人约 2 小时，先到和服店换装；和服 17:30 前归还", price: "拼桌 ¥8,000（6 岁及以下 ¥7,000）；包场 ¥9,000", note: "含税；银座的和服套餐暂停" },
   { venue: "Chikusuian 原宿", session: "约 80 分钟，由老师带领的课程，两碗茶和季节和果子，最多 6 人", price: "¥5,720", note: "含税；通过英文预约页面预约即为英语" },
   { venue: "Chikusuian 原宿", session: "约 30 分钟，亲手刷一碗茶（需预约）；或由店家奉上一碗茶，15–20 分钟（免预约）", price: "¥3,300（预约）；¥1,600（免预约）", note: "含税；¥3,300 为限时价格，平时为 ¥3,500" },
   { venue: "东京大仓酒店听松庵（虎之门）", session: "约 60 分钟，亲手点茶；最少 2 人", price: "每人 ¥5,000", note: "含税和 15% 服务费；需提前 7 天以上预约" },
   { venue: "东京大仓酒店听松庵", session: "约 30 分钟，抹茶和点心，不点茶", price: "每人 ¥3,000", note: "仅接受电话预约" },
-  { venue: "东京椿山庄大酒店（文京区）", session: "约 1 小时，包场，按组计价", price: "1–3 人 ¥90,000；4–6 人 ¥120,000；7–12 人 ¥155,000", note: "含税和服务费；工作日；需提前 10 天以上预约" },
+  { venue: "帝国酒店东京 东光庵（日比谷）", session: "茶套餐：抹茶和点心，1–5 人约 30 分钟", price: "每人 ¥5,000（住客 ¥4,750）", note: "含税；没有着装要求；两天前为止可网上预约，之后电话预约" },
+  { venue: "帝国酒店东京 东光庵", session: "茶道体验：先听讲解，再亲手点茶；1–4 人约 60 分钟，最多 8 人", price: "每人 ¥8,000（住客 ¥7,600）", note: "含税；请自备袜子，最好是白袜" },
+  { venue: "东京椿山庄大酒店（文京区）", session: "约 1 小时，包场，按组计价", price: "1–3 人 ¥90,000；4–6 人 ¥120,000；7–12 人 ¥180,000", note: "含税和服务费；工作日；需提前 10 天以上预约；穿和服另付 ¥22,000 起" },
   { venue: "Maikoya 浅草／新宿", session: "含和服约 90 分钟（浅草）；穿便服 45–60 分钟（新宿）", price: "按日期而定", note: "每人价格显示在预约日历中，含税" },
   { venue: "Klook 商品（浅草、涩谷、目黑、丰洲）", session: "40 分钟至 1 小时 30 分钟", price: "显示在各商品页面", note: "价格随日期变化" },
   { venue: "滨离宫和六义园的庭园茶屋", session: "抹茶（六义园附生果子），没有课程", price: "庭园门票 ¥300（65 岁以上 ¥150），另加茶点套餐", note: "茶点套餐价格张贴在茶屋，公园页面没有列出" },
@@ -221,11 +231,37 @@ const tokyoPriceRows = [
 
 const tokyoTimeRows = [
   { format: "短时间体验（最常见）", example: "Chazen 银座或浅草（45 分钟）；涩谷 Cha An（40–50 分钟）；目黑 Aeru（45 分钟）；Maikoya 新宿（45–60 分钟）", time: "40–60 分钟" },
-  { format: "只喝茶吃点心", example: "东京大仓酒店短时间套餐；Chikusuian 原宿抹茶套餐", time: "约 30 分钟" },
-  { format: "酒店茶室", example: "东京大仓酒店；东京椿山庄大酒店", time: "约 60 分钟" },
+  { format: "只喝茶吃点心", example: "东京大仓酒店短时间套餐；帝国酒店东光庵茶套餐；Chikusuian 原宿抹茶套餐", time: "约 30 分钟" },
+  { format: "酒店茶室", example: "东京大仓酒店；帝国酒店东光庵（1–4 人）；东京椿山庄大酒店", time: "约 60 分钟" },
   { format: "由老师带领的完整课程", example: "Chikusuian 原宿", time: "约 80 分钟" },
   { format: "和服加茶道", example: "Maikoya 浅草；浅草寺附近的桌椅式茶道；抹茶与和服体验", time: "约 90 分钟" },
-  { format: "先去和服店，再进茶室", example: "Chazen 和服套餐（银座或浅草）", time: "约 2 小时" },
+  { format: "先去和服店，再进茶室", example: "Chazen 和服套餐，浅草（银座暂停）", time: "约 2 小时" },
+];
+
+// The English page's "Is there a free tea ceremony in Tokyo?" table, translated.
+const freeRows = [
+  { place: "回答：没有免费的课程", what: "本攻略中的东京地点都没有公布免费的茶道体验；最便宜的一碗茶在都立庭园的茶屋", price: "庭园门票 ¥300 加茶点套餐", note: "庭园茶屋不接受预约" },
+  { place: "滨离宫恩赐庭园 中岛御茶屋", what: "在池中小岛上的茶屋喝抹茶，没有课程", price: "门票 ¥300（65 岁以上 ¥150；小学生及以下免费），另加茶点套餐", note: "9:00–16:45，最后点单 16:30；12 月 29 日至 1 月 1 日休园" },
+  { place: "滨离宫恩赐庭园 茶屋导览", what: "由志愿者带领参观庭园茶屋，约 40 分钟；不提供茶", price: "凭庭园门票免费", note: "每周四 11:00、12:00、13:00、14:00；先到的 25 人，初中生及以上；进屋须穿袜子" },
+  { place: "六义园 吹上茶屋", what: "抹茶配和果子，没有课程", price: "门票 ¥300（65 岁以上 ¥150），另加茶点套餐", note: "9:00–16:45，最后点单 16:30；可用现金或信用卡" },
+  { place: "Chikusuian 原宿，免预约", what: "在茶室由店家奉上一碗茶和生果子，15–20 分钟", price: "¥1,600", note: "无需预约；日语或英语" },
+  { place: "东京大仓酒店，短时间套餐", what: "抹茶和季节点心，约 30 分钟，不点茶", price: "¥3,000", note: "仅接受电话预约" },
+];
+
+// The English page's flow (Chazen's 45-minute programme) and the manners each venue states, translated.
+const flowSteps = [
+  "简短讲解茶和茶室（Chazen）；在 Chikusuian，课程从如何行礼、如何欣赏壁龛开始。",
+  "用石臼把茶叶磨成抹茶（Chazen）。",
+  "主人在你面前点一碗茶作示范，同时讲解茶具。",
+  "先吃季节和果子，再喝抹茶，然后欣赏茶碗和茶具（Chikusuian 会教你怎么看）。",
+  "亲手刷一碗抹茶并喝掉。",
+];
+
+const mannersPoints = [
+  "要脱鞋，所以请穿袜子：Chikusuian 要求穿白袜（现场 ¥300），帝国酒店请你自备袜子，最好是白袜。",
+  "Chazen 和帝国酒店没有着装要求；Maikoya 请参加者避免戴帽子、穿破洞牛仔裤和无袖上衣。",
+  "提前 10 分钟到达：Maikoya 新宿只接受开始后 5 分钟以内到达的迟到者。",
+  "不必一直跪坐：Maikoya 表示不必一直保持正座，并可应要求提供椅子（视情况而定）。",
 ];
 
 const steps = [
@@ -235,7 +271,7 @@ const steps = [
   },
   {
     title: "预约时段",
-    desc: `Klook 商品和 Maikoya 在日历上按日期和时段预约，并显示所选日期的价格。Chazen 和 Chikusuian 在官方网站以固定价格预约。东京大仓酒店需至少提前 7 天预约，东京椿山庄大酒店需至少提前 10 天。核实日期：${CHECKED}。`,
+    desc: `Klook 商品和 Maikoya 在日历上按日期和时段预约，并显示所选日期的价格。Chazen 和 Chikusuian 在官方网站以固定价格预约。帝国酒店的东光庵在两天前为止可网上预约，之后需电话预约；东京大仓酒店需至少提前 7 天预约，东京椿山庄大酒店需至少提前 10 天。核实日期：${CHECKED}。`,
   },
   {
     title: "确认座位方式与限制",
@@ -250,19 +286,19 @@ const steps = [
 const faqItems = [
   {
     q: "东京茶道体验多少钱？",
-    a: `在公布价格的东京茶道体验中，45 至 90 分钟每人 ¥3,500 至 ¥5,720：银座或浅草的 Chazen 约 45 分钟 ¥3,500（包场 ¥5,000），东京大仓酒店约 60 分钟 ¥5,000（最少 2 人），原宿的 Chikusuian 约 80 分钟 ¥5,720。穿和服的茶道在 Chazen 约 2 小时 ¥8,000。Maikoya 和 Klook 商品按日期定价，东京椿山庄大酒店按组计价，最低价格 ¥90,000。核实日期：${CHECKED}。`,
+    a: `在公布价格的东京茶道体验中，45 至 80 分钟的课程每人 ¥3,500 至 ¥5,720：银座或浅草的 Chazen 约 45 分钟 ¥3,500（包场 ¥5,000），东京大仓酒店约 60 分钟 ¥5,000（最少 2 人），原宿的 Chikusuian 约 80 分钟 ¥5,720。帝国酒店的东光庵约 60 分钟 ¥8,000。穿和服的茶道在 Chazen 浅草约 2 小时 ¥8,000。Maikoya 和 Klook 商品按日期定价，东京椿山庄大酒店按组计价，最低价格 ¥90,000。核实日期：${CHECKED}。`,
   },
   {
-    q: "游客可以在东京哪里体验日本茶道？",
-    a: `浅草（含和服的 Maikoya、雷门旁的 Chazen）、银座（距东银座站 1 分钟的 Chazen）、原宿（距原宿站 1 分钟的 Chikusuian）、新宿（用英语进行的 Maikoya）、涩谷、目黑和丰洲，或东京大仓酒店与东京椿山庄大酒店的酒店茶室。第一次体验建议预约 Maikoya 浅草：含和服，并用英语进行。核实日期：${CHECKED}。`,
+    q: "在东京哪里可以体验茶道？",
+    a: `浅草（含和服的 Maikoya、雷门旁的 Chazen）、银座（距东银座站 1 分钟的 Chazen）、原宿（距原宿站 1 分钟的 Chikusuian）、新宿（用英语进行的 Maikoya）、涩谷、目黑和丰洲，或东京大仓酒店、帝国酒店与东京椿山庄大酒店的酒店茶室。本页比较的 10 个地点中有 8 个用英语进行。第一次体验建议预约 Maikoya 浅草：含和服，并用英语进行。核实日期：${CHECKED}。`,
   },
   {
-    q: "茶道体验需要提前预约吗？",
-    a: `需要，所有课程都要预约：Klook 和 Maikoya 按日期销售时段，Chazen 和 Chikusuian 在官方网站预约，东京大仓酒店需提前 7 天、东京椿山庄大酒店需提前 10 天。只有奉上一碗茶的形式不需要预约：Chikusuian 的 ¥1,600 免预约套餐，以及滨离宫和六义园的庭园茶屋（9:00 至 16:45）。核实日期：${CHECKED}。`,
+    q: "东京有免费的茶道体验吗？",
+    a: `本攻略中的地点都没有公布免费的茶道体验。最便宜的一碗茶在滨离宫和六义园的庭园茶屋，费用为庭园门票 ¥300 加茶点套餐，9:00 至 16:45，无需预约；原宿的 Chikusuian 免预约一碗茶 ¥1,600。滨离宫还在每周四 11:00、12:00、13:00 和 14:00 举办免费的志愿者茶屋导览（约 40 分钟，不提供茶）。核实日期：${CHECKED}。`,
   },
   {
-    q: "参加茶道体验穿什么？可以穿和服吗？",
-    a: `穿自己的衣服和干净的袜子就可以，因为在榻榻米上要脱鞋；不需要和服。Chazen 没有着装要求，Chikusuian 要求穿白袜（忘记带的话现场 ¥300），Maikoya 请参加者避免戴帽子、穿破洞牛仔裤和无袖上衣。想穿和服，请预约含和服的套餐：Maikoya 浅草，或 Chazen 的 ¥8,000 和服套餐。核实日期：${CHECKED}。`,
+    q: "东京茶道体验需要预约吗？",
+    a: `需要，所有课程都要预约：Klook 和 Maikoya 按日期销售时段，Chazen 和 Chikusuian 在官方网站预约，帝国酒店在两天前为止可网上预约，东京大仓酒店需提前 7 天、东京椿山庄大酒店需提前 10 天。只有奉上一碗茶的形式不需要预约：Chikusuian 的 ¥1,600 免预约套餐，以及滨离宫和六义园的庭园茶屋（9:00 至 16:45）。核实日期：${CHECKED}。`,
   },
   {
     q: "茶道体验应该在东京还是京都？",
@@ -376,7 +412,8 @@ function LastChecked() {
       <a href={CHIKUSUIAN_URL} target="_blank" rel="noopener" style={linkStyle}>Chikusuian 原宿</a>、
       <a href={MAIKOYA_SHINJUKU_URL} target="_blank" rel="noopener" style={linkStyle}>Maikoya 新宿</a>、
       <a href={OKURA_URL} target="_blank" rel="noopener" style={linkStyle}>东京大仓酒店茶道</a>、
-      <a href={CHINZANSO_URL} target="_blank" rel="noopener" style={linkStyle}>东京椿山庄大酒店体验活动</a>、
+      <a href={CHINZANSO_URL} target="_blank" rel="noopener" style={linkStyle}>东京椿山庄大酒店茶道</a>、
+      <a href={IMPERIAL_TOKOAN_URL} target="_blank" rel="noopener" style={linkStyle}>帝国酒店东光庵预约</a>、
       <a href={MAIKOYA_TOKYO_URL} target="_blank" rel="noopener" style={linkStyle}>Maikoya 浅草</a>、
       <a href={HAMARIKYU_URL} target="_blank" rel="noopener" style={linkStyle}>滨离宫恩赐庭园</a>、
       <a href={RIKUGIEN_URL} target="_blank" rel="noopener" style={linkStyle}>六义园</a>。
@@ -425,7 +462,7 @@ export default function TeaCeremonyJapanZhCnPage({ updated }: { updated: PageUpd
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>东京茶道体验</strong>在公布价格的地点，45 至 90 分钟<strong>每人 ¥3,500 至 ¥5,720</strong>：Chazen 约 45 分钟 ¥3,500，东京大仓酒店约 60 分钟 ¥5,000，Chikusuian 约 80 分钟 ¥5,720。课程在浅草（含和服约 90 分钟的 Maikoya，或 Chazen）、银座（Chazen）、新宿（Maikoya，英语 45 至 60 分钟）和原宿（Chikusuian，距车站 1 分钟），全部需要提前预约。核实日期：{CHECKED}，以各地点官方网站为准。
+            <strong>东京茶道体验</strong>在公布价格的地点，45 至 80 分钟的课程<strong>每人 ¥3,500 至 ¥5,720</strong>：Chazen 约 45 分钟 ¥3,500，东京大仓酒店约 60 分钟 ¥5,000，Chikusuian 约 80 分钟 ¥5,720；不上课只喝一碗茶，Chikusuian 免预约 ¥1,600 起，或在滨离宫付庭园门票 ¥300 加茶点套餐。含和服约需 90 分钟至 2 小时（Chazen 浅草 ¥8,000），下面比较的 10 个地点中有 8 个用英语进行，所有课程都需要提前预约。核实日期：{CHECKED}，以各地点官方网站为准。
           </p>
         </section>
 
@@ -475,9 +512,9 @@ export default function TeaCeremonyJapanZhCnPage({ updated }: { updated: PageUpd
 
         <section className={styles.comparisonSection} id="tokyo-places">
           <span className={styles.sectionLabel}>10 个地点</span>
-          <h2 className={styles.sectionTitle}>游客可以在东京哪里体验茶道？</h2>
+          <h2 className={styles.sectionTitle}>在东京哪里可以体验茶道？</h2>
           <p className={styles.bodyText}>
-            浅草、银座、原宿、新宿、涩谷、目黑或丰洲的新手课程，或东京大仓酒店与东京椿山庄大酒店的传统茶室，都需要提前预约。第一次体验请预约 Maikoya 浅草：含和服、用英语进行，在 Klook 提前 24 小时可免费取消。
+            浅草、银座、原宿、新宿、涩谷、目黑或丰洲的新手课程，或东京大仓酒店与东京椿山庄大酒店的传统茶室，都需要提前预约。第一次体验请预约 Maikoya 浅草：含和服、用英语进行，在 Klook 提前 24 小时可免费取消。下表按公布价格从低到高排列，按日期定价的地点排在最后。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -520,9 +557,6 @@ export default function TeaCeremonyJapanZhCnPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             <LastChecked />日元价格取自各地点的官方页面，均含税。Klook 各行只列出商品页面写明的时长、内容和条件，不列 Klook 价格；“请见商品页面”表示商品说明中没有写，请在商品页面选择你的日期确认。
           </p>
-          <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
-            不上课、只想喝抹茶：滨离宫的中岛御茶屋和六义园的吹上茶屋 9:00 至 16:45（最后点单 16:30）供应抹茶，费用为庭园门票 ¥300 加上茶屋标示的茶点套餐价格，不接受预约。
-          </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={asakusaTea} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               预约浅草和服茶道 →
@@ -530,7 +564,56 @@ export default function TeaCeremonyJapanZhCnPage({ updated }: { updated: PageUpd
             <KlookLink href={chaAnTea} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               预约涩谷 Cha An →
             </KlookLink>
+            <GygCompareButton slug="tea-ceremony-japan" listing={gygTokyoTeaCeremonies} />
             <KimonoRentalCtas />
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
+            预约了不含和服的体验，又想穿和服？请先在浅草租好：<Link href="/guides/attractions/asakusa-kimono-rental" hrefLang="en" style={linkStyle}>浅草和服租赁（英文）</Link>列出了各店的归还时间，这决定了茶道时段最晚能排到几点。
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection} id="tokyo-free">
+          <span className={styles.sectionLabel}>免费与便宜</span>
+          <h2 className={styles.sectionTitle}>东京有免费的茶道体验吗？</h2>
+          <p className={styles.bodyText}>
+            这里的地点都没有公布免费课程；最便宜的一碗茶在滨离宫或六义园的庭园茶屋，费用为庭园门票 ¥300 加茶点套餐，无需预约。滨离宫每周四的免费茶屋导览参观的是建筑，不是茶道。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["地点", "内容", "费用", "时间与规定"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {freeRows.map((row) => (
+                    <tr key={row.place}>
+                      <td className={styles.tdProvider}>{row.place}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.what}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            核实日期：{CHECKED}。官方页面：
+            <a href={HAMARIKYU_TOP_URL} target="_blank" rel="noopener" style={linkStyle}>滨离宫恩赐庭园（门票、导览）</a>、
+            <a href={HAMARIKYU_URL} target="_blank" rel="noopener" style={linkStyle}>中岛御茶屋</a>、
+            <a href={RIKUGIEN_TOP_URL} target="_blank" rel="noopener" style={linkStyle}>六义园（门票）</a>、
+            <a href={RIKUGIEN_URL} target="_blank" rel="noopener" style={linkStyle}>吹上茶屋</a>、
+            <a href={CHIKUSUIAN_URL} target="_blank" rel="noopener" style={linkStyle}>Chikusuian 原宿</a>、
+            <a href={OKURA_URL} target="_blank" rel="noopener" style={linkStyle}>东京大仓酒店</a>。公园页面没有公布茶点套餐价格，价格张贴在各茶屋。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={meguroTea} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              改选目黑 45 分钟课程 →
+            </KlookLink>
           </div>
         </section>
 
@@ -538,7 +621,7 @@ export default function TeaCeremonyJapanZhCnPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>价格</span>
           <h2 className={styles.sectionTitle}>东京茶道体验多少钱？</h2>
           <p className={styles.bodyText}>
-            每人 ¥3,500 至 ¥5,720：银座或浅草的 Chazen 拼桌 45 分钟 ¥3,500，东京大仓酒店约 60 分钟 ¥5,000，原宿 Chikusuian 的 80 分钟课程 ¥5,720。Chazen 的和服套餐 ¥8,000；东京椿山庄大酒店按包场的组别计价，最低价格 ¥90,000；Maikoya 和 Klook 商品按日期定价。
+            每人 ¥3,500 至 ¥5,720：银座或浅草的 Chazen 拼桌 45 分钟 ¥3,500，东京大仓酒店约 60 分钟 ¥5,000，原宿 Chikusuian 的 80 分钟课程 ¥5,720。帝国酒店的东光庵抹茶和点心 ¥5,000，亲手点茶 ¥8,000。Chazen 浅草的和服套餐 ¥8,000；东京椿山庄大酒店按包场的组别计价，最低价格 ¥90,000；Maikoya 和 Klook 商品按日期定价。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -579,9 +662,9 @@ export default function TeaCeremonyJapanZhCnPage({ updated }: { updated: PageUpd
 
         <section className={styles.bodySection} id="tokyo-booking">
           <span className={styles.sectionLabel}>预约</span>
-          <h2 className={styles.sectionTitle}>茶道体验需要提前预约吗？</h2>
+          <h2 className={styles.sectionTitle}>东京茶道体验需要预约吗？</h2>
           <p className={styles.bodyText}>
-            需要，东京的茶道课程全部要提前预约：Klook 和 Maikoya 按日期销售时段，Chazen 和 Chikusuian 在官方网站预约，东京大仓酒店需提前 7 天、东京椿山庄大酒店需提前 10 天通知。只有奉上一碗茶的形式不需要预约：Chikusuian 的 ¥1,600 免预约套餐，以及 9:00 至 16:45（最后点单 16:30）开放的滨离宫和六义园庭园茶屋。核实日期：{CHECKED}。
+            需要，东京的茶道课程全部要提前预约：Klook 和 Maikoya 按日期销售时段，Chazen 和 Chikusuian 在官方网站预约，帝国酒店的东光庵在两天前为止可网上预约（之后电话预约），东京大仓酒店需提前 7 天、东京椿山庄大酒店需提前 10 天通知。只有奉上一碗茶的形式不需要预约：Chikusuian 的 ¥1,600 免预约套餐，以及 9:00 至 16:45（最后点单 16:30）开放的滨离宫和六义园庭园茶屋。核实日期：{CHECKED}。
           </p>
           <p className={styles.bodyText}>
             Chazen 从 10:00 到 17:00 每个整点开始一场，拼桌预约从 7 天前起收取 50% 取消费（前一天 100%）。东京大仓酒店的 60 分钟体验在周二、周四和周六的 12:00、13:30 和 15:00 举行，一周的行程中有三天可选。Klook 课程按日期销售时段，付款前会显示你的日期的价格。
@@ -600,7 +683,7 @@ export default function TeaCeremonyJapanZhCnPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>和服</span>
           <h2 className={styles.sectionTitle}>参加日本茶道体验穿什么？</h2>
           <p className={styles.bodyText}>
-            穿自己的衣服和干净的袜子就可以，因为在榻榻米上要脱鞋；和服可穿可不穿。Chazen 没有着装要求，原宿的 Chikusuian 要求穿白袜，忘记带可以花 ¥300 买一双；Chazen 的和服套餐（¥8,000，约 2 小时）会先在和服店为你换装。核实日期：{CHECKED}。
+            穿自己的衣服和干净的袜子就可以，因为在榻榻米上要脱鞋；和服可穿可不穿。Chazen 没有着装要求，原宿的 Chikusuian 要求穿白袜，忘记带可以花 ¥300 买一双；Chazen 浅草的和服套餐（¥8,000，约 2 小时，银座暂停）会先在和服店为你换装。核实日期：{CHECKED}。
           </p>
           <p className={styles.bodyText}>
             想一次预约就同时体验和服和茶道，请选含和服的浅草体验。在 Maikoya 浅草，预约时间是开始换装的时间，茶道约 30 分钟后开始，全程约 90 分钟，和服可以穿到 18:00；参加者须满 7 岁。核实日期：{CHECKED}，信息来源{" "}
@@ -674,7 +757,27 @@ export default function TeaCeremonyJapanZhCnPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>介绍</span>
           <h2 className={styles.sectionTitle}>日本茶道体验会做什么？</h2>
           <p className={styles.bodyText}>
-            主人会点一碗抹茶（把抹茶粉刷出泡沫的茶），配上季节和果子奉上；大多数面向游客的体验接着会让你亲手刷一碗。日本茶道，即<strong>茶之汤（chanoyu）</strong>或<strong>茶道（sado）</strong>，意为“茶之道”，是历经数百年形成、重视待客之道和季节之美的文化，东京面向游客的体验都是为新手设计的。
+            主人会点一碗抹茶（把抹茶粉刷出泡沫的茶），配上季节和果子奉上；大多数面向游客的体验接着会让你亲手刷一碗。日本茶道，即<strong>茶之汤（chanoyu）</strong>或<strong>茶道（sado）</strong>，意为“茶之道”，是历经数百年形成、重视待客之道和季节之美的文化，东京面向游客的体验都是为新手设计的。Chazen 典型的 45 分钟体验按以下顺序进行：
+          </p>
+          <ol className={styles.bodyText} style={{ paddingLeft: "1.4rem" }}>
+            {flowSteps.map((s) => (
+              <li key={s} style={{ marginBottom: "0.35rem" }}>{s}</li>
+            ))}
+          </ol>
+          <p className={styles.bodyText}>
+            所需时间：Chazen 约 45 分钟，东京大仓酒店和帝国酒店约 60 分钟，Chikusuian 的完整课程约 80 分钟。各地点要求的礼仪：
+          </p>
+          <ol className={styles.bodyText} style={{ paddingLeft: "1.4rem" }}>
+            {mannersPoints.map((s) => (
+              <li key={s} style={{ marginBottom: "0.35rem" }}>{s}</li>
+            ))}
+          </ol>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            核实日期：{CHECKED}。官方页面：
+            <a href={CHAZEN_GINZA_URL} target="_blank" rel="noopener" style={linkStyle}>Chazen（流程）</a>、
+            <a href={CHIKUSUIAN_URL} target="_blank" rel="noopener" style={linkStyle}>Chikusuian（时间表）</a>、
+            <a href={IMPERIAL_TOKOAN_URL} target="_blank" rel="noopener" style={linkStyle}>帝国酒店东光庵</a>、
+            <a href={MAIKOYA_SHINJUKU_URL} target="_blank" rel="noopener" style={linkStyle}>Maikoya 新宿</a>。
           </p>
           <p className={styles.bodyText}>
             本攻略介绍茶道本身：在哪里、要多久、怎么预约。关于茶本身，例如宇治、和束和用石臼磨抹茶，请看

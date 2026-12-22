@@ -664,8 +664,9 @@ export default function AsakusaKimonoRentalPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             Because the deadline takes your afternoon but not your evening, this slots neatly into a
             wider Tokyo day. A{" "}
-            <Link href="/guides/attractions/tea-ceremony-japan">Japanese tea ceremony in Tokyo</Link> is the natural
-            indoor pairing: about 45 minutes and ¥3,500 at Chazen, two minutes from Kaminarimon, 40 to 60 minutes
+            <Link href="/guides/attractions/tea-ceremony-japan">tea ceremony in Tokyo</Link> is the natural
+            indoor pairing: about 45 minutes and ¥3,500 at Chazen, two minutes from Kaminarimon (with its own kimono
+            plan, ¥8,000 for about 2 hours, kimono back by 17:30), 40 to 60 minutes
             in Shibuya, Meguro or a hotel tea room, or about 90 minutes at the Asakusa sessions that dress you in
             their own kimono;{" "}
             Tokyo Skytree is across the

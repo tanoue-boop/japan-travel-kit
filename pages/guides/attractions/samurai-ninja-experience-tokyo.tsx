@@ -479,6 +479,12 @@ export default function SamuraiNinjaExperienceTokyoPage({ updated }: { updated: 
             <li><strong>Kimono:</strong> guests coming from MAIKOYA&apos;s kimono tea ceremony in Asakusa can keep the kimono on for the sword session.</li>
           </ul>
           <p className={styles.bodyText}>
+            To pair the sword session with a{" "}
+            <Link href="/guides/attractions/tea-ceremony-japan">tea ceremony in Tokyo</Link>, Asakusa has two within
+            walking distance: about 45 minutes and ¥3,500 at Chazen by Kaminarimon, or about 90 minutes with the
+            kimono included at MAIKOYA near Senso-ji (checked on the venues&apos; sites, 22 December 2026).
+          </p>
+          <p className={styles.bodyText}>
             The museum is a 2-minute walk from Tawaramachi on the Ginza Line and 8 minutes from Asakusa Station,
             so it sits inside a{" "}
             <Link href="/guides/attractions/asakusa-kimono-rental">kimono day in Asakusa</Link> or ahead of an
