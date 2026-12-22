@@ -1277,6 +1277,9 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
             travel insurance may be charged the full amount. What happens step by step if you get sick without
             cover, and whether Japan requires a policy at all, is answered on{" "}
             <Link href="/guides/money/japan-travel-insurance">do you need travel insurance for Japan</Link>.
+            The same page sets out what a single clinic visit costs from MHLW&apos;s 2025 hospital survey, and what
+            two weeks of{" "}
+            <Link href="/guides/money/japan-travel-insurance">Japan travel insurance</Link> costs by age.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

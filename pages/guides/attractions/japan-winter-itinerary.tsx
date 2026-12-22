@@ -1609,7 +1609,9 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
             rather than the lift pass — and settle the insurance before you go, because on-piste and
             off-piste are treated completely differently in the policy wording, as our{" "}
             <Link href="/guides/money/japan-ski-travel-insurance">ski travel insurance comparison</Link>{" "}
-            sets out. If the snow is the whole point of the trip, skip the cities and read our{" "}
+            sets out. Not skiing? Whether you need cover at all for a winter trip, and what two weeks of it costs, is
+            answered in{" "}
+            <Link href="/guides/money/japan-travel-insurance">do you need travel insurance for Japan</Link>. If the snow is the whole point of the trip, skip the cities and read our{" "}
             <Link href="/guides/attractions/niseko-ski-tours">Niseko ski tours guide</Link>, which covers
             the transfers, the lessons and the four areas, with a peak-season adult 1-day All Mountain
             pass at ¥13,500 from 24 December 2026 to 28 February 2027 on Niseko United&apos;s own table.

@@ -431,6 +431,8 @@ export default function SafetyWingVsHeymondoJapanPage({ updated }: { updated: Pa
               Do you need travel insurance for Japan
             </Link>{" "}
             covers whether it is mandatory, what a hospital bill can reach and what the cover should include.
+            SafetyWing&apos;s 2-week price for each age band, quoted for fixed January dates, is in the same{" "}
+            <Link href="/guides/money/japan-travel-insurance">Japan travel insurance</Link> guide.
           </p>
         </section>
 

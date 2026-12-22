@@ -6,10 +6,12 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { japanTravelInsuranceTripPrep } from "../../../lib/klook-links";
-import { EsimCtaBottom } from "../../../components/EsimCta";
+import EsimPriceCtas from "../../../components/EsimPriceCtas";
 
-// The same SafetyWing ambassador link the other insurance guides use.
+// The same SafetyWing ambassador link the other insurance guides use (components/EsimCta.tsx). Kept
+// local: lib/safetywing-links.ts is not in git yet, and the Vercel build fails on untracked imports.
 const SAFETYWING_URL = "https://safetywing.com/nomad-insurance?referenceID=26614156&utm_source=26614156&utm_medium=Ambassador";
+
 const SPONSORED_REL = "sponsored nofollow noopener noreferrer";
 const PLAIN_REL = "noopener noreferrer nofollow";
 
@@ -111,10 +113,70 @@ const PLAIN_REL = "noopener noreferrer nofollow";
  * US$100,000) and FAQ (364 days, off-piste), jnto mi_guide (full amount, ¥7.5m / ¥10m, cash),
  * japan.travel ("strongly recommended", "one in twenty"), mofa novisa (74), MHLW ("strongly
  * recommend"), JTA ("very high") — all unchanged.
+ *
+ * Rank pass 22 Dec 2026 (task jtk-20261222-R03): GSC 11/23–12/20 1,063 impressions at 13.2 for
+ * "do i need travel insurance for japan" and "how much is travel insurance for 2 weeks". Title not
+ * changed (already changed three times: 21 Nov, 29 Nov, 7 Dec; current title is the asked-for form).
+ * New H2s answer "How much does a hospital visit cost for tourists in Japan?", "How much is travel
+ * insurance for 2 weeks in Japan?" and "Can foreigners buy travel insurance after arriving in Japan?".
+ * Read on 22 Dec 2026:
+ *   mhlw.go.jp/content/10800000/001747450.pdf  FY2025 survey of hospitals treating foreign patients
+ *                                       (published March 2026): over 90% price self-pay care from the
+ *                                       fee schedule as "1 point = X yen"; of 5,461 hospitals, 84.9%
+ *                                       charge ¥10 or less a point; over 20% of the 801 prefecture-
+ *                                       designated hospitals and about 70% of the 76 JMIP/JIH certified
+ *                                       hospitals charge more than ¥10; Sept 2025: 469 of 2,980 hospitals
+ *                                       (15.7%) had unpaid bills from foreign patients (residents and
+ *                                       visitors), median ¥15,000 per patient, 70.9% ¥50,000 or less,
+ *                                       largest ¥17,766,433.
+ *   mhlw.go.jp/content/12400000/001745822.pdf  FY2026 fee revision summary: first-visit fee 291 points.
+ *                                       ¥2,910 is 291 × ¥10, the rate 84.9% of hospitals use or stay under.
+ *   SafetyWing calculator (Playwright; the page's own price request), Essential, fixed dates
+ *                                       10–23 Jan 2027, no add-ons: 14 days US$31.36 (10–39), US$51.38
+ *                                       (40–49), US$80.64 (50–59), US$109.48 (60–69); 7 days US$15.68,
+ *                                       10 days US$22.40, 21 days US$47.04, 28 days US$62.72 (10–39);
+ *                                       US$2.24 a day at 10–39. Same figures as 9 Nov.
+ *   jnto mi_guide, japan.travel, safetywing.com plan page and FAQ, JTA page (last update 2026/10/27)
+ *                                       — unchanged from 11 Dec.
  */
-const CHECKED = checkedLabel("2026-12-11");
-const CALC_CHECKED = checkedLabel("2026-11-09");
-const LAST_CHECKED = "2026-12-11";
+const CHECKED = checkedLabel("2026-12-22");
+const CALC_CHECKED = checkedLabel("2026-12-22");
+const LAST_CHECKED = "2026-12-22";
+
+// "How much does a hospital visit cost for tourists in Japan?" First row is the conclusion. Only
+// MHLW's published figures; the ¥ amounts per visit are 291 points × the yen-per-point rate.
+const visitRows = [
+  {
+    what: "Bottom line",
+    cost: "No fixed tourist price. Most hospitals bill uninsured visitors from the national fee schedule at ¥10 a point or less, so the first-visit fee alone is about ¥2,910; tests, scans and medicine are added on top",
+    source: "MHLW (2025 survey, 2026 fee schedule)",
+  },
+  {
+    what: "First-visit fee (shoshinryo)",
+    cost: "291 points: ¥2,910 at ¥10 a point, ¥5,820 at ¥20 a point",
+    source: "MHLW, FY2026 fee revision",
+  },
+  {
+    what: "How hospitals price self-pay care",
+    cost: "Over 90% use the fee schedule as \"1 point = X yen\"; 84.9% of 5,461 hospitals charge ¥10 a point or less",
+    source: "MHLW survey (Sept 2025 data)",
+  },
+  {
+    what: "Hospitals set up for foreign patients",
+    cost: "Charge more: over 20% of prefecture-designated hospitals and about 70% of JMIP/JIH certified hospitals charge more than ¥10 a point",
+    source: "MHLW survey",
+  },
+  {
+    what: "Unpaid bills by foreign patients",
+    cost: "Median ¥15,000 per patient; 70.9% were ¥50,000 or less; the largest was ¥17,766,433 (469 of 2,980 hospitals, September 2025)",
+    source: "MHLW survey",
+  },
+  {
+    what: "Hospital stay, surgery and the flight home",
+    cost: "¥7.5 million and ¥10 million in JNTO's two published cases",
+    source: "JNTO",
+  },
+];
 
 const requiredRows = [
   {
@@ -193,14 +255,19 @@ const sickRows = [
   },
 ];
 
-// "How much is travel insurance for Japan?" SafetyWing Essential, in US dollars, no add-ons, no US
-// cover. First row is the conclusion.
+// "How much is travel insurance for 2 weeks in Japan?" SafetyWing Essential calculator, fixed dates
+// 10–23 Jan 2027 (and shorter/longer from 10 Jan), in US dollars, no add-ons, no US cover, quoted
+// 22 Dec 2026. First row is the conclusion.
 const priceRows = [
-  { trip: "Bottom line: a 2-week trip, ages 10–39", price: "US$31.36", basis: "Fixed dates, paid upfront (calculator, 9 Nov 2026)" },
-  { trip: "1 week, ages 10–39", price: "US$15.68", basis: "Fixed dates, paid upfront (calculator, 9 Nov 2026)" },
-  { trip: "4 weeks, ages 10–39", price: "US$62.72", basis: "Published price, paid every 4 weeks (29 Nov 2026)" },
-  { trip: "2 weeks, ages 40–69", price: "US$51.38 (40–49) to US$109.48 (60–69)", basis: "Fixed dates, paid upfront (calculator, 9 Nov 2026)" },
-  { trip: "Shortest and longest policy", price: "5 days to 364 days", basis: "SafetyWing FAQ (29 Nov 2026)" },
+  { trip: "Bottom line: 2 weeks, ages 10–39", price: "US$31.36", basis: "US$2.24 a day, paid upfront" },
+  { trip: "2 weeks, ages 40–49", price: "US$51.38", basis: "US$3.67 a day" },
+  { trip: "2 weeks, ages 50–59", price: "US$80.64", basis: "US$5.76 a day" },
+  { trip: "2 weeks, ages 60–69", price: "US$109.48", basis: "US$7.82 a day; Essential is sold up to age 69" },
+  { trip: "1 week, ages 10–39", price: "US$15.68", basis: "Fixed dates, paid upfront" },
+  { trip: "10 days, ages 10–39", price: "US$22.40", basis: "Fixed dates, paid upfront" },
+  { trip: "3 weeks, ages 10–39", price: "US$47.04", basis: "Fixed dates, paid upfront" },
+  { trip: "4 weeks, ages 10–39", price: "US$62.72", basis: "Same as the published 4-week price" },
+  { trip: "Shortest and longest policy", price: "5 days to 364 days", basis: "SafetyWing FAQ" },
 ];
 
 // First row is the conclusion. "amount" only uses published official figures; where none exists
@@ -260,16 +327,16 @@ const faqItems = [
     a: `No, not for visa-free tourists. It is mandatory only for some visas: MOFA lists proof of private medical travel insurance for the Long Stay for sightseeing and recreation visa, and medical cover of ¥10 million or more for the Digital Nomad visa. For any other visa, follow the document list of the embassy you apply to. Read on ${CHECKED}.`,
   },
   {
-    q: "What happens if you get sick in Japan without insurance?",
-    a: `You pay the whole bill yourself. The ambulance (119) is free, but a visitor without overseas travel insurance may be charged the full amount after each treatment, clinics generally take cash only, and JNTO's two published hospital cases came to ¥7.5 million and ¥10 million. Unpaid medical bills may mean being denied entry to Japan in future. Read on ${CHECKED}.`,
+    q: "How much does a hospital visit cost for tourists in Japan?",
+    a: `There is no fixed tourist price. In MHLW's 2025 survey, 84.9% of hospitals billed self-pay patients at ¥10 a point or less on the national fee schedule, so the first-visit fee alone (291 points) is about ¥2,910 before tests and medicine; hospitals certified for foreign patients often charge more than ¥10 a point. JNTO's hospital-stay cases came to ¥7.5 million and ¥10 million. Read on ${CHECKED}.`,
   },
   {
-    q: "How much is travel insurance for Japan?",
-    a: `SafetyWing Essential, one of the few plans that publishes its price, lists US$62.72 per 4 weeks at ages 10–39 (read on ${CHECKED}). Its calculator gave US$15.68 for 7 days and US$31.36 for 14 days at 10–39, and US$51.38 to US$109.48 for 14 days at 40–69, on ${CALC_CHECKED}. Prices rise with age and depend on your dates.`,
+    q: "How much is travel insurance for 2 weeks in Japan?",
+    a: `SafetyWing Essential quoted US$31.36 for 14 days at ages 10–39, US$51.38 at 40–49, US$80.64 at 50–59 and US$109.48 at 60–69, for fixed dates 10–23 January 2027 with no add-ons, on ${CALC_CHECKED}. One week was US$15.68 and four weeks US$62.72 at 10–39.`,
   },
   {
-    q: "What should Japan travel insurance cover?",
-    a: `At least ¥10 million in medical costs, the figure MOFA sets for the Digital Nomad visa and the size of JNTO's heart-attack case, plus emergency evacuation home. Add trip cancellation if you have prepaid a lot, and for a ski trip check the on-piste, off-piste and search-and-rescue wording: SafetyWing, for example, does not cover off-piste skiing. Read on ${CHECKED}.`,
+    q: "Can foreigners buy travel insurance after arriving in Japan?",
+    a: `Yes. JNTO says private medical insurance bought after entering Japan gives sufficient cover during the stay, with policies of up to ¥10 million in medical costs, and SafetyWing can be bought whether or not you have already left home. Anything that started before the policy began is not covered. Read on ${CHECKED}.`,
   },
 ];
 
@@ -398,13 +465,13 @@ export default function JapanTravelInsurancePage({ updated }: { updated: PageUpd
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText}>
-              No — Japan does not require travel insurance for entry: visa-exempt visitors from MOFA&apos;s 74 countries
-              and regions face no insurance condition. JNTO still says it is strongly recommended that all travelers
-              to Japan get travel insurance, because a visitor without it may be charged the full hospital bill.
-              JNTO&apos;s published cases came to <strong>¥7.5 million</strong> and <strong>¥10 million</strong>{" "}
-              for treatment, hospital stay and the flight home, so a Japan policy should cover at least
-              <strong> ¥10 million in medical costs</strong>; SafetyWing Essential costs US$31.36 for two weeks at
-              ages 10–39. Read on {CHECKED}.
+              <strong>No — travel insurance is not mandatory for a short visa-free trip to Japan</strong>: MOFA&apos;s
+              visa exemption for 74 countries and regions sets no insurance condition. But JNTO says it is strongly
+              recommended that all travelers to Japan get travel insurance, and Japan&apos;s embassies call it highly
+              recommended, because an uninsured visitor pays the full bill — <strong>¥7.5 million</strong> and{" "}
+              <strong>¥10 million</strong> in JNTO&apos;s two hospital cases. Two weeks of cover costs about{" "}
+              <strong>US$31</strong> (SafetyWing Essential, US$31.36 at ages 10–39, US$51.38 at 40–49, quoted on{" "}
+              {CALC_CHECKED}).
             </p>
             <SafetyWingButton label="Check SafetyWing for your dates →" className={styles.verdictBtn} placement="insurance-answer" />
             <p className={styles.bodyText} style={{ marginTop: "0.9rem", marginBottom: 0 }}>
@@ -472,6 +539,9 @@ export default function JapanTravelInsurancePage({ updated }: { updated: PageUpd
             Applying for a visa that requires cover? SafetyWing&apos;s FAQ says it cannot guarantee its plans meet a
             given visa&apos;s requirements, so check the wording against the consulate&apos;s list.
           </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <SafetyWingButton label="Not required, but recommended: check SafetyWing →" className={styles.verdictBtn} placement="insurance-mandatory" />
+          </div>
         </section>
 
         {/* Visa as its own question. */}
@@ -488,6 +558,48 @@ export default function JapanTravelInsurancePage({ updated }: { updated: PageUpd
             Credit card cover counts as insurance if its limits are high enough. Card benefits differ from card to
             card, so read your own card&apos;s medical limit, evacuation line and whether the fare has to be paid on
             that card before relying on it.
+          </p>
+        </section>
+
+        {/* Hospital visit cost (jtk-20261222-R03): MHLW figures only. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Hospital bills</span>
+          <h2 className={styles.sectionTitle}>How Much Does a Hospital Visit Cost for Tourists in Japan?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            There is no set tourist price: each hospital decides, and most bill uninsured visitors from the national
+            fee schedule at ¥10 a point or less. At that rate the first-visit fee alone is about ¥2,910, before tests,
+            scans and medicine, while hospitals certified for foreign patients often charge more than ¥10 a point.
+            A hospital stay is another scale: JNTO&apos;s two cases came to ¥7.5 million and ¥10 million.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["What", "Cost or rule", "Source"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {visitRows.map((row) => (
+                    <tr key={row.what}>
+                      <td className={styles.tdProvider}>{row.what}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.cost}</td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>{row.source}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {LAST_CHECKED}. Sources:{" "}
+            <a href="https://www.mhlw.go.jp/content/10800000/001747450.pdf" target="_blank" rel={PLAIN_REL}>MHLW, survey of hospitals receiving foreign patients (FY2025, published March 2026; Japanese)</a>,{" "}
+            <a href="https://www.mhlw.go.jp/content/12400000/001745822.pdf" target="_blank" rel={PLAIN_REL}>MHLW, FY2026 medical fee revision (first-visit fee 291 points; Japanese)</a> and{" "}
+            <a href="https://www.jnto.go.jp/emergency/eng/mi_guide.html" target="_blank" rel={PLAIN_REL}>JNTO, guide for when you are feeling ill</a>.
+            The yen amounts per visit are 291 points multiplied by the rate per point; the unpaid-bill figures cover
+            all foreign patients, residents included.
           </p>
         </section>
 
@@ -541,11 +653,12 @@ export default function JapanTravelInsurancePage({ updated }: { updated: PageUpd
         {/* 3. Price. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Price</span>
-          <h2 className={styles.sectionTitle}>How Much Is Travel Insurance for Japan?</h2>
+          <h2 className={styles.sectionTitle}>How Much Is Travel Insurance for 2 Weeks in Japan?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            About US$31 for two weeks at ages 10–39, on SafetyWing Essential, one of the few plans that publishes a
-            price. Most insurers only quote, and every price rises with age. Figures are in US dollars, with no
-            add-ons and no US cover.
+            About US$31 for two weeks at ages 10–39: SafetyWing Essential quoted US$31.36 for 14 days, rising to
+            US$51.38 at 40–49 and US$109.48 at 60–69. These are SafetyWing calculator quotes for fixed dates 10–23
+            January 2027, in US dollars, with no add-ons and no US cover; the price is per day, so shorter and longer
+            trips scale with it.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -573,8 +686,8 @@ export default function JapanTravelInsurancePage({ updated }: { updated: PageUpd
             <SafetyWingButton label="Get your price from SafetyWing →" className={styles.verdictBtn} placement="insurance-price" />
           </div>
           <p className={styles.bodyText} style={noteStyle}>
-            Last checked: {LAST_CHECKED} (4-week price and policy length; the 7- and 14-day prices are from
-            SafetyWing&apos;s calculator on {CALC_CHECKED}). Sources:{" "}
+            Last checked: {LAST_CHECKED} (SafetyWing&apos;s pricing calculator, Essential, &quot;pay in full for
+            specific dates&quot;). Sources:{" "}
             <a href="https://safetywing.com/nomad-insurance" target="_blank" rel={PLAIN_REL}>safetywing.com/nomad-insurance</a> and{" "}
             <a href="https://safetywing.com/nomad-insurance/faq" target="_blank" rel={PLAIN_REL}>SafetyWing&apos;s FAQ</a>.
             Your quote depends on your dates and age.
@@ -631,6 +744,8 @@ export default function JapanTravelInsurancePage({ updated }: { updated: PageUpd
             <a href="https://www.mlit.go.jp/kankocho/en/shisaku/kokusai/traveltojapan.html" target="_blank" rel={PLAIN_REL}>Japan Tourism Agency</a>,{" "}
             <a href="https://safetywing.com/nomad-insurance" target="_blank" rel={PLAIN_REL}>safetywing.com/nomad-insurance</a> and{" "}
             <a href="https://safetywing.com/nomad-insurance/faq" target="_blank" rel={PLAIN_REL}>SafetyWing&apos;s FAQ</a>.
+            Skiing or snowboarding? The on-piste, off-piste and rescue wording of each insurer is in our{" "}
+            <Link href="/guides/money/japan-ski-travel-insurance">Japan ski travel insurance</Link> guide.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <SafetyWingButton label="Check SafetyWing medical cover →" className={styles.verdictBtn} placement="insurance-cover" />
@@ -675,16 +790,30 @@ export default function JapanTravelInsurancePage({ updated }: { updated: PageUpd
         {/* When to buy: what an AI summary will not settle. */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Timing</span>
-          <h2 className={styles.sectionTitle}>When Should You Buy Travel Insurance for Japan?</h2>
+          <h2 className={styles.sectionTitle}>Can Foreigners Buy Travel Insurance After Arriving in Japan?</h2>
+          <p className={styles.bodyText}>
+            Yes. JNTO says private medical insurance bought after entering Japan gives sufficient cover during your
+            stay, with policies covering up to ¥10 million in medical costs, and SafetyWing can be bought whether or
+            not you are already abroad. Anything that started before the policy did will not be covered. Read on{" "}
+            {CHECKED}.
+          </p>
           <p className={styles.bodyText}>
             If you want cancellation cover, buy when you book the hotels and tours, because cover only applies to
-            things that happen after the policy starts. Otherwise buy before you fly. You can still buy after landing: JNTO says insurance bought after entering Japan gives
-            sufficient cover during your stay, and SafetyWing can be bought whether or not you are already abroad.
-            Anything that started before the policy did will not be covered.
+            things that happen after the policy starts. Otherwise buy before you fly, so the flight and arrival day
+            are covered too.
           </p>
         </section>
 
-        <EsimCtaBottom />
+        {/* Last: data for the assistance line and JNTO's hospital search (Simbye, Klook, Japan Wireless + JTK10). */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Before you fly</span>
+          <h2 className={styles.sectionTitle}>Do You Need Mobile Data for Your Insurer&apos;s Assistance Line?</h2>
+          <p className={styles.bodyText}>
+            Yes, it helps: SafetyWing&apos;s support runs through live chat and claims are filed online, and
+            JNTO&apos;s medical institution search is a web page. An eSIM set up before you land keeps both working from the airport.
+          </p>
+          <EsimPriceCtas placement="insurance-esim" lead="Japan eSIM for the trip:" />
+        </section>
 
         {/* FAQ */}
         <section className={styles.faqSection}>

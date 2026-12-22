@@ -607,6 +607,8 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
             No for entry, yes in practice: MOFA&apos;s visa exemption for 74 countries and regions sets no insurance
             condition, but Japan&apos;s health ministry strongly recommends private health insurance and JNTO warns
             that a visitor without overseas travel insurance may be charged the full amount. Read on {CHECKED}.
+            What a first hospital visit costs a tourist, from MHLW&apos;s fee-schedule rates, is in our{" "}
+            <Link href={NEED_ANCHOR_ROUTE}>Japan travel insurance</Link> guide.
           </p>
           <p className={styles.bodyText}>
             Which visas do require cover (Long Stay for sightseeing, Digital Nomad), what an unpaid bill means at

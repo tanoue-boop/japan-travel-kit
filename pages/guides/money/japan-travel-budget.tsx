@@ -1128,6 +1128,9 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
             <Link href="/guides/money/japan-travel-insurance">do you need travel insurance for Japan</Link>; what a policy
             costs for your trip length and age, and which one to pick, is on our guide to the{" "}
             <Link href="/guides/money/best-travel-insurance-japan">best travel insurance for Japan</Link>.
+            For a budget line, two weeks of{" "}
+            <Link href="/guides/money/japan-travel-insurance">Japan travel insurance</Link> on SafetyWing Essential
+            was quoted at US$31.36 for ages 10–39 on 22 Dec 2026.
           </p>
         </section>
 
