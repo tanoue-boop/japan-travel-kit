@@ -253,7 +253,7 @@ export const HOTEL_AREAS = {
     station: { en: "Kyoto Station", ko: "교토역", "zh-tw": "京都車站", "zh-cn": "京都站", th: "สถานีเกียวโต" },
     feature: {
       en: "Where the shinkansen and the Haruka from Kansai Airport arrive, and where the 100 and 101 sightseeing buses start.",
-      ko: "신칸센과 간사이공항발 하루카가 도착하고, 100・101번 관광버스가 출발합니다.",
+      ko: "신칸센과 간사이공항에서 출발한 특급 하루카가 도착하고, 100・101번 관광버스가 출발합니다.",
       "zh-tw": "新幹線與關西機場特急 HARUKA 的停靠站，100、101 路觀光巴士也從這裡發車。",
       "zh-cn": "新干线和关西机场 HARUKA 的抵达站，100、101 路观光巴士也从这里发车。",
       th: "ชินคันเซ็นและรถไฟ Haruka จากสนามบินคันไซมาถึงที่นี่ และรถบัสท่องเที่ยวสาย 100 และ 101 ออกจากที่นี่",
@@ -265,7 +265,7 @@ export const HOTEL_AREAS = {
     station: { en: "Karasuma Oike Station", ko: "가라스마오이케역", "zh-tw": "烏丸御池站", "zh-cn": "乌丸御池站", th: "สถานีคาราสุมะโออิเกะ" },
     feature: {
       en: "The one point where the Karasuma and Tozai subway lines cross, with Nishiki Market and the evening streets on foot.",
-      ko: "가라스마선과 도자이선이 교차하는 유일한 역으로, 니시키 시장과 저녁에 붐비는 번화가까지 걸어갈 수 있습니다.",
+      ko: "가라스마선과 도자이선이 만나는 유일한 환승역으로, 니시키 시장과 저녁에도 활기찬 번화가까지 걸어서 갈 수 있습니다.",
       "zh-tw": "京都地鐵烏丸線與東西線唯一的轉乘站，步行即可抵達錦市場及夜間熱鬧的商圈。",
       "zh-cn": "乌丸线与东西线唯一的换乘站，步行可达锦市场及夜间热闹的街区。",
       th: "สถานีเดียวที่เปลี่ยนสายรถไฟใต้ดินระหว่างสาย Karasuma และสาย Tozai ได้ เดินไปตลาดนิชิกิและย่านสถานบันเทิงยามค่ำคืนได้",
@@ -277,7 +277,7 @@ export const HOTEL_AREAS = {
     station: { en: "Gion-Shijo / Higashiyama Station", ko: "기온시조역・히가시야마역", "zh-tw": "祇園四條站・東山站", "zh-cn": "祇园四条站、东山站", th: "สถานีกิอง-ชิโจ / ฮิงาชิยามะ" },
     feature: {
       en: "Walking distance to Kiyomizudera and the old lanes, before the tour buses arrive.",
-      ko: "기요미즈데라와 옛 골목까지 걸어서 갈 수 있어 단체 관광버스가 오기 전에 둘러볼 수 있습니다.",
+      ko: "기요미즈데라와 옛 골목까지 걸어서 갈 수 있어 단체 관광객이 버스로 도착하기 전에 둘러볼 수 있습니다.",
       "zh-tw": "步行可到清水寺與老街，能在旅行團遊覽車抵達前逛完。",
       "zh-cn": "步行可到清水寺和老街，能在旅游团大巴到达前逛完。",
       th: "เดินไปวัดคิโยมิซุและตรอกเก่าได้ ก่อนรถบัสทัวร์จะมาถึง",

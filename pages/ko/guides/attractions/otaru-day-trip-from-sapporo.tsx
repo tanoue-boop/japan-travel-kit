@@ -581,7 +581,7 @@ export default function OtaruDayTripFromSapporoKoPage({ updated }: { updated: Pa
             <div className={styles.whoForCard}>
               <p className={styles.whoForTitle}>눈 일정이 들어가면 버스 투어</p>
               <p className={styles.whoForDesc}>
-                스키장이나 스노 파크에는 리프트권, 렌털, 이동이 필요하고, 투어 상품은 이 셋을 한 번에 예약할 수 있습니다. 장비가 없는 여행자라면 직접 하나씩 준비하는 것보다 수월하고, 2월에는 야외 위주인 오타루 오후 일정 앞에 실내 또는 액티비티 오전 일정을 넣을 수 있습니다. 데이네, 키로로, 루스츠를 따로 하루 다녀오는 방법은 <Link href="/ko/guides/attractions/sapporo-ski-day-trip">삿포로 스키장 당일치기</Link>에서 비교합니다.
+                스키장이나 스노 파크에는 리프트권, 렌털, 이동이 필요하고, 투어 상품은 이 셋을 한 번에 예약할 수 있습니다. 장비가 없는 여행자라면 직접 하나씩 준비하는 것보다 수월하고, 2월에는 야외 위주인 오타루 오후 일정 앞에 실내 또는 액티비티 오전 일정을 넣을 수 있습니다. 테이네, 키로로, 루스츠를 따로 하루 다녀오는 방법은 <Link href="/ko/guides/attractions/sapporo-ski-day-trip">삿포로 스키장 당일치기</Link>에서 비교합니다.
               </p>
             </div>
             <div className={styles.whoForCard}>

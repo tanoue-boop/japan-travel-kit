@@ -126,10 +126,10 @@ const day3: DayRow[] = [
   },
   {
     time: "하루 종일",
-    place: "B안: 삿포로 데이네에서 스키 하루",
+    place: "B안: 삿포로 테이네에서 스키 하루",
     move: "삿포로 시내에서 투어 버스",
     book: "예약 필요. 장비와 리프트권이 포함된 투어로 예약하세요",
-    klook: { label: "데이네 올인클루시브 스키 당일 투어", url: klookFor(teineAllInclusiveSkiDayTrip.url, LOCALE) },
+    klook: { label: "테이네 올인클루시브 스키 당일 투어", url: klookFor(teineAllInclusiveSkiDayTrip.url, LOCALE) },
   },
   {
     time: "저녁",
@@ -390,7 +390,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           <h2 className={styles.sectionTitle}>3일째에는 무엇을 하나요? 쓰도무와 히쓰지가오카, 또는 스키</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             A안은 지하철 도호선을 따라 움직입니다. 북쪽 끝에서 눈 미끄럼틀이 있는 가족용 행사장 쓰도무를 보고, 남쪽 끝에서 히쓰지가오카 전망대와 눈축제 자료관을 봅니다. 히쓰지가오카는 2027년 4월 1일부터 리뉴얼로 휴업합니다. B안은 스키장에서 하루를 보내는 일정이며,{" "}
-            <Link href="/ko/guides/attractions/sapporo-ski-day-trip">삿포로 스키장 당일치기</Link> 가이드에서 데이네, 키로로, 루스츠를 비교했습니다.
+            <Link href="/ko/guides/attractions/sapporo-ski-day-trip">삿포로 스키장 당일치기</Link> 가이드에서 테이네, 키로로, 루스츠를 비교했습니다.
           </p>
           <DayTable rows={day3} />
           <p className={styles.bodyText} style={sourceNote}>
@@ -405,7 +405,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(teineAllInclusiveSkiDayTrip.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              삿포로 출발 데이네 스키 당일 투어 →
+              삿포로 출발 테이네 스키 당일 투어 →
             </KlookLink>
             <KlookLink href={klookFor(sapporoFuranoAreaPass.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               삿포로–후라노 에어리어 패스 →
@@ -600,7 +600,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           intro={"2일째나 3일째에 맞는 삿포로 출발 가이드 투어입니다. 가격은 날짜에 따라 달라지니 여행 날짜로 상품 페이지를 열어 확인하세요."}
           tours={[
             withKlookLocale(otaruSnowParkDayTour, LOCALE, { title: "오타루, 시로이 코이비토 파크, 스노 파크 당일 투어", desc: "오타루 운하와 증기 시계, 시로이 코이비토 파크, 눈놀이를 묶은 홋카이도 당일 여행" }),
-            withKlookLocale(teineAllInclusiveSkiDayTrip, LOCALE, { title: "삿포로 데이네 올인클루시브 스키·스노보드 당일 투어", desc: "삿포로에서 빈손으로 다녀오는 데이네 하루 일정으로, 픽업, 리프트권, 스키 또는 보드, 부츠, 스키복을 한 번에 예약하며 초보자용으로 판매됩니다" }),
+            withKlookLocale(teineAllInclusiveSkiDayTrip, LOCALE, { title: "삿포로 테이네 올인클루시브 스키·스노보드 당일 투어", desc: "삿포로에서 빈손으로 다녀오는 테이네 하루 일정으로, 픽업, 리프트권, 스키 또는 보드, 부츠, 스키복을 한 번에 예약하며 초보자용으로 판매됩니다" }),
             withKlookLocale(sapporoJozankeiBuddhaDayTour, LOCALE, { title: "삿포로, 조잔케이, 부처의 언덕 당일 투어", desc: "조잔케이 계곡, 안도 다다오의 부처의 언덕, 시로이 코이비토 파크, 맥주 박물관을 묶은 가이드 투어로, 축제 행사장이 아닌 삿포로의 하루입니다" }),
           ]}
         />

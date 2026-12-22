@@ -38,7 +38,7 @@ const COPY: Record<Locale, Copy> = {
     note: "(affiliate links)",
   },
   ko: {
-    lead: "일본 모바일 데이터:",
+    lead: "일본 여행용 모바일 데이터:",
     line: "Simbye eSIM {plan} {price}부터(코드 {code} 입력 시 {percent}% 할인되어 {discounted}).",
     get: "Simbye 보기 →",
     or: "또는",
