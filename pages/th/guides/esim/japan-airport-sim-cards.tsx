@@ -418,7 +418,7 @@ export default function ThJapanAirportSimCardsPage({ updated }: { updated: PageU
           </div>
           <p className={styles.bodyText} style={noteStyle}>
             เส้นทาง เวลาเดินทาง และรถไฟที่เหมาะกับโรงแรมของคุณ ดูได้ที่{" "}
-            <Link href="/guides/transport/tokyo-airport-transfer" style={linkStyle}>วิธีเดินทางจากสนามบินในโตเกียว (ภาษาอังกฤษ)</Link> และ{" "}
+            <Link href="/th/guides/transport/tokyo-airport-transfer" style={linkStyle}>วิธีเดินทางจากสนามบินในโตเกียว</Link> และ{" "}
             <Link href="/th/guides/transport/osaka-airport-transfer" style={linkStyle}>เดินทางจากสนามบินโอซาก้า</Link>
           </p>
         </section>

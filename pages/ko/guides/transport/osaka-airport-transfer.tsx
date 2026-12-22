@@ -963,7 +963,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
             { href: "/ko/guides/transport/haruka-vs-nankai-rapit", title: "하루카 라피트 비교 2026: 간사이 공항에서 교토, 난바 요금과 소요 시간" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "오사카 2일 일정(영어)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "오사카, 교토 3일 일정(영어)" },
-            { href: "/guides/transport/tokyo-airport-transfer", title: "도쿄 공항 교통 가이드(2026): 나리타, 하네다에서 시내까지(영어)" },
+            { href: "/ko/guides/transport/tokyo-airport-transfer", title: "나리타 공항에서 도쿄 시내 가는 법 2026: 스카이라이너·리무진 버스·하네다 공항" },
             { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 살 만할까" },
             { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 추천 2026: 스이카·파스모·이코카" },
             { href: "/ko", title: "한국어 가이드 전체 보기 →" },

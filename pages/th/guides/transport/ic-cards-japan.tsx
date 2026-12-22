@@ -963,8 +963,8 @@ export default function ThIcCardsJapanPage({ updated }: { updated: PageUpdated }
           </p>
           <p className={styles.bodyText}>
             สิ่งที่ต้องซื้อแยกจากการใช้บัตร IC คือตั๋วรถไฟด่วนสนามบิน รถไฟด่วนทุกขบวนด้านล่างต้องซื้อตั๋วแบบระบุที่นั่งแยกจากค่าโดยสาร การแตะบัตรผ่านประตูตรวจตั๋วเพียงอย่างเดียวจึงไม่ถือเป็นการจองที่นั่ง จึงควรเตรียมไว้ก่อนเดินทางถึง ดูประกอบกับ{" "}
-            <Link href="/guides/transport/tokyo-airport-transfer" style={linkStyle}>
-              การเทียบการเดินทางจากสนามบินโตเกียว (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/tokyo-airport-transfer" style={linkStyle}>
+              การเทียบการเดินทางจากสนามบินโตเกียว
             </Link>{" "}
             และ{" "}
             <Link href="/th/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>

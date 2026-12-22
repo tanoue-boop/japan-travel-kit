@@ -936,8 +936,8 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
               도쿄 숙소 지역 가이드(영어)
             </Link>
             에, 각 지역에서 나리타와 하네다로 가는 방법은{" "}
-            <Link href="/guides/transport/tokyo-airport-transfer" style={linkStyle}>
-              도쿄 공항 교통 가이드(영어)
+            <Link href="/ko/guides/transport/tokyo-airport-transfer" style={linkStyle}>
+              도쿄 공항 교통 가이드
             </Link>
             에 정리했습니다. 도쿄에 가기 전에 하코네에 들른다면 도카이도 신칸센 오다와라역(노조미는 정차하지 않습니다)에서 내려{" "}
             <Link href="/ko/guides/attractions/hakone-free-pass" style={linkStyle}>
@@ -1068,7 +1068,7 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             { href: "/guides/transport/kyoto-transportation", title: "교토 교통 가이드(2026): 버스, 열차, 택시(영어)" },
             { href: "/guides/attractions/where-to-stay-in-tokyo", title: "도쿄 숙소 지역 가이드(2026): 노선과 공항별 비교(영어)" },
             { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "도쿄·교토·오사카 7일 일정(2026)(영어)" },
-            { href: "/guides/transport/tokyo-airport-transfer", title: "도쿄 공항 교통 가이드(2026): 나리타·하네다에서 시내로(영어)" },
+            { href: "/ko/guides/transport/tokyo-airport-transfer", title: "나리타 공항에서 도쿄 시내 가는 법 2026: 스카이라이너·리무진 버스·하네다 공항" },
             { href: "/ko", title: "한국어 가이드 전체 보기 →" },
           ]}
         />

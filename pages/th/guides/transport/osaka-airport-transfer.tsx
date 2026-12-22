@@ -955,7 +955,7 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
             { href: "/th/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA กับ Rapi:t 2026: รถไฟจากสนามบินคันไซไปเกียวโต นัมบะ ราคาและเวลา" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "แผนเที่ยวโอซาก้า 2 วัน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "แผนเที่ยวโอซาก้าและเกียวโต 3 วัน (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/tokyo-airport-transfer", title: "คู่มือเดินทางจากสนามบินโตเกียว (2026): นาริตะและฮาเนดะเข้าเมือง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-airport-transfer", title: "สนามบินนาริตะ ไป โตเกียว 2026: Skyliner ¥2,580 และสนามบินฮาเนดะ ¥330" },
             { href: "/th/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: คุ้มไหมสำหรับทริปญี่ปุ่น" },
             { href: "/th/guides/transport/ic-cards-japan", title: "บัตร Suica, PASMO, ICOCA และ TOICA ต่างกันอย่างไร: บัตร IC ญี่ปุ่น 2026" },
             { href: "/th", title: "คู่มือภาษาไทยทั้งหมด →" },

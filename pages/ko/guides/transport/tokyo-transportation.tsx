@@ -89,8 +89,8 @@ const copy: TokyoTransportationCopy = {
       <>
         최종 확인: {LAST}. 도쿄 서브웨이 티켓 가격은 <Src href={SOURCES.metroPasses}>tokyometro.jp</Src> 기준입니다. 공항
         이동은{" "}
-        <Link href="/guides/transport/tokyo-airport-transfer" hrefLang="en" style={strongLink}>
-          도쿄 공항 이동 가이드(영어)
+        <Link href="/ko/guides/transport/tokyo-airport-transfer" style={strongLink}>
+          도쿄 공항 이동 가이드
         </Link>
         에서 나리타와 하네다에서 도쿄까지 열차, 버스, 택시를 비교하고,{" "}
         <Link href="/guides/transport/tokyo-airport-limousine-bus" hrefLang="en" style={strongLink}>
@@ -168,8 +168,8 @@ const copy: TokyoTransportationCopy = {
     airport: (
       <>
         비행기로 도착하거나 출국하는 날의 공항 교통비는 따로 계산해야 합니다.{" "}
-        <Link href="/guides/transport/tokyo-airport-transfer" hrefLang="en" style={strongLink}>
-          도쿄 공항 이동 가이드(영어)
+        <Link href="/ko/guides/transport/tokyo-airport-transfer" style={strongLink}>
+          도쿄 공항 이동 가이드
         </Link>
         에서 나리타와 하네다에서 시내까지 열차, 버스, 택시를 비교하며, 나리타에서 탈 열차는{" "}
         <Link href="/ko/guides/transport/skyliner-vs-nex" style={strongLink}>
@@ -406,7 +406,7 @@ const copy: TokyoTransportationCopy = {
     { href: "/ko/guides/attractions/tokyo-skytree-tickets", title: "도쿄 스카이트리 티켓(2026): 요금과 플로어 350·450 선택" },
     { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "도쿄 출발 하코네 당일치기(2026): 시간별 일정, 비용, 투어(영어)" },
     { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 추천 2026: 스이카·파스모·이코카" },
-    { href: "/guides/transport/tokyo-airport-transfer", title: "도쿄 공항 이동 가이드(2026): 나리타·하네다에서 시내까지(영어)" },
+    { href: "/ko/guides/transport/tokyo-airport-transfer", title: "나리타 공항에서 도쿄 시내 가는 법 2026: 스카이라이너·리무진 버스·하네다 공항" },
     { href: "/guides/money/japan-travel-budget", title: "일본 여행 예산 2026: 도쿄 여행 경비와 물가(영어)" },
     { href: "/ko", title: "한국어 가이드 전체 보기 →" },
   ],

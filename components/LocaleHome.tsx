@@ -971,6 +971,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/money/best-travel-card-japan",
           "/ko/guides/money/how-much-yen-to-bring-japan",
           "/ko/guides/transport/new-chitose-airport-to-sapporo",
+          "/ko/guides/transport/tokyo-airport-transfer",
           "/ko/guides/transport/osaka-airport-transfer",
           "/ko/guides/transport/haruka-vs-nankai-rapit",
           "/ko/guides/transport/skyliner-vs-nex",
@@ -1038,6 +1039,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "노조미 최단 1시간 33분, 환승 없음. smartEX 지정석 ¥11,100, JR 패스는 히카리(1시간 41분~) 이용. 나고야에서 지브리 파크, 레고랜드, 시라카와고, 이세 가는 법.",
       "/ko/guides/transport/new-chitose-airport-to-sapporo":
         "JR 쾌속 에어포트로 삿포로까지 37분 ¥1,230, 막차 23:21. 공항버스는 약 70분 ¥1,500이며, 12월 11일부터 바뀌는 버스 노선, 택시 겨울 할증, 눈 오는 날 고르는 법도 정리했습니다.",
+      "/ko/guides/transport/tokyo-airport-transfer":
+        "나리타 공항에서 도쿄 시내 가는 법: 가장 빠른 스카이라이너는 게이세이 우에노까지 41분 ¥2,580, 가장 저렴한 게이세이 본선 특급 ¥1,060, 도쿄역은 N'EX 최단 53분 ¥3,140. 하네다 공항은 게이큐 시나가와까지 11분 ¥330, 리무진 버스와 정액 택시(¥23,500~)도 비교했습니다.",
       "/ko/guides/transport/osaka-airport-transfer":
         "난바는 라피트 최단 34분 ¥1,410, 우메다는 JR 쾌속 ¥1,210 또는 하루카 ¥1,900. 리무진 버스 ¥1,400, 이타미 공항 ¥650, 자정 이후에 도착할 때의 이동 방법도 정리했습니다.",
       "/ko/guides/transport/haruka-vs-nankai-rapit":
@@ -1330,6 +1333,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/money/best-travel-card-japan",
           "/th/guides/money/how-much-yen-to-bring-japan",
           "/th/guides/transport/new-chitose-airport-to-sapporo",
+          "/th/guides/transport/tokyo-airport-transfer",
           "/th/guides/transport/osaka-airport-transfer",
           "/th/guides/transport/haruka-vs-nankai-rapit",
           "/th/guides/transport/skyliner-vs-nex",
@@ -1397,6 +1401,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "โนโซมิเร็วสุด 1 ชม. 33 นาที ไม่ต้องเปลี่ยนขบวน smartEX ที่นั่งจอง ¥11,100 JR Pass ใช้กับฮิคาริได้ (1 ชม. 41 นาทีขึ้นไป) และการเดินทางจากนาโกย่าไป Ghibli Park, LEGOLAND, ชิราคาวาโกะ และอิเสะ",
       "/th/guides/transport/new-chitose-airport-to-sapporo":
         "รถไฟ JR Rapid Airport ถึงซัปโปโร 37 นาที ¥1,230 ขบวนสุดท้าย 23:21 น. รถบัสสนามบินราว 70 นาที ¥1,500 พร้อมเส้นทางรถบัสใหม่ตั้งแต่ 11 ธ.ค. ค่าธรรมเนียมเพิ่มแท็กซี่ฤดูหนาว และควรเลือกแบบไหนวันหิมะตก",
+      "/th/guides/transport/tokyo-airport-transfer":
+        "สนามบินนาริตะ ไป โตเกียว: Skyliner ถึงเคเซอุเอโนะ 41 นาที ¥2,580 ถูกสุด Keisei Main Line ¥1,060 N'EX ถึงสถานีโตเกียว 53 นาที ¥3,140 ส่วนสนามบินฮาเนดะ Keikyu ถึงชินางาวะ 11 นาที ¥330 พร้อมแท็กซี่ราคาเหมาจากนาริตะ ¥23,500–¥38,500 และรถไฟเที่ยวสุดท้าย",
       "/th/guides/transport/osaka-airport-transfer":
         "รถไฟ Rapi:t ไปนัมบะเร็วสุด 34 นาที ¥1,410 ไปอุเมดะด้วย JR Rapid ¥1,210 หรือรถไฟ Haruka ¥1,900 รถบัสลีมูซีน ¥1,400 สนามบินอิตามิ ¥650 และวิธีเดินทางเมื่อถึงหลังเที่ยงคืน",
       "/th/guides/transport/haruka-vs-nankai-rapit":

@@ -144,7 +144,7 @@ const koCols: FooterCol[] = [
     title: "여행 준비",
     links: [
       { href: "/ko/guides/esim/best-esim-japan",          label: "일본 이심 추천"      },
-      { href: "/guides/transport/tokyo-airport-transfer", label: "공항 교통(영어)"     },
+      { href: "/ko/guides/transport/tokyo-airport-transfer", label: "공항 교통"     },
       { href: "/guides/money",                           label: "결제와 환전(영어)"   },
       { href: "/guides",                                 label: "전체 가이드(영어)"   },
     ],
@@ -176,7 +176,7 @@ const thCols: FooterCol[] = [
     title: "เตรียมทริป",
     links: [
       { href: "/th/guides/esim/best-esim-japan",          label: "eSIM ญี่ปุ่น"            },
-      { href: "/guides/transport/tokyo-airport-transfer", label: "รถไฟสนามบิน (อังกฤษ)"   },
+      { href: "/th/guides/transport/tokyo-airport-transfer", label: "รถไฟสนามบิน"   },
       { href: "/guides/money",                           label: "การจ่ายเงิน (อังกฤษ)"   },
       { href: "/guides",                                 label: "ไกด์ทั้งหมด (อังกฤษ)"   },
     ],

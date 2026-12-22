@@ -718,7 +718,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             ตั้งแต่ 25 มีนาคม 2026 ตั๋วแบบ QR ใช้ผ่านประตูตรวจตั๋วของ Tokyo Metro และ Toei Subway ได้โดยตรง ซื้อและใช้งานได้ในมือถือเครื่องเดียว ถ้าซื้อผ่าน Klook หน้ารายการของวันที่คุณเลือกจะบอกว่าใช้ QR โค้ดขึ้นรถไฟ หรือต้องนำใบยืนยันการจองไปแลกเป็นตั๋ว และแลกที่ไหน รายชื่อของ Tokyo Metro ยังระบุว่าการแสดง Tokyo Subway Ticket ที่ BicCamera และ Sofmap จะได้ส่วนลดเพิ่มสูงสุด 7% เมื่อซื้อเครื่องใช้ไฟฟ้าแบบปลอดภาษี ยกเว้นสินค้าบางรายการ
           </p>
           <p className={styles.bodyText}>
-            หากเดินทางมาด้วยเครื่องบิน พาสนี้ใช้เดินทางจากสนามบินเข้าเมืองไม่ได้ หน้าข้อมูลการเดินทางจากสนามบินของ Tokyo Metro ระบุชุดตั๋วที่รวมการเดินทางจากสนามบินเข้าเมืองไว้ ได้แก่ Keisei Skyliner &amp; Tokyo Subway Ticket และ Limousine &amp; Subway Pass จากนาริตะ และ Limousine &amp; Subway Pass จากฮาเนดะ <Link href="/guides/transport/tokyo-airport-limousine-bus">คู่มือรถบัสลีมูซีนสนามบินโตเกียว (ภาษาอังกฤษ)</Link> มีข้อมูลรถบัสที่รวมอยู่ในชุดตั๋ว ทั้งค่าโดยสารและเวลาเดินทางในแต่ละเส้นทาง <Link href="/guides/transport/skyliner-vs-nex">เปรียบเทียบ Skyliner กับ N&apos;EX (ภาษาอังกฤษ)</Link> ช่วยเลือกรถไฟสนามบินที่เหมาะกับสถานีใกล้โรงแรม และ<Link href="/guides/transport/tokyo-airport-transfer">คู่มือเดินทางจากสนามบินโตเกียว (ภาษาอังกฤษ)</Link> เปรียบเทียบเส้นทางเข้าเมือง
+            หากเดินทางมาด้วยเครื่องบิน พาสนี้ใช้เดินทางจากสนามบินเข้าเมืองไม่ได้ หน้าข้อมูลการเดินทางจากสนามบินของ Tokyo Metro ระบุชุดตั๋วที่รวมการเดินทางจากสนามบินเข้าเมืองไว้ ได้แก่ Keisei Skyliner &amp; Tokyo Subway Ticket และ Limousine &amp; Subway Pass จากนาริตะ และ Limousine &amp; Subway Pass จากฮาเนดะ <Link href="/guides/transport/tokyo-airport-limousine-bus">คู่มือรถบัสลีมูซีนสนามบินโตเกียว (ภาษาอังกฤษ)</Link> มีข้อมูลรถบัสที่รวมอยู่ในชุดตั๋ว ทั้งค่าโดยสารและเวลาเดินทางในแต่ละเส้นทาง <Link href="/guides/transport/skyliner-vs-nex">เปรียบเทียบ Skyliner กับ N&apos;EX (ภาษาอังกฤษ)</Link> ช่วยเลือกรถไฟสนามบินที่เหมาะกับสถานีใกล้โรงแรม และ<Link href="/th/guides/transport/tokyo-airport-transfer">คู่มือเดินทางจากสนามบินโตเกียว</Link> เปรียบเทียบเส้นทางเข้าเมือง
           </p>
           <h3 style={h3Style}>ใครซื้อ Tokyo Subway Ticket ได้บ้าง?</h3>
           <p className={styles.bodyText}>
@@ -792,7 +792,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             ))}
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-            ภาพรวมว่าเส้นทางของ Tokyo Metro, Toei และ JR ให้บริการพื้นที่ใดบ้างในเมือง และเมื่อไรบัตร IC คุ้มกว่าพาสทุกแบบ ดูได้ที่<Link href="/th/guides/transport/tokyo-transportation">ค่าเดินทางในโตเกียว</Link> และ<Link href="/th/guides/transport/ic-cards-japan">คู่มือบัตร IC ญี่ปุ่น (ภาษาอังกฤษ)</Link> ถ้าเดินทางถึงนาริตะหรือฮาเนดะ <Link href="/guides/transport/tokyo-airport-transfer">คู่มือเดินทางจากสนามบินโตเกียว (ภาษาอังกฤษ)</Link> อธิบายเส้นทางเข้าเมือง ซึ่งบางเส้นทางขายรวมกับพาสนี้
+            ภาพรวมว่าเส้นทางของ Tokyo Metro, Toei และ JR ให้บริการพื้นที่ใดบ้างในเมือง และเมื่อไรบัตร IC คุ้มกว่าพาสทุกแบบ ดูได้ที่<Link href="/th/guides/transport/tokyo-transportation">ค่าเดินทางในโตเกียว</Link> และ<Link href="/th/guides/transport/ic-cards-japan">คู่มือบัตร IC ญี่ปุ่น (ภาษาอังกฤษ)</Link> ถ้าเดินทางถึงนาริตะหรือฮาเนดะ <Link href="/th/guides/transport/tokyo-airport-transfer">คู่มือเดินทางจากสนามบินโตเกียว</Link> อธิบายเส้นทางเข้าเมือง ซึ่งบางเส้นทางขายรวมกับพาสนี้
           </p>
         </section>
 

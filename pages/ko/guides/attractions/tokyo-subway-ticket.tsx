@@ -798,7 +798,7 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             버스의 노선별 요금과 시간표를,{" "}
             <Link href="/guides/transport/skyliner-vs-nex">스카이라이너와 N&apos;EX 비교(영어)</Link>에 숙소에서 가까운 역에 맞는 공항
             열차를,{" "}
-            <Link href="/guides/transport/tokyo-airport-transfer">도쿄 공항 이동 가이드(영어)</Link>에 시내로 가는 경로 비교를
+            <Link href="/ko/guides/transport/tokyo-airport-transfer">도쿄 공항 이동 가이드</Link>에 시내로 가는 경로 비교를
             정리했습니다. QR 코드형 승차권을 공항에서 바로 쓰려면 데이터가 필요하며, 한국 통신사 로밍과 eSIM의 7일 비용은{" "}
             <Link href="/ko/guides/esim/best-esim-japan">일본 eSIM 추천</Link>에서 비교했습니다.
           </p>
@@ -897,7 +897,7 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             도쿄 메트로, 도에이 지하철, JR의 운행 구역과 노선별 특징, 어떤 경우에 IC 카드가 패스보다 나은지는{" "}
             <Link href="/ko/guides/transport/tokyo-transportation">도쿄 교통비 가이드</Link>와{" "}
             <Link href="/ko/guides/transport/ic-cards-japan">일본 IC 카드 가이드</Link>를 보세요. 나리타나 하네다로 도착한다면{" "}
-            <Link href="/guides/transport/tokyo-airport-transfer">도쿄 공항 이동 가이드(영어)</Link>에서 시내로 가는 경로를
+            <Link href="/ko/guides/transport/tokyo-airport-transfer">도쿄 공항 이동 가이드</Link>에서 시내로 가는 경로를
             다루며, 그중 일부 교통편은 이 패스와 세트로 판매됩니다.
           </p>
         </section>

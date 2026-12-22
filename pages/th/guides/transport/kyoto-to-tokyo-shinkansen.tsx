@@ -837,7 +837,7 @@ export default function ThKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             อีกปัจจัยหนึ่งที่ควรพิจารณาร่วมด้วย: สถานีปลายทางเป็นตัวเลือกที่สะดวก เพราะไม่ต้องกังวลว่าจะนั่งเลยสถานี ถ้าเหนื่อย มีของเยอะ หรือเดินทางกับเด็ก การลงที่สถานีโตเกียวก็ไม่ใช่ทางเลือกที่ผิด แม้ชินางาวะจะใกล้กว่าก็ตาม{" "}
             <Link href="/guides/attractions/where-to-stay-in-tokyo" style={linkStyle}>คู่มือย่านที่พักในโตเกียว (ภาษาอังกฤษ)</Link>{" "}
             เปรียบเทียบย่านต่าง ๆ ไว้ และ{" "}
-            <Link href="/guides/transport/tokyo-airport-transfer" style={linkStyle}>คู่มือการเดินทางจากสนามบินโตเกียว (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/transport/tokyo-airport-transfer" style={linkStyle}>คู่มือการเดินทางจากสนามบินโตเกียว</Link>{" "}
             อธิบายการเดินทางไปนาริตะและฮาเนดะจากแต่ละย่าน
           </p>
         </section>
@@ -939,7 +939,7 @@ export default function ThKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             { href: "/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต 2026: รถเมล์ รถไฟ แท็กซี่ (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/where-to-stay-in-tokyo", title: "พักย่านไหนในโตเกียว 2026: เทียบตามสายรถไฟและสนามบิน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "แผนเที่ยว 7 วัน โตเกียว เกียวโต โอซาก้า 2026 (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/tokyo-airport-transfer", title: "การเดินทางจากสนามบินโตเกียว 2026: นาริตะและฮาเนดะเข้าเมือง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-airport-transfer", title: "สนามบินนาริตะ ไป โตเกียว 2026: Skyliner ¥2,580 และสนามบินฮาเนดะ ¥330" },
             { href: "/th", title: "คู่มือภาษาไทยทั้งหมด →" },
           ]}
         />

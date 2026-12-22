@@ -394,7 +394,7 @@ export default function KoSkylinerVsNexPage({ updated }: { updated: PageUpdated 
             </div>
             <p className={styles.bodyText} style={{ fontSize: "0.82rem", marginTop: "0.75rem", color: "var(--text-muted)" }}>
               이 페이지에는 클룩 가격을 싣지 않았습니다. 이용 예정일에 적용되는 가격과 취소 규정은 상품 페이지에서 확인하세요. 버스와 택시도 비교한다면{" "}
-              <Link href="/guides/transport/tokyo-airport-transfer" style={linkStyle}>도쿄 공항 이동 가이드(영어)</Link>에서 나리타와 하네다의 모든 교통수단을 비교합니다. 하네다공항에서 출국할 예정인가요? 두 열차 모두 하네다공항까지 운행하지 않으므로{" "}
+              <Link href="/ko/guides/transport/tokyo-airport-transfer" style={linkStyle}>도쿄 공항 이동 가이드</Link>에서 나리타와 하네다의 모든 교통수단을 비교합니다. 하네다공항에서 출국할 예정인가요? 두 열차 모두 하네다공항까지 운행하지 않으므로{" "}
               <Link href="/guides/transport/narita-to-haneda-transfer" style={linkStyle}>나리타에서 하네다 가는 법(영어)</Link>에서 직행 버스와 직통 열차를 확인하세요.
             </p>
           </div>
@@ -615,7 +615,7 @@ export default function KoSkylinerVsNexPage({ updated }: { updated: PageUpdated 
           items={[
             { href: "/guides/transport/narita-airport-taxi-fixed-fare", title: "나리타공항 택시: 도쿄까지 정액 요금(영어)" },
             { href: "/guides/transport/airport-taxi-vs-limousine-bus-vs-train-tokyo", title: "도쿄 공항 택시 vs 리무진 버스 vs 열차(영어)" },
-            { href: "/guides/transport/tokyo-airport-transfer", title: "도쿄 공항 이동 가이드 2026: 나리타·하네다에서 시내로(영어)" },
+            { href: "/ko/guides/transport/tokyo-airport-transfer", title: "나리타 공항에서 도쿄 시내 가는 법 2026: 스카이라이너·리무진 버스·하네다 공항" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "도쿄 공항 리무진 버스: 나리타·하네다 요금 2026(영어)" },
             { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 일본 여행에 살 만할까" },
             { href: "/guides/attractions/where-to-stay-in-tokyo", title: "도쿄 숙소 지역 비교 2026(영어)" },

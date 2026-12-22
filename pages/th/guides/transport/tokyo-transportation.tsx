@@ -75,7 +75,7 @@ const copy: TokyoTransportationCopy = {
     },
     note: (
       <>
-        ตรวจสอบล่าสุด: {LAST} ตรวจสอบราคา Tokyo Subway Ticket จาก <Src href={SOURCES.metroPasses}>tokyometro.jp</Src> สำหรับการเดินทางไปกลับสนามบิน <Link href="/guides/transport/tokyo-airport-transfer" hrefLang="en" style={strongLink}>คู่มือเดินทางจากสนามบินโตเกียว (ภาษาอังกฤษ)</Link> เทียบรถไฟ รถบัส และแท็กซี่จากนาริตะและฮาเนดะเข้าโตเกียว และ <Link href="/guides/transport/tokyo-airport-limousine-bus" hrefLang="en" style={strongLink}>Airport Limousine Bus โตเกียว (ภาษาอังกฤษ)</Link> มีค่าโดยสารและตารางเวลารถบัสทั้งหมด ค่าโดยสารชินคันเซ็นและ JR Pass ทั่วประเทศอยู่ใน <Link href="/guides/transport" hrefLang="en" style={strongLink}>คู่มือการเดินทางในญี่ปุ่น (ภาษาอังกฤษ)</Link> ส่วนค่าใช้จ่ายทั้งทริปดูได้ที่ <Link href="/guides/money/tokyo-trip-cost" hrefLang="en" style={strongLink}>ค่าใช้จ่ายเที่ยวโตเกียว (ภาษาอังกฤษ)</Link>
+        ตรวจสอบล่าสุด: {LAST} ตรวจสอบราคา Tokyo Subway Ticket จาก <Src href={SOURCES.metroPasses}>tokyometro.jp</Src> สำหรับการเดินทางไปกลับสนามบิน <Link href="/th/guides/transport/tokyo-airport-transfer" style={strongLink}>คู่มือเดินทางจากสนามบินโตเกียว</Link> เทียบรถไฟ รถบัส และแท็กซี่จากนาริตะและฮาเนดะเข้าโตเกียว และ <Link href="/guides/transport/tokyo-airport-limousine-bus" hrefLang="en" style={strongLink}>Airport Limousine Bus โตเกียว (ภาษาอังกฤษ)</Link> มีค่าโดยสารและตารางเวลารถบัสทั้งหมด ค่าโดยสารชินคันเซ็นและ JR Pass ทั่วประเทศอยู่ใน <Link href="/guides/transport" hrefLang="en" style={strongLink}>คู่มือการเดินทางในญี่ปุ่น (ภาษาอังกฤษ)</Link> ส่วนค่าใช้จ่ายทั้งทริปดูได้ที่ <Link href="/guides/money/tokyo-trip-cost" hrefLang="en" style={strongLink}>ค่าใช้จ่ายเที่ยวโตเกียว (ภาษาอังกฤษ)</Link>
       </>
     ),
   },
@@ -131,7 +131,7 @@ const copy: TokyoTransportationCopy = {
     ),
     airport: (
       <>
-        ค่าเดินทางในวันที่เดินทางถึงหรือออกจากโตเกียวโดยเครื่องบินจะต่างออกไป <Link href="/guides/transport/tokyo-airport-transfer" hrefLang="en" style={strongLink}>คู่มือเดินทางจากสนามบินโตเกียว (ภาษาอังกฤษ)</Link> เทียบรถไฟ รถบัส และแท็กซี่จากนาริตะและฮาเนดะเข้าเมือง ส่วนรถไฟที่ควรนั่งจากนาริตะดูได้ที่ <Link href="/th/guides/transport/skyliner-vs-nex" style={strongLink}>Skyliner หรือ N&apos;EX เปรียบเทียบ</Link>
+        ค่าเดินทางในวันที่เดินทางถึงหรือออกจากโตเกียวโดยเครื่องบินจะต่างออกไป <Link href="/th/guides/transport/tokyo-airport-transfer" style={strongLink}>คู่มือเดินทางจากสนามบินโตเกียว</Link> เทียบรถไฟ รถบัส และแท็กซี่จากนาริตะและฮาเนดะเข้าเมือง ส่วนรถไฟที่ควรนั่งจากนาริตะดูได้ที่ <Link href="/th/guides/transport/skyliner-vs-nex" style={strongLink}>Skyliner หรือ N&apos;EX เปรียบเทียบ</Link>
       </>
     ),
   },
@@ -304,7 +304,7 @@ const copy: TokyoTransportationCopy = {
     { href: "/th/guides/attractions/tokyo-skytree-tickets", title: "ตั๋ว Tokyo Skytree (2026): ราคา และเลือกจุดชมวิวระดับ 350 ม. หรือ 450 ม." },
     { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "เที่ยวฮาโกเนะแบบไปเช้าเย็นกลับจากโตเกียว (2026): ตารางเที่ยว ค่าใช้จ่าย และทัวร์ (ภาษาอังกฤษ)" },
     { href: "/th/guides/transport/ic-cards-japan", title: "บัตร Suica PASMO ICOCA TOICA ต่างกันยังไง: บัตร IC ญี่ปุ่น 2026" },
-    { href: "/guides/transport/tokyo-airport-transfer", title: "คู่มือเดินทางจากสนามบินโตเกียว (2026): นาริตะและฮาเนดะเข้าเมือง (ภาษาอังกฤษ)" },
+    { href: "/th/guides/transport/tokyo-airport-transfer", title: "สนามบินนาริตะ ไป โตเกียว 2026: Skyliner ¥2,580 และสนามบินฮาเนดะ ¥330" },
     { href: "/guides/money/japan-travel-budget", title: "งบเที่ยวญี่ปุ่น 2026: ค่าใช้จ่ายเที่ยวโตเกียวและค่าครองชีพ (ภาษาอังกฤษ)" },
     { href: "/th", title: "ดูคู่มือภาษาไทยทั้งหมด →" },
   ],

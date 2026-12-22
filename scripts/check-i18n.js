@@ -147,7 +147,14 @@ const SEARCH_TERMS = {
     ko: "후지산 투어",
     th: "ทัวร์ภูเขาไฟฟูจิ 1 วัน",
   },
-  "/guides/transport/tokyo-airport-transfer": { "zh-tw": "成田機場到東京", "zh-cn": "成田机场到东京" },
+  // ko / th added 2026-12-23 (jtk-20261223-TR03): 나리타 공항에서 도쿄 시내 가는 법 (keisei kr, livejapan ko,
+  // gotokyo kr) and สนามบินนาริตะ ไป โตเกียว (fun-japan th, livejapan th, jal th), as searched on 22 Dec 2026.
+  "/guides/transport/tokyo-airport-transfer": {
+    "zh-tw": "成田機場到東京",
+    "zh-cn": "成田机场到东京",
+    ko: "나리타 공항에서 도쿄 시내 가는 법",
+    th: "สนามบินนาริตะ ไป โตเกียว",
+  },
   "/guides/esim/best-esim-japan": {
     "zh-tw": "日本 eSIM 推薦", // R04 (16 Nov 2026): GSC's top zh-tw query is "日本 esim 推薦"; spaced form since R01 (9 Dec 2026)
     "zh-cn": "日本eSIM推荐",

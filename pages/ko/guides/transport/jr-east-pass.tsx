@@ -437,8 +437,8 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
               <strong>도호쿠 지역 패스({OLD_TOHOKU})와 나가노·니가타 지역 패스({OLD_NAGANO})</strong>를 대신합니다(두
               패스는 2026년 3월 13일 판매 종료). 나리타 익스프레스와 도쿄 모노레일도 포함됩니다(패스 없이 나리타와 하네다에서
               도쿄까지 가는 요금은{" "}
-              <Link href="/guides/transport/tokyo-airport-transfer" hrefLang="en" style={textLink}>
-                도쿄 공항 이동 가이드(영어)
+              <Link href="/ko/guides/transport/tokyo-airport-transfer" style={textLink}>
+                도쿄 공항 이동 가이드
               </Link>
               참고). 도호쿠 여행이나 장거리 이동에는 이 패스가 적합하고, 도쿄를 거점으로 3일 동안 간토 지역을 당일치기로 여행한다면 ¥16,000인{" "}
               <Link href="/ko/guides/transport/tokyo-wide-pass" style={textLink}>

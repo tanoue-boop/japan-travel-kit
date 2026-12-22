@@ -1081,9 +1081,9 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
           <p className={styles.bodyText}>
             교통카드로 살 수 없는 것이 공항 열차입니다. 아래 특급열차는 모두 운임과 별도로 지정석을 판매하므로 개찰구를
             통과하는 것만으로는 좌석을 살 수 없습니다. 그래서 도착 전에 준비해 두면 좋습니다. 공항별 비교는{" "}
-            {/* zh-only translations of tokyo-airport-transfer; ko reads the English page */}
-            <Link href="/guides/transport/tokyo-airport-transfer" style={linkStyle}>
-              도쿄 공항 교통 비교(영어)
+            {/* ko edition of tokyo-airport-transfer since 23 Dec 2026 (jtk-20261223-TR03) */}
+            <Link href="/ko/guides/transport/tokyo-airport-transfer" style={linkStyle}>
+              도쿄 공항 교통 비교
             </Link>
             와 간사이의{" "}
             <Link href="/ko/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>

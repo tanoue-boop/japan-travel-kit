@@ -386,7 +386,7 @@ export default function ThSkylinerVsNexPage({ updated }: { updated: PageUpdated 
             </div>
             <p className={styles.bodyText} style={{ fontSize: "0.82rem", marginTop: "0.75rem", color: "var(--text-muted)" }}>
               หน้านี้ไม่ได้ระบุราคาของ Klook ให้ตรวจสอบราคาปัจจุบันในหน้าจองและเงื่อนไขการยกเลิกของวันที่คุณเลือก อยากเทียบรถบัสและแท็กซี่ด้วย?{" "}
-              <Link href="/guides/transport/tokyo-airport-transfer" style={linkStyle}>คู่มือการเดินทางจากสนามบินเข้าสู่โตเกียว (ภาษาอังกฤษ)</Link> เทียบทุกตัวเลือกจากนาริตะและฮาเนดะ หากต้องขึ้นเครื่องที่สนามบินฮาเนดะ รถไฟทั้งสองแบบไม่ได้ไปสนามบินฮาเนดะ ดูรถบัสและรถไฟที่เดินทางได้โดยไม่ต้องต่อรถได้ใน{" "}
+              <Link href="/th/guides/transport/tokyo-airport-transfer" style={linkStyle}>คู่มือการเดินทางจากสนามบินเข้าสู่โตเกียว</Link> เทียบทุกตัวเลือกจากนาริตะและฮาเนดะ หากต้องขึ้นเครื่องที่สนามบินฮาเนดะ รถไฟทั้งสองแบบไม่ได้ไปสนามบินฮาเนดะ ดูรถบัสและรถไฟที่เดินทางได้โดยไม่ต้องต่อรถได้ใน{" "}
               <Link href="/guides/transport/narita-to-haneda-transfer" style={linkStyle}>คู่มือเดินทางจากนาริตะไปฮาเนดะ (ภาษาอังกฤษ)</Link>
             </p>
           </div>
@@ -605,7 +605,7 @@ export default function ThSkylinerVsNexPage({ updated }: { updated: PageUpdated 
           items={[
             { href: "/guides/transport/narita-airport-taxi-fixed-fare", title: "แท็กซี่จากสนามบินนาริตะ: ค่าโดยสารแบบเหมาจ่ายเข้าโตเกียว (ภาษาอังกฤษ)" },
             { href: "/guides/transport/airport-taxi-vs-limousine-bus-vs-train-tokyo", title: "แท็กซี่ รถบัสลีมูซีน หรือรถไฟจากสนามบินโตเกียว (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/tokyo-airport-transfer", title: "คู่มือการเดินทางจากสนามบินเข้าสู่โตเกียว 2026: นาริตะและฮาเนดะเข้าเมือง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-airport-transfer", title: "สนามบินนาริตะ ไป โตเกียว 2026: Skyliner ¥2,580 และสนามบินฮาเนดะ ¥330" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "รถบัสลีมูซีนสนามบินโตเกียว: ค่าโดยสารจากนาริตะและฮาเนดะ 2026 (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ใช้เที่ยวญี่ปุ่นคุ้มไหม" },
             { href: "/guides/attractions/where-to-stay-in-tokyo", title: "พักย่านไหนในโตเกียว 2026 (ภาษาอังกฤษ)" },

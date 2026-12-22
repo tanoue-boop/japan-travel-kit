@@ -413,6 +413,15 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     zhCn: "/zh-cn/guides/transport/tokyo-airport-transfer",
     zhCnTitle: "成田机场到东京市区交通（2026）：Skyliner、N'EX 与利木津巴士比较",
     zhCnLabel: "成田机场到东京交通",
+    // ko / th added 2026-12-23 (task jtk-20261223-TR03): Klook's largest recent booking (a Narita transfer on
+    // 21 Dec, 5% commission); titles lead with 나리타 공항에서 도쿄 시내 가는 법 (Naver / Google Korea) and
+    // สนามบินนาริตะ ไป โตเกียว (Thai results).
+    ko: "/ko/guides/transport/tokyo-airport-transfer",
+    koTitle: "나리타 공항에서 도쿄 시내 가는 법 2026: 스카이라이너·리무진 버스·하네다 공항",
+    koLabel: "나리타 공항에서 도쿄 시내 가는 법",
+    th: "/th/guides/transport/tokyo-airport-transfer",
+    thTitle: "สนามบินนาริตะ ไป โตเกียว 2026: Skyliner ¥2,580 และสนามบินฮาเนดะ ¥330",
+    thLabel: "สนามบินนาริตะ ไป โตเกียว",
   },
   {
     en: "/guides/esim/best-esim-japan",

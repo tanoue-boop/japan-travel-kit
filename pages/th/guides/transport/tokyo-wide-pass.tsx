@@ -1004,7 +1004,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {FARE_CHECKED_ISO} (ราคาพาส) และ {PRICE_CHECKED_ISO} (N&apos;EX, Fujikyu) จาก <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">หน้าพาสของ JR East</a> ราคา Tobu อ้างอิงจากข้อมูลที่ตรวจสอบเมื่อ {TOBU_CHECKED} ดูทางเลือกแบบละเอียดได้ที่ <Link href="/th/guides/attractions/tokyo-subway-ticket" style={textLink}>Tokyo Subway Ticket</Link> สำหรับวันเที่ยวในเมือง <Link href="/guides/transport/tokyo-airport-transfer" hrefLang="en" style={textLink}>คู่มือการเดินทางจากสนามบินในโตเกียว (ภาษาอังกฤษ)</Link> สำหรับ N&apos;EX และเส้นทางสนามบินอื่น และ <Link href="/guides/transport" hrefLang="en" style={textLink}>คู่มือการเดินทางในญี่ปุ่น (ภาษาอังกฤษ)</Link> สำหรับพาสภูมิภาคอื่น
+            ตรวจสอบล่าสุด: {FARE_CHECKED_ISO} (ราคาพาส) และ {PRICE_CHECKED_ISO} (N&apos;EX, Fujikyu) จาก <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">หน้าพาสของ JR East</a> ราคา Tobu อ้างอิงจากข้อมูลที่ตรวจสอบเมื่อ {TOBU_CHECKED} ดูทางเลือกแบบละเอียดได้ที่ <Link href="/th/guides/attractions/tokyo-subway-ticket" style={textLink}>Tokyo Subway Ticket</Link> สำหรับวันเที่ยวในเมือง <Link href="/th/guides/transport/tokyo-airport-transfer" style={textLink}>คู่มือการเดินทางจากสนามบินในโตเกียว</Link> สำหรับ N&apos;EX และเส้นทางสนามบินอื่น และ <Link href="/guides/transport" hrefLang="en" style={textLink}>คู่มือการเดินทางในญี่ปุ่น (ภาษาอังกฤษ)</Link> สำหรับพาสภูมิภาคอื่น
           </p>
         </section>
 
@@ -1219,7 +1219,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
             { href: "/guides/attractions/nikko-day-trip", title: "เที่ยวนิกโก้จากโตเกียว (2026): การเดินทาง ค่าใช้จ่าย และควรไปทัวร์ไหม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "เที่ยวคารุอิซาวะจากโตเกียว (2026): เวลาชินคันเซ็น และทัวร์หรือเที่ยวเอง (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },
-            { href: "/guides/transport/tokyo-airport-transfer", title: "คู่มือการเดินทางจากสนามบินในโตเกียว (2026): นาริตะและฮาเนดะเข้าเมือง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-airport-transfer", title: "สนามบินนาริตะ ไป โตเกียว 2026: Skyliner ¥2,580 และสนามบินฮาเนดะ ¥330" },
             { href: "/th/guides/attractions/hakone-free-pass", title: "Hakone Free Pass 2026: ราคา คุ้มไหม" },
             { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: ราคา 24/48/72 ชม. ¥1,000–¥2,000" },
             { href: "/guides/transport", title: "คู่มือการเดินทางในญี่ปุ่นเพิ่มเติม (ภาษาอังกฤษ)" },

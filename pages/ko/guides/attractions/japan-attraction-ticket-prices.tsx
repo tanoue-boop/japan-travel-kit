@@ -455,7 +455,7 @@ const BEFORE_BOOKING = [
   {
     title: "공항에서 시내로 들어가는 방법을 정해 두세요",
     body: "일본에 도착하는 날은 그날 날짜로 예매한 입장권을 쓰지 못하게 될 가능성이 가장 큰 날입니다. 도착 시간에 맞는 열차나 버스는",
-    links: [{ href: "/guides/transport/tokyo-airport-transfer", label: "도쿄 공항 교통 가이드" }],
+    links: [{ href: "/ko/guides/transport/tokyo-airport-transfer", label: "도쿄 공항 교통 가이드" }],
     klook: [{ label: "합승 픽업: 나리타 또는 하네다 → 도쿄", url: K(tokyoSharedAirportTransfer.url) }],
   },
   {

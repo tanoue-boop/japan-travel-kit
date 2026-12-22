@@ -98,7 +98,7 @@ const koDestinationItems = [
 const koNavItems = [
   { href: "/ko/guides/attractions/shibuya-sky-tickets", label: "시부야 스카이" },
   { href: "/ko/guides/esim/best-esim-japan",            label: "일본 eSIM"     },
-  { href: "/guides/transport/tokyo-airport-transfer",   label: "공항 교통(영어)" },
+  { href: "/ko/guides/transport/tokyo-airport-transfer",   label: "공항 교통" },
   { href: "/guides/money",                              label: "결제(영어)"    },
 ];
 
@@ -116,7 +116,7 @@ const thDestinationItems = [
 const thNavItems = [
   { href: "/th/guides/attractions/shibuya-sky-tickets", label: "Shibuya Sky"      },
   { href: "/th/guides/esim/best-esim-japan",            label: "eSIM ญี่ปุ่น"      },
-  { href: "/guides/transport/tokyo-airport-transfer",   label: "รถไฟสนามบิน (อังกฤษ)" },
+  { href: "/th/guides/transport/tokyo-airport-transfer",   label: "รถไฟสนามบิน" },
   { href: "/guides/money",                              label: "การจ่ายเงิน (อังกฤษ)" },
 ];
 

@@ -420,7 +420,7 @@ export default function KoJapanAirportSimCardsPage({ updated }: { updated: PageU
           </div>
           <p className={styles.bodyText} style={noteStyle}>
             노선, 소요 시간, 호텔 위치에 맞는 열차 고르는 법은{" "}
-            <Link href="/guides/transport/tokyo-airport-transfer" style={linkStyle}>도쿄 공항 이동(영어)</Link>과{" "}
+            <Link href="/ko/guides/transport/tokyo-airport-transfer" style={linkStyle}>도쿄 공항 이동</Link>과{" "}
             <Link href="/ko/guides/transport/osaka-airport-transfer" style={linkStyle}>오사카 공항 이동</Link>에 있습니다.
           </p>
         </section>

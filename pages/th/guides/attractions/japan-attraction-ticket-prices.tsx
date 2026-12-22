@@ -447,7 +447,7 @@ const BEFORE_BOOKING = [
   {
     title: "วางแผนการเดินทางจากสนามบินเข้าเมืองล่วงหน้า",
     body: "วันเดินทางถึงญี่ปุ่นเป็นวันที่มีโอกาสพลาดรอบเข้าชมที่จองไว้มากที่สุด รถไฟหรือรถบัสแบบใดเหมาะกับเวลาที่เที่ยวบินของคุณมาถึง ดูได้ใน",
-    links: [{ href: "/guides/transport/tokyo-airport-transfer", label: "คู่มือเดินทางจากสนามบินโตเกียว" }],
+    links: [{ href: "/th/guides/transport/tokyo-airport-transfer", label: "คู่มือเดินทางจากสนามบินโตเกียว" }],
     klook: [{ label: "บริการรถรับส่งแบบร่วมเดินทาง: นาริตะหรือฮาเนดะ → โตเกียว", url: K(tokyoSharedAirportTransfer.url) }],
   },
   {
