@@ -1888,7 +1888,7 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     zhCnTitle: "JR 关西广域铁路周游券 2026：价格、路线图与是否划算",
     zhCnLabel: "关西广域铁路周游券",
     ko: "/ko/guides/transport/kansai-wide-area-pass",
-    koTitle: "JR 간사이 와이드 패스 2026: 가격, 노선도, 살 만할까",
+    koTitle: "간사이 와이드 패스 가격 2026: 이용 구간·본전·신칸센",
     koLabel: "간사이 와이드 패스",
     th: "/th/guides/transport/kansai-wide-area-pass",
     thTitle: "JR Kansai WIDE Area Pass 2026: ราคา แผนที่ และคุ้มไหม",

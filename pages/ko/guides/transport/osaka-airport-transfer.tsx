@@ -714,7 +714,8 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           </p>
           <p className={styles.bodyText}>
             조건이 세 가지 있습니다. 외국 여권과 단기 체류 자격이 필요합니다. JR 서일본은 일본 국내에서는 살 수 없다고 안내하므로 공항에 도착한 후에는 구매할 수 없습니다. 또한 중간에 하차하면 티켓이 무효가 되므로 도중 하차는 할 수 없습니다. 같은 날 다른 JR 열차도 탈 예정이라면{" "}
-            <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>JR 간사이 패스</Link>(1일 ¥2,700, 3일 ¥5,500)의 가격도 비교해 보세요. 이 패스로 하루카 자유석과 지정석 2회를 이용할 수 있습니다.
+            <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>JR 간사이 패스</Link>(1일 ¥2,700, 3일 ¥5,500)의 가격도 비교해 보세요. 이 패스로 하루카 자유석과 지정석 2회를 이용할 수 있습니다. 기노사키 온천, 오카야마, 시라하마까지 가는 5일 일정이라면 하루카 지정석과 산요 신칸센(신오사카–오카야마)이 포함된{" "}
+            <Link href="/ko/guides/transport/kansai-wide-area-pass" style={linkStyle}>간사이 와이드 패스</Link>(5일 ¥12,000)가 맞습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={HARUKA_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>

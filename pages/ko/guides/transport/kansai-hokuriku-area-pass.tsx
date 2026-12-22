@@ -388,7 +388,8 @@ export default function KoKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
           <Link href="/guides/attractions/kanazawa-2-day-itinerary" hrefLang="en" style={linkStyle}>가나자와 2일 여행 일정(영어)</Link>, 산간 지역으로 가는 일정은{" "}
           <Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en" style={linkStyle}>다카야마와 시라카와고 투어 가이드(영어)</Link>를 보세요. 간사이 지역 일정은{" "}
           <Link href="/guides/attractions/kansai-5-day-itinerary" hrefLang="en" style={linkStyle}>간사이 5일 여행 일정(영어)</Link>에서 1주일을 교토·오사카 관광과 장거리 여행으로 배분하는 방법을,{" "}
-          <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>JR 간사이 패스</Link> 가이드에서 교토, 오사카, 나라 안에서 다니는 날의 패스를 확인할 수 있습니다. 도쿄에서 출발한다면{" "}
+          <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>JR 간사이 패스</Link> 가이드에서 교토, 오사카, 나라 안에서 다니는 날의 패스를 확인할 수 있습니다. 가나자와 대신 기노사키 온천, 오카야마, 시라하마에 간다면{" "}
+          <Link href="/ko/guides/transport/kansai-wide-area-pass" style={linkStyle}>간사이 와이드 패스</Link>(5일 ¥12,000)가 더 저렴합니다. 도쿄에서 출발한다면{" "}
           <Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>도쿄에서 가나자와 가기(영어)</Link>를 보세요. 호쿠리쿠를 거쳐 도쿄 ⇄ 오사카를 이동한다면{" "}
           <Link href="/ko/guides/transport/hokuriku-arch-pass" style={linkStyle}>호쿠리쿠 아치 패스</Link>(¥35,000, 7일)에 도쿄까지의 호쿠리쿠 신칸센과 나리타, 하네다 공항 열차가 포함됩니다.
         </p>
