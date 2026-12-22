@@ -194,7 +194,7 @@ const COPY: Record<Locale, Copy> = {
     networks: "เครือข่ายในญี่ปุ่นตามข้อมูลของ Simbye: {networks}",
     others: "ตัวเลือกอื่น:",
     bottomHeading: "สิ่งที่ต้องเตรียมก่อนออกเดินทาง: อินเทอร์เน็ตมือถือ",
-    bottomIntro: "ตั้งค่า eSIM ด้วย QR Code ก่อนออกเดินทาง แล้วใช้งานได้ทันทีเมื่อถึงญี่ปุ่น ด้านล่างนี้คือ 4 ตัวเลือก เรียงตามลำดับที่เราแนะนำพร้อมเหตุผลประกอบ",
+    bottomIntro: "ติดตั้ง eSIM โดยสแกน QR Code ก่อนออกเดินทาง แล้วใช้งานได้ทันทีเมื่อถึงญี่ปุ่น ด้านล่างนี้คือ 4 ตัวเลือก เรียงตามลำดับที่เราแนะนำพร้อมเหตุผลประกอบ",
     simbyeFrom: "เริ่ม {price} ({plan})",
     simbyeCode: "ใส่โค้ด {code} ลด {percent}% เหลือ {discounted}",
     lowest: "แพ็กเกจราคาถูกที่สุดจากข้อมูลที่เราตรวจสอบ",
@@ -206,8 +206,8 @@ const COPY: Record<Locale, Copy> = {
     orderNetworks: "Simbye ระบุว่าใช้ได้กับเครือข่ายญี่ปุ่นทั้งสี่ราย",
     insuranceName: "ประกันการเดินทาง",
     insuranceText: "SafetyWing Nomad Insurance เป็นประกันแบบสมัครสมาชิก เริ่มความคุ้มครองได้ทั้งก่อนออกเดินทางและระหว่างเดินทาง และทั้งสองแผนไม่มีค่าเสียหายส่วนแรก",
-    insuranceSki: "คุ้มครองการเล่นสกีและสโนว์บอร์ดบนลานสกีเมื่อสวมหมวกกันน็อก ไม่คุ้มครองนอกเส้นทางที่กำหนด (off-piste)",
-    insuranceCta: "ดูราคา SafetyWing →",
+    insuranceSki: "คุ้มครองการเล่นสกีและสโนว์บอร์ดบนเส้นทางสกีที่กำหนด โดยผู้เล่นต้องสวมหมวกกันน็อก ไม่คุ้มครองการเล่นสกีหรือสโนว์บอร์ดนอกเส้นทางที่กำหนด (off-piste)",
+    insuranceCta: "ดูราคาเบี้ยประกันของ SafetyWing →",
     insuranceMore: { href: "/th/guides/money/best-travel-insurance-japan", label: "เทียบบริษัทประกัน" },
     note: "ลิงก์เหล่านี้เป็นลิงก์พันธมิตร เราอาจได้รับค่าคอมมิชชันโดยที่คุณไม่ต้องจ่ายเพิ่ม โปรดตรวจสอบแพ็กเกจและเงื่อนไขบนเว็บไซต์ของผู้ให้บริการก่อนซื้อ",
     swNote: "ตรวจสอบเงื่อนไข SafetyWing เมื่อ {swdate}",
@@ -369,7 +369,15 @@ export function EsimCtaBottom({ insurance }: { insurance?: boolean }) {
             <p className={styles.name}>4. Sakura Mobile</p>
             <p className={styles.text}>
               {fromLine(sakura)}
-              <strong>{picks.rows.number.need}{copy.sep}</strong> {picks.rows.number.why}
+              {locale === "th" ? (
+                <>
+                  <strong>{picks.rows.number.need}</strong>{picks.rows.number.why}
+                </>
+              ) : (
+                <>
+                  <strong>{picks.rows.number.need}{copy.sep}</strong> {picks.rows.number.why}
+                </>
+              )}
             </p>
           </div>
           <OutLink href={href.sakura} className={styles.buySecondary}>
