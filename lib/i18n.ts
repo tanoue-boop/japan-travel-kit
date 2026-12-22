@@ -1756,6 +1756,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "รถบัสนำเที่ยวโตเกียว 2026: ราคา Hato Bus และ SKY HOP BUS",
     thLabel: "รถบัสนำเที่ยวโตเกียว",
   },
+  // Added 2026-12-23 (task jtk-20261223-TR02): how much yen to bring (sales sheet "articles by search": 4,814
+  // impressions and 30 clicks in 28 days, the most-shown untranslated page), linked from the best-travel-card-japan
+  // and best-travel-insurance-japan editions. Titles lead with the task's search terms: 일본 여행 엔화 환전 얼마
+  // (Naver / Google Korea), 去日本要換多少日幣 (Taiwan), 日本旅游带多少日元现金 (Simplified Chinese) and
+  // เที่ยวญี่ปุ่น แลกเงินเยนเท่าไหร่ (Thailand).
+  {
+    en: "/guides/money/how-much-yen-to-bring-japan",
+    zhTw: "/zh-tw/guides/money/how-much-yen-to-bring-japan",
+    zhTitle: "去日本要換多少日幣？每天現金 ¥3,000～¥5,000",
+    zhLabel: "去日本要換多少日幣",
+    zhCn: "/zh-cn/guides/money/how-much-yen-to-bring-japan",
+    zhCnTitle: "日本旅游带多少日元现金？每天 ¥3,000～¥5,000",
+    zhCnLabel: "日本旅游带多少日元现金",
+    ko: "/ko/guides/money/how-much-yen-to-bring-japan",
+    koTitle: "일본 여행 엔화 환전 얼마? 현금 하루 ¥3,000~¥5,000",
+    koLabel: "일본 여행 엔화 환전 얼마",
+    th: "/th/guides/money/how-much-yen-to-bring-japan",
+    thTitle: "เที่ยวญี่ปุ่น แลกเงินเยนเท่าไหร่ วันละ ¥3,000–¥5,000",
+    thLabel: "เที่ยวญี่ปุ่น แลกเงินเยนเท่าไหร่",
+  },
   // Added 2026-12-22 (task jtk-20261222-TR03): smartEX guide (GSC 28 days 925 impressions at 7.0, the most of the
   // untranslated shinkansen pages; Klook 2% shinkansen + Japan Bullet Train), linked from the tokyo-to-kyoto-shinkansen-
   // ticket-booking, jr-pass-guide and ShinkansenWhereToBuy editions. Titles lead with the task's search terms:

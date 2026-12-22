@@ -276,7 +276,7 @@ const copy: TravelInsuranceCopy = {
         <a href={IBARAKI_URL} target="_blank" rel={PLAIN_REL}>이바라키현, 긴급하지 않은 구급차 호출 후 비용(일본어)</a>. 병원마다
         여행자에게 적용하는 진료비를 따로 정하므로 일률적인 외래 진료비를 제시할 수 없습니다. 병원에 직접 내고 나중에 청구해야 할 수도 있다면{" "}
         <Link href="/ko/guides/money/best-travel-card-japan" style={L}>일본 여행 카드 추천</Link> 가이드를 보고, 엔화
-        현금도 챙기고(<Link href="/guides/money/how-much-yen-to-bring-japan" hrefLang="en" style={L}>엔화는 얼마나 가져갈까(영어)</Link>),
+        현금도 챙기고(<Link href="/ko/guides/money/how-much-yen-to-bring-japan" style={L}>일본 여행 엔화 환전 얼마</Link>),
         영수증은 모두 보관하세요.
       </>
     ),

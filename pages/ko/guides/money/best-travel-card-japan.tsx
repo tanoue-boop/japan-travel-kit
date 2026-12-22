@@ -468,7 +468,7 @@ const copy: TravelCardCopy = {
     after: (
       <>
         인출 금액을 정하려면{" "}
-        <Link href="/guides/money/how-much-yen-to-bring-japan" hrefLang="en" style={L}>일본에 엔화는 얼마나 가져갈까(영어)</Link> 가이드에서
+        <Link href="/ko/guides/money/how-much-yen-to-bring-japan" style={L}>일본 여행 엔화 환전 얼마</Link> 가이드에서
         여행 기간별 현금 예산을 계산해, 카드의 무료 한도에 맞춰 ATM 이용 횟수를 계획하세요.
       </>
     ),

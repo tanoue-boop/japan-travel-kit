@@ -275,7 +275,7 @@ const copy: TravelInsuranceCopy = {
         <a href={IBARAKI_URL} target="_blank" rel={PLAIN_REL}>จังหวัดอิบารากิ ค่าธรรมเนียมหลังเรียกรถพยาบาลในกรณีไม่ฉุกเฉิน (ภาษาญี่ปุ่น)</a>{" "}
         โรงพยาบาลแต่ละแห่งกำหนดราคาสำหรับนักท่องเที่ยวเอง จึงไม่สามารถระบุค่าตรวจผู้ป่วยนอกอัตราเดียวได้ ถ้าคุณอาจต้องจ่ายโรงพยาบาลเองแล้วเคลมทีหลัง
         ดูคู่มือ <Link href="/th/guides/money/best-travel-card-japan" style={L}>บัตรเที่ยวญี่ปุ่น บัตรไหนดี</Link>{" "}
-        พกเงินเยนไว้บ้าง (<Link href="/guides/money/how-much-yen-to-bring-japan" hrefLang="en" style={L}>ควรพกเงินเยนเท่าไร (ภาษาอังกฤษ)</Link>)
+        พกเงินเยนไว้บ้าง (<Link href="/th/guides/money/how-much-yen-to-bring-japan" style={L}>เที่ยวญี่ปุ่น แลกเงินเยนเท่าไหร่</Link>)
         และเก็บใบเสร็จทุกใบ
       </>
     ),

@@ -466,7 +466,7 @@ const copy: TravelCardCopy = {
     after: (
       <>
         เพื่อกำหนดยอดที่จะกด คู่มือ{" "}
-        <Link href="/guides/money/how-much-yen-to-bring-japan" hrefLang="en" style={L}>ควรพกเงินเยนไปญี่ปุ่นเท่าไร (ภาษาอังกฤษ)</Link>{" "}
+        <Link href="/th/guides/money/how-much-yen-to-bring-japan" style={L}>เที่ยวญี่ปุ่น แลกเงินเยนเท่าไหร่</Link>{" "}
         คำนวณงบเงินสดตามจำนวนวัน คุณจึงวางแผนจำนวนครั้งที่ไป ATM ให้พอดีกับวงเงินฟรีของบัตรได้
       </>
     ),

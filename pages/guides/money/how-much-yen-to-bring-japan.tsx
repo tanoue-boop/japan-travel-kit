@@ -11,6 +11,7 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { wiseLink, WISE_REL, WISE_CARD_URL } from "../../../lib/wise-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /** The one tracked Wise link on this page, placed after the "where do I get yen" answer. */
 const WISE_CARD_CTA = wiseLink("how-much-yen-to-bring-japan", WISE_CARD_URL);
@@ -455,6 +456,7 @@ export default function HowMuchYenToBringJapanPage({ updated }: { updated: PageU
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={CANONICAL} />
+        {hreflangLinks("/guides/money/how-much-yen-to-bring-japan")}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={CANONICAL} />

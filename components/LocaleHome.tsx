@@ -256,6 +256,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/money/japan-ski-travel-insurance",
           "/zh-tw/guides/money/best-travel-insurance-japan",
           "/zh-tw/guides/money/best-travel-card-japan",
+          "/zh-tw/guides/money/how-much-yen-to-bring-japan",
         ],
       },
     ],
@@ -446,6 +447,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "日本旅遊保險推薦：觀光入境不強制投保，但旅客不在日本公共健康保險內。SafetyWing Essential 7 天 US$15.68、14 天 US$31.36（10～39 歲），海外醫療 US$250,000、沒有自負額；另比較 Heymondo、World Nomads 與 JNTO 公布的 ¥7.5 million／¥10 million 醫療費案例。",
       "/zh-tw/guides/money/best-travel-card-japan":
         "日本旅遊信用卡推薦：多數旅客選 Wise，以中間匯率換匯，ATM 每月免費提領澳洲 400 AUD、英國 250 GBP、美國 250 USD；英國選 Starling（海外刷卡與提領不收自家手續費），美國再加一張免國外交易服務費的信用卡。另列日本 ATM 手續費（日本郵政銀行每次 ¥220）與以日圓結帳的理由。",
+      "/zh-tw/guides/money/how-much-yen-to-bring-japan":
+        "去日本要換多少日幣：中等預算每天現金 ¥3,000～¥5,000，7 天 ¥21,000～¥35,000，2 週 ¥42,000～¥70,000，抵達時另備 ¥10,000～¥20,000；其餘在 7-Eleven ATM 提領（每次 ¥100,000）。另列只收現金的地方與 ATM 手續費（日本郵政銀行每次 ¥220）。",
       "/zh-tw/guides/esim/best-pocket-wifi-japan":
         "日本 WiFi 分享器租借，行動數據吃到飽每天 ¥830～¥1,980（含稅）。Sakura Mobile 7 天 ¥8,558、Japan Wireless ¥9,960、Ninja WiFi 每天 ¥1,980，成田、羽田、關西機場櫃檯取機，郵筒歸還。",
       "/zh-tw/guides/esim/japan-airport-sim-cards":
@@ -625,6 +628,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/money/japan-ski-travel-insurance",
           "/zh-cn/guides/money/best-travel-insurance-japan",
           "/zh-cn/guides/money/best-travel-card-japan",
+          "/zh-cn/guides/money/how-much-yen-to-bring-japan",
         ],
       },
     ],
@@ -815,6 +819,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "日本旅游保险推荐：以游客身份入境不强制投保，但游客不在日本公共健康保险内。SafetyWing Essential 7 天 US$15.68、14 天 US$31.36（10～39 岁），境外医疗 US$250,000、没有免赔额；另比较 Heymondo、World Nomads 和 JNTO 公布的 ¥7.5 million／¥10 million 医疗费案例。",
       "/zh-cn/guides/money/best-travel-card-japan":
         "日本旅游银行卡推荐：多数游客选 Wise，按中间汇率换汇，ATM 每月免费取现澳大利亚 400 AUD、英国 250 GBP、美国 250 USD；英国选 Starling（境外消费和取现不收自家手续费），美国再加一张免境外交易手续费的信用卡。另列新加坡、马来西亚账户的额度和日本 ATM 手续费（日本邮政银行每次 ¥220）。",
+      "/zh-cn/guides/money/how-much-yen-to-bring-japan":
+        "日本旅游带多少日元现金：中等预算每天 ¥3,000～¥5,000，7 天 ¥21,000～¥35,000，2 周 ¥42,000～¥70,000，抵达时另备 ¥10,000～¥20,000；其余在 7-Eleven ATM 取现（每次 ¥100,000）。另列只收现金的地方与 ATM 手续费（日本邮政银行每次 ¥220）。",
       "/zh-cn/guides/esim/best-pocket-wifi-japan":
         "日本随身 WiFi 租赁，不限量上网每天 ¥830～¥1,980（含税）。Sakura Mobile 7 天 ¥8,558、Japan Wireless ¥9,960、Ninja WiFi 每天 ¥1,980，成田、羽田、关西机场柜台取件，邮筒归还。",
       "/zh-cn/guides/esim/japan-airport-sim-cards":
@@ -963,6 +969,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/money/japan-ski-travel-insurance",
           "/ko/guides/money/best-travel-insurance-japan",
           "/ko/guides/money/best-travel-card-japan",
+          "/ko/guides/money/how-much-yen-to-bring-japan",
           "/ko/guides/transport/new-chitose-airport-to-sapporo",
           "/ko/guides/transport/osaka-airport-transfer",
           "/ko/guides/transport/haruka-vs-nankai-rapit",
@@ -1181,6 +1188,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "일본 여행자 보험 추천: 관광 입국에 필수는 아니지만 여행자는 일본 공적 건강보험 대상이 아닙니다. SafetyWing Essential은 7일 US$15.68, 14일 US$31.36(10~39세)이며 해외 의료비 US$250,000에 자기부담금이 없습니다. Heymondo, World Nomads와 JNTO가 공개한 ¥7.5 million·¥10 million 병원비 사례도 비교합니다.",
       "/ko/guides/money/best-travel-card-japan":
         "일본 여행 카드 추천: 대부분은 Wise로, 중간 환율에 ATM 현금 인출이 호주 월 400 AUD, 영국 250 GBP, 미국 250 USD까지 무료입니다. 영국은 Starling(해외 결제·인출 자체 수수료 없음), 미국은 해외 결제 수수료 없는 신용카드를 더합니다. 일본 ATM 수수료(유초은행 1회 ¥220)와 엔화로 결제해야 하는 이유도 정리했습니다.",
+      "/ko/guides/money/how-much-yen-to-bring-japan":
+        "일본 여행 엔화 환전 얼마: 보통 수준은 현금 하루 ¥3,000~¥5,000, 7일 ¥21,000~¥35,000, 2주 ¥42,000~¥70,000이며, 도착 시 ¥10,000~¥20,000을 가져가고 나머지는 세븐일레븐 ATM(1회 ¥100,000)에서 인출합니다. 현금만 받는 곳과 ATM 수수료(유초은행 1회 ¥220)도 정리했습니다.",
       "/ko/guides/esim/best-pocket-wifi-japan":
         "일본 포켓와이파이 대여는 무제한 모바일 데이터 기준 하루 ¥830~¥1,980(세금 포함)입니다. Sakura Mobile 7일 ¥8,558, Japan Wireless ¥9,960, Ninja WiFi 하루 ¥1,980이며 나리타, 하네다, 간사이 공항 카운터에서 받고 우체통으로 반납합니다.",
       "/ko/guides/esim/japan-airport-sim-cards":
@@ -1319,6 +1328,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/money/japan-ski-travel-insurance",
           "/th/guides/money/best-travel-insurance-japan",
           "/th/guides/money/best-travel-card-japan",
+          "/th/guides/money/how-much-yen-to-bring-japan",
           "/th/guides/transport/new-chitose-airport-to-sapporo",
           "/th/guides/transport/osaka-airport-transfer",
           "/th/guides/transport/haruka-vs-nankai-rapit",
@@ -1533,6 +1543,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "ประกันเดินทางญี่ปุ่นที่ไหนดี: ไม่บังคับสำหรับนักท่องเที่ยว แต่นักท่องเที่ยวไม่อยู่ในระบบประกันสุขภาพของรัฐญี่ปุ่น SafetyWing Essential 7 วัน US$15.68 และ 14 วัน US$31.36 (อายุ 10–39 ปี) ค่ารักษาพยาบาล US$250,000 ไม่มีค่าเสียหายส่วนแรก พร้อมเทียบ Heymondo, World Nomads และกรณีค่ารักษา ¥7.5 million / ¥10 million ที่ JNTO เผยแพร่",
       "/th/guides/money/best-travel-card-japan":
         "บัตรเที่ยวญี่ปุ่น บัตรไหนดี: ส่วนใหญ่ใช้ Wise ซึ่งแลกเงินที่อัตรากลางและกด ATM ฟรีเดือนละ 400 AUD (ออสเตรเลีย) 250 GBP (อังกฤษ) หรือ 250 USD (อเมริกา) จากอังกฤษใช้ Starling จากอเมริกาเพิ่มบัตรเครดิตที่ไม่มีค่าธรรมเนียมธุรกรรมต่างประเทศ พร้อมค่าธรรมเนียม ATM ญี่ปุ่น (Japan Post Bank ¥220 ต่อครั้ง) และเหตุผลที่ควรจ่ายเป็นเงินเยน",
+      "/th/guides/money/how-much-yen-to-bring-japan":
+        "เที่ยวญี่ปุ่น แลกเงินเยนเท่าไหร่: ระดับกลางใช้เงินสดวันละ ¥3,000–¥5,000, 7 วัน ¥21,000–¥35,000, 2 สัปดาห์ ¥42,000–¥70,000 พกไป ¥10,000–¥20,000 แล้วกดที่เหลือจาก ATM ของ 7-Eleven (ครั้งละ ¥100,000) พร้อมที่ที่รับแต่เงินสดและค่าธรรมเนียม ATM (Japan Post Bank ¥220 ต่อครั้ง)",
       "/th/guides/esim/best-pocket-wifi-japan":
         "เช่า Pocket WiFi ญี่ปุ่นอินเทอร์เน็ตไม่จำกัดวันละ ¥830–¥1,980 รวมภาษี Sakura Mobile 7 วัน ¥8,558 Japan Wireless ¥9,960 Ninja WiFi วันละ ¥1,980 รับที่เคาน์เตอร์สนามบินนาริตะ ฮาเนดะ คันไซ และคืนทางตู้ไปรษณีย์",
       "/th/guides/esim/japan-airport-sim-cards":

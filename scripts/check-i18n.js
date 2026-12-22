@@ -672,6 +672,15 @@ const SEARCH_TERMS = {
     ko: "도쿄 시티투어 버스",
     th: "รถบัสนำเที่ยวโตเกียว",
   },
+  // Added 2026-12-23 (jtk-20261223-TR02): how much yen to bring as each market searches it — 일본 여행 엔화 환전
+  // 얼마 (Naver / Google Korea), 去日本要換多少日幣 (Taiwan), 日本旅游带多少日元现金 (Simplified Chinese) and
+  // เที่ยวญี่ปุ่น แลกเงินเยนเท่าไหร่ (Thailand).
+  "/guides/money/how-much-yen-to-bring-japan": {
+    "zh-tw": "去日本要換多少日幣",
+    "zh-cn": "日本旅游带多少日元现金",
+    ko: "일본 여행 엔화 환전 얼마",
+    th: "เที่ยวญี่ปุ่น แลกเงินเยนเท่าไหร่",
+  },
   // Added 2026-12-22 (jtk-20261222-TR03): smartEX guide as each market searches it — 스마트EX 예약 방법 (Korea),
   // smartEX 教學 (Taiwan / Hong Kong), smartEX 新干线订票教程 (Singapore / Malaysia) and SmartEX วิธีจองตั๋วชินคันเซ็น
   // (Thailand).

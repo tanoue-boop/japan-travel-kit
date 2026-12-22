@@ -259,7 +259,7 @@ const copy: TravelInsuranceCopy = {
         <a href={TMG_SYSTEM_URL} target="_blank" rel={PLAIN_REL}>東京都 日本的醫療制度</a>、
         <a href={IBARAKI_URL} target="_blank" rel={PLAIN_REL}>茨城縣 非緊急救護車呼叫後的費用（日文）</a>。各醫院自行為旅客定價，因此沒有統一的門診費用可列。若可能需要先自行付款再申請理賠，請看
         <Link href="/zh-tw/guides/money/best-travel-card-japan" style={L}>日本旅遊信用卡推薦</Link>，並帶些日圓（
-        <Link href="/guides/money/how-much-yen-to-bring-japan" hrefLang="en" style={L}>該帶多少日圓（英文）</Link>），保留所有收據。
+        <Link href="/zh-tw/guides/money/how-much-yen-to-bring-japan" style={L}>去日本要換多少日幣</Link>），保留所有收據。
       </>
     ),
     cta: "查看 SafetyWing 海外醫療保障 →",

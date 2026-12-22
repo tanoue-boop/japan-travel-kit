@@ -258,7 +258,7 @@ const copy: TravelInsuranceCopy = {
         <a href={TMG_SYSTEM_URL} target="_blank" rel={PLAIN_REL}>东京都 日本的医疗制度</a>、
         <a href={IBARAKI_URL} target="_blank" rel={PLAIN_REL}>茨城县 非紧急救护车呼叫后的费用（日文）</a>。各医院自行为游客定价，所以没有统一的门诊费用可列。如果可能需要先自己付款再申请理赔，请看
         <Link href="/zh-cn/guides/money/best-travel-card-japan" style={L}>日本旅游银行卡推荐</Link>，并带些日元（
-        <Link href="/guides/money/how-much-yen-to-bring-japan" hrefLang="en" style={L}>该带多少日元（英文）</Link>），保留所有收据。
+        <Link href="/zh-cn/guides/money/how-much-yen-to-bring-japan" style={L}>日本旅游带多少日元现金</Link>），保留所有收据。
       </>
     ),
     cta: "查看 SafetyWing 境外医疗保障 →",

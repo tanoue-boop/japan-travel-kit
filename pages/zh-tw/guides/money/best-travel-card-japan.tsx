@@ -426,7 +426,7 @@ const copy: TravelCardCopy = {
     after: (
       <>
         要決定每次提領多少，可參考{" "}
-        <Link href="/guides/money/how-much-yen-to-bring-japan" hrefLang="en" style={L}>去日本要帶多少日圓（英文）</Link>，依旅行天數算出現金預算，再對照卡片的免費額度規劃 ATM 提領次數。
+        <Link href="/zh-tw/guides/money/how-much-yen-to-bring-japan" style={L}>去日本要換多少日幣</Link>，依旅行天數算出現金預算，再對照卡片的免費額度規劃 ATM 提領次數。
       </>
     ),
   },
