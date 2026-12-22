@@ -678,8 +678,10 @@ export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/tr
 // numbers, because a top-ten result with no number in its snippet is what a
 // zero-CTR result looks like.
 const TITLE = "Tokyo Airport Transfer 2026: Narita & Haneda to Tokyo Fares";
+// 22 Dec 2026 (task jtk-20261222-C01): the title has changed four times, so it stays. The H1 and description put
+// the fastest and cheapest figures first — the same official values as the zh-tw edition (21 Dec, R06).
 const DESC =
-  "Tokyo airport transfer: Narita to Tokyo from ¥1,060, Skyliner 41 min for ¥2,580, N'EX ¥3,140; Haneda to Tokyo ¥330 in 11 min. Book train tickets on Klook.";
+  "Tokyo airport transfer: fastest Narita to Tokyo is the Skyliner, 41 min for ¥2,580; cheapest ¥1,060; N'EX ¥3,140. Haneda to Tokyo ¥330 in 11 min.";
 
 export default function TokyoAirportTransferPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -765,7 +767,7 @@ export default function TokyoAirportTransferPage({ updated }: { updated: PageUpd
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Tokyo Airport Transfer 2026: <br />Narita &amp; Haneda to Tokyo Fares, N&apos;EX vs Skyliner
+            Tokyo Airport Transfer 2026: <br />Narita &amp; Haneda to Tokyo Fares — Skyliner 41 Min ¥2,580, Haneda ¥330
           </h1>
           <p className={styles.heroSubtitle}>
             Every fare and journey time below comes from the operators&apos; own sites, read on {CHECKED}; the taxi
@@ -801,7 +803,8 @@ export default function TokyoAirportTransferPage({ updated }: { updated: PageUpd
           <strong>¥2,580</strong> — the cheapest is the{" "}
           <strong>Keisei Main Line Limited Express at ¥1,060</strong>, and the{" "}
           <strong>Narita Express (N&apos;EX)</strong> reaches <strong>Tokyo Station</strong> in{" "}
-          <strong>as little as 53 minutes for ¥3,140</strong> (free with a JR Pass). From{" "}
+          <strong>as little as 53 minutes for ¥3,140</strong> (free with a JR Pass); Keisei has announced that the
+          Skyliner rises by ¥200 to ¥2,780 from 13 March 2027. From{" "}
           <strong>Haneda to Tokyo</strong>, the <strong>Keikyu Airport Line</strong> reaches{" "}
           <strong>Shinagawa in 11 minutes for ¥330</strong> and the <strong>Tokyo Monorail</strong> reaches{" "}
           <strong>Hamamatsucho in 13 minutes for ¥520</strong>, while the{" "}

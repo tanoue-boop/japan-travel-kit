@@ -914,7 +914,7 @@ export default function Kanazawa2DayItineraryPage({ updated }: { updated: PageUp
           <div className={styles.relatedGrid}>
             {[
               { href: "/guides/attractions/takayama-shirakawago-tour", title: "Takayama and Shirakawa-go Tour: Which Departure to Book" },
-              { href: "/guides/attractions/shirakawago-winter-light-up", title: "Shirakawa-go Light-Up 2027: Dates, Reservation & Tours" },
+              { href: "/guides/attractions/shirakawago-winter-light-up", title: "Shirakawa-go Winter Light-Up 2027: Jan 11, 17, 24 & 31 Dates" },
               { href: "/guides/transport/tokyo-to-kanazawa", title: "Tokyo to Kanazawa Shinkansen (2026): Time, Price, Passes" },
               { href: "/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass 2026: ¥35,000 Price, Route & Worth It?" },
               { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary 2026-27: 7 & 10 Days, Snow & Onsen" },

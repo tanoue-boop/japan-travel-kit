@@ -665,7 +665,7 @@ export default function CnTokyoAirportTransferPage({ updated }: { updated: PageU
           从<strong>成田机场到东京</strong>，最快的<strong>东京机场交通</strong>方式是<strong>京成 Skyliner</strong>——
           <strong>41 分钟</strong>到京成上野、<strong>¥2,580</strong>；票价最低的是<strong>京成本线特急，¥1,060</strong>；
           去<strong>东京站</strong>的<strong>成田特快 N&apos;EX</strong> <strong>最快 53 分钟、¥3,140</strong>，持 JR Pass
-          免费。从<strong>羽田机场到东京</strong>，乘坐<strong>京急机场线</strong> <strong>11 分钟即可到达品川、¥330</strong>，
+          免费；京成公布 2027 年 3 月 13 日起 Skyliner 每位成人加 ¥200（变为 ¥2,780）。从<strong>羽田机场到东京</strong>，乘坐<strong>京急机场线</strong> <strong>11 分钟即可到达品川、¥330</strong>，
           <strong>东京单轨电车</strong> <strong>13 分钟到滨松町、¥520</strong>，<strong>机场利木津巴士</strong>从 1 号航站楼到东京站约 40 分钟、
           <strong>¥1,200</strong>。以上均为成人单程票价，于 {CHECKED_TODAY} 核对自各运营商官网；成田的定额出租车按区域为{" "}
           <strong>¥23,500～¥38,500</strong>，高速费另计（成田机场，{CHECKED_TAXI}）。

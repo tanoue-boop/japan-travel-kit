@@ -60,9 +60,13 @@ const simbyeShort = SIMBYE_10 ? formatUsd(SIMBYE_10.priceUsd) : "—";
 
 // 54 characters; " | Japan Travel Kit" would take it past 60, so the brand is left off.
 const TITLE = "Best eSIM for Japan on iPhone (2026): Setup in 5 Steps";
+// 22 Dec 2026 (task jtk-20261222-C01): the title has changed eight times, so it stays. The H1, description and
+// opening carry the cheapest 10 GB / 7-day price from data/esim-prices.json — the same daily figure the
+// best-esim-japan and cheapest-esim-japan pages print — next to the 5-step count.
+const H1 = `Best eSIM for Japan on iPhone (2026): Setup in 5 Steps, 10 GB a Week from ${simbyeShort}`;
 const DESCRIPTION =
-  `Best eSIM for Japan on iPhone: install it before you fly, turn on Data Roaming when you land. ` +
-  `10 GB for a week from ${simbyeShort}. iPhone eSIM Japan setup.`;
+  `Best eSIM for Japan on iPhone (2026): 10 GB for 7 days from ${simbyeShort} (Simbye). Setup in 5 steps: ` +
+  `install it on Wi-Fi, turn on Data Roaming on landing.`;
 
 const APPLE = {
   setup: "https://support.apple.com/en-us/118669",
@@ -269,7 +273,7 @@ export default function JapanEsimIphonePage({ updated }: { updated: PageUpdated 
           dangerouslySetInnerHTML={{
             __html: articleJsonLd({
               route: ROUTE,
-              headline: TITLE,
+              headline: H1,
               description: DESCRIPTION,
               updated,
             }),
@@ -315,7 +319,7 @@ export default function JapanEsimIphonePage({ updated }: { updated: PageUpdated 
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>Best eSIM for Japan on iPhone (2026): Setup in 5 Steps</h1>
+          <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
             Which Japan eSIM to buy for an iPhone, the five Settings screens before you fly and after
             you land, and what to check when it shows signal but no data — from Apple Support and the
@@ -344,10 +348,11 @@ export default function JapanEsimIphonePage({ updated }: { updated: PageUpdated 
 
         <p className={styles.bodyText}>
           <strong>
-            On any iPhone XS, XR or later that is not carrier-locked, install a Japan eSIM at home before
-            you fly and turn on Data Roaming for it when you land — that is the whole setup.
+            The best eSIM for Japan on iPhone costs from {simbyeShort} for 10 GB over 7 days, and the setup is
+            5 steps: on any iPhone XS, XR or later that is not carrier-locked, install it at home before you fly
+            and turn on Data Roaming for it when you land.
           </strong>{" "}
-          The cheapest plan with 10 GB for a 7-day trip is Simbye&apos;s{" "}
+          That cheapest plan with 10 GB for a 7-day trip is Simbye&apos;s{" "}
           {SIMBYE_10 ? `${SIMBYE_10.name} at ${formatUsd(SIMBYE_10.priceUsd)}` : "10 GB plan"}, against
           eSIM Go&apos;s {ESIMGO_10 ? `${ESIMGO_10.name} at ${formatUsd(ESIMGO_10.priceUsd)}` : "—"} and
           Airalo&apos;s {AIRALO_10 ? `${AIRALO_10.name} at ${formatUsd(AIRALO_10.priceUsd)}` : "—"}, prices

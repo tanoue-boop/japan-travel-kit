@@ -3,7 +3,8 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../components/ProductTicketGuide";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
-import { tokyoJoypolisTicket, skytreeTicket } from "../../../lib/klook-links";
+import { tokyoJoypolisTicket, skytreeTicket, klookEsim, type KlookSameDayCard } from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { tokyoDomeCityAttractionsTicket, spaLaquaTicket } from "../../../lib/klook-links-a35";
 
 // Task jtk-20261204-A35 (day 8, run 28 Nov 2026). Every figure is from Tokyo Dome City's own site, read by node fetch on 28 Nov 2026:
@@ -20,12 +21,41 @@ import { tokyoDomeCityAttractionsTicket, spaLaquaTicket } from "../../../lib/klo
 // 1,000. Tickets sold at machines and the Attractions Ticket Counter (opposite Gate 21 of Tokyo Dome); some online
 // tickets need exchanging there. The official one-day passport price now leads the title.
 const ROUTE = "/guides/attractions/tokyo-dome-city-attractions-tickets";
-const CHECKED_ISO = "2026-12-07";
+const CHECKED_ISO = "2026-12-22";
 const CHECKED = checkedLabel(CHECKED_ISO);
 const OFFICIAL = "https://www.tokyo-dome.co.jp/en/at-raku/schedule-price";
 const HOURS = "https://www.tokyo-dome.co.jp/en/schedule";
 
-const TITLE = "¥4,900–5,800 Passport: Tokyo Dome City Attractions Tickets";
+// 22 Dec 2026 (task jtk-20261222-C01, second title change): the landed words are "thunder dolphin tickets" and
+// "tokyo dome roller coaster price", so the title names Tokyo Dome City first, then the passport and the Thunder
+// Dolphin single-ride price. Re-read /en/at-raku/schedule-price by node fetch on 22 Dec 2026: One-Day Passport
+// adult 4,900 / 5,300 / 5,800, Thunder Dolphin 1,800 (page "Updated on November 28, 2026"), unchanged.
+const TITLE = "Tokyo Dome City Tickets: Pass ¥4,900, Thunder Dolphin ¥1,800";
+
+// Same-day cards under the answer (no prices): Spa LaQua in the same complex, Tokyo Joypolis and the Klook eSIM.
+const SAME_DAY_CARDS: KlookSameDayCard[] = [
+  {
+    kind: "Spa",
+    label: spaLaquaTicket.title,
+    why: "Spa LaQua is in the same Tokyo Dome City complex, so the baths follow the rides without another train.",
+    ctaLabel: "Check Spa LaQua →",
+    url: spaLaquaTicket.url,
+  },
+  {
+    kind: "Indoor park",
+    label: tokyoJoypolisTicket.title,
+    why: "An indoor ride park in Odaiba for a rainy or cold day, when outdoor rides like the Thunder Dolphin can stop.",
+    ctaLabel: "Check Tokyo Joypolis →",
+    url: tokyoJoypolisTicket.url,
+  },
+  {
+    kind: "eSIM",
+    label: "Klook Japan eSIM",
+    why: "Hours and the day's price band are on the park's online calendar — check it on your phone on the day.",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+  },
+];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -43,21 +73,21 @@ export default function TokyoDomeCityAttractionsTicketsPage({ updated }: { updat
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Tokyo Dome City Attractions Tickets"
+      crumb="Tokyo Dome City Tickets"
       title={TITLE}
-      description="Tokyo Dome City Attractions tickets: free entry, one-day passport ¥4,900–5,800 for adults by date, Thunder Dolphin ¥1,800. December hours, night pass, FAQ."
-      h1={<>¥4,900–5,800 Passport: <br />Tokyo Dome City Attractions Tickets</>}
+      description="Tokyo Dome City tickets: free entry, one-day pass ¥4,900–¥5,800 for adults by date, Thunder Dolphin roller coaster ¥1,800 a ride. December hours and FAQ."
+      h1={<>Tokyo Dome City Tickets: <br />Pass ¥4,900, Thunder Dolphin ¥1,800</>}
       subtitle="The free-entry amusement park beside Tokyo Dome: one-day and night passports, single-ride prices and December opening hours, from the park's own price calendar."
       badges={[`Checked ${CHECKED}`, "Free entry", "Sold on the day"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>Tokyo Dome City Attractions is free to enter, and its one-day passport costs ¥4,900, ¥5,300 or
-            ¥5,800 for adults (18+) depending on the date&apos;s price band A, B or C.</strong> In December 2026
-            weekdays are band A (¥4,900, open 11:00–19:00), weekends band B (¥5,300, 10:00–20:00) and 24–31 December
-            band C (¥5,800). A single ride costs ¥1,800 on the Thunder Dolphin and ¥1,000 on the Big-O Ferris wheel,
-            and passports and ride tickets are sold on the day at the Attractions Ticket Counter and machines.
+            <strong>Tokyo Dome City tickets: entry is free, the one-day passport costs ¥4,900, ¥5,300 or ¥5,800 for
+            adults (18+) by the date&apos;s price band A, B or C, and the Thunder Dolphin roller coaster is ¥1,800 a
+            ride.</strong> In December 2026 weekdays are band A (¥4,900, open 11:00–19:00), weekends band B (¥5,300,
+            10:00–20:00) and 24–31 December band C (¥5,800). The Big-O Ferris wheel is ¥1,000, and passports and ride
+            tickets are sold on the day at the Attractions Ticket Counter and machines.
           </p>
           <p className={styles.bodyText}>
             Elementary pupils pay ¥3,600–4,500 and seniors (60+) and junior / senior high students ¥4,300–5,200. The
@@ -67,6 +97,7 @@ export default function TokyoDomeCityAttractionsTicketsPage({ updated }: { updat
         </>
       }
       main={{ href: tokyoDomeCityAttractionsTicket.url, label: "Check ride tickets on Klook →" }}
+      underMainCta={<KlookSameDayCards heading="What else to book for a Tokyo Dome City day" cards={SAME_DAY_CARDS} />}
       stats={[
         { label: "Entry", value: "Free" },
         { label: "One-day passport (adult)", value: "¥4,900–5,800" },
@@ -109,11 +140,12 @@ export default function TokyoDomeCityAttractionsTicketsPage({ updated }: { updat
         },
         {
           label: "Single rides",
-          title: "Is the passport cheaper than paying per ride?",
+          title: "How much is the Thunder Dolphin?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              Only from about four rides: the Thunder Dolphin, the Haunted House and GODZILLA AR together come to
-              ¥4,400, still under the ¥4,900 band-A passport.
+              ¥1,800 per ride on the Thunder Dolphin roller coaster, or included in the ¥4,900–5,800 one-day passport.
+              The passport pays off from about four rides: the Thunder Dolphin, the Haunted House and GODZILLA AR
+              together come to ¥4,400, still under the ¥4,900 band-A passport.
             </p>
           ),
           table: {
@@ -194,7 +226,7 @@ export default function TokyoDomeCityAttractionsTicketsPage({ updated }: { updat
         },
         {
           q: "How much is the Thunder Dolphin?",
-          a: "¥1,800 per ride. The one-day passport (from ¥4,900 for adults) includes it.",
+          a: `¥1,800 per ride on the Thunder Dolphin roller coaster. The one-day passport (¥4,900–5,800 for adults by date) includes it. Checked ${CHECKED} on tokyo-dome.co.jp.`,
         },
         {
           q: "What are Tokyo Dome City Attractions' opening hours in December?",

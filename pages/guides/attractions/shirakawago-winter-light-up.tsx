@@ -168,7 +168,7 @@ const stayRows = [
 
 const faqItems = [
   {
-    q: "When is the Shirakawa-go light up 2027?",
+    q: "When is the Shirakawa-go winter light-up 2027?",
     a: `Four evenings: 11 January (Monday, a public holiday), 17, 24 and 31 January 2027, each from 17:30 to 19:30, in the Ogimachi village. It is the 41st light-up, as announced by the Shirakawa-go Tourist Association (read ${OWN}). The association may cancel it if a nationwide cold wave threatens major transport disruption.`,
   },
   {
@@ -201,9 +201,12 @@ const faqItems = [
   },
 ];
 
-const TITLE = "Shirakawa-go Light-Up 2027: Dates, Reservation & Tours";
+// 22 Dec 2026 (task jtk-20261222-C01, second title change): the landed query is "shirakawa-go winter light-up",
+// so the official event name and the four dates lead the title. shirakawa-go.gr.jp/events/441/ re-read by node
+// fetch on 22 Dec 2026: 41st light-up, 11 (Mon, holiday), 17, 24 and 31 January 2027, 17:30–19:30, unchanged.
+const TITLE = "Shirakawa-go Winter Light-Up 2027: Jan 11, 17, 24 & 31 Dates";
 const DESCRIPTION =
-  "Shirakawa-go light-up 2027: 11, 17, 24 & 31 Jan, 17:30–19:30, advance reservation only, no tickets on the day. The 5 ways in, and tours from Nagoya.";
+  "Shirakawa-go winter light-up 2027: 11, 17, 24 & 31 January, 17:30–19:30, advance reservation only, no tickets on the day. The 5 ways in and bus tours.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -259,7 +262,7 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Things to Do", item: "https://www.japan-travel-kit.com/guides/attractions" },
-                { "@type": "ListItem", position: 4, name: "Shirakawa-go Light-Up 2027", item: URL },
+                { "@type": "ListItem", position: 4, name: "Shirakawa-go Winter Light-Up 2027", item: URL },
               ],
             }),
           }}
@@ -281,7 +284,7 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Shirakawa-go Light-Up 2027</span>
+          <span className={styles.breadCurrent}>Shirakawa-go Winter Light-Up 2027</span>
         </div>
       </div>
 
@@ -290,7 +293,7 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Shirakawa-go Light-Up 2027: <br />Dates, Reservation and Light-Up Tours
+            Shirakawa-go Winter Light-Up 2027: <br />Jan 11, 17, 24 &amp; 31 Dates, Reservation and Tours
           </h1>
           <p className={styles.heroSubtitle}>
             Four January evenings, reservation only. Every way in, the buses that bring you back the same night, and
@@ -342,7 +345,7 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              The <strong>Shirakawa-go light-up 2027</strong> is on <strong>four evenings — 11, 17, 24 and 31 January,
+              The <strong>Shirakawa-go winter light-up 2027</strong> is on <strong>four evenings — 11, 17, 24 and 31 January,
               17:30 to 19:30</strong> — and entry is by complete advance reservation with an entry ticket; no tickets are
               sold on the day. Of the five ways in, village stays and reserved parking for a car or taxi are <strong>sold out</strong> (the
               second parking sale went on 1 December 2026); what is left is a route-bus light-up tour or a travel

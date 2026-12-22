@@ -221,7 +221,7 @@ const crumbSep = (
 
 const related = [
   { href: "/guides/attractions/takayama-shirakawago-tour", title: "Shirakawa-go & Takayama Day Tour 2026: 3 Departures & Fares" },
-  { href: "/guides/attractions/shirakawago-winter-light-up", title: "Shirakawa-go Light-Up 2027: Dates, Reservation & Tours" },
+  { href: "/guides/attractions/shirakawago-winter-light-up", title: "Shirakawa-go Winter Light-Up 2027: Jan 11, 17, 24 & 31 Dates" },
   { href: "/guides/transport/shirakawa-go-bus", title: "Shirakawa-go Bus 2026: Kanazawa & Takayama Timetable & Fare" },
   { href: "/guides/transport/takayama-hokuriku-area-pass", title: "Takayama-Hokuriku Area Pass" },
   { href: "/guides/attractions/shinhotaka-ropeway-tickets", title: "Shinhotaka Ropeway Tickets" },

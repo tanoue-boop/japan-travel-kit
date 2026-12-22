@@ -71,9 +71,11 @@ const TODAY_ISO = "2026-11-27";
 const CHECKED = checkedLabel(TODAY_ISO);
 
 const TITLE = "Kimono Rental Japan 2026: Prices, Best Cities & When to Book";
-const H1 = "Kimono Rental in Japan 2026: Prices, Best Cities & How Far Ahead to Book";
+// 22 Dec 2026 (task jtk-20261222-C01): the title has changed five times, so it stays. The H1, description and
+// opening carry the standard-plan price band already on the page and name Tokyo (Asakusa) and Kyoto.
+const H1 = "Kimono Rental Japan 2026: ¥3,300–¥5,500 in Tokyo & Kyoto, Best Cities & When to Book";
 const DESC =
-  "Kimono rental in Japan costs ¥3,300–¥5,500, often with a free hair set. Compare Kyoto, Asakusa, Kamakura, Osaka and Kanazawa, and how far ahead to book.";
+  "Kimono rental Japan 2026: ¥3,300–¥5,500 a day in Tokyo (Asakusa) and Kyoto, often with a free hair set. Best cities, what is included, when to book.";
 
 const SRC = {
   rikawafuku: { label: "Rikawafuku Asakusa basic plan", href: "https://ewha-yifu.com/en/shops/asakusa/kimono-planlist/basic-plan" },
@@ -334,8 +336,8 @@ export default function KimonoRentalJapanPage({ updated }: { updated: PageUpdate
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              Kimono rental in Japan costs ¥3,300 to ¥5,500 for a standard one-day plan at the official shops
-              checked on {CHECKED}, and a simple hair set is free at VASARA, Aiwafuku and Waraku (¥1,100 at
+              Kimono rental in Japan costs ¥3,300 to ¥5,500 for a standard one-day plan in Tokyo (Asakusa) and
+              Kyoto at the official shops checked on {CHECKED}, and a simple hair set is free at VASARA, Aiwafuku and Waraku (¥1,100 at
               Kyokomachi).
             </strong>{" "}
             The shop visit takes 45 to 70 minutes and the outfit goes back by 17:30 the same day. A few

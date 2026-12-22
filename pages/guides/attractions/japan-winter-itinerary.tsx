@@ -1934,7 +1934,7 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Shirakawa-go Light-Up 2027: Dates, Reservation &amp; Tours</p>
+                <p className={styles.relatedTitle}>Shirakawa-go Winter Light-Up 2027: Jan 11, 17, 24 &amp; 31 Dates</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -25,6 +25,8 @@ import {
   takayamaShirakawagoNagoyaDayTrip,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import type { KlookSameDayCard } from "../../../lib/klook-links";
 
 /**
  * Nagoya Castle tickets — price, hours, the closed keep, and how a Nagoya stop
@@ -166,7 +168,7 @@ const railRows = [
 const faqItems = [
   {
     q: "How much are Nagoya Castle tickets?",
-    a: `${ADULT} for an adult from 1 October 2026, and free for junior high school students and younger. Nagoya residents aged 65 and over pay ¥300. Buy at the Main or East Gate counter (cash, cards, transit IC or PayPay) or as a web ticket through asoview. Read on nagoyajo.city.nagoya.jp ${OWN}.`,
+    a: `Admission is ${ADULT} for an adult from 1 October 2026, and free for junior high school students and younger. Nagoya residents aged 65 and over pay ¥300. Buy at the Main or East Gate counter (cash, cards, transit IC or PayPay) or as a web ticket through asoview. Read on nagoyajo.city.nagoya.jp ${OWN}.`,
   },
   {
     q: "Can you go inside Nagoya Castle?",
@@ -199,9 +201,38 @@ const faqItems = [
 ];
 
 // C01 (23 Nov 2026): 7 impressions at 7.6, 0 clicks: the price, hours and keep closure lead.
-const TITLE = "Nagoya Castle Tickets 2026: ¥1,000, Hours & Keep Closure";
+// 22 Dec 2026 (task jtk-20261222-C01, second title change): the landed follow-up is "what's the cost", so the
+// opening sentence is the admission fee and the title names it as admission with the hours. /info/fee/ re-read
+// by node fetch on 22 Dec 2026: adult ¥1,000 since 1 Oct 2026 (¥900 for 30+, ¥800 for 100+), unchanged.
+const TITLE = "Nagoya Castle Tickets 2026: ¥1,000 Admission, 9:00–16:30";
 const DESCRIPTION =
-  "Nagoya Castle tickets 2026: ¥1,000 adults, junior high and under free, open 9:00–16:30. The main keep is closed, no reopening date; the palace is open.";
+  "Nagoya Castle tickets 2026: admission ¥1,000 for adults, junior high and under free, open 9:00–16:30. The main keep is closed; the Hommaru Palace is open.";
+const FEE_CHECKED = checkedLabel("2026-12-22");
+
+// Same-day cards under the answer (no prices): the palace after-hours tour, Ghibli Park by coach and the eSIM.
+const SAME_DAY_CARDS: KlookSameDayCard[] = [
+  {
+    kind: "Castle tour",
+    label: nagoyaCastleAfterHoursTour.title,
+    why: "The Hommaru Palace is the part you can go inside while the keep is closed — this visit is after normal hours.",
+    ctaLabel: "Check the after-hours tour →",
+    url: nagoyaCastleAfterHoursTour.url,
+  },
+  {
+    kind: "Day tour",
+    label: ghibliParkNagoyaBusTour.title,
+    why: "The castle takes 1 to 1.5 hours; a second Nagoya day goes to Ghibli Park by coach.",
+    ctaLabel: "Check the Ghibli Park bus tour →",
+    url: ghibliParkNagoyaBusTour.url,
+  },
+  {
+    kind: "eSIM",
+    label: "Klook Japan eSIM",
+    why: "The castle closes 29 December to 1 January — check the day and the Meijo Line on your phone.",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+  },
+];
 // FAQPage carries five questions; the visible list keeps all of them.
 const FAQ_SCHEMA_QS = new Set([
   "How much are Nagoya Castle tickets?",
@@ -295,7 +326,7 @@ export default function NagoyaCastleTicketsPage({ updated }: { updated: PageUpda
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Nagoya Castle Tickets 2026: <br />{ADULT}, Hours and the Main Keep Closure
+            Nagoya Castle Tickets 2026: <br />{ADULT} Admission, 9:00–16:30 and the Main Keep Closure
           </h1>
           <p className={styles.heroSubtitle}>
             The castle is a walk-up ticket with a closed keep and an open palace. What turns a Nagoya stop into
@@ -347,8 +378,8 @@ export default function NagoyaCastleTicketsPage({ updated }: { updated: PageUpda
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              <strong>Nagoya Castle tickets cost {ADULT} for an adult from 1 October 2026, and children up to
-              junior high school get in free.</strong> The castle is open <strong>9:00–16:30</strong> (last entry to
+              <strong>Nagoya Castle admission is {ADULT} for an adult (since 1 October 2026; checked {FEE_CHECKED}),
+              and children up to junior high school get in free.</strong> The castle is open <strong>9:00–16:30</strong> (last entry to
               the Hommaru Palace at 16:00), closing only from 29 December to 1 January, and the nearest station is
               Nagoyajo on the Meijo subway line, 5 minutes from Exit 7. The main keep is <strong>closed inside</strong>{" "}
               for its ageing and low earthquake resistance while the city plans a wooden rebuild, with no reopening
@@ -364,6 +395,8 @@ export default function NagoyaCastleTicketsPage({ updated }: { updated: PageUpda
             </div>
           </div>
         </div>
+
+        <KlookSameDayCards heading="What else to book for a Nagoya Castle day" cards={SAME_DAY_CARDS} />
 
         <EsimCtaTop />
 

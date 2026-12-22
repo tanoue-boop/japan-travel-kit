@@ -3,7 +3,13 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../components/ProductTicketGuide";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
-import { sapporoKokusaiSkiOtaruAquariumDayTour } from "../../../lib/klook-links";
+import {
+  sapporoKokusaiSkiOtaruAquariumDayTour,
+  newChitoseSapporoSharedTransfer,
+  klookEsim,
+  type KlookSameDayCard,
+} from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { sapporoKokusaiLiftTicket, teineBusLiftTicket, shiroiKoibitoParkTicket } from "../../../lib/klook-links-a35";
 
 // Task jtk-20261206-A35 (day 10, run 28 Nov 2026). Every figure is from Sapporo Kokusai Ski Resort's own page, read by node fetch on 28 Nov 2026:
@@ -18,7 +24,37 @@ const ROUTE = "/guides/attractions/sapporo-kokusai-lift-ticket";
 // operators' own ski-bus pages: one way adult 2,200 from the Sapporo Station hotels (Keio Plaza-Tokyu REI), 1,900
 // from Makomanai, 1,400 from Jozankei; 1 h 37 min from Sapporo Station; round-trip bus + 1-day lift pack 9,800.
 // The top page showed the resort open 9:00-17:00 on 5 Dec; the planned opening was 20 Nov 2026.
+// 22 Dec 2026 (task jtk-20261222-C01, second title change): /price/ re-read by node fetch — every 2026-27 price
+// unchanged (1-day general 7,000 / web 6,700 to 31 Mar 2027). The title now leads with the official name and the
+// 1-day price; the opening answers "how much is skiing in Sapporo" for this resort.
 const CHECKED = checkedLabel("2026-12-05");
+const PRICE_CHECKED = checkedLabel("2026-12-22");
+const TITLE = "Sapporo Kokusai Lift Ticket 2026-27: 1-Day Pass ¥7,000";
+
+// Same-day cards under the answer (no prices): the Kokusai + Otaru day tour, the airport transfer and the eSIM.
+const SAME_DAY_CARDS: KlookSameDayCard[] = [
+  {
+    kind: "Day tour",
+    label: sapporoKokusaiSkiOtaruAquariumDayTour.title,
+    why: "Half a day on the snow at Sapporo Kokusai and half in Otaru, with the coach from Sapporo in the booking.",
+    ctaLabel: "Check the Kokusai + Otaru tour →",
+    url: sapporoKokusaiSkiOtaruAquariumDayTour.url,
+  },
+  {
+    kind: "Airport transfer",
+    label: newChitoseSapporoSharedTransfer.title,
+    why: "The ski bus leaves from the Sapporo Station hotels — a shared transfer from New Chitose gets you there.",
+    ctaLabel: "Check the Sapporo transfer →",
+    url: newChitoseSapporoSharedTransfer.url,
+  },
+  {
+    kind: "eSIM",
+    label: "Klook Japan eSIM",
+    why: "The ski bus is reservation-only and the resort posts the day's lifts online — check both on your phone.",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+  },
+];
 const OFFICIAL = "https://www.sapporo-kokusai.jp/price/";
 const HOURS = "https://www.sapporo-kokusai.jp/access/";
 const BUS_URL = "https://teikan.chuo-bus.co.jp/en/ski_bus/sapporo-kokusai/";
@@ -33,20 +69,21 @@ export default function SapporoKokusaiLiftTicketPage({ updated }: { updated: Pag
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Sapporo Kokusai lift ticket"
-      title="Sapporo Kokusai Ski Resort 2026-27: Lift Ticket Price & Bus"
-      description="Sapporo Kokusai Ski Resort lift ticket 2026-27: ¥7,000 a day for adults (¥6,700 online), season 20 Nov–5 May, ski bus from Sapporo Station ¥2,200."
-      h1={<>Sapporo Kokusai Ski Resort 2026-27: <br />Lift Ticket Price &amp; Bus</>}
+      crumb="Sapporo Kokusai Lift Ticket"
+      title={TITLE}
+      description="Sapporo Kokusai lift ticket 2026-27: 1-day pass ¥7,000 for adults (¥6,700 online), 4 hours ¥6,500, season to 5 May. Ski bus from Sapporo Station ¥2,200."
+      h1={<>Sapporo Kokusai Lift Ticket 2026-27: <br />1-Day Pass ¥7,000</>}
       subtitle="What a day at Sapporo Kokusai above Jozankei costs in 2026-27, by age, online against the counter, the ski bus from Sapporo and the Sky Cabin for non-skiers."
       badges={[`Checked ${CHECKED}`, "¥6,700 online", "Bus ¥2,200 from Sapporo"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            A <strong>Sapporo Kokusai Ski Resort one-day lift ticket is ¥7,000 for adults, or ¥6,700 bought online</strong>,
-            from 20 November 2026 to 31 March 2027, and ¥6,500 (¥6,200 online) from 1 April to 5 May 2027. The 2026-27
-            season was scheduled to open on 20 November 2026 and the resort was open, 9:00–17:00, on 5 December. The
-            reservation-only ski bus from the Sapporo Station hotels takes 1 hour 37 minutes and costs ¥2,200 one way.
+            A <strong>Sapporo Kokusai 1-day lift pass is ¥7,000 for adults, or ¥6,700 bought online</strong>, from
+            20 November 2026 to 31 March 2027, and ¥6,500 (¥6,200 online) from 1 April to 5 May 2027 (prices checked{" "}
+            {PRICE_CHECKED}). With the reservation-only ski bus from the Sapporo Station hotels (¥2,200 each way, 1 hour
+            37 minutes), a day of skiing from Sapporo comes to about ¥11,400 before rental. The 2026-27 season was
+            scheduled to open on 20 November 2026 and the resort was open, 9:00–17:00, on 5 December.
           </p>
           <p className={styles.bodyText}>
             Elementary school children pay ¥2,800 and junior and senior high school students ¥4,000; preschool children
@@ -57,6 +94,7 @@ export default function SapporoKokusaiLiftTicketPage({ updated }: { updated: Pag
         </>
       }
       main={{ href: sapporoKokusaiLiftTicket.url, label: "Check the Sapporo Kokusai lift ticket on Klook →" }}
+      underMainCta={<KlookSameDayCards heading="What else to book for a Sapporo Kokusai day" cards={SAME_DAY_CARDS} />}
       stats={[
         { label: "1 day online", value: "¥6,700" },
         { label: "1 day counter", value: "¥7,000" },
@@ -162,7 +200,11 @@ export default function SapporoKokusaiLiftTicketPage({ updated }: { updated: Pag
       faq={[
         {
           q: "How much is a Sapporo Kokusai lift ticket?",
-          a: `A one-day adult ticket is ¥7,000 at the counter or ¥6,700 online from 20 Nov 2026 to 31 Mar 2027. Checked ${CHECKED}.`,
+          a: `A 1-day adult pass is ¥7,000 at the counter or ¥6,700 online from 20 Nov 2026 to 31 Mar 2027, and ¥6,500 (¥6,200 online) from 1 April to 5 May 2027; add a ¥500 IC card deposit. Checked ${PRICE_CHECKED}.`,
+        },
+        {
+          q: "How much is skiing in Sapporo for a day?",
+          a: "At Sapporo Kokusai, about ¥11,400 for an adult before rental: the ¥7,000 1-day lift pass plus the ¥2,200 ski bus each way from the Sapporo Station hotels. Buying the lift pass online saves ¥300.",
         },
         {
           q: "When does Sapporo Kokusai open for 2026-27?",
@@ -173,12 +215,8 @@ export default function SapporoKokusaiLiftTicketPage({ updated }: { updated: Pag
           a: "Reserve the Kokusai Ski Resort Line run by Hokkaido Chuo Bus and Jotetsu Bus: ¥2,200 one way for adults from the Sapporo Station hotels, about 1 hour 37 minutes. Checked 5 Dec 2026.",
         },
         {
-          q: "How much is it for children?",
-          a: "Elementary school children pay ¥2,800 (¥2,500 online). Preschool children ride free but need an IC card with the deposit.",
-        },
-        {
-          q: "Can non-skiers ride the gondola?",
-          a: "Yes. The Sky Cabin round trip is ¥3,200 for adults and ¥2,500 for elementary school children.",
+          q: "How much is it for children, and can non-skiers ride the gondola?",
+          a: "Elementary school children pay ¥2,800 (¥2,500 online); preschool children ride free but need an IC card with the deposit. Non-skiers can ride the Sky Cabin: ¥3,200 round trip for adults and ¥2,500 for elementary school children.",
         },
       ]}
       related={[

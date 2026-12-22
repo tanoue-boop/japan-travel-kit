@@ -393,8 +393,8 @@ const faqItems = [
     a: `About ${DAILY.budget} in cash a day on a budget trip, ${DAILY.mid} mid-range and ${DAILY.eatOut} on a comfortable trip that eats out — a float for the things that only take cash, not the whole daily budget. The room, convenience stores, chain restaurants, department stores and shinkansen fares take cards, so on an all-in Tokyo day of ${yen(ALLIN.midLow)}–${yen(ALLIN.midHigh)} mid-range (room included, prices read ${BUDGET_PAGE_CHECKED}) roughly ${share(5000, ALLIN.midLow)}–${share(3000, ALLIN.midHigh)}% can go on a card. The lowest tier is built from a ¥420–¥490 counter meal, a ¥200–¥800 temple gate, a ¥230 bus ride and a ¥300–¥600 coin locker.`,
   },
   {
-    q: "How much cash should I bring to Japan for 2 weeks?",
-    a: `Bring ¥10,000–¥20,000 from home and withdraw the rest in Japan. Over 14 days the cash float comes to ¥28,000–¥42,000 on a budget, ¥42,000–¥70,000 mid-range and ¥70,000–¥112,000 eating out — taken out a week at a time from a 7-Eleven ATM, which allows ¥100,000 per withdrawal (Seven Bank, checked ${TODAY}). Carrying the whole fortnight in notes from day one is not necessary.`,
+    q: "How much yen should I bring to Japan for 2 weeks?",
+    a: `About ¥42,000–¥70,000 in cash for a mid-range fortnight (¥28,000–¥42,000 on a budget, ¥70,000–¥112,000 eating out), of which only ¥10,000–¥20,000 needs to come from home — taken out a week at a time from a 7-Eleven ATM, which allows ¥100,000 per withdrawal (Seven Bank, checked ${TODAY}). Carrying the whole fortnight in notes from day one is not necessary.`,
   },
   {
     q: "Is it better to bring yen or withdraw in Japan?",
@@ -425,11 +425,13 @@ export const getStaticProps = () => ({
  * H1, og:title and headline now use the same string. The Google query with a click is
  * "how much yen should i bring to japan for 7 days", so the 7-day total leads the description.
  */
+// 22 Dec 2026 (task jtk-20261222-C01): the title has changed five times, so it stays; the H1,
+// description, opening and FAQ carry the 7-day and 2-week totals the queries ask for.
 const TITLE = "How Much Yen to Bring to Japan: ¥3,000–¥5,000 per Day";
 const DESCRIPTION =
-  "How much yen to bring to Japan: ¥3,000–¥5,000 cash per day mid-range, ¥21,000–¥35,000 for 7 days, plus ¥10,000–¥20,000 on arrival. ATM limits and fees.";
+  "How much yen to bring to Japan: ¥3,000–¥5,000 cash a day, ¥21,000–¥35,000 for 7 days, ¥42,000–¥70,000 for 2 weeks, plus ¥10,000–¥20,000 on arrival.";
 const CANONICAL = "https://www.japan-travel-kit.com/guides/money/how-much-yen-to-bring-japan";
-const H1 = TITLE;
+const H1 = "How Much Yen to Bring to Japan: ¥3,000–¥5,000 per Day, ¥21,000–¥35,000 for 7 Days";
 
 const SEVEN_BANK_URL = "https://www.sevenbank.co.jp/intlcard/service.html";
 const CUSTOMS_URL = "https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7305_e.htm";
@@ -559,10 +561,10 @@ export default function HowMuchYenToBringJapanPage({ updated }: { updated: PageU
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              Bring about {DAILY.mid} in yen per day to Japan on a mid-range trip ({DAILY.budget} on a
-              budget, {DAILY.eatOut} eating out), which is ¥21,000–¥35,000 in cash for 7 days and
-              ¥42,000–¥70,000 for two weeks — the room, convenience stores, chain restaurants and
-              shinkansen fares go on a card. Land with ¥10,000–¥20,000 for the train in and the first
+              How much yen to bring to Japan: about {DAILY.mid} in cash per day on a mid-range trip, which
+              is ¥21,000–¥35,000 for 7 days and ¥42,000–¥70,000 for 2 weeks ({DAILY.budget} a day on a
+              budget, {DAILY.eatOut} eating out). The room, convenience stores, chain restaurants and
+              shinkansen fares go on a card, so land with ¥10,000–¥20,000 for the train in and the first
               day, then withdraw the rest from a 7-Eleven ATM, which allows ¥100,000 per withdrawal
               (Seven Bank, checked {RECHECK}).
             </strong>{" "}

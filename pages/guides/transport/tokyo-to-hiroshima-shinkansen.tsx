@@ -495,8 +495,10 @@ const moreFaqItems = [
 // re-read on FARES_RECHECKED_ISO.
 const TITLE = "Tokyo to Hiroshima Shinkansen 2026: ¥19,560, 3h47m Direct";
 const FARES_RECHECKED_ISO = "2026-12-04";
+// 22 Dec 2026 (task jtk-20261222-C01): the title has changed three times, so it stays (it already carries
+// ¥19,560 and 3h47m, the smartex-guide figure). The description and H1 now open with the same words and numbers.
 const DESCRIPTION =
-  "Tokyo to Hiroshima bullet train: the direct Nozomi shinkansen takes 3h47m, 62 trains a day, ¥19,560 on Smart EX or ¥19,760 at the window. JR Pass vs plane.";
+  "Tokyo to Hiroshima shinkansen: ¥19,560 on Smart EX (¥19,760 at the window), 3h47m on the direct Nozomi bullet train, 62 a day. JR Pass and plane compared.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/transport/tokyo-to-hiroshima-shinkansen") },
@@ -594,7 +596,7 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Tokyo to Hiroshima Shinkansen 2026: <br />¥19,560, 3h47m Direct — Bullet Train Times, Nozomi vs JR Pass
+            Tokyo to Hiroshima Shinkansen 2026: <br />¥19,560, 3h47m Direct on the Nozomi Bullet Train
           </h1>
           <p className={styles.heroSubtitle}>
             The Tokyo to Hiroshima bullet train, the JR Pass route, and the Tokyo to Hiroshima train
@@ -646,8 +648,8 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
             </div>
             {/* Answer-first: the first body paragraph of the article, not the hero line. */}
             <p className={styles.verdictText}>
-              The <strong>Tokyo to Hiroshima bullet train</strong> takes <strong>{FASTEST_LONG}</strong> at
-              the fastest on a direct NOZOMI ({MEDIAN_LONG} typical), with <strong>{NOZOMI_PER_DAY} direct
+              The <strong>Tokyo to Hiroshima shinkansen</strong> costs <strong>{SMART_EX_TOKYO}</strong> and
+              the bullet train takes <strong>{FASTEST_LONG}</strong> at the fastest on a direct NOZOMI ({MEDIAN_LONG} typical), with <strong>{NOZOMI_PER_DAY} direct
               NOZOMI a day</strong>, {NOZOMI_PER_HOUR}, on JR Central&apos;s timetable. A reserved Ordinary
               seat costs <strong>{SMART_EX_TOKYO}</strong> one way on JR&apos;s Smart EX and{" "}
               <strong>{WINDOW_NOZOMI}</strong> at a station ticket window. Flying Haneda to Hiroshima is about

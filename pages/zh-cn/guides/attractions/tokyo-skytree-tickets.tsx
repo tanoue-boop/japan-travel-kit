@@ -78,7 +78,10 @@ const ROUTE = "/zh-cn/guides/attractions/tokyo-skytree-tickets";
 // R05 (29 Nov 2026): title and description follow the English "Price, 350 vs 450 & Fast Ticket".
 // R01 (8 Dec 2026): "which ticket to buy", as on the English page; H1 now renders TITLE.
 const TITLE = "东京晴空塔门票2026｜350与450价格对比・在哪买";
-const DESC = `东京晴空塔门票价格：350米工作日${yen(WEEKDAY.deck)}／周末${yen(WEEKEND.deck)}，350＋450米套票${yen(WEEKDAY.combo)}／${yen(WEEKEND.combo)}，当天加¥${ON_SITE_FEE}。用表格对比该买哪种票。`;
+// 22 Dec 2026 (task jtk-20261222-C01): the title has changed five times, so it stays. The H1 (and headline)
+// put the official weekday prices after the same opening words, and the description leads with "门票票价".
+const H1 = `东京晴空塔门票2026｜350米工作日${yen(WEEKDAY.deck)}、450米套票${yen(WEEKDAY.combo)}・在哪买`;
+const DESC = `东京晴空塔门票票价2026：350米工作日${yen(WEEKDAY.deck)}／周末${yen(WEEKEND.deck)}，350＋450米套票${yen(WEEKDAY.combo)}／${yen(WEEKEND.combo)}，当天加¥${ON_SITE_FEE}。附该买哪种票的对比表。`;
 
 const LOCALE = "zh-cn" as const;
 const P = PRICES.tokyoSkytree;
@@ -443,7 +446,7 @@ export default function CnTokyoSkytreePage({ updated }: { updated: PageUpdated }
           dangerouslySetInnerHTML={{
             __html: articleJsonLd({
               route: ROUTE,
-              headline: TITLE,
+              headline: H1,
               description: DESC,
               updated,
               inLanguage: JSONLD_LANG[LOCALE],
@@ -459,7 +462,7 @@ export default function CnTokyoSkytreePage({ updated }: { updated: PageUpdated }
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>更新于 {updatedLabel}</p>
-          <h1 className={styles.heroTitle}>{TITLE}</h1>
+          <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
             官方日期日历上的工作日与周末票价、350 米天望甲板与 450 米天望回廊的对比、Fast Skytree Ticket
             现在怎么样了，以及官方拥挤预测标出的最拥挤时段。
@@ -480,7 +483,7 @@ export default function CnTokyoSkytreePage({ updated }: { updated: PageUpdated }
         {/* R01 (8 Dec 2026): the answer in the first body paragraph, ahead of the boxes */}
         <p className={styles.bodyText}>
           <strong>
-            东京晴空塔门票线上预订指定日期和时段时，成人（15 岁以上，含高中生）350 米天望甲板（Tembo Deck）工作日{" "}
+            东京晴空塔门票 2026 年票价：线上预订指定日期和时段时，成人（15 岁以上，含高中生）350 米天望甲板（Tembo Deck）工作日{" "}
             {yen(WEEKDAY.deck)}、周末 {yen(WEEKEND.deck)}，加上 450 米天望回廊（Tembo Galleria）的套票 {yen(WEEKDAY.combo)}／
             {yen(WEEKEND.combo)}；6～14 岁（小学生、初中生）半价，为 {yen(WEEKDAY.deckChild)}／{yen(WEEKEND.deckChild)}、套票{" "}
             {yen(WEEKDAY.comboChild)}／{yen(WEEKEND.comboChild)}（官网购票日历，2026 年 12 月 8 日核查）。

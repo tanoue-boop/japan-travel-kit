@@ -970,7 +970,7 @@ export default function TakayamaShirakawagoTourPage({ updated }: { updated: Page
             {/* Added 6 Nov 2026: the rest of the nine winter guides. */}
             {[
               // Added 13 Nov 2026: the two-day Kanazawa plan this tour fits into.
-              { href: "/guides/attractions/shirakawago-winter-light-up", title: "Shirakawa-go Light-Up 2027: Dates, Reservation & Tours" },
+              { href: "/guides/attractions/shirakawago-winter-light-up", title: "Shirakawa-go Winter Light-Up 2027: Jan 11, 17, 24 & 31 Dates" },
               { href: "/guides/attractions/kanazawa-2-day-itinerary", title: "Kanazawa 2 Day Itinerary (2026): Kanazawa and Shirakawa-go" },
               { href: "/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "Tokyo to GALA Yuzawa 2026-27: Direct Shinkansen, Time & Fare" },
               { href: "/guides/attractions/jigokudani-snow-monkey-tour", title: "Snow Monkey Tour from Tokyo: Jigokudani Park Guide 2027" },

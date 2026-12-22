@@ -52,9 +52,11 @@ const ROUTE = "/zh-cn/guides/attractions/teamlab-borderless-tickets";
 // Prices re-read on teamlab.art/zh-hans/e/borderless-azabudai/ on 2 Dec 2026 (unchanged).
 // 7 Dec 2026 (R01): follows the English title — the adult band, then how to book; H1 = title.
 const TITLE = "teamLab 无界美术馆门票：¥3,400–¥5,800、预约方法";
-const H1 = TITLE;
+// 22 Dec 2026 (task jtk-20261222-C01): the title has changed seven times, so it stays. The H1 adds the English
+// name searched ("teamlab borderless tickets") and 2026; the description and opening lead with it.
+const H1 = "teamLab 无界美术馆门票：¥3,400–¥5,800、预约方法｜teamLab Borderless 2026";
 const DESC =
-  "teamLab 无界美术馆门票：成人 ¥3,400–¥5,800（按日期与时段），4～12 岁 ¥1,500。指定时段须提前在线预约，当天票仅在有余票时销售。";
+  "teamLab Borderless 门票 2026（无界美术馆）：成人 ¥3,400–¥5,800，4～12 岁 ¥1,500，须提前在线预约指定时段。";
 const PRICE_CHECKED = dateLabel("2026-12-07", "zh-cn");
 
 const BORDERLESS_URL = cnTeamlabBorderless.url;
@@ -439,7 +441,7 @@ export default function CnTeamLabBorderlessPage({ updated }: { updated: PageUpda
           dangerouslySetInnerHTML={{
             __html: articleJsonLd({
               route: ROUTE,
-              headline: TITLE,
+              headline: H1,
               description: DESC,
               updated,
               inLanguage: JSONLD_LANG["zh-cn"],
@@ -473,7 +475,7 @@ export default function CnTeamLabBorderlessPage({ updated }: { updated: PageUpda
         <Disclosure />
 
         <p className={styles.bodyText}>
-<strong>teamLab 无界美术馆门票</strong>成人 <strong>¥3,400–¥5,800</strong>，按日期与入场时段决定（2026 年 12 月 1 日至 2027 年 2 月 28 日的官方日历，核查日期 {PRICE_CHECKED}；你的日期请在 teamlab.art 确认）。门票<strong>指定日期和时段，须提前在线购买</strong>，在参观日期前两个月的 1 日前后开售。<strong>当天票</strong>只有在还有余票时才在网上或现场（成人 +¥200）销售；13～17 岁 ¥2,800，4～12 岁 ¥1,500，未满 4 岁免费。
+<strong>teamLab Borderless 门票（teamLab 无界美术馆）2026</strong>成人 <strong>¥3,400–¥5,800</strong>，按日期与入场时段决定（2026 年 12 月 1 日至 2027 年 2 月 28 日的官方日历，核查日期 {PRICE_CHECKED}；你的日期请在 teamlab.art 确认）。门票<strong>指定日期和时段，须提前在线购买</strong>，在参观日期前两个月的 1 日前后开售。<strong>当天票</strong>只有在还有余票时才在网上或现场（成人 +¥200）销售；13～17 岁 ¥2,800，4～12 岁 ¥1,500，未满 4 岁免费。
         </p>
         <p className={styles.bodyText}>
           还没决定去哪一座？请看{" "}

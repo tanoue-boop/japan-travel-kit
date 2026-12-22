@@ -3,7 +3,14 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../components/ProductTicketGuide";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
-import { shinsekaiNightFoodTour, akibaKartShinsekaiGoKart, osakaWalkingFoodTour } from "../../../lib/klook-links";
+import {
+  shinsekaiNightFoodTour,
+  akibaKartShinsekaiGoKart,
+  osakaWalkingFoodTour,
+  klookEsim,
+  type KlookSameDayCard,
+} from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { spaWorldTicket } from "../../../lib/klook-links-a35";
 
 // Task jtk-20261203-A35 (day 7, run 28 Nov 2026). Every figure is from Spa World's own
@@ -23,13 +30,42 @@ import { spaWorldTicket } from "../../../lib/klook-links-a35";
 // the late-night window is 24:00–5:00 and the ¥150 bathing tax applies to junior high and up only, and
 // tickets bought in advance can be settled in the app at exit (no queue at the exit machines).
 const ROUTE = "/guides/attractions/spa-world-osaka-tickets";
-const CHECKED = checkedLabel("2026-12-07");
-const CHECKED_ISO = "2026-12-07";
+// 22 Dec 2026 (task jtk-20261222-C01, second title change): /info/ryokin/ and /info/eigyo/ re-read by node fetch.
+// Onsen only 1,500 / 1,000 every day; with pool 2,000 / 1,200 weekdays, 2,700 / 1,700 weekends and holidays and
+// 2,700 / 1,700 every day 25 Dec–3 Jan; baths 10:00 to 8:45 next morning. The pool maintenance closure
+// (30 Nov–13 Dec) has ended. "spa world osaka price" is the landed query, so it leads the title.
+const CHECKED = checkedLabel("2026-12-22");
+const CHECKED_ISO = "2026-12-22";
+
+// Same-day cards under the answer (no prices): Shinsekai food tour, Shinsekai kart and the Klook eSIM.
+const SAME_DAY_CARDS: KlookSameDayCard[] = [
+  {
+    kind: "Food tour",
+    label: shinsekaiNightFoodTour.title,
+    why: "Spa World is at the edge of Shinsekai, so the evening food walk starts a few minutes from the baths.",
+    ctaLabel: "Check the Shinsekai food tour →",
+    url: shinsekaiNightFoodTour.url,
+  },
+  {
+    kind: "Go-kart",
+    label: akibaKartShinsekaiGoKart.title,
+    why: "The Shinsekai shop starts at the Tsutenkaku end of the city, by Spa World; a driving permit is needed.",
+    ctaLabel: "Check the Shinsekai kart →",
+    url: akibaKartShinsekaiGoKart.url,
+  },
+  {
+    kind: "eSIM",
+    label: "Klook Japan eSIM",
+    why: "The pool hours change by date — check Spa World's calendar on your phone before you go.",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+  },
+];
 const OFFICIAL = "https://www.spaworld.co.jp/info/ryokin/";
 const HOURS = "https://www.spaworld.co.jp/info/eigyo/";
 // C01 (7 Dec 2026): "spa world osaka tickets" + the official price and hours lead; the Google top 3 are
 // Headout / Klook listings titled "Spa World Osaka Tickets" / "Admission Ticket".
-const TITLE = "Spa World Osaka Tickets: ¥1,500 Onsen, Hours 10:00–8:45";
+const TITLE = "Spa World Osaka Price 2026: ¥1,500 Onsen, ¥2,000–¥2,700 Pool";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -40,9 +76,9 @@ export default function SpaWorldOsakaTicketsPage({ updated }: { updated: PageUpd
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Spa World Osaka Tickets"
+      crumb="Spa World Osaka Price"
       title={TITLE}
-      description="Spa World Osaka tickets: ¥1,500 onsen; ¥2,000 weekdays or ¥2,700 weekends with the pool (pool shut to 13 Dec). Baths 10:00 to 8:45 next day; no tattoos."
+      description="Spa World Osaka price 2026: ¥1,500 onsen day pass any day; with the pool ¥2,000 weekdays, ¥2,700 weekends. Baths 10:00 to 8:45 next day; no tattoos."
       h1={TITLE}
       subtitle="The 24-hour onsen and pool complex by Shinsekai: what each ticket covers, the late-night charge, opening hours and the tattoo ban."
       badges={[`Checked ${CHECKED}`, "From ¥1,500", "Shinsekai, Osaka"]}
@@ -50,12 +86,12 @@ export default function SpaWorldOsakaTicketsPage({ updated }: { updated: PageUpd
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>Spa World Osaka tickets cost ¥1,500 for the onsen only</strong> (junior high school and up;
+            <strong>The Spa World Osaka price is ¥1,500 for the onsen only</strong> (junior high school and up;
             ¥1,000 for elementary age and younger) on any day, and the baths are open{" "}
             <strong>10:00 until 8:45 the next morning</strong>. With the pool it is ¥2,000 on weekdays and ¥2,700 on
-            weekends and holidays, and ¥2,700 every day from 25 December to 3 January; the pool area is closed for
-            maintenance until 13 December 2026. You can buy the ticket at the counter on the day, and entering,
-            leaving or staying between 24:00 and 5:00 adds ¥1,300 plus ¥150 bathing tax.
+            weekends and holidays, and ¥2,700 every day from 25 December to 3 January. You can buy the ticket at the
+            counter on the day, and entering, leaving or staying between 24:00 and 5:00 adds ¥1,300 plus ¥150
+            bathing tax.
           </p>
           <p className={styles.bodyText}>
             Towels and loungewear are included. People with tattoos, including tattoo stickers, are not admitted.
@@ -65,6 +101,7 @@ export default function SpaWorldOsakaTicketsPage({ updated }: { updated: PageUpd
         </>
       }
       main={{ href: spaWorldTicket.url, label: "Check Spa World tickets on Klook →" }}
+      underMainCta={<KlookSameDayCards heading="What else to book for a Shinsekai evening" cards={SAME_DAY_CARDS} />}
       stats={[
         { label: "Onsen only", value: "¥1,500" },
         { label: "With pool (weekday)", value: "¥2,000" },
@@ -178,7 +215,7 @@ export default function SpaWorldOsakaTicketsPage({ updated }: { updated: PageUpd
       }
       faq={[
         {
-          q: "How much are Spa World Osaka tickets?",
+          q: "How much is Spa World Osaka?",
           a: `¥1,500 for the onsen only (¥1,000 for elementary age and younger) on any day, or with the pool ¥2,000 on weekdays and ¥2,700 on weekends and holidays (¥2,700 every day 25 December–3 January). Checked on spaworld.co.jp, ${CHECKED}.`,
         },
         {
@@ -191,7 +228,7 @@ export default function SpaWorldOsakaTicketsPage({ updated }: { updated: PageUpd
         },
         {
           q: "Is the Spa World pool open in December?",
-          a: "Not until 14 December 2026: the pool area is closed for maintenance from 30 November to 13 December. After that it runs 10:00–19:00 on weekdays and 10:00–22:00 on weekends and holidays, and 10:00–22:00 every day from 25 December to 11 January. The baths stay open throughout.",
+          a: "Yes, again from 14 December 2026, after a maintenance closure from 30 November to 13 December. It runs 10:00–19:00 on weekdays and 10:00–22:00 on weekends and holidays, and 10:00–22:00 every day from 25 December to 11 January. The with-pool ticket is ¥2,000 on weekdays and ¥2,700 on weekends, holidays and 25 December–3 January.",
         },
         {
           q: "Does Spa World allow tattoos?",

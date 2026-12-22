@@ -1713,7 +1713,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/spa-world-osaka-tickets",
     badge: "Tickets",
-    title: "Spa World Osaka Tickets: ¥1,500 Onsen, Hours 10:00–8:45",
+    title: "Spa World Osaka Price 2026: ¥1,500 Onsen, ¥2,000–¥2,700 Pool",
     desc: "Shinsekai: onsen ¥1,500, with pool ¥2,000 weekdays / ¥2,700 weekends (¥2,700 every day 25 Dec–3 Jan); baths 10:00 to 8:45 next morning; no tattoos.",
     group: "tickets",
     city: "osaka",
@@ -1842,7 +1842,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/tokyo-dome-city-attractions-tickets",
     badge: "Tickets",
-    title: "¥4,900–5,800 Passport: Tokyo Dome City Attractions Tickets",
+    title: "Tokyo Dome City Tickets: Pass ¥4,900, Thunder Dolphin ¥1,800",
     desc: "Free entry beside Tokyo Dome; one-day passport ¥4,900–5,800 for adults by date; Thunder Dolphin ¥1,800; December weekdays 11:00–19:00.",
     group: "parks",
     city: "tokyo",
@@ -1940,7 +1940,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/kiroro-lift-ticket",
     badge: "Ski",
-    title: "Kiroro Lift Ticket 2026-27: Price, Opening & Sapporo Bus",
+    title: "Kiroro Lift Ticket 2026-27: 1 Day ¥9,200, 3 Days ¥27,600",
     desc: "Opens 28 Nov 2026: ¥9,200 a day for adults from 12 Dec, ¥5,800 early, 4 hours ¥7,800; a ¥500 KIROCA deposit; the shuttle package from Sapporo.",
     group: "experiences",
     city: "other",
@@ -1972,7 +1972,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/sapporo-kokusai-lift-ticket",
     badge: "Ski",
-    title: "Sapporo Kokusai Ski Resort 2026-27: Lift Ticket Price & Bus",
+    title: "Sapporo Kokusai Lift Ticket 2026-27: 1-Day Pass ¥7,000",
     desc: "Above Jozankei: ¥7,000 a day for adults or ¥6,700 online, ¥2,800 for elementary pupils; season 20 Nov 2026 to 5 May 2027; ¥500 card deposit.",
     group: "experiences",
     city: "other",

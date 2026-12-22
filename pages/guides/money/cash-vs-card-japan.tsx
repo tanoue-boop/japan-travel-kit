@@ -294,8 +294,8 @@ const faqItems = [
     a: `More card, on the only official measure of it — but not by enough to leave the cash at home. Japan's Ministry of Economy, Trade and Industry calculated the country's cashless payment ratio for ${METI.year} at ${METI.ratio} of consumer spending, or ${METI.amount}, published ${METI.published}; credit cards were ${METI.creditShare} of that total (${METI.creditAmount}) and code payments ${METI.codeShare}. The ministry revised its method for this calculation, so the comparable figure for the previous year is ${METI.previousYear} rather than the 42.8% published for 2024 under the old denominator. What the ratio does not tell you is which of your own payments fall in the remaining share: temple admissions, market stalls, small independent restaurants and most local buses, which is where the yen in your pocket goes.`,
   },
   {
-    q: "Should I travel to Japan with cash or a credit card?",
-    a: `Both, with a job for each. The card is for everything with a published brand list — hotels, chains, department stores, taxis, convenience stores, airport trains and the ticket gates of Tokyo Metro, Toei and nine other Kanto operators — and for the big costs you can settle before you fly. The cash is for the places that publish nothing: Kiyomizu-dera's FAQ covers who pays its admission and says nothing about how, Tsukiji Outer Market's own shop directory shows shops that take cash only or set a ¥5,000 minimum on a card, and buses outside the city tap schemes still want coins or an IC card. Travelling to Japan with cash or a credit card alone both work badly for the same reason: each leaves out a part of the day. Operator pages checked ${CHECKED}.`,
+    q: "Cash or card in Japan: which should I use?",
+    a: `Both, card first: a card covers 5 of the 10 everyday places in this guide, and ${DAILY.mid} in cash a day covers the rest on a mid-range trip. The card is for everything with a published brand list — hotels, chains, department stores, taxis, convenience stores, airport trains and the ticket gates of Tokyo Metro, Toei and nine other Kanto operators — and for the big costs you can settle before you fly. The cash is for the places that publish nothing: Kiyomizu-dera's FAQ covers who pays its admission and says nothing about how, Tsukiji Outer Market's own shop directory shows shops that take cash only or set a ¥5,000 minimum on a card, and buses outside the city tap schemes still want coins or an IC card. Travelling to Japan with cash or a credit card alone both work badly for the same reason: each leaves out a part of the day. Operator pages checked ${CHECKED}.`,
   },
   {
     q: "Can I pay temple and shrine admission by card in Japan?",
@@ -344,10 +344,12 @@ const faqItems = [
 // seen for ("can i rely on cards instead of cash in japan"), and the opening counts the by-place
 // table: card yes at 5 of its 10 places, cash or IC card at the other 5. Was "Cash vs Card in Japan
 // 2026: Can You Rely on Cards?". Unrelated "sushi and credit card" impressions are not targeted.
+// 22 Dec 2026 (task jtk-20261222-C01): the title has changed five times, so it stays. The H1,
+// description, opening and FAQ now open with "cash or card in Japan" and the 5-of-10 / yen-a-day answer.
 const pageTitle = "Can You Rely on Cards in Japan? Cash vs Card 2026";
 const pageDescription =
-  "Can you rely on cards instead of cash in Japan? Yes at 5 of 10 everyday places; temples, stalls, local buses, rural inns and JR East gates want yen.";
-const headline = "Can You Rely on Cards Instead of Cash in Japan? Cash vs Card 2026 and How Much Yen to Carry";
+  "Cash or card in Japan? Card first: it works at 5 of 10 everyday places. Carry ¥3,000–¥5,000 cash a day for temples, stalls, local buses and rural inns.";
+const headline = "Can You Rely on Cards in Japan? Cash or Card: Card at 5 of 10 Places, ¥3,000–¥5,000 Cash a Day";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/money/cash-vs-card-japan") } });
 
@@ -419,7 +421,7 @@ export default function CashVsCardJapanPage({ updated }: { updated: PageUpdated 
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Can You Rely on Cards Instead of Cash in Japan? <br />Cash vs Card 2026 &amp; How Much Yen to Carry
+            Can You Rely on Cards in Japan? <br />Cash or Card: Card at 5 of 10 Places, ¥3,000–¥5,000 Cash a Day
           </h1>
           <p className={styles.heroSubtitle}>
             Cashless now covers most Japanese spending — and almost none of the places a visitor
@@ -450,9 +452,9 @@ export default function CashVsCardJapanPage({ updated }: { updated: PageUpdated 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              Yes, in most cities you can rely on cards instead of cash in Japan: of the 10 everyday places
-              in our table below, a card works at 5 — convenience stores, hotels, taxis, the Tokyo Metro and
-              Toei gates, and newer vending machines.
+              Cash or card in Japan: use a card first and carry {DAILY.mid} in cash a day on a mid-range
+              trip. Of the 10 everyday places in our table below, a card works at 5 — convenience stores,
+              hotels, taxis, the Tokyo Metro and Toei gates, and newer vending machines.
             </strong>{" "}
             The other 5 still want yen or an IC card: temple and shrine gates (¥200–¥800 admissions), most
             street-food and market stalls, local buses such as Kyoto City Bus (¥230, cash or IC card only),
