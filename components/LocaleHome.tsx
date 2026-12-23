@@ -180,6 +180,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/usj-tickets-express-pass",
           "/zh-tw/guides/attractions/tokyo-joypolis-tickets",
           "/zh-tw/guides/attractions/sanrio-puroland-tickets",
+          "/zh-tw/guides/attractions/hirakata-park-tickets",
           "/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
         ],
       },
@@ -349,6 +350,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "入場券 ¥1,700、設施無限暢玩的通行證 ¥6,000，玩到第 5 項就回本。21 項設施中 13 項有身高限制。",
       "/zh-tw/guides/attractions/sanrio-puroland-tickets":
         "三麗鷗彩虹樂園一日護照現場 ¥3,900–¥6,900（依日期），線上 e-Passport 便宜 ¥100 且含入園預約。優先入場 PUROPASS ¥1,500，從新宿搭京王線約 30 分鐘。",
+      "/zh-tw/guides/attractions/hirakata-park-tickets":
+        "枚方公園（枚方遊樂園）在大阪與京都之間的京阪電車沿線，成人入園＋Free Pass 線上 ¥5,300、僅入園 ¥1,900。2026 年 12 月 1～4 日、7～11 日與 17 日休園，週末及 12 月 19 日起營業 10:00～20:00。",
       "/zh-tw/guides/attractions/mt-fuji-day-tour-from-tokyo":
         "四種行程比較：只去富士山，還是加上箱根、五合目是什麼，以及一天要多久。",
       "/zh-tw/guides/attractions/kawaguchiko-day-trip-from-tokyo":
@@ -552,6 +555,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/usj-tickets-express-pass",
           "/zh-cn/guides/attractions/tokyo-joypolis-tickets",
           "/zh-cn/guides/attractions/sanrio-puroland-tickets",
+          "/zh-cn/guides/attractions/hirakata-park-tickets",
           "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
         ],
       },
@@ -721,6 +725,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "入场券 ¥1,700、设施无限次乘坐的通票 ¥6,000，玩到第 5 项就回本。21 项设施中 13 项有身高限制。",
       "/zh-cn/guides/attractions/sanrio-puroland-tickets":
         "三丽鸥彩虹乐园一日护照现场 ¥3,900–¥6,900（按日期），线上 e-Passport 便宜 ¥100 且含入园预约。优先入场 PUROPASS ¥1,500，从新宿乘京王线约 30 分钟。",
+      "/zh-cn/guides/attractions/hirakata-park-tickets":
+        "枚方公园（枚方游乐园）在大阪与京都之间的京阪电车沿线，成人入园＋Free Pass 网上 ¥5,300、仅入园 ¥1,900。2026 年 12 月 1～4 日、7～11 日和 17 日为闭园日，周末及 12 月 19 日起营业 10:00～20:00。",
       "/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo":
         "四种行程比较：富士山周边游还是加箱根、五合目是什么，以及行程总时长。",
       "/zh-cn/guides/attractions/kawaguchiko-day-trip-from-tokyo":
@@ -938,6 +944,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/usj-tickets-express-pass",
           "/ko/guides/attractions/tokyo-joypolis-tickets",
           "/ko/guides/attractions/sanrio-puroland-tickets",
+          "/ko/guides/attractions/hirakata-park-tickets",
           "/ko/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
         ],
       },
@@ -1161,6 +1168,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "입장권 ¥1,700, 전 어트랙션 패스포트 ¥6,000으로 5번째 어트랙션부터 이득. 21개 중 13개에 키 제한이 있습니다.",
       "/ko/guides/attractions/sanrio-puroland-tickets":
         "성인 1일 패스포트 현장 ¥3,900~¥6,900(날짜별), 온라인 e-Passport는 ¥100 저렴하고 입장 예약 포함. 우선 입장 PUROPASS ¥1,500, 신주쿠에서 게이오선 약 30분.",
+      "/ko/guides/attractions/hirakata-park-tickets":
+        "오사카와 교토 사이 게이한 전철 노선의 유원지로, 입장권과 프리패스 세트는 성인 온라인 ¥5,300, 입장권만은 ¥1,900입니다. 2026년 12월 1~4일, 7~11일, 17일은 휴원일이고, 주말과 12월 19일부터는 10:00~20:00에 운영합니다.",
       "/ko/guides/attractions/hakone-free-pass":
         "신주쿠 출발 2일권 ¥7,100, 하코네를 하루에 일주해도 이득입니다. 로망스카 별도, 디지털과 종이 티켓 비교.",
       "/ko/guides/attractions/hakone-ryokan-private-onsen":
@@ -1300,6 +1309,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/usj-tickets-express-pass",
           "/th/guides/attractions/tokyo-joypolis-tickets",
           "/th/guides/attractions/sanrio-puroland-tickets",
+          "/th/guides/attractions/hirakata-park-tickets",
           "/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
         ],
       },
@@ -1521,6 +1531,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "ค่าเข้า ¥1,700 และ Passport เล่นไม่จำกัด ¥6,000 คุ้มตั้งแต่เครื่องที่ 5 และ 13 จาก 21 เครื่องเล่นมีเกณฑ์ส่วนสูง",
       "/th/guides/attractions/sanrio-puroland-tickets":
         "Day Passport ผู้ใหญ่ที่หน้างาน ¥3,900–¥6,900 ตามวัน e-Passport ออนไลน์ถูกกว่า ¥100 และรวมการจองเวลาเข้าชม PUROPASS เข้าก่อน ¥1,500 จากชินจูกุสาย Keio ประมาณ 30 นาที",
+      "/th/guides/attractions/hirakata-park-tickets":
+        "สวนสนุกริมทางรถไฟเคฮันระหว่างโอซาก้ากับเกียวโต ตั๋วเข้าสวน + Free Pass ผู้ใหญ่ ¥5,300 ออนไลน์ เข้าสวนอย่างเดียว ¥1,900 ปิดทำการ 1–4, 7–11 และ 17 ธ.ค. 2026 และเปิด 10:00–20:00 น. วันเสาร์-อาทิตย์และตั้งแต่ 19 ธ.ค.",
       "/th/guides/attractions/hakone-free-pass":
         "2 วันจากชินจูกุ ¥7,100 เที่ยวฮาโกเน่ครบวงในวันเดียวก็คุ้ม Romancecar จ่ายแยก และเทียบตั๋วดิจิทัลกับกระดาษ",
       "/th/guides/attractions/hakone-ryokan-private-onsen":

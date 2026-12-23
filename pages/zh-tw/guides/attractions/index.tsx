@@ -107,6 +107,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/attractions/usj-tickets-express-pass",
       "/zh-tw/guides/attractions/tokyo-joypolis-tickets",
       "/zh-tw/guides/attractions/sanrio-puroland-tickets",
+      "/zh-tw/guides/attractions/hirakata-park-tickets",
       "/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
     ],
   },
@@ -228,6 +229,8 @@ const BLURBS: Record<string, string> = {
     "台場的 SEGA 室內遊樂園東京JOYPOLIS：入場券 ¥1,700、設施無限暢玩的通行證 ¥6,000（15:00 起傍晚通行證 ¥5,000），玩到第 5 項就回本。21 項設施中 13 項有身高限制，以及與 teamLab Planets 排在同一天的台場行程。",
   "/zh-tw/guides/attractions/sanrio-puroland-tickets":
     "多摩中心的室內樂園三麗鷗彩虹樂園：成人一日護照現場 ¥3,900–¥6,900（依日期），線上 e-Passport 便宜 ¥100 且含入園預約。優先入場 PUROPASS ¥1,500、所需時間，以及從新宿搭京王線約 30 分鐘。",
+  "/zh-tw/guides/attractions/hirakata-park-tickets":
+    "枚方公園（京阪官方中文名稱：枚方遊樂園）門票 2026：成人入園＋Free Pass 線上 ¥5,300、現場 ¥5,400，僅入園線上 ¥1,900、現場 ¥2,000，小學生含 Free Pass ¥4,500、2 歲以上幼兒 ¥3,200。12 月營業日曆（1～4 日、7～11 日、17 日休園，24～25 日營業到 21:00），就在京阪電車枚方公園車站旁。",
   "/zh-tw/guides/attractions/shirakawago-winter-light-up":
     "白川鄉冬季點燈：2027 年 1 月 11、17、24、31 日，17：30–19：30，完全預約制、當天不售入場券。五種參加方式、濃飛巴士（¥13,000 起）與北陸鐵道（¥18,500）點燈巴士，以及展望台入場券怎麼取得。",
   "/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":

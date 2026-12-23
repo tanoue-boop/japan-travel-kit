@@ -961,6 +961,16 @@ const SEARCH_TERMS = {
     ko: "도쿄 전망대",
     th: "จุดชมวิวโตเกียว",
   },
+  // Added 2026-12-23 (TR01, jtk-20261224): Hirakata Park as Keihan's own pages and the market results
+  // write it — 히라카타 파크 (keihan.co.jp/travel/kr, pelago ko, trazy ko), 枚方公園 / 枚方公园 (the term
+  // keihan.co.jp/travel/tw and /cn results, osaka-info tw and gltjp come back under) and the Latin
+  // Hirakata Park in Thai results.
+  "/guides/attractions/hirakata-park-tickets": {
+    "zh-tw": "枚方公園門票",
+    "zh-cn": "枚方公园门票",
+    ko: "히라카타 파크 입장권",
+    th: "Hirakata Park",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

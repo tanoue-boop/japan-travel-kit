@@ -2110,6 +2110,27 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     koTitle: "오사카 고카트 2026: 아키바 예약·가격·국제면허",
     koLabel: "오사카 고카트",
   },
+  // Added 2026-12-23 (task jtk-20261224-TR01): Hirakata Park tickets (Klook sale through the page's
+  // ad id on 22 Dec from a Hong Kong buyer; English page 126 impressions in 28 days at 6.4) with the
+  // December calendar before the New Year visits. Titles carry each market's terms: 히라카타 파크
+  // 입장권 프리패스 (keihan.co.jp/travel/kr, pelago, trazy), 枚方公園 門票 遊樂園 京阪
+  // (keihan.co.jp/travel/tw, osaka-info, gltjp, hk.trip.com), 枚方公园 门票 游乐园
+  // (keihan.co.jp/travel/cn, gltjp) and Hirakata Park ตั๋ว สวนสนุก.
+  {
+    en: "/guides/attractions/hirakata-park-tickets",
+    zhTw: "/zh-tw/guides/attractions/hirakata-park-tickets",
+    zhTitle: "枚方公園門票 2026：遊樂園 Free Pass 價格與營業時間",
+    zhLabel: "枚方公園門票",
+    zhCn: "/zh-cn/guides/attractions/hirakata-park-tickets",
+    zhCnTitle: "枚方公园门票 2026：游乐园 Free Pass 价格与营业时间",
+    zhCnLabel: "枚方公园门票",
+    ko: "/ko/guides/attractions/hirakata-park-tickets",
+    koTitle: "히라카타 파크 입장권 2026: 프리패스 가격, 운영 시간",
+    koLabel: "히라카타 파크 입장권",
+    th: "/th/guides/attractions/hirakata-park-tickets",
+    thTitle: "ตั๋ว Hirakata Park 2026: ราคา Free Pass สวนสนุก",
+    thLabel: "ตั๋ว Hirakata Park",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",
