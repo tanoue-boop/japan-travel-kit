@@ -68,7 +68,7 @@ const faq: FaqItem[] = [
 const related: RelatedItem[] = [
   { href: "/th/guides/transport/tokyo-to-kyoto", title: "ชินคันเซ็นจากโตเกียวไปเกียวโต 2026: ราคา" },
   { href: "/th/guides/transport/kyoto-to-tokyo-shinkansen", title: "ชินคันเซ็นจากเกียวโตไปโตเกียว 2026: ราคา" },
-  { href: "/guides/transport/how-to-book-shinkansen-tickets-online", title: "จองตั๋วชินคันเซ็นออนไลน์: เว็บไซต์ JR เทียบกับ Japan Bullet Train (ภาษาอังกฤษ)" },
+  { href: "/th/guides/transport/how-to-book-shinkansen-tickets-online", title: "วิธีจองตั๋วชินคันเซ็นออนไลน์ 2026: 6 ช่องทาง ราคา และกฎสัมภาระ" },
   { href: "/guides/transport/shinkansen-seat-reservation-luggage", title: "จองที่นั่งพร้อมพื้นที่วางสัมภาระขนาดใหญ่บนชินคันเซ็น: ประเภทที่นั่งและข้อกำหนดค่าธรรมเนียม ¥1,000 (ภาษาอังกฤษ)" },
   { href: "/th/guides/transport/tokyo-to-osaka-shinkansen", title: "ชินคันเซ็นจากโตเกียวไปโอซาก้า 2026: ราคา" },
   { href: "/guides/transport/kyoto-transportation", title: "ค่ารถบัสและรถไฟใต้ดินเกียวโต 2026: บัส ¥230 รถไฟใต้ดิน ¥220–¥360 (ภาษาอังกฤษ)" },
@@ -191,7 +191,7 @@ export default function ThTokyoKyotoTicketBookingPage({ updated }: { updated: Pa
           <strong>สแกนที่ประตูตรวจตั๋วชินคันเซ็นที่มีสัญลักษณ์ QR และสแกนอีกครั้งที่เกียวโต</strong> ชินคันเซ็นโทไคโดเป็นสายที่ใช้ QR Codeของ Japan Bullet Train แทนตั๋วได้ จึงไม่ต้องรับตั๋วกระดาษ ขึ้นรถได้ที่โตเกียวหรือชินางาวะ ทั้งสองสถานีอยู่ในรายการเส้นทางของ Japan Bullet Train ถ้าพลาดรถไฟที่จองแบบระบุที่นั่งไว้ ยังนั่งแบบไม่ระบุที่นั่งในรถไฟเที่ยวหลังของวันเดียวกันได้
         </p>
         <p className={styles.bodyText}>
-          กำลังวางแผนเดินทางขากลับใช่ไหม? คู่มือ <Link href="/th/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>ชินคันเซ็น เกียวโต โตเกียว</Link> อธิบายวิธีเดินทางจากเกียวโตไปโตเกียว และ <Link href="/guides/transport/how-to-book-shinkansen-tickets-online" style={linkStyle}>วิธีจองตั๋วชินคันเซ็นออนไลน์ (ภาษาอังกฤษ)</Link> เปรียบเทียบเว็บไซต์จองตั๋วทั้งหมด ถ้าต้องการเทียบชินคันเซ็น รถบัสกลางคืน และเครื่องบิน ดู <Link href="/th/guides/transport/tokyo-to-kyoto" style={linkStyle}>วิธีเดินทางโตเกียว ไป เกียวโต</Link>
+          กำลังวางแผนเดินทางขากลับใช่ไหม? คู่มือ <Link href="/th/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>ชินคันเซ็น เกียวโต โตเกียว</Link> อธิบายวิธีเดินทางจากเกียวโตไปโตเกียว และ <Link href="/th/guides/transport/how-to-book-shinkansen-tickets-online" style={linkStyle}>วิธีจองตั๋วชินคันเซ็นออนไลน์</Link> เปรียบเทียบเว็บไซต์จองตั๋วทั้งหมด ถ้าต้องการเทียบชินคันเซ็น รถบัสกลางคืน และเครื่องบิน ดู <Link href="/th/guides/transport/tokyo-to-kyoto" style={linkStyle}>วิธีเดินทางโตเกียว ไป เกียวโต</Link>
         </p>
       </section>
 

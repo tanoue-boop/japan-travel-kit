@@ -162,6 +162,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/transport/tokyo-to-kyoto",
       "/zh-tw/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
       "/zh-tw/guides/transport/smartex-guide",
+      "/zh-tw/guides/transport/how-to-book-shinkansen-tickets-online",
       "/zh-tw/guides/transport/osaka-metro-pass",
       "/zh-tw/guides/attractions/tokyo-subway-ticket",
       "/zh-tw/guides/transport/tokyo-wide-pass",
@@ -324,6 +325,8 @@ const BLURBS: Record<string, string> = {
     "東京到京都新幹線購票：smartEX 希望號指定席 ¥13,970，Japan Bullet Train 英文購票 ¥16,550 起。乘車日 1 個月前 10:00 開賣，每天 154 班，用 QR 碼通過東京與京都的驗票閘門。",
   "/zh-tw/guides/transport/smartex-guide":
     "smartEX 教學：JR 官方新幹線訂票服務免年費，可用通過 3-D Secure 驗證的海外信用卡註冊。東海道、山陽、九州新幹線乘車 1 個月前日本時間 10:00 開賣，東京到京都希望號指定席 ¥13,970，用 QR Code 或 IC 卡進站，不能與 JR Pass 併用。",
+  "/zh-tw/guides/transport/how-to-book-shinkansen-tickets-online":
+    "新幹線訂票購票教學：乘車 1 個月前日本時間 10:00 開賣，東京到京都希望號指定席 ¥13,970。比較 smartEX 等 4 個 JR 網站（不收手續費）與 Japan Bullet Train（每人每趟 ¥1,830–¥3,430），自由席 ¥13,320，三邊合計 161–250 公分的行李須預約特大行李放置處附設座位。",
   "/zh-tw/guides/transport/osaka-metro-pass":
     "大阪地鐵一日券：Enjoy Eco Card 平日 ¥820、週末 ¥620、兒童 ¥310，平日搭第 4 次 ¥240 區間起就划算。26 小時券與 48 小時券已停售，兩天改用 ¥1,200 的 Yoh-okoshi 30h Pass，以及與大阪周遊卡的比較。",
   "/zh-tw/guides/attractions/tokyo-subway-ticket":

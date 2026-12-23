@@ -68,7 +68,7 @@ const faq: FaqItem[] = [
 const related: RelatedItem[] = [
   { href: "/ko/guides/transport/tokyo-to-kyoto", title: "도쿄 교토 신칸센 2026: 가격, 소요 시간, 가장 싼 방법" },
   { href: "/ko/guides/transport/kyoto-to-tokyo-shinkansen", title: "교토 도쿄 신칸센 요금 2026: 13,970엔·2시간 12분" },
-  { href: "/guides/transport/how-to-book-shinkansen-tickets-online", title: "신칸센 온라인 예매: JR 사이트와 Japan Bullet Train 비교(영어)" },
+  { href: "/ko/guides/transport/how-to-book-shinkansen-tickets-online", title: "신칸센 예약 방법 2026: 온라인 예약 6가지·스마트EX·요금" },
   { href: "/guides/transport/shinkansen-seat-reservation-luggage", title: "신칸센 대형 수하물 보관 공간이 있는 좌석 예매: 좌석과 ¥1,000 규정(영어)" },
   { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", title: "도쿄 오사카 신칸센 요금·가격 2026: 14,720엔·2시간 27분" },
   { href: "/guides/transport/kyoto-transportation", title: "교토 버스·지하철 요금 2026: 버스 ¥230, 지하철 ¥220~¥360(영어)" },
@@ -206,7 +206,7 @@ export default function KoTokyoKyotoTicketBookingPage({ updated }: { updated: Pa
         <p className={styles.bodyText}>
           반대 방향의 이동 방법은{" "}
           <Link href="/ko/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>교토~도쿄 신칸센</Link> 가이드에 정리했으며,{" "}
-          <Link href="/guides/transport/how-to-book-shinkansen-tickets-online" style={linkStyle}>신칸센 온라인 예매 방법(영어)</Link>
+          <Link href="/ko/guides/transport/how-to-book-shinkansen-tickets-online" style={linkStyle}>신칸센 예약 방법</Link>
           에서 예매 사이트를 모두 비교합니다. 교토를 지나 신오사카까지 간다면 같은 노조미의 요금과 소요 시간을{" "}
           <Link href="/ko/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>도쿄~오사카 신칸센</Link> 가이드에서
           확인하세요. 교토에 도착하기 전에 나고야에서 내린다면 같은 방법으로 예매하며, 요금과 소요 시간은{" "}

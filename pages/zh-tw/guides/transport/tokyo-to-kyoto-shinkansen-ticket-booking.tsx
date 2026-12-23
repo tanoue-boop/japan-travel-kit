@@ -68,7 +68,7 @@ const faq: FaqItem[] = [
 const related: RelatedItem[] = [
   { href: "/zh-tw/guides/transport/tokyo-to-kyoto", title: "東京到京都新幹線 2026：票價、車程時間與最便宜的方式" },
   { href: "/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen", title: "京都到東京新幹線 2026：票價、車程時間與購票方式" },
-  { href: "/guides/transport/how-to-book-shinkansen-tickets-online", title: "新幹線線上購票：JR 官方網站與 Japan Bullet Train 比較（英文）" },
+  { href: "/zh-tw/guides/transport/how-to-book-shinkansen-tickets-online", title: "新幹線訂票購票教學 2026：6 種線上訂票方式與票價" },
   { href: "/guides/transport/shinkansen-seat-reservation-luggage", title: "新幹線大型行李座位預約：座位與 ¥1,000 規定（英文）" },
   { href: "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen", title: "東京到大阪新幹線票價、時間 2026：¥14,720、約 2 小時 27 分" },
   { href: "/guides/transport/kyoto-transportation", title: "京都公車與地鐵票價 2026：公車 ¥230、地鐵 ¥220–¥360（英文）" },
@@ -205,7 +205,7 @@ export default function ZhTwTokyoKyotoTicketBookingPage({ updated }: { updated: 
           從京都返回東京？
           <Link href="/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>京都到東京的新幹線</Link>
           攻略整理了回程的交通資訊；
-          <Link href="/guides/transport/how-to-book-shinkansen-tickets-online" style={linkStyle}>新幹線線上購票方式（英文）</Link>
+          <Link href="/zh-tw/guides/transport/how-to-book-shinkansen-tickets-online" style={linkStyle}>新幹線線上購票方式</Link>
           則比較了所有購票網站。經過京都繼續坐到新大阪的話，同一班希望號的票價與車程請看
           <Link href="/zh-tw/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>東京到大阪新幹線</Link>
           攻略。想比較新幹線、夜行巴士與飛機，請看

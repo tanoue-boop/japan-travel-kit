@@ -71,7 +71,7 @@ const faq: FaqItem[] = [
 ];
 
 const related: RelatedItem[] = [
-  { href: "/guides/transport/how-to-book-shinkansen-tickets-online", title: "新干线网上购票：JR 官网和 Japan Bullet Train 对比（英文）" },
+  { href: "/zh-cn/guides/transport/how-to-book-shinkansen-tickets-online", title: "新干线订票 2026：网上订票 6 种方式、票价与车票怎么买" },
   { href: "/guides/transport/shinkansen-guide", title: "新干线攻略 2026：车票、通票和第一次乘坐须知（英文）" },
   { href: "/zh-cn/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking", title: "东京到京都 新干线 订票 2026：¥13,970 票价与购票时间" },
   { href: "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen", title: "东京到大阪新干线要多久？2小时27分・票价14,720日元" },
@@ -385,7 +385,7 @@ export default function ZhCnSmartexGuidePage({ updated }: { updated: PageUpdated
           <strong>Japan Bullet Train 更简单，smartEX 更便宜。</strong>在 smartEX 要自己注册、通过信用卡的 3-D Secure 验证、自己选座，只付
           JR 票价。Japan Bullet Train 不需要铁路会员账号，也能订 JR 东日本的列车，最早 5 个月前受理申请，在 1 个月前日本时间 10:00
           代订，再通过电子邮件发送二维码，费用是每人每趟单程 {JBT_FEE}。两个人往返要付四次。包括 JR 东日本和 JR 西日本官网在内的完整对比，请看
-          <Link href="/guides/transport/how-to-book-shinkansen-tickets-online" hrefLang="en" style={linkStyle}>新干线网上购票方法（英文）</Link>。
+          <Link href="/zh-cn/guides/transport/how-to-book-shinkansen-tickets-online" style={linkStyle}>新干线网上购票方法</Link>。
         </p>
       </section>
 

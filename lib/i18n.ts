@@ -2151,6 +2151,27 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Fujiten Snow Resort 2026-27: ราคาบัตรลิฟต์สกี ลานสกีภูเขาไฟฟูจิ",
     thLabel: "บัตรลิฟต์สกี Fujiten",
   },
+  // Added 2026-12-23 (task jtk-20261224-TR03): how to book Shinkansen tickets online (English page 563 impressions
+  // in 28 days at 22.7; Klook Tokyo–Kyoto shinkansen sales on 21 Dec), linked with the smartex-guide and
+  // tokyo-to-kyoto-shinkansen-ticket-booking editions. Titles carry each market's terms: 신칸센 예약 방법 / 신칸센
+  // 온라인 예약 / 스마트EX (japan-bullettrain ko, todolist-japan, navitime ko), 新幹線訂票 / 線上訂票 / 購票教學
+  // (funliday, japan-bullettrain zh-tw, uptogo), 新干线订票 / 网上订票 / 怎么买 (japan-bullettrain zh-cn, jeepe) and
+  // จองตั๋วชินคันเซ็น / วิธีจอง / ออนไลน์ (trvlogue, jr-shinkansen.net th, th.trip.com).
+  {
+    en: "/guides/transport/how-to-book-shinkansen-tickets-online",
+    zhTw: "/zh-tw/guides/transport/how-to-book-shinkansen-tickets-online",
+    zhTitle: "新幹線訂票購票教學 2026：6 種線上訂票方式與票價",
+    zhLabel: "新幹線訂票購票教學",
+    zhCn: "/zh-cn/guides/transport/how-to-book-shinkansen-tickets-online",
+    zhCnTitle: "新干线订票 2026：网上订票 6 种方式、票价与车票怎么买",
+    zhCnLabel: "新干线订票",
+    ko: "/ko/guides/transport/how-to-book-shinkansen-tickets-online",
+    koTitle: "신칸센 예약 방법 2026: 온라인 예약 6가지·스마트EX·요금",
+    koLabel: "신칸센 예약 방법",
+    th: "/th/guides/transport/how-to-book-shinkansen-tickets-online",
+    thTitle: "วิธีจองตั๋วชินคันเซ็นออนไลน์ 2026: 6 ช่องทาง ราคา และกฎสัมภาระ",
+    thLabel: "วิธีจองตั๋วชินคันเซ็นออนไลน์",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

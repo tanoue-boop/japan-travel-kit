@@ -71,7 +71,7 @@ const faq: FaqItem[] = [
 ];
 
 const related: RelatedItem[] = [
-  { href: "/guides/transport/how-to-book-shinkansen-tickets-online", title: "신칸센 온라인 예매: JR 사이트와 Japan Bullet Train 비교(영어)" },
+  { href: "/ko/guides/transport/how-to-book-shinkansen-tickets-online", title: "신칸센 예약 방법 2026: 온라인 예약 6가지·스마트EX·요금" },
   { href: "/guides/transport/shinkansen-guide", title: "신칸센 가이드 2026: 티켓, 패스, 처음 타는 사람을 위한 팁(영어)" },
   { href: "/ko/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking", title: "도쿄 교토 신칸센 예매 2026: ¥13,970·예약 방법" },
   { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", title: "도쿄 오사카 신칸센 요금·가격 2026: 14,720엔·2시간 27분" },
@@ -399,7 +399,7 @@ export default function KoSmartexGuidePage({ updated }: { updated: PageUpdated }
           예약하며, 최대 5개월 전부터 신청을 받아 1개월 전 일본 시간 10:00에 예약한 뒤 QR 코드를 이메일로 보내 줍니다. 대신
           1인·편도 1회당 {JBT_FEE}가 듭니다. 두 명이 왕복하면 이 수수료를 네 번 냅니다. JR 동일본과 JR 서일본 공식 사이트까지
           포함한 비교는{" "}
-          <Link href="/guides/transport/how-to-book-shinkansen-tickets-online" hrefLang="en" style={linkStyle}>신칸센 온라인 예매 방법(영어)</Link>
+          <Link href="/ko/guides/transport/how-to-book-shinkansen-tickets-online" style={linkStyle}>신칸센 예약 방법</Link>
           에 있습니다.
         </p>
       </section>

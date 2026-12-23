@@ -71,7 +71,7 @@ const faq: FaqItem[] = [
 ];
 
 const related: RelatedItem[] = [
-  { href: "/guides/transport/how-to-book-shinkansen-tickets-online", title: "จองตั๋วชินคันเซ็นออนไลน์: เทียบเว็บไซต์ JR และ Japan Bullet Train (ภาษาอังกฤษ)" },
+  { href: "/th/guides/transport/how-to-book-shinkansen-tickets-online", title: "วิธีจองตั๋วชินคันเซ็นออนไลน์ 2026: 6 ช่องทาง ราคา และกฎสัมภาระ" },
   { href: "/guides/transport/shinkansen-guide", title: "คู่มือชินคันเซ็น 2026: ตั๋ว พาส และเคล็ดลับสำหรับครั้งแรก (ภาษาอังกฤษ)" },
   { href: "/th/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking", title: "ชินคันเซ็น โตเกียว เกียวโต จองตั๋ว 2026: ราคา" },
   { href: "/th/guides/transport/tokyo-to-osaka-shinkansen", title: "ชินคันเซ็น โตเกียว โอซาก้า 2026: ราคา" },
@@ -394,7 +394,7 @@ export default function ThSmartexGuidePage({ updated }: { updated: PageUpdated }
           และเลือกที่นั่งเอง โดยจ่ายแค่ค่าตั๋ว JR ส่วน Japan Bullet Train ไม่ต้องมีบัญชีสมาชิกรถไฟ จองรถไฟของ JR East ได้ด้วย
           รับคำขอล่วงหน้าได้ถึง 5 เดือนและจองให้ตอน 10:00 น. เวลาญี่ปุ่น 1 เดือนก่อนเดินทาง แล้วส่ง QR Code ทางอีเมล โดยคิด {JBT_FEE}{" "}
           ต่อคนต่อเที่ยวเดียว สองคนเดินทางไป-กลับต้องจ่ายค่าธรรมเนียมนี้ 4 ครั้ง การเปรียบเทียบที่รวมเว็บไซต์ของ JR East และ JR West ด้วยอยู่ใน
-          <Link href="/guides/transport/how-to-book-shinkansen-tickets-online" hrefLang="en" style={linkStyle}>วิธีจองตั๋วชินคันเซ็นออนไลน์ (ภาษาอังกฤษ)</Link>
+          <Link href="/th/guides/transport/how-to-book-shinkansen-tickets-online" style={linkStyle}>วิธีจองตั๋วชินคันเซ็นออนไลน์</Link>
         </p>
       </section>
 

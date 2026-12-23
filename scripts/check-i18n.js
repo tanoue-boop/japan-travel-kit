@@ -980,6 +980,15 @@ const SEARCH_TERMS = {
     ko: "후지텐 스노우 리조트",
     th: "Fujiten Snow Resort",
   },
+  // Added 2026-12-23 (TR03, jtk-20261224): booking Shinkansen tickets online as each market searches it —
+  // 신칸센 예약 방법 (Korea), 新幹線訂票 (Taiwan / Hong Kong), 新干线订票 (Singapore / Malaysia) and
+  // จองตั๋วชินคันเซ็น (Thailand).
+  "/guides/transport/how-to-book-shinkansen-tickets-online": {
+    "zh-tw": "新幹線訂票",
+    "zh-cn": "新干线订票",
+    ko: "신칸센 예약 방법",
+    th: "จองตั๋วชินคันเซ็น",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

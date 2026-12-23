@@ -68,7 +68,7 @@ const faq: FaqItem[] = [
 const related: RelatedItem[] = [
   { href: "/zh-cn/guides/transport/tokyo-to-kyoto", title: "东京到京都新干线 2026：票价、车程时间与最便宜的方式" },
   { href: "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen", title: "京都到东京新干线 2026：票价、车程时间与购票方式" },
-  { href: "/guides/transport/how-to-book-shinkansen-tickets-online", title: "新干线网上购票：JR 官方网站与 Japan Bullet Train 比较（英文）" },
+  { href: "/zh-cn/guides/transport/how-to-book-shinkansen-tickets-online", title: "新干线订票 2026：网上订票 6 种方式、票价与车票怎么买" },
   { href: "/guides/transport/shinkansen-seat-reservation-luggage", title: "新干线大件行李座位预约：座位与 ¥1,000 规定（英文）" },
   { href: "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen", title: "东京到大阪新干线要多久？2 小时 27 分钟，票价 14,720 日元" },
   { href: "/guides/transport/kyoto-transportation", title: "京都公交与地铁票价 2026：公交 ¥230、地铁 ¥220–¥360（英文）" },
@@ -191,7 +191,7 @@ export default function ZhCnTokyoKyotoTicketBookingPage({ updated }: { updated: 
           <strong>在标有二维码标志的新干线检票口扫码，到京都再扫一次。</strong>东海道新干线可以把 Japan Bullet Train 的二维码当作车票使用，不需要领取纸质车票。可在东京或品川上车，两站都在 Japan Bullet Train 的线路列表上。如果错过已订座的指定席列车，可以改乘同一天较晚列车的自由席。
         </p>
         <p className={styles.bodyText}>
-          如果要从京都返回东京呢？<Link href="/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>京都到东京新干线</Link>指南介绍从京都前往东京的交通方式；<Link href="/guides/transport/how-to-book-shinkansen-tickets-online" style={linkStyle}>新干线网上购票方法（英文）</Link>则比较了所有购票网站。想比较新干线、夜行巴士和飞机，请看<Link href="/zh-cn/guides/transport/tokyo-to-kyoto" style={linkStyle}>东京到京都交通方式比较</Link>。
+          如果要从京都返回东京呢？<Link href="/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>京都到东京新干线</Link>指南介绍从京都前往东京的交通方式；<Link href="/zh-cn/guides/transport/how-to-book-shinkansen-tickets-online" style={linkStyle}>新干线网上购票方法</Link>则比较了所有购票网站。想比较新干线、夜行巴士和飞机，请看<Link href="/zh-cn/guides/transport/tokyo-to-kyoto" style={linkStyle}>东京到京都交通方式比较</Link>。
         </p>
       </section>
 

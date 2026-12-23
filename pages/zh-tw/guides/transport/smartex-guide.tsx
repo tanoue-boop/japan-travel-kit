@@ -71,7 +71,7 @@ const faq: FaqItem[] = [
 ];
 
 const related: RelatedItem[] = [
-  { href: "/guides/transport/how-to-book-shinkansen-tickets-online", title: "新幹線線上訂票：JR 官網與 Japan Bullet Train 比較（英文）" },
+  { href: "/zh-tw/guides/transport/how-to-book-shinkansen-tickets-online", title: "新幹線訂票購票教學 2026：6 種線上訂票方式與票價" },
   { href: "/guides/transport/shinkansen-guide", title: "新幹線攻略 2026：車票、周遊券與第一次搭乘須知（英文）" },
   { href: "/zh-tw/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking", title: "東京到京都 新幹線 訂票 2026：¥13,970 票價與購票時間" },
   { href: "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen", title: "東京到大阪新幹線票價、時間 2026：¥14,720、約 2 小時 27 分" },
@@ -386,7 +386,7 @@ export default function ZhTwSmartexGuidePage({ updated }: { updated: PageUpdated
           驗證、自己選位，只付 JR 票價。Japan Bullet Train 不需要鐵路會員帳號，也能訂 JR 東日本的列車，最早 5 個月前受理申請，於 1
           個月前日本時間 10:00 代訂，再以電子郵件寄送 QR Code，費用是每人每趟單程 {JBT_FEE}。兩個人來回要付四次。包含 JR 東日本與 JR
           西日本官網在內的完整比較，請看
-          <Link href="/guides/transport/how-to-book-shinkansen-tickets-online" hrefLang="en" style={linkStyle}>新幹線線上訂票方式（英文）</Link>。
+          <Link href="/zh-tw/guides/transport/how-to-book-shinkansen-tickets-online" style={linkStyle}>新幹線訂票購票教學</Link>。
         </p>
       </section>
 
