@@ -109,7 +109,7 @@ export default function TobuWorldSquareTicketsPage({ updated }: { updated: PageU
       links={
         <p className={styles.bodyText}>
           For the rest of the trip, see the{" "}
-          <Link href="/guides/attractions/nikko-day-trip" style={linkStyle}>Nikko day trip</Link>,{" "}
+          <Link href="/guides/attractions/nikko-day-trip" style={linkStyle}>Nikko day trip from Tokyo</Link> (the same Tobu line from Asakusa, ¥3,050 one way to Tobu-Nikko by limited express),{" "}
           <Link href="/guides/attractions/edo-wonderland-tickets" style={linkStyle}>Edo Wonderland tickets</Link> and the{" "}
           <Link href="/guides/transport/nikko-pass" style={linkStyle}>Nikko Pass</Link> guide. Further north in
           Tochigi,{" "}

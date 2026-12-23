@@ -510,7 +510,8 @@ export default function KawagoeDayTripPage({ updated }: { updated: PageUpdated }
           <p className={styles.bodyText}>
             Yes, for old streets close to the city — about 30 minutes from Ikebukuro, with nothing to book but the
             kimono. It is a town walk rather than a mountain day; for shrines and waterfalls the{" "}
-            <Link href="/guides/attractions/nikko-day-trip">Nikko day trip</Link> is the north-side alternative,
+            <Link href="/guides/attractions/nikko-day-trip">Nikko day trip from Tokyo</Link> is the north-side alternative
+            (Tobu from Asakusa, about 1 hour 50 minutes),
             and for the harbour the{" "}
             <Link href="/guides/attractions/yokohama-day-trip">Yokohama day trip</Link>.
           </p>

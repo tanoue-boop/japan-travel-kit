@@ -610,7 +610,7 @@ export default function Tokyo4DayItineraryPage({ updated }: { updated: PageUpdat
             Toshogu and Kegon Falls are a bus ride apart. Read each listing&apos;s cancellation and bad-weather
             terms before paying: Mt. Fuji is often in cloud, and tours run whether it shows or not. More in the{" "}
             <Link href="/guides/attractions/kawaguchiko-day-trip-from-tokyo">Kawaguchiko</Link>,{" "}
-            <Link href="/guides/attractions/nikko-day-trip">Nikko</Link>,{" "}
+            <Link href="/guides/attractions/nikko-day-trip">Nikko day trip from Tokyo</Link> (about 1 hour 50 minutes from Asakusa),{" "}
             <Link href="/guides/attractions/kamakura-day-trip">Kamakura</Link> and{" "}
             <Link href="/guides/attractions/hakone-day-trip-from-tokyo">Hakone</Link> day-trip guides; the
             Hakone pass prices from Shinjuku and Odawara, and whether one day is enough to make it pay, are in

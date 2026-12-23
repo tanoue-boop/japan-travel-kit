@@ -1005,8 +1005,9 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
             minutes apart. Adding Enoshima from Shinjuku, Odakyu&apos;s{" "}
             <Link href="/guides/attractions/enoshima-kamakura-pass" style={linkStyle}>Enoshima-Kamakura Freepass</Link>{" "}
             (¥1,640) covers the train there and back and every Enoden ride.{" "}
-            <Link href="/guides/attractions/nikko-day-trip" style={linkStyle}>Nikko</Link> is two hours north
-            for a UNESCO shrine and a mountain waterfall, and the buses between them are the part to plan.{" "}
+            A <Link href="/guides/attractions/nikko-day-trip" style={linkStyle}>Nikko day trip from Tokyo</Link> is
+            about 1 hour 50 minutes north from Asakusa (¥3,050 one way by Tobu limited express) for a UNESCO shrine and a
+            mountain waterfall, and the buses between them are the part to plan.{" "}
             {/* Added 22 Nov 2026. */}
             For a hike without leaving the Keio Line, the{" "}
             <Link href="/guides/attractions/mt-takao-day-trip" style={linkStyle}>Mt Takao day trip</Link> is ¥430

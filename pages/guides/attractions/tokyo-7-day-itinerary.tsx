@@ -588,7 +588,7 @@ export default function Tokyo7DayItineraryPage({ updated }: { updated: PageUpdat
             buses. Private tours (Nikko, Hakone, or Kamakura and Hakone by chartered car) suit families and
             groups who want to set the pace. Full detail is in the{" "}
             <Link href="/guides/attractions/hakone-day-trip-from-tokyo">Hakone day trip</Link>,{" "}
-            <Link href="/guides/attractions/nikko-day-trip">Nikko day trip</Link>,{" "}
+            <Link href="/guides/attractions/nikko-day-trip">Nikko day trip from Tokyo</Link> (Tobu from Asakusa, about 1 hour 50 minutes and ¥3,050 one way),{" "}
             <Link href="/guides/attractions/kamakura-day-trip">Kamakura day trip</Link> and{" "}
             <Link href="/guides/attractions/kawaguchiko-day-trip-from-tokyo">Kawaguchiko day trip</Link> guides.
             For a shorter day with no tour needed, the{" "}

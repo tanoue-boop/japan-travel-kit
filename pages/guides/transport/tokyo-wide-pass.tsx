@@ -1647,9 +1647,10 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
             </Link>{" "}
             works through both, and the{" "}
             <Link href="/guides/attractions/nikko-day-trip" style={{ color: "var(--red)", fontWeight: 600 }}>
-              Nikko day trip guide
+              Nikko day trip from Tokyo
             </Link>{" "}
-            does the same for the route JR East builds its own example around.
+            guide does the same for the route JR East builds its own example around — the pass covers the one
+            daily SPACIA Nikko from JR Shinjuku (¥4,140 one way on a ticket), not the Tobu trains from Asakusa.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={karuizawaShinkansenDayTrip.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

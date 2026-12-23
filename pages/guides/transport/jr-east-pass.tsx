@@ -953,7 +953,7 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
             </Link>{" "}
             and{" "}
             <Link href="/guides/attractions/nikko-day-trip" style={{ color: "var(--red)", fontWeight: 600 }}>
-              Nikko day trip
+              Nikko day trip from Tokyo
             </Link>{" "}
             guides compare the options.
           </p>
