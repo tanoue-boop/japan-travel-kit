@@ -114,7 +114,7 @@ const day2: DayRow[] = [
 const day3: DayRow[] = [
   {
     time: "10:00–13:00",
-    place: "方案 A：Tsudome 会场，雪滑梯和玩雪体验（开放 10:00–16:00）",
+    place: "方案 A：Tsudome 会场，雪上滑梯和玩雪体验（开放 10:00–16:00）",
     move: "坐东丰线到荣町，再换接驳巴士或步行约 15 分钟",
     book: "入场不用预约；部分体验收费",
   },
@@ -127,7 +127,7 @@ const day3: DayRow[] = [
   {
     time: "全天",
     place: "方案 B：去札幌手稻滑雪一天",
-    move: "从札幌市区坐行程巴士",
+    move: "从札幌市区乘坐旅游团巴士",
     book: "需要。预订含装备和缆车票的行程",
     klook: { label: "手稻全包滑雪一日游", url: klookFor(teineAllInclusiveSkiDayTrip.url, LOCALE) },
   },
@@ -143,7 +143,7 @@ const day3: DayRow[] = [
 const siteRows = [
   {
     site: "三个会场全部",
-    dates: "2027 年 2 月 4 日（周四）至 11 日（周四，节假日）",
+    dates: "2027 年 2 月 4 日（周四）至 11 日（周四，日本法定节假日）",
     hours: "大通、薄野随时可参观；Tsudome 10:00–16:00",
     where: "札幌市中心，Tsudome 在东区",
     entry: "免费",
@@ -165,7 +165,7 @@ const siteRows = [
   {
     site: "Tsudome 会场",
     dates: "2027 年 2 月 4–11 日",
-    hours: "10:00–16:00；拥挤时体验项目可能提前停止受理",
+    hours: "10:00–16:00；客流量较大时，体验项目可能提前停止接受报名",
     where: "札幌社区巨蛋 Tsudome，荣町站换接驳车或步行 15 分钟",
     entry: "免费；部分体验收费",
   },
@@ -180,12 +180,12 @@ const bookRows = [
   {
     when: "大约 12 月 31 日前",
     what: "一日游（小樽、滑雪）",
-    why: "2 月从北海道出发的行程可能因降雪取消，所以趁早订一个，并在还能调整时确认取消条款。",
+    why: "2 月从北海道出发的行程可能因降雪取消，因此建议尽早预订一日游，并在还能调整时确认取消条款。",
   },
   {
     when: "出发前",
     what: "eSIM；行李多或深夜到达时再加机场接送",
-    why: `火车 ${AIRPORT_FARE}、不用预订；公路接送和手机流量要提前准备。`,
+    why: `火车 ${AIRPORT_FARE}、不用预订；机场接送和手机流量要提前准备。`,
   },
   {
     when: "当天",
@@ -206,7 +206,7 @@ const gearRows = [
     where: "从家里带；札幌的便利店也能买到基本用品",
   },
   {
-    item: "可以脱的多层衣物",
+    item: "便于穿脱的分层保暖衣物",
     why: "户外每日最高气温平均 0.4°C，但地铁、地下通道和商店都有暖气",
     where: "从家里带",
   },
@@ -225,7 +225,7 @@ const gearRows = [
 const faqItems = [
   {
     q: "2027 札幌雪祭是什么时候？",
-    a: `2027 年 2 月 4 日（周四）至 11 日（周四，节假日），共 8 天。根据执行委员会第 77 届的公告和札幌观光协会的活动页面，大通、薄野、Tsudome 三个会场同期举行，免费入场。核对日期 ${CHECKED}。`,
+    a: `2027 年 2 月 4 日（周四）至 11 日（周四，日本法定节假日），共 8 天。根据执行委员会第 77 届的公告和札幌观光协会的活动页面，大通、薄野、Tsudome 三个会场同期举行，免费入场。核对日期 ${CHECKED}。`,
   },
   {
     q: "札幌雪祭行程要几天？3 天够吗？",
@@ -233,7 +233,7 @@ const faqItems = [
   },
   {
     q: "雪祭期间住哪里好？",
-    a: "大通、薄野或札幌站周边。大通本身就是主会场；住薄野，亮灯到 23:00 的冰雕就在门口；札幌站是机场火车的到站，到大通只要一站地铁，大部分路段可以走地下。日期一定就预订，雪祭期间的房间是唯一没有替代方案的预订。",
+    a: "大通、薄野或札幌站周边。大通本身就是主会场；住薄野，亮灯到 23:00 的冰雕就在门口；机场往返列车在札幌站停靠，到大通只要一站地铁，大部分路段可以走地下。日期一定就预订，雪祭期间的房间是唯一没有替代方案的预订。",
   },
   {
     q: "值得顺便去小樽雪灯之路吗？",
@@ -389,7 +389,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           <span className={styles.sectionLabel}>第 3 天</span>
           <h2 className={styles.sectionTitle}>第 3 天做什么？Tsudome 和羊之丘，或滑雪一天</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            方案 A 沿着地铁东丰线走：北边是有雪滑梯的亲子会场 Tsudome，南边是羊之丘展望台和雪祭资料馆。注意羊之丘从 2027 年 4 月 1 日起因翻新休馆。方案 B 是滑雪一天；
+            方案 A 沿着地铁东丰线走：北边是有雪上滑梯的亲子会场 Tsudome，南边是羊之丘展望台和雪祭资料馆。注意羊之丘从 2027 年 4 月 1 日起因翻新休馆。方案 B 是滑雪一天；
             <Link href="/zh-cn/guides/attractions/sapporo-ski-day-trip">札幌滑雪一日游</Link>比较了手稻、喜乐乐和留寿都。
           </p>
           <DayTable rows={day3} />
@@ -420,7 +420,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           <span className={styles.sectionLabel}>日期和会场</span>
           <h2 className={styles.sectionTitle}>2027 札幌雪祭是什么时候？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            根据执行委员会第 77 届的公告，<strong>2027 年 2 月 4 日至 11 日</strong>，共 8 天，三个会场同期举行；札幌观光协会公布的日期相同。除了大通溜冰场和 Tsudome 的部分体验，全部免费入场。
+            根据执行委员会第 77 届的公告，<strong>2027 年 2 月 4 日至 11 日</strong>，共 8 天，三个会场同期举行；札幌观光协会公布的日期相同。三个会场均可免费入场，仅大通溜冰场和 Tsudome 的部分体验项目收费。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -460,10 +460,10 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           <span className={styles.sectionLabel}>天数</span>
           <h2 className={styles.sectionTitle}>札幌雪祭需要几天？</h2>
           <p className={styles.bodyText}>
-            3 天。两个市区会场用一个下午加一个晚上，小樽占第 2 天，第 3 天留给只在 10:00–16:00 开放的 Tsudome 或滑雪。只有 2 天就去掉第 3 天；有 4、5 天可以加上{" "}
+            3 天。两个市区会场用一个下午加一个晚上，第 2 天安排小樽，第 3 天留给只在 10:00–16:00 开放的 Tsudome 或滑雪。只有 2 天就去掉第 3 天；有 4、5 天可以加上{" "}
             <Link href="/zh-cn/guides/attractions/asahiyama-zoo-day-trip-from-sapporo">旭山动物园一日游</Link>或二世谷，参考{" "}
             <Link href="/guides/attractions/hokkaido-5-day-winter-itinerary" hrefLang="en">北海道冬季行程（英文）</Link>。不在雪祭期间的冬天去，
-            <Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en">札幌 3 天行程（英文）</Link>把雪祭会场换成了二条市场和旭山动物园。想把雪祭放进日本全国的行程（先东京，再用 7 天走到札幌和小樽，或改去金泽和京都），请看{" "}
+            <Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en">札幌 3 天行程（英文）</Link>把雪祭会场换成了二条市场和旭山动物园。想把雪祭放进日本全国的行程（先东京，再安排 7 天行程前往札幌和小樽，或改去金泽和京都），请看{" "}
             <Link href="/zh-cn/guides/attractions/japan-winter-itinerary">日本冬季行程</Link>。
           </p>
         </section>
@@ -507,7 +507,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
 
         <KlookStayAreas
           heading={"雪祭期间各区酒店"}
-          intro={"房价和空房按日期而定，所以每个区域都链接到 Klook 该区的酒店搜索。"}
+          intro={"房价和可订客房因入住日期而异，所以每个区域都链接到 Klook 该区的酒店搜索。"}
           areas={sapporoSnowFestivalStayAreas.map((item, i) =>
             withKlookLocale(
               item,
@@ -526,7 +526,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           <span className={styles.sectionLabel}>小樽</span>
           <h2 className={styles.sectionTitle}>值得顺便去小樽雪灯之路吗？</h2>
           <p className={styles.bodyText}>
-            如果行程有一天落在两个活动重叠的 <strong>2027 年 2 月 6–11 日</strong>，就值得。根据小樽观光协会的公告，小樽雪灯之路于 2027 年 2 月 6–13 日举行，点亮小樽运河和旧手宫线，小樽 Port Square 还有大型滑梯和汤品美食展。从札幌坐 JR 35 分钟、{OTARU_FARE}。2027 年的亮灯时间尚未公布。
+            如果行程有一天落在两个活动重叠的 <strong>2027 年 2 月 6–11 日</strong>，就值得。根据小樽观光协会的公告，小樽雪灯之路于 2027 年 2 月 6–13 日举行，点亮小樽运河和旧手宫线，小樽 Port Square 还有大型滑梯和汤类美食展。从札幌坐 JR 35 分钟、{OTARU_FARE}。2027 年的亮灯时间尚未公布。
           </p>
           <p className={styles.bodyText} style={sourceNote}>
             核对日期：{CHECKED}。官方来源：{" "}
@@ -560,7 +560,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           <span className={styles.sectionLabel}>穿着</span>
           <h2 className={styles.sectionTitle}>去雪祭要穿什么？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            先防滑，再保暖。根据日本气象厅 1991–2020 年平年值，札幌 2 月每日最高气温平均 0.4°C、最低 −6.2°C，街上是压实的雪和冰。
+            先防滑，再保暖。根据日本气象厅 1991–2020 年气候平均值，札幌 2 月每日最高气温平均 0.4°C、最低 −6.2°C，道路上覆盖着压实的积雪和冰层。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -597,11 +597,11 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
 
         <KlookTourPicks
           heading={"雪祭期间的一日游"}
-          intro={"适合安排在第 2 天或第 3 天的札幌出发导览行程。价格按日期变动，请用你的日期打开商品页确认。"}
+          intro={"适合安排在第 2 天或第 3 天的札幌出发导览行程。价格按日期变动，请打开商品页面，选择出行日期后确认。"}
           tours={[
             withKlookLocale(otaruSnowParkDayTour, LOCALE, { title: "小樽、白色恋人公园与雪上乐园一日游", desc: "结合小樽运河、蒸汽时钟、白色恋人公园和玩雪的北海道一日游" }),
-            withKlookLocale(teineAllInclusiveSkiDayTrip, LOCALE, { title: "札幌手稻全包滑雪／单板一日游", desc: "从札幌出发、什么都不用带的手稻一日游：接送、缆车票、双板或单板、雪靴和滑雪服一次订好，适合初学者" }),
-            withKlookLocale(sapporoJozankeiBuddhaDayTour, LOCALE, { title: "札幌、定山溪与头大佛一日游", desc: "结合定山溪峡谷、安藤忠雄头大佛、白色恋人公园和啤酒博物馆的全天导览，适合安排在雪祭会场以外的一天" }),
+            withKlookLocale(teineAllInclusiveSkiDayTrip, LOCALE, { title: "札幌手稻全包滑雪／单板一日游", desc: "从札幌出发、什么都不用带的手稻一日游：接送、缆车票、双板或单板、滑雪靴和滑雪服一次订好，适合初学者" }),
+            withKlookLocale(sapporoJozankeiBuddhaDayTour, LOCALE, { title: "札幌、定山溪与头大佛一日游", desc: "结合定山溪峡谷、安藤忠雄设计的头大佛殿、白色恋人公园和啤酒博物馆的全天导览，适合安排在雪祭会场以外的一天" }),
           ]}
         />
 

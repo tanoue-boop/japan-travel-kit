@@ -76,7 +76,7 @@ const tourRows = [
     from: "大阪",
     time: "约 07:00 至 19:50 之间",
     stops: "商品页面列出那智瀑布和熊野古道",
-    note: "有多个出发时间，结账时选择。无法确认步行距离",
+    note: "提供多个出发时段，可在预订时选择。无法确认步行距离",
   },
   {
     tour: kumanoNachiHayatamaTour,
@@ -206,7 +206,7 @@ const transportRows = [
   {
     route: "黑潮号，天王寺 → 纪伊田边",
     time: "1 小时 45 分钟",
-    detail: "在大阪南部上车更快的车站",
+    detail: "从大阪南部出发时上车更快的车站",
     source: "tb-kumano.jp",
   },
   {
@@ -236,7 +236,7 @@ const transportRows = [
   {
     route: "巴士，本宫大社前 → 纪伊田边",
     time: "约 2 小时",
-    detail: "龙神巴士。到白滨温泉坐明光巴士快速巴士 90 分钟",
+    detail: "龙神巴士。到白滨温泉坐明光巴士的快速巴士 90 分钟",
     source: "hongu.jp",
   },
   {
@@ -259,12 +259,12 @@ const bagRows = [
     rule: "不用预约。第二天或之后才送到，徒步时需要的东西请自己带。寄件时大多付现金",
   },
   {
-    option: "TANABE 旅游服务中心",
+    option: "田边旅游服务中心（TANABE）",
     cost: "每件每天 ¥500",
     rule: "纪伊田边站旁，每天 9:00 至 18:00，最长一个月，不用预约",
   },
   {
-    option: "JR 纪伊田边站投币储物柜",
+    option: "JR 纪伊田边站投币式寄存柜",
     cost: "每天 ¥400 至 ¥700",
     rule: "最长 3 天，23 个，5:00 至 24:00",
   },
@@ -277,11 +277,11 @@ const faqItems = [
   },
   {
     q: "走熊野古道需要请导游吗？",
-    a: "不需要。没有任何公开规定要求请导游，田边市熊野旅游局也为自行徒步的人公开了路线介绍和地图。有导游可以听历史讲解，也不用自己找路。旅游局建议确认导游是否持有全国翻译导游资格，或高野山、熊野地区导游资格。",
+    a: "不需要。没有任何公开规定要求请导游，田边市熊野旅游局也为自行徒步的人公开了路线介绍和地图。有导游可以听历史讲解，也不用自己找路。旅游局建议确认导游是否持有全国通译导游资格（全国通訳案内士），或高野山、熊野地区导游资格。",
   },
   {
     q: "熊野古道中边路有多难走？",
-    a: `中等到困难。旅游局把两个主要路段评为 5 分中的 4 分，第一段上坡约 1,260 米，每天步行 7 至 11 小时。发心门王子至本宫评为 2 分，大部分是下坡。旅游局表示，受伤大多是在石头和树根上滑倒或摔倒（${OWN} 查阅）。`,
+    a: `中等到困难。旅游局把两个主要路段评为 4 分（满分 5 分），第一段累计爬升约 1,260 米，每天步行 7 至 11 小时。发心门王子至本宫评为 2 分，大部分是下坡。旅游局表示，受伤大多是在石头和树根上滑倒或摔倒（${OWN} 查阅）。`,
   },
   {
     q: "从大阪怎么去熊野古道？",
@@ -293,15 +293,15 @@ const faqItems = [
   },
   {
     q: "可以从京都去熊野古道吗？",
-    a: "可以，但这里的 Klook 行程都不从京都出发。京都至纪伊田边坐黑潮号 2 小时 35 分钟，而且并非所有列车都开到京都。可行的做法是在田边住一晚，或一早移动到大阪，参加从心斋桥出发的行程。",
+    a: "可以，但这里的 Klook 行程都不从京都出发。京都至纪伊田边坐黑潮号 2 小时 35 分钟，而且并非所有列车都开到京都。可行的做法是在田边住一晚，或一早前往大阪，参加从心斋桥出发的行程。",
   },
   {
     q: "熊野古道适合带孩子走吗？",
-    a: "短路段可以。旅游局的参考标准是每一岁约走 1 公里，并且比大人走得慢。它推荐大门坂和发心门王子至本宫为最容易的路段，并表示继樱王子至本宫全程不建议带年幼的孩子走。没有关于婴儿车的官方说明，旅游局也说步道崎岖，所以不要打算推婴儿车。",
+    a: "短路段可以。旅游局的参考标准是每一岁约走 1 公里，并且比大人走得慢。它推荐大门坂和发心门王子至本宫为最容易的路段，并表示继樱王子至本宫全程不建议带年幼的孩子走。没有关于婴儿车的官方说明，旅游局也说步道崎岖，因此不建议推着婴儿车徒步。",
   },
   {
     q: "走熊野古道要穿什么？",
-    a: "穿结实、已经穿惯的鞋，再搭配速干的多层衣物。旅游局建议避免棉质衣物，带雨衣和折叠伞，并给背包套上防雨罩。夏季建议穿轻薄长裤和长袖，不要穿短裤和凉鞋，这也有助于防蜱虫。请自己带水和小型照明灯。",
+    a: "穿结实、已经穿惯的鞋，再搭配速干的多层衣物。旅游局建议避免棉质衣物，带雨衣和折叠伞，并给背包套上防雨罩。夏季建议穿轻薄长裤和长袖，不要穿短裤和凉鞋，这也有助于防蜱虫叮咬。请自己带水和小型照明灯。",
   },
   {
     q: "走熊野古道遇到下雨怎么办？",
@@ -309,7 +309,7 @@ const faqItems = [
   },
   {
     q: "走熊野古道可以先把行李寄走吗？",
-    a: `可以。每天运行的行李运送服务只限通过 KUMANO TRAVEL 预订的住宿之间，而且要至少提前 20 天预订。大和运输的隔日配送不用预约，按关西运费根据尺寸 ¥940 至 ¥2,510。也可以把行李寄放在 TANABE 旅游服务中心，每件每天 ¥500（${OWN} 查阅）。`,
+    a: `可以。每天运行的行李运送服务只限通过 KUMANO TRAVEL 预订的住宿之间，而且要至少提前 20 天预订。大和运输的隔日配送不用预约，按关西运费根据尺寸 ¥940 至 ¥2,510。也可以把行李寄放在 田边旅游服务中心（TANABE），每件每天 ¥500（${OWN} 查阅）。`,
   },
 ];
 
@@ -321,7 +321,7 @@ const tripPrep: KlookTripPrepItem[] = [
     label: "难波的酒店",
     ctaLabel: "查看难波酒店 →",
     url: klookFor(osakaStayAreas[1].url, LOCALE),
-    why: "熊野三山一日游在同一条御堂筋线上的心斋桥集合，住在难波，一早出发比较方便。",
+    why: "熊野三山一日游在同属地铁御堂筋线的心斋桥集合，住在难波，一早出发比较方便。",
   },
   {
     label: "和歌山的酒店",
@@ -339,7 +339,7 @@ const tripPrep: KlookTripPrepItem[] = [
     label: "特急「黑潮号」车票",
     ctaLabel: "查看黑潮号车票 →",
     url: klookFor(kumanoKuroshioTickets.url, LOCALE),
-    why: "新大阪至纪伊田边约 2 小时至 2 小时 20 分钟，巴士怎么接驳取决于这班列车。",
+    why: "新大阪至纪伊田边约 2 小时至 2 小时 20 分钟，后续巴士的换乘安排取决于这班列车的到站时间。",
   },
   {
     label: "Klook 日本 eSIM",
@@ -450,7 +450,7 @@ export default function KumanoKodoTourZhCnPage({ updated }: { updated: PageUpdat
             可以走其中一段。旅游局把发心门王子至熊野本宫大社介绍为很好的半日徒步路线：约 7 公里，2 至 3 小时，大部分是下坡。和歌山县的路线页面写 6.9 公里，不含休息约 2 小时 30 分钟。熊野三山行程的评价中描述的也是这段路，所以如果你是为了徒步而报名，请在预订前先看行程内容。
           </p>
           <p className={styles.bodyText}>
-            不参加行程的话，从大阪无法当天往返。坐黑潮号再转去发心门王子的巴士，单程约 4 小时 30 分钟至 5 小时；按和歌山县引用的 2024 年 4 月时刻表，从本宫开往纪伊田边方向的末班巴士 16:40 发车。如果前一晚住在田边，就可以用一天走完泷尻王子至近露王子，再坐巴士回来。
+            不参加行程的话，从大阪无法当天往返。乘坐黑潮号列车，再换乘前往发心门王子的巴士，单程约 4 小时 30 分钟至 5 小时；按和歌山县引用的 2024 年 4 月时刻表，从本宫开往纪伊田边方向的末班巴士 16:40 发车。如果前一晚住在田边，就可以用一天走完泷尻王子至近露王子，再坐巴士回来。
           </p>
           <p className={styles.bodyText}>
             想排进更长的行程？它适合放在<Link href="/guides/attractions/japan-14-day-itinerary" hrefLang="en">日本 14 天行程（英文）</Link>里大阪的空闲日，大阪的其他景点可以看<Link href="/guides/attractions/things-to-do-osaka" hrefLang="en">大阪必去景点攻略（英文）</Link>。
@@ -493,7 +493,7 @@ export default function KumanoKodoTourZhCnPage({ updated }: { updated: PageUpdat
             </div>
           </div>
           <p className={styles.bodyText} style={noteStyle}>
-            这些内容来自搜索结果中显示的商品信息，所以不是每一栏都有资料。熊野三山商品是一个有三条路线的行程，请在套餐中选择熊野。公开的 09:30 出发时间是淡路岛路线的例子，而且运营方每年调整两次时间，请查看你出行日期的出发时间。最新价格、准确的集合地点和套餐内容，请打开各商品页面查看。
+            这些内容来自搜索结果中显示的商品信息，所以不是每一栏都有资料。熊野三山一日游商品提供三条可选路线，请在套餐中选择熊野。公开的 09:30 出发时间是淡路岛路线的例子，而且运营方每年调整两次时间，请查看你出行日期的出发时间。最新价格、准确的集合地点和套餐内容，请打开各商品页面查看。
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             查阅日期 {PRICE_DATE} · Klook 最低价格：熊野三山一日游约 US$75 至 86，全天朝圣之旅约 US$113，私人徒步之旅（两天行程，2 至 3 人）约 US$138。价格因日期和币种而异 · 来源：上表链接的 klook.com 商品页面。
@@ -515,7 +515,7 @@ export default function KumanoKodoTourZhCnPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>徒步路线</span>
           <h2 className={styles.sectionTitle}>熊野古道中边路有多难走？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            中等到困难。田边市熊野旅游局把两个主要路段评为 5 分中的 4 分，5 分是给有经验的人、在陡峭难走的路上走一整天。从发心门王子出发的半日路线是 2 分。选择徒步路线时，请看爬升和步行时间，而不是公里数。
+            中等到困难。田边市熊野旅游局把两个主要路段评为 4 分（满分 5 分），5 分是给有经验的人、在陡峭难走的路上走一整天。从发心门王子出发的半日路线是 2 分。选择徒步路线时，请看爬升和步行时间，而不是公里数。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -550,7 +550,7 @@ export default function KumanoKodoTourZhCnPage({ updated }: { updated: PageUpdat
             查阅日期 {RECHECKED}（发心门王子至本宫，约 7 公里，2 至 3 小时） · https://www.tb-kumano.jp/en/kumano-kodo/suggested-walks/
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>两天徒步时，</strong>和歌山县提醒小广王子之后上下坡很陡，而且之后很长一段没有厕所。继樱王子至本宫之间没有餐厅，请向住宿要一份便当。步道上的天然水没有经过检测，出发前请把水瓶装满。
+            <strong>两天徒步时，</strong>和歌山县提醒小广王子之后上下坡很陡，而且之后很长一段没有厕所。继樱王子至本宫之间没有餐厅，请向住宿设施预订一份便当。步道上的天然水没有经过检测，出发前请把水瓶装满。
           </p>
         </section>
 
@@ -583,7 +583,7 @@ export default function KumanoKodoTourZhCnPage({ updated }: { updated: PageUpdat
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>想住一晚又不想自己规划？</strong>Klook 上也有含一晚酒店的巴士行程。两天高野山行程把高野山与熊野古道、那智瀑布安排在一起，含 とれとれ市场（Toretore 市场）午餐和酒店餐食。两天白滨行程加上三段壁和千叠敷海岸，并以大门坂作为徒步路段。两者都不是两天的徒步行程，请在商品页面查看步行时间。第三个是本宫与那智多日游，请查看你出行日期的商品页面。
+            <strong>想住一晚又不想自己规划？</strong>Klook 上也有含一晚酒店的巴士行程。两天高野山行程把高野山与熊野古道、那智瀑布安排在一起，含 Toretore 海鲜市场（とれとれ市場）午餐和酒店餐食。两天白滨行程加上三段壁和千叠敷海岸，并以大门坂作为徒步路段。两者都不是两天的徒步行程，请在商品页面查看步行时间。第三个是本宫与那智多日游，请查看你出行日期的商品页面。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(kumanoKoyaTwoDayTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -602,7 +602,7 @@ export default function KumanoKodoTourZhCnPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>导游</span>
           <h2 className={styles.sectionTitle}>走熊野古道需要导游吗？</h2>
           <p className={styles.bodyText}>
-            不需要。没有任何公开规定要求请导游，旅游局也为自行徒步的人公开了路线介绍和地图。不过旅游局认为请当地导游是充分体验徒步的最佳方式之一，并建议确认导游是否持有全国翻译导游资格，或高野山、熊野地区导游资格。想在步道上听历史讲解，可以选 Klook 的私人导游。
+            不需要。没有任何公开规定要求请导游，旅游局也为自行徒步的人公开了路线介绍和地图。不过旅游局认为请当地导游是充分体验徒步的最佳方式之一，并建议确认导游是否持有全国通译导游资格（全国通訳案内士），或高野山、熊野地区导游资格。想在步道上听历史讲解，可以选 Klook 的私人导游。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(kumanoKodoPrivateWalk.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -652,7 +652,7 @@ export default function KumanoKodoTourZhCnPage({ updated }: { updated: PageUpdat
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            巴士时间是大约数字，本宫的时间以从本宫出发计算。JR 巴士不走这些路线。这里没有列出巴士票价，请查看各运营公司的票价表。时刻表于 2026 年 9 月 19 日调整，部分往发心门王子的巴士只在 4 月至 11 月运行。安排换乘前，请在旅游局的巴士页面查看最新时刻表。
+            巴士车程均为估算时间，本宫的时间以从本宫出发计算。JR 巴士不走这些路线。这里没有列出巴士票价，请查看各运营公司的票价表。时刻表于 2026 年 9 月 19 日调整，部分往发心门王子的巴士只在 4 月至 11 月运行。安排换乘前，请在旅游局的巴士页面查看最新时刻表。
           </p>
         </section>
 
@@ -662,7 +662,7 @@ export default function KumanoKodoTourZhCnPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>穿着</span>
           <h2 className={styles.sectionTitle}>走熊野古道要穿什么？</h2>
           <p className={styles.bodyText}>
-            穿结实、已经穿惯的鞋，再搭配速干的多层衣物。旅游局建议避免棉质衣物，并在出发前把鞋穿惯。带上雨衣、折叠伞和背包防雨罩。夏季建议穿轻薄长裤和长袖衬衫，不要穿短裤和凉鞋，这也有助于防蜱虫。冬季带上保暖帽和手套，可能走到天黑的日子还要带小型照明灯。
+            穿结实、已经穿惯的鞋，再搭配速干的多层衣物。旅游局建议避免棉质衣物，并在出发前把鞋穿惯。带上雨衣、折叠伞和背包防雨罩。夏季建议穿轻薄长裤和长袖衬衫，不要穿短裤和凉鞋，这也有助于防蜱虫叮咬。冬季带上保暖帽和手套，可能走到天黑的日子还要带小型照明灯。
           </p>
         </section>
 
@@ -670,7 +670,7 @@ export default function KumanoKodoTourZhCnPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>下雨</span>
           <h2 className={styles.sectionTitle}>走熊野古道遇到下雨怎么办？</h2>
           <p className={styles.bodyText}>
-            要有下雨的准备，并放慢脚步。旅游局指出纪伊半岛是日本雨量最多的地区之一，受伤大多是在石头和树根多的路上滑倒或摔倒。古老的石阶湿了以后特别滑，走大门坂这类石阶时要小心。恶劣天气时不要徒步，也要注意台风可能带来山洪和山体滑坡。请在你出行日期的商品页面查看恶劣天气的处理条款。
+            提前做好应对降雨的准备，并放慢脚步。旅游局指出纪伊半岛是日本雨量最多的地区之一，受伤大多是在石头和树根多的路上滑倒或摔倒。古老的石阶湿了以后特别滑，走大门坂这类石阶时要小心。恶劣天气时不要徒步，也要注意台风可能带来山洪和山体滑坡。请在你出行日期的商品页面查看恶劣天气的处理条款。
           </p>
         </section>
 
@@ -682,7 +682,7 @@ export default function KumanoKodoTourZhCnPage({ updated }: { updated: PageUpdat
           </p>
           <p className={styles.bodyText}>
             <strong>夏季：</strong>旅游局提醒 6 月至 9 月注意防暑，并引用 30 至 40°C 的天气预报。请早点出发，带足饮用水，并利用公共巴士缩短步行距离。{" "}
-            <strong>冬季：</strong>白天最短。本宫的旅游网站提到 10 月至 5 月天黑得早，森林里更早。旅游局的提示提醒 12 月下旬至 2 月下旬会有零下气温，偶尔下雪，不过另一篇文章说半岛南部气候温和。请按较冷的情况准备。部分巴士班次减少，部分住宿停业。
+            <strong>冬季：</strong>白天最短。本宫的旅游网站提到 10 月至 5 月天黑得早，森林里更早。旅游局的提示提醒 12 月下旬至 2 月下旬会有零下气温，偶尔下雪，不过另一篇文章说半岛南部气候温和。请做好应对较低气温的准备。部分巴士班次减少，部分住宿停业。
           </p>
           <p className={styles.bodyText}>
             不论什么季节，旅游局都建议早点出发，争取在 15:00 至 17:00 之间到达，因为大多数村庄所在的山谷会最先变暗。
@@ -693,7 +693,7 @@ export default function KumanoKodoTourZhCnPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>亲子</span>
           <h2 className={styles.sectionTitle}>熊野古道适合带孩子走吗？</h2>
           <p className={styles.bodyText}>
-            短路段可以。旅游局的参考标准是每一岁约走 1 公里，并且比大人走得慢。它推荐大门坂和发心门王子至本宫为最容易的路段，并表示继樱王子至本宫全程不建议带年幼的孩子走。带婴幼儿需要更多准备。没有关于婴儿车的官方说明，旅游局也说步道崎岖，所以不要打算推婴儿车。根据旅游局 2022 年的文章，公共巴士未满 6 岁免费，6 至 11 岁半价。儿童相关规定请查看你出行日期的商品页面；对孩子来说，10 小时以上的巴士一日游才是更大的考验。
+            短路段可以。旅游局的参考标准是每一岁约走 1 公里，并且比大人走得慢。它推荐大门坂和发心门王子至本宫为最容易的路段，并表示继樱王子至本宫全程不建议带年幼的孩子走。带婴幼儿需要更多准备。没有关于婴儿车的官方说明，旅游局也说步道崎岖，因此不建议推着婴儿车徒步。根据旅游局 2022 年的文章，公共巴士未满 6 岁免费，6 至 11 岁半价。儿童相关规定请查看你出行日期的商品页面；对孩子来说，10 小时以上的巴士一日游才是更大的考验。
           </p>
         </section>
 
@@ -732,7 +732,7 @@ export default function KumanoKodoTourZhCnPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>住宿</span>
           <h2 className={styles.sectionTitle}>走熊野古道应该住在哪里？</h2>
           <p className={styles.bodyText}>
-            出发前一晚住田边；到达本宫后，住和歌山县路线页面列出的三个地区：汤峰温泉、川汤温泉或渡濑温泉。步道上的那一晚，和歌山县推荐近露和野中一带，并说明住得离继樱王子近一些，第二天会短一点。小型旅馆可以通过旅游局的 KUMANO TRAVEL 网站预订，行李运送服务也只适用于在那里预订的住宿。
+            出发前一晚住田边；到达本宫后，住和歌山县路线页面列出的三个地区：汤峰温泉、川汤温泉或渡濑温泉。两天徒步行程中的那一晚，和歌山县推荐近露和野中一带，并说明住得离继樱王子近一些，第二天会短一点。小型旅馆可以通过旅游局的 KUMANO TRAVEL 网站预订，行李运送服务也只适用于在那里预订的住宿。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(kumanoWakayamaHotels.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -756,7 +756,7 @@ export default function KumanoKodoTourZhCnPage({ updated }: { updated: PageUpdat
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(kumanoSanzanExpressTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              在 Klook 查看你的日期 →
+              在 Klook 查询所选日期的行程 →
             </KlookLink>
             <KlookLink href={klookFor(kumanoNachiNagoyaTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               名古屋出发行程 →
@@ -778,7 +778,7 @@ export default function KumanoKodoTourZhCnPage({ updated }: { updated: PageUpdat
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            在通往熊野的沿海路线上，白滨有集动物园、水族馆和游乐园于一身的<Link href="/guides/attractions/adventure-world-tickets" hrefLang="en" style={redLink}>白滨冒险大世界（英文）</Link>（一日票 ¥5,300）。
+            在通往熊野的沿海路线上，白滨有集动物园、水族馆和游乐园于一身的<Link href="/guides/attractions/adventure-world-tickets" hrefLang="en" style={redLink}>白滨冒险世界（Adventure World）（英文）</Link>（一日票 ¥5,300）。
           </p>
         </section>
         <EsimCtaBottom />

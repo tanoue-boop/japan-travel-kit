@@ -109,7 +109,7 @@ const tokyoRows: TokyoRow[] = [
     kimono: "包含，18:00 前歸還",
     english: "有，英語併團",
     time: "含穿和服約 90 分鐘",
-    price: "依日期而定，顯示於預約日曆",
+    price: "依日期而定，顯示於預約行事曆",
     booking: "Klook 或官方日曆；Klook 於 24 小時前可免費取消",
     book: { label: "到 Klook 查看 →", href: asakusaTea, klook: true },
   },
@@ -120,7 +120,7 @@ const tokyoRows: TokyoRow[] = [
     kimono: "銀座的和服方案暫停中（請改選 Chazen 淺草）",
     english: "日語或英語",
     time: "約 45 分鐘",
-    price: "併桌 ¥3,500；包場 ¥5,000（2 人以上）",
+    price: "併團 ¥3,500；包場 ¥5,000（2 人以上）",
     booking: "官方表單；10:00–17:00 每整點；7 天前起收取 50% 取消費",
     book: { label: "Chazen 銀座頁面 →", href: CHAZEN_GINZA_URL, klook: false },
   },
@@ -131,7 +131,7 @@ const tokyoRows: TokyoRow[] = [
     kimono: "和服方案 ¥8,000（約 2 小時，和服店在 5 分鐘路程外，17:30 前歸還和服）",
     english: "日語或英語",
     time: "約 45 分鐘",
-    price: "併桌 ¥3,500；包場 ¥5,000（2 人以上）",
+    price: "併團 ¥3,500；包場 ¥5,000（2 人以上）",
     booking: "官方表單；10:00–17:00 每整點",
     book: { label: "Chazen 淺草頁面 →", href: CHAZEN_ASAKUSA_URL, klook: false },
   },
@@ -154,14 +154,14 @@ const tokyoRows: TokyoRow[] = [
     english: "從英文頁面預約（價格與時間相同）",
     time: "約 80 分鐘（另有 30 分鐘抹茶方案）",
     price: "¥5,720（30 分鐘抹茶 ¥3,300；免預約一碗 ¥1,600）",
-    booking: "官方預約，固定日期與時段；免預約方案不需預約",
+    booking: "官方預約，固定日期與時段；另有免預約方案",
     book: { label: "Chikusuian 頁面 →", href: CHIKUSUIAN_URL, klook: false },
   },
   {
     area: "文京區（目白）",
     venue: "東京椿山莊大飯店（Hotel Chinzanso Tokyo）",
     kind: "飯店庭園內的傳統茶室，包場",
-    kimono: "可加選和服著裝，每人 ¥22,000 起",
+    kimono: "可加選和服穿著服務，每人 ¥22,000 起",
     english: "英語、中文或日語",
     time: "約 1 小時",
     price: "1–3 人一組 ¥90,000",
@@ -171,11 +171,11 @@ const tokyoRows: TokyoRow[] = [
   {
     area: "新宿",
     venue: "Maikoya 新宿",
-    kind: "穿便服參加的體驗課程",
+    kind: "穿日常服裝參加的體驗課程",
     kimono: "此方案不含（另有和服方案）",
     english: "有，英語併團",
     time: "45–60 分鐘",
-    price: "依日期而定，顯示於預約日曆",
+    price: "依日期而定，顯示於預約行事曆",
     booking: "官方日曆；7 歲以上；請提早 10 分鐘抵達",
     book: { label: "Maikoya 新宿頁面 →", href: MAIKOYA_SHINJUKU_URL, klook: false },
   },
@@ -203,7 +203,7 @@ const tokyoRows: TokyoRow[] = [
   },
   {
     area: "豐洲",
-    venue: "teamLab Planets 附近的包廂",
+    venue: "teamLab Planets 附近的私人茶室",
     kind: "體驗課程（裏千家講師）",
     kimono: "無",
     english: "有",
@@ -215,16 +215,16 @@ const tokyoRows: TokyoRow[] = [
 ];
 
 const tokyoPriceRows = [
-  { venue: "Chazen 銀座或淺草", session: "約 45 分鐘：講解、石臼磨茶、示範、和菓子、親手刷茶", price: "併桌 ¥3,500；包場 ¥5,000（2 人以上）", note: "含稅；日語或英語；10:00–17:00 每整點" },
-  { venue: "Chazen 淺草，含和服", session: "2 人約 2 小時，先到和服店換裝；17:30 前歸還和服", price: "併桌 ¥8,000（6 歲以下 ¥7,000）；包場 ¥9,000", note: "含稅；銀座的和服方案暫停中" },
+  { venue: "Chazen 銀座或淺草", session: "約 45 分鐘：講解、石臼磨茶、示範、和菓子、親手點茶", price: "併團 ¥3,500；包場 ¥5,000（2 人以上）", note: "含稅；日語或英語；10:00–17:00 每整點" },
+  { venue: "Chazen 淺草，含和服", session: "2 人約 2 小時，先到和服店換裝；17:30 前歸還和服", price: "併團 ¥8,000（6 歲以下 ¥7,000）；包場 ¥9,000", note: "含稅；銀座的和服方案暫停中" },
   { venue: "Chikusuian 原宿", session: "約 80 分鐘，由老師帶領的課程，兩碗茶與季節和菓子，最多 6 人", price: "¥5,720", note: "含稅；從英文預約頁面預約即為英語" },
-  { venue: "Chikusuian 原宿", session: "約 30 分鐘，親手刷一碗茶（需預約）；或由店家奉上一碗茶 15–20 分鐘（免預約）", price: "¥3,300（預約）；¥1,600（免預約）", note: "含稅；¥3,300 為期間限定價格，平常為 ¥3,500" },
+  { venue: "Chikusuian 原宿", session: "約 30 分鐘，親手點一碗茶（需預約）；或由店家奉上一碗茶 15–20 分鐘（免預約）", price: "¥3,300（預約）；¥1,600（免預約）", note: "含稅；¥3,300 為期間限定價格，平常為 ¥3,500" },
   { venue: "東京大倉飯店聽松庵（虎之門）", session: "約 60 分鐘，親手點茶；最少 2 人", price: "每人 ¥5,000", note: "含稅及 15% 服務費；需 7 天以上前預約" },
   { venue: "東京大倉飯店聽松庵", session: "約 30 分鐘，抹茶與點心，不點茶", price: "每人 ¥3,000", note: "僅接受電話預約" },
   { venue: "東京帝國飯店東光庵（日比谷）", session: "喝茶方案：抹茶與點心，1–5 人約 30 分鐘", price: "每人 ¥5,000（住宿房客 ¥4,750）", note: "含稅；無服裝規定；兩天前為止可線上預約，之後請來電" },
   { venue: "東京帝國飯店東光庵", session: "茶道體驗：先聽講解，再親手點茶；1–4 人約 60 分鐘，最多 8 人", price: "每人 ¥8,000（住宿房客 ¥7,600）", note: "含稅；請自備襪子，最好是白襪" },
-  { venue: "東京椿山莊大飯店（文京區）", session: "約 1 小時，包場，以組計價", price: "1–3 人 ¥90,000；4–6 人 ¥120,000；7–12 人 ¥180,000", note: "含稅及服務費；平日；需 10 天以上前預約；和服著裝另加 ¥22,000 起" },
-  { venue: "Maikoya 淺草／新宿", session: "含和服約 90 分鐘（淺草）；穿便服 45–60 分鐘（新宿）", price: "依日期而定", note: "每人價格顯示於預約日曆，含稅" },
+  { venue: "東京椿山莊大飯店（文京區）", session: "約 1 小時，包場，以組計價", price: "1–3 人 ¥90,000；4–6 人 ¥120,000；7–12 人 ¥180,000", note: "含稅及服務費；平日；需 10 天以上前預約；和服穿著服務另加 ¥22,000 起" },
+  { venue: "Maikoya 淺草／新宿", session: "含和服約 90 分鐘（淺草）；穿便服 45–60 分鐘（新宿）", price: "依日期而定", note: "每人價格顯示於預約行事曆，含稅" },
   { venue: "Klook 商品（淺草、澀谷、目黑、豐洲）", session: "40 分鐘至 1 小時 30 分鐘", price: "顯示於各商品頁面", note: "價格依日期而變" },
   { venue: "濱離宮與六義園的庭園茶屋", session: "抹茶（六義園附生菓子），沒有課程", price: "庭園門票 ¥300（65 歲以上 ¥150），另加茶點套餐", note: "茶點套餐價格公告於茶屋，公園頁面未列出" },
 ];
@@ -242,7 +242,7 @@ const tokyoTimeRows = [
 const freeRows = [
   { place: "答案：沒有公布免費的課程", what: "本攻略中的東京地點都沒有公布免費的茶道體驗；最便宜的一碗茶在都立庭園的茶屋", price: "庭園門票 ¥300，另加茶點套餐", note: "庭園茶屋不接受預約" },
   { place: "濱離宮恩賜庭園，中島御茶屋", what: "在池中小島上的茶屋喝抹茶，沒有課程", price: "門票 ¥300（65 歲以上 ¥150；小學生以下免費），另加茶點套餐", note: "9:00–16:45，最後點餐 16:30；12 月 29 日至 1 月 1 日休園" },
-  { place: "濱離宮恩賜庭園，茶屋導覽", what: "由志工帶領參觀庭園內的茶屋，約 40 分鐘；不提供茶", price: "付庭園門票即可免費參加", note: "每週四 11:00、12:00、13:00、14:00；先到的 25 人，國中生以上；進入室內需穿襪子" },
+  { place: "濱離宮恩賜庭園，茶屋導覽", what: "由志工帶領參觀庭園內的茶屋，約 40 分鐘；不提供茶", price: "付庭園門票即可免費參加", note: "每週四 11:00、12:00、13:00、14:00；依抵達順序前 25 人，國中生以上；進入室內需穿襪子" },
   { place: "六義園，吹上茶屋", what: "抹茶套餐附和菓子，沒有課程", price: "門票 ¥300（65 歲以上 ¥150），另加茶點套餐", note: "9:00–16:45，最後點餐 16:30；可付現金或信用卡" },
   { place: "Chikusuian 原宿，免預約", what: "在茶室由店家奉上一碗茶與生菓子，15–20 分鐘", price: "¥1,600", note: "不需預約；日語或英語" },
   { place: "東京大倉飯店，短時間方案", what: "抹茶與季節和菓子，約 30 分鐘，不點茶", price: "¥3,000", note: "僅接受電話預約" },
@@ -254,14 +254,14 @@ const flowSteps = [
   "用石臼將茶葉磨成抹茶（Chazen）。",
   "主人在您面前點一碗茶示範，一邊講解茶具。",
   "先吃季節和菓子，再喝抹茶，並欣賞茶碗與茶具（Chikusuian 會教您怎麼看）。",
-  "親手刷一碗抹茶並喝下。",
+  "親手點一碗抹茶並品嚐。",
 ];
 
 const mannersPoints = [
   "要脫鞋，所以請穿襪子：Chikusuian 要求穿白襪（現場 ¥300），東京帝國飯店請您自備襪子，最好是白襪。",
   "Chazen 與東京帝國飯店沒有服裝規定；Maikoya 請參加者避免戴帽子、穿破洞牛仔褲與無袖上衣。",
   "請提早 10 分鐘抵達：Maikoya 新宿只接受開始後 5 分鐘內抵達的遲到者。",
-  "不必一直跪坐：Maikoya 表示不必一直維持正座，並可依需求提供椅子（視情況而定）。",
+  "不必一直跪坐：Maikoya 表示不必一直維持正坐，並可依需求提供椅子（視情況而定）。",
 ];
 
 const steps = [
@@ -275,7 +275,7 @@ const steps = [
   },
   {
     title: "確認座位方式與限制",
-    desc: "傳統坐姿是跪坐在榻榻米上的正座。淺草的桌椅式茶道是坐在桌前，Maikoya 可依需求提供椅子（視情況而定）。部分含和服的體驗不建議孕婦參加，請閱讀商品說明。",
+    desc: "傳統坐姿是跪坐在榻榻米上的正坐。淺草的桌椅式茶道是坐在桌前，Maikoya 可依需求提供椅子（視情況而定）。部分含和服的體驗不建議孕婦參加，請閱讀商品說明。",
   },
   {
     title: "安排和服歸還時間",
@@ -332,9 +332,9 @@ const BOOK_BEFORE: Partial<KlookTripPrepItem>[] = [
 
 const TOKYO_SAME_DAY: Partial<KlookTripPrepItem>[] = [
   {
-    label: "含髮型設計的和服租借：愛和服淺草一號店",
+    label: "含髮型造型的和服租借：愛和服淺草一號店",
     ctaLabel: "查看淺草和服租借 →",
-    why: "適合不含和服的體驗，例如澀谷或飯店茶室；商品頁面為含髮型設計的 6 小時租借，請把茶道安排在這段時間內。",
+    why: "適合不含和服的體驗，例如澀谷或飯店茶室；商品頁面為含髮型造型的 6 小時租借，請把茶道安排在這段時間內。",
   },
   {
     label: "上野與淺草的飯店",
@@ -344,7 +344,7 @@ const TOKYO_SAME_DAY: Partial<KlookTripPrepItem>[] = [
   {
     label: "東京地鐵券（24／48／72 小時）",
     ctaLabel: "查看東京地鐵券 →",
-    why: "淺草、澀谷、虎之門與濱離宮所在的汐留一帶都在東京 Metro 或都營地鐵沿線，一張 24 小時券就能搭乘前往茶道與周邊景點。",
+    why: "淺草、澀谷、虎之門與濱離宮所在的汐留一帶都在東京地鐵（Tokyo Metro） 或都營地鐵沿線，一張 24 小時券就能搭乘前往茶道與周邊景點。",
   },
   {
     label: "Klook 日本 eSIM",
@@ -355,7 +355,7 @@ const TOKYO_SAME_DAY: Partial<KlookTripPrepItem>[] = [
 
 const KYOTO_SAME_DAY: Partial<KlookTripPrepItem>[] = [
   {
-    label: "祇園和服租借（含髮型設計）",
+    label: "祇園和服租借（含髮型造型）",
     ctaLabel: "查看和服租借 →",
     why: "適合不含和服的茶室，但請先確認歸還時間與茶道時段是否衝突。",
   },
@@ -397,7 +397,7 @@ function KimonoRentalCtas() {
         淺草和服租借（Kimono Yae）→
       </KlookLink>
       <KlookLink href={klookFor(asakusaKimonoAiwafukuNo1.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-        含髮型設計的和服租借（愛和服）→
+        含髮型造型的和服租借（愛和服）→
       </KlookLink>
     </>
   );
@@ -497,7 +497,7 @@ export default function TeaCeremonyJapanZhTwPage({ updated }: { updated: PageUpd
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>總結：</strong>不需要任何基礎。和服茶道選淺草，短時間體驗選銀座、澀谷或目黑，完整課程選原宿，想要安靜的空間選飯店茶室。預約前要確認兩件事：座位方式（多數是跪坐的<em>正座</em>），以及商品說明中的孕婦參加限制。
+              <strong>總結：</strong>不需要任何基礎。和服茶道選淺草，短時間體驗選銀座、澀谷或目黑，完整課程選原宿，想要安靜的空間選飯店茶室。預約前要確認兩件事：座位方式（多數是跪坐的<em>正坐</em>），以及商品說明中的孕婦參加限制。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={asakusaTableTea} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -621,7 +621,7 @@ export default function TeaCeremonyJapanZhTwPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>價格</span>
           <h2 className={styles.sectionTitle}>東京茶道體驗多少錢？</h2>
           <p className={styles.bodyText}>
-            每人 ¥3,500 至 ¥5,720：銀座或淺草的 Chazen 併桌 45 分鐘 ¥3,500，東京大倉飯店約 60 分鐘 ¥5,000，原宿 Chikusuian 的 80 分鐘課程 ¥5,720。東京帝國飯店東光庵只喝茶吃點心 ¥5,000，親手點茶 ¥8,000。Chazen 淺草的和服方案 ¥8,000；東京椿山莊大飯店以包場的組別計價，¥90,000 起；Maikoya 與 Klook 商品依日期定價。
+            每人 ¥3,500 至 ¥5,720：銀座或淺草的 Chazen 併團 45 分鐘 ¥3,500，東京大倉飯店約 60 分鐘 ¥5,000，原宿 Chikusuian 的 80 分鐘課程 ¥5,720。東京帝國飯店東光庵只喝茶吃點心 ¥5,000，親手點茶 ¥8,000。Chazen 淺草的和服方案 ¥8,000；東京椿山莊大飯店以包場的組別計價，¥90,000 起；Maikoya 與 Klook 商品依日期定價。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -667,7 +667,7 @@ export default function TeaCeremonyJapanZhTwPage({ updated }: { updated: PageUpd
             需要，東京的茶道課程全部都要提前預約：Klook 與 Maikoya 依日期販售時段，Chazen 與 Chikusuian 在官方網站預約，東京帝國飯店東光庵在兩天前為止可線上預約（之後需來電），東京大倉飯店需 7 天前、東京椿山莊大飯店需 10 天前通知。只有奉上一碗茶的形式不需預約：Chikusuian 的 ¥1,600 免預約方案，以及 9:00 至 16:45（最後點餐 16:30）營業的濱離宮與六義園庭園茶屋。查核日期：{CHECKED}。
           </p>
           <p className={styles.bodyText}>
-            Chazen 從 10:00 至 17:00 每整點開始一場，併桌預約從 7 天前起收取 50% 取消費（前一天 100%）。東京大倉飯店的 60 分鐘方案在週二、週四、週六的 12:00、13:30 與 15:00 舉行，一週的旅程中有三天可以選。Klook 課程依日期販售時段，付款前會顯示所選日期的價格。
+            Chazen 從 10:00 至 17:00 每整點開始一場，併團預約從 7 天前起收取 50% 取消費（前一天 100%）。東京大倉飯店的 60 分鐘方案在週二、週四、週六的 12:00、13:30 與 15:00 舉行，一週的旅程中有三天可以選。Klook 課程依日期販售時段，付款前會顯示所選日期的價格。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={asakusaTea} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -683,7 +683,7 @@ export default function TeaCeremonyJapanZhTwPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>和服</span>
           <h2 className={styles.sectionTitle}>參加日本茶道體驗要穿什麼？</h2>
           <p className={styles.bodyText}>
-            穿自己的衣服和乾淨的襪子即可，因為在榻榻米上要脫鞋；和服可有可無。Chazen 沒有服裝規定，原宿的 Chikusuian 要求穿白襪，忘記的話可用 ¥300 購買一雙；Chazen 淺草的和服方案（¥8,000，約 2 小時，銀座暫停中）會先在和服店為您換裝。查核日期：{CHECKED}。
+            穿自己的衣服和乾淨的襪子即可，因為在榻榻米上要脫鞋；不一定要穿和服。Chazen 沒有服裝規定，原宿的 Chikusuian 要求穿白襪，忘記的話可用 ¥300 購買一雙；Chazen 淺草的和服方案（¥8,000，約 2 小時，銀座暫停中）會先在和服店為您換裝。查核日期：{CHECKED}。
           </p>
           <p className={styles.bodyText}>
             想一次預約就完成和服茶道，請選擇含和服的淺草體驗。在 Maikoya 淺草，預約時間是開始換裝的時間，茶道約 30 分鐘後開始，全程約 90 分鐘，和服可穿到 18:00；參加者須滿 7 歲。查核日期：{CHECKED}，資料來源{" "}
@@ -757,7 +757,7 @@ export default function TeaCeremonyJapanZhTwPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>介紹</span>
           <h2 className={styles.sectionTitle}>日本茶道體驗會做什麼？</h2>
           <p className={styles.bodyText}>
-            主人會點一碗抹茶（將抹茶粉刷出泡沫的茶），搭配季節和菓子奉上；大多數觀光客體驗接著會讓您親手刷一碗。日本茶道——<strong>茶之湯（chanoyu）</strong>或<strong>茶道（sado）</strong>，即「茶之道」——是歷經數百年淬鍊、重視待客之道與季節之美的文化，東京的觀光客體驗都是為新手設計的。Chazen 典型的 45 分鐘體驗依以下順序進行：
+            主人會點一碗抹茶（將抹茶粉打出泡沫的茶），搭配季節和菓子奉上；大多數觀光客體驗接著會讓您親手點一碗。日本茶道——<strong>茶之湯（chanoyu）</strong>或<strong>茶道（sado）</strong>，即「茶之道」——是歷經數百年淬鍊、重視待客之道與季節之美的文化，東京的觀光客體驗都是為新手設計的。Chazen 典型的 45 分鐘體驗依以下順序進行：
           </p>
           <ol className={styles.bodyText} style={{ paddingLeft: "1.4rem" }}>
             {flowSteps.map((s) => (
@@ -818,7 +818,7 @@ export default function TeaCeremonyJapanZhTwPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>注意事項</span>
           <h2 className={styles.sectionTitle}>茶道體驗一定要跪坐嗎？</h2>
           <p className={styles.bodyText}>
-            不一定，並非每個體驗都要。傳統坐姿是在榻榻米上跪坐的正座，但 Maikoya 表示不必一直維持這個姿勢，並可依需求提供椅子（視情況而定），淺草寺附近的桌椅式茶道則是坐在桌前。請在預約時詢問。部分含和服的體驗不建議孕婦參加。查核日期：{CHECKED}。
+            不一定，並非每個體驗都要。傳統坐姿是在榻榻米上跪坐的正坐，但 Maikoya 表示不必一直維持這個姿勢，並可依需求提供椅子（視情況而定），淺草寺附近的桌椅式茶道則是坐在桌前。請在預約時詢問。部分含和服的體驗不建議孕婦參加。查核日期：{CHECKED}。
           </p>
         </section>
 
@@ -834,7 +834,7 @@ export default function TeaCeremonyJapanZhTwPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>京都</span>
           <h2 className={styles.sectionTitle}>改在京都體驗茶道？</h2>
           <p className={styles.bodyText}>
-            如果京都已在行程中，就在京都預約：茶室就在祇園、清水寺與金閣寺附近您本來就要走的街道上，Klook 上的祇園體驗含和服或坐椅子。京都茶道體驗可從下方按鈕預約。京都的茶室、價格（京都市區併桌茶道 ¥3,300 至 ¥7,000，宇治一碗茶 ¥1,500）以及哪些含和服，都在
+            如果京都已在行程中，就在京都預約：茶室就在祇園、清水寺與金閣寺附近您本來就要走的街道上，Klook 上的祇園體驗含和服或坐椅子。京都茶道體驗可從下方按鈕預約。京都的茶室、價格（京都市區併團茶道 ¥3,300 至 ¥7,000，宇治一碗茶 ¥1,500）以及哪些含和服，都在
             <Link href="/zh-tw/guides/attractions/kyoto-tea-ceremony" style={linkStyle}>京都茶道體驗價格</Link>
             中比較；本頁只介紹東京。可以搭配
             <Link href="/guides/attractions/kyoto-kimono-rental" hrefLang="en" style={linkStyle}>京都和服租借（英文）</Link>、晚上的
