@@ -32,12 +32,11 @@ const ko = (f: Figures): EsimUnlimitedCopy => ({
   ),
   answer: [
     <>
-      <strong>모바일 데이터 무제한 일본 eSIM은 7일, 15일 요금제 기준 하루 {f.perDayRange}</strong>입니다. Simbye 7일{" "}
-      {f.simbyeUnl}(하루 {f.simbyePerDay7})부터 Sakura Mobile {f.unlimitedAt("sakura", 7)}까지입니다(정가, {f.prices} 확인).{" "}
-      <strong>대부분 하루 고속 데이터 1~3 GB를 쓰면 속도가 느려집니다</strong>. eSIM Go는 1 GB, Simbye는 2 GB, Airalo는
-      3 GB 이후 속도가 제한되며, Simbye와 Airalo는 다음 날까지 1 Mbps로 제한됩니다. 클룩 eSIM은 하루 10 GB까지 고속(이후 128 kbps)이고,
-      Sakura Mobile의 au(KDDI) 요금제는 휴대폰에서 직접 쓰는 데이터에 하루 제한이 없다고 밝히며, Holafly도 하루 제한을 공개하지 않지만
-      공정사용정책에 따른 속도 제한 가능성이 있다고 명시하고 있습니다(약관 {f.terms} 확인).
+      <strong>일본 eSIM 무제한 요금제는 대부분 하루 고속 데이터 1~3 GB를 넘기면 속도가 느려집니다</strong>(각 업체 약관). eSIM Go는
+      1 GB, Simbye는 2 GB, Airalo는 3 GB 이후 제한되며 Simbye와 Airalo는 다음 날까지 1 Mbps입니다. 클룩 eSIM은 하루 10 GB까지
+      고속(이후 128 kbps)이고, 휴대폰에서 하루 제한이 없다고 밝힌 곳은 Sakura Mobile과 Japan Wireless(둘 다 au/KDDI)뿐입니다(약관{" "}
+      {f.terms} 확인). <strong>짧은 여행이라면 대용량 고정 요금제가 같거나 더 쌀 수 있습니다</strong>. 7일 기준 가장 싼 무제한
+      요금제는 {f.vs7.unlName} {f.vs7.unl}, 가장 싼 20 GB 요금제는 {f.vs7.fix20Label} {f.vs7.fix20}, 10 GB는 {f.vs7.fix10}입니다. 무제한 요금제는 7일, 15일 기준 하루 {f.perDayRange}입니다(정가, {f.prices} 확인).
     </>,
     <>
       하루 고속 데이터를 가장 많이 쓰려면 <strong>클룩 eSIM 무제한(하루 10 GB, SoftBank 5G)</strong>을, 가장 싸게 쓰려면{" "}
@@ -105,7 +104,7 @@ const ko = (f: Figures): EsimUnlimitedCopy => ({
       esimgo: { name: "eSIM Go 무제한", full: "24시간당 1 GB", after: "다음 24시간까지 속도 제한(속도 미공개)", hotspot: "모든 요금제에서 가능", network: f.esimgoNetwork, buyLabel: "eSIM Go 보기 →" },
       japanwireless: {
         name: "Japan Wireless eSIM 5G 무제한 — 하루 제한 없음",
-        full: "하루 제한 없음(“no daily 3GB cutoff”)",
+        full: "하루 제한 없음(“throttle-free in normal use”)",
         after: "사용량이 지나치게 많으면 일시적 속도 제한(공정사용정책)",
         hotspot: "하루 1 GB까지 고속(7일 7 GB), 이후 속도 제한",
         network: "au(KDDI) 5G",
@@ -189,11 +188,11 @@ const ko = (f: Figures): EsimUnlimitedCopy => ({
         메신저, 웹페이지는 쓸 수 있지만 HD 동영상은 볼 수 없습니다.
       </>,
     ],
-    hotspotH2: "일본 무제한 eSIM으로 핫스팟을 쓸 수 있나요?",
+    hotspotH2: "일본 무제한 eSIM으로 테더링을 쓸 수 있나요?",
     hotspot: (
       <>
         여기 있는 모든 요금제에서 쓸 수 있지만 한도가 다릅니다. Airalo는 테더링이나 기기 수에 제한이 없지만 핫스팟 데이터도 하루
-        3 GB에 포함하고, 클룩 eSIM, Simbye, eSIM Go, Ubigi는 테더링을 허용합니다. Holafly는 구매한 하루당 1 GB까지 공유할 수 있고,
+        3 GB에 포함하고, 클룩 eSIM, Simbye, eSIM Go, Ubigi는 테더링을 허용합니다. Holafly와 Japan Wireless는 요금제 하루당 고속 핫스팟 1 GB(7일 7 GB)까지이고,
         Sakura Mobile은 요금제 기간에 따라 핫스팟을 30 GB 이하로 제한합니다(1일 요금제 2 GB). 노트북으로 일한다면{" "}
         <Link href="/guides/esim/japan-esim-business" style={linkStyle}>
           일본 출장용 eSIM(영어)
@@ -204,8 +203,47 @@ const ko = (f: Figures): EsimUnlimitedCopy => ({
     vsH2: "무제한 eSIM과 하루 3 GB, 어느 쪽이 필요한가요?",
     vs: `하루 2 GB 미만이라면 Simbye 무제한(7일 ${f.simbyeUnl}, 하루 ${f.simbyePerDay7})으로 하루 종일 고속입니다. 2~3 GB라면 하루 3 GB 요금제가 맞습니다. Airalo 무제한(하루 3 GB까지 고속, 7일 ${f.airaloUnl}, 하루 ${f.airaloPerDay7})이 그중 하나이고, Sakura Mobile의 Docomo 하루 3 GB eSIM은 7일 ${f.sakura3Gb7}입니다. 하루 3 GB를 넘게 쓴다면 고속을 유지하는 요금제는 클룩 eSIM(하루 10 GB)과 하루 제한이 없는 Sakura Mobile au 요금제뿐입니다(가격 ${f.prices} 확인).`,
     networkH2: "일본 무제한 eSIM은 어느 통신망을 쓰나요?",
-    network: `자체 통신망이 아니라 일본 통신사 망 중 하나 이상을 씁니다. 클룩 무제한 eSIM은 SoftBank 5G, Ubigi는 KDDI, NTT Docomo, SoftBank, Simbye는 ${f.network("simbye")}, eSIM Go는 ${f.esimgoNetwork}, Holafly는 ${f.network("holafly")}, Airalo는 ${f.network("airalo")}를 표시하고, Sakura Mobile 무제한 요금제는 au(KDDI) 5G, 하루 3 GB 요금제는 Docomo입니다. Sakura Mobile의 별도 음성+데이터 eSIM을 제외하면 모두 데이터 전용이며 일본 전화번호가 없습니다.`,
+    network: `자체 통신망이 아니라 일본 통신사 망 중 하나 이상을 씁니다. 클룩 무제한 eSIM은 SoftBank 5G, Ubigi는 KDDI, NTT Docomo, SoftBank, Simbye는 ${f.network("simbye")}, eSIM Go는 ${f.esimgoNetwork}, Holafly는 ${f.network("holafly")}, Airalo는 ${f.network("airalo")}를 표시하고, Sakura Mobile 무제한 요금제는 au(KDDI) 5G, 하루 3 GB 요금제는 Docomo이며, Japan Wireless 5G 무제한도 KDDI입니다. Sakura Mobile의 별도 음성+데이터 eSIM을 제외하면 모두 데이터 전용이며 일본 전화번호가 없습니다.`,
     lastChecked: `최종 확인: ${f.termsIso}. 가격표 아래에 적은 각 업체 공식 페이지 기준입니다.`,
+  },
+  afterLimit: {
+    h2: "하루 고속 데이터를 다 쓰면 어떻게 되나요?",
+    intro: (
+      <>
+        데이터는 끊기지 않고 속도만 느려지며, 한도가 초기화되면 다시 고속이 됩니다. Simbye와 Airalo는 1 Mbps, 클룩 eSIM은 128 kbps,
+        eSIM Go는 공개되지 않은 속도로 제한되고 각각 24시간 뒤 고속으로 돌아옵니다. 7일 요금제라면 하루 한도를 합쳐 고속 데이터는
+        7 GB(eSIM Go), {f.vs7.simbyeFull}(Simbye), 21 GB(Airalo), 70 GB(클룩 eSIM)입니다.
+      </>
+    ),
+    headers: ["요금제", "고속 데이터", "한도 이후", "7일 동안 고속 데이터", "그 속도로 되는 것(업체 표현)"],
+    bottom:
+      "결론: 하루 한도를 넘어도 1 Mbps(Simbye, Airalo)나 2 Mbps(Ubigi)에서 지도와 메신저는 쓸 수 있다고 각 업체가 밝힙니다. 클룩 eSIM의 128 kbps는 1 Mbps의 약 8분의 1입니다. 하루 2 GB 넘게 고속이 필요하다면 '무제한'이라는 말이 아니라 하루 고속 용량으로 고르세요.",
+    noCap: "공개된 한도 없음",
+    no7Day: "7일 요금제 없음",
+    notStated: "표시 없음",
+    works: {
+      airalo: "메시지, 간단한 웹페이지, 지도, 저화질 영상 통화(Airalo)",
+      ubigi: "메신저, 이메일, 지도, 가벼운 웹 검색(Ubigi)",
+    },
+    sources: "하루 고속 데이터 기준, 제한 속도, 각 업체가 밝힌 사용 가능 범위",
+  },
+  usage: {
+    h3: "동영상, 영상 통화, 원격 근무는 하루에 얼마나 쓰나요?",
+    intro:
+      "넷플릭스 HD 2시간은 최대 6 GB로 클룩 eSIM의 10 GB를 빼면 모든 하루 한도를 넘고, 영상 통화 2시간은 약 1 GB로 Simbye의 2 GB 안에 들어갑니다. 넷플릭스와 Sakura Mobile이 공개한 수치입니다:",
+    headers: ["용도", "공식 수치", "하루 2시간", "고속을 유지하는 무제한 요금제"],
+    bottom: "결론: HD 스트리밍이나 원격 근무에는 클룩 eSIM의 하루 10 GB나 하루 제한이 없는 요금제가, SD 동영상과 영상 통화에는 Simbye의 2 GB가 맞습니다.",
+    rows: [
+      { use: "넷플릭스 HD", figure: "1시간 최대 3 GB(넷플릭스)", day: "최대 6 GB", fits: "클룩 eSIM(10 GB) 외에는 모든 하루 한도 초과. 또는 Sakura Mobile / Japan Wireless(하루 제한 없음)" },
+      { use: "넷플릭스 SD(표준 화질)", figure: "1시간 최대 1 GB(넷플릭스)", day: "최대 2 GB", fits: "Simbye(하루 2 GB) 또는 Airalo(하루 3 GB)" },
+      { use: "넷플릭스 일반 화질", figure: "1시간 최대 0.7 GB(넷플릭스)", day: "최대 1.4 GB", fits: "Simbye(하루 2 GB)" },
+      { use: "영상 통화", figure: "1시간 약 480 MB(Sakura Mobile)", day: "약 1 GB", fits: "Simbye(하루 2 GB). eSIM Go의 1 GB는 아슬아슬" },
+      { use: "원격 근무, 영상 통화, 유튜브(‘헤비 유저’)", figure: "하루 3 GB 이상(Sakura Mobile)", day: "3 GB 이상", fits: "클룩 eSIM(하루 10 GB) 또는 Sakura Mobile(하루 제한 없음)" },
+      { use: "노트북 테더링", figure: "시간당 공식 수치 없음", day: "—", fits: "Airalo(테더링 제한 없음, 하루 3 GB 안에서) 또는 클룩 eSIM. Holafly와 Japan Wireless는 요금제 하루당 핫스팟 1 GB" },
+    ],
+    official: "공식 페이지:",
+    labels: ["넷플릭스 고객센터(데이터 사용량)", "Sakura Mobile(일본 여행 데이터 용량)"],
+    note: "요금제 열은 위 표의 업체별 하루 고속 용량을 적용한 것입니다.",
   },
   need: {
     label: "실제 데이터 사용량",
@@ -318,11 +356,10 @@ const ko = (f: Figures): EsimUnlimitedCopy => ({
   },
   cost: {
     label: "비용 계산",
-    h2: "내 여행에는 무제한과 대용량 요금제 중 어느 쪽이 더 저렴한가요?",
-    intro:
-      "1주일이라면 가장 싼 무제한 요금제가 20 GB 고정 요금제와 비슷한 가격입니다. 15일이나 30일이라면 하루 약 1 GB 미만을 쓰는 한 10~20 GB 고정 요금제가 무제한보다 훨씬 쌉니다.",
+    h2: "무제한과 20 GB, 7일이라면 어느 쪽이 더 싼가요?",
+    intro: `7일 기준 가장 싼 무제한 요금제는 ${f.vs7.unlName} ${f.vs7.unl}, 가장 싼 20 GB 요금제는 ${f.vs7.fix20Label} ${f.vs7.fix20}, 10 GB는 ${f.vs7.fix10}입니다. 무제한은 1주일 동안 고속 ${f.vs7.simbyeFull}(하루 2 GB) 후에도 끊기지 않고, 20 GB는 20 GB를 다 쓸 때까지 고속입니다. 30일이라면 가장 싼 무제한이 ${f.vs7.unl30}(${f.vs7.unl30Name}), 20 GB가 ${f.vs7.fix20_30}입니다. 3~30일 비교:`,
     headers: ["여행 기간", "가장 싼 무제한", "하루 가격", "여행 기간 내내 쓸 수 있는 가장 싼 10 GB 이상", "여행 기간 내내 쓸 수 있는 가장 싼 20 GB 이상"],
-    bottom: "결론: 하루 약 1 GB 미만이라면 모든 기간에서 고정 요금제가 더 저렴하고, 그 이상이라면 무제한 요금제가 낫습니다.",
+    bottom: "결론: 3~7일이라면 가장 싼 무제한 요금제가 10~20 GB 요금제와 비슷한 가격이고, 10일 이상이라면 하루 약 1 GB 미만을 쓰는 한 10~20 GB 요금제가 무제한보다 훨씬 쌉니다.",
     sources: "Simbye, eSIM Go, Airalo, Holafly, Sakura Mobile의 정가, 매일 확인",
     simbyeCta: "Simbye 보기 — 무제한 또는 10 GB →",
     ruleIntro: "무제한과 고정 용량 요금제 사이에서 고를 때 다음 기준을 참고하세요:",
@@ -365,8 +402,8 @@ const ko = (f: Figures): EsimUnlimitedCopy => ({
     label: "필요한 사람",
     h2: "일본 무제한 eSIM이 필요한 사람",
     items: [
-      { title: "매일 동영상을 스트리밍하는 사람", desc: "매일 1시간 이상 넷플릭스, 유튜브, 현지 TV를 보는 경우입니다. 동영상은 1시간에 1.2 GB이므로 한 달이면 36 GB가 필요해 어떤 고정 요금제로도 부족합니다." },
-      { title: "화상회의를 하는 원격 근무자", desc: "하루 몇 시간씩 Zoom이나 Teams 회의를 하는 경우입니다. 하루 2시간 화상회의는 약 900 MB, 한 달이면 27 GB입니다." },
+      { title: "매일 동영상을 스트리밍하는 사람", desc: "매일 1시간 이상 넷플릭스나 유튜브를 보는 경우입니다. 넷플릭스는 HD를 1시간 최대 3 GB로 안내하므로 하루 2시간이면 최대 6 GB로, 클룩 eSIM의 10 GB를 빼면 모든 하루 한도를 넘습니다." },
+      { title: "화상회의를 하는 원격 근무자", desc: "하루 몇 시간씩 Zoom이나 Teams 회의를 하는 경우입니다. Sakura Mobile은 영상 통화를 1시간 약 480 MB, 원격 근무를 하루 3 GB 이상으로 안내합니다." },
       { title: "매일 업로드하는 콘텐츠 크리에이터", desc: "매일 사진, 릴스, 동영상을 올리는 경우입니다. 다운로드만큼 업로드 속도도 중요하며, Docomo와 SoftBank LTE 모두 업로드 속도가 안정적입니다." },
     ],
   },
@@ -389,23 +426,23 @@ const ko = (f: Figures): EsimUnlimitedCopy => ({
     items: [
       {
         q: "일본에서 진짜 무제한 eSIM이 있나요?",
-        a: `대부분의 요금제는 아닙니다. 모바일 데이터는 끊기지 않지만 고속 데이터를 다 쓰면 속도가 제한됩니다. eSIM Go는 24시간당 1 GB, Simbye는 하루 2 GB(이후 1 Mbps), Airalo는 하루 3 GB(1 Mbps), 클룩 eSIM은 하루 10 GB(128 kbps), Ubigi는 15일 30 GB 또는 30일 60 GB(2 Mbps) 이후 느려집니다. 휴대폰에서 직접 쓰는 데이터에 하루 제한 없이 "high speed: unlimited"로 표시하는 것은 Sakura Mobile의 au(KDDI) 무제한 eSIM이고, Holafly는 제한을 공개하지 않지만 공정사용정책으로 최대 1일 속도를 제한할 수 있다고 밝히며, 두 곳 모두 핫스팟 데이터에는 한도가 있습니다. ${f.terms}에 각 업체 공식 페이지에서 확인했습니다.`,
+        a: `대부분의 요금제는 아닙니다. 모바일 데이터는 끊기지 않지만 고속 데이터를 다 쓰면 속도가 제한됩니다. eSIM Go는 24시간당 1 GB, Simbye는 하루 2 GB(이후 1 Mbps), Airalo는 하루 3 GB(1 Mbps), 클룩 eSIM은 하루 10 GB(128 kbps), Ubigi는 15일 30 GB 또는 30일 60 GB(2 Mbps) 이후 느려집니다. 휴대폰에서 하루 제한이 없다고 밝힌 것은 Sakura Mobile의 au(KDDI) 무제한 eSIM과 Japan Wireless 5G 무제한(KDDI, "throttle-free in normal use")이고, Holafly는 제한을 공개하지 않지만 공정사용정책으로 최대 1일 속도를 제한할 수 있다고 밝힙니다. 세 곳 모두 핫스팟 데이터에는 한도가 있습니다. ${f.terms}에 각 업체 공식 페이지에서 확인했습니다.`,
       },
       {
-        q: "일본 무제한 eSIM은 하루에 얼마인가요?",
-        a: `7일, 15일 요금제 기준 하루 ${f.perDayRange}입니다. Simbye, eSIM Go, Airalo, Holafly, Sakura Mobile 기준 7일 ${f.range(7)}, 15일 ${f.range(15)}입니다(정가 ${f.prices} 확인). 가장 싼 7일 요금제는 ${f.cheapest7 ? `${f.cheapest7.name} ${f.cheapest7.price}(하루 ${f.simbyePerDay7})` : "—"}이고, Simbye는 15일이면 하루 ${f.perDayAt("simbye", 15)}까지 내려갑니다. 클룩은 무제한 eSIM 가격을 날짜별로 정합니다. 하루 약 1 GB 미만을 쓴다면 Simbye ${f.simbye10} 같은 10 GB 고정 요금제가 더 저렴합니다.`,
+        q: "하루 고속 데이터를 다 쓰면 어떻게 되나요?",
+        a: `한도가 초기화될 때까지 데이터는 느린 속도로 계속 쓸 수 있습니다. Simbye와 Airalo는 1 Mbps, 클룩 eSIM은 128 kbps, eSIM Go는 공개되지 않은 속도로 제한되고 24시간 뒤 고속으로 돌아옵니다(Airalo는 자정이 아니라 eSIM 개통 시점 기준). Ubigi는 요금제 전체 한도라 남은 기간 2 Mbps입니다. Airalo는 1 Mbps에서도 메시지, 간단한 웹페이지, 지도, 저화질 영상 통화가 된다고 밝힙니다(${f.terms} 확인).`,
       },
       {
-        q: "무제한 eSIM과 하루 3 GB, 어느 쪽이 필요한가요?",
-        a: `하루 2 GB 미만이라면 Simbye 무제한(7일 ${f.simbyeUnl}, 하루 ${f.simbyePerDay7})으로 하루 종일 고속입니다. 2~3 GB라면 하루 3 GB 요금제가 맞습니다. Airalo 무제한(하루 3 GB까지 고속, 7일 ${f.airaloUnl}, 하루 ${f.airaloPerDay7})이 그중 하나이고, Sakura Mobile의 Docomo 하루 3 GB eSIM은 7일 ${f.sakura3Gb7}입니다. 하루 3 GB를 넘게 쓴다면 고속을 유지하는 요금제는 클룩 eSIM(하루 10 GB)과 하루 제한이 없는 Sakura Mobile au 요금제뿐입니다(가격 ${f.prices} 확인).`,
+        q: "무제한과 20 GB, 7일이라면 어느 쪽이 더 싼가요?",
+        a: `7일 기준 가장 싼 무제한 요금제는 ${f.vs7.unlName} ${f.vs7.unl}, 가장 싼 20 GB 요금제는 ${f.vs7.fix20Label} ${f.vs7.fix20}, 10 GB는 ${f.vs7.fix10}입니다. Simbye 무제한은 하루 2 GB까지 고속(1주일 ${f.vs7.simbyeFull}), 이후 1 Mbps이고, 20 GB 요금제는 20 GB를 다 쓸 때까지 고속입니다. 30일이라면 가장 싼 무제한 ${f.vs7.unl30}, 20 GB ${f.vs7.fix20_30}입니다(정가 ${f.prices} 확인).`,
+      },
+      {
+        q: "일본 무제한 eSIM으로 테더링을 쓸 수 있나요?",
+        a: `네, 여기서 비교한 모든 요금제에서 쓸 수 있지만 한도가 다릅니다. Airalo는 테더링과 기기 수에 제한이 없다고 밝히지만 핫스팟 데이터도 하루 3 GB 고속 용량에 포함됩니다. 클룩 eSIM, Simbye, eSIM Go, Ubigi는 테더링을 허용하고, Holafly와 Japan Wireless는 요금제 하루당 고속 핫스팟 1 GB까지이며, Sakura Mobile은 요금제 기간에 따라 핫스팟을 30 GB 이하로 제한합니다. 노트북에는 클룩 eSIM(하루 10 GB)이나 Airalo가 더 안전한 선택입니다(${f.terms} 확인).`,
       },
       {
         q: "일본 무제한 eSIM은 어느 통신망을 쓰나요?",
-        a: "일본 통신사 망을 쓰며, 업체마다 다릅니다. 클룩 무제한 eSIM은 SoftBank 5G, Sakura Mobile은 au(KDDI) 5G, Holafly는 KDDI와 SoftBank, Airalo는 SoftBank, eSIM Go는 KDDI와 NTT Docomo이고, Simbye와 Ubigi는 KDDI, NTT Docomo, SoftBank를 표시합니다(Simbye는 Rakuten Mobile 추가). 모두 도쿄, 교토, 오사카와 주요 철도 노선에서 사용할 수 있고, 지방에서는 Docomo의 통신망이 가장 넓습니다.",
-      },
-      {
-        q: "일본 무제한 eSIM으로 핫스팟을 쓸 수 있나요?",
-        a: `네, 여기서 비교한 모든 요금제에서 쓸 수 있지만 한도가 다릅니다. Airalo는 테더링과 기기 수에 제한이 없다고 밝히지만 핫스팟 데이터도 하루 3 GB 고속 용량에 포함됩니다. 클룩 eSIM, Simbye, eSIM Go, Ubigi는 테더링을 허용하고, Holafly는 구매한 하루당 1 GB까지 공유할 수 있으며, Sakura Mobile은 요금제 기간에 따라 핫스팟을 30 GB 이하로 제한합니다. 노트북에는 클룩 eSIM(하루 10 GB)이나 Airalo가 더 안전한 선택입니다(${f.terms} 확인).`,
+        a: "일본 통신사 망을 쓰며, 업체마다 다릅니다. 클룩 무제한 eSIM은 SoftBank 5G, Sakura Mobile과 Japan Wireless는 au(KDDI) 5G, Holafly는 KDDI와 SoftBank, Airalo는 SoftBank, eSIM Go는 KDDI와 NTT Docomo이고, Simbye와 Ubigi는 KDDI, NTT Docomo, SoftBank를 표시합니다(Simbye는 Rakuten Mobile 추가). 모두 도쿄, 교토, 오사카와 주요 철도 노선에서 사용할 수 있고, 지방에서는 Docomo의 통신망이 가장 넓습니다.",
       },
     ],
   },

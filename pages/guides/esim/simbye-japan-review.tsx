@@ -566,7 +566,12 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
           <p className={styles.bodyText}>
             <strong>Unlimited.</strong> The feed states &ldquo;{FAIR_USE}&rdquo;. Simbye&apos;s FAQ adds that
             you stay connected past the threshold but high-resolution streaming will not work well. Unlimited
-            plans cannot be topped up.
+            plans cannot be topped up. How that 2 GB a day compares with the 1, 3 and 10 GB of other plans, and
+            whether 20 GB is cheaper for a week, is in the{" "}
+            <Link href="/guides/esim/japan-esim-unlimited" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Japan eSIM unlimited data
+            </Link>{" "}
+            comparison.
           </p>
           <p className={styles.bodyText}>
             <strong>Refunds.</strong> Simbye&apos;s refund policy gives a full refund if the eSIM was never
@@ -772,7 +777,7 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
               Airalo Japan Review 2026: Is It Worth It?
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-unlimited">
-              Best Unlimited eSIM for Japan (2026): Top Picks for Heavy Users
+              Japan eSIM Unlimited Data 2026: Price per Day &amp; Speed Caps
             </EsimRelatedCard>
           </div>
         </section>

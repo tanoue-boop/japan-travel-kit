@@ -716,9 +716,9 @@ export default function JapanEsim2WeeksPage({ updated }: { updated: PageUpdated 
             call all day or anyone tethering constantly; rarely worth it otherwise. Each plan&apos;s daily
             speed cap, network and hotspot limit is compared on the{" "}
             <Link href="/guides/esim/japan-esim-unlimited" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              unlimited data eSIM for Japan
+              unlimited eSIM for Japan
             </Link>{" "}
-            page.
+            page, along with what still works once the daily full-speed allowance runs out.
           </p>
           <a
             href={link("airalo")}

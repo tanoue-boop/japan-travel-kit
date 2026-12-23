@@ -1439,8 +1439,9 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             plan by size and price per GB, with the cost of a 1 GB, 10 GB and unlimited plan side by side; the going rate
             across every provider checked — the median price per GB and per day — is in the{" "}
             <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>Japan eSIM cost</Link> tracker. For a tethered laptop or heavy streaming, the{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>unlimited data eSIM for Japan</Link> comparison
-            covers unlimited plans only — price per day, the GB a day each keeps at full speed and the hotspot rules — and for
+            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>unlimited eSIM for Japan</Link> comparison
+            covers unlimited plans only — price per day, the GB a day each keeps at full speed, the speed after that limit,
+            whether 20 GB is cheaper for a week, and the hotspot rules — and for
             what travellers themselves report, the{" "}
             <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>Reddit advice check</Link>. If your
             phone cannot take an eSIM, see{" "}

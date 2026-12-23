@@ -59,8 +59,12 @@ import type { PageUpdated } from "../lib/page-dates";
  * 30 Nov 2026 and renders nothing, so it is not carried over.
  */
 
-export const TERMS_CHECKED_ISO = "2026-12-05";
-const JW_READ_ISO = "2026-12-10";
+// jtk-20261223-R02: terms, Japan Wireless prices and the Netflix / Sakura Mobile data-use figures re-read
+// 23 Dec 2026, as on the English page (see its TERMS_CHECKED comment).
+export const TERMS_CHECKED_ISO = "2026-12-23";
+const JW_READ_ISO = "2026-12-23";
+const NETFLIX_URL = "https://help.netflix.com/en/node/87";
+const SAKURA_GUIDE_URL = "https://www.sakuramobile.jp/blog/japan-sim/how-much-data-do-you-need-during-your-trip-to-japan/";
 const ESIMGO_NETWORK = "KDDI (au) / NTT Docomo";
 const UBIGI_URL = "https://cellulardata.ubigi.com/rates-and-coverage/japan-data-plans/japan-unlimited-30-days/";
 const SAKURA_AFFILIATE = "https://p.sakuramobile.jp/idevaffiliate.php?id=486";
@@ -139,14 +143,22 @@ export function figures(locale: TranslatedLocale) {
     return lo === hi ? formatUsd(lo) : `${formatUsd(lo)}–${formatUsd(hi)}`;
   };
   const perDayValues = [7, 15].flatMap((d) => unlimitedPlansAt(d).map((r) => r.price / d));
-  const cheapestFixedCovering = (d: number, gb: number) => {
-    const rows = COMPARED.flatMap((id) =>
+  const fixedCovering = (d: number, gb: number) =>
+    COMPARED.flatMap((id) =>
       plansFor(id)
         .filter((p) => !p.unlimited && !p.dailyCapGb && p.days >= d && (p.gb ?? 0) >= gb)
         .map((p) => ({ label: `${getProvider(id).name} ${p.gb} GB / ${days(String(p.days))}`, price: p.priceUsd })),
-    ).sort((a, b) => a.price - b.price);
-    return rows[0] ? `${rows[0].label} — ${formatUsd(rows[0].price)}` : "—";
+    ).sort((a, b) => a.price - b.price)[0] ?? null;
+  const cheapestFixedCovering = (d: number, gb: number) => {
+    const row = fixedCovering(d, gb);
+    return row ? `${row.label} — ${formatUsd(row.price)}` : "—";
   };
+  /** "Simbye, $19.99" style pieces for the 7- and 30-day "unlimited or 20 GB" answer. */
+  const unl7 = unlimitedPlansAt(7)[0] ?? null;
+  const unl30 = unlimitedPlansAt(30)[0] ?? null;
+  const fix20_7 = fixedCovering(7, 20);
+  const fix10_7 = fixedCovering(7, 10);
+  const fix20_30 = fixedCovering(30, 20);
   const sakura3Gb7 = plansFor("sakura").find((p) => p.dailyCapGb === 3 && p.days === 7);
   const cheapest7 = unlimitedPlansAt(7)[0];
   const latest = latestCheckedAt();
@@ -184,7 +196,20 @@ export function figures(locale: TranslatedLocale) {
       ? `${formatUsd(Math.min(...perDayValues))}–${formatUsd(Math.max(...perDayValues))}`
       : "—",
     cheapest7: cheapest7 ? { name: cheapest7.name, price: formatUsd(cheapest7.price) } : null,
-    tripRows: [7, 15, 30].map((d) => {
+    /** The 7- and 30-day "unlimited or 20 GB" figures, as on the English page. */
+    vs7: {
+      unlName: unl7?.name ?? "—",
+      unl: unl7 ? formatUsd(unl7.price) : "—",
+      fix20Label: fix20_7?.label ?? "—",
+      fix20: fix20_7 ? formatUsd(fix20_7.price) : "—",
+      fix10Label: fix10_7?.label ?? "—",
+      fix10: fix10_7 ? formatUsd(fix10_7.price) : "—",
+      unl30Name: unl30?.name ?? "—",
+      unl30: unl30 ? formatUsd(unl30.price) : "—",
+      fix20_30: fix20_30 ? formatUsd(fix20_30.price) : "—",
+      simbyeFull: "14 GB",
+    },
+    tripRows: [3, 5, 7, 10, 15, 30].map((d) => {
       const unl = unlimitedPlansAt(d)[0] ?? null;
       return {
         days: d,
@@ -219,6 +244,10 @@ const PICK_BADGE: Record<PickKey, "pickBadgeGreen" | "pickBadgeBlue" | "pickBadg
   sakura: "pickBadgeOrange",
 };
 type PickCopy = { name: string; badge: string; summary: string; bestFor: string; pros: string[]; cons: string[]; cta: string; note?: string };
+
+/** The after-the-limit table's rows, lowest daily allowance first, and their 7-day full-speed totals. */
+const AFTER_ORDER: RowKey[] = ["esimgo", "simbye", "airalo", "klook", "ubigi", "holafly", "sakura", "japanwireless"];
+const WEEK_GB: Partial<Record<RowKey, string>> = { esimgo: "7 GB", simbye: "14 GB", airalo: "21 GB", klook: "70 GB" };
 
 const USAGE_CLASS = ["bad", "warn", "good", "good", "good"] as const;
 const USAGE_NUMBERS = [
@@ -278,6 +307,30 @@ export type EsimUnlimitedCopy = {
     networkH2: string;
     network: string;
     lastChecked: string;
+  };
+  /** "What happens after the daily high-speed limit?" — H2, answer and table (jtk-20261223-R02). */
+  afterLimit: {
+    h2: string;
+    intro: ReactNode;
+    headers: [string, string, string, string, string];
+    bottom: string;
+    /** Plan name, full-speed and after-the-limit cells reuse truly.rows; these fill the other two. */
+    noCap: string;
+    no7Day: string;
+    notStated: string;
+    works: { airalo: string; ubigi: string };
+    sources: string;
+  };
+  /** Official data-use figures (Netflix, Sakura Mobile) against the daily allowances (jtk-20261223-R02). */
+  usage: {
+    h3: string;
+    intro: string;
+    headers: [string, string, string, string];
+    bottom: string;
+    rows: { use: string; figure: string; day: string; fits: string }[];
+    official: string;
+    labels: [string, string];
+    note: string;
   };
   need: {
     label: string;
@@ -413,6 +466,19 @@ export default function EsimUnlimitedIntl({
     <KlookLink href={klookUrl} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
       {copy.ctaKlook}
     </KlookLink>
+  );
+  /** Simbye (first), Klook eSIM and Japan Wireless eSIM with the JTK10 note, under a comparison table. */
+  const unlimitedCtas = (placement: string) => (
+    <>
+      <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem", flexWrap: "wrap", gap: "0.6rem" }} data-placement={placement}>
+        {simbyeBtn(copy.ctaSimbye7)}
+        {klookBtn}
+        <a href={JW_ESIM_PLANS_URL} className={styles.pickCta} target="_blank" rel={JW_REL}>
+          {copy.truly.jwCta}
+        </a>
+      </div>
+      <JwCouponNote locale={locale} product="esim" />
+    </>
   );
 
   return (
@@ -600,7 +666,49 @@ export default function EsimUnlimitedIntl({
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>{copy.price.label}</span>
           <h2 className={styles.sectionTitle}>{copy.price.h2}</h2>
-          {copy.price.paras.map((p, i) => (
+          <p className={styles.bodyText}>{copy.price.paras[0]}</p>
+          <h2 className={styles.sectionTitle} style={{ marginTop: "1.75rem" }}>
+            {copy.afterLimit.h2}
+          </h2>
+          <p className={styles.bodyText}>{copy.afterLimit.intro}</p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {copy.afterLimit.headers.map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colSpan={5} style={{ fontSize: "0.86rem", color: "var(--text)", fontWeight: 600 }}>
+                      {copy.afterLimit.bottom}
+                    </td>
+                  </tr>
+                  {AFTER_ORDER.map((key) => {
+                    const row = copy.truly.rows[key];
+                    const week = WEEK_GB[key] ?? (key === "ubigi" ? copy.afterLimit.no7Day : copy.afterLimit.noCap);
+                    const works =
+                      key === "airalo" ? copy.afterLimit.works.airalo : key === "ubigi" ? copy.afterLimit.works.ubigi : key === "sakura" || key === "japanwireless" ? "—" : copy.afterLimit.notStated;
+                    return (
+                      <tr key={key}>
+                        <td className={styles.tdProvider} style={{ minWidth: "150px" }}>{row.name}</td>
+                        <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "130px" }}>{row.full}</td>
+                        <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "130px" }}>{row.after}</td>
+                        <td className={styles.tdPrice}>{week}</td>
+                        <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "160px" }}>{works}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <SourcesLine what={copy.afterLimit.sources} />
+          {unlimitedCtas("unlimited-after-limit")}
+          {copy.price.paras.slice(1).map((p, i) => (
             <p key={i} className={styles.bodyText}>
               {p}
             </p>
@@ -677,6 +785,53 @@ export default function EsimUnlimitedIntl({
             </div>
           </div>
           <SourcesLine what={copy.need.sources} />
+          <h3 className={styles.bodyText} style={{ marginTop: "1.5rem", fontWeight: 700, fontSize: "1.05rem" }}>
+            {copy.usage.h3}
+          </h3>
+          <p className={styles.bodyText}>{copy.usage.intro}</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {copy.usage.headers.map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colSpan={4} style={{ fontSize: "0.86rem", color: "var(--text)", fontWeight: 600 }}>
+                      {copy.usage.bottom}
+                    </td>
+                  </tr>
+                  {copy.usage.rows.map((row) => (
+                    <tr key={row.use}>
+                      <td className={styles.tdProvider}>{row.use}</td>
+                      <td style={{ fontSize: "0.85rem", color: "var(--text)" }}>{row.figure}</td>
+                      <td className={styles.tdPrice}>{row.day}</td>
+                      <td style={{ fontSize: "0.85rem", color: "var(--text)" }}>{row.fits}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            <strong>
+              {copy.src.last}: {f.termsIso}
+            </strong>
+            . {copy.usage.official}{" "}
+            <a href={NETFLIX_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)" }}>
+              {copy.usage.labels[0]}
+            </a>
+            ,{" "}
+            <a href={SAKURA_GUIDE_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)" }}>
+              {copy.usage.labels[1]}
+            </a>
+            . {copy.usage.note}
+          </p>
+          {unlimitedCtas("unlimited-official-use")}
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             {copy.need.activityIntro}
           </p>
@@ -847,10 +1002,7 @@ export default function EsimUnlimitedIntl({
             </div>
           </div>
           <SourcesLine what={copy.cost.sources} />
-          <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem", flexWrap: "wrap", gap: "0.6rem" }}>
-            {simbyeBtn(copy.cost.simbyeCta)}
-            {klookBtn}
-          </div>
+          {unlimitedCtas("unlimited-vs-20gb")}
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             {copy.cost.ruleIntro}
           </p>

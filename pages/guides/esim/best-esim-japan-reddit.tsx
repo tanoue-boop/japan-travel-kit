@@ -649,7 +649,7 @@ export default function BestEsimJapanRedditPage({ updated }: { updated: PageUpda
             {ext(getProvider("holafly").sourceUrl, "Holafly")}, {ext(getProvider("sakura").sourceUrl, "Sakura Mobile")},{" "}
             {ext(getProvider("airalo").sourceUrl, "Airalo")} and {ext(getProvider("simbye").sourceUrl, "Simbye")} prices from
             the daily read ({pricesCheckedIso}); Klook listing {klookEsim.specsCheckedAt}. Every unlimited plan by length:{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>Japan eSIM unlimited data compared</Link>.
+            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>Japan eSIM unlimited data compared</Link>, with what each speed still allows after the daily limit.
           </p>
         </section>
 

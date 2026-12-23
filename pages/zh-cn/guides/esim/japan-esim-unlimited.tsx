@@ -31,11 +31,11 @@ const zhCn = (f: Figures): EsimUnlimitedCopy => ({
   ),
   answer: [
     <>
-      <strong>无限流量的日本 eSIM，7 天和 15 天套餐每天 {f.perDayRange}</strong>，从 Simbye 7 天 {f.simbyeUnl}（每天 {f.simbyePerDay7}）到 Sakura Mobile{" "}
-      {f.unlimitedAt("sakura", 7)}（标价，{f.prices}确认）。
-      <strong>多数套餐每天用完 1～3 GB 高速流量后就会降速</strong>：eSIM Go 在 1 GB 后、Simbye 在 2 GB 后、Airalo 在 3 GB 后，后两者降到 1 Mbps
-      直到第二天。Klook eSIM 每天前 10 GB 保持高速（之后 128 kbps），Sakura Mobile 的 au（KDDI）套餐表示手机直接上网没有每日上限，Holafly
-      也没有公布每日门槛，但保留按公平使用政策降速的可能（条款于 {f.terms}确认）。
+      <strong>日本 eSIM 无限流量套餐多数在每天用完 1～3 GB 高速流量后降速</strong>（各服务商条款）：eSIM Go 在 1 GB 后、Simbye 在 2 GB
+      后、Airalo 在 3 GB 后，后两者降到 1 Mbps 直到第二天；Klook eSIM 每天前 10 GB 保持高速（之后 128 kbps），表示手机直接上网没有每日上限的只有
+      Sakura Mobile 和 Japan Wireless（都是 au／KDDI）（条款于 {f.terms}确认）。<strong>短期旅行选大流量固定套餐可能一样或更便宜</strong>：7
+      天最便宜的无限流量是 {f.vs7.unlName} {f.vs7.unl}，最便宜的 20 GB 是 {f.vs7.fix20Label} {f.vs7.fix20}，10 GB 为 {f.vs7.fix10}。无限流量的 7
+      天和 15 天套餐每天 {f.perDayRange}（标价，{f.prices}确认）。
     </>,
     <>
       想要每天最多高速流量，选 <strong>Klook eSIM 无限流量（每天 10 GB，SoftBank 5G）</strong>；想要最便宜，选{" "}
@@ -98,7 +98,7 @@ const zhCn = (f: Figures): EsimUnlimitedCopy => ({
       esimgo: { name: "eSIM Go 无限流量", full: "每 24 小时 1 GB", after: "降速（未标明速度），直到下一个 24 小时", hotspot: "所有套餐都可以", network: f.esimgoNetwork, buyLabel: "查看 eSIM Go →" },
       japanwireless: {
         name: "Japan Wireless eSIM 5G 无限流量：无每日上限",
-        full: "无每日上限（“no daily 3GB cutoff”）",
+        full: "无每日上限（“throttle-free in normal use”）",
         after: "用量极大时临时管理速度（公平使用）",
         hotspot: "每天 1 GB 高速（7 天共 7 GB），之后降速",
         network: "au（KDDI）5G",
@@ -166,10 +166,10 @@ const zhCn = (f: Figures): EsimUnlimitedCopy => ({
         仍可使用地图、聊天软件和网页，但无法看高清视频。
       </>,
     ],
-    hotspotH2: "日本无限流量 eSIM 可以共享热点吗？",
+    hotspotH2: "日本无限流量 eSIM 可以网络共享（热点）吗？",
     hotspot: (
       <>
-        本页所有套餐都可以，但上限不同。Airalo 不限制热点共享和设备数，但热点流量计入每天 3 GB；Klook eSIM、Simbye、eSIM Go 和 Ubigi 都允许；Holafly 每购买 1 天可共享 1 GB；Sakura Mobile
+        本页所有套餐都可以，但上限不同。Airalo 不限制热点共享和设备数，但热点流量计入每天 3 GB；Klook eSIM、Simbye、eSIM Go 和 Ubigi 都允许；Holafly 和 Japan Wireless 套餐每天可用 1 GB 高速热点（7 天 7 GB）；Sakura Mobile
         按套餐天数限制热点在 30 GB 以下（1 天套餐 2 GB）。如果笔记本电脑是用来工作，{" "}
         <Link href="/guides/esim/japan-esim-business" style={linkStyle}>
           日本出差 eSIM 推荐（英文）
@@ -180,8 +180,46 @@ const zhCn = (f: Figures): EsimUnlimitedCopy => ({
     vsH2: "无限流量 eSIM 和每天 3 GB，该选哪个？",
     vs: `每天不到 2 GB，Simbye 无限流量（7 天 ${f.simbyeUnl}，每天 ${f.simbyePerDay7}）已经全天高速；2～3 GB 之间，适合每天 3 GB 的套餐：Airalo 无限流量是其中之一（每天前 3 GB 高速，7 天 ${f.airaloUnl}，每天 ${f.airaloPerDay7}），Sakura Mobile 的 Docomo 每天 3 GB eSIM 7 天 ${f.sakura3Gb7}。每天超过 3 GB，只有 Klook eSIM（每天 10 GB）或无每日上限的 Sakura Mobile au 套餐能保持高速（价格于 ${f.prices}确认）。`,
     networkH2: "日本无限流量 eSIM 使用哪家网络？",
-    network: `都使用日本运营商的一个或多个网络，没有自己的网络。Klook 无限流量 eSIM 使用 SoftBank 5G；Ubigi 标示 KDDI、NTT Docomo 和 SoftBank；Simbye 标示 ${f.network("simbye")}；eSIM Go 标示 ${f.esimgoNetwork}；Holafly 标示 ${f.network("holafly")}；Airalo 标示 ${f.network("airalo")}；Sakura Mobile 的无限流量套餐使用 au（KDDI）5G，每天 3 GB 套餐使用 Docomo。除了 Sakura Mobile 另外的语音＋流量 eSIM 以外，全部只提供上网服务，没有日本手机号码。`,
+    network: `都使用日本运营商的一个或多个网络，没有自己的网络。Klook 无限流量 eSIM 使用 SoftBank 5G；Ubigi 标示 KDDI、NTT Docomo 和 SoftBank；Simbye 标示 ${f.network("simbye")}；eSIM Go 标示 ${f.esimgoNetwork}；Holafly 标示 ${f.network("holafly")}；Airalo 标示 ${f.network("airalo")}；Sakura Mobile 的无限流量套餐使用 au（KDDI）5G，每天 3 GB 套餐使用 Docomo，Japan Wireless 5G 无限流量也是 KDDI。除了 Sakura Mobile 另外的语音＋流量 eSIM 以外，全部只提供上网服务，没有日本手机号码。`,
     lastChecked: `最后确认：${f.termsIso}，依据价格表下方列出的各服务商官方页面。`,
+  },
+  afterLimit: {
+    h2: "每天高速流量用完后会怎样？",
+    intro: (
+      <>
+        流量不会中断，只是变慢，直到额度重置：Simbye 和 Airalo 降到 1 Mbps，Klook eSIM 降到 128 kbps，eSIM Go 降到未公布的速度，各自 24
+        小时后恢复高速。7 天套餐把每日额度加起来，高速流量为 7 GB（eSIM Go）、{f.vs7.simbyeFull}（Simbye）、21 GB（Airalo）或 70 GB（Klook eSIM）。
+      </>
+    ),
+    headers: ["套餐", "高速流量", "超出之后", "7 天的高速流量", "降速后还能做什么（服务商说法）"],
+    bottom:
+      "结论：超出每日额度后，在 1 Mbps（Simbye、Airalo）或 2 Mbps（Ubigi）下，按服务商条款仍可使用地图和聊天软件；Klook eSIM 的 128 kbps 约为 1 Mbps 的八分之一。每天需要 2 GB 以上高速流量，请看每日额度，而不是“无限流量”这几个字。",
+    noCap: "未公布上限",
+    no7Day: "没有 7 天套餐",
+    notStated: "未说明",
+    works: {
+      airalo: "发消息、浏览简单网页、地图、较低画质的视频通话（Airalo）",
+      ubigi: "聊天软件、电子邮件、地图和轻度浏览（Ubigi）",
+    },
+    sources: "每日高速门槛、降速后速度和各服务商说明的可用范围",
+  },
+  usage: {
+    h3: "看视频、视频通话、远程工作一天用多少流量？",
+    intro:
+      "Netflix 高清看 2 小时最多 6 GB，除了 Klook eSIM 的 10 GB 以外超过所有每日额度；视频通话 2 小时约 1 GB，在 Simbye 的 2 GB 以内。以下是 Netflix 和 Sakura Mobile 公布的数字：",
+    headers: ["用途", "官方数字", "每天 2 小时", "能保持高速的无限流量套餐"],
+    bottom: "结论：高清视频或远程工作需要 Klook eSIM 每天 10 GB 或无每日上限的套餐；标清视频和视频通话用 Simbye 的 2 GB 即可。",
+    rows: [
+      { use: "Netflix 高清（HD）", figure: "每小时最多 3 GB（Netflix）", day: "最多 6 GB", fits: "除了 Klook eSIM（10 GB）都超过每日额度；或 Sakura Mobile／Japan Wireless（无每日上限）" },
+      { use: "Netflix 标清（SD）", figure: "每小时最多 1 GB（Netflix）", day: "最多 2 GB", fits: "Simbye（每天 2 GB）或 Airalo（每天 3 GB）" },
+      { use: "Netflix 标准画质", figure: "每小时最多 0.7 GB（Netflix）", day: "最多 1.4 GB", fits: "Simbye（每天 2 GB）" },
+      { use: "视频通话", figure: "每小时约 480 MB（Sakura Mobile）", day: "约 1 GB", fits: "Simbye（每天 2 GB）；eSIM Go 的 1 GB 勉强" },
+      { use: "远程工作、视频通话、YouTube（重度用户）", figure: "每天 3 GB 以上（Sakura Mobile）", day: "3 GB 以上", fits: "Klook eSIM（每天 10 GB）或 Sakura Mobile（无每日上限）" },
+      { use: "笔记本电脑网络共享", figure: "没有公布每小时数字", day: "—", fits: "Airalo（不限热点共享，在每天 3 GB 内）或 Klook eSIM；Holafly 和 Japan Wireless 套餐每天热点 1 GB" },
+    ],
+    official: "官方页面：",
+    labels: ["Netflix 帮助中心（流量用量）", "Sakura Mobile（日本旅行需要多少流量）"],
+    note: "套餐栏套用上表各服务商的每日高速额度。",
   },
   need: {
     label: "实际需求",
@@ -292,10 +330,10 @@ const zhCn = (f: Figures): EsimUnlimitedCopy => ({
   },
   cost: {
     label: "费用计算",
-    h2: "我的行程选无限流量还是大流量套餐更便宜？",
-    intro: "一周的话，最便宜的无限流量套餐和 20 GB 固定套餐价格差不多；15 天或 30 天的话，只要每天用量低于约 1 GB，10～20 GB 固定套餐只要无限流量的一小部分费用。",
+    h2: "无限流量还是 20 GB：7 天哪个更便宜？",
+    intro: `7 天最便宜的无限流量是 ${f.vs7.unlName} ${f.vs7.unl}，最便宜的 20 GB 是 ${f.vs7.fix20Label} ${f.vs7.fix20}，10 GB 为 ${f.vs7.fix10}。无限流量一周有 ${f.vs7.simbyeFull} 高速流量（每天 2 GB），之后也不会断；20 GB 套餐在用完 20 GB 前都是高速。30 天的话，最便宜的无限流量是 ${f.vs7.unl30}（${f.vs7.unl30Name}），20 GB 为 ${f.vs7.fix20_30}。3～30 天比较：`,
     headers: ["行程天数", "最便宜的无限流量", "每天价格", "覆盖整个行程的最便宜 10 GB 以上", "覆盖整个行程的最便宜 20 GB 以上"],
-    bottom: "结论：每天低于约 1 GB，任何天数都是固定套餐更便宜；超过则选无限流量套餐。",
+    bottom: "结论：3～7 天时，最便宜的无限流量和 10～20 GB 套餐价格差不多；10 天以上，只要每天用量低于约 1 GB，10～20 GB 套餐只要无限流量的一小部分费用。",
     sources: "Simbye、eSIM Go、Airalo、Holafly 和 Sakura Mobile 的标价，每天重新确认",
     simbyeCta: "查看 Simbye：无限流量或 10 GB →",
     ruleIntro: "在无限流量和固定流量套餐之间选择时，可按以下原则判断：",
@@ -332,8 +370,8 @@ const zhCn = (f: Figures): EsimUnlimitedCopy => ({
     label: "谁需要",
     h2: "谁该买日本无限流量 eSIM",
     items: [
-      { title: "每天看在线视频的人", desc: "每天看 Netflix、YouTube 或当地电视 1 小时以上。视频每小时约 1.2 GB，一个月需要 36 GB，远超任何固定套餐。" },
-      { title: "需要视频会议的远程工作者", desc: "每天开几个小时的 Zoom 或 Teams 会议。每天 2 小时视频通话约 900 MB，一个月 27 GB。" },
+      { title: "每天看在线视频的人", desc: "每天看 Netflix 或 YouTube 1 小时以上。Netflix 标示高清每小时最多 3 GB，每天 2 小时最多 6 GB，除了 Klook eSIM 的 10 GB 以外超过所有每日额度。" },
+      { title: "需要视频会议的远程工作者", desc: "每天开几个小时的 Zoom 或 Teams 会议。Sakura Mobile 估计视频通话每小时约 480 MB，远程工作每天 3 GB 以上。" },
       { title: "每天上传内容的创作者", desc: "每天上传照片、Reels 或视频。上传速度和下载一样重要，Docomo 和 SoftBank 的 LTE 都有稳定的上传速度。" },
     ],
   },
@@ -354,23 +392,23 @@ const zhCn = (f: Figures): EsimUnlimitedCopy => ({
     items: [
       {
         q: "日本有真正无限流量的 eSIM 吗？",
-        a: `多数套餐没有：流量不会中断，但高速会结束。eSIM Go 每 24 小时 1 GB 后降速，Simbye 每天 2 GB 后（之后 1 Mbps），Airalo 每天 3 GB 后（1 Mbps），Klook eSIM 每天 10 GB 后（128 kbps），Ubigi 则在 15 天 30 GB 或 30 天 60 GB 后（2 Mbps）。手机直接上网方面，Sakura Mobile 的 au（KDDI）无限流量 eSIM 标示“high speed: unlimited”且无每日上限；Holafly 没有公布上限，但表示公平使用政策可能降速最多 1 天，两者都限制热点流量。条款于 ${f.terms}在各服务商官方页面确认。`,
+        a: `多数套餐没有：流量不会中断，但高速会结束。eSIM Go 每 24 小时 1 GB 后降速，Simbye 每天 2 GB 后（之后 1 Mbps），Airalo 每天 3 GB 后（1 Mbps），Klook eSIM 每天 10 GB 后（128 kbps），Ubigi 则在 15 天 30 GB 或 30 天 60 GB 后（2 Mbps）。手机直接上网方面，表示没有每日上限的是 Sakura Mobile 的 au（KDDI）无限流量 eSIM 和 Japan Wireless 5G 无限流量（KDDI，“throttle-free in normal use”）；Holafly 没有公布上限，但表示公平使用政策可能降速最多 1 天。三者都限制热点流量。条款于 ${f.terms}在各服务商官方页面确认。`,
       },
       {
-        q: "日本无限流量 eSIM 每天多少钱？",
-        a: `7 天和 15 天套餐每天 ${f.perDayRange}：Simbye、eSIM Go、Airalo、Holafly 和 Sakura Mobile 的 7 天为 ${f.range(7)}，15 天为 ${f.range(15)}（标价于 ${f.prices}确认）。最便宜的 7 天套餐是 ${f.cheapest7 ? `${f.cheapest7.name} ${f.cheapest7.price}（每天 ${f.simbyePerDay7}）` : "—"}，Simbye 15 天套餐降到每天 ${f.perDayAt("simbye", 15)}；Klook 的无限流量 eSIM 按日期定价。如果每天用量低于约 1 GB，Simbye ${f.simbye10} 这类 10 GB 固定套餐更便宜。`,
+        q: "每天高速流量用完后会怎样？",
+        a: `流量会以较低速度继续使用，直到额度重置：Simbye 和 Airalo 为 1 Mbps，Klook eSIM 为 128 kbps，eSIM Go 为未公布的降速，各自 24 小时后恢复高速（Airalo 从开通 eSIM 的时间起算，不是午夜）。Ubigi 的额度按整个套餐计算，所以之后在套餐剩余期间保持 2 Mbps。Airalo 表示 1 Mbps 下仍可发消息、浏览简单网页、使用地图和较低画质的视频通话（${f.terms}确认）。`,
       },
       {
-        q: "无限流量 eSIM 和每天 3 GB，该选哪个？",
-        a: `每天不到 2 GB，Simbye 无限流量（7 天 ${f.simbyeUnl}，每天 ${f.simbyePerDay7}）已经全天高速；2～3 GB 之间，适合每天 3 GB 的套餐：Airalo 无限流量是其中之一（每天前 3 GB 高速，7 天 ${f.airaloUnl}，每天 ${f.airaloPerDay7}），Sakura Mobile 的 Docomo 每天 3 GB eSIM 7 天 ${f.sakura3Gb7}。每天超过 3 GB，只有 Klook eSIM（每天 10 GB）或无每日上限的 Sakura Mobile au 套餐能保持高速（价格于 ${f.prices}确认）。`,
+        q: "无限流量还是 20 GB：7 天哪个更便宜？",
+        a: `7 天最便宜的无限流量是 ${f.vs7.unlName} ${f.vs7.unl}，最便宜的 20 GB 是 ${f.vs7.fix20Label} ${f.vs7.fix20}，10 GB 为 ${f.vs7.fix10}。Simbye 无限流量每天前 2 GB 高速（一周 ${f.vs7.simbyeFull}），之后 1 Mbps；20 GB 套餐在用完 20 GB 前都是高速。30 天的话，最便宜的无限流量 ${f.vs7.unl30}，20 GB ${f.vs7.fix20_30}（标价于 ${f.prices}确认）。`,
+      },
+      {
+        q: "日本无限流量 eSIM 可以网络共享（热点）吗？",
+        a: `可以，本页比较的所有套餐都可以，但上限不同。Airalo 表示热点共享和设备数没有限制，但热点流量计入每天 3 GB 高速流量；Klook eSIM、Simbye、eSIM Go 和 Ubigi 都允许；Holafly 和 Japan Wireless 套餐每天可用 1 GB 高速热点；Sakura Mobile 按套餐天数限制热点在 30 GB 以下。要给笔记本电脑共享网络，Klook eSIM（每天 10 GB）或 Airalo 是更稳妥的选择（${f.terms}确认）。`,
       },
       {
         q: "日本无限流量 eSIM 使用哪家网络？",
-        a: "使用日本运营商的网络，按服务商而不同。Klook 无限流量 eSIM 使用 SoftBank 5G，Sakura Mobile 使用 au（KDDI）5G，Holafly 使用 KDDI 和 SoftBank，Airalo 使用 SoftBank，eSIM Go 使用 KDDI 和 NTT Docomo，Simbye 和 Ubigi 标示 KDDI、NTT Docomo 和 SoftBank（Simbye 另有 Rakuten Mobile）。全部都能在东京、京都、大阪和主要铁路沿线使用；乡村地区 Docomo 覆盖最广。",
-      },
-      {
-        q: "日本无限流量 eSIM 可以共享热点吗？",
-        a: `可以，本页比较的所有套餐都可以，但上限不同。Airalo 表示热点共享和设备数没有限制，但热点流量计入每天 3 GB 高速流量；Klook eSIM、Simbye、eSIM Go 和 Ubigi 都允许；Holafly 每购买 1 天可共享 1 GB；Sakura Mobile 按套餐天数限制热点在 30 GB 以下。要给笔记本电脑共享网络，Klook eSIM（每天 10 GB）或 Airalo 是更稳妥的选择（${f.terms}确认）。`,
+        a: "使用日本运营商的网络，按服务商而不同。Klook 无限流量 eSIM 使用 SoftBank 5G，Sakura Mobile 和 Japan Wireless 使用 au（KDDI）5G，Holafly 使用 KDDI 和 SoftBank，Airalo 使用 SoftBank，eSIM Go 使用 KDDI 和 NTT Docomo，Simbye 和 Ubigi 标示 KDDI、NTT Docomo 和 SoftBank（Simbye 另有 Rakuten Mobile）。全部都能在东京、京都、大阪和主要铁路沿线使用；乡村地区 Docomo 覆盖最广。",
       },
     ],
   },

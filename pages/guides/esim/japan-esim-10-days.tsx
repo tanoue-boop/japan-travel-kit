@@ -767,8 +767,8 @@ export default function JapanEsim10DaysPage({ updated }: { updated: PageUpdated 
             gigabyte a day, and no &quot;unlimited&quot; Japan plan is unmetered at full speed. Every
             one of them publishes a threshold, and on a ten-day trip those thresholds are what you
             are actually buying (every plan&apos;s daily cap, network and hotspot limit is compared on the{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>unlimited data eSIM for Japan</Link>{" "}
-            page; the one with no daily full-speed allowance, only a fair-use clause, is the 10-day 5G Unlimited in{" "}
+            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>unlimited eSIM for Japan</Link>{" "}
+            page, with a 3- to 30-day unlimited-or-20 GB price table; the one with no daily full-speed allowance, only a fair-use clause, is the 10-day 5G Unlimited in{" "}
             <Link href="/guides/esim/japan-wireless-esim-review" className={tools.inlineLink}>Japan Wireless eSIM plans</Link>,
             with its JTK10 price):
           </p>
