@@ -272,7 +272,9 @@ export default function ZhTwTokyoToHakubaPage({ updated }: { updated: PageUpdate
               <p className={styles.bodyText}>
                 <strong>火車可以，巴士不行。</strong>JAPAN RAIL PASS 與{" "}
                 <Link href="/zh-tw/guides/transport/jr-east-pass" style={linkStyle}>JR EAST PASS</Link>（連續 5 天 ¥35,000）都可搭北陸新幹線到長野，以及 Azusa 與 JR 大糸線一路到白馬站，從白馬站搭路線巴士 5 分鐘到八方尾根。兩張都不能搭長野出發的 Alpico 巴士（¥3,500）與新宿高速巴士。東京～長野來回用 eTicket 是 ¥16,500，單靠這趟來回買周遊券並不划算；同一段期間若還要去{" "}
-                <Link href="/guides/attractions/nozawa-onsen-ski" hrefLang="en" style={linkStyle}>野澤溫泉（英文）</Link>、GALA 湯澤或東北，周遊券才划算。持有周遊券時，全程 JR 的 Azusa 路線可省下巴士票；沒有周遊券時，新幹線加巴士比較快。
+                <Link href="/guides/attractions/nozawa-onsen-ski" hrefLang="en" style={linkStyle}>野澤溫泉（英文）</Link>、GALA 湯澤或東北，周遊券才划算。持有周遊券時，全程 JR 的 Azusa 路線可省下巴士票；沒有周遊券時，新幹線加巴士比較快。3 天 ¥16,000 的{" "}
+                <Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={linkStyle}>JR東京廣域周遊券</Link>
+                只到北陸新幹線的佐久平與中央線的小淵澤，長野與白馬都不在範圍內（JR 東日本路線圖，2026 年 12 月 15 日確認）。
               </p>
               <p className={styles.bodyText} style={note}>
                 確認日：{CHECKED}。{src(EKI_PRICE_URL, "JR 東日本 eTicket 票價")}；{src(HAPPO_TRAIN_URL, "八方尾根，搭火車前往")}；JR EAST PASS 價格於同一天在{" "}

@@ -319,7 +319,11 @@ const copy: TokyoTransportationCopy = {
         <Link href="/guides/attractions/enoshima-kamakura-pass" hrefLang="en" style={linkStyle}>
           江之島鎌倉周遊券（英文）
         </Link>
-        （新宿出發 ¥1,640）是確實划算的一日券：包含小田急來回與往鎌倉、江之島的江之電無限搭乘。
+        （新宿出發 ¥1,640）是確實划算的一日券：包含小田急來回與往鎌倉、江之島的江之電無限搭乘。3 天內要去河口湖、日光或輕井澤兩趟以上，則看 ¥16,000 的
+        <Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={linkStyle}>
+          JR東京廣域周遊券
+        </Link>
+        ；它不能搭東京Metro 和都營地下鐵，市區移動仍要用 IC 卡。
       </>
     ),
     note: (
@@ -367,7 +371,7 @@ const copy: TokyoTransportationCopy = {
   },
   related: [
     { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 價格 2026：10 月 1 日起新價格（7 日券 ¥53,000）" },
-    { href: "/zh-tw/guides/transport/tokyo-wide-pass", title: "JR東京廣域周遊券 2026：價格 ¥16,000、適用範圍與是否划算" },
+    { href: "/zh-tw/guides/transport/tokyo-wide-pass", title: "JR東京廣域周遊券 2026：價格、劃位、3天回本行程" },
     { href: "/guides/attractions/where-to-stay-in-tokyo", title: "東京住宿區域推薦（2026）：依路線與機場比較（英文）" },
     { href: "/guides/attractions/tokyo-5-day-itinerary", title: "東京 5 天行程（2026）：每日安排（英文）" },
     { href: "/guides/transport/tokyo-airport-limousine-bus", title: "東京機場利木津巴士：成田、羽田票價 2026（英文）" },

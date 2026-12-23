@@ -1084,7 +1084,7 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
   {
     en: "/guides/transport/tokyo-wide-pass",
     zhTw: "/zh-tw/guides/transport/tokyo-wide-pass",
-    zhTitle: "JR東京廣域周遊券 2026：價格 ¥16,000、適用範圍與是否划算",
+    zhTitle: "JR東京廣域周遊券 2026：價格、劃位、3天回本行程",
     zhLabel: "JR東京廣域周遊券",
     zhCn: "/zh-cn/guides/transport/tokyo-wide-pass",
     zhCnTitle: "JR东京广域周游券 2026：价格 ¥16,000、适用范围与是否划算",

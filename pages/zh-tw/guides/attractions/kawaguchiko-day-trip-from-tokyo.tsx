@@ -441,7 +441,7 @@ export default function ZhTwKawaguchikoDayTripFromTokyoPage({ updated }: { updat
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>巴士 vs 火車 vs 一日遊</span>
           <h2 className={styles.sectionTitle}>去河口湖搭巴士還是火車比較好？</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>對大多數旅客而言，搭乘巴士是首選：比富士回遊便宜 ¥2,000，每 10 至 30 分鐘一班。以忠靈塔為主或遇到下雪天時，火車比較好；想去的景點比巴士能排的還多時，一日遊行程比較好。</p>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>對大多數旅客而言，搭乘巴士是首選：比富士回遊便宜 ¥2,000，每 10 至 30 分鐘一班。以忠靈塔為主或遇到下雪天時，火車比較好；想去的景點比巴士能排的還多時，一日遊行程比較好。持有 3 天 ¥16,000 的<Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={textLink}>JR東京廣域周遊券</Link>時，富士回遊的車資與指定席都包含在內（上車前先劃位）；河口湖來回 ¥8,400 加上 3 天內再去一趟日光（JR 新宿來回 ¥8,280）就回本。</p>
           <Table head={["", "高速巴士（新宿）", "火車（富士回遊）", "一日遊行程"]} rows={compareRows} />
           <p className={styles.bodyText} style={noteStyle}>
             最後確認：{LAST_CHECKED}。官方來源：
@@ -580,7 +580,7 @@ export default function ZhTwKawaguchikoDayTripFromTokyoPage({ updated }: { updat
         <Related
           items={[
             { href: "/guides/attractions/kawaguchiko-ryokan-mt-fuji-view", title: "河口湖富士山景觀溫泉旅館（2026）：6 間旅館（英文）" },
-            { href: "/zh-tw/guides/transport/tokyo-wide-pass", title: "JR東京廣域周遊券 2026：價格 ¥16,000、適用範圍與是否划算" },
+            { href: "/zh-tw/guides/transport/tokyo-wide-pass", title: "JR東京廣域周遊券 2026：價格、劃位、3天回本行程" },
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "東京五天行程（2026）：每天怎麼排（英文）" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "輕井澤一日遊（東京出發．2026）：新幹線 1 小時、單程 ¥5,930（英文）" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "富士山自助一日遊（東京出發．2026）：自己怎麼去（英文）" },

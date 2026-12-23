@@ -702,7 +702,11 @@ export default function ZhTwGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>一日費用</span>
           <h2 className={styles.sectionTitle}>GALA 湯澤一日遊要花多少錢？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>未自備裝備的成人在雪場約花 ¥19,000，另加車資</strong>，以 GALA 湯澤官方 2026-27 線上價格計算。若不滑雪、只在玩雪樂園玩雪橇，一日費用為 ¥8,000。
+            <strong>未自備裝備的成人在雪場約花 ¥19,000，另加車資</strong>，以 GALA 湯澤官方 2026-27 線上價格計算。若不滑雪、只在玩雪樂園玩雪橇，一日費用為 ¥8,000。東京–GALA 湯澤新幹線來回 ¥14,260，單靠這一趟買 3 天 ¥16,000 的{" "}
+            <Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={linkStyle}>
+              JR東京廣域周遊券
+            </Link>
+            並不划算；3 天內再去日光或河口湖一趟就回本。
           </p>
           <Table head={["項目", "價格", "費用說明"]} rows={costRows.map((r) => [r.item, r.price, r.note])} />
           <Sources>
@@ -1029,7 +1033,7 @@ export default function ZhTwGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
           items={[
             { href: "/zh-tw/guides/attractions/jigokudani-snow-monkey-tour", title: "地獄谷野猿公苑 2026：交通、門票、東京出發一日遊" },
             { href: "/zh-tw/guides/transport/jr-east-pass", title: "JR東日本鐵路周遊券 2026：5 天 ¥35,000，東北與長野新潟地區是否划算" },
-            { href: "/zh-tw/guides/transport/tokyo-wide-pass", title: "JR東京廣域周遊券 2026：價格 ¥16,000、適用範圍與是否划算" },
+            { href: "/zh-tw/guides/transport/tokyo-wide-pass", title: "JR東京廣域周遊券 2026：價格、劃位、3天回本行程" },
             { href: "/zh-tw/guides/money/best-travel-insurance-japan", title: "日本旅遊保險推薦 2026：價格與保障比較" },
             { href: "/zh-tw/guides/money/japan-ski-travel-insurance", title: "日本滑雪旅遊保險：一般保單不保障哪些項目？" },
             { href: "/zh-tw/guides/attractions/niseko-ski-tours", title: "二世谷滑雪行程 2026-27" },

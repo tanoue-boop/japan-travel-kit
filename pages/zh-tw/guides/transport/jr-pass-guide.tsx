@@ -391,7 +391,9 @@ const make = (h: JrPassHelpers): JrPassCopy => {
           東京以北的行程，可用{L("/guides/transport/jr-east-pass", "JR 東日本鐵路周遊券", { red: true })}取代 JR Pass：自 2026 年 3 月 14 日起，一張連續 5 天 ¥35,000 或 10 天
           ¥50,000 的周遊券就能搭 JR 東日本所有路線，包括東北、秋田、山形、上越新幹線，以及到上越妙高為止的北陸新幹線。原本的東北地區與長野、新潟地區周遊券已於 2026 年 3 月 13
           日停售。它不能搭東海道新幹線，所以只有行程都在東日本時才比較便宜（JR 東日本，{dates.jrEast} 查核）。東京 → 仙台 → 新青森來回買單程指定席車票是 ¥40,780，所以 5
-          天周遊券可省 ¥5,780，{L("/guides/transport/jr-east-pass", "JR 東日本鐵路周遊券划算試算", { red: true })}有逐段票價。
+          天周遊券可省 ¥5,780，{L("/guides/transport/jr-east-pass", "JR 東日本鐵路周遊券划算試算", { red: true })}有逐段票價。只住東京、3
+          天內安排一日遊的話，改買 ¥16,000 的{L("/guides/transport/tokyo-wide-pass", "JR東京廣域周遊券", { red: true })}：輕井澤來回 ¥11,860 加日光來回
+          ¥8,280 合計 ¥20,140 就回本。
         </>
       ),
       gala: (
@@ -607,7 +609,7 @@ const make = (h: JrPassHelpers): JrPassCopy => {
       { en: "/guides/transport/tokyo-to-osaka-shinkansen", title: "東京到大阪新幹線：時間、票價與 JR Pass" },
       { en: "/guides/transport/jr-east-pass", title: "JR 東日本鐵路周遊券 2026：新價格 ¥35,000、範圍與是否划算" },
       { en: "/guides/transport/hokkaido-rail-pass", title: "JR 北海道鐵路周遊券（2026）：價格與是否划算" },
-      { en: "/guides/transport/tokyo-wide-pass", title: "JR 東京廣域周遊券 2026：¥16,000、地圖與是否划算" },
+      { en: "/guides/transport/tokyo-wide-pass", title: "JR東京廣域周遊券 2026：價格、劃位、3天回本行程" },
       { en: "/guides/transport/kyoto-to-tokyo-shinkansen", title: "京都到東京新幹線：時間、票價與 JR Pass" },
       { en: "/guides/transport/tokyo-to-nagoya-shinkansen", title: "東京到名古屋新幹線：時間、票價與 JR Pass" },
       { en: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "東京到廣島新幹線 2026：票價與時間" },
