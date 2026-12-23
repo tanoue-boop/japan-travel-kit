@@ -71,8 +71,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/hokuriku-area-pass",
     badge: "Pass",
-    title: "JR Hokuriku Pass 2026: Arch vs Kansai-Hokuriku vs Area Pass",
-    desc: "The three Hokuriku rail passes side by side: Arch Pass ¥35,000 (Tokyo ⇄ Kanazawa ⇄ Osaka), Kansai-Hokuriku ¥19,000 (from Kansai), Hokuriku Area Pass ¥7,000 (inside Hokuriku, non-reserved).",
+    title: "JR Hokuriku Pass 2026: Which of 4 Passes to Buy (Area, Arch)",
+    desc: "The four JR Hokuriku passes side by side: Hokuriku Area Pass ¥7,000 (4 days, inside Hokuriku, non-reserved), Arch Pass ¥35,000 (Tokyo ⇄ Kanazawa ⇄ Osaka), Kansai-Hokuriku ¥19,000, Takayama-Hokuriku ¥19,800.",
     group: "passes",
     city: "other",
   },

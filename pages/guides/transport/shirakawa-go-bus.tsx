@@ -187,7 +187,11 @@ export default function ShirakawaGoBusPage({ updated }: { updated: PageUpdated }
                 <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>Kansai-Hokuriku Area Pass</Link>,
                 which gets you from Osaka or Kyoto to Kanazawa but not onto the bus. The pass that includes the bus is the{" "}
                 <Link href="/guides/transport/takayama-hokuriku-area-pass" style={linkStyle}>Takayama-Hokuriku Area Pass</Link>{" "}
-                (¥19,800 for 5 days), which covers the buses between Takayama, Shirakawa-go, Kanazawa and Toyama.
+                (¥19,800 for 5 days), which covers the buses between Takayama, Shirakawa-go, Kanazawa and Toyama. The
+                ¥7,000{" "}
+                <Link href="/guides/transport/hokuriku-area-pass" style={linkStyle}>Hokuriku Area Pass</Link>{" "}
+                covers JR trains around Kanazawa and Toyama but not this bus; which JR Hokuriku pass fits which route is
+                compared on that page.
               </p>
               <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
                 Last checked: 2026-12-08.{" "}

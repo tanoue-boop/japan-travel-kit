@@ -203,7 +203,7 @@ export default function TakayamaHokurikuAreaPassPage({ updated }: { updated: Pag
       related={[
         { href: "/guides/attractions/takayama-shirakawago-tour", title: "Takayama and Shirakawa-go Tour" },
         { href: "/guides/transport/kansai-hokuriku-area-pass", title: "Kansai Hokuriku Area Pass 2026: ¥19,000, Trains & Worth It" },
-        { href: "/guides/transport/hokuriku-area-pass", title: "JR Hokuriku Pass 2026: Arch vs Kansai-Hokuriku vs Area Pass" },
+        { href: "/guides/transport/hokuriku-area-pass", title: "JR Hokuriku Pass 2026: Which of 4 Passes to Buy (Area, Arch)" },
         { href: "/guides/attractions/shirakawago-winter-light-up", title: "Shirakawa-go Winter Light-Up" },
       ]}
       banner={{
