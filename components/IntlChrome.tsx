@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import styles from "../styles/BestEsimJapan.module.css";
 import { SITE_URL } from "../lib/structured-data";
-import { LOCALE_PREFIX, translatedLocaleOf, type TranslatedLocale } from "../lib/i18n";
+import { HOME_GROUP, LOCALE_PREFIX, translatedLocaleOf, type TranslatedLocale } from "../lib/i18n";
 
 /**
  * The repeated furniture of a translated guide page: breadcrumb, affiliate
@@ -132,8 +132,36 @@ export const TRAIL_BASE: Record<TranslatedLocale, Crumb[]> = {
   th: [{ href: LOCALE_PREFIX.th, label: "คู่มือเที่ยวญี่ปุ่น" }],
 };
 
-export function Breadcrumb({ trail }: { trail: Crumb[] }) {
+/**
+ * 2026-12-23 (F01): the Chinese ticket hub is the right first crumb only for ticket
+ * pages. On a transport, eSIM or money page it put "日本景點門票 / 東京到大阪夜行巴士"
+ * in the search result, which reads as the wrong page. Those pages now start from the
+ * edition's entry page (/zh-tw, /zh-cn — there is no Chinese transport / eSIM / money
+ * hub to point at), under the name the entry page itself uses (HOME_GROUP).
+ *
+ * Resolved here from the route rather than in each page: 170-odd pages and shared
+ * components spread TRAIL_BASE[...] into their trail, and a crumb that depends on the
+ * category belongs next to the one place that renders it (Breadcrumb) and the one
+ * that serialises it (breadcrumbJsonLd), so the two still cannot drift apart.
+ */
+const ZH_NON_TICKET_ROUTE = /^\/(zh-tw|zh-cn)\/guides\/(transport|esim|money)(\/|$)/;
+
+const ZH_HOME_CRUMB: Record<"zh-tw" | "zh-cn", Crumb> = {
+  "zh-tw": { href: HOME_GROUP.zhTw ?? LOCALE_PREFIX["zh-tw"], label: HOME_GROUP.zhLabel ?? "日本旅遊指南" },
+  "zh-cn": { href: HOME_GROUP.zhCn ?? LOCALE_PREFIX["zh-cn"], label: HOME_GROUP.zhCnLabel ?? "日本旅游指南" },
+};
+
+export function resolveTrail(trail: Crumb[], route: string): Crumb[] {
+  const m = ZH_NON_TICKET_ROUTE.exec(route);
+  if (!m || trail.length === 0) return trail;
+  const locale = m[1] as "zh-tw" | "zh-cn";
+  if (trail[0].href !== TRAIL_BASE[locale][0].href) return trail;
+  return [ZH_HOME_CRUMB[locale], ...trail.slice(1)];
+}
+
+export function Breadcrumb({ trail: pageTrail }: { trail: Crumb[] }) {
   const { crumbSep } = useCopy();
+  const trail = resolveTrail(pageTrail, useRouter().pathname);
   return (
     <div className={styles.breadcrumb}>
       <div className={styles.breadcrumbInner}>
@@ -160,7 +188,7 @@ export function breadcrumbJsonLd(trail: Crumb[], currentRoute: string): string {
   return JSON.stringify({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: trail.map((crumb, i) => ({
+    itemListElement: resolveTrail(trail, currentRoute).map((crumb, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: crumb.label,
