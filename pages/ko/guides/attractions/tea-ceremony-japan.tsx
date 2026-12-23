@@ -120,8 +120,8 @@ const tokyoRows: TokyoRow[] = [
     kimono: "긴자는 기모노 플랜 일시 중단(차젠 아사쿠사 이용)",
     english: "일본어 또는 영어",
     time: "약 45분",
-    price: "합석 ¥3,500, 단독 ¥5,000(2명 이상)",
-    booking: "공식 예약 양식. 10:00~17:00 매시 정각, 7일 전부터 50% 취소 수수료",
+    price: "그룹 체험 ¥3,500, 단독 ¥5,000(2명 이상)",
+    booking: "공식 예약 양식. 10:00~17:00 매시 정각, 7일 전부터 취소 수수료 50%",
     book: { label: "차젠 긴자 페이지 →", href: CHAZEN_GINZA_URL, klook: false },
   },
   {
@@ -131,7 +131,7 @@ const tokyoRows: TokyoRow[] = [
     kimono: "기모노 플랜 ¥8,000(약 2시간, 5분 거리의 가게, 기모노는 17:30까지 반납)",
     english: "일본어 또는 영어",
     time: "약 45분",
-    price: "합석 ¥3,500, 단독 ¥5,000(2명 이상)",
+    price: "그룹 체험 ¥3,500, 단독 ¥5,000(2명 이상)",
     booking: "공식 예약 양식. 10:00~17:00 매시 정각",
     book: { label: "차젠 아사쿠사 페이지 →", href: CHAZEN_ASAKUSA_URL, klook: false },
   },
@@ -154,7 +154,7 @@ const tokyoRows: TokyoRow[] = [
     english: "영어 페이지에서 예약(가격과 시간은 같음)",
     time: "약 80분(30분 말차 플랜도 있음)",
     price: "¥5,720(30분 말차 ¥3,300, 예약 없이 한 잔 ¥1,600)",
-    booking: "공식 예약, 정해진 날짜와 시간. 예약 없이 이용하는 플랜은 예약 불필요",
+    booking: "공식 예약, 정해진 날짜와 시간. 현장 이용 플랜은 사전 예약 불필요",
     book: { label: "지쿠스이안 페이지 →", href: CHIKUSUIAN_URL, klook: false },
   },
   {
@@ -215,8 +215,8 @@ const tokyoRows: TokyoRow[] = [
 ];
 
 const tokyoPriceRows = [
-  { venue: "차젠 긴자 또는 아사쿠사", session: "약 45분: 설명, 돌절구로 말차 갈기, 시연, 화과자, 직접 차 젓기", price: "합석 ¥3,500, 단독 ¥5,000(2명 이상)", note: "세금 포함. 일본어 또는 영어. 10:00~17:00 매시 정각" },
-  { venue: "차젠 아사쿠사, 기모노 포함", session: "2명 기준 약 2시간, 먼저 기모노 가게에서 착용. 기모노는 17:30까지 반납", price: "합석 ¥8,000(6세 이하 ¥7,000), 단독 ¥9,000", note: "세금 포함. 긴자의 기모노 플랜은 일시 중단" },
+  { venue: "차젠 긴자 또는 아사쿠사", session: "약 45분: 설명, 돌절구로 말차 갈기, 시연, 화과자, 직접 차 젓기", price: "그룹 체험 ¥3,500, 단독 ¥5,000(2명 이상)", note: "세금 포함. 일본어 또는 영어. 10:00~17:00 매시 정각" },
+  { venue: "차젠 아사쿠사, 기모노 포함", session: "2명 기준 약 2시간, 먼저 기모노 대여점에서 착용. 기모노는 17:30까지 반납", price: "그룹 체험 ¥8,000(6세 이하 ¥7,000), 단독 ¥9,000", note: "세금 포함. 긴자의 기모노 플랜은 일시 중단" },
   { venue: "지쿠스이안 하라주쿠", session: "약 80분, 강사와 함께하는 레슨, 차 두 잔과 계절 화과자, 최대 6명", price: "¥5,720", note: "세금 포함. 영어 예약 페이지에서 영어 진행" },
   { venue: "지쿠스이안 하라주쿠", session: "약 30분, 직접 차 젓기(예약), 또는 내어 주는 차 한 잔 15~20분(예약 없이)", price: "¥3,300(예약), ¥1,600(예약 없이)", note: "세금 포함. ¥3,300은 기간 한정 가격이며 평소에는 ¥3,500" },
   { venue: "오쿠라 도쿄 조쇼안(도라노몬)", session: "약 60분, 직접 차를 만듦. 최소 2명", price: "1인 ¥5,000", note: "세금과 서비스료 15% 포함. 7일 이상 전에 예약" },
@@ -235,13 +235,13 @@ const tokyoTimeRows = [
   { format: "호텔 다실", example: "오쿠라 도쿄, 제국호텔 도코안(1~4명), 호텔 친잔소 도쿄", time: "약 60분" },
   { format: "강사와 함께하는 정식 레슨", example: "지쿠스이안 하라주쿠", time: "약 80분" },
   { format: "기모노와 다도", example: "마이코야 아사쿠사, 센소지 근처 테이블식 세션, 말차·기모노 워크숍", time: "약 90분" },
-  { format: "기모노 가게를 거쳐 다실로", example: "차젠 기모노 플랜, 아사쿠사(긴자는 일시 중단)", time: "약 2시간" },
+  { format: "기모노 대여점을 거쳐 다실로", example: "차젠 기모노 플랜, 아사쿠사(긴자는 일시 중단)", time: "약 2시간" },
 ];
 
 const freeRows = [
   { place: "답: 무료 클래스는 없음", what: "이 가이드의 도쿄 장소 중 무료 다도 체험을 공개한 곳은 없으며, 가장 저렴하게 차를 마실 수 있는 곳은 도립 정원의 찻집입니다", price: "정원 입장료 ¥300과 차 세트 요금", note: "정원 찻집은 예약 불필요" },
-  { place: "하마리큐 정원 나카지마노오차야(中島の御茶屋)", what: "연못 위 섬의 찻집에서 마시는 말차, 클래스 없음", price: "입장료 ¥300(65세 이상 ¥150, 초등학생 이하 무료)과 차 세트 요금", note: "9:00~16:45, 라스트 오더 16:30. 12월 29일~1월 1일 휴무" },
-  { place: "하마리큐 정원 찻집 가이드 투어", what: "자원봉사자가 안내하는 정원 찻집 투어, 약 40분. 차는 나오지 않음", price: "정원 입장료만으로 무료", note: "목요일 11:00, 12:00, 13:00, 14:00. 선착순 25명, 중학생 이상. 실내에서는 양말 착용 필수" },
+  { place: "하마리큐 정원 나카지마노오차야(中島の御茶屋)", what: "연못 가운데 섬의 찻집에서 마시는 말차, 클래스 없음", price: "입장료 ¥300(65세 이상 ¥150, 초등학생 이하 무료)과 차 세트 요금", note: "9:00~16:45, 라스트 오더 16:30. 12월 29일~1월 1일 휴무" },
+  { place: "하마리큐 정원 찻집 가이드 투어", what: "자원봉사자가 안내하는 정원 찻집 투어, 약 40분. 차는 제공되지 않음", price: "정원 입장료 외 추가 비용 없음", note: "목요일 11:00, 12:00, 13:00, 14:00. 선착순 25명, 중학생 이상. 실내에서는 양말 착용 필수" },
   { place: "리쿠기엔 후키아게차야(吹上茶屋)", what: "화과자가 딸린 말차 세트, 클래스 없음", price: "입장료 ¥300(65세 이상 ¥150)과 차 세트 요금", note: "9:00~16:45, 라스트 오더 16:30. 현금 또는 신용카드" },
   { place: "지쿠스이안 하라주쿠, 예약 없이", what: "다실에서 내어 주는 차 한 잔과 생과자, 15~20분", price: "¥1,600", note: "예약 불필요. 일본어 또는 영어" },
   { place: "오쿠라 도쿄, 짧은 세션", what: "말차와 계절 화과자, 약 30분, 차는 만들지 않음", price: "¥3,000", note: "전화로만 예약" },
@@ -250,15 +250,15 @@ const freeRows = [
 const flowSteps = [
   "차와 다실에 대한 짧은 설명(차젠). 지쿠스이안의 레슨은 인사하는 법과 도코노마(床の間)를 감상하는 법으로 시작합니다.",
   "돌절구로 찻잎을 갈아 말차 만들기(차젠).",
-  "주인이 눈앞에서 차 한 잔을 준비하는 시연. 도구를 하나씩 설명하며 진행합니다.",
-  "계절 화과자를 먼저 먹고 말차를 마신 뒤 찻사발과 도구를 감상합니다(지쿠스이안에서는 방법을 알려 줍니다).",
+  "다도 진행자가 눈앞에서 차 한 잔을 준비하는 시연. 도구를 하나씩 설명하며 진행합니다.",
+  "계절 화과자를 먼저 먹고 말차를 마신 뒤 다완(찻사발)과 도구를 감상합니다(지쿠스이안에서는 방법을 알려 줍니다).",
   "직접 말차를 저어 마십니다.",
 ];
 
 const mannersPoints = [
-  "신발을 벗으므로 양말을 신으세요. 지쿠스이안은 흰 양말을 요청하며(현장에서 ¥300), 제국호텔은 양말을 지참하되 가능하면 흰 양말을 가져오라고 안내합니다.",
+  "신발을 벗으므로 양말을 신으세요. 지쿠스이안은 흰 양말 착용을 요청하며(현장에서 ¥300), 제국호텔은 양말을 지참하되 가능하면 흰 양말을 가져오라고 안내합니다.",
   "차젠과 제국호텔은 복장 규정이 없고, 마이코야는 모자, 찢어진 청바지, 민소매 상의를 피해 달라고 요청합니다.",
-  "10분 일찍 도착하세요. 마이코야 신주쿠는 시작 후 5분까지만 늦은 참가자를 받습니다.",
+  "10분 일찍 도착하세요. 마이코야 신주쿠는 시작 후 5분까지만 지각한 참가자의 입장을 허용합니다.",
   "계속 무릎을 꿇고 있을 필요는 없습니다. 마이코야는 정좌(세이자)를 유지하지 않아도 된다고 안내하며, 요청하면 가능한 범위에서 의자를 준비합니다.",
 ];
 
@@ -273,26 +273,26 @@ const steps = [
   },
   {
     title: "좌석과 제한 사항 확인하기",
-    desc: "전통 좌석은 다다미 위에 무릎을 꿇고 앉는 정좌(세이자)입니다. 아사쿠사의 테이블식 세션은 테이블에 앉고, 마이코야는 요청하면 가능한 범위에서 의자를 준비합니다. 기모노 포함 세션 중에는 임신 중 참가를 권하지 않는 곳도 있으니 상품 설명을 읽어 보세요.",
+    desc: "전통적인 앉는 방식은 다다미 위에 무릎을 꿇고 앉는 정좌(세이자)입니다. 아사쿠사의 테이블식 세션은 테이블 앞 의자에 앉고, 마이코야는 요청하면 가능한 범위에서 의자를 준비합니다. 기모노 포함 세션 중에는 임신 중 참가를 권하지 않는 곳도 있으니 상품 설명을 읽어 보세요.",
   },
   {
     title: "기모노 반납 시간 계획하기",
-    desc: `마이코야 아사쿠사는 같은 날 18:00까지 기모노를 입고 있을 수 있으므로, 오전이나 이른 오후 시간대를 잡으면 기모노 차림으로 아사쿠사를 걸을 시간이 남습니다. 기모노가 없는 세션이라면 아사쿠사의 기모노 대여점이 정한 반납 시간을 따릅니다. 확인일 ${CHECKED}.`,
+    desc: `마이코야 아사쿠사는 같은 날 18:00까지 기모노를 입고 있을 수 있으므로, 오전이나 이른 오후 시간대를 잡으면 기모노 차림으로 아사쿠사를 걸을 시간이 남습니다. 기모노가 포함되지 않은 세션이라면 아사쿠사의 기모노 대여점이 정한 반납 시간을 따릅니다. 확인일 ${CHECKED}.`,
   },
 ];
 
 const faqItems = [
   {
     q: "도쿄 다도 체험은 얼마인가요?",
-    a: `가격을 공개한 도쿄의 다도 클래스는 45~80분에 1인 ¥3,500~¥5,720입니다. 긴자나 아사쿠사의 차젠은 약 45분 ¥3,500(단독 ¥5,000), 오쿠라 도쿄는 약 60분 ¥5,000(최소 2명), 하라주쿠의 지쿠스이안은 약 80분 ¥5,720입니다. 제국호텔 도코안은 약 60분 ¥8,000입니다. 기모노를 입는 기모노 다도는 차젠 아사쿠사에서 약 2시간 ¥8,000입니다. 마이코야와 클룩 상품은 날짜별 가격이고, 호텔 친잔소 도쿄는 그룹 단위로 ¥90,000부터입니다. 확인일 ${CHECKED}.`,
+    a: `가격을 공개한 도쿄의 다도 클래스는 45~80분에 1인 ¥3,500~¥5,720입니다. 긴자나 아사쿠사의 차젠은 약 45분 ¥3,500(단독 ¥5,000), 오쿠라 도쿄는 약 60분 ¥5,000(최소 2명), 하라주쿠의 지쿠스이안은 약 80분 ¥5,720입니다. 제국호텔 도코안은 약 60분 ¥8,000입니다. 기모노를 입는 다도 체험은 차젠 아사쿠사에서 약 2시간 ¥8,000입니다. 마이코야와 클룩 상품은 날짜별 가격이고, 호텔 친잔소 도쿄는 그룹 단위로 ¥90,000부터입니다. 확인일 ${CHECKED}.`,
   },
   {
     q: "도쿄 어디에서 일본 다도 체험을 할 수 있나요?",
-    a: `아사쿠사(기모노 포함 마이코야, 가미나리몬 옆 차젠), 긴자(히가시긴자역에서 1분 차젠), 하라주쿠(하라주쿠역에서 1분 지쿠스이안), 신주쿠(영어로 진행하는 마이코야), 시부야, 메구로, 도요스, 또는 오쿠라 도쿄, 제국호텔, 호텔 친잔소 도쿄의 호텔 다실입니다. 여기서 비교한 10곳 중 8곳이 영어로 진행합니다. 처음이라면 기모노가 포함되고 영어로 진행하는 마이코야 아사쿠사를 예약하세요. 확인일 ${CHECKED}.`,
+    a: `아사쿠사(기모노 포함 마이코야, 가미나리몬 옆 차젠), 긴자(히가시긴자역에서 1분 거리의 차젠), 하라주쿠(하라주쿠역에서 1분 거리의 지쿠스이안), 신주쿠(영어로 진행하는 마이코야), 시부야, 메구로, 도요스, 또는 오쿠라 도쿄, 제국호텔, 호텔 친잔소 도쿄의 호텔 다실입니다. 여기서 비교한 10곳 중 8곳이 영어로 진행합니다. 처음이라면 기모노가 포함되고 영어로 진행하는 마이코야 아사쿠사를 예약하세요. 확인일 ${CHECKED}.`,
   },
   {
     q: "도쿄에 무료 다도 체험이 있나요?",
-    a: `이 가이드의 장소 중 무료 다도 체험을 공개한 곳은 없습니다. 가장 저렴하게 차를 마실 수 있는 곳은 하마리큐 정원과 리쿠기엔의 찻집으로, 정원 입장료 ¥300에 차 세트 요금을 더하며 9:00~16:45에 예약 없이 이용합니다. 하라주쿠의 지쿠스이안은 예약 없이 ¥1,600에 차 한 잔을 내어 줍니다. 하마리큐 정원은 목요일 11:00, 12:00, 13:00, 14:00에 자원봉사자가 안내하는 무료 찻집 투어(약 40분, 차는 나오지 않음)도 운영합니다. 확인일 ${CHECKED}.`,
+    a: `이 가이드의 장소 중 무료 다도 체험을 공개한 곳은 없습니다. 가장 저렴하게 차를 마실 수 있는 곳은 하마리큐 정원과 리쿠기엔의 찻집으로, 정원 입장료 ¥300에 차 세트 요금을 더하며 9:00~16:45에 예약 없이 이용합니다. 하라주쿠의 지쿠스이안은 예약 없이 ¥1,600에 차 한 잔을 내어 줍니다. 하마리큐 정원은 목요일 11:00, 12:00, 13:00, 14:00에 자원봉사자가 안내하는 무료 찻집 투어(약 40분, 차는 제공되지 않음)도 운영합니다. 확인일 ${CHECKED}.`,
   },
   {
     q: "도쿄 다도 체험은 예약해야 하나요?",
@@ -300,7 +300,7 @@ const faqItems = [
   },
   {
     q: "다도 체험은 도쿄와 교토 중 어디서 하는 게 좋나요?",
-    a: "교토가 이미 일정에 있다면 교토입니다. 다실이 기온의 옛 거리와 금각사 근처에 있기 때문입니다. 교토 다도 체험 예약은 아래 교토 섹션의 클룩 상품에서 할 수 있습니다. 교토에 가지 않거나 오후 시간만 있다면 도쿄가 좋습니다. 아사쿠사에서도 기모노와 다도를 함께하는 체험을 할 수 있고, 긴자와 시부야에는 40~50분 세션이 있습니다.",
+    a: "교토가 이미 일정에 있다면 교토를 추천합니다. 다실이 기온의 옛 거리와 금각사 근처에 있기 때문입니다. 교토 다도 체험 예약은 아래 교토 섹션의 클룩 상품에서 할 수 있습니다. 교토에 가지 않거나 오후 시간만 있다면 도쿄가 좋습니다. 아사쿠사에서도 기모노와 다도를 함께하는 체험을 할 수 있고, 긴자와 시부야에는 40~50분 세션이 있습니다.",
   },
 ];
 
@@ -314,12 +314,12 @@ const BOOK_BEFORE_KO: Partial<KlookTripPrepItem>[] = [
   {
     label: "아사쿠사 기모노 대여 야에(Kimono Yae)",
     ctaLabel: "아사쿠사 기모노 대여 보기 →",
-    why: "기모노가 포함되지 않은 세션용입니다. 가게는 가미나리몬 옆에 있고 상품 페이지에 17:30까지 반납하라고 되어 있으니, 그 시간 안에 다도를 예약하세요.",
+    why: "기모노가 포함되지 않은 세션용입니다. 가게는 가미나리몬 옆에 있고 상품 페이지에 17:30까지 반납하라고 되어 있으니, 반납 시간에 맞춰 다도 체험 시간을 예약하세요.",
   },
   {
     label: "아사쿠사·센소지 반나절 워킹 투어",
     ctaLabel: "아사쿠사 워킹 투어 보기 →",
-    why: "영어 가이드와 함께 가미나리몬, 나카미세 거리, 센소지를 걷는 투어로 10:00 또는 13:00에 출발해, 아사쿠사의 다도 시간 앞뒤에 넣기 좋습니다.",
+    why: "영어 가이드와 함께 가미나리몬, 나카미세 거리, 센소지를 도보로 둘러보는 투어로 10:00 또는 13:00에 출발해, 아사쿠사의 다도 시간 앞뒤에 넣기 좋습니다.",
   },
   {
     label: "클룩 일본 eSIM",
@@ -332,7 +332,7 @@ const TOKYO_SAME_DAY_KO: Partial<KlookTripPrepItem>[] = [
   {
     label: "헤어 세팅 포함 기모노 대여: 아이와후쿠 아사쿠사 1호점",
     ctaLabel: "아사쿠사 기모노 대여 보기 →",
-    why: "시부야나 호텔 다실처럼 기모노가 없는 세션용입니다. 상품 페이지에 헤어 세팅 포함 6시간 대여로 나와 있으니 그 시간 안에 다도를 예약하세요.",
+    why: "시부야나 호텔 다실처럼 기모노가 포함되지 않은 세션용입니다. 상품 페이지에 헤어 세팅 포함 6시간 대여로 나와 있으니 반납 시간에 맞춰 다도 체험 시간을 예약하세요.",
   },
   {
     label: "우에노·아사쿠사 호텔",
@@ -355,7 +355,7 @@ const KYOTO_SAME_DAY_KO: Partial<KlookTripPrepItem>[] = [
   {
     label: "헤어 세팅 포함 기온 기모노 대여",
     ctaLabel: "기모노 대여 보기 →",
-    why: "기모노가 없는 다실용입니다. 먼저 반납 시간이 다도 시간과 맞는지 확인하세요.",
+    why: "기모노가 포함되지 않은 다도 체험용입니다. 먼저 반납 시간이 다도 시간과 맞는지 확인하세요.",
   },
   {
     label: "기온 야간 워킹 투어",
@@ -370,7 +370,7 @@ const KYOTO_SAME_DAY_KO: Partial<KlookTripPrepItem>[] = [
   {
     label: "클룩 일본 eSIM",
     ctaLabel: "클룩 eSIM 보기 →",
-    why: "예약 확인서에 적힌 주소는 좁은 골목이 많은 동네에 있어, 제시간에 찾아가려면 지도를 쓸 수 있어야 합니다.",
+    why: "예약 확인서에 적힌 다실은 좁은 골목이 많은 동네에 있어, 제시간에 찾아가려면 지도를 쓸 수 있어야 합니다.",
   },
 ];
 
@@ -460,7 +460,7 @@ export default function TeaCeremonyJapanKoPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>도쿄 다도 체험</strong>은 가격을 공개한 곳 기준으로 45~80분 클래스에 <strong>1인 ¥3,500~¥5,720</strong>입니다. 차젠은 약 45분 ¥3,500, 오쿠라 도쿄는 약 60분 ¥5,000, 지쿠스이안은 약 80분 ¥5,720입니다. 클래스 없이 차 한 잔만 마신다면 ¥1,600(지쿠스이안, 예약 없이) 또는 하마리큐 정원의 입장료 ¥300과 차 세트 요금부터입니다. 기모노를 입으면 약 90분~2시간이 걸리고(차젠 아사쿠사 ¥8,000), 아래에서 비교한 10곳 중 8곳이 영어로 진행하며, 클래스는 모두 미리 예약해야 합니다. 확인일 {CHECKED}, 각 공식 사이트 기준.
+            <strong>도쿄 다도 체험</strong>은 가격을 공개한 곳 기준으로 45~80분 클래스에 <strong>1인 ¥3,500~¥5,720</strong>입니다. 차젠은 약 45분 ¥3,500, 오쿠라 도쿄는 약 60분 ¥5,000, 지쿠스이안은 약 80분 ¥5,720입니다. 클래스 없이 차 한 잔만 마신다면 ¥1,600(지쿠스이안, 예약 없이) 또는 하마리큐 정원의 입장료 ¥300에 차 세트 요금이 더해집니다. 기모노를 입으면 약 90분~2시간이 걸리고(차젠 아사쿠사 ¥8,000), 아래에서 비교한 10곳 중 8곳이 영어로 진행하며, 클래스는 모두 미리 예약해야 합니다. 확인일 {CHECKED}, 각 공식 사이트 기준.
           </p>
         </section>
 
@@ -553,7 +553,7 @@ export default function TeaCeremonyJapanKoPage({ updated }: { updated: PageUpdat
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <LastChecked /> 엔화 가격은 각 장소의 공식 페이지 기준이며 세금 포함입니다. 클룩 행에는 각 상품 페이지에 적힌 소요 시간, 포함 내용, 조건만 옮겼고 클룩 가격은 싣지 않았습니다. &ldquo;상품 페이지에 표시&rdquo;는 상품 설명에 해당 정보가 없다는 뜻이니 이용 날짜로 상품 페이지에서 확인하세요.
+            <LastChecked /> 엔화 가격은 각 장소의 공식 페이지 기준이며 세금 포함입니다. 표의 클룩 상품 항목에는 각 상품 페이지에 적힌 소요 시간, 포함 내용, 조건만 옮겼고 클룩 가격은 싣지 않았습니다. &ldquo;상품 페이지에 표시&rdquo;는 상품 설명에 해당 정보가 없다는 뜻이니 상품 페이지에서 이용 날짜를 선택해 확인하세요.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={asakusaTea} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -566,8 +566,8 @@ export default function TeaCeremonyJapanKoPage({ updated }: { updated: PageUpdat
             <KimonoRentalCtas />
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
-            기모노가 없는 세션을 예약했는데 기모노를 입고 싶다면 아사쿠사에서 먼저 대여하세요.{" "}
-            <Link href="/guides/attractions/asakusa-kimono-rental" hrefLang="en" style={linkStyle}>아사쿠사 기모노 대여(영어)</Link> 가이드에 반납 시간을 정리했으며, 반납 시간이 다도를 몇 시까지 잡을 수 있는지를 정합니다.
+            기모노가 포함되지 않은 세션을 예약했는데 기모노를 입고 싶다면 아사쿠사에서 먼저 대여하세요.{" "}
+            <Link href="/guides/attractions/asakusa-kimono-rental" hrefLang="en" style={linkStyle}>아사쿠사 기모노 대여(영어)</Link> 가이드에 반납 시간을 정리했으며, 기모노 반납 시간에 따라 예약할 수 있는 다도 시간이 달라집니다.
           </p>
         </section>
 
@@ -575,7 +575,7 @@ export default function TeaCeremonyJapanKoPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>무료·저렴</span>
           <h2 className={styles.sectionTitle}>도쿄에 무료 다도 체험이 있나요?</h2>
           <p className={styles.bodyText}>
-            이 가이드의 장소 중 무료 클래스를 공개한 곳은 없습니다. 가장 저렴하게 차를 마실 수 있는 곳은 하마리큐 정원이나 리쿠기엔의 찻집으로, 정원 입장료 ¥300에 차 세트 요금을 더하며 예약은 필요 없습니다. 하마리큐 정원의 목요일 무료 찻집 투어는 다도가 아니라 건물을 안내합니다.
+            이 가이드의 장소 중 무료 클래스를 공개한 곳은 없습니다. 가장 저렴하게 차를 마실 수 있는 곳은 하마리큐 정원이나 리쿠기엔의 찻집으로, 정원 입장료 ¥300에 차 세트 요금을 더하며 예약은 필요 없습니다. 하마리큐 정원의 목요일 무료 찻집 투어는 다도 체험이 아니라 찻집 건물을 안내하는 투어입니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -607,7 +607,7 @@ export default function TeaCeremonyJapanKoPage({ updated }: { updated: PageUpdat
             <a href={RIKUGIEN_TOP_URL} target="_blank" rel="noopener" style={linkStyle}>리쿠기엔(입장료)</a>,{" "}
             <a href={RIKUGIEN_URL} target="_blank" rel="noopener" style={linkStyle}>후키아게차야</a>,{" "}
             <a href={CHIKUSUIAN_URL} target="_blank" rel="noopener" style={linkStyle}>지쿠스이안 하라주쿠</a>,{" "}
-            <a href={OKURA_URL} target="_blank" rel="noopener" style={linkStyle}>오쿠라 도쿄</a>. 공원 페이지에는 차 세트 요금이 없으며 각 찻집에 게시됩니다.
+            <a href={OKURA_URL} target="_blank" rel="noopener" style={linkStyle}>오쿠라 도쿄</a>. 공원 페이지에는 차 세트 요금이 안내되어 있지 않으며 각 찻집에 게시됩니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={meguroTea} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -620,7 +620,7 @@ export default function TeaCeremonyJapanKoPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>가격</span>
           <h2 className={styles.sectionTitle}>도쿄 다도 체험 가격은 얼마인가요?</h2>
           <p className={styles.bodyText}>
-            1인 ¥3,500~¥5,720입니다. 긴자나 아사쿠사의 차젠은 합석 45분 세션 ¥3,500, 오쿠라 도쿄는 약 60분 ¥5,000, 하라주쿠의 지쿠스이안은 80분 레슨 ¥5,720입니다. 제국호텔 도코안은 차와 화과자 ¥5,000, 직접 차를 만드는 체험 ¥8,000입니다. 차젠 아사쿠사의 기모노 플랜은 ¥8,000이고, 호텔 친잔소는 단독 그룹 단위로 ¥90,000부터이며, 마이코야와 클룩 상품은 날짜별 가격입니다.
+            1인 ¥3,500~¥5,720입니다. 긴자나 아사쿠사의 차젠은 그룹 체험 45분 세션 ¥3,500, 오쿠라 도쿄는 약 60분 ¥5,000, 하라주쿠의 지쿠스이안은 80분 레슨 ¥5,720입니다. 제국호텔 도코안은 차와 화과자 ¥5,000, 직접 차를 만드는 체험 ¥8,000입니다. 차젠 아사쿠사의 기모노 플랜은 ¥8,000이고, 호텔 친잔소는 단독 이용 시 그룹 단위로 ¥90,000부터이며, 마이코야와 클룩 상품은 날짜별 가격입니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -666,7 +666,7 @@ export default function TeaCeremonyJapanKoPage({ updated }: { updated: PageUpdat
             예, 도쿄의 다도 클래스는 모두 미리 예약합니다. 클룩과 마이코야는 날짜별로 시간을 예약하고, 차젠과 지쿠스이안은 공식 사이트에서 예약하며, 제국호텔 도코안은 이틀 전까지 온라인(그 뒤에는 전화)으로 예약하고, 오쿠라 도쿄는 7일 전, 호텔 친잔소 도쿄는 10일 전까지 예약해야 합니다. 예약 없이 차를 받을 수 있는 곳은 지쿠스이안의 ¥1,600 플랜과, 9:00~16:45(라스트 오더 16:30)에 여는 하마리큐·리쿠기엔 정원의 찻집뿐입니다. 확인일 {CHECKED}.
           </p>
           <p className={styles.bodyText}>
-            차젠은 10:00부터 17:00까지 매시 정각에 세션을 시작하며, 합석 예약은 7일 전부터 50%(전날은 100%)의 취소 수수료가 붙습니다. 오쿠라 도쿄의 60분 세션은 화·목·토요일 12:00, 13:30, 15:00에 열리므로 일주일 여행이라면 가능한 날이 3일입니다. 클룩 클래스는 날짜별로 시간을 고르며, 결제 전에 선택한 날짜의 가격이 표시됩니다.
+            차젠은 10:00부터 17:00까지 매시 정각에 세션을 시작하며, 그룹 체험 예약은 7일 전부터 50%(전날은 100%)의 취소 수수료가 붙습니다. 오쿠라 도쿄의 60분 세션은 화·목·토요일 12:00, 13:30, 15:00에 열리므로 일주일 여행이라면 가능한 날이 3일입니다. 클룩 클래스는 날짜별로 시간을 고르며, 결제 전에 선택한 날짜의 가격이 표시됩니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={asakusaTea} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -682,7 +682,7 @@ export default function TeaCeremonyJapanKoPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>기모노</span>
           <h2 className={styles.sectionTitle}>다도 체험에는 무엇을 입어야 하나요?</h2>
           <p className={styles.bodyText}>
-            평상복과 깨끗한 양말이면 됩니다. 다다미에서는 신발을 벗기 때문이며 기모노는 선택입니다. 차젠은 복장 규정이 없고, 하라주쿠의 지쿠스이안은 흰 양말을 요청하며 잊었다면 ¥300에 판매합니다. 차젠 아사쿠사의 기모노 플랜(¥8,000, 약 2시간, 긴자는 일시 중단)은 먼저 기모노 가게에서 옷을 입혀 줍니다. 확인일 {CHECKED}.
+            평상복과 깨끗한 양말이면 됩니다. 다다미에서는 신발을 벗기 때문이며 기모노는 선택입니다. 차젠은 복장 규정이 없고, 하라주쿠의 지쿠스이안은 흰 양말 착용을 요청하며 잊었다면 ¥300에 판매합니다. 차젠 아사쿠사의 기모노 플랜(¥8,000, 약 2시간, 긴자는 일시 중단)은 먼저 기모노 가게에서 옷을 입혀 줍니다. 확인일 {CHECKED}.
           </p>
           <p className={styles.bodyText}>
             한 번의 예약으로 기모노 다도를 하려면 기모노가 포함된 아사쿠사 세션을 고르세요. 마이코야 아사쿠사는 예약 시간에 기모노 착용을 시작하고 약 30분 뒤에 다도가 시작되며, 전체 약 90분이 걸리고 기모노는 18:00까지 입고 있을 수 있습니다. 7세 이상만 참가할 수 있습니다. 확인일 {CHECKED},{" "}
@@ -690,7 +690,7 @@ export default function TeaCeremonyJapanKoPage({ updated }: { updated: PageUpdat
           </p>
           <p className={styles.bodyText}>
             위 플랜 중 하라주쿠, 신주쿠, 시부야, 메구로, 호텔 다실에는 기모노가 포함되지 않으니 먼저 대여하세요.{" "}
-            <Link href="/guides/attractions/asakusa-kimono-rental" hrefLang="en" style={linkStyle}>아사쿠사 기모노 대여(영어)</Link> 가이드에서 반납 시간을 비교했으며, 반납 시간이 다도를 몇 시까지 잡을 수 있는지를 정합니다.{" "}
+            <Link href="/guides/attractions/asakusa-kimono-rental" hrefLang="en" style={linkStyle}>아사쿠사 기모노 대여(영어)</Link> 가이드에서 반납 시간을 비교했으며, 기모노 반납 시간에 따라 예약할 수 있는 다도 시간이 달라집니다.{" "}
             <Link href="/guides/attractions/kimono-rental-japan" hrefLang="en" style={linkStyle}>일본 기모노 대여(영어)</Link> 가이드에서는 교토, 가마쿠라, 가나자와 등 기모노 대여에 좋은 도시를 비교했습니다. 마이코야의 예절 안내는 모든 참가자에게 양말을 신고 모자, 찢어진 청바지, 민소매 상의를 피해 달라고 요청합니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -705,7 +705,7 @@ export default function TeaCeremonyJapanKoPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>소요 시간</span>
           <h2 className={styles.sectionTitle}>일본 다도 체험은 얼마나 걸리나요?</h2>
           <p className={styles.bodyText}>
-            다도만 하면 40~60분, 기모노를 입으면 착용에 처음 30분이 걸려 약 90분입니다. 도쿄에서 가장 짧은 곳은 시부야의 차안으로 40~50분입니다.
+            다도만 하면 40~60분, 기모노를 입으면 착용에 처음 30분이 걸려 약 90분입니다. 도쿄에서 체험 시간이 가장 짧은 곳은 시부야의 차안으로 40~50분입니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -754,7 +754,7 @@ export default function TeaCeremonyJapanKoPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>개요</span>
           <h2 className={styles.sectionTitle}>일본 다도 체험에서는 무엇을 하나요?</h2>
           <p className={styles.bodyText}>
-            주인이 말차(가루 녹차를 거품이 나도록 저은 차)를 한 잔 준비해 계절 화과자와 함께 내어 주고, 관광객용 세션은 대부분 이어서 직접 차를 저어 봅니다. 일본 다도는 <strong>차노유(茶の湯)</strong> 또는 <strong>사도(茶道)</strong>, 즉 &ldquo;차의 길&rdquo;이라고 하며, 오랜 세월 다듬어진 손님 접대와 계절의 아름다움을 담은 문화입니다. 도쿄의 관광객용 세션은 초보자를 위해 만들어졌습니다. 차젠의 일반적인 45분 세션은 다음 순서로 진행됩니다.
+            다도 진행자가 말차(가루 녹차를 거품이 나도록 저은 차)를 한 잔 준비해 계절 화과자와 함께 내어 주고, 관광객용 세션은 대부분 이어서 직접 차를 저어 봅니다. 일본 다도는 <strong>차노유(茶の湯)</strong> 또는 <strong>사도(茶道)</strong>, 즉 &ldquo;차의 길&rdquo;이라고 하며, 오랜 세월 다듬어진 손님 접대와 계절의 아름다움을 담은 문화입니다. 도쿄의 관광객용 세션은 초보자를 위해 만들어졌습니다. 차젠의 일반적인 45분 세션은 다음 순서로 진행됩니다.
           </p>
           <ol className={styles.bodyText} style={{ paddingLeft: "1.4rem" }}>
             {flowSteps.map((s) => (
@@ -780,7 +780,7 @@ export default function TeaCeremonyJapanKoPage({ updated }: { updated: PageUpdat
             이 가이드는 다도 자체, 즉 장소, 소요 시간, 예약 방법을 다룹니다. 우지, 와즈카, 돌절구로 말차 갈기 등 차 자체에 대해서는{" "}
             <Link href="/guides/attractions/japan-matcha-experiences" hrefLang="en" style={linkStyle}>일본 말차 체험 가이드(영어)</Link>를 보세요. 차 대신 음식을 만들고 싶다면{" "}
             <Link href="/guides/attractions/tokyo-cooking-class" hrefLang="en" style={linkStyle}>초보자를 위한 도쿄 요리 교실(영어)</Link>에서 약 1.5시간 동안 스시를 배웁니다. 도쿄의 다른 볼거리는{" "}
-            <Link href="/guides/attractions/things-to-do-tokyo" hrefLang="en" style={linkStyle}>도쿄에서 할 일(영어)</Link>을 참고하세요.
+            <Link href="/guides/attractions/things-to-do-tokyo" hrefLang="en" style={linkStyle}>도쿄에서 즐길 거리(영어)</Link>을 참고하세요.
           </p>
         </section>
 
@@ -821,7 +821,7 @@ export default function TeaCeremonyJapanKoPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>가족</span>
           <h2 className={styles.sectionTitle}>아이도 도쿄 다도 체험에 참가할 수 있나요?</h2>
           <p className={styles.bodyText}>
-            예, 다만 상품 페이지의 최소 연령을 확인하세요. 마이코야 아사쿠사는 7세 이상이 참가할 수 있습니다. 호텔 친잔소는 최대 12명 그룹 단위 가격이므로 가족은 좌석이 아니라 다실을 예약하게 됩니다. 확인일 {CHECKED}.
+            예, 다만 상품 페이지의 최소 연령을 확인하세요. 마이코야 아사쿠사는 7세 이상이 참가할 수 있습니다. 호텔 친잔소는 최대 12명 그룹 단위 가격이므로 가족은 개별 좌석이 아니라 다실 전체를 예약하게 됩니다. 확인일 {CHECKED}.
           </p>
         </section>
 
@@ -829,7 +829,7 @@ export default function TeaCeremonyJapanKoPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>교토</span>
           <h2 className={styles.sectionTitle}>교토에서 다도 체험을 한다면?</h2>
           <p className={styles.bodyText}>
-            교토가 이미 일정에 있다면 교토에서 예약하세요. 다실이 기온, 기요미즈데라와 금각사 근처 등 걸으러 간 거리 안에 있고, 클룩의 기온 세션은 기모노가 포함되거나 의자에 앉습니다. 교토 다도 체험 예약은 아래 버튼에서 할 수 있습니다. 교토의 다실, 가격(교토 시내 합석 다도 ¥3,300~¥7,000, 우지의 차 한 잔 ¥1,500), 기모노 포함 여부는{" "}
+            교토가 이미 일정에 있다면 교토에서 예약하세요. 다실이 기온, 기요미즈데라와 금각사 근처 등 도보 관광 지역 안에 있고, 클룩의 기온 세션은 기모노가 포함되거나 의자에 앉습니다. 교토 다도 체험 예약은 아래 버튼에서 할 수 있습니다. 교토의 다실, 가격(교토 시내 그룹 다도 체험 ¥3,300~¥7,000, 우지의 차 한 잔 ¥1,500), 기모노 포함 여부는{" "}
             <Link href="/ko/guides/attractions/kyoto-tea-ceremony" style={linkStyle}>교토 다도 체험 가격</Link> 가이드에서 비교했으며, 이 페이지는 도쿄를 다룹니다.{" "}
             <Link href="/guides/attractions/kyoto-kimono-rental" hrefLang="en" style={linkStyle}>교토 기모노 대여(영어)</Link>, 저녁의{" "}
             <Link href="/guides/attractions/gion-night-walking-tour" hrefLang="en" style={linkStyle}>기온 야간 워킹 투어(영어)</Link>와 함께하거나,{" "}
@@ -873,7 +873,7 @@ export default function TeaCeremonyJapanKoPage({ updated }: { updated: PageUpdat
         <GygCompare
           slug="tea-ceremony-japan"
           heading="GetYourGuide의 다도 체험"
-          intro="다실은 한 번에 몇 명만 들어갈 수 있어 바쁜 주에는 가장 먼저 매진되는 예약 중 하나이며, 예약 사이트보다 장소가 더 중요합니다. GetYourGuide는 도시별로 상품을 나누며, 여행이 도쿄나 교토를 지나지 않는다면 일본 전체 목록이 유용합니다. 위의 좌석과 임신 관련 확인 사항은 어디서 예약하든 같습니다."
+          intro="다실은 한 번에 몇 명만 들어갈 수 있어 바쁜 주에는 가장 먼저 매진되는 예약 중 하나이며, 예약 사이트보다 장소가 더 중요합니다. GetYourGuide는 도시별로 상품을 나누며, 여행 일정에 도쿄나 교토가 없다면 일본 전체 목록이 유용합니다. 위의 좌석과 임신 관련 확인 사항은 어디서 예약하든 같습니다."
           listings={[gygTokyo, gygKyoto, gygJapan]}
         />
 

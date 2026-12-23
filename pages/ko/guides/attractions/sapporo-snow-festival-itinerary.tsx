@@ -58,7 +58,7 @@ const day1: DayRow[] = [
   },
   {
     time: "13:00–16:00",
-    place: "낮의 오도리 행사장, 니시 1초메 → 니시 11초메(대형 눈 조각은 니시 4·5·7·8·10초메, 국제 눈 조각 콩쿠르는 니시 11초메)",
+    place: "낮의 오도리 행사장, 니시 1초메 → 니시 11초메(대형 눈 조각은 니시 4·5·7·8·10초메, 국제 눈 조각 경연대회는 니시 11초메)",
     move: `지하철로 오도리역까지 ${SUBWAY_FARE}. 삿포로역에서 걸어가도 되며 대부분 지하로 이동할 수 있습니다`,
     book: "없음, 무료",
     klook: { label: "일본 eSIM", url: klookFor(klookEsim.url, LOCALE) },
@@ -128,7 +128,7 @@ const day3: DayRow[] = [
     time: "하루 종일",
     place: "B안: 삿포로 테이네에서 스키 하루",
     move: "삿포로 시내에서 투어 버스",
-    book: "예약 필요. 장비와 리프트권이 포함된 투어로 예약하세요",
+    book: "예약 필요. 장비와 리프트권이 포함된 투어를 예약하세요",
     klook: { label: "테이네 올인클루시브 스키 당일 투어", url: klookFor(teineAllInclusiveSkiDayTrip.url, LOCALE) },
   },
   {
@@ -175,7 +175,7 @@ const bookRows = [
   {
     when: "지금(12월)",
     what: "축제 기간에 묵을 호텔",
-    why: "한 도시에서 날짜가 정해진 8일간 열리므로 오도리, 스스키노, 삿포로역 주변 객실은 다른 방법으로 대체할 수 없는 예약입니다. 요금은 날짜별로 정해지니 축제 기간의 숙박 요금을 그다음 주와 비교하면 축제 기간에 얼마나 더 드는지 알 수 있습니다.",
+    why: "한 도시에서 날짜가 정해진 8일간 열리므로 오도리, 스스키노, 삿포로역 주변 숙소는 다른 방법으로 대체할 수 없으므로 꼭 예약해야 합니다. 요금은 날짜별로 정해지니 축제 기간의 숙박 요금을 그다음 주와 비교하면 축제 기간에 얼마나 더 드는지 알 수 있습니다.",
   },
   {
     when: "12월 31일 무렵까지",
@@ -212,7 +212,7 @@ const gearRows = [
   },
   {
     item: "방수 겉옷",
-    why: "평년 2월에 116 cm의 눈이 내립니다",
+    why: "2월의 평년 강설량은 116 cm입니다",
     where: "집에서 챙겨 가세요",
   },
   {
@@ -233,7 +233,7 @@ const faqItems = [
   },
   {
     q: "눈축제 기간에는 어디에 묵어야 하나요?",
-    a: "오도리, 스스키노, 삿포로역 주변입니다. 오도리는 메인 행사장 자체이고, 스스키노는 23:00까지 조명이 켜진 얼음 조각이 숙소 바로 앞에 있으며, 삿포로역은 공항 열차가 도착하는 곳으로 오도리까지 지하철 한 정거장이고 대부분 지하로 걸어갈 수 있습니다. 날짜가 정해지면 바로 예약하세요. 축제 기간 객실은 다른 방법으로 대체할 수 없는 유일한 예약입니다.",
+    a: "오도리, 스스키노, 삿포로역 주변입니다. 오도리에는 메인 행사장이 있으며, 스스키노는 23:00까지 조명이 켜진 얼음 조각이 숙소 바로 앞에 있으며, 삿포로역은 공항 열차가 도착하는 곳으로 오도리까지 지하철 한 정거장이고 대부분 지하로 걸어갈 수 있습니다. 날짜가 정해지면 바로 예약하세요. 축제 기간 객실은 다른 방법으로 대체할 수 없는 유일한 예약입니다.",
   },
   {
     q: "오타루 눈빛거리 축제와 묶을 만한가요?",
@@ -260,7 +260,7 @@ function DayTable({ rows }: { rows: DayRow[] }) {
         <table className={styles.table}>
           <thead>
             <tr>
-              {["시간", "장소", "이동 방법", "미리 예약?", "Klook"].map((h) => (
+              {["시간", "장소", "이동 방법", "사전 예약 필요 여부", "Klook"].map((h) => (
                 <th key={h}>{h}</th>
               ))}
             </tr>
@@ -333,7 +333,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>2027 삿포로 눈축제</strong>는 <strong>2027년 2월 4일부터 11일까지</strong>(8일간) 행사장 3곳에서 열립니다. <strong>오도리</strong>(조명 22:00까지), <strong>스스키노</strong>(조명 23:00까지), <strong>쓰도무</strong>(10:00~16:00)이며 <strong>세 곳 모두 입장 무료</strong>입니다. 이 <strong>삿포로 눈축제 여행 코스</strong>는 3일 일정입니다. <strong>1일째</strong>는 오도리, TV 타워(¥1,200), 밤의 스스키노 얼음 조각, <strong>2일째</strong>는 JR로 35분, {OTARU_FARE} 거리의 오타루 운하와 오타루 눈빛거리 축제(2027년 2월 6~13일), <strong>3일째</strong>는 쓰도무 행사장과 히쓰지가오카(¥1,000) 또는 삿포로 근교 스키장입니다.
+            <strong>2027 삿포로 눈축제</strong>는 <strong>2027년 2월 4일부터 11일까지</strong>(8일간) 행사장 3곳에서 열립니다. <strong>오도리</strong>(조명 22:00까지), <strong>스스키노</strong>(조명 23:00까지), <strong>쓰도무</strong>(10:00~16:00)이며 <strong>세 곳 모두 입장 무료</strong>입니다. 이 <strong>삿포로 눈축제 여행 코스</strong>는 3일 일정입니다. <strong>1일째</strong>는 오도리, TV 타워(¥1,200), 밤의 스스키노 얼음 조각, <strong>2일째</strong>는 JR로 35분, 운임 {OTARU_FARE}이면 갈 수 있는 오타루 운하와 오타루 눈빛거리 축제(2027년 2월 6~13일), <strong>3일째</strong>는 쓰도무 행사장과 히쓰지가오카(¥1,000) 또는 삿포로 근교 스키장입니다.
           </p>
           <p className={styles.bodyText}>
             호텔은 지금, 당일 투어는 12월 31일 무렵까지 예약하세요. 축제 자체는 입장권이 필요 없습니다. 2일째는 두 축제가 겹치는 6일간인 2월 6~11일 중 하루로 잡으세요.
@@ -357,7 +357,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           <span className={styles.sectionLabel}>1일째</span>
           <h2 className={styles.sectionTitle}>1일째에는 무엇을 하나요? 오도리, TV 타워, 밤의 스스키노</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            도착하면 {AIRPORT_FARE} 열차로 삿포로 시내에 들어가 오후와 저녁을 시내 행사장 두 곳에서 보냅니다. 오도리의 11개 구역을 낮에 보고, 조명이 켜질 무렵 니시 1초메의 TV 타워에 올라간 뒤, 오도리보다 1시간 늦게까지 조명이 켜지는 스스키노로 걸어가세요.
+            도착하면 운임 {AIRPORT_FARE}의 열차로 삿포로 시내에 들어가 오후와 저녁을 시내 행사장 두 곳에서 보냅니다. 오도리의 11개 구역을 낮에 보고, 조명이 켜질 무렵 니시 1초메의 TV 타워에 올라간 뒤, 오도리보다 1시간 늦게까지 조명이 켜지는 스스키노로 걸어가세요.
           </p>
           <DayTable rows={day1} />
           <p className={styles.bodyText} style={sourceNote}>
@@ -373,7 +373,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           <span className={styles.sectionLabel}>2일째</span>
           <h2 className={styles.sectionTitle}>2일째에는 무엇을 하나요? 오타루 운하와 눈빛거리 축제</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            오타루는 JR 쾌속 에어포트로 서쪽으로 35분, 편도 {OTARU_FARE}입니다. 늦은 오전에 출발해 운하와 사카이마치 거리를 걷고, 눈빛거리 축제가 운하와 옛 데미야선을 밝히는 해 질 무렵까지 머무르세요. 걷는 코스 전체는{" "}
+            오타루는 JR 쾌속 에어포트로 서쪽으로 35분, 편도 {OTARU_FARE}입니다. 늦은 오전에 출발해 운하와 사카이마치 거리를 걷고, 눈빛거리 축제의 조명이 운하와 옛 데미야선을 밝히는 해 질 무렵까지 머무르세요. 걷는 코스 전체는{" "}
             <Link href="/ko/guides/attractions/otaru-day-trip-from-sapporo">삿포로 오타루 당일치기</Link> 가이드에 정리했습니다.
           </p>
           <DayTable rows={day2} />
@@ -389,7 +389,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           <span className={styles.sectionLabel}>3일째</span>
           <h2 className={styles.sectionTitle}>3일째에는 무엇을 하나요? 쓰도무와 히쓰지가오카, 또는 스키</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            A안은 지하철 도호선을 따라 움직입니다. 북쪽 끝에서 눈 미끄럼틀이 있는 가족용 행사장 쓰도무를 보고, 남쪽 끝에서 히쓰지가오카 전망대와 눈축제 자료관을 봅니다. 히쓰지가오카는 2027년 4월 1일부터 리뉴얼로 휴업합니다. B안은 스키장에서 하루를 보내는 일정이며,{" "}
+            A안은 지하철 도호선을 이용해 이동하는 일정입니다. 북쪽 끝에서 눈 미끄럼틀이 있는 가족용 행사장 쓰도무를 보고, 남쪽 끝에서 히쓰지가오카 전망대와 눈축제 자료관을 봅니다. 히쓰지가오카는 2027년 4월 1일부터 리뉴얼 공사로 휴업합니다. B안은 스키장에서 하루를 보내는 일정이며,{" "}
             <Link href="/ko/guides/attractions/sapporo-ski-day-trip">삿포로 스키장 당일치기</Link> 가이드에서 테이네, 키로로, 루스츠를 비교했습니다.
           </p>
           <DayTable rows={day3} />
@@ -400,7 +400,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
             <a href="https://www.jrhokkaido.co.jp/global/english/ticket/railpass/" target="_blank" rel="noopener noreferrer">JR 홋카이도 레일패스</a>.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>철도 패스가 필요한가요?</strong> 이 3일 일정에는 필요 없습니다. JR 구간인 공항 왕복과 오타루 왕복의 운임은 합계 ¥4,060이고, 4일권 삿포로–후라노 에어리어 패스는 사전 구매 ¥11,000입니다. 아사히카와, 비에이, 후라노를 일정에 넣으면 패스가 더 저렴해지기 시작합니다.{" "}
+            <strong>철도 패스가 필요한가요?</strong> 이 3일 일정에는 필요 없습니다. JR 구간인 공항 왕복과 오타루 왕복의 운임은 합계 ¥4,060이고, 4일권 삿포로–후라노 에어리어 패스는 사전 구매 ¥11,000입니다. 아사히카와, 비에이, 후라노를 일정에 넣으면 패스를 이용하는 편이 더 저렴합니다.{" "}
             <Link href="/guides/attractions/hokkaido-5-day-winter-itinerary" hrefLang="en">홋카이도 겨울 5일 일정(영어)</Link>이 그런 예입니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -420,7 +420,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           <span className={styles.sectionLabel}>날짜와 행사장</span>
           <h2 className={styles.sectionTitle}>2027 삿포로 눈축제는 언제 열리나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            제77회 축제에 대한 실행위원회 공지에 따르면 <strong>2027년 2월 4일부터 11일까지</strong> 8일간, 행사장 3곳 모두 같은 기간이며 삿포로 관광협회도 같은 날짜를 안내합니다. 오도리 스케이트장과 쓰도무의 일부 체험을 빼면 모두 입장 무료입니다.
+            제77회 축제에 대한 실행위원회 공지에 따르면 <strong>2027년 2월 4일부터 11일까지</strong> 8일간, 행사장 3곳 모두 같은 기간이며 삿포로 관광협회도 같은 날짜를 안내합니다. 모든 행사장의 입장은 무료이며, 오도리 스케이트장과 쓰도무의 일부 체험만 유료입니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -472,7 +472,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           <span className={styles.sectionLabel}>숙소</span>
           <h2 className={styles.sectionTitle}>눈축제 기간에는 어디에 묵어야 하나요?</h2>
           <p className={styles.bodyText}>
-            오도리, 스스키노, 삿포로역 주변이며 날짜가 정해지는 대로 예약하세요. 오도리는 메인 행사장 자체이고, 스스키노는 23:00까지 조명이 켜진 얼음 조각이 숙소 바로 앞에 있으며, 삿포로역은 공항 열차가 서는 곳으로 오도리까지 지하철 한 정거장이고 대부분 지하로 걸어갈 수 있습니다. 지역별 비교는{" "}
+            오도리, 스스키노, 삿포로역 주변이며 날짜가 정해지는 대로 예약하세요. 오도리에는 메인 행사장이 있으며, 스스키노는 23:00까지 조명이 켜진 얼음 조각이 숙소 바로 앞에 있으며, 삿포로역은 공항 열차가 정차하는 역으로 오도리까지 지하철 한 정거장이고 대부분 지하로 걸어갈 수 있습니다. 지역별 비교는{" "}
             <Link href="/guides/attractions/where-to-stay-in-sapporo" hrefLang="en">삿포로 숙소 위치 가이드(영어)</Link>에 있습니다.
           </p>
           <div className={styles.tableWrap}>
@@ -513,9 +513,9 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
               item,
               LOCALE,
               ([
-                { area: "삿포로역", why: "오도리까지 지하철 한 정거장 또는 지붕 있는 길로 걸어갈 수 있고, 신치토세에서 오는 쾌속 에어포트가 내리는 곳입니다. 2월의 8일 동안은 행사장 사이에 실내로 돌아올 수 있다는 점이 전망보다 중요합니다." },
+                { area: "삿포로역", why: "오도리까지 지하철 한 정거장 또는 지붕이 있는 통로로 걸어갈 수 있고, 신치토세에서 오는 쾌속 에어포트가 내리는 곳입니다. 2월의 8일 동안은 행사장 사이에 실내로 돌아올 수 있다는 점이 전망보다 중요합니다." },
                 { area: "스스키노", why: "숙소 앞 거리가 얼음 조각 행사장입니다. 스스키노 행사장은 에키마에도리 미나미 4조~6조에 있고 23:00까지 조명이 켜져 있어, 늦은 시간에도 막차를 타지 않고 걸어서 돌아올 수 있습니다." },
-                { area: "오타루역", why: "삿포로가 만실일 때의 대안이자 그 자체로 여행지입니다. 오타루는 JR 하코다테 본선 쾌속 에어포트로 33~41분이고, 같은 2월에 눈빛거리 축제가 열립니다." },
+                { area: "오타루역", why: "삿포로의 숙소가 만실일 때의 대안이자 그 자체로 여행지입니다. 오타루는 JR 하코다테 본선 쾌속 에어포트로 33~41분이고, 같은 2월에 눈빛거리 축제가 열립니다." },
               ] as Partial<typeof item>[])[i],
             ),
           )}
@@ -539,7 +539,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           <h2 className={styles.sectionTitle}>신치토세 공항에서 어떻게 가나요?</h2>
           <p className={styles.bodyText}>
             JR 쾌속 에어포트로 삿포로역까지 갑니다. 가장 빠른 특별쾌속은 <strong>33분</strong>, 쾌속은 37분이고 <strong>{AIRPORT_FARE}</strong>이며, 9:00~16:00에는 시간당 6편이 있습니다. 4호차 지정석은 합계 ¥2,230입니다. 삿포로역에서 오도리는 지하철로 한 정거장({SUBWAY_FARE})입니다. 스키 가방이 있거나 늦게 도착한다면 호텔 앞까지 가는 예약 차량을 이용할 수 있습니다. 공항버스와 택시까지 비교하려면{" "}
-            <Link href="/ko/guides/transport/new-chitose-airport-to-sapporo">신치토세 공항 삿포로 가는 법</Link>을 보세요.
+            <Link href="/ko/guides/transport/new-chitose-airport-to-sapporo">신치토세 공항에서 삿포로 가는 법</Link>을 보세요.
           </p>
           <p className={styles.bodyText} style={sourceNote}>
             확인일: {CHECKED}. 공식 출처:{" "}
@@ -560,7 +560,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           <span className={styles.sectionLabel}>옷차림</span>
           <h2 className={styles.sectionTitle}>눈축제에는 무엇을 입어야 하나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            미끄럼 방지가 먼저이고 보온이 그다음입니다. 일본 기상청 1991~2020년 평년값으로 삿포로 2월의 일 최고기온 평균은 0.4°C, 일 최저기온 평균은 −6.2°C이며, 거리는 다져진 눈과 얼음으로 덮여 있습니다.
+            미끄럼 방지가 먼저이고 보온이 그다음입니다. 일본 기상청 1991~2020년 평년값에 따르면 삿포로 2월의 일 최고기온 평균은 0.4°C, 일 최저기온 평균은 −6.2°C이며, 거리는 다져진 눈과 얼음으로 덮여 있습니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -597,11 +597,11 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
 
         <KlookTourPicks
           heading={"축제 기간 당일 투어"}
-          intro={"2일째나 3일째에 맞는 삿포로 출발 가이드 투어입니다. 가격은 날짜에 따라 달라지니 여행 날짜로 상품 페이지를 열어 확인하세요."}
+          intro={"2일째나 3일째에 맞는 삿포로 출발 가이드 투어입니다. 가격은 날짜에 따라 달라지니 상품 페이지에서 여행 날짜를 선택해 확인하세요."}
           tours={[
             withKlookLocale(otaruSnowParkDayTour, LOCALE, { title: "오타루, 시로이 코이비토 파크, 스노 파크 당일 투어", desc: "오타루 운하와 증기 시계, 시로이 코이비토 파크, 눈놀이를 묶은 홋카이도 당일 여행" }),
-            withKlookLocale(teineAllInclusiveSkiDayTrip, LOCALE, { title: "삿포로 테이네 올인클루시브 스키·스노보드 당일 투어", desc: "삿포로에서 빈손으로 다녀오는 테이네 하루 일정으로, 픽업, 리프트권, 스키 또는 보드, 부츠, 스키복을 한 번에 예약하며 초보자용으로 판매됩니다" }),
-            withKlookLocale(sapporoJozankeiBuddhaDayTour, LOCALE, { title: "삿포로, 조잔케이, 부처의 언덕 당일 투어", desc: "조잔케이 계곡, 안도 다다오의 부처의 언덕, 시로이 코이비토 파크, 맥주 박물관을 묶은 가이드 투어로, 축제 행사장이 아닌 삿포로의 하루입니다" }),
+            withKlookLocale(teineAllInclusiveSkiDayTrip, LOCALE, { title: "삿포로 테이네 올인클루시브 스키·스노보드 당일 투어", desc: "삿포로에서 장비 없이 다녀오는 테이네 하루 일정으로, 픽업, 리프트권, 스키 또는 보드, 부츠, 스키복을 한 번에 예약하며 초보자용으로 판매됩니다" }),
+            withKlookLocale(sapporoJozankeiBuddhaDayTour, LOCALE, { title: "삿포로, 조잔케이, 부처의 언덕 당일 투어", desc: "조잔케이 계곡, 안도 다다오가 설계한 부처의 언덕, 시로이 코이비토 파크, 맥주 박물관을 묶은 가이드 투어로, 축제 행사장이 아닌 삿포로의 하루입니다" }),
           ]}
         />
 

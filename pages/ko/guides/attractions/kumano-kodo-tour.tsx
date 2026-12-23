@@ -93,14 +93,14 @@ const tourRows = [
     from: "나고야",
     time: "11시간",
     stops: "구마노 나치 다이샤, 구마노 고도 약 4시간 탐방",
-    note: "나고야에 머문다면 이 투어입니다. 무료 취소 표시 있음",
+    note: "나고야에 머문다면 이 투어를 추천합니다. 무료 취소 표시 있음",
   },
   {
     tour: kumanoKodoPrivateWalk,
     name: "세계유산 구마노 고도 프라이빗 워킹 투어",
     from: "와카야마(오사카 출발 아님)",
     time: "6시간~2일",
-    stops: "홋신몬오지 → 혼구 등의 옵션. 나치 옵션은 다이몬자카와 폭포를 걷습니다",
+    stops: "홋신몬오지 → 혼구 등의 옵션. 나치 코스에서는 다이몬자카를 걸어 폭포를 둘러봅니다",
     note: "영어 또는 일본어 가이드. 나치 옵션은 기이카쓰우라역에서 11:40 집합. 여행 가방은 가져갈 수 없습니다",
   },
 ];
@@ -178,7 +178,7 @@ const compareRows = [
   {
     point: "볼 수 있는 곳",
     day: "버스로 3대 신사(구마노 산잔)까지 모두",
-    stay: "옛길을 걸어서 가고, 3대 신사 중 혼구 한 곳에서 끝남",
+    stay: "옛길을 따라 걸어 3대 신사 중 혼구에서 일정 종료",
   },
   {
     point: "준비",
@@ -250,7 +250,7 @@ const transportRows = [
 
 const bagRows = [
   {
-    option: "매일 운행하는 짐 운반 서비스",
+    option: "매일 이용할 수 있는 짐 배송 서비스",
     cost: "문의",
     rule: "KUMANO TRAVEL에서 예약한 숙소 사이만 이용 가능. 20일 전까지 예약. 다나베에서 당일 신청은 받지 않습니다",
   },
@@ -265,7 +265,7 @@ const bagRows = [
     rule: "기이타나베역 옆, 매일 9:00~18:00, 최대 1개월, 예약 불필요",
   },
   {
-    option: "JR 기이타나베역 코인 로커",
+    option: "JR 기이타나베역 물품 보관함",
     cost: "1일 ¥400~¥700",
     rule: "최대 3일, 23개, 5:00~24:00",
   },
@@ -282,11 +282,11 @@ const faqItems = [
   },
   {
     q: "구마노 고도 나카헤치는 얼마나 힘든가요?",
-    a: `중급에서 상급입니다. 뷰로는 주요 두 구간을 5점 중 4점으로 평가하며, 첫째 구간은 오르막이 약 1,260m이고 하루 7~11시간을 걷습니다. 홋신몬오지 → 혼구는 2점이며 대부분 내리막입니다. 뷰로에 따르면 부상은 대부분 돌과 나무뿌리에서 미끄러지거나 넘어지는 사고입니다(확인일 ${OWN}).`,
+    a: `중급에서 상급입니다. 뷰로는 주요 두 구간을 5점 중 4점으로 평가하며, 첫째 구간은 누적 상승 고도가 약 1,260m이고 하루 7~11시간을 걷습니다. 홋신몬오지 → 혼구는 2점이며 대부분 내리막입니다. 뷰로에 따르면 부상은 대부분 돌과 나무뿌리에서 미끄러지거나 넘어지는 사고입니다(확인일 ${OWN}).`,
   },
   {
     q: "오사카에서 구마노 고도까지 어떻게 가나요?",
-    a: `신오사카에서 특급 구로시오로 기이타나베까지 약 2시간~2시간 20분, 이어서 버스로 다키지리까지 약 40분입니다. 홋신몬오지까지는 기이타나베에서 버스로 약 2시간 30분이 걸립니다. 대중교통으로는 당일에 왕복하기에 너무 길기 때문에 1박을 하거나 버스 투어를 예약하세요(확인일 ${OWN}).`,
+    a: `신오사카에서 특급 구로시오로 기이타나베까지 약 2시간~2시간 20분, 이어서 버스로 다키지리까지 약 40분입니다. 홋신몬오지까지는 기이타나베에서 버스로 약 2시간 30분이 걸립니다. 대중교통으로는 이동 시간이 너무 길어 당일 왕복이 어렵기 때문에 1박을 하거나 버스 투어를 예약하세요(확인일 ${OWN}).`,
   },
   {
     q: "구마노 고도 하이킹은 언제가 가장 좋나요?",
@@ -302,7 +302,7 @@ const faqItems = [
   },
   {
     q: "구마노 고도 하이킹에는 무엇을 입어야 하나요?",
-    a: "길이 든 튼튼한 신발과 빨리 마르는 옷을 겹쳐 입으세요. 뷰로는 면 소재를 피하고, 우비와 접이식 우산을 챙기며, 배낭에 레인 커버를 씌우라고 안내합니다. 여름에는 반바지와 샌들보다 얇은 긴바지와 긴소매를 권하며, 진드기 대책이기도 합니다. 물과 작은 조명은 직접 챙기세요.",
+    a: "발에 익숙한 튼튼한 신발을 신고, 빨리 마르는 옷을 겹쳐 입으세요. 뷰로는 면 소재를 피하고, 우비와 접이식 우산을 챙기며, 배낭에 레인 커버를 씌우라고 안내합니다. 여름에는 반바지와 샌들보다 얇은 긴바지와 긴소매를 권하며, 진드기 대책이기도 합니다. 물과 작은 조명은 직접 챙기세요.",
   },
   {
     q: "구마노 고도를 걷는 날 비가 오면 어떻게 되나요?",
@@ -310,7 +310,7 @@ const faqItems = [
   },
   {
     q: "구마노 고도에서 짐을 먼저 보낼 수 있나요?",
-    a: `네. 매일 운행하는 짐 운반 서비스는 KUMANO TRAVEL에서 예약한 숙소 사이에서만, 20일 전까지 예약해야 이용할 수 있습니다. 야마토 운수 익일 배송은 예약이 필요 없고 간사이 요금으로 크기에 따라 ¥940~¥2,510입니다. TANABE 관광안내소에 1개 1일 ¥500에 맡길 수도 있습니다(확인일 ${OWN}).`,
+    a: `네. 매일 이용할 수 있는 짐 배송 서비스는 KUMANO TRAVEL에서 예약한 숙소 사이에서만, 20일 전까지 예약해야 이용할 수 있습니다. 야마토 운수 익일 배송은 예약이 필요 없고 간사이 요금으로 크기에 따라 ¥940~¥2,510입니다. TANABE 관광안내소에 1개 1일 ¥500에 맡길 수도 있습니다(확인일 ${OWN}).`,
   },
 ];
 
@@ -322,7 +322,7 @@ const tripPrep: KlookTripPrepItem[] = [
     label: "난바 호텔",
     ctaLabel: "난바 호텔 보기 →",
     url: klookFor(osakaStayAreas[1].url, LOCALE),
-    why: "구마노 산잔 투어는 같은 미도스지선의 신사이바시에서 모이므로, 난바에 묵으면 이른 아침 출발이 편합니다.",
+    why: "구마노 산잔 투어는 같은 미도스지선의 신사이바시역에서 집합하므로, 난바에 묵으면 이른 아침 출발이 편합니다.",
   },
   {
     label: "와카야마 호텔",
@@ -340,7 +340,7 @@ const tripPrep: KlookTripPrepItem[] = [
     label: "특급 구로시오 티켓",
     ctaLabel: "구로시오 티켓 보기 →",
     url: klookFor(kumanoKuroshioTickets.url, LOCALE),
-    why: "신오사카 → 기이타나베는 약 2시간~2시간 20분이며, 이 열차에 따라 버스 연결이 정해집니다.",
+    why: "신오사카 → 기이타나베는 약 2시간~2시간 20분이며, 열차 도착 시간에 따라 연결되는 버스가 달라집니다.",
   },
   {
     label: "클룩 일본 eSIM",
@@ -384,7 +384,7 @@ export default function KumanoKodoTourKoPage({ updated }: { updated: PageUpdated
             구마노 고도 투어 2026: <br />당일 투어와 1박 2일 도보, 가격 비교
           </h1>
           <p className={styles.heroSubtitle}>
-            기이 산지에 남은 천 년 된 순례길입니다. 오사카에서 출발해 짧게 걷는 긴 버스 투어를 할지, 이틀 동안 제대로 걸을지를 정하면 됩니다.
+            기이 산지에 남은 천 년 된 순례길입니다. 오사카에서 출발해 장시간 버스 투어로 짧게 걸어 볼지, 이틀 동안 본격적으로 걸을지를 정하면 됩니다.
           </p>
           <div className={styles.heroBadges}>
             {[`업데이트 ${monthLabel(updated.iso, LOCALE)}`, "공식 거리, 확인일 표기", "투어 5개 비교", "당일 투어 또는 1박"].map((t) => (
@@ -401,7 +401,7 @@ export default function KumanoKodoTourKoPage({ updated }: { updated: PageUpdated
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            오사카 출발 <strong>구마노 고도 투어</strong>는 약 <strong>10~12시간 45분</strong> 동안 버스로 이동하며 가이드와 함께 구마노의 큰 신사들을 둘러보고 옛길을 짧게 걷는 당일 투어로, Klook에서 <strong>약 US$75부터</strong>입니다. 2일 일정이 있는 프라이빗 가이드 워킹 투어는 약 US$138입니다(Klook 상품 페이지, {PRICE_DATE}. 가격은 날짜에 따라 다름). 하루에 걷는 대표 구간인 <strong>홋신몬오지 → 구마노 혼구 다이샤는 약 7km, 2~3시간</strong>이며 대부분 내리막입니다(다나베시 구마노 투어리즘 뷰로, 확인일 {RECHECKED}). 투어는 교통을 해결해 줍니다. 직접 간다면 신오사카 → 기이타나베 열차로 약 2시간, 홋신몬오지까지 버스로 2시간 30분이 걸려 당일 왕복은 어렵습니다. 나카헤치 전 구간인 다키지리오지 → 혼구는 <strong>이틀간 약 38km</strong>이며, 짐은 야마토 운수(크기에 따라 ¥940~¥2,510)나 KUMANO TRAVEL에서 예약하는 숙소 간 운반 서비스로 먼저 보낼 수 있습니다. 투어 소요 시간과 교통은 Klook, 뷰로, 와카야마현 관광 사이트 기준이며 확인일은 {OWN}입니다.
+            오사카 출발 <strong>구마노 고도 투어</strong>는 약 <strong>10~12시간 45분</strong> 동안 버스로 이동하며 가이드와 함께 구마노의 주요 신사들을 둘러보고 옛길을 짧게 걷는 당일 투어로, Klook에서 <strong>약 US$75부터</strong>입니다. 2일 일정으로 진행되는 프라이빗 가이드 워킹 투어는 약 US$138입니다(Klook 상품 페이지, {PRICE_DATE}. 가격은 날짜에 따라 다름). 하루에 걷는 대표 구간인 <strong>홋신몬오지 → 구마노 혼구 다이샤는 약 7km, 2~3시간</strong>이며 대부분 내리막입니다(다나베시 구마노 투어리즘 뷰로, 확인일 {RECHECKED}). 투어를 이용하면 교통편을 따로 알아볼 필요가 없습니다. 직접 간다면 신오사카 → 기이타나베 열차로 약 2시간, 홋신몬오지까지 버스로 2시간 30분이 걸려 당일 왕복은 어렵습니다. 나카헤치 전 구간인 다키지리오지 → 혼구는 <strong>이틀간 약 38km</strong>이며, 짐은 야마토 운수(크기에 따라 ¥940~¥2,510)나 KUMANO TRAVEL에서 예약하는 숙소 간 짐 배송 서비스로 먼저 보낼 수 있습니다. 투어 소요 시간과 교통은 Klook, 뷰로, 와카야마현 관광 사이트 기준이며 확인일은 {OWN}입니다.
           </p>
         </section>
 
@@ -448,7 +448,7 @@ export default function KumanoKodoTourKoPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>하루 일정</span>
           <h2 className={styles.sectionTitle}>구마노 고도 순례길은 하루 만에 걸을 수 있나요?</h2>
           <p className={styles.bodyText}>
-            일부 구간이라면 가능합니다. 뷰로는 홋신몬오지 → 구마노 혼구 다이샤를 반나절에 걷기 좋은 코스로 소개하며, 약 7km를 2~3시간에 걷고 대부분 내리막입니다. 와카야마현 코스 페이지에서는 6.9km, 휴식 없이 약 2시간 30분으로 나와 있습니다. 구마노 산잔 투어 후기에 나오는 것도 이 코스이므로, 걷기가 목적이라면 예약 전에 일정을 읽어 보세요.
+            일부 구간이라면 가능합니다. 뷰로는 홋신몬오지 → 구마노 혼구 다이샤를 반나절에 걷기 좋은 코스로 소개하며, 약 7km를 2~3시간에 걷고 대부분 내리막입니다. 와카야마현 코스 페이지에서는 6.9km, 휴식 없이 약 2시간 30분으로 나와 있습니다. 구마노 산잔 투어 후기에서 언급되는 코스도 이 구간이므로, 걷기가 목적이라면 예약 전에 일정을 읽어 보세요.
           </p>
           <p className={styles.bodyText}>
             투어 없이 오사카에서 당일 왕복은 어렵습니다. 구로시오와 홋신몬오지행 버스로 편도 약 4시간 30분~5시간이 걸리고, 와카야마현이 인용하는 2024년 4월 시간표 기준으로 혼구에서 기이타나베 방향 막차는 16:40에 출발했습니다. 전날 다나베에서 묵으면 다키지리오지 → 지카쓰유오지를 하루에 걷고 버스로 돌아올 수 있습니다.
@@ -462,7 +462,7 @@ export default function KumanoKodoTourKoPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>투어 비교</span>
           <h2 className={styles.sectionTitle}>어떤 구마노 고도 투어를 예약해야 하나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            하루에 3대 신사를 모두 보려면 구마노 산잔 투어를 고르세요. 걷기보다 나치 폭포가 중요하다면 나치·하야타마 버스 투어를, 이미 구마노 지역에 있고 길에서 가이드의 안내를 받고 싶다면 프라이빗 투어를 고르세요. 이 투어들은 모두 교토나 시라하마에서 출발하지 않습니다.
+            하루에 3대 신사를 모두 보려면 구마노 산잔 투어를 고르세요. 걷기보다 나치 폭포 관람이 더 중요하다면 나치·하야타마 버스 투어를, 이미 구마노 지역에 있고 길에서 가이드의 안내를 받고 싶다면 프라이빗 투어를 고르세요. 이 투어들은 모두 교토나 시라하마에서 출발하지 않습니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -516,14 +516,14 @@ export default function KumanoKodoTourKoPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>코스</span>
           <h2 className={styles.sectionTitle}>구마노 고도 나카헤치는 얼마나 힘든가요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            중급에서 상급입니다. 다나베시 구마노 투어리즘 뷰로는 주요 두 구간을 5점 중 4점으로 평가합니다. 5점은 경험 있는 사람을 위한, 가파르고 험한 길을 오래 걷는 하루입니다. 홋신몬오지에서 출발하는 반나절 코스는 2점입니다. 거리보다 오르막과 걷는 시간을 기준으로 고르세요.
+            중급에서 상급입니다. 다나베시 구마노 투어리즘 뷰로는 주요 두 구간을 5점 중 4점으로 평가합니다. 5점은 경험자를 위한 난이도로, 가파르고 험한 길을 장시간 걷는 코스입니다. 홋신몬오지에서 출발하는 반나절 코스는 2점입니다. 거리보다 오르막과 걷는 시간을 기준으로 고르세요.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["구간", "거리", "걷는 시간", "오르막 / 내리막", "난이도(1~5)", "참고", "확인일"].map((h) => (
+                    {["구간", "거리", "걷는 시간", "누적 오르막 / 내리막 고도", "난이도(1~5)", "참고", "확인일"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -545,19 +545,19 @@ export default function KumanoKodoTourKoPage({ updated }: { updated: PageUpdated
             </div>
           </div>
           <p className={styles.bodyText} style={noteStyle}>
-            공식 수치는 페이지마다 다릅니다. 뷰로는 다키지리오지 → 혼구를 한 페이지에서는 약 38km, 추천 2일 코스에서는 약 40km로 안내하고, 와카야마현 코스 페이지도 약 40km입니다. 난이도 페이지에는 건강한 사람이 짐 없이 좋은 날씨에 휴식 없이 걸었을 때의 더 짧은 시간(예: 쓰기자쿠라오지 → 혼구 6.5시간)이 나와 있습니다. 이 가이드는 계획을 세우기에 더 알맞은, 구간 페이지의 긴 시간을 사용합니다. 난이도는 뷰로의 주관적인 기준입니다. 와카야마현 코스 페이지에는 이와가미 고개의 우회로와 최근 통행 재개 안내도 있으므로, 걷기 전에 길 상태를 확인하세요.
+            공식 수치는 페이지마다 다릅니다. 뷰로는 다키지리오지 → 혼구를 한 페이지에서는 약 38km, 추천 2일 코스에서는 약 40km로 안내하고, 와카야마현 코스 페이지도 약 40km입니다. 난이도 페이지에는 건강한 사람이 짐 없이 좋은 날씨에 휴식 없이 걸었을 때의 더 짧은 시간(예: 쓰기자쿠라오지 → 혼구 6.5시간)이 나와 있습니다. 이 가이드에서는 일정을 세우기에 더 알맞도록 구간 페이지의 더 긴 소요 시간을 기준으로 삼았습니다. 난이도는 뷰로의 주관적인 기준입니다. 와카야마현 코스 페이지에는 이와가미 고개의 우회로와 최근 통행 재개 안내도 있으므로, 걷기 전에 길 상태를 확인하세요.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             확인일 {RECHECKED}(홋신몬오지 → 혼구, 약 7km, 2~3시간) · https://www.tb-kumano.jp/en/kumano-kodo/suggested-walks/
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>1박 2일 코스에서는</strong> 와카야마현이 고비로오지 이후의 가파른 오르내리막과 그 뒤로 화장실이 없는 긴 구간을 주의하라고 안내합니다. 쓰기자쿠라오지와 혼구 사이에는 식당이 없으므로 숙소에 도시락을 부탁하세요. 길에 있는 자연수는 수질 검사를 하지 않았으므로 출발 전에 물병을 채우세요.
+            <strong>1박 2일 코스에서는</strong> 와카야마현이 고비로오지 이후의 가파른 오르내리막과 그 뒤로 화장실이 없는 긴 구간을 주의하라고 안내합니다. 쓰기자쿠라오지와 혼구 사이에는 식당이 없으므로 숙소에 도시락을 부탁하세요. 길에서 접하는 자연수는 수질 검사를 거치지 않았으므로 출발 전에 물병을 채우세요.
           </p>
         </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>당일 또는 1박</span>
-          <h2 className={styles.sectionTitle}>당일 투어와 길 위에서의 1박, 어느 쪽이 좋나요?</h2>
+          <h2 className={styles.sectionTitle}>당일 투어와 1박 2일 트레킹, 어느 쪽이 좋나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             구마노 고도가 간사이 여행 중 한 곳이라면 당일 투어가 좋습니다. 걷는 것이 목적이라면 1박이 좋습니다. 버스 투어로는 걷는 시간이 짧기 때문입니다. 뷰로는 1박 2일 코스에서는 지카쓰유에서 묵고, 출발 전날에는 다나베(오사카나 교토에서 온다면 다카하라)에서 묵기를 권합니다.
           </p>
@@ -584,7 +584,7 @@ export default function KumanoKodoTourKoPage({ updated }: { updated: PageUpdated
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>계획 없이 1박을 하고 싶다면?</strong> Klook에는 호텔 1박이 포함된 버스 투어도 있습니다. 2일 고야산 투어는 고야산과 구마노 고도, 나치 폭포를 함께 둘러보며 도레도레 시장 점심과 호텔 식사가 포함됩니다. 2일 시라하마 투어는 산단베키와 센조지키 해안을 더하고 다이몬자카를 걷습니다. 둘 다 이틀 동안 걷는 하이킹은 아니므로 상품 페이지에서 걷는 시간을 확인하세요. 세 번째 상품인 혼구·나치 다일 투어는 여행 날짜의 상품 페이지에서 확인하세요.
+            <strong>계획 없이 1박을 하고 싶다면?</strong> Klook에는 호텔 1박이 포함된 버스 투어도 있습니다. 2일 고야산 투어는 고야산과 구마노 고도, 나치 폭포를 함께 둘러보며 도레토레 시장 점심과 호텔 식사가 포함됩니다. 2일 시라하마 투어에서는 산단베키와 센조지키 해안도 둘러보고 다이몬자카를 걷습니다. 둘 다 이틀 동안 걷는 하이킹은 아니므로 상품 페이지에서 걷는 시간을 확인하세요. 세 번째 상품인 혼구·나치 다일 투어는 여행 날짜의 상품 페이지에서 확인하세요.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(kumanoKoyaTwoDayTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -603,7 +603,7 @@ export default function KumanoKodoTourKoPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>가이드</span>
           <h2 className={styles.sectionTitle}>구마노 고도에 가이드가 필요한가요?</h2>
           <p className={styles.bodyText}>
-            아니요. 가이드가 필요하다는 공개된 규정은 없고, 뷰로는 혼자 걷는 사람을 위한 코스 안내와 지도를 공개하고 있습니다. 다만 뷰로는 현지 가이드와 함께 걷는 것을 순례길을 가장 잘 즐기는 방법 중 하나로 소개하며, 전국 통역안내사 자격이나 고야산·구마노 지역 가이드 자격을 확인하라고 안내합니다. 걸으면서 역사 설명을 듣고 싶다면 Klook의 프라이빗 가이드가 맞습니다.
+            아니요. 가이드가 필요하다는 공개된 규정은 없고, 뷰로는 혼자 걷는 사람을 위한 코스 안내와 지도를 공개하고 있습니다. 다만 뷰로는 현지 가이드와 함께 걷는 것을 순례길을 가장 잘 즐기는 방법 중 하나로 소개하며, 전국 통역안내사 자격이나 고야산·구마노 지역 가이드 자격을 확인하라고 안내합니다. 걸으면서 역사 설명을 듣고 싶다면 Klook의 프라이빗 가이드 투어가 적합합니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(kumanoKodoPrivateWalk.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -663,7 +663,7 @@ export default function KumanoKodoTourKoPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>복장</span>
           <h2 className={styles.sectionTitle}>구마노 고도에서는 무엇을 입어야 하나요?</h2>
           <p className={styles.bodyText}>
-            길이 든 튼튼한 신발과 빨리 마르는 옷을 겹쳐 입으세요. 뷰로는 면 소재를 피하고, 여행 전에 신발을 길들여 두라고 안내합니다. 우비, 접이식 우산, 배낭용 레인 커버를 챙기세요. 여름에는 반바지와 샌들보다 얇은 긴바지와 긴소매 셔츠를 권하며, 진드기 대책도 됩니다. 겨울에는 따뜻한 모자와 장갑을, 늦게 끝날 수 있는 날에는 작은 조명을 챙기세요.
+            발에 익숙한 튼튼한 신발을 신고, 빨리 마르는 옷을 겹쳐 입으세요. 뷰로는 면 소재를 피하고, 여행 전에 신발을 길들여 두라고 안내합니다. 우비, 접이식 우산, 배낭용 레인 커버를 챙기세요. 여름에는 반바지와 샌들보다 얇은 긴바지와 긴소매 셔츠를 권하며, 진드기 예방에도 도움이 됩니다. 겨울에는 따뜻한 모자와 장갑을, 늦게 끝날 수 있는 날에는 작은 조명을 챙기세요.
           </p>
         </section>
 
@@ -671,7 +671,7 @@ export default function KumanoKodoTourKoPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>비</span>
           <h2 className={styles.sectionTitle}>구마노 고도에서 비가 오면 어떻게 되나요?</h2>
           <p className={styles.bodyText}>
-            비를 예상하고 천천히 걸으세요. 뷰로는 기이반도를 일본에서 비가 가장 많이 내리는 지역 중 하나로 소개하며, 부상은 대부분 돌과 나무뿌리가 있는 길에서 미끄러지거나 넘어지는 사고라고 안내합니다. 오래된 돌계단은 젖으면 특히 미끄러우므로 다이몬자카 같은 돌계단에서는 조심하세요. 악천후에는 걷지 말고, 태풍이 오면 갑작스러운 홍수와 산사태가 일어날 수 있다는 점도 알아 두세요. 여행 날짜의 상품 페이지에서 악천후 시 조건을 확인하세요.
+            비에 대비하고 천천히 걸으세요. 뷰로는 기이반도를 일본에서 비가 가장 많이 내리는 지역 중 하나로 소개하며, 부상은 대부분 돌과 나무뿌리가 있는 길에서 미끄러지거나 넘어지는 사고라고 안내합니다. 오래된 돌계단은 젖으면 특히 미끄러우므로 다이몬자카 같은 돌계단에서는 조심하세요. 악천후에는 걷지 말고, 태풍이 오면 갑작스러운 홍수와 산사태가 일어날 수 있다는 점도 알아 두세요. 여행 날짜의 상품 페이지에서 악천후 시 조건을 확인하세요.
           </p>
         </section>
 
@@ -679,14 +679,14 @@ export default function KumanoKodoTourKoPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>시기</span>
           <h2 className={styles.sectionTitle}>구마노 고도 하이킹은 언제가 가장 좋나요?</h2>
           <p className={styles.bodyText}>
-            봄과 가을입니다. 와카야마현 관광 사이트에서 걷기에 가장 인기 있는 계절로 소개하는 시기입니다. 이때는 작은 마을의 숙소가 먼저 차므로 숙소부터 예약하세요. 나카헤치는 연중 걸을 수 있지만, 고야산과 혼구를 잇는 고헤치 코스는 겨울에 통행이 막힙니다.
+            봄과 가을입니다. 와카야마현 관광 사이트에서 걷기에 가장 인기 있는 계절로 소개하는 시기입니다. 이때는 작은 마을의 숙소가 먼저 만실이 되므로 숙소부터 예약하세요. 나카헤치는 연중 걸을 수 있지만, 고야산과 혼구를 잇는 고헤치 코스는 겨울에 통행이 막힙니다.
           </p>
           <p className={styles.bodyText}>
             <strong>여름:</strong> 뷰로는 6~9월에 더위에 주의하라고 안내하며, 30~40°C라는 예보를 인용합니다. 일찍 출발하고, 물을 넉넉히 챙기고, 노선버스를 이용해 걷는 거리를 줄이세요.{" "}
             <strong>겨울:</strong> 해가 가장 짧은 시기입니다. 혼구 관광 사이트는 10~5월에는 일찍 어두워지고 숲속은 더 빨리 어두워진다고 안내합니다. 뷰로의 안내에는 12월 하순~2월 하순에 영하의 기온과 가끔 내리는 눈에 대한 주의가 있지만, 다른 기사에서는 반도 남부가 온화하다고 설명합니다. 더 추운 쪽을 기준으로 준비하세요. 일부 버스는 운행 횟수가 줄고 일부 숙소는 문을 닫습니다.
           </p>
           <p className={styles.bodyText}>
-            계절과 관계없이 뷰로는 일찍 출발해 15:00~17:00 사이에 도착하라고 안내합니다. 대부분의 마을이 있는 계곡은 먼저 어두워지기 때문입니다.
+            계절과 관계없이 뷰로는 일찍 출발해 15:00~17:00 사이에 도착하라고 안내합니다. 대부분의 마을이 계곡에 있어 일찍 어두워지기 때문입니다.
           </p>
         </section>
 
@@ -733,7 +733,7 @@ export default function KumanoKodoTourKoPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>숙소</span>
           <h2 className={styles.sectionTitle}>구마노 고도를 걸을 때는 어디에 묵어야 하나요?</h2>
           <p className={styles.bodyText}>
-            출발 전날에는 다나베에, 혼구에 도착한 뒤에는 와카야마현 코스 페이지가 꼽는 세 지역인 유노미네 온천, 가와유 온천, 와타라세 온천에 묵으세요. 길 위에서 묵는 밤에는 와카야마현이 지카쓰유·노나카 지역을 안내하며, 쓰기자쿠라오지에 더 가까이 묵으면 둘째 날이 짧아진다고 설명합니다. 작은 숙소는 뷰로의 KUMANO TRAVEL 사이트에서 예약할 수 있고, 짐 운반 서비스는 이곳에서 예약한 숙소에서만 이용할 수 있습니다.
+            출발 전날에는 다나베에, 혼구에 도착한 뒤에는 와카야마현 코스 페이지가 꼽는 세 지역인 유노미네 온천, 가와유 온천, 와타라세 온천에 묵으세요. 트레킹 도중 숙박할 곳으로는 와카야마현이 지카쓰유·노나카 지역을 안내하며, 쓰기자쿠라오지에 더 가까운 곳에 묵으면 둘째 날의 도보 거리가 짧아진다고 설명합니다. 작은 숙소는 뷰로의 KUMANO TRAVEL 사이트에서 예약할 수 있고, 짐 운반 서비스는 이곳에서 예약한 숙소에서만 이용할 수 있습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(kumanoWakayamaHotels.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
