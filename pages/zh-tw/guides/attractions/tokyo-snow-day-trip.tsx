@@ -532,8 +532,8 @@ export default function ZhTwTokyoSnowDayTripPage({ updated }: { updated: PageUpd
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             2026–27 年東京近郊成人纜車票價格：{" "}
-            <Link href="/guides/attractions/fujiten-lift-ticket" hrefLang="en" style={linkStyle}>
-              富士天滑雪場（英文）
+            <Link href="/zh-tw/guides/attractions/fujiten-lift-ticket" style={linkStyle}>
+              富士天滑雪場
             </Link>{" "}
             平日 1 日 ¥5,800；{" "}
             <Link href="/guides/attractions/karuizawa-prince-ski-lift-ticket" hrefLang="en" style={linkStyle}>

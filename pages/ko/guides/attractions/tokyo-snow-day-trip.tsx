@@ -536,8 +536,8 @@ export default function KoTokyoSnowDayTripPage({ updated }: { updated: PageUpdat
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             2026-27 도쿄 근교 어른 리프트권 요금:{" "}
-            <Link href="/guides/attractions/fujiten-lift-ticket" hrefLang="en" style={linkStyle}>
-              후지텐 스노 리조트(영어)
+            <Link href="/ko/guides/attractions/fujiten-lift-ticket" style={linkStyle}>
+              후지텐 스노 리조트
             </Link>{" "}
             평일 1일 ¥5,800,{" "}
             <Link href="/guides/attractions/karuizawa-prince-ski-lift-ticket" hrefLang="en" style={linkStyle}>

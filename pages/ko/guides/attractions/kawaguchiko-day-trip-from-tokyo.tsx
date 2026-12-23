@@ -709,8 +709,8 @@ export default function KoKawaguchikoDayTripFromTokyoPage({ updated }: { updated
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             겨울에는 후지산 북쪽 기슭의{" "}
-            <Link href="/guides/attractions/fujiten-lift-ticket" hrefLang="en" style={linkStyle}>
-              후지텐(영어)
+            <Link href="/ko/guides/attractions/fujiten-lift-ticket" style={linkStyle}>
+              후지텐
             </Link>
             스키장 1일권이 성인 평일 ¥5,800, 주말 ¥6,800입니다.
           </p>

@@ -143,6 +143,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/hakuba-iwatake-lift-ticket",
           "/zh-tw/guides/attractions/hakuba-goryu-47-lift-ticket",
           "/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket",
+          "/zh-tw/guides/attractions/fujiten-lift-ticket",
           "/zh-tw/guides/attractions/shirakawago-winter-light-up",
         ],
       },
@@ -300,6 +301,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "白馬岩岳雪場 2026-27 成人一日票 12 月 25 日前 ¥5,500，之後線上預先購票 ¥6,800、售票櫃檯 ¥7,500，兒童 ¥4,300。早鳥票已於 12 月 13 日結束；雪季至 3 月 28 日。",
       "/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket":
         "白馬栂池高原滑雪場 2026-27 成人一日票 ¥9,800、小學生 ¥7,000，季初與春季 ¥8,000。兩日票、半日票、初學者票，本季無夜間滑雪。",
+      "/zh-tw/guides/attractions/fujiten-lift-ticket":
+        "河口湖附近的富士山滑雪場，成人一日纜車票平日 ¥5,800、週末 ¥6,800。兒童雪地樂園入場費 ¥1,400，預計 2026 年 12 月下旬開放，河口湖站接駁車來回 ¥4,400。",
       "/zh-tw/guides/attractions/japan-winter-itinerary":
         "12 天的冬季路線：東京、金澤、京都、大阪，以及 2 月的北海道版本。",
       "/zh-tw/guides/attractions/jigokudani-snow-monkey-tour":
@@ -518,6 +521,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/hakuba-iwatake-lift-ticket",
           "/zh-cn/guides/attractions/hakuba-goryu-47-lift-ticket",
           "/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket",
+          "/zh-cn/guides/attractions/fujiten-lift-ticket",
           "/zh-cn/guides/attractions/shirakawago-winter-light-up",
         ],
       },
@@ -675,6 +679,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "白马岩岳滑雪场 2026-27 成人一日票 12 月 25 日前 ¥5,500，之后提前网上购票 ¥6,800、售票处 ¥7,500，儿童 ¥4,300。早鸟票已于 12 月 13 日结束；雪季至 3 月 28 日。",
       "/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket":
         "白马栂池高原滑雪场 2026-27 成人一日票 ¥9,800、小学生 ¥7,000，季初与春季 ¥8,000。两日票、半日票、初学者票，本季无夜间滑雪。",
+      "/zh-cn/guides/attractions/fujiten-lift-ticket":
+        "河口湖附近的富士山滑雪场，成人一日缆车票工作日 ¥5,800、周末 ¥6,800。儿童雪上乐园入场费 ¥1,400，预计 2026 年 12 月下旬开放，河口湖站接驳车往返 ¥4,400。",
       "/zh-cn/guides/attractions/japan-winter-itinerary":
         "12 天的冬季路线：东京、金泽、京都、大阪，以及 2 月的北海道版本。",
       "/zh-cn/guides/attractions/jigokudani-snow-monkey-tour":
@@ -900,6 +906,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/hakuba-iwatake-lift-ticket",
           "/ko/guides/attractions/hakuba-goryu-47-lift-ticket",
           "/ko/guides/attractions/tsugaike-kogen-lift-ticket",
+          "/ko/guides/attractions/fujiten-lift-ticket",
           "/ko/guides/attractions/shirakawago-winter-light-up",
         ],
       },
@@ -1112,6 +1119,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "하쿠바 이와타케 스키장 2026-27 성인 1일권은 12월 25일까지 ¥5,500, 이후 온라인 사전 예매 ¥6,800·현장 매표소 ¥7,500이고, 초등학생(어린이)은 ¥4,300입니다. 얼리버드는 12월 13일에 종료되었고, 시즌은 3월 28일까지입니다.",
       "/ko/guides/attractions/tsugaike-kogen-lift-ticket":
         "하쿠바 츠가이케 고원 스키장 2026-27 성인 1일권은 ¥9,800, 초등학생은 ¥7,000이고, 시즌 초와 봄 시즌에는 ¥8,000입니다. 2일권, 오전·오후권, 초보자 리프트권을 정리했고, 이번 시즌에는 야간 스키가 없습니다.",
+      "/ko/guides/attractions/fujiten-lift-ticket":
+        "가와구치코 근처 후지산 스키장으로, 성인 1일 리프트권은 평일 ¥5,800, 주말 ¥6,800입니다. 어린이 눈놀이장 입장료는 ¥1,400이고, 2026년 12월 하순 개장 예정이며, 가와구치코역 셔틀버스는 왕복 ¥4,400입니다.",
       "/ko/guides/attractions/japan-winter-itinerary":
         "도쿄, 가나자와, 교토, 오사카를 잇는 12일 겨울 일정과 2월 홋카이도 버전.",
       "/ko/guides/attractions/jigokudani-snow-monkey-tour":
@@ -1267,6 +1276,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/hakuba-iwatake-lift-ticket",
           "/th/guides/attractions/hakuba-goryu-47-lift-ticket",
           "/th/guides/attractions/tsugaike-kogen-lift-ticket",
+          "/th/guides/attractions/fujiten-lift-ticket",
           "/th/guides/attractions/shirakawago-winter-light-up",
         ],
       },
@@ -1477,6 +1487,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "บัตรลิฟต์สกี Hakuba Iwatake 2026-27 ผู้ใหญ่วันละ ¥5,500 ถึง 25 ธ.ค. จากนั้นซื้อออนไลน์ล่วงหน้า ¥6,800 หรือ ¥7,500 ที่เคาน์เตอร์ เด็ก ¥4,300 Early Bird สิ้นสุดแล้วเมื่อ 13 ธ.ค. ฤดูกาลถึง 28 มี.ค.",
       "/th/guides/attractions/tsugaike-kogen-lift-ticket":
         "บัตรลิฟต์สกี Tsugaike Kogen ฮาคุบะ 2026-27 ผู้ใหญ่วันละ ¥9,800 เด็กประถม ¥7,000 ต้นฤดูกาลและฤดูใบไม้ผลิ ¥8,000 พร้อมบัตร 2 วัน ช่วงเช้าหรือบ่าย และบัตรผู้เริ่มต้น ฤดูกาลนี้ไม่มีสกีกลางคืน",
+      "/th/guides/attractions/fujiten-lift-ticket":
+        "ลานสกีบนภูเขาไฟฟูจิใกล้ทะเลสาบคาวากุจิโกะ บัตรลิฟต์สกี 1 วันผู้ใหญ่ ¥5,800 วันธรรมดา ¥6,800 วันหยุด ลานเล่นหิมะเด็ก ¥1,400 คาดว่าเปิดปลายเดือนธันวาคม 2026 รถรับส่งจากสถานีคาวากุจิโกะไป-กลับ ¥4,400",
       "/th/guides/attractions/japan-winter-itinerary":
         "เส้นทาง 12 วันผ่านโตเกียว คานาซาวะ เกียวโต และโอซาก้า พร้อมแบบฮอกไกโดช่วงกุมภาพันธ์",
       "/th/guides/attractions/jigokudani-snow-monkey-tour":

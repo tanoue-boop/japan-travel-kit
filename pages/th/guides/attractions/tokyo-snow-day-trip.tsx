@@ -541,8 +541,8 @@ export default function ThTokyoSnowDayTripPage({ updated }: { updated: PageUpdat
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             ราคาบัตรลิฟต์สกีผู้ใหญ่ใกล้โตเกียวฤดูกาล 2026-27:{" "}
-            <Link href="/guides/attractions/fujiten-lift-ticket" hrefLang="en" style={linkStyle}>
-              Fujiten Snow Resort (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/fujiten-lift-ticket" style={linkStyle}>
+              Fujiten Snow Resort
             </Link>{" "}
             วันธรรมดาวันละ ¥5,800{" "}
             <Link href="/guides/attractions/karuizawa-prince-ski-lift-ticket" hrefLang="en" style={linkStyle}>

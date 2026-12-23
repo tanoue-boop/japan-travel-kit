@@ -598,7 +598,7 @@ export default function ThKawaguchikoDayTripFromTokyoPage({ updated }: { updated
           <p className={styles.bodyText}>บัตรเข้าชมแยก 2 รายการที่ทะเลสาบ ได้แก่ <Link href="/guides/attractions/mt-fuji-panoramic-ropeway-tickets" hrefLang="en" style={linkStyle}>กระเช้าลอยฟ้า Mt. Fuji Panoramic Ropeway (ภาษาอังกฤษ)</Link> (ไป-กลับ ¥1,200 งดให้บริการ 7–17 ธันวาคม 2026) และ <Link href="/guides/attractions/kawaguchiko-music-forest-museum-tickets" hrefLang="en" style={linkStyle}>Kawaguchiko Music Forest Museum (ภาษาอังกฤษ)</Link> (¥1,800 วันธรรมดา เปิด 10:00–17:30 น.)</p>
         </section>
         <section className={styles.bodySection}>
-          <p className={styles.bodyText}>ในฤดูหนาว ลานสกี <Link href="/guides/attractions/fujiten-lift-ticket" hrefLang="en" style={linkStyle}>Fujiten (ภาษาอังกฤษ)</Link> ที่เชิงเขาด้านเหนือของภูเขาไฟฟูจิ ราคาผู้ใหญ่ ¥5,800 ต่อวันในวันธรรมดา และ ¥6,800 ในวันหยุดสุดสัปดาห์</p>
+          <p className={styles.bodyText}>ในฤดูหนาว ลานสกี <Link href="/th/guides/attractions/fujiten-lift-ticket" style={linkStyle}>Fujiten</Link> ที่เชิงเขาด้านเหนือของภูเขาไฟฟูจิ ราคาผู้ใหญ่ ¥5,800 ต่อวันในวันธรรมดา และ ¥6,800 ในวันหยุดสุดสัปดาห์</p>
         </section>
         <EsimCtaBottom />
 

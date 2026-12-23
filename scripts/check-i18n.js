@@ -971,6 +971,15 @@ const SEARCH_TERMS = {
     ko: "히라카타 파크 입장권",
     th: "Hirakata Park",
   },
+  // Added 2026-12-23 (TR02, jtk-20261224): Fujiten Snow Resort as the market results write it — 후지텐 스노우
+  // 리조트 (livejapan ko, haveagood-holiday ko), 富士天滑雪場 / 富士天滑雪场 with 纜車票 / 缆车票 (gltjp zh-hant,
+  // watabi, fun-japan tw; gltjp zh-hans, haveagood-holiday zh-CN) and the Latin Fujiten Snow Resort in Thai (fun-japan th).
+  "/guides/attractions/fujiten-lift-ticket": {
+    "zh-tw": "富士天滑雪場纜車票",
+    "zh-cn": "富士天滑雪场缆车票",
+    ko: "후지텐 스노우 리조트",
+    th: "Fujiten Snow Resort",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

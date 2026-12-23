@@ -2131,6 +2131,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ตั๋ว Hirakata Park 2026: ราคา Free Pass สวนสนุก",
     thLabel: "ตั๋ว Hirakata Park",
   },
+  // Added 2026-12-23 (task jtk-20261224-TR02): Fujiten Snow Resort lift tickets, entrance fees and opening
+  // (English page 507 impressions in 28 days at 7.0; Klook lift ticket and the 21 Dec Kawaguchiko tour sale).
+  // Titles carry each market's terms: 후지텐 스노우 리조트 / 후지텐 스키장 / 리프트권 / 가와구치코 (livejapan ko,
+  // haveagood-holiday ko), 富士天滑雪場 纜車票 河口湖 (gltjp zh-hant, watabi, fun-japan tw), 富士天滑雪场 缆车票
+  // 价格 (gltjp zh-hans, haveagood-holiday zh-CN) and Fujiten Snow Resort ลานสกี ภูเขาไฟฟูจิ บัตรลิฟต์สกี (fun-japan th).
+  {
+    en: "/guides/attractions/fujiten-lift-ticket",
+    zhTw: "/zh-tw/guides/attractions/fujiten-lift-ticket",
+    zhTitle: "富士天滑雪場纜車票 2026-27：價格、入場費與開放日期",
+    zhLabel: "富士天滑雪場纜車票",
+    zhCn: "/zh-cn/guides/attractions/fujiten-lift-ticket",
+    zhCnTitle: "富士天滑雪场缆车票价格 2026-27：入场费与开放日期",
+    zhCnLabel: "富士天滑雪场缆车票",
+    ko: "/ko/guides/attractions/fujiten-lift-ticket",
+    koTitle: "후지텐 스노우 리조트 리프트권 2026-27: 가격·입장료·개장일",
+    koLabel: "후지텐 스노우 리조트 리프트권",
+    th: "/th/guides/attractions/fujiten-lift-ticket",
+    thTitle: "Fujiten Snow Resort 2026-27: ราคาบัตรลิฟต์สกี ลานสกีภูเขาไฟฟูจิ",
+    thLabel: "บัตรลิฟต์สกี Fujiten",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

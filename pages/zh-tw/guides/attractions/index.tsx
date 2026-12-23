@@ -92,6 +92,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/attractions/tomamu-ice-village",
       "/zh-tw/guides/attractions/zao-snow-monsters-tour",
       "/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket",
+      "/zh-tw/guides/attractions/fujiten-lift-ticket",
       "/zh-tw/guides/attractions/hakuba-happo-one-lift-ticket",
       "/zh-tw/guides/attractions/hakuba-goryu-47-lift-ticket",
       "/zh-tw/guides/attractions/hakuba-iwatake-lift-ticket",
@@ -219,6 +220,8 @@ const BLURBS: Record<string, string> = {
     "藏王樹冰一日遊 2026-27：樹冰 12 月至 3 月初、2 月最盛，藏王纜車來回山頂成人 ¥4,400（最後上行 16:00），從東京（山形新幹線約 2.5 小時＋巴士 ¥1,200）與仙台出發的交通，夜間點燈之旅，以及仙台出發一日遊與東京出發二日遊推薦。",
   "/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket":
     "白馬栂池高原滑雪場纜車票 2026-27：成人一日票 ¥9,800、小學生 ¥7,000、60 歲以上 ¥8,000，兩日票（連續兩天）¥17,400，上午票或下午票 ¥7,800，初學者區域一日票 ¥5,900；季初與春季一日票 ¥8,000。每位成人可帶 1 名學齡前兒童免費搭乘，本季無夜間滑雪，線上票只能為先前取得的 IC 卡儲值。",
+  "/zh-tw/guides/attractions/fujiten-lift-ticket":
+    "富士天滑雪場（Fujiten Snow Resort）纜車票 2026-27：成人一日票平日 ¥5,800、週末與年末年始 ¥6,800、特定日 ¥7,300，另加可退還的 IC 卡押金 ¥500；兒童（4 歲至小學生）¥4,000 起，夜間票 ¥3,000。滑雪場不收入園費，兒童雪地樂園 Chibikko Ai Land ¥1,400（持一日票免費），富士山展望纜車來回 ¥3,300。預計 2026 年 12 月下旬開放，河口湖站接駁車來回 ¥4,400。",
   "/zh-tw/guides/attractions/hakuba-goryu-47-lift-ticket":
     "ABLE 白馬五龍滑雪場與白馬47纜車票 2026-27：兩區共通一日票成人售票櫃檯 ¥10,000、線上 ¥9,500，13～22 歲青少年 ¥6,500（僅售票櫃檯）、6～12 歲 ¥4,500、65～79 歲 ¥9,500，兩日票 ¥18,500、三日票 ¥26,000，線上三日票 ¥25,000；線上早鳥票已於 12 月 15 日結束，票價含 ¥500 押金；五龍上一季開放 18:00～21:30 夜間滑雪。",
   "/zh-tw/guides/attractions/hakuba-happo-one-lift-ticket":
