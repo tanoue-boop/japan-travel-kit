@@ -40,15 +40,19 @@ const JNTO_MEDICAL_URL = "https://www.jnto.go.jp/emergency/eng/mi_guide.html";
 
 const L = { color: "var(--red)", fontWeight: 600 } as const;
 
-const TITLE = "日本滑雪 旅游保险推荐 2026：单板、雪道外与北海道亲子滑雪";
-const H1 = "日本滑雪 旅游保险推荐（2026）：单板滑雪、雪道外（off-piste）与北海道亲子滑雪";
+// C01 23 Dec 2026 (first title change on this edition): GSC landed on "滑雪 保险" and "日本滑雪保險推薦", so the
+// title, H1, og and JSON-LD lead with 日本滑雪保险推荐 (Simplified), then the answer readers search for — whether
+// snowboarding and off-piste are covered — and the lowest published price. Figures are the page's own (insurer
+// pages read 13 Dec 2026). The "更新于" line now shows only in the badges under the H1, not above it.
+const TITLE = "日本滑雪保险推荐 2026：雪道外保不保，US$62.72 起";
+const H1 = TITLE;
 const DESC =
-  "日本滑雪 旅游保险：从单板滑雪、雪道外、搜索与救援和北海道亲子滑雪四个方面，比较 SafetyWing、World Nomads 与 Heymondo 的保障。";
+  "日本滑雪保险推荐：普通旅游险不一定保滑雪。比较 SafetyWing、World Nomads、Heymondo 对单板、雪道外和搜索救援的保障。";
 
 const faq = [
   {
-    q: "日本滑雪 旅游保险推荐哪一种？",
-    a: `适合日本滑雪的旅游保险，应把正规雪道内的双板与单板滑雪列为基本保障，或在投保时可选冬季运动附加保障，并且紧急医疗转运保额至少 US$100,000。JNTO 公布的治疗加回国航班案例分别为 ¥7.5 million（750 万日元）和 ¥10 million（1,000 万日元）。SafetyWing Nomad Insurance Essential（4 周 US$62.72，10～39 岁）把正规雪道内的双板与单板滑雪列为基本保障，含终身限额 US$100,000 的紧急医疗转运，但不保雪道外、直升机滑雪和搜索与救援。雪场边界内的雪道外滑雪，World Nomads 面向美国居民的 Standard 计划有明确写出；野雪区（backcountry）入口闸门之外，则是 Explorer 计划。${SW}确认。`,
+    q: "日本滑雪保险推荐哪一种？普通旅游保险保滑雪吗？",
+    a: `普通旅游保险不一定保滑雪，要看承保活动清单。适合日本滑雪的旅游保险，应把正规雪道内的双板与单板滑雪列为基本保障，或在投保时可选冬季运动附加保障，并且紧急医疗转运保额至少 US$100,000。JNTO 公布的治疗加回国航班案例分别为 ¥7.5 million（750 万日元）和 ¥10 million（1,000 万日元）。SafetyWing Nomad Insurance Essential（4 周 US$62.72，10～39 岁）把正规雪道内的双板与单板滑雪列为基本保障，含终身限额 US$100,000 的紧急医疗转运，但不保雪道外、直升机滑雪和搜索与救援。雪场边界内的雪道外滑雪，World Nomads 面向美国居民的 Standard 计划有明确写出；野雪区（backcountry）入口闸门之外，则是 Explorer 计划。${SW}确认。`,
   },
   {
     q: "在日本玩单板滑雪受伤，旅游保险会赔吗？",
@@ -91,7 +95,7 @@ const copy: SkiInsuranceCopy = {
     label: "快速结论",
     answer: (
       <>
-        选择<strong>日本滑雪 旅游保险</strong>时，要选把正规雪道内的双板与单板滑雪列为基本保障、或在投保时可选冬季运动附加保障的保单，并且<strong>紧急医疗转运保额至少 US$100,000</strong>。JNTO 公布的治疗加回国航班案例为<strong>¥7.5 million（750 万日元）和 ¥10 million（1,000 万日元）</strong>。<strong>SafetyWing Nomad Insurance Essential</strong>（<strong>4 周 US$62.72</strong>，10～39 岁）把正规雪道内的双板与单板滑雪列为基本保障，含终身限额 US$100,000 的紧急医疗转运。加购<strong>每 28 天 US$10 的 Adventure Sports Add-On</strong>可增加跳跃和特技动作，但这个计划仍不保雪道外、直升机滑雪和搜索与救援（{SW}确认）。雪场边界内的雪道外滑雪，<strong>World Nomads</strong>面向美国居民的 Standard 计划有明确写出，紧急救援保额为<strong>US$400,000</strong>；野雪区闸门之外，只有 Explorer 计划写明。在二世谷野雪区获救，<strong>最少要付 ¥100,000</strong>。
+<strong>日本滑雪保险推荐</strong>先看一点：<strong>普通旅游保险不一定保滑雪</strong>——Heymondo 境外旅行（单次）计划页面没有写明滑雪，SafetyWing Essential 只保正规雪道内，雪场边界内的雪道外只有 World Nomads 写明（{SW}确认）。选择<strong>日本滑雪 旅游保险</strong>时，要选把正规雪道内的双板与单板滑雪列为基本保障、或在投保时可选冬季运动附加保障的保单，并且<strong>紧急医疗转运保额至少 US$100,000</strong>。JNTO 公布的治疗加回国航班案例为<strong>¥7.5 million（750 万日元）和 ¥10 million（1,000 万日元）</strong>。<strong>SafetyWing Nomad Insurance Essential</strong>（<strong>4 周 US$62.72</strong>，10～39 岁）把正规雪道内的双板与单板滑雪列为基本保障，含终身限额 US$100,000 的紧急医疗转运。加购<strong>每 28 天 US$10 的 Adventure Sports Add-On</strong>可增加跳跃和特技动作，但这个计划仍不保雪道外、直升机滑雪和搜索与救援（{SW}确认）。雪场边界内的雪道外滑雪，<strong>World Nomads</strong>面向美国居民的 Standard 计划有明确写出，紧急救援保额为<strong>US$400,000</strong>；野雪区闸门之外，只有 Explorer 计划写明。在二世谷野雪区获救，<strong>最少要付 ¥100,000</strong>。
       </>
     ),
     stats: [
@@ -537,7 +541,7 @@ export default function ZhCnJapanSkiTravelInsurancePage({ updated }: { updated: 
   const label = monthLabel(updated.iso, LOCALE);
   return (
     <SkiInsuranceIntl
-      copy={{ ...copy, eyebrow: `更新于 ${label}`, badges: [`更新于 ${label}`, "依据保险公司公开条款", "雪道外的界线"] }}
+      copy={{ ...copy, eyebrow: "", badges: [`更新于 ${label}`, "依据保险公司公开条款", "雪道外的界线"] }}
       updated={updated}
       tourPicks={
         <KlookTourPicks

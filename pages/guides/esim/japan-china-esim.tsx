@@ -4,6 +4,7 @@ import tools from "../../../styles/Tools.module.css";
 import SilkroamGuideLayout, { SilkTable, type FaqItem } from "../../../components/SilkroamGuideLayout";
 import SilkroamCta from "../../../components/SilkroamCta";
 import KlookLink from "../../../components/KlookLink";
+import { EsimCtaTop } from "../../../components/EsimCta";
 import { klookEsim } from "../../../lib/klook-links";
 import { KLOOK_ESIM_FROM } from "../../../lib/klook-esim-facts";
 import { esimLink } from "../../../lib/esim-specs";
@@ -27,10 +28,13 @@ import {
  * and what the pair costs. The China leg on its own is china-esim-from-japan.
  * Facts: lib/silkroam.ts (SilkRoam store pages and Airalo plan data, read 8 Dec 2026).
  */
+// C01 (23 Dec 2026, first title change): GSC 24 Nov–21 Dec landed on "best esim for china and japan" and
+// "esim japan china", so that phrase leads, with the VPN answer after the colon. Every figure stays from
+// lib/silkroam.ts (SilkRoam store pages and Airalo plan data, read 8 Dec 2026); nothing new added.
 const ROUTE = "/guides/esim/japan-china-esim";
-const TITLE = "eSIM for Japan and China 2026: No-VPN Plans & Prices";
+const TITLE = "Best eSIM for China and Japan 2026: Google Without a VPN";
 const DESCRIPTION =
-  "Japan and China on one trip: two SilkRoam eSIMs from $18.98, with China data routed via Singapore so Google works without a VPN, vs Airalo Asialink.";
+  "Best eSIM for China and Japan: one Airalo Asialink eSIM covers both, but for Google in China without a VPN, two SilkRoam eSIMs from $18.98.";
 
 const JP5 = silkPlan(SILKROAM_PLANS.japan, "5 GB / 30 days");
 const GC5 = silkPlan(SILKROAM_PLANS.greaterChina, "5 GB / 30 days");
@@ -46,12 +50,12 @@ const AIRALO_CN5 = airaloPlan(AIRALO_PLANS.china, "5 GB / 15 days");
 
 const faq: FaqItem[] = [
   {
-    q: "What is the best eSIM for Japan and China?",
+    q: "What is the best eSIM for China and Japan?",
     a: `For most trips, two SilkRoam eSIMs: Japan 5 GB / 30 days (${usd(JP5.usd)}) and China, Hong Kong & Macao 5 GB / 30 days (${usd(GC5.usd)}), ${usd(PAIR)} together before our link's discount of up to 10%. SilkRoam says its China data is routed through Hong Kong or Singapore, so Google, WhatsApp and Instagram work without a separate VPN. If you want a single eSIM for both countries, Airalo's Asialink covers Japan and China, 10 GB / 15 days for ${usd(ASIA10_15.usd)}, but Airalo's plan data does not say whether Google works on it in China. Prices read ${SILKROAM_CHECKED_AT}.`,
   },
   {
     q: "Do I need a VPN in China with a SilkRoam eSIM?",
-    a: `SilkRoam says no: its China page says the plans "route via Hong Kong / Singapore roaming gateways" so Google, WhatsApp, Instagram, YouTube and ChatGPT work "with no separate VPN app needed". Two China mainland plans are marked as local breakout in SilkRoam's own plan data — 50 GB / 30 days ($48.90) and the 3 GB-a-day unlimited ($5.60 a day) — so skip those if you need Google. We have not tested this ourselves.`,
+    a: `SilkRoam says no: its China page says the plans "route via Hong Kong / Singapore roaming gateways" so Google, WhatsApp, Instagram, YouTube and ChatGPT work "with no separate VPN app needed". Two China mainland plans are marked as local breakout in SilkRoam's own plan data — 50 GB / 30 days ($48.90) and the 3 GB-a-day unlimited ($5.60 a day) — so skip those if you need Google. The no-VPN behaviour is SilkRoam's own claim, not an independent test.`,
   },
   {
     q: "Is there one eSIM that covers both Japan and China?",
@@ -74,7 +78,7 @@ const faq: FaqItem[] = [
 const related = [
   { href: "/guides/esim/china-esim-from-japan", label: "China eSIM from Japan: No-VPN Setup Before You Fly" },
   { href: "/guides/esim/japan-korea-esim", label: "Japan and Korea eSIM: One eSIM or Two?" },
-  { href: "/guides/esim/asia-esim-japan-trip", label: "Asia eSIM for a Japan Trip: Taiwan, Hong Kong, Thailand" },
+  { href: "/guides/esim/asia-esim-japan-trip", label: "Asia eSIM for a Japan Trip: One Plan for 18 Places" },
   { href: "/guides/esim/best-esim-japan", label: "Best eSIM for Japan 2026: Compared by Price" },
 ];
 
@@ -101,17 +105,20 @@ export default function JapanChinaEsimPage({ updated }: { updated: PageUpdated }
         <div className={styles.verdictBody}>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             <strong>
-              Buy two SilkRoam eSIMs — Japan 5 GB / 30 days ({usd(JP5.usd)}) and China, Hong Kong &amp; Macao 5 GB / 30
-              days ({usd(GC5.usd)}) — for {usd(PAIR)} before the reader discount.
+              One eSIM can cover both countries — Airalo&apos;s Asialink, {usd(ASIA10_15.usd)} for 10 GB / 15 days — but
+              in China what matters is where the data exits: for Google, WhatsApp and Instagram without a VPN, buy two
+              SilkRoam eSIMs (Japan 5 GB / 30 days {usd(JP5.usd)} + China, Hong Kong &amp; Macao 5 GB / 30 days{" "}
+              {usd(GC5.usd)} = {usd(PAIR)}), whose China data is routed through Hong Kong or Singapore.
             </strong>{" "}
-            SilkRoam routes its China data through Hong Kong or Singapore, and says Google, WhatsApp, Instagram and
-            YouTube work there without a separate VPN. Install both at home and switch the data line when you cross. If
-            you would rather have one eSIM for both countries, Airalo&apos;s Asialink is {usd(ASIA10_15.usd)} for 10 GB /
-            15 days, but its plan data says nothing about Google in China.
+            That routing claim is SilkRoam&apos;s own; Airalo&apos;s plan data says nothing about Google in China.
+            Install both SilkRoam eSIMs at home and switch the data line when you cross. Prices read{" "}
+            {SILKROAM_CHECKED_AT}; our SilkRoam link takes up to 10% off.
           </p>
           <SilkroamCta href={SILKROAM_URLS.greaterChina} label="Get SilkRoam China eSIM — 10% off with our link →" placement="silkroam-answer" />
         </div>
       </div>
+
+      <EsimCtaTop />
 
       <section className={styles.comparisonSection}>
         <span className={styles.sectionLabel}>Compared</span>

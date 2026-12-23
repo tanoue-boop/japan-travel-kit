@@ -7,7 +7,10 @@ import {
   arimaTaikoNoYuSpa,
   rokkoHikingArimaBathingTour,
   kobeFerrisKitanoArimaRokkoDayTour,
+  klookEsim,
+  type KlookSameDayCard,
 } from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { kobeNunobikiHerbGardensRopeway } from "../../../lib/klook-links-a35";
 
 // Task jtk-20261203-A35 (day 7, run 28 Nov 2026). Every figure is from Taiko no Yu's own
@@ -20,8 +23,39 @@ import { kobeNunobikiHerbGardensRopeway } from "../../../lib/klook-links-a35";
 // on foot, or the shuttle bus; subway + Kobe Electric Railway from Sannomiya about 30 min;
 // Hankyu Bus from Umeda / Osaka about 50 min). No Klook price is printed (Klook answers
 // with 403).
+// C01 (23 Dec 2026, first title change): GSC 24 Nov–21 Dec landed on "taikou-no-yu hot spring" and
+// "arima onsen taikonoyu package with railway pass", and Klook spells it Taikounoyu, so both spellings lead the
+// title. taikounoyu.com/howto re-read by node fetch on 23 Dec: every price above unchanged; 10:00–22:00 (last
+// entry 21:00), opening at 9:00 from 26 Dec to 3 Jan, next closed day 6 Jan (Wed). The price page lists no
+// train-and-bath set ticket of its own, so the page says so and points to Klook's package option instead.
 const ROUTE = "/guides/attractions/arima-onsen-taiko-no-yu";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-23");
+const TITLE = "Taiko-no-Yu (Taikounoyu) Arima Onsen 2026: ¥2,750 & Hours";
+
+// Same-day cards under the answer (no prices): the Rokko hike, the Kobe ropeway and the eSIM.
+const SAME_DAY_CARDS: KlookSameDayCard[] = [
+  {
+    kind: "Before the baths",
+    label: rokkoHikingArimaBathingTour.title,
+    why: "Walk over Mt. Rokko in the morning and finish in Arima's gold and silver water.",
+    ctaLabel: "Check the Rokko hike →",
+    url: rokkoHikingArimaBathingTour.url,
+  },
+  {
+    kind: "Kobe the same day",
+    label: kobeNunobikiHerbGardensRopeway.title,
+    why: "Sannomiya is the change point for Arima, and the ropeway starts by Shin-Kobe.",
+    ctaLabel: "Check the Nunobiki ropeway →",
+    url: kobeNunobikiHerbGardensRopeway.url,
+  },
+  {
+    kind: "eSIM",
+    label: "Klook Japan eSIM",
+    why: "For the Kobe Electric Railway and bus times on the way back from Arima at night.",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+  },
+];
 const OFFICIAL = "https://www.taikounoyu.com/howto";
 const ACCESS = "https://www.taikounoyu.com/access";
 
@@ -34,24 +68,27 @@ export default function ArimaOnsenTaikoNoYuPage({ updated }: { updated: PageUpda
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Arima Onsen Taiko no Yu"
-      title="Taiko no Yu Arima Onsen 2026: Price, Hours & Access"
-      description="Taiko no Yu at Arima Onsen is ¥2,750 on weekdays and ¥2,970 on weekends for adults (¥3,300 at New Year), open 10:00–22:00. How to get there from Kobe."
-      h1={<>Taiko no Yu, Arima Onsen 2026: <br />Price, Hours &amp; Access</>}
+      crumb="Taiko-no-Yu (Taikounoyu) Arima Onsen"
+      title={TITLE}
+      description="Taiko-no-Yu (Taikounoyu) hot spring, Arima Onsen: adults ¥2,750 weekdays, ¥2,970 weekends (¥3,300 at New Year), open 10:00–22:00. Access from Kobe."
+      h1={<>Taiko-no-Yu (Taikounoyu) Arima Onsen 2026: <br />¥2,750 &amp; Hours, Night Rate and Access</>}
       subtitle="The day spa in Arima Onsen with the town's gold and silver waters: admission by day, the night ticket, opening hours and the trip from Kobe or Osaka."
       badges={[`Checked ${CHECKED}`, "¥2,750 weekday", "Arima, Kobe"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="Going to Arima? What else to book for the day" cards={SAME_DAY_CARDS} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            Taiko no Yu is <strong>¥2,750 for adults on weekdays</strong> and ¥2,970 on weekends and holidays;
-            entry from 19:30 is ¥1,980 / ¥2,090. Elementary pupils pay ¥1,239 (weekdays) or ¥1,430. From 26 December
-            to 3 January adults pay ¥3,300. Kobe&apos;s ¥75 bathing tax is added.
+            Taiko-no-Yu (also spelled Taikounoyu) hot spring is <strong>¥2,750 for adults on weekdays</strong> and
+            ¥2,970 on weekends and holidays, open <strong>10:00–22:00</strong> (last entry 21:00); entry from 19:30 is
+            ¥1,980 / ¥2,090, and from 26 December to 3 January adults pay ¥3,300 (doors open at 9:00). Kobe&apos;s ¥75
+            bathing tax is added; elementary pupils pay ¥1,239 (weekdays) or ¥1,430.
           </p>
           <p className={styles.bodyText}>
-            It is open <strong>10:00–22:00</strong> (last entry 21:00); the next closed day is 6 January 2027. It is
-            about 550 m from Arima Onsen Station, with a shuttle bus. Klook sells the ticket. Taiko no Yu, checked{" "}
-            {CHECKED}.
+            The official price page lists <strong>no train-and-bath set ticket</strong>: you buy the train to Arima
+            Onsen Station separately (subway and Kobe Electric Railway from Sannomiya, about 30 minutes) and walk about
+            550 m or take the shuttle bus. Klook&apos;s listing adds a package option. The next closed day is 6 January
+            2027. Taiko-no-Yu, checked {CHECKED}.
           </p>
         </>
       }
@@ -71,7 +108,7 @@ export default function ArimaOnsenTaikoNoYuPage({ updated }: { updated: PageUpda
       sections={[
         {
           label: "Price",
-          title: "How much is Taiko no Yu?",
+          title: "How Much Is Taiko-no-Yu (Taikounoyu)?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Prices include consumption tax but not Kobe&apos;s ¥75 bathing tax, which is waived for children aged 6
@@ -127,12 +164,16 @@ export default function ArimaOnsenTaikoNoYuPage({ updated }: { updated: PageUpda
       }
       faq={[
         {
-          q: "How much is Taiko no Yu?",
+          q: "How much is Taiko-no-Yu (Taikounoyu) hot spring?",
           a: `Adults pay ¥2,750 on weekdays and ¥2,970 on weekends and holidays (¥3,300 from 26 December to 3 January), plus ¥75 bathing tax. Checked ${CHECKED}.`,
         },
         {
-          q: "What are Taiko no Yu's opening hours?",
-          a: "10:00–22:00, with last entry at 21:00. The next closed day is 6 January 2027.",
+          q: "What are Taiko-no-Yu's opening hours?",
+          a: "10:00–22:00, with last entry at 21:00; from 26 December to 3 January it opens at 9:00. The next closed day is 6 January 2027.",
+        },
+        {
+          q: "Is there a Taiko-no-Yu package with a railway pass?",
+          a: `Not on Taiko-no-Yu's own price page, which lists admission only, checked ${CHECKED}. Buy the train to Arima Onsen Station separately (or use a rail pass that covers it); Klook's Taikounoyu listing has a package option with extras.`,
         },
         {
           q: "Is there a cheaper evening ticket?",

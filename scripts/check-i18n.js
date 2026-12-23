@@ -940,7 +940,8 @@ const SEARCH_TERMS = {
   },
   "/guides/money/japan-ski-travel-insurance": {
     "zh-tw": "日本滑雪 旅遊保險",
-    "zh-cn": "日本滑雪 旅游保险",
+    // 2026-12-23 (C01): GSC landed on "滑雪 保险" / "日本滑雪保險推薦", so the zh-cn title now leads with 日本滑雪保险推荐.
+    "zh-cn": "日本滑雪保险",
     ko: "일본 스키 여행자보험",
     th: "ประกันเดินทาง เล่นสกี ญี่ปุ่น",
   },

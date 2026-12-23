@@ -299,7 +299,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/japan-china-esim",
     badge: "Comparison",
-    title: "eSIM for Japan and China 2026: No-VPN Plans & Prices",
+    title: "Best eSIM for China and Japan 2026: Google Without a VPN",
     desc: "One trip through Japan and mainland China: two SilkRoam eSIMs with China data routed via Hong Kong or Singapore, against Airalo's Asialink, priced at 5 GB per country.",
     group: "trip",
     city: "other",
@@ -323,7 +323,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/asia-esim-japan-trip",
     badge: "Comparison",
-    title: "Asia eSIM for a Japan Trip 2026: Taiwan, HK, Thailand",
+    title: "Asia eSIM for a Japan Trip 2026: One Plan for 18 Places",
     desc: "Japan plus Hong Kong, Thailand, Vietnam, Korea, China, Taiwan or Singapore: the cheapest eSIM for each pair, and where one regional eSIM is the better buy.",
     group: "trip",
     city: "other",

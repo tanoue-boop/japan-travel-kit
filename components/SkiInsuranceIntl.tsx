@@ -205,7 +205,7 @@ export default function SkiInsuranceIntl({
 
       <section className={styles.hero}>
         <div className={styles.heroInner}>
-          <p className={styles.eyebrow}>{c.eyebrow}</p>
+          {c.eyebrow ? <p className={styles.eyebrow}>{c.eyebrow}</p> : null}
           <h1 className={styles.heroTitle}>{c.h1}</h1>
           <p className={styles.heroSubtitle}>{c.heroSubtitle}</p>
           <div className={styles.heroBadges}>

@@ -3,6 +3,7 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import tools from "../../../styles/Tools.module.css";
 import SilkroamGuideLayout, { SilkTable, type FaqItem } from "../../../components/SilkroamGuideLayout";
 import SilkroamCta from "../../../components/SilkroamCta";
+import { EsimCtaTop } from "../../../components/EsimCta";
 import { esimLink } from "../../../lib/esim-specs";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import {
@@ -27,10 +28,14 @@ import {
  * own (/en/store/tw, /taiwan and /sg are 404 on 8 Dec), so those rows point at Airalo.
  * Facts: lib/silkroam.ts.
  */
+// C01 (23 Dec 2026, first title change): GSC 24 Nov–21 Dec landed on the question "is there a travel esim
+// that covers both japan and other asian countries in one plan?" (3.7) and "asia link esim", so the title says
+// one plan covers 18 places and that question is now an H2 answered "Yes" first. Figures from lib/silkroam.ts
+// (Airalo Asialink plan data and SilkRoam store pages, read 8 Dec 2026); nothing new added.
 const ROUTE = "/guides/esim/asia-esim-japan-trip";
-const TITLE = "Asia eSIM for a Japan Trip 2026: Taiwan, HK, Thailand";
+const TITLE = "Asia eSIM for a Japan Trip 2026: One Plan for 18 Places";
 const DESCRIPTION =
-  "Japan plus Hong Kong, Thailand, Vietnam, Taiwan or Korea on one trip: the cheapest eSIM for each pair, SilkRoam single plans vs Airalo Asialink, priced.";
+  "Yes, one Asia eSIM covers Japan plus 17 places (Airalo Asialink: Korea, Taiwan, HK, Thailand, China). When two SilkRoam eSIMs cost less, priced.";
 
 const JP5 = silkPlan(SILKROAM_PLANS.japan, "5 GB / 30 days");
 const at5 = (list: SilkPlan[]) => silkPlan(list, "5 GB / 30 days").usd;
@@ -51,7 +56,7 @@ const PAIRS = [
 const faq: FaqItem[] = [
   {
     q: "What is the best eSIM for Japan plus other countries in Asia?",
-    a: `It depends on the second country. For Japan with Hong Kong, Thailand, Vietnam, Korea or China, two SilkRoam single-country eSIMs are the cheapest we found: Japan 5 GB / 30 days is ${usd(JP5.usd)} and the second country 5 GB / 30 days is ${usd(at5(SILKROAM_PLANS.hongKong))} to ${usd(at5(SILKROAM_PLANS.greaterChina))}. For Japan with Taiwan or Singapore, SilkRoam has no plan of its own, and Airalo's Asialink (${usd(A10_30.usd)} for 10 GB / 30 days) is the better buy. Prices read ${SILKROAM_CHECKED_AT}.`,
+    a: `It depends on the second country. For Japan with Hong Kong, Thailand, Vietnam, Korea or China, two SilkRoam single-country eSIMs are the cheapest in the comparison below: Japan 5 GB / 30 days is ${usd(JP5.usd)} and the second country 5 GB / 30 days is ${usd(at5(SILKROAM_PLANS.hongKong))} to ${usd(at5(SILKROAM_PLANS.greaterChina))}. For Japan with Taiwan or Singapore, SilkRoam has no plan of its own, and Airalo's Asialink (${usd(A10_30.usd)} for 10 GB / 30 days) is the better buy. Prices read ${SILKROAM_CHECKED_AT}.`,
   },
   {
     q: "Is there an Asia eSIM that includes Japan?",
@@ -72,7 +77,7 @@ const faq: FaqItem[] = [
 ];
 
 const related = [
-  { href: "/guides/esim/japan-china-esim", label: "eSIM for Japan and China: No-VPN Plans & Prices" },
+  { href: "/guides/esim/japan-china-esim", label: "Best eSIM for China and Japan: Google Without a VPN" },
   { href: "/guides/esim/japan-korea-esim", label: "Japan and Korea eSIM: One eSIM or Two?" },
   { href: "/guides/esim/china-esim-from-japan", label: "China eSIM from Japan: No-VPN Setup Before You Fly" },
   { href: "/guides/esim/best-esim-japan", label: "Best eSIM for Japan 2026: Compared by Price" },
@@ -101,17 +106,38 @@ export default function AsiaEsimJapanTripPage({ updated }: { updated: PageUpdate
         <div className={styles.verdictBody}>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             <strong>
-              For Japan plus Hong Kong, Thailand, Vietnam, Korea or China, buy one SilkRoam eSIM per country: Japan 5 GB /
-              30 days is {usd(JP5.usd)}, and the second country adds {usd(at5(SILKROAM_PLANS.hongKong))} to{" "}
-              {usd(at5(SILKROAM_PLANS.greaterChina))}.
+              Yes — one Asia eSIM covers Japan and 17 other places: Airalo&apos;s Asialink, {usd(A10_30.usd)} for 10 GB /
+              30 days, includes South Korea, Taiwan, Hong Kong, Thailand, Vietnam, Singapore and China.
             </strong>{" "}
-            For Japan plus Taiwan or Singapore, SilkRoam has no plan of its own: buy Airalo&apos;s Asialink, which covers
-            18 places on one eSIM ({usd(A10_30.usd)} for 10 GB / 30 days). List prices read {SILKROAM_CHECKED_AT}; our
-            SilkRoam link takes up to 10% off.
+            It is the simplest buy and the cheapest for Japan plus Taiwan or Singapore. For Japan plus just one of Hong
+            Kong, Thailand, Vietnam, Korea or China, two SilkRoam single-country eSIMs cost less: Japan 5 GB / 30 days
+            is {usd(JP5.usd)}, and the second country adds {usd(at5(SILKROAM_PLANS.hongKong))} to{" "}
+            {usd(at5(SILKROAM_PLANS.greaterChina))}. List prices read {SILKROAM_CHECKED_AT}; our SilkRoam link takes up
+            to 10% off.
           </p>
+          <div className={styles.pickCtaRow}>
+            <a href={esimLink("airalo")} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              See Airalo Asialink (18 places) →
+            </a>
+          </div>
           <SilkroamCta href={SILKROAM_URLS.home} label="Choose your countries on SilkRoam →" placement="silkroam-answer" />
         </div>
       </div>
+
+      <EsimCtaTop />
+
+      <section className={styles.bodySection}>
+        <span className={styles.sectionLabel}>One plan</span>
+        <h2 className={styles.sectionTitle}>
+          Is There a Travel eSIM That Covers Both Japan and Other Asian Countries in One Plan?
+        </h2>
+        <p className={styles.bodyText}>
+          <strong>Yes. Airalo&apos;s Asialink covers 18 places on one eSIM</strong>: {AIRALO_ASIALINK_COUNTRIES}. It is{" "}
+          {usd(A5_15.usd)} for 5 GB / 15 days or {usd(A10_30.usd)} for 10 GB / 30 days (Airalo plan data, read{" "}
+          {AIRALO_CHECKED_AT}). SilkRoam&apos;s only regional plan with Japan is Japan + South Korea; its Global plan also
+          includes Japan but costs {usd(GL5.usd)} for 5 GB / 30 days.
+        </p>
+      </section>
 
       <section className={styles.comparisonSection}>
         <span className={styles.sectionLabel}>By route</span>

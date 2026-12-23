@@ -9,6 +9,33 @@ import {
   jrOkayamaHiroshimaYamaguchiAreaPass,
   naoshimaTeshimaPrivateTour,
 } from "../../../lib/klook-links-a35";
+import { klookEsim, type KlookSameDayCard } from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+
+// Same-day cards under the answer (no prices): the Kojima bus pass, the area rail pass and the eSIM.
+const SAME_DAY_CARDS: KlookSameDayCard[] = [
+  {
+    kind: "Kojima bus",
+    label: kojimaBusDenimPass.title,
+    why: "The bus from JR Kojima Station to Jeans Museum Entrance takes about 20 minutes each way.",
+    ctaLabel: "Check the Kojima bus pass →",
+    url: kojimaBusDenimPass.url,
+  },
+  {
+    kind: "Rail pass from Okayama",
+    label: jrOkayamaHiroshimaYamaguchiAreaPass.title,
+    why: "For a trip that goes on from Okayama to Hiroshima or Miyajima the same week.",
+    ctaLabel: "Check the area pass →",
+    url: jrOkayamaHiroshimaYamaguchiAreaPass.url,
+  },
+  {
+    kind: "eSIM",
+    label: "Klook Japan eSIM",
+    why: "The Kojima buses run about once an hour — check the timetable on your phone before you leave the museum.",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+  },
+];
 
 // Task jtk-20261129-A35 (day 3, run 28 Nov 2026). Every figure is from Betty Smith's
 // own page for the experience, read by node fetch on 28 Nov 2026:
@@ -23,9 +50,18 @@ import {
 // hours Dec-Feb 9:30-17:00, Mar-Nov 9:00-18:00, weekday lunch break 12:00-13:00;
 // closed over New Year; cards incl. Visa/Mastercard/JCB/Amex and IC cards). The
 // Klook listing 50987 is the Okayama (Kurashiki) workshop. No Klook price is printed.
+// C01 (23 Dec 2026, first title change): GSC 24 Nov–21 Dec landed on "betty smith jeans reservation" and
+// "betty smith jeans osaka". Re-read by node fetch on 23 Dec: betty.co.jp/en/village/make/ (OMIYAGE JEANS
+// ¥8,800 + ¥2,200 experience fee = from ¥11,000; DENIM WORKS ¥22,000 + ¥2,200 = from ¥24,200; booking calendar
+// up to the day before, same day by phone 086-473-4460; reservation links for Okayama, Tokyo Ebisu (Japanese
+// only) and TOKYO-GINZA "for foreigner"), /en/access/ (Museum & Village at 5-2-70 Kojima Shimonomachi,
+// Kurashiki, Okayama; JR Kojima Station bus to "Jeans Museum Entrance" about 20 min). No Osaka store or
+// workshop appears on the official site, so the page answers "from Osaka".
 const ROUTE = "/guides/attractions/betty-smith-jeans-making-experience";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-23");
 const OFFICIAL = "https://betty.co.jp/en/village/make/";
+const ACCESS = "https://betty.co.jp/en/access/";
+const TITLE = "Betty Smith Jeans Making 2026: ¥11,000, Booking & From Osaka";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -37,25 +73,28 @@ export default function BettySmithJeansMakingPage({ updated }: { updated: PageUp
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Betty Smith Jeans Making"
-      title="Betty Smith Jeans Making Experience: Price & Booking"
-      description="Make your own jeans at Betty Smith in Kojima, Okayama: from ¥11,000 (OMIYAGE JEANS) or ¥24,200 (DENIM WORKS), taken home the same day. Hours and booking."
-      h1={<>Betty Smith Jeans Making Experience: <br />Price, Hours &amp; How to Book</>}
+      title={TITLE}
+      description="Betty Smith jeans making 2026: from ¥11,000 (OMIYAGE JEANS) or ¥24,200, taken home the same day. No Osaka workshop: booking Kojima, Okayama, from Osaka."
+      h1={<>Betty Smith Jeans Making 2026: ¥11,000, Booking &amp; From Osaka <br />(Kojima, Okayama)</>}
       subtitle="Betty Smith in Kurashiki, Okayama: choose a pair, hammer in your own buttons and rivets, and leave wearing them."
       badges={[`Checked ${CHECKED}`, "From ¥11,000", "Okayama"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="Going to Kojima? What else to book for the day" cards={SAME_DAY_CARDS} />}
       answer={
         <>
           <p className={styles.bodyText}>
             Betty Smith&apos;s jeans-making experience costs <strong>from ¥11,000 with OMIYAGE JEANS</strong> or{" "}
-            <strong>from ¥24,200 with the DENIM WORKS jeans</strong> (tax included, DENIM WORKS revised on 1
-            September 2026). The price covers the jeans, the leather patch, buttons, rivets, the experience and
-            instruction fees. You choose a style, hammer in one button and six rivets yourself, the staff hem them,
-            and you <strong>take the jeans home the same day</strong>.
+            <strong>from ¥24,200 with DENIM WORKS</strong> (tax and the ¥2,200 experience fee included), and you{" "}
+            <strong>take the jeans home the same day</strong>. There is <strong>no Betty Smith workshop in Osaka</strong>:
+            the head office, Jeans Museum and workshop are in Kojima, Kurashiki (Okayama), so from Osaka you take the
+            shinkansen to Okayama, the JR line to Kojima Station and the bus to &ldquo;Jeans Museum Entrance&rdquo;
+            (about 20 minutes). In Tokyo, the Ginza store takes bookings from overseas visitors (DENIM WORKS only).
           </p>
           <p className={styles.bodyText}>
-            The workshop is open <strong>9:30–17:00 from December to February</strong> and 9:00–18:00 from March to
-            November (weekday lunch break 12:00–13:00), closed over New Year. Book online up to the day before, or
-            by phone on the day; Klook sells the Okayama experience too. Betty Smith, checked {CHECKED}.
+            Book on Betty Smith&apos;s online calendar up to the day before, or by phone (086-473-4460) on the day. The
+            workshop is open <strong>9:30–17:00 from December to February</strong> and 9:00–18:00 from March to November
+            (weekday lunch break 12:00–13:00), closed over New Year. Klook sells the Okayama experience too. Betty Smith,
+            checked {CHECKED}.
           </p>
         </>
       }
@@ -116,11 +155,14 @@ export default function BettySmithJeansMakingPage({ updated }: { updated: PageUp
         },
         {
           label: "Booking",
-          title: "How do I book the jeans-making experience?",
+          title: "How Do You Make a Betty Smith Jeans Reservation?",
           body: (
             <p className={styles.bodyText}>
-              Betty Smith takes bookings on its online calendar up to the day before, and same-day bookings by
-              phone. Payment by major cards (Visa, Mastercard, JCB, American Express, Diners Club, Discover,
+              <strong>Book on the reservation calendar on Betty Smith&apos;s jeans-making page up to the day before, or
+              call 086-473-4460 for the same day</strong>; the English page links a separate form for overseas visitors
+              at the Tokyo Ginza store.{" "}
+              <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>Official booking page</a> ·{" "}
+              <a href={ACCESS} target="_blank" rel="noopener" style={linkStyle}>Access</a> (checked {CHECKED}). Payment by major cards (Visa, Mastercard, JCB, American Express, Diners Club, Discover,
               UnionPay) or IC cards such as Suica and ICOCA. Klook&apos;s listing is for the Okayama workshop.
             </p>
           ),
@@ -162,8 +204,12 @@ export default function BettySmithJeansMakingPage({ updated }: { updated: PageUp
           a: "Bookings are taken online up to the day before; on the day, call the workshop. Klook also sells the Okayama experience.",
         },
         {
+          q: "Is there a Betty Smith jeans-making experience in Osaka?",
+          a: `No. Betty Smith's official site lists the workshop at its Museum & Village in Kojima, Kurashiki (Okayama) and in Tokyo, not Osaka. From Osaka, take the shinkansen to Okayama, the JR line to Kojima Station, then the bus to "Jeans Museum Entrance" (about 20 minutes). Checked ${CHECKED}.`,
+        },
+        {
           q: "Is there a jeans-making experience in Tokyo?",
-          a: "Yes, Betty Smith also runs it in Tokyo, with DENIM WORKS jeans only.",
+          a: "Yes, Betty Smith also runs it in Tokyo, with DENIM WORKS jeans only; the Ginza store has a booking form for overseas visitors.",
         },
       ]}
       related={[

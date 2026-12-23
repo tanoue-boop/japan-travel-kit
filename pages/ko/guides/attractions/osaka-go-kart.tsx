@@ -622,7 +622,7 @@ export default function KoOsakaGoKartPage({ updated }: { updated: PageUpdated })
 
         <Related
           items={[
-            { href: "/ko/guides/attractions/tokyo-go-kart", title: "도쿄 고카트 2026: 가격, 국제운전면허증, 코스" },
+            { href: "/ko/guides/attractions/tokyo-go-kart", title: "도쿄 고카트 가격 2026: ¥5,000부터, 국제운전면허 필요" },
             { href: "/ko/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 2026: 가격, 무료 시설, 살 만할까" },
             { href: "/ko/guides/attractions/dotonbori-river-cruise", title: "도톤보리 리버크루즈 가격 2026｜¥2,000・20분" },
             { href: "/ko/guides/attractions/osaka-castle-tickets", title: "오사카성 천수각 입장료 2026: 시간, 주유패스" },

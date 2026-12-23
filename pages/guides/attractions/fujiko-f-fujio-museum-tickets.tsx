@@ -3,7 +3,8 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../components/ProductTicketGuide";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
-import { sanrioPurolandTicket } from "../../../lib/klook-links";
+import { sanrioPurolandTicket, klookEsim, type KlookSameDayCard } from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { fujikoMuseumTicket, yomiurilandTicket, ghibliMuseumTicket } from "../../../lib/klook-links-a35";
 
 // Task jtk-20261208-A35 (day 12, run 28 Nov 2026). Every figure is from the museum's own page, read by node fetch on 28 Nov 2026:
@@ -18,12 +19,42 @@ import { fujikoMuseumTicket, yomiurilandTicket, ghibliMuseumTicket } from "../..
 // 7-Eleven; 16th–end of month on sale on the 5th at 10:00, 1st–15th of next month on the 20th at 10:00;
 // closed every Tuesday and over the New Year; up to 6 tickets per purchase. Title leads on "Doraemon
 // Museum" (the GSC queries at 5.5–7.8) with the museum's own name in brackets.
+// C01 (23 Dec 2026, second and last title change): GSC 24 Nov–21 Dec landed on "fujiko f fujio museum tickets"
+// (51 impressions, 11.0) ahead of "doraemon museum tickets" (8), so the museum's own name leads and Doraemon
+// Museum follows in brackets, with the adult price. fujiko-museum.com/ticket/ re-read by node fetch on 23 Dec:
+// adult 1,000 / 700 / 500, timed reservation only, no tickets sold at the museum — unchanged.
 const ROUTE = "/guides/attractions/fujiko-f-fujio-museum-tickets";
 const CHECKED = checkedLabel("2026-12-08");
+const PRICE_CHECKED = checkedLabel("2026-12-23");
 const OFFICIAL = "https://fujiko-museum.com/ticket/";
 const HOURS = "https://fujiko-museum.com/ticket/";
 const ETIX = "https://www.e-tix.jp/fujiko-museum/";
-const TITLE = "Doraemon Museum (Fujiko F. Fujio Museum) Tickets 2026: Price";
+const TITLE = "Fujiko F Fujio Museum Tickets (Doraemon Museum) 2026: ¥1,000";
+
+// Same-day cards under the answer (no prices): nearby family day out, Ghibli Museum and the eSIM.
+const SAME_DAY_CARDS: KlookSameDayCard[] = [
+  {
+    kind: "Same afternoon",
+    label: yomiurilandTicket.title,
+    why: "Yomiuriland is on the same Odakyu and Keio side of Kawasaki — pair it with an early museum entry slot.",
+    ctaLabel: "Check Yomiuriland tickets →",
+    url: yomiurilandTicket.url,
+  },
+  {
+    kind: "Character museum",
+    label: ghibliMuseumTicket.title,
+    why: "The other character museum in western Tokyo that sells only dated tickets — book both before the trip.",
+    ctaLabel: "Check Ghibli Museum tickets →",
+    url: ghibliMuseumTicket.url,
+  },
+  {
+    kind: "eSIM",
+    label: "Klook Japan eSIM",
+    why: "The museum's entry ticket is a QR code on your phone, so you need data at the door.",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+  },
+];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -36,19 +67,20 @@ export default function FujikoFFujioMuseumTicketsPage({ updated }: { updated: Pa
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb={TITLE}
       title={TITLE}
-      description="Doraemon Museum (Fujiko F. Fujio Museum) tickets: ¥1,000 adults, ¥700 teens, ¥500 from 4. Timed entry, online only on e-tix (not Lawson); closed Tuesdays."
-      h1={TITLE}
+      description="Fujiko F. Fujio Museum (Doraemon Museum) tickets 2026: ¥1,000 adults, ¥700 teens, ¥500 age 4+. Timed entry sold only online on e-tix — none at the door."
+      h1={<>Fujiko F Fujio Museum Tickets (Doraemon Museum) 2026: ¥1,000, <br />Timed Entry, No Door Sales</>}
       subtitle="What the Doraemon museum in Kawasaki costs, where the official tickets are sold, how the timed entry works, and how to get there from Shinjuku."
-      badges={[`Checked ${CHECKED}`, "Adults ¥1,000", "Timed entry"]}
+      badges={[`Checked ${PRICE_CHECKED}`, "Adults ¥1,000", "Timed entry"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="Booked the museum? What else to book for the day" cards={SAME_DAY_CARDS} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            Doraemon Museum (Kawasaki City Fujiko F. Fujio Museum) tickets are <strong>¥1,000 for adults</strong> and
-            university students, ¥700 for high and junior high school students and ¥500 from age 4; children 3 and under
-            are free. Every ticket is for a set date and one-hour entry slot, sold only on the museum&apos;s official
-            online ticket site (e-tix.jp, in English too) — <strong>not at Lawson and not at the museum</strong>; you pay
-            by card or at a 7-Eleven.
+            Fujiko F. Fujio Museum (Doraemon Museum) tickets are <strong>¥1,000 for adults</strong> and university
+            students, and you must <strong>buy a dated, timed ticket online before you go — the museum sells none at
+            the door</strong>. High and junior high school students pay ¥700 and children from age 4 ¥500; 3 and under
+            are free. Tickets are sold only on the museum&apos;s official ticket site (e-tix.jp, in English too), not at
+            Lawson; you pay by card or at a 7-Eleven. Prices re-read on the museum&apos;s ticket page {PRICE_CHECKED}.
           </p>
           <p className={styles.bodyText}>
             Tickets for the 16th to the end of a month go on sale on the 5th at 10:00, and for the 1st to 15th of the next
@@ -74,7 +106,7 @@ export default function FujikoFFujioMuseumTicketsPage({ updated }: { updated: Pa
       sections={[
         {
           label: "Price",
-          title: "How much is it?",
+          title: "How Much Is a Fujiko F. Fujio Museum Ticket?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Prices include tax. Visitors with a disability certificate and one helper enter free but still need a ticket.
@@ -90,7 +122,7 @@ export default function FujikoFFujioMuseumTicketsPage({ updated }: { updated: Pa
             ],
             note: (
               <>
-                Official prices, checked {CHECKED}.{" "}
+                Official prices, last checked {PRICE_CHECKED}.{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.{" "}
                 Official tickets can be cancelled up to 3 days before. Klook sells its ticket at its own price and terms.
               </>
@@ -156,8 +188,12 @@ export default function FujikoFFujioMuseumTicketsPage({ updated }: { updated: Pa
       }
       faq={[
         {
-          q: "How much are Doraemon Museum (Fujiko F. Fujio Museum) tickets?",
-          a: `Adults and university students pay ¥1,000, high and junior high school students ¥700, and children from 4 ¥500. Children 3 and under are free. Checked ${CHECKED}.`,
+          q: "How much are Fujiko F. Fujio Museum (Doraemon Museum) tickets?",
+          a: `Adults and university students pay ¥1,000, high and junior high school students ¥700, and children from 4 ¥500. Children 3 and under are free. Checked ${PRICE_CHECKED}.`,
+        },
+        {
+          q: "Can you buy Fujiko F. Fujio Museum tickets at the door?",
+          a: `No. The museum sells no tickets on site; every visitor needs a ticket for a set date and entry time, bought in advance on the official e-tix.jp site (or as a Klook ticket). Checked ${PRICE_CHECKED}.`,
         },
         {
           q: "Are Doraemon Museum tickets sold only at Lawson?",

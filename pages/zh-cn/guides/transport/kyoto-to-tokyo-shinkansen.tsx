@@ -50,8 +50,12 @@ const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen";
 // C01 (4 Dec 2026): same direction as the English page — the smartEX Nozomi fare and the
 // median Nozomi time first (both re-read on the English page's sources on 4 Dec 2026).
-const TITLE = "京都到东京新干线 2026：¥13,970、2小时12分";
-const H1 = "京都到东京新干线 2026：希望号 ¥13,970、2 小时 12 分，购票方式与 JR Pass";
+// C01 23 Dec 2026 (second and last title change on this edition): GSC landed on the question "京都到东京新干线多久"
+// (9 impressions, 7.3), so the title, H1, og and JSON-LD lead with that question and answer it with the time and
+// fare. 2 h 12 min and ¥13,970 are the figures the zh-tw edition re-read on 19 Dec 2026 (JR Central traininfo and
+// the smartEX fare PDF, "As of April 1, 2025"). The "更新于" line now sits in the badges under the H1 only.
+const TITLE = "京都到东京新干线多久？2026：约2小时12分、¥13,970";
+const H1 = "京都到东京新干线多久？2026：约 2 小时 12 分、¥13,970，票价与订票方式";
 const DESC =
   "京都到东京新干线：希望号 2 小时 12 分、每小时 8–12 班，指定席 ¥13,970、自由席 ¥13,320，JR Pass 另付 ¥4,960。";
 
@@ -400,7 +404,7 @@ const arrivalRows = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "京都到东京新干线要坐多久？",
+    q: "京都到东京新干线多久？",
     a: `乘坐速度最快的车种希望号，车程约为 2 小时 12 分，不用换乘；在 JR东海 2026 年 11 月 27 日的京都站发车时刻表中，所有希望号的车程均为 2 小时 7 分至 2 小时 15 分。光号需要 2 小时 24 分至 2 小时 51 分，每站都停的回声号需要 3 小时 38 分。白天每小时有 8–12 班希望号，另有 2 班光号与 1 班回声号；开往东京的首班车 06:14 发车，末班车 21:38 发车、23:45 到达。核实日期为 ${TODAY}；车程因车次与日期略有不同。`,
   },
   {
@@ -566,7 +570,6 @@ export default function ZhCnKyotoToTokyoShinkansenPage({ updated }: { updated: P
 
       <section className={styles.hero}>
         <div className={styles.heroInner}>
-          <p className={styles.eyebrow}>更新于 {updatedLabel}</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
             从京都站出发：对比希望号、光号与回声号，以及通过 smartEX、车站和 Klook 购票的价格，并介绍如何选择东京地区的下车站点。
@@ -609,9 +612,9 @@ export default function ZhCnKyotoToTokyoShinkansenPage({ updated }: { updated: P
               </div>
             </div>
             <p className={styles.verdictText}>
-              从<strong>京都到东京</strong>可乘坐东海道新干线希望号（Nozomi），根据 JR东海 {TODAY} 的列车时刻信息，
-              不用换乘<strong>约 2 小时 12 分</strong>（最快 2 小时 7 分）。在 JR东海的 smartEX 上，希望号单程
-              <strong>指定席 {NOZOMI_RESERVED}</strong>、<strong>自由席 {NON_RESERVED}</strong>（成人、平常期；车站购票指定席
+<strong>京都到东京新干线约 2 小时 12 分</strong>：乘坐东海道新干线希望号（Nozomi）不用换乘（最快 2 小时 7 分），
+              JR东海 smartEX 单程<strong>指定席 {NOZOMI_RESERVED}</strong>（JR东海列车时刻与 smartEX 票价表，2026 年 12 月 19 日核对），
+              <strong>自由席 {NON_RESERVED}</strong>（成人、平常期；车站购票指定席
               {STATION_NOZOMI}）。07:00 至 21:00，京都站<strong>每小时有 8–12 班希望号开往东京</strong>，每天 151 班，另有每小时
               2 班光号（Hikari）与 1 班回声号（Kodama）。
             </p>

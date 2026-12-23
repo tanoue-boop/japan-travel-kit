@@ -3,7 +3,8 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../components/ProductTicketGuide";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
-import { santaMariaDayCruise, tempozanFerrisWheel } from "../../../lib/klook-links";
+import { santaMariaDayCruise, tempozanFerrisWheel, klookEsim, type KlookSameDayCard } from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { solaniwaOnsenTicket, nifrelTicket } from "../../../lib/klook-links-a35";
 
 // Task jtk-20261208-A35 (day 12, run 28 Nov 2026). Every figure is from Solaniwa Onsen's own page, read by node fetch on 28 Nov 2026:
@@ -13,10 +14,42 @@ import { solaniwaOnsenTicket, nifrelTicket } from "../../../lib/klook-links-a35"
 // under 4 free; yukata and towels included; bedrock bath A/B 1,100, C/D/E 1,320, adults only; private open-air
 // baths 8,800 / 12,100 / 15,400 per room for 90 minutes plus admission; closing days 9 Dec 2026, 13 Jan, 3 Feb and
 // 10 Mar 2027; bathing tax 150 extra for adults paying over 1,500). No Klook price is printed (Klook answers 403).
+// C01 (23 Dec 2026, first title change): GSC 24 Nov–21 Dec landed on "osaka bay tower solaniwa onsen ticket",
+// so the Osaka Bay Tower name and the adult price range lead the title. solaniwa.com/price/ and /access/ re-read
+// by node fetch on 23 Dec: every price above unchanged; closing days 13 Jan, 3 Feb, 10 Mar 2027; directly
+// connected to JR / Osaka Metro Bentencho Station (JR central north gate, Metro 2A exit), about 10 minutes by
+// train from Osaka (Umeda) Station. Solaniwa prices by ticket type (A–E) on its calendar, not weekday/holiday.
 const ROUTE = "/guides/attractions/solaniwa-onsen-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-23");
 const OFFICIAL = "https://solaniwa.com/price/";
 const HOURS = "https://solaniwa.com/price/";
+const ACCESS = "https://solaniwa.com/access/";
+const TITLE = "Solaniwa Onsen Osaka Bay Tower Tickets 2026: ¥2,310–¥3,630";
+
+// Same-day cards under the answer (no prices): the bay cruise, NIFREL and the eSIM.
+const SAME_DAY_CARDS: KlookSameDayCard[] = [
+  {
+    kind: "Before the baths",
+    label: santaMariaDayCruise.title,
+    why: "The Osaka Bay cruise leaves from Osakako on the same Osaka Metro Chuo Line as Bentencho.",
+    ctaLabel: "Check the Santa Maria cruise →",
+    url: santaMariaDayCruise.url,
+  },
+  {
+    kind: "Same day",
+    label: nifrelTicket.title,
+    why: "An indoor stop for the afternoon before an evening at the onsen on the cheaper after-5 p.m. rate.",
+    ctaLabel: "Check NIFREL tickets →",
+    url: nifrelTicket.url,
+  },
+  {
+    kind: "eSIM",
+    label: "Klook Japan eSIM",
+    why: "The ticket type of your date (A–E) is on Solaniwa's online calendar — check it on your phone before you go.",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+  },
+];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -28,22 +61,25 @@ export default function SolaniwaOnsenTicketsPage({ updated }: { updated: PageUpd
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Solaniwa Onsen tickets"
-      title="Solaniwa Onsen Tickets 2026: Prices, Hours & Night Rate"
-      description="Solaniwa Onsen Osaka 2026: adults ¥2,310–3,630 by date type, ¥1,980 after 5 p.m. on A/B days, children ¥1,320. Hours, closing days and the night rate."
-      h1={<>Solaniwa Onsen Tickets 2026: <br />Prices, Hours &amp; Night Rate</>}
+      title={TITLE}
+      description="Solaniwa Onsen Osaka Bay Tower tickets 2026: adults ¥2,310–¥3,630 by date type, ¥1,980 after 5 p.m. Open 11:00–23:00, direct from Bentencho Station."
+      h1={<>Solaniwa Onsen Osaka Bay Tower Tickets 2026: ¥2,310–¥3,630 <br />(Night Rate, Hours, Bentencho)</>}
       subtitle="What a day at the onsen theme park by Bentencho costs, which date type you will pay, and when the night rate starts."
       badges={[`Checked ${CHECKED}`, "From ¥2,310", "Yukata included"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="Going to Solaniwa? What else to book for the day" cards={SAME_DAY_CARDS} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>Adult admission to Solaniwa Onsen is ¥2,310 to ¥3,630</strong>, depending on the ticket type (A to E)
-            of your date on the official calendar. After 5 p.m. it drops to <strong>¥1,980 on A and B days</strong> and
-            ¥2,420 on C days. Children from 4 to elementary school age pay ¥1,320; under-4s are free.
+            <strong>Adult admission to Solaniwa Onsen Osaka Bay Tower is ¥2,310 to ¥3,630</strong>, set by the ticket
+            type (A to E) of your date on the official calendar rather than by weekday or weekend; it is open{" "}
+            <strong>11:00–23:00</strong> (last entry 22:00) and connected directly to JR and Osaka Metro Bentencho
+            Station, about 10 minutes by train from Osaka (Umeda).
           </p>
           <p className={styles.bodyText}>
-            It is open from 11 a.m. to 11 p.m. (last entry 10 p.m.). Yukata, towels and toiletries are included. The bath
-            tax of ¥150 is extra for adults. Klook sells an admission ticket. Solaniwa Onsen, checked {CHECKED}.
+            After 5 p.m. it drops to <strong>¥1,980 on A and B days</strong> and ¥2,420 on C days. Children from 4 to
+            elementary school age pay ¥1,320; under-4s are free. Yukata, towels and toiletries are included; the ¥150
+            bath tax is extra for adults. Klook sells an admission ticket. Solaniwa Onsen, checked {CHECKED}.
           </p>
         </>
       }
@@ -63,7 +99,7 @@ export default function SolaniwaOnsenTicketsPage({ updated }: { updated: PageUpd
       sections={[
         {
           label: "Price",
-          title: "How much is it?",
+          title: "How Much Is a Solaniwa Onsen Ticket?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Admission includes yukata, bath towels and the amenities. Over-70s pay ¥1,800 on any day. The bedrock bath
@@ -96,9 +132,11 @@ export default function SolaniwaOnsenTicketsPage({ updated }: { updated: PageUpd
           body: (
             <p className={styles.bodyText}>
               Daily from 11 a.m. to 11 p.m.; last entry is 10 p.m. and the large baths close at 10:30 p.m. A morning bath runs
-              from 6 a.m. to 9:30 a.m. (last entry 8:30). The next closing days are 9 December 2026, 13 January, 3 February
-              and 10 March 2027; there is no morning bath on those days or the day after.{" "}
-              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>.
+              from 6 a.m. to 9:30 a.m. (last entry 8:30). The next closing days are 13 January, 3 February and 10 March
+              2027; there is no morning bath on those days or the day after. It is directly connected to Bentencho Station
+              (JR central north gate, or Osaka Metro exit 2A).{" "}
+              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a> ·{" "}
+              <a href={ACCESS} target="_blank" rel="noopener" style={linkStyle}>Access</a>.
             </p>
           ),
           ctas: [{ href: solaniwaOnsenTicket.url, label: "Book the Solaniwa Onsen ticket on Klook →" }],
@@ -118,8 +156,16 @@ export default function SolaniwaOnsenTicketsPage({ updated }: { updated: PageUpd
       }
       faq={[
         {
-          q: "How much is Solaniwa Onsen?",
+          q: "How much is a Solaniwa Onsen Osaka Bay Tower ticket?",
           a: `Adult admission is ¥2,310 to ¥3,630 depending on the ticket type (A to E) of the day, and ¥1,980 after 5 p.m. on A and B days. Children 4 to elementary school age pay ¥1,320. Checked ${CHECKED}.`,
+        },
+        {
+          q: "Is Solaniwa Onsen cheaper on weekdays?",
+          a: `Prices follow the ticket type (A to E) printed for each date on Solaniwa's calendar, not a fixed weekday or weekend rate: A is ¥2,310 and E is ¥3,630 for adults. Check your date's type before you go. Checked ${CHECKED}.`,
+        },
+        {
+          q: "How do I get to Solaniwa Onsen?",
+          a: "It is in Osaka Bay Tower, directly connected to JR and Osaka Metro Bentencho Station, about 10 minutes by train from Osaka (Umeda) Station.",
         },
         {
           q: "What are the Solaniwa Onsen hours?",
@@ -131,7 +177,7 @@ export default function SolaniwaOnsenTicketsPage({ updated }: { updated: PageUpd
         },
         {
           q: "When is Solaniwa Onsen closed?",
-          a: "The coming closing days are 9 December 2026, 13 January 2027, 3 February 2027 and 10 March 2027.",
+          a: "The coming closing days are 13 January, 3 February and 10 March 2027.",
         },
         {
           q: "Is there a cheaper night rate?",

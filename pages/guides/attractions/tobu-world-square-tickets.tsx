@@ -3,7 +3,8 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../components/ProductTicketGuide";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
-import { nikkoWorldHeritageDayTour } from "../../../lib/klook-links";
+import { nikkoWorldHeritageDayTour, klookEsim, type KlookSameDayCard } from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { tobuWorldSquareTicket, edoWonderlandTicket, nikkoPassTobu } from "../../../lib/klook-links-a35";
 
 // Task jtk-20261202-A35 (day 6, run 28 Nov 2026). Every figure is from Tobu World
@@ -15,8 +16,40 @@ import { tobuWorldSquareTicket, edoWonderlandTicket, nikkoPassTobu } from "../..
 // regions), /park-guide/exhibit/ (1:25 scale) and /access/ (Tobu World Square Station;
 // about 2 hours by limited express from Asakusa; bus about 5 min from Kinugawa-Onsen
 // Station stop 3). No Klook price is printed (Klook answers with 403).
+// C01 (23 Dec 2026, first title change): GSC 24 Nov–21 Dec landed on "tobu world square tickets" and
+// "ticket price". tobuws.co.jp/ticket/ and /information/ re-read by node fetch on 23 Dec: same-day ticket
+// adult 2,800 / child 1,400 unchanged; the page lists advance-ticket sellers (KKday, NIKKO MaaS, TOBU MALL,
+// Kinugawa hotels, Kinugawa-Onsen and Tobu-Nikko tourist centres, Seven Ticket, Lawson Ticket, JTB leisure
+// ticket, Tobu Top Tours) but prints no separate advance price; December 9:30–16:00 daily, entry until one
+// hour before closing, closed 18–24 Jan 2027.
 const ROUTE = "/guides/attractions/tobu-world-square-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-23");
+const TITLE = "Tobu World Square Tickets 2026: ¥2,800 & Where to Buy Ahead";
+
+// Same-day cards under the answer (no prices): Edo Wonderland, the NIKKO PASS and the eSIM.
+const SAME_DAY_CARDS: KlookSameDayCard[] = [
+  {
+    kind: "Same day in Kinugawa",
+    label: edoWonderlandTicket.title,
+    why: "Edo Wonderland is in the same Kinugawa area — the park closes at 16:00 in winter, so pair it with an early start.",
+    ctaLabel: "Check Edo Wonderland tickets →",
+    url: edoWonderlandTicket.url,
+  },
+  {
+    kind: "Train from Tokyo",
+    label: nikkoPassTobu.title,
+    why: "The Tobu line from Asakusa runs through Kinugawa to Nikko; the pass covers the round trip.",
+    ctaLabel: "Check the NIKKO PASS →",
+    url: nikkoPassTobu.url,
+  },
+  {
+    kind: "eSIM",
+    label: "Klook Japan eSIM",
+    why: "For the Kinugawa bus and Tobu train times on the way back after the 16:00 close.",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+  },
+];
 const OFFICIAL = "https://www.tobuws.co.jp/ticket/";
 const HOURS = "https://www.tobuws.co.jp/information/";
 
@@ -30,22 +63,27 @@ export default function TobuWorldSquareTicketsPage({ updated }: { updated: PageU
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Tobu World Square Tickets"
-      title="Tobu World Square Tickets 2026: Price, Hours & Access"
-      description="Tobu World Square in Kinugawa is ¥2,800 for adults and ¥1,400 for children, open 9:30–16:00 in December: 102 landmarks at 1:25 scale, 2h from Asakusa."
-      h1={<>Tobu World Square Tickets 2026: <br />Price, Hours &amp; Access</>}
+      title={TITLE}
+      description="Tobu World Square tickets 2026: ¥2,800 adults, ¥1,400 children; no lower advance price listed. Open 9:30–16:00 in December, by bus from Kinugawa-Onsen."
+      h1={<>Tobu World Square Tickets 2026: ¥2,800 &amp; Where to Buy Ahead <br />(Hours, Access)</>}
       subtitle="The park of miniature world landmarks in Kinugawa, Nikko: prices, winter hours, the January closure and the train from Tokyo."
       badges={[`Checked ${CHECKED}`, "¥2,800 adult", "Kinugawa"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="Going to Kinugawa? What else to book for the day" cards={SAME_DAY_CARDS} />}
       answer={
         <>
           <p className={styles.bodyText}>
             A Tobu World Square ticket is <strong>¥2,800 for adults</strong> (junior high school and up) and ¥1,400
-            for children aged 4 and over. The park shows 102 buildings from 22 countries and regions at 1:25 scale.
+            for children aged 4 and over; in December 2026 the park is open <strong>9:30–16:00</strong> (entry until
+            15:00), and it is about 5 minutes by bus from stop 3 at Kinugawa-Onsen Station; the park also has its own
+            Tobu line station, Tobu World Square.
           </p>
           <p className={styles.bodyText}>
-            In December 2026 it is open <strong>9:30–16:00</strong> every day, with entry until one hour before
-            closing; it closes from 18 to 24 January 2027. It has its own station, Tobu World Square, about two
-            hours from Asakusa by limited express. Klook sells the ticket. Tobu World Square, checked {CHECKED}.
+            <strong>Buying ahead does not lower the price</strong>: the official ticket page shows only the ¥2,800
+            same-day price and lists the advance sellers (Kinugawa hotels, the Kinugawa-Onsen and Tobu-Nikko tourist
+            centres, Seven Ticket, Lawson Ticket, JTB and others) without a separate advance price. The park shows 102
+            buildings from 22 countries and regions at 1:25 scale and closes from 18 to 24 January 2027. Klook sells the
+            ticket too. Tobu World Square, checked {CHECKED}.
           </p>
         </>
       }
@@ -65,7 +103,7 @@ export default function TobuWorldSquareTicketsPage({ updated }: { updated: PageU
       sections={[
         {
           label: "Price",
-          title: "How much is Tobu World Square?",
+          title: "How Much Is a Tobu World Square Ticket?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Adult covers junior high school and up; children are 4 and over. With a disability certificate the
@@ -120,8 +158,12 @@ export default function TobuWorldSquareTicketsPage({ updated }: { updated: PageU
       }
       faq={[
         {
-          q: "How much is Tobu World Square?",
+          q: "How much is a Tobu World Square ticket?",
           a: `¥2,800 for adults (junior high and up) and ¥1,400 for children aged 4 and over. Checked ${CHECKED}.`,
+        },
+        {
+          q: "Are Tobu World Square advance tickets cheaper?",
+          a: `Not on the official ticket page, which shows one price (¥2,800 adult, ¥1,400 child) and lists where advance tickets are sold — Kinugawa hotels, the Kinugawa-Onsen and Tobu-Nikko tourist centres, Seven Ticket, Lawson Ticket and JTB — without a lower advance price. Checked ${CHECKED}.`,
         },
         {
           q: "What are the opening hours in winter?",

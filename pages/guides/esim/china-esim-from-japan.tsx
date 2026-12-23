@@ -57,8 +57,8 @@ const faq: FaqItem[] = [
 ];
 
 const related = [
-  { href: "/guides/esim/japan-china-esim", label: "eSIM for Japan and China: No-VPN Plans & Prices" },
-  { href: "/guides/esim/asia-esim-japan-trip", label: "Asia eSIM for a Japan Trip: Taiwan, Hong Kong, Thailand" },
+  { href: "/guides/esim/japan-china-esim", label: "Best eSIM for China and Japan: Google Without a VPN" },
+  { href: "/guides/esim/asia-esim-japan-trip", label: "Asia eSIM for a Japan Trip: One Plan for 18 Places" },
   { href: "/guides/esim/japan-korea-esim", label: "Japan and Korea eSIM: One eSIM or Two?" },
   { href: "/guides/esim/how-to-set-up-esim-japan", label: "How to Set Up an eSIM for Japan" },
 ];

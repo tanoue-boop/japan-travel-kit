@@ -908,7 +908,7 @@ export default function KoTokyoSightseeingBusTourPage({ updated }: { updated: Pa
             { href: "/guides/attractions/tokyo-bike-tour", title: "도쿄 자전거 투어(2026): 전기자전거, 야간 투어, 자전거 규칙(영어)" },
             { href: "/guides/attractions/where-to-stay-in-tokyo", title: "도쿄 숙소 지역 추천(영어)" },
             { href: "/ko/guides/attractions/tokyo-skytree-tickets", title: "도쿄 스카이트리 티켓(2026): 요금과 플로어 350·450 선택" },
-            { href: "/ko/guides/attractions/tokyo-go-kart", title: "도쿄 고카트 2026: 가격, 국제운전면허증, 코스" },
+            { href: "/ko/guides/attractions/tokyo-go-kart", title: "도쿄 고카트 가격 2026: ¥5,000부터, 국제운전면허 필요" },
           ]}
         />
 

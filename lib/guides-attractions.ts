@@ -1479,7 +1479,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/betty-smith-jeans-making-experience",
     badge: "Experience",
-    title: "Betty Smith Jeans Making Experience: Price & Booking",
+    title: "Betty Smith Jeans Making 2026: ¥11,000, Booking & From Osaka",
     desc: "Make your own jeans in Kojima, Okayama: from ¥11,000 or ¥24,200 (DENIM WORKS), taken home the same day.",
     group: "experiences",
     city: "other",
@@ -1658,7 +1658,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/tobu-world-square-tickets",
     badge: "Tickets",
-    title: "Tobu World Square Tickets 2026: Price, Hours & Access",
+    title: "Tobu World Square Tickets 2026: ¥2,800 & Where to Buy Ahead",
     desc: "Kinugawa: 102 landmarks at 1:25 scale, ¥2,800 for adults; 9:30–16:00 in December, closed 18–24 January 2027.",
     group: "parks",
     city: "other",
@@ -1739,7 +1739,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/arima-onsen-taiko-no-yu",
     badge: "Tickets",
-    title: "Taiko no Yu Arima Onsen 2026: Price, Hours & Access",
+    title: "Taiko-no-Yu (Taikounoyu) Arima Onsen 2026: ¥2,750 & Hours",
     desc: "Arima, Kobe: ¥2,750 weekdays, ¥2,970 weekends, ¥3,300 at New Year for adults; 10:00–22:00; next closed 6 January 2027.",
     group: "tickets",
     city: "osaka",
@@ -2145,7 +2145,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/solaniwa-onsen-tickets",
     badge: "Onsen",
-    title: "Solaniwa Onsen Tickets 2026: Prices, Hours & Night Rate",
+    title: "Solaniwa Onsen Osaka Bay Tower Tickets 2026: ¥2,310–¥3,630",
     desc: "Osaka Bay Tower onsen park: adults ¥2,310–3,630 by date type (A–E), ¥1,980 after 17:00 on A/B days, children ¥1,320; 11:00–23:00.",
     group: "experiences",
     city: "osaka",
@@ -2201,7 +2201,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/fujiko-f-fujio-museum-tickets",
     badge: "Museum",
-    title: "Doraemon Museum (Fujiko F. Fujio Museum) Tickets 2026: Price",
+    title: "Fujiko F Fujio Museum Tickets (Doraemon Museum) 2026: ¥1,000",
     desc: "Doraemon museum in Kawasaki: ¥1,000 for adults, ¥700 for teens, ¥500 from age 4; timed entry only, no tickets at the door.",
     group: "tickets",
     city: "tokyo",

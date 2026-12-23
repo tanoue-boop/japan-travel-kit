@@ -45,10 +45,15 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/transport/tokyo-to-osaka-night-bus";
-const H1 = "東京到大阪夜行巴士：票價與座位比較";
-const TITLE = "東京到大阪夜行巴士：票價、座位、WILLER 與 JR Dream 號比較";
+// C01 23 Dec 2026 (first title change on this edition): GSC landed on "dream relier", "jr 夜行バス 東京 大阪"
+// and "東京 から大阪 夜行バス 値段", so the title, H1, og and JSON-LD headline are one string leading with
+// 東京到大阪夜行巴士比較, the lowest fare and JR's own service name Dream Relier (ドリームルリエ). Fares are the
+// page's operator figures (JR Bus Kanto fare ranges, WILLER TRAVEL calendar, checked 4 Dec 2026); the
+// "updated" line now sits under the H1 instead of above it.
+const TITLE = "東京到大阪夜行巴士比較 2026：¥3,000起、Dream Relier";
+const H1 = TITLE;
 const DESC =
-  "東京到大阪夜行巴士約 8 至 10 小時，12 月每晚最便宜座位 ¥3,000–¥8,900（新幹線 ¥13,870），6:00–7:30 抵達大阪。上下車地點、行李規定與抵達當天早上的安排。";
+  "東京到大阪夜行巴士單程約 ¥3,000–¥15,000，Dream Relier 半包廂最高 ¥19,000，車程 8–10 小時。";
 
 const CHECKED = dateLabel("2026-12-04", LOCALE);
 
@@ -315,7 +320,6 @@ export default function ZhTwTokyoToOsakaNightBusPage({ updated }: { updated: Pag
 
       <section className={styles.hero}>
         <div className={styles.heroInner}>
-          <p className={styles.eyebrow}>{updatedLabel}更新</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
             從東京到大阪最便宜的方式是搭夜行巴士。整理各日期的票價、該訂哪種座位，以及能否攜帶行李箱搭車。
@@ -353,7 +357,7 @@ export default function ZhTwTokyoToOsakaNightBusPage({ updated }: { updated: Pag
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>東京到大阪夜行巴士</strong>車程約 8 至 10 小時，大約 20:30 至 1:00 出發，6:00 至 9:00 抵達大阪。在 WILLER TRAVEL
+              <strong>東京到大阪夜行巴士單程約 ¥3,000 至 ¥15,000</strong>，最貴的是 JR 的 Dream Relier（ドリームルリエ）半包廂座位，最高 ¥19,000；車程約 8 至 10 小時，大約 20:30 至 1:00 出發，6:00 至 9:00 抵達大阪。在 WILLER TRAVEL
               的搜尋結果中，12 月各晚班次的最低票價為 ¥3,000–¥8,900；JR 每排 4 座的青春 Eco Dream 號依日期 ¥3,300–¥12,500。與新幹線自由席
               ¥13,870 相比，搭<strong>夜行巴士</strong>可省下約 ¥5,000–¥10,900 以及一晚住宿費。營運業者公布的價格，確認日期：{CHECKED}。
             </p>

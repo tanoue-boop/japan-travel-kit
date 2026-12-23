@@ -270,7 +270,11 @@ const otaruSameTrip: KlookTripPrepItem[] = [
   },
 ];
 
-const TITLE = "삿포로 오타루 당일치기 2027: JR 35분·¥800 코스";
+// C01 23 Dec 2026 (first title change on this edition): GSC landed on "오타루 당일치기" (8 impressions, 9.0) and
+// "삿포로 오타루 당일치기", and Google showed the breadcrumb / update line instead of the H1. Title = H1 = og =
+// JSON-LD headline now read the same, leading with 삿포로 오타루 당일치기 2026, then the JR train name
+// (쾌속 에어포트) with the JR Hokkaido time and fare already on the page; the update line stays only in the badges.
+const TITLE = "삿포로 오타루 당일치기 2026: 쾌속 에어포트 35분·¥800";
 const DESC =
   "삿포로 오타루 당일치기는 JR로 약 35분, 편도 ¥800, 예약 불필요. 운하·사카이마치·스시 반나절 오타루 여행 코스와 요이치 투어.";
 
@@ -297,10 +301,7 @@ export default function OtaruDayTripFromSapporoKoPage({ updated }: { updated: Pa
 
       <section className={styles.hero}>
         <div className={styles.heroInner}>
-          <p className={styles.eyebrow}>업데이트 {monthLabel(updated.iso, LOCALE)}</p>
-          <h1 className={styles.heroTitle}>
-            삿포로 오타루 당일치기: <br />JR 35분·¥800, 오타루 여행 코스와 머물 시간
-          </h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
             1시간에 여러 편 다니는 열차로 {JR_FAST}, {JR_FARE}입니다. 운하는 30분이면 충분하고, 나머지 시간은 사카이마치, 스시 가게, 원한다면 위스키 증류소에 씁니다.
           </p>
@@ -319,7 +320,7 @@ export default function OtaruDayTripFromSapporoKoPage({ updated }: { updated: Pa
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>삿포로 오타루 당일치기</strong>는 JR 쾌속 에어포트로 편도 <strong>약 35분</strong>, 성인 편도 <strong>{JR_FARE}</strong>이며 좌석을 예약할 필요가 없습니다(JR 홋카이도, 확인일 {LAST_CHECKED}). 반나절이면 운하와 사카이마치 거리를 둘러보고 초밥으로 점심 식사를 할 수 있으며, 하루 일정이라면 40분 운하 크루즈를 더할 수 있습니다. 요이치의 닛카 증류소, 스키장, 스노 파크를 더할 때만 투어를 예약하세요.
+            <strong>삿포로 오타루 당일치기</strong>는 삿포로역에서 JR 쾌속 에어포트로 편도 <strong>약 35분</strong>, 성인 편도 <strong>{JR_FARE}</strong>이며 좌석을 예약할 필요가 없습니다(JR 홋카이도, 확인일 {LAST_CHECKED}). 반나절이면 운하와 사카이마치 거리를 둘러보고 초밥으로 점심 식사를 할 수 있으며, 하루 일정이라면 40분 운하 크루즈를 더할 수 있습니다. 요이치의 닛카 증류소, 스키장, 스노 파크를 더할 때만 투어를 예약하세요.
           </p>
         </section>
 

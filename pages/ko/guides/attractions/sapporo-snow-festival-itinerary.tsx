@@ -609,7 +609,7 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
           items={[
             { href: "/ko/guides/attractions/sapporo-snow-festival-tours", title: "2027 삿포로 눈축제 기간·일정: 2월 4~11일, 입장 무료" },
             { href: "/guides/attractions/sapporo-3-day-itinerary", title: "삿포로 3일 일정(2027): 겨울, 오타루, 아사히야마 (영어)" },
-            { href: "/ko/guides/attractions/otaru-day-trip-from-sapporo", title: "삿포로 오타루 당일치기 2027: JR 35분·¥800 코스" },
+            { href: "/ko/guides/attractions/otaru-day-trip-from-sapporo", title: "삿포로 오타루 당일치기 2026: 쾌속 에어포트 35분·¥800" },
             { href: "/guides/attractions/hokkaido-5-day-winter-itinerary", title: "홋카이도 겨울 5일 일정(2026-27): 코스 2가지와 비용 (영어)" },
             { href: "/guides/attractions/where-to-stay-in-sapporo", title: "삿포로 숙소 위치: 오도리, 삿포로역, 스스키노 비교 (영어)" },
             { href: "/ko/guides/attractions/sapporo-ski-day-trip", title: "삿포로 스키장 당일치기 2026-27: 데이네 40분, 키로로, 루스츠" },

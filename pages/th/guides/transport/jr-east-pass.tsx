@@ -45,10 +45,14 @@ import Stay22Map from "../../../../components/Stay22Map";
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/transport/jr-east-pass";
-const TITLE = "JR East Pass 2026 ราคาใหม่ ¥35,000 แผนที่ คุ้มไหม";
+// C01 (23 Dec 2026, second and last title change on this edition): GSC landed on "jr east pass ราคา", and the
+// result title Google showed was the "อัปเดต ธันวาคม 2026" line above the H1. Title = H1 = og = JSON-LD headline
+// now lead with JR East Pass + ราคา + 2026 (the check-i18n term), then the official 5-day price; the
+// "อัปเดต" line moved under the H1. Prices are the page's own (JR East pass page re-read 16 Dec 2026).
+const TITLE = "JR East Pass ราคา 2026: ¥35,000 (5 วัน)";
 const H1 = TITLE;
 const DESC =
-  "JR East Pass ใหม่ 5 วัน ¥35,000 / 10 วัน ¥50,000 แทนพาสโทโฮคุ นากาโนะ นีงาตะ";
+  "JR East Pass 5 วัน ¥35,000 / 10 วัน ¥50,000 ใช้ทั่วโทโฮคุ นากาโนะ นีงาตะ คุ้มไหม";
 
 // R02 (16 Dec 2026): coverage (✓/✗/extra), break-even and JR East-South Hokkaido tables from
 // components/JrEastPassExtras.tsx (same figures as the English page), opening answer and FAQ synced.
@@ -388,8 +392,8 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
 
       <section className={styles.hero}>
         <div className={styles.heroInner}>
-          <p className={styles.eyebrow}>อัปเดต {updatedLabel}</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
+          <p className={styles.eyebrow}>อัปเดต {updatedLabel}</p>
           <p className={styles.heroSubtitle}>
             ตั้งแต่เดือนมีนาคม 2026 สามารถเดินทางทั่วญี่ปุ่นตะวันออกได้ด้วยพาสเพียงใบเดียว สรุปราคา JR East Pass เส้นทางที่ใช้ได้ และกรณีที่ Tokyo Wide Pass หรือ JR Pass คุ้มกว่า
           </p>
@@ -430,7 +434,7 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR East Pass</strong> ราคา <strong>{PASS_5}</strong> สำหรับ 5 วันติดต่อกัน หรือ <strong>{PASS_10}</strong> สำหรับ 10 วัน (เด็ก ¥17,500 / ¥25,000) ใช้ได้กับรถไฟ JR East ทุกขบวนในตู้ธรรมดา ไปได้ถึง <strong>ชินอาโอโมริ อาคิตะ ชินโจ นีงาตะ และโจเอ็ตสึเมียวโค</strong> ด้วยชินคันเซ็น (รวมคารุอิซาวะและนากาโนะ) ไปนิกโกและคินุงาวะออนเซ็นด้วยรถด่วน JR–Tobu และถึงมัตสึโมโตะ อิโต และโชชิที่ขอบแผนที่ <strong>ไม่ครอบคลุม</strong> ชินคันเซ็นโทไกโดและฮอกไกโด อิซุคิวโค ฟูจิคิว รถไฟใต้ดิน และรถบัสทางด่วน ส่วน Green Car ต้องจ่ายเพิ่ม คุ้มสำหรับโตเกียว ⇄ ชินอาโอโมริไป-กลับ (ตั๋ว ¥35,820) หรือวงโตเกียว → เซ็นได → ชินอาโอโมริ ({LOOP_TOTAL}) แต่ไม่คุ้มสำหรับโตเกียว ⇄ เซ็นได (¥22,860) หรือโตเกียว ⇄ นากาโนะ (¥16,500) ไป-กลับ ตรวจสอบเมื่อ {CHECKED}
+              <strong>JR East Pass ราคา</strong> <strong>{PASS_5}</strong> สำหรับ 5 วันติดต่อกัน หรือ <strong>{PASS_10}</strong> สำหรับ 10 วัน (เด็ก ¥17,500 / ¥25,000) ใช้ได้กับรถไฟ JR East ทุกขบวนในตู้ธรรมดา ไปได้ถึง <strong>ชินอาโอโมริ อาคิตะ ชินโจ นีงาตะ และโจเอ็ตสึเมียวโค</strong> ด้วยชินคันเซ็น (รวมคารุอิซาวะและนากาโนะ) ไปนิกโกและคินุงาวะออนเซ็นด้วยรถด่วน JR–Tobu และถึงมัตสึโมโตะ อิโต และโชชิที่ขอบแผนที่ <strong>ไม่ครอบคลุม</strong> ชินคันเซ็นโทไกโดและฮอกไกโด อิซุคิวโค ฟูจิคิว รถไฟใต้ดิน และรถบัสทางด่วน ส่วน Green Car ต้องจ่ายเพิ่ม คุ้มสำหรับโตเกียว ⇄ ชินอาโอโมริไป-กลับ (ตั๋ว ¥35,820) หรือวงโตเกียว → เซ็นได → ชินอาโอโมริ ({LOOP_TOTAL}) แต่ไม่คุ้มสำหรับโตเกียว ⇄ เซ็นได (¥22,860) หรือโตเกียว ⇄ นากาโนะ (¥16,500) ไป-กลับ ตรวจสอบเมื่อ {CHECKED}
             </p>
             <p className={styles.verdictText}>
               ตั้งแต่ 14 มีนาคม 2026 เป็นพาสใบเดียวสำหรับพื้นที่ JR East ทั้งหมด มาแทน <strong>พาสพื้นที่โทโฮคุ ({OLD_TOHOKU}) และพาสพื้นที่นากาโนะ–นีงาตะ ({OLD_NAGANO})</strong> ซึ่งเลิกขายเมื่อ 13 มีนาคม 2026 รวม Narita Express และ Tokyo Monorail ด้วย (ค่าโดยสารจากสนามบินนาริตะและสนามบินฮาเนดะเข้าโตเกียวโดยไม่ใช้พาส ดูได้ใน <Link href="/th/guides/transport/tokyo-airport-transfer" style={textLink}>คู่มือการเดินทางจากสนามบินเข้าโตเกียว</Link>) พาสนี้เหมาะสำหรับการเที่ยวภูมิภาคโทโฮคุและการเดินทางระยะไกล หากพักในโตเกียวและเที่ยวแบบไปเช้าเย็นกลับในภูมิภาคคันโต 3 วัน <Link href="/th/guides/transport/tokyo-wide-pass" style={textLink}>JR Tokyo Wide Pass</Link> ราคา ¥16,000 ถูกกว่า ถ้าเที่ยวทั่วญี่ปุ่น เลือก JR Pass 7 วัน ¥53,000
@@ -711,7 +715,7 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
           items={[
             { href: "/guides/attractions/ginzan-onsen-tour", title: "ทัวร์กินซังออนเซ็น (2026–27): ไปกลับ ฤดูหนาว และตะเกียงแก๊ส (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/zao-snow-monsters-tour", title: "ทัวร์ซาโอะ จูเฮียว สโนว์มอนสเตอร์ 2026-27: ฤดูกาล กระเช้าลอยฟ้า และวิธีเดินทาง" },
-            { href: "/th/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass ราคา ¥35,000" },
+            { href: "/th/guides/transport/hokuriku-arch-pass", title: "Hokuriku Arch Pass ราคา 2026: ¥35,000 7 วัน" },
             { href: "/th/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: ราคา ¥16,000 ใช้ที่ไหนได้ คุ้มไหม" },
             { href: "/th/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่ และคุ้มไหม" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "ชินคันเซ็นโตเกียว–คานาซาวะ (2026): เวลา ราคา พาส (ภาษาอังกฤษ)" },

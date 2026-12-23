@@ -418,7 +418,7 @@ export default function ThKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
         },
       ]}
       related={[
-        { href: "/th/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass ราคา ¥35,000" },
+        { href: "/th/guides/transport/hokuriku-arch-pass", title: "Hokuriku Arch Pass ราคา 2026: ¥35,000 7 วัน" },
         { href: "/guides/transport/hokuriku-area-pass", title: "JR Hokuriku Pass 2026: Arch, Kansai-Hokuriku และ Area Pass (ภาษาอังกฤษ)" },
         { href: "/guides/transport/takayama-hokuriku-area-pass", title: "Takayama-Hokuriku Area Pass 2026: ราคาและรถบัสชิราคาวาโกะ (ภาษาอังกฤษ)" },
         { href: "/guides/transport/jr-west-all-area-pass", title: "JR-WEST All Area Pass 2026: ¥26,000 สำหรับ 7 วัน (ภาษาอังกฤษ)" },

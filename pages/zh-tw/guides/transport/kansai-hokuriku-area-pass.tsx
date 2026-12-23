@@ -31,6 +31,10 @@ import { JRWEST_PASS_BASE } from "../../../../lib/jrwest-pass-facts";
 // R01 17 Dec 2026 sync (task jtk-20261217-R01): same answer, stats, sections (price, trains covered / not
 // covered incl. the area-map lines, seat reservations, Osaka–Kanazawa break-even with hotel blocks, 3-pass
 // comparison, refunds) and FAQ as the English page; JR West pages re-read 17 Dec 2026.
+// C01 23 Dec 2026 (first title change on this edition): GSC landed on "jr關西北陸地區鐵路周遊券" and
+// "關西北陸周遊券", so the title, H1, og and JSON-LD lead with JR West's own name 關西&北陸地區鐵路周遊券
+// prefixed JR, then ¥19,000 and 7天. JR West's tc pass page re-read by node fetch on 23 Dec: 19,000 / 9,500
+// yen, 7 days — unchanged. Only the title, description, H1 and first sentence changed; structure unchanged.
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/transport/kansai-hokuriku-area-pass";
 const CHECKED_ISO = "2026-12-17";
@@ -68,16 +72,16 @@ export default function ZhTwKansaiHokurikuAreaPassPage({ updated }: { updated: P
       route={ROUTE}
       category={{ name: "Transport", href: "/guides/transport" }}
       crumb="關西&北陸地區鐵路周遊券"
-      title="關西&北陸地區鐵路周遊券價格 ¥19,000：雷鳥號與路線圖"
-      description="關西&北陸地區鐵路周遊券價格：7 天成人 ¥19,000、兒童 ¥9,500。搭雷鳥號與北陸新幹線到金澤的路線圖，以及什麼行程才划算。"
-      h1={<>關西&amp;北陸地區鐵路周遊券 2026 價格 ¥19,000：<br />路線圖、雷鳥號與是否划算？</>}
+      title="JR關西&北陸地區鐵路周遊券 2026：¥19,000、7天與路線圖"
+      description="JR關西&北陸地區鐵路周遊券 2026：成人 ¥19,000、兒童 ¥9,500，連續 7 天，從關西機場、大阪、京都到金澤、富山，含雷鳥號。"
+      h1="JR關西&北陸地區鐵路周遊券 2026：¥19,000、7天與路線圖（雷鳥號、是否划算）"
       subtitle="JR 西日本從關西機場、大阪、京都到福井、金澤、富山的 7 天周遊券：多少錢、路線圖範圍到哪裡、什麼行程比按區間單獨購票便宜，以及與北陸拱型鐵路周遊券的差別。"
       badges={[`${CHECKED} 確認`, "¥19,000，7 天", "僅限外國旅客"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            關西&amp;北陸地區鐵路周遊券<strong>成人 ¥19,000、兒童（6～11 歲）¥9,500</strong>，可<strong>連續使用 7 天</strong>，搭乘從關西機場、大阪、京都到福井、金澤、富山的 JR 西日本，包含雷鳥號（THUNDERBIRD）與<strong>敦賀–上越妙高北陸新幹線</strong>的指定席，以及<strong>新大阪–岡山的山陽新幹線</strong>。大阪 ⇄ 金澤單純來回，用 JR 西日本的 HOKURIKU One-way Ticket 只要 ¥16,000；加上來回都搭 HARUKA（單獨購票共 ¥19,800），或加上富山（關西機場 → 京都 → 金澤 → 富山 → 大阪共 ¥21,090），周遊券就比較划算。
+            JR關西&amp;北陸地區鐵路周遊券<strong>成人 ¥19,000、兒童（6～11 歲）¥9,500</strong>，可<strong>連續使用 7 天</strong>（JR 西日本繁體中文官網，{dateLabel("2026-12-23", LOCALE)}再次確認），搭乘從關西機場、大阪、京都到福井、金澤、富山的 JR 西日本，包含雷鳥號（THUNDERBIRD）與<strong>敦賀–上越妙高北陸新幹線</strong>的指定席，以及<strong>新大阪–岡山的山陽新幹線</strong>。大阪 ⇄ 金澤單純來回，用 JR 西日本的 HOKURIKU One-way Ticket 只要 ¥16,000；加上來回都搭 HARUKA（單獨購票共 ¥19,800），或加上富山（關西機場 → 京都 → 金澤 → 富山 → 大阪共 ¥21,090），周遊券就比較划算。
           </p>
           <p className={styles.bodyText}>
             這張周遊券無法搭乘到東京（上越妙高以東的北陸新幹線，以及含京都 ⇄ 新大阪在內的東海道新幹線都不在範圍內），也不含前往白川鄉的巴士。劃位免費：可在售票機劃位 6 次，之後到 JR 售票櫃檯劃位。僅限以「短期停留」身分入境的外國護照持有人使用。依 JR 西日本周遊券頁面，{CHECKED} 確認（頁尾仍標示資訊為 2024 年 8 月 1 日當時）。

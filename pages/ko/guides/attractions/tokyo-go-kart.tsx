@@ -42,10 +42,14 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/tokyo-go-kart";
-const TITLE = "도쿄 고카트 2026: 가격, 국제운전면허증, 코스";
-const H1 = "도쿄 고카트 2026: 가격, 국제운전면허증, 코스 정리";
+// C01 23 Dec 2026 (first title change on this edition): GSC landed on "도쿄 고카트 가격" (11 impressions, 8.5)
+// and "도쿄 고 카트 가격", and Google showed the "업데이트" line above the H1 as the result title. Title = H1 = og =
+// JSON-LD headline now lead with 도쿄 고카트 가격, then the lowest official price and the licence answer; the
+// update line stays only in the badges under the H1. Prices are the page's own (Street Kart official tables).
+const TITLE = "도쿄 고카트 가격 2026: ¥5,000부터, 국제운전면허 필요";
+const H1 = TITLE;
 const DESC =
-  "도쿄 고카트는 공식 요금표 기준 1인 ¥5,000~¥25,000입니다. 1949년 제네바 협약 국제운전면허증, 자국 운전면허증, 여권이 필요합니다.";
+  "도쿄 고카트 가격은 공식 요금표 기준 1인 ¥5,000~¥25,000. 1949년 제네바 협약 국제운전면허증, 자국 면허증, 여권이 필요합니다.";
 
 const LAST_CHECKED = "2026-11-15";
 const CHECKED = dateLabel(LAST_CHECKED, LOCALE);
@@ -274,7 +278,6 @@ export default function KoTokyoGoKartPage({ updated }: { updated: PageUpdated })
 
       <section className={styles.hero}>
         <div className={styles.heroInner}>
-          <p className={styles.eyebrow}>{updatedLabel} 업데이트</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
             일반 도로를 달릴 수 있는 고카트를 직접 운전해 도쿄 타워, 레인보우 브리지 일대 등 도쿄의 명소를 지나는 투어입니다.
@@ -295,7 +298,8 @@ export default function KoTokyoGoKartPage({ updated }: { updated: PageUpdated })
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            도쿄에서 고카트를 운전하려면 일본 운전면허증, 또는 자국 운전면허증과 <strong>1949년 제네바 협약</strong>에 따라 발급된
+            <strong>도쿄 고카트 가격은 스트리트 카트 공식 요금표 기준 1인 ¥5,000~¥25,000</strong>이고, 한국 운전면허증만으로는 탈 수
+            없어 <strong>1949년 제네바 협약 국제운전면허증</strong>을 출국 전에 받아 가야 합니다. 도쿄에서 고카트를 운전하려면 일본 운전면허증, 또는 자국 운전면허증과 <strong>1949년 제네바 협약</strong>에 따라 발급된
             책자형 국제운전면허증, 여권이 필요합니다. 1968년 비엔나 협약에 따라 발급된 국제운전면허증만으로는 인정되지 않습니다. 스트리트
             카트의 2026년 11월 공식 요금표 기준 1시간 코스의 최저 요금은 1인당 <strong>¥5,000</strong>(아사쿠사),{" "}
             <strong>¥9,000</strong>(아키하바라), <strong>¥16,000</strong>(시부야)이고, 1.5~2시간 코스는{" "}

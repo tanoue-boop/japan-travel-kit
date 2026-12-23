@@ -398,7 +398,7 @@ const copy: TravelInsuranceCopy = {
   },
   faq,
   related: [
-    { href: "/zh-cn/guides/money/japan-ski-travel-insurance", title: "日本滑雪 旅游保险推荐 2026：单板、雪道外与北海道亲子滑雪" },
+    { href: "/zh-cn/guides/money/japan-ski-travel-insurance", title: "日本滑雪保险推荐 2026：雪道外保不保，US$62.72 起" },
     { href: "/guides/money/safetywing-vs-heymondo-japan", title: "日本旅游 SafetyWing vs Heymondo（英文）" },
     { href: "/zh-cn/guides/money/best-travel-card-japan", title: "日本旅游银行卡推荐 2026：澳大利亚、英国、美国怎么选" },
     { href: "/guides/money/japan-travel-budget", title: "日本旅游预算 2026（英文）" },
