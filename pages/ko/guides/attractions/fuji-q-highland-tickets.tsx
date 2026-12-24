@@ -864,8 +864,8 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             가까운 가와구치코 호숫가에는 왕복 ¥1,200인{" "}
-            <Link href="/guides/attractions/mt-fuji-panoramic-ropeway-tickets" hrefLang="en" style={linkStyle}>
-              후지산 파노라마 로프웨이(영어)
+            <Link href="/ko/guides/attractions/mt-fuji-panoramic-ropeway-tickets" style={linkStyle}>
+              후지산 파노라마 로프웨이
             </Link>
             와 평일 ¥1,800인{" "}
             <Link href="/guides/attractions/kawaguchiko-music-forest-museum-tickets" hrefLang="en" style={linkStyle}>

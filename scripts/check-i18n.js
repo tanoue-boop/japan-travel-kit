@@ -980,6 +980,15 @@ const SEARCH_TERMS = {
     ko: "후지텐 스노우 리조트",
     th: "Fujiten Snow Resort",
   },
+  // Added 2026-12-24 (TR01, jtk-20261225): Mt. Fuji Panoramic Ropeway as the market results write it — 후지산
+  // 파노라마 로프웨이 (gltjp ko, japan.travel ko, livejapan ko), 富士山全景纜車 / 富士山全景缆车 (gltjp zh-hant,
+  // japan.travel tw, bring-you; gltjp zh-hans, bring-you zh-hans) and กระเช้าลอยฟ้า in Thai (japan.travel th, gltjp th).
+  "/guides/attractions/mt-fuji-panoramic-ropeway-tickets": {
+    "zh-tw": "富士山全景纜車",
+    "zh-cn": "富士山全景缆车",
+    ko: "후지산 파노라마 로프웨이",
+    th: "กระเช้าลอยฟ้า",
+  },
   // Added 2026-12-23 (TR03, jtk-20261224): booking Shinkansen tickets online as each market searches it —
   // 신칸센 예약 방법 (Korea), 新幹線訂票 (Taiwan / Hong Kong), 新干线订票 (Singapore / Malaysia) and
   // จองตั๋วชินคันเซ็น (Thailand).

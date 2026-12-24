@@ -282,7 +282,7 @@ export default function KoFujitenLiftTicketPage({ updated }: { updated: PageUpda
       related={[
         { href: "/ko/guides/attractions/tokyo-snow-day-trip", title: "도쿄 근교 스키장 당일치기" },
         { href: "/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "가와구치코 당일치기" },
-        { href: "/guides/attractions/mt-fuji-panoramic-ropeway-tickets", title: "후지산 파노라마 로프웨이(영어)" },
+        { href: "/ko/guides/attractions/mt-fuji-panoramic-ropeway-tickets", title: "후지산 파노라마 로프웨이" },
         { href: "/guides/attractions/karuizawa-prince-ski-lift-ticket", title: "가루이자와 프린스 리프트권(영어)" },
       ]}
       banner={{

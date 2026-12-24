@@ -774,7 +774,7 @@ export default function ThFujiQHighlandTicketsPage({ updated }: { updated: PageU
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            สถานที่ท่องเที่ยวใกล้เคียงริมทะเลสาบคาวากุจิ ได้แก่ <Link href="/guides/attractions/mt-fuji-panoramic-ropeway-tickets" hrefLang="en" style={linkStyle}>กระเช้า Mt. Fuji Panoramic Ropeway (ภาษาอังกฤษ)</Link> ราคาไป-กลับ ¥1,200 และ <Link href="/guides/attractions/kawaguchiko-music-forest-museum-tickets" hrefLang="en" style={linkStyle}>Kawaguchiko Music Forest Museum (ภาษาอังกฤษ)</Link> ราคา ¥1,800 ในวันธรรมดา
+            สถานที่ท่องเที่ยวใกล้เคียงริมทะเลสาบคาวากุจิ ได้แก่ <Link href="/th/guides/attractions/mt-fuji-panoramic-ropeway-tickets" style={linkStyle}>กระเช้า Mt. Fuji Panoramic Ropeway</Link> ราคาไป-กลับ ¥1,200 และ <Link href="/guides/attractions/kawaguchiko-music-forest-museum-tickets" hrefLang="en" style={linkStyle}>Kawaguchiko Music Forest Museum (ภาษาอังกฤษ)</Link> ราคา ¥1,800 ในวันธรรมดา
           </p>
         </section>
         <EsimCtaBottom />

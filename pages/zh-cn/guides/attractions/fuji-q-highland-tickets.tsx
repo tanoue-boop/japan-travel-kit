@@ -776,7 +776,7 @@ export default function ZhCnFujiQHighlandTicketsPage({ updated }: { updated: Pag
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            附近的河口湖畔有往返 ¥1,200 的<Link href="/guides/attractions/mt-fuji-panoramic-ropeway-tickets" hrefLang="en" style={linkStyle}>富士山全景缆车（英文）</Link>，以及工作日 ¥1,800 的<Link href="/guides/attractions/kawaguchiko-music-forest-museum-tickets" hrefLang="en" style={linkStyle}>河口湖音乐盒之森美术馆（英文）</Link>。
+            附近的河口湖畔有往返 ¥1,200 的<Link href="/zh-cn/guides/attractions/mt-fuji-panoramic-ropeway-tickets" style={linkStyle}>富士山全景缆车</Link>，以及工作日 ¥1,800 的<Link href="/guides/attractions/kawaguchiko-music-forest-museum-tickets" hrefLang="en" style={linkStyle}>河口湖音乐盒之森美术馆（英文）</Link>。
           </p>
         </section>
         <EsimCtaBottom />

@@ -285,7 +285,7 @@ export default function ThFujitenLiftTicketPage({ updated }: { updated: PageUpda
       related={[
         { href: "/th/guides/attractions/tokyo-snow-day-trip", title: "เที่ยวหิมะ 1 วันจากโตเกียว" },
         { href: "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "เที่ยวคาวากุจิโกะ 1 วัน" },
-        { href: "/guides/attractions/mt-fuji-panoramic-ropeway-tickets", title: "Mt. Fuji Panoramic Ropeway (ภาษาอังกฤษ)" },
+        { href: "/th/guides/attractions/mt-fuji-panoramic-ropeway-tickets", title: "Mt. Fuji Panoramic Ropeway" },
         { href: "/guides/attractions/karuizawa-prince-ski-lift-ticket", title: "บัตรลิฟต์สกี Karuizawa Prince (ภาษาอังกฤษ)" },
       ]}
       banner={{

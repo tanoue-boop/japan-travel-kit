@@ -558,7 +558,7 @@ export default function ZhCnKawaguchikoDayTripFromTokyoPage({ updated }: { updat
           <p className={styles.bodyText}>停留一天以上？比较富士急的<Link href="/guides/transport/mt-fuji-pass" hrefLang="en" style={linkStyle}>Mt. Fuji Pass（英文）</Link>、小田急的<Link href="/guides/transport/fuji-hakone-pass" hrefLang="en" style={linkStyle}>富士箱根周游券（英文）</Link>（从新宿出发，含箱根与湖区），以及静冈一侧的<Link href="/guides/transport/mt-fuji-shizuoka-area-pass" hrefLang="en" style={linkStyle}>Mt. Fuji-Shizuoka Area Tourist Pass Mini（英文）</Link>。</p>
         </section>
         <section className={styles.bodySection}>
-          <p className={styles.bodyText}>湖边的两种单项门票：<Link href="/guides/attractions/mt-fuji-panoramic-ropeway-tickets" hrefLang="en" style={linkStyle}>富士山全景缆车（英文）</Link>（往返 ¥1,200，2026 年 12 月 7 日至 17 日停运）与<Link href="/guides/attractions/kawaguchiko-music-forest-museum-tickets" hrefLang="en" style={linkStyle}>河口湖音乐盒之森美术馆（英文）</Link>（工作日 ¥1,800，10:00–17:30）。</p>
+          <p className={styles.bodyText}>湖边的两种单项门票：<Link href="/zh-cn/guides/attractions/mt-fuji-panoramic-ropeway-tickets" style={linkStyle}>富士山全景缆车</Link>（往返 ¥1,200，2026 年 12 月 7 日至 17 日停运）与<Link href="/guides/attractions/kawaguchiko-music-forest-museum-tickets" hrefLang="en" style={linkStyle}>河口湖音乐盒之森美术馆（英文）</Link>（工作日 ¥1,800，10:00–17:30）。</p>
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>冬季时，富士山北麓的<Link href="/zh-cn/guides/attractions/fujiten-lift-ticket" style={linkStyle}>富士天滑雪场</Link>成人一日券工作日 ¥5,800、周末 ¥6,800。</p>

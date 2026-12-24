@@ -2151,6 +2151,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Fujiten Snow Resort 2026-27: ราคาบัตรลิฟต์สกี ลานสกีภูเขาไฟฟูจิ",
     thLabel: "บัตรลิฟต์สกี Fujiten",
   },
+  // Added 2026-12-24 (task jtk-20261225-TR01): Mt. Fuji Panoramic Ropeway fares, winter hours and the December
+  // closure (English page 643 impressions in 28 days at 13.4; Klook ad id 1608512, a Kawaguchiko tour sale on 21 Dec).
+  // Titles carry each market's terms: 후지산 파노라마 로프웨이 / 가와구치코 / 요금 (gltjp ko, japan.travel ko, livejapan
+  // ko), 河口湖 富士山全景纜車 天上山公園 票價 (gltjp zh-hant, japan.travel tw, bring-you), 河口湖 富士山全景缆车 天上山
+  // 票价 (gltjp zh-hans, bring-you zh-hans) and กระเช้าลอยฟ้า Mt. Fuji Panoramic Ropeway คาวากุจิโกะ ราคา (japan.travel th, gltjp th).
+  {
+    en: "/guides/attractions/mt-fuji-panoramic-ropeway-tickets",
+    zhTw: "/zh-tw/guides/attractions/mt-fuji-panoramic-ropeway-tickets",
+    zhTitle: "河口湖富士山全景纜車票價 2026：天上山公園運行時間與停駛日期",
+    zhLabel: "富士山全景纜車",
+    zhCn: "/zh-cn/guides/attractions/mt-fuji-panoramic-ropeway-tickets",
+    zhCnTitle: "河口湖富士山全景缆车票价 2026：天上山运行时间与停运日期",
+    zhCnLabel: "富士山全景缆车",
+    ko: "/ko/guides/attractions/mt-fuji-panoramic-ropeway-tickets",
+    koTitle: "후지산 파노라마 로프웨이 요금 2026: 가와구치코",
+    koLabel: "후지산 파노라마 로프웨이",
+    th: "/th/guides/attractions/mt-fuji-panoramic-ropeway-tickets",
+    thTitle: "กระเช้าลอยฟ้า Mt. Fuji Panoramic Ropeway คาวากุจิโกะ ราคา 2026",
+    thLabel: "กระเช้า Mt. Fuji Panoramic Ropeway",
+  },
   // Added 2026-12-23 (task jtk-20261224-TR03): how to book Shinkansen tickets online (English page 563 impressions
   // in 28 days at 22.7; Klook Tokyo–Kyoto shinkansen sales on 21 Dec), linked with the smartex-guide and
   // tokyo-to-kyoto-shinkansen-ticket-booking editions. Titles carry each market's terms: 신칸센 예약 방법 / 신칸센

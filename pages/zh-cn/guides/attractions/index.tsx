@@ -92,6 +92,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/zao-snow-monsters-tour",
       "/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket",
       "/zh-cn/guides/attractions/fujiten-lift-ticket",
+      "/zh-cn/guides/attractions/mt-fuji-panoramic-ropeway-tickets",
       "/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket",
       "/zh-cn/guides/attractions/hakuba-goryu-47-lift-ticket",
       "/zh-cn/guides/attractions/hakuba-iwatake-lift-ticket",
@@ -222,6 +223,8 @@ const BLURBS: Record<string, string> = {
     "白马栂池高原滑雪场缆车票 2026-27：成人一日票 ¥9,800、小学生 ¥7,000、60 岁以上 ¥8,000，两日票（连续两天）¥17,400，上午票或下午票 ¥7,800，初学者区域一日票 ¥5,900；季初与春季一日票 ¥8,000。每位成人可带 1 名学龄前儿童免费乘坐，本季无夜间滑雪，线上票只能给以前领取的 IC 卡充值。",
   "/zh-cn/guides/attractions/fujiten-lift-ticket":
     "富士天滑雪场（Fujiten Snow Resort）缆车票价格 2026-27：成人一日票工作日 ¥5,800、周末与年末年初 ¥6,800、特定日 ¥7,300，另加可退还的 IC 卡押金 ¥500；儿童（4 岁至小学生）¥4,000 起，夜场票 ¥3,000。滑雪场不收门票，儿童雪上乐园 Chibikko Ai Land ¥1,400（持一日票免费），富士山观景缆车往返 ¥3,300。预计 2026 年 12 月下旬开放，河口湖站接驳车往返 ¥4,400。",
+  "/zh-cn/guides/attractions/mt-fuji-panoramic-ropeway-tickets":
+    "富士山全景缆车（富士山景观缆车）票价 2026：2026 年 11 月 1 日起成人往返 ¥1,200、单程 ¥800，儿童 ¥600、¥400；与游湖船、大石公园接驳车、富士急行线或周游巴士组合的 2 天套票 ¥1,700～¥3,300。2026 年 12 月 7～17 日年度检修停运，12 月 1 日至 2 月 28 日上行末班 16:20、下行末班 16:40，年末年初照常运行。乘坐 3 分钟到达天上山海拔 1,075 m 的观景台，Mt. Fuji Pass 不含缆车。",
   "/zh-cn/guides/attractions/hakuba-goryu-47-lift-ticket":
     "ABLE 白马五龙滑雪场与白马47缆车票 2026-27：两区通用一日票成人售票处 ¥10,000、网上 ¥9,500，13～22 岁青少年 ¥6,500（仅限售票处）、6～12 岁 ¥4,500、65～79 岁 ¥9,500，两日票 ¥18,500、三日票 ¥26,000，网上三日票 ¥25,000；网上早鸟票已于 12 月 15 日结束，票价含 ¥500 押金；五龙上一季开放 18:00～21:30 夜间滑雪。",
   "/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket":

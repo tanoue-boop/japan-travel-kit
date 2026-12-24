@@ -696,8 +696,8 @@ export default function KoKawaguchikoDayTripFromTokyoPage({ updated }: { updated
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             호숫가의 로프웨이 탑승권과 유람선 승선권은 왕복 ¥1,200인{" "}
-            <Link href="/guides/attractions/mt-fuji-panoramic-ropeway-tickets" hrefLang="en" style={linkStyle}>
-              후지산 파노라마 로프웨이(영어)
+            <Link href="/ko/guides/attractions/mt-fuji-panoramic-ropeway-tickets" style={linkStyle}>
+              후지산 파노라마 로프웨이
             </Link>
             (2026년 12월 7~17일 운행 중단)와 평일 ¥1,800, 10:00~17:30 운영인{" "}
             <Link href="/guides/attractions/kawaguchiko-music-forest-museum-tickets" hrefLang="en" style={linkStyle}>

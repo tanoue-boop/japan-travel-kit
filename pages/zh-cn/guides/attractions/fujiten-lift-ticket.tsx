@@ -281,7 +281,7 @@ export default function ZhCnFujitenLiftTicketPage({ updated }: { updated: PageUp
       related={[
         { href: "/zh-cn/guides/attractions/tokyo-snow-day-trip", title: "东京近郊滑雪一日游" },
         { href: "/zh-cn/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "河口湖一日游" },
-        { href: "/guides/attractions/mt-fuji-panoramic-ropeway-tickets", title: "富士山全景缆车（英文）" },
+        { href: "/zh-cn/guides/attractions/mt-fuji-panoramic-ropeway-tickets", title: "富士山全景缆车" },
         { href: "/guides/attractions/karuizawa-prince-ski-lift-ticket", title: "轻井泽王子滑雪场缆车票（英文）" },
       ]}
       banner={{
