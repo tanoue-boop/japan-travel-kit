@@ -870,7 +870,12 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
             <Link href="/guides/attractions/nara-day-trip" style={{ color: "var(--text)", fontWeight: 600 }}>
               our Nara day trip from Kyoto or Osaka
             </Link>{" "}
-            guide for the half-day and full-day plans once you arrive.
+            guide for the half-day and full-day plans once you arrive. For a Nara-only{" "}
+            <Link href="/guides/attractions/nara-day-trip" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Osaka to Nara day trip
+            </Link>
+            , two ¥680 singles on the Rapid Express (37–38 minutes from Osaka-Namba, read 24 Dec 2026) come to
+            less than the 1day pass.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kintetsuRailPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

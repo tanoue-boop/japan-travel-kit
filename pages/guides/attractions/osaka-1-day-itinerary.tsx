@@ -592,7 +592,9 @@ export default function Osaka1DayItineraryPage({ updated }: { updated: PageUpdat
             Enough for the city itself on one route. Universal Studios Japan, the Kaiyukan in the bay and a day trip to
             Kyoto or Nara each take a day of their own (or one long coach day: a{" "}
             <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka">Kyoto and Nara tour from Osaka</Link> fits
-            both into about 9 to 10 hours) — the{" "}
+            both into about 9 to 10 hours; on your own, an{" "}
+            <Link href="/guides/attractions/nara-day-trip">Osaka to Nara day trip</Link> is the Kintetsu Rapid Express
+            from Namba, 37–38 minutes for ¥680) — the{" "}
             <Link href="/guides/attractions/osaka-2-day-itinerary">2 days in Osaka</Link> plan adds one of them, and the{" "}
             <Link href="/guides/attractions/osaka-kyoto-3-day-itinerary">Osaka and Kyoto 3 day itinerary</Link> splits the
             time between both cities. For the full list of sights, see{" "}

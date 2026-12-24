@@ -57,7 +57,9 @@ const CASTLE_CHECKED = checkedLabel("2026-10-23");
 const KAIYUKAN_CHECKED = checkedLabel("2026-10-22");
 const OSAKA_OWN = checkedLabel("2026-10-27");
 const TODAIJI_CHECKED = checkedLabel(PRICES.todaiji.checked);
-const NARA_TIMES = checkedLabel("2026-10-26");
+// Kintetsu route search (eki.kintetsu.co.jp), weekday 24 Dec 2026: Osaka-Namba → Kintetsu-Nara
+// Rapid Express 37–38 min (re-read for nara-day-trip R06; the old 34-min figure was visitnara's).
+const NARA_TIMES = checkedLabel("2026-12-24");
 const KINTETSU_FARES = checkedLabel("2026-11-04");
 const RAPIT_CHECKED = checkedLabel("2026-10-26");
 
@@ -174,8 +176,8 @@ const day3Bay: Stop[] = [
 const day3Nara: Stop[] = [
   {
     time: "Morning",
-    place: "Kintetsu Express, Osaka-Namba → Kintetsu-Nara",
-    allow: "About 34 minutes",
+    place: "Kintetsu Rapid Express, Osaka-Namba → Kintetsu-Nara",
+    allow: "37–38 minutes",
     getting: `${KINTETSU_NARA} adult, no reserved seat`,
     booking: "No",
   },
@@ -253,7 +255,7 @@ const priceRows = [
   {
     item: "Kintetsu Osaka-Namba → Kintetsu-Nara",
     price: `${KINTETSU_NARA} adult, one way`,
-    note: `About 34 minutes on the Kintetsu Express (Nara Prefecture's travel guide, ${NARA_TIMES})`,
+    note: `37–38 minutes on the Kintetsu Rapid Express (Kintetsu's timetable, ${NARA_TIMES})`,
     source: `kintetsu.co.jp, ${KINTETSU_FARES}`,
   },
   {
@@ -329,7 +331,7 @@ const faqItems = [
   },
   {
     q: "Should I go to Nara or Kobe on day 3?",
-    a: `Nara if you want the classic sights: Kintetsu from Osaka-Namba takes about 34 minutes for ${KINTETSU_NARA}, the deer park is free, and Todai-ji's Great Buddha Hall is ${TODAIJI_ADULT}. Kobe if you want the harbour, the Kitano streets and a Kobe beef meal: about 30 minutes from Umeda, or ${HANSHIN_KOBE} direct from Namba on the Hanshin line. Neither needs a booking unless you want a guided day or a reserved Kobe beef table.`,
+    a: `Nara if you want the classic sights: the Kintetsu Rapid Express from Osaka-Namba takes 37–38 minutes for ${KINTETSU_NARA}, the deer park is free, and Todai-ji's Great Buddha Hall is ${TODAIJI_ADULT}. Kobe if you want the harbour, the Kitano streets and a Kobe beef meal: about 30 minutes from Umeda, or ${HANSHIN_KOBE} direct from Namba on the Hanshin line. Neither needs a booking unless you want a guided day or a reserved Kobe beef table.`,
   },
   {
     q: "Where should I stay for 3 days in Osaka?",
@@ -724,7 +726,8 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>Should I Go to Nara or Kobe on Day 3?</h2>
           <p className={styles.bodyText}>
             Nara for temples and the deer; Kobe for the harbour, the old foreign quarter and a Kobe beef
-            meal. Nara is about 34 minutes from Osaka-Namba on Kintetsu for {KINTETSU_NARA}, and the only
+            meal. Nara is 37–38 minutes from Osaka-Namba on the Kintetsu Rapid Express for {KINTETSU_NARA}
+            (Kintetsu&apos;s timetable, read 24 Dec 2026), and the only
             admission on a standard visit is Todai-ji at {TODAIJI_ADULT}. Kobe is about 30 minutes from
             Umeda. Whether the{" "}
             <Link href="/guides/transport/kintetsu-rail-pass">Kintetsu Rail Pass</Link> beats two singles to Nara
@@ -734,7 +737,7 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
             the choice to make for this day. If you would rather add Kyoto as well, a guided Kyoto and Nara day from Osaka covers
             both — see the{" "}
             <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka">Kyoto and Nara day tour guide</Link>{" "}
-            and the <Link href="/guides/attractions/nara-day-trip">Nara day trip from Osaka or Kyoto</Link> guide, with a half-day plan from Namba.
+            and the <Link href="/guides/attractions/nara-day-trip">Osaka to Nara day trip</Link> guide, with Kintetsu and JR side by side and timed half-day and full-day plans from Namba.
           </p>
         </section>
 

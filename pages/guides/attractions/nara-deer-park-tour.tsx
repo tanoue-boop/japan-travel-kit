@@ -100,7 +100,7 @@ const note = { marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-mut
 /** Getting to Nara Park on your own — the yardstick for a tour's travel time. */
 const travelRows: ReactNode[][] = [
   ["Answer: about 34–41 min by train, then 20 min on foot", "Osaka-Namba or Kyoto", "Kintetsu-Nara is the closer station", "—"],
-  ["Osaka-Namba → Kintetsu-Nara", "Kintetsu Express", "About 34 min", "¥680"],
+  ["Osaka-Namba → Kintetsu-Nara", "Kintetsu Rapid Express", "37–38 min", "¥680"],
   ["Kyoto → Kintetsu-Nara", "Kintetsu Limited Express", "About 34 min", "¥760 + ¥520 limited express ticket"],
   ["Kyoto → JR Nara", "JR Nara Line Rapid", "About 41 min", "¥720"],
   ["Kintetsu-Nara → Todai-ji", "On foot through Nara Park", "About 20 min", "Free"],
@@ -177,7 +177,7 @@ const sameDayCards: KlookSameDayCard[] = [
 const faqItems = [
   {
     q: "How far is Nara deer park from Kyoto and Osaka?",
-    a: `About 34 minutes by Kintetsu from Osaka-Namba (¥680) or Kyoto (limited express, ¥760 + ¥520), or 41 minutes by JR from Kyoto (¥720), then about 20 minutes on foot from Kintetsu-Nara to Todai-ji. A guided coach tour from Kyoto or Osaka runs 5 h 40 min in total. Fares checked ${FARES_CHECKED}.`,
+    a: `37–38 minutes by Kintetsu Rapid Express from Osaka-Namba (¥680, timetable read 24 Dec 2026), about 34 by Kintetsu from Kyoto (limited express, ¥760 + ¥520), or 41 minutes by JR from Kyoto (¥720), then about 20 minutes on foot from Kintetsu-Nara to Todai-ji. A guided coach tour from Kyoto or Osaka runs 5 h 40 min in total. Fares checked ${FARES_CHECKED}.`,
   },
   {
     q: "What is the best Nara deer park tour?",
@@ -324,8 +324,8 @@ export default function NaraDeerParkTourPage({ updated }: { updated: PageUpdated
           <div className={styles.verdictBody}>
             {/* Answer-first: the first body paragraph of the article, not the hero line. */}
             <p className={styles.verdictText}>
-              <strong>Nara Park</strong> is about <strong>34 minutes</strong> by Kintetsu from Osaka-Namba or Kyoto
-              (41 minutes by JR from Kyoto), then about 20 minutes on foot to Todai-ji. The best{" "}
+              <strong>Nara Park</strong> is <strong>37–38 minutes</strong> by Kintetsu Rapid Express from Osaka-Namba
+              (about 34 by Kintetsu or 41 by JR from Kyoto), then about 20 minutes on foot to Todai-ji. The best{" "}
               <strong>Nara deer park tour</strong> for most visitors is the <strong>Nara afternoon tour from Kyoto
               or Osaka</strong>: 5 h 40 min with a licensed English-speaking guide, a coach, and Todai-ji, Nara Park
               and Kasuga Taisha; the 3–4 hour Nara-start bus tour has a Japanese guide with an English audio guide.
@@ -430,15 +430,17 @@ export default function NaraDeerParkTourPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>Getting there</span>
           <h2 className={styles.sectionTitle}>How Far Is Nara Deer Park from Kyoto and Osaka?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            About 34 minutes by Kintetsu from Osaka-Namba or Kyoto, or 41 minutes by JR from Kyoto, plus about 20
+            37–38 minutes by Kintetsu Rapid Express from Osaka-Namba, about 34 by Kintetsu or 41 by JR from Kyoto, plus about 20
             minutes on foot from Kintetsu-Nara to Todai-ji. That is the yardstick for a tour: what a guided tour
             adds is the guide and the planning rather than speed.
           </p>
           <SimpleTable head={["Route", "Train", "Time", "Adult fare"]} rows={travelRows} />
           <p className={styles.bodyText} style={note}>
             Last checked: fares {FARES_CHECKED} ({ext(KINTETSU_FARES_URL, "Kintetsu fare table")},{" "}
-            {ext(JR_FARES_URL, "JR West")}); times {TIMES_CHECKED} (visitnara.jp). The full self-guided route is in
-            our <Link href="/guides/attractions/nara-day-trip">Nara day trip</Link> guide.
+            {ext(JR_FARES_URL, "JR West")}); Kyoto times {TIMES_CHECKED} (visitnara.jp), Osaka-Namba time 24 Dec 2026
+            (Kintetsu&apos;s timetable). Going without a tour, the{" "}
+            <Link href="/guides/attractions/nara-day-trip">Osaka to Nara day trip</Link> guide sets Kintetsu against JR
+            and times a full day on your own.
           </p>
         </section>
 

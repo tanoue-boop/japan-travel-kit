@@ -982,8 +982,8 @@ export default function OsakaKyotoThreeDayItineraryPage({ updated }: { updated: 
             <strong>Kaiyukan</strong>, a 15-minute entry slot, bookable from 30 days out — our{" "}
             <Link href="/guides/attractions/osaka-aquarium-kaiyukan-tickets">Osaka Aquarium Kaiyukan tickets
             guide</Link> has the dated price bands and the re-entry rule. Our{" "}
-            <Link href="/guides/attractions/nara-day-trip">Nara day trip guide</Link> covers what fits in a
-            day there, and our{" "}
+            <Link href="/guides/attractions/nara-day-trip">Osaka to Nara day trip</Link> guide sets Kintetsu
+            (37–38 minutes from Namba, ¥680) against JR and times what fits in a day there, and our{" "}
             <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka">Kyoto and Nara day tour
             guide</Link> compares the coach routes out of Osaka.
           </p>

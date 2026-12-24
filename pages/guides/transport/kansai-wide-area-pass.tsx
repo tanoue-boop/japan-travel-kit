@@ -407,7 +407,9 @@ export default function KansaiWideAreaPassPage({ updated }: { updated: PageUpdat
           <Link href="/guides/transport/kansai-airport-to-kyoto" style={linkStyle}>Kansai Airport to Kyoto</Link>; for a
           three days in the two cities only, the{" "}
           <Link href="/guides/attractions/osaka-kyoto-3-day-itinerary" style={linkStyle}>Osaka and Kyoto 3-day itinerary</Link>{" "}
-          stays inside the Kansai core. All of JR West in one pass is the{" "}
+          stays inside the Kansai core. Nara alone does not need WIDE: an{" "}
+          <Link href="/guides/attractions/nara-day-trip" style={linkStyle}>Osaka to Nara day trip</Link> is ¥840
+          each way on the JR Yamatoji Rapid, or ¥680 on Kintetsu from Namba. All of JR West in one pass is the{" "}
           <Link href="/guides/transport/jr-west-all-area-pass" style={linkStyle}>JR West All Area Pass</Link>. Going on
           round Shikoku? The{" "}
           <Link href="/guides/transport/all-shikoku-rail-pass" style={linkStyle}>ALL SHIKOKU Rail Pass</Link>{" "}

@@ -47,13 +47,21 @@ const H1_LINE = "Nara Day Trip from Kyoto or Osaka:";
 const DESC =
   "Nara day trip from Kyoto or Osaka: 34 min by Kintetsu (¥680 from Namba) or 41 min by JR from Kyoto (¥720). Half-day and full-day plans; Todai-ji ¥800.";
 
+// 24 Dec 2026 (R06): "osaka to nara day trip" (25th) and "osaka to nara" (17th) are the target.
+// Title, H1 and meta are NOT changed — git log counts four title changes on this page
+// (28 Oct, 10 Nov, 16 Nov, 3 Dec), over the two-change limit. The body now answers Osaka
+// first: the lead, an Osaka → Nara table (Kintetsu vs JR), a timed Osaka full day with winter
+// closing times, and question H2s. Kyoto stays in the H1, the lead and its own section.
+// Split with the tour pages: kyoto-nara-day-tour-from-osaka and nara-deer-park-tour own
+// "tour"; this page owns going on your own (trains, times, walking order).
+
 // The five questions carried into FAQPage; the visible list keeps them all.
 const FAQ_SCHEMA_QS = new Set([
-  "How do I get to Nara from Kyoto or Osaka?",
-  "Should you go to Nara from Kyoto or Osaka?",
+  "How do you get from Osaka to Nara for a day trip?",
+  "Is Kintetsu or JR better from Osaka to Nara?",
+  "Is it better to go to Nara from Osaka or Kyoto?",
   "Is a half day enough for Nara?",
   "Do you need a pass for a Nara day trip?",
-  "How much does a Nara day trip cost?",
 ]);
 
 // Sourcing, re-read on 3 December 2026 (task jtk-20261203-R04), by node fetch:
@@ -80,10 +88,36 @@ const FAQ_SCHEMA_QS = new Set([
 //     6:30–17:30 Mar–Oct, 7:00–17:00 Nov–Feb.
 // Journey times: Nara Prefecture's official travel guide (visitnara.jp), read 26 Oct 2026 —
 // its getting-around page no longer lists the Kyoto/Osaka legs, so those keep their date.
+//
+// Re-read on 24 December 2026 (task jtk-20261224-R06), by node fetch:
+//   - Kintetsu route search (eki.kintetsu.co.jp/english/N2), weekday 24 Dec: Osaka-Namba 08:43
+//     → Kintetsu-Nara 09:21 and 09:01 → 09:38 Rapid Express (37–38 min, ¥680, no transfer);
+//     returns 12:16 → 12:56, 12:36 → 13:16, 15:34 → 16:16, 16:31 → 17:09 Rapid Express and
+//     17:05 → 17:46 Express (41 min). AONIYOSHI 09:10 → 09:45 is ¥680 + ¥730.
+//   - Kintetsu recommended_spots page: Nara Park approx. 5 min on foot from Kintetsu-Nara,
+//     Todai-ji approx. 20 min, Kasuga Taisha approx. 25 min; the area "about 40 minutes by train
+//     from Osaka-Namba". Todai-ji's access page: Osaka-Namba–Nara about 40 min; from JR Nara or
+//     Kintetsu-Nara, loop bus to 東大寺大仏殿・春日大社前 then 5 min on foot.
+//   - JR West timetable (timetable.jr-odekake.net, train 3346K Q大和路快速, 24 Dec, runs daily):
+//     Osaka 10:43 → Tennoji 11:00 → Nara 11:33, i.e. 50 min from Osaka, 33 from Tennoji.
+//   - JR West きっぷのルール Dec 2026 p.14 (Mahoroba table): Osaka–Nara fare ¥840, Tennoji–Nara
+//     ¥510 (p.41 fixed fare, same figure).
+//   - Todai-ji haikan (hall 8:00–17:00 Nov–Mar, ¥800; museum last entry 16:30 Nov–Mar; set
+//     ¥1,200), Kofuku-ji info-guide (museum ¥900, 9:00–17:00, last entry 16:45), Kasuga Taisha
+//     basic (grounds 7:00–17:00 Nov–Feb; Special Worship 9:00–16:00, closed 20 Dec – 7 Jan
+//     and mornings of the 1st, 11th and 21st) — all unchanged from 3 Dec apart from the
+//     Kasuga winter closure, now shown.
 const TIMES_CHECKED = checkedLabel("2026-10-26");
 const FARES_CHECKED = checkedLabel("2026-12-03");
-const R04_CHECKED = checkedLabel("2026-12-03");
+const R04_CHECKED = checkedLabel("2026-12-24");
 const LAST_CHECKED = "2026-12-03";
+const OSAKA_CHECKED = checkedLabel("2026-12-24");
+const OSAKA_LAST_CHECKED = "2026-12-24";
+const KINTETSU_SEARCH_URL = "https://eki.kintetsu.co.jp/english/N1";
+const KINTETSU_SPOTS_URL = "https://www.kintetsu.co.jp/foreign/english/recommended_spots/index.html";
+const JR_TIMETABLE_URL = "https://timetable.jr-odekake.net/line-timetable/2298";
+const JR_OSAKA_FARE_URL = "https://www.jr-odekake.net/ticket/guide/ebook/pages/pageindices/index14.html";
+const TODAIJI_ACCESS_URL = "https://www.todaiji.or.jp/information/access/";
 const KINTETSU_FARES_URL = "https://www.kintetsu.co.jp/gyoumu/kippu/pdf/kirotei_20260314.pdf";
 const JR_FARES_URL = "https://www.jr-odekake.net/ticket/guide/ebook/pages/pageindices/index41.html";
 const TODAIJI_URL = "https://www.todaiji.or.jp/information/haikan/";
@@ -92,22 +126,40 @@ const KASUGA_URL = "https://www.kasugataisha.or.jp/en/about_en/basic/";
 const KINTETSU_PASS_URL = "https://www.kintetsu.co.jp/foreign/english/ticket/";
 const KANSAI_PASS_URL = "https://www.westjr.co.jp/global/en/ticket/westqr/kansaiarea/";
 
+// Osaka → Nara (R06, 24 Dec 2026). First row is the verdict.
+const osakaRows = [
+  { route: "Best pick: Osaka-Namba → Kintetsu-Nara", train: "Kintetsu Rapid Express (no reservation, no transfer)", time: "37–38 min", fare: "¥680", walk: "Nara Park about 5 min; Todai-ji about 20 min" },
+  { route: "Osaka-Namba → Kintetsu-Nara", train: "Kintetsu Express", time: "About 41 min", fare: "¥680", walk: "Same station" },
+  { route: "Osaka Station (Umeda) → JR Nara", train: "JR Yamatoji Rapid (round the Loop Line, then via Tennoji)", time: "About 50 min", fare: "¥840 (JR Pass and Kansai Area Pass valid)", walk: "Loop bus to Todaiji Daibutsuden/Kasugataisha-mae, then 5 min" },
+  { route: "Tennoji → JR Nara", train: "JR Yamatoji Rapid", time: "About 33 min", fare: "¥510 (JR Pass and Kansai Area Pass valid)", walk: "Same as above" },
+];
+
 const trainRows = [
-  { from: "Best pick: Osaka-Namba", train: "Kintetsu Express (no reserved seat)", to: "Kintetsu-Nara, closest to the park", time: "Approx. 34 min", fare: "¥680" },
-  { from: "Kyoto", train: "JR Nara Line Rapid", to: "JR Nara", time: "Approx. 41 min", fare: "¥720 (JR Pass and Kansai Area Pass valid)" },
-  { from: "Kyoto", train: "Kintetsu Limited Express", to: "Kintetsu-Nara", time: "Approx. 34 min", fare: "¥760 + ¥520 limited express ticket" },
-  { from: "Tennoji (Osaka)", train: "JR Yamatoji Line Rapid", to: "JR Nara", time: "Approx. 36 min", fare: "¥510 (JR Pass and Kansai Area Pass valid)" },
-  { from: "Osaka Station", train: "JR Yamatoji Rapid, via the Loop Line", to: "JR Nara", time: "Approx. 52 min", fare: "Distance fare, not a fixed fare — tap an IC card (passes valid)" },
+  { from: "Best pick: Kyoto", train: "JR Nara Line Rapid", to: "JR Nara", time: "Approx. 41 min", fare: "¥720 (JR Pass and Kansai Area Pass valid)" },
+  { from: "Kyoto", train: "Kintetsu Limited Express", to: "Kintetsu-Nara, closest to the park", time: "Approx. 34 min", fare: "¥760 + ¥520 limited express ticket" },
 ];
 
 // Model days. "Time there" is a suggested pace, not an official figure; prices are adult.
+// Train times are the weekday Kintetsu timetable read 24 Dec 2026.
+const osakaFullDayRows = [
+  { time: "Total", stop: "Osaka-Namba → Kofuku-ji → Nara Park → Todai-ji → Kasuga Taisha → Namba", stay: "About 8 hours", cost: "¥4,160 (trains ¥1,360 + admissions ¥2,800)" },
+  { time: "9:01", stop: "Kintetsu Rapid Express, Osaka-Namba → Kintetsu-Nara (arr. 9:38)", stay: "37 min", cost: "¥680" },
+  { time: "9:45", stop: "Kofuku-ji National Treasure Museum (9:00–17:00, last entry 16:45)", stay: "45 min", cost: "¥900" },
+  { time: "10:40", stop: "Nara Park and the deer, on the way east", stay: "30 min", cost: "Free" },
+  { time: "11:15", stop: "Todai-ji Great Buddha Hall + Todaiji Museum (hall 8:00–17:00 Nov–Mar; museum last entry 16:30)", stay: "1 hr 30 min", cost: "¥1,200 set ticket" },
+  { time: "12:45", stop: "Lunch near Todai-ji or Higashimuki", stay: "1 hr", cost: "Lunch extra" },
+  { time: "14:00", stop: "Kasuga Taisha (grounds 7:00–17:00 Nov–Feb; Special Worship 9:00–16:00, none 20 Dec – 7 Jan)", stay: "1 hr", cost: "¥700 (grounds free)" },
+  { time: "15:30", stop: "Walk back to Kintetsu-Nara (about 25 min from Kasuga Taisha)", stay: "Browse until the train", cost: "Free" },
+  { time: "16:31", stop: "Kintetsu Rapid Express, Kintetsu-Nara → Osaka-Namba (arr. 17:09)", stay: "38 min", cost: "¥680" },
+];
+
 const halfDayRows = [
   { time: "Total", stop: "Osaka-Namba → Kofuku-ji → Nara Park → Todai-ji → Namba", stay: "About 4 hours", cost: "¥3,060 (trains ¥1,360 + admissions ¥1,700)" },
-  { time: "9:00", stop: "Kintetsu Express, Osaka-Namba → Kintetsu-Nara", stay: "34 min", cost: "¥680" },
-  { time: "9:40", stop: "Kofuku-ji National Treasure Museum (9:00–17:00, last entry 16:45)", stay: "45 min", cost: "¥900" },
-  { time: "10:30", stop: "Nara Park and the deer", stay: "30 min", cost: "Free" },
-  { time: "11:00", stop: "Todai-ji Great Buddha Hall (8:00–17:00 Nov–Mar, 7:30–17:30 Apr–Oct)", stay: "45 min", cost: "¥800" },
-  { time: "12:00", stop: "Walk back to Kintetsu-Nara (about 20 min), train to Namba", stay: "34 min", cost: "¥680" },
+  { time: "9:01", stop: "Kintetsu Rapid Express, Osaka-Namba → Kintetsu-Nara (arr. 9:38)", stay: "37 min", cost: "¥680" },
+  { time: "9:45", stop: "Kofuku-ji National Treasure Museum (9:00–17:00, last entry 16:45)", stay: "45 min", cost: "¥900" },
+  { time: "10:35", stop: "Nara Park and the deer", stay: "30 min", cost: "Free" },
+  { time: "11:05", stop: "Todai-ji Great Buddha Hall (8:00–17:00 Nov–Mar, 7:30–17:30 Apr–Oct)", stay: "45 min", cost: "¥800" },
+  { time: "12:36", stop: "Walk back to Kintetsu-Nara (about 20 min), Rapid Express to Namba (arr. 13:16)", stay: "40 min", cost: "¥680" },
 ];
 
 const fullDayRows = [
@@ -151,7 +203,8 @@ const admissionRows = [
   { ticket: "Kofuku-ji National Treasure Museum, adult", price: "¥900", hours: "9:00–17:00, last entry 16:45, daily" },
   { ticket: "Kofuku-ji museum, high/junior high school / elementary", price: "¥800 / ¥500", hours: "Same" },
   { ticket: "Kofuku-ji three-site ticket (Chukondo, Tokondo, museum), adult", price: "¥1,600", hours: "Sold 9:00–16:00" },
-  { ticket: "Kasuga Taisha, Special Worship of Main Sanctuary, adult", price: "¥700", hours: "9:00–16:00; closed until noon on some dates" },
+  { ticket: "Kasuga Taisha, Special Worship of Main Sanctuary, adult", price: "¥700", hours: "9:00–16:00; closed 20 Dec – 7 Jan and until noon on some dates" },
+  { ticket: "Kasuga Taisha grounds", price: "Free", hours: "7:00–17:00 Nov–Feb; 6:30–17:30 Mar–Oct" },
   { ticket: "Nara Park and the deer", price: "Free", hours: "Always open" },
 ];
 
@@ -192,7 +245,7 @@ const whoFor = [
 const steps = [
   {
     title: "Pick your base — Kyoto or Osaka",
-    desc: "Both are under an hour from Nara with no change of train. From Osaka-Namba, take the Kintetsu Express to Kintetsu-Nara (approx. 34 min); from Tennoji, the JR Yamatoji Line Rapid to JR Nara (approx. 36 min). From Kyoto, the Kintetsu Limited Express (approx. 34 min) or the JR Nara Line Rapid (approx. 41 min). Kintetsu-Nara is the closer of the two stations to the park.",
+    desc: "Both are under an hour from Nara with no change of train. From Osaka-Namba, take the Kintetsu Rapid Express to Kintetsu-Nara (37–38 min); from Osaka Station, the JR Yamatoji Rapid to JR Nara (about 50 min), or about 33 min from Tennoji. From Kyoto, the Kintetsu Limited Express (approx. 34 min) or the JR Nara Line Rapid (approx. 41 min). Kintetsu-Nara is the closer of the two stations to the park: Nara Park is about 5 minutes on foot.",
   },
   {
     title: "Start at Kofuku-ji, the first temple out of Kintetsu-Nara",
@@ -208,22 +261,30 @@ const steps = [
   },
   {
     title: "Add Kasuga Taisha on a full day",
-    desc: "Kasuga Taisha, the atmospheric shrine lined with stone and bronze lanterns, sits a wooded walk beyond Todai-ji. The outer grounds are free; the Special Worship of the Main Sanctuary is ¥700 for an adult and runs 9:00–16:00. It is the natural extra stop on a full day and an easy thing to drop if you are keeping the trip short.",
+    desc: "Kasuga Taisha, the atmospheric shrine lined with stone and bronze lanterns, sits a wooded walk beyond Todai-ji. The outer grounds are free (7:00–17:00 from November to February); the Special Worship of the Main Sanctuary is ¥700 for an adult and runs 9:00–16:00, but not from 20 December to 7 January. It is the natural extra stop on a full day and an easy thing to drop if you are keeping the trip short.",
   },
 ];
 
 const faqItems = [
   {
-    q: "How do I get to Nara from Kyoto or Osaka?",
-    a: "By a direct train, with nothing to reserve. From Osaka-Namba the Kintetsu Express reaches Kintetsu-Nara in approx. 34 minutes for ¥680; from Tennoji the JR Yamatoji Line Rapid reaches JR Nara in approx. 36 minutes for ¥510, and from Osaka Station it is approx. 52 minutes. From Kyoto, the JR Nara Line Rapid takes approx. 41 minutes for ¥720, and the Kintetsu Limited Express approx. 34 (¥760 fare plus a ¥520 limited express ticket). Kintetsu-Nara is the closer station to Nara Park; the JR trains are the ones a JR Pass or Kansai Area Pass covers. Times from Nara Prefecture's official travel guide, read 26 Oct 2026; fares from Kintetsu's and JR West's fare tables, read 3 Dec 2026.",
+    q: "How do you get from Osaka to Nara for a day trip?",
+    a: "Take the Kintetsu Rapid Express from Osaka-Namba to Kintetsu-Nara: 37–38 minutes for ¥680, no reservation and no change, and Nara Park is about 5 minutes on foot from the station. From Osaka Station (Umeda), the JR Yamatoji Rapid reaches JR Nara in about 50 minutes for ¥840, or about 33 minutes for ¥510 from Tennoji; from JR Nara, a loop bus to Todaiji Daibutsuden/Kasugataisha-mae saves the walk. Timetables and fares read on Kintetsu's and JR West's official sites on 24 Dec 2026.",
   },
   {
-    q: "Should you go to Nara from Kyoto or Osaka?",
-    a: "Either works, and the trip is under an hour from both. From Osaka, Kintetsu from Osaka-Namba is the cheapest and simplest: ¥680 and approx. 34 minutes to Kintetsu-Nara, the station nearest the park. From Kyoto, the JR Nara Line Rapid (¥720, approx. 41 minutes) is the pick if you hold a JR Pass or Kansai Area Pass and stops at Inari for Fushimi Inari on the way; the Kintetsu Limited Express is faster (approx. 34 minutes) but costs ¥1,280 with its ¥520 limited express ticket. Fares read 3 Dec 2026.",
+    q: "Is Kintetsu or JR better from Osaka to Nara?",
+    a: "Kintetsu, unless you hold a JR Pass or Kansai Area Pass. Kintetsu from Osaka-Namba is ¥680 and 37–38 minutes and stops about 5 minutes from Nara Park; JR from Osaka Station is ¥840 and about 50 minutes and stops at JR Nara, further from the park. The passes cover only the JR train, and JR is also the simpler start if you are staying around Umeda. Read 24 Dec 2026.",
+  },
+  {
+    q: "Is it better to go to Nara from Osaka or Kyoto?",
+    a: "Go from wherever you are staying: the two are within ¥40 and a few minutes of each other. From Osaka, Kintetsu from Osaka-Namba is ¥680 and 37–38 minutes to Kintetsu-Nara, the station nearest the park. From Kyoto, the JR Nara Line Rapid is ¥720 and approx. 41 minutes, and it stops at Inari, so Fushimi Inari fits on the way; the Kintetsu Limited Express from Kyoto is approx. 34 minutes but costs ¥1,280 with its ¥520 limited express ticket. Osaka fares and times read 24 Dec 2026; Kyoto fares 3 Dec 2026.",
+  },
+  {
+    q: "How do I get to Nara from Kyoto?",
+    a: "By a direct train, with nothing to reserve. The JR Nara Line Rapid takes approx. 41 minutes for ¥720 to JR Nara, and the Kintetsu Limited Express approx. 34 minutes to Kintetsu-Nara (¥760 fare plus a ¥520 limited express ticket). Kintetsu-Nara is the closer station to Nara Park; the JR trains are the ones a JR Pass or Kansai Area Pass covers. Times from Nara Prefecture's official travel guide, read 26 Oct 2026; fares from Kintetsu's and JR West's fare tables, read 3 Dec 2026.",
   },
   {
     q: "Is a half day enough for Nara?",
-    a: "Yes, for the three big sights near Kintetsu-Nara: Kofuku-ji's National Treasure Museum (¥900, from 9:00), the deer of Nara Park (free) and Todai-ji's Great Buddha Hall (¥800). Leaving Osaka-Namba at 9:00 gets you back around 13:00 for ¥3,060 in trains and admissions. A full day adds the Todaiji Museum and Kasuga Taisha's inner sanctuary (¥700, open 9:00–16:00). Admissions read off each temple's and shrine's site on 3 Dec 2026.",
+    a: "Yes, for the three big sights near Kintetsu-Nara: Kofuku-ji's National Treasure Museum (¥900, from 9:00), the deer of Nara Park (free) and Todai-ji's Great Buddha Hall (¥800). The 9:01 Rapid Express from Osaka-Namba arrives at 9:38, and the 12:36 back is in Namba at 13:16, for ¥3,060 in trains and admissions. A full day adds the Todaiji Museum and Kasuga Taisha's inner sanctuary (¥700, 9:00–16:00, closed 20 Dec – 7 Jan). Weekday timetable and admissions read on 24 Dec 2026.",
   },
   {
     q: "Do you need a pass for a Nara day trip?",
@@ -243,7 +304,7 @@ const faqItems = [
   },
   {
     q: "How much does a Nara day trip cost?",
-    a: `About ¥3,000 for a half-day from Osaka: the Kintetsu Express from Osaka-Namba is ¥680 each way, Kofuku-ji's National Treasure Museum ¥900 and Todai-ji's Great Buddha Hall ¥800, so ¥3,060 in all. From Kyoto the JR Nara Line is ¥720 each way, or ¥760 plus a ¥520 limited express ticket on the Kintetsu. A full day adds the Todaiji Museum (the set ticket is ¥1,200 instead of ¥800) and Kasuga Taisha's Special Worship of the Main Sanctuary (¥700). Children aged 6 to 12 pay ¥400 at the Great Buddha Hall and elementary pupils ¥500 at Kofuku-ji's museum. Nara Park and the deer are free. Fares and admissions read off the operators' and temples' sites on 3 Dec 2026 and subject to change.`,
+    a: `About ¥3,000 for a half-day from Osaka: the Kintetsu Rapid Express from Osaka-Namba is ¥680 each way, Kofuku-ji's National Treasure Museum ¥900 and Todai-ji's Great Buddha Hall ¥800, so ¥3,060 in all. From Kyoto the JR Nara Line is ¥720 each way, or ¥760 plus a ¥520 limited express ticket on the Kintetsu. A full day adds the Todaiji Museum (the set ticket is ¥1,200 instead of ¥800) and Kasuga Taisha's Special Worship of the Main Sanctuary (¥700). Children aged 6 to 12 pay ¥400 at the Great Buddha Hall and elementary pupils ¥500 at Kofuku-ji's museum. Nara Park and the deer are free. A full day from Osaka with all of these comes to ¥4,160. Fares and admissions read off the operators' and temples' sites on 3 and 24 Dec 2026 and subject to change.`,
   },
   {
     q: "What are Todai-ji's opening hours?",
@@ -362,17 +423,19 @@ export default function NaraDayTripPage({ updated }: { updated: PageUpdated }) {
           </p>
         </div>
 
-        {/* Lead paragraph: the whole answer, in the body rather than the hero (16 Nov 2026, C01; 3 Dec 2026, R04). */}
+        {/* Lead paragraph: the whole answer, in the body rather than the hero (16 Nov 2026, C01; 3 Dec 2026, R04;
+            24 Dec 2026, R06 — Osaka first). */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            A <strong>Nara day trip from Kyoto or Osaka</strong> is a direct train of under an hour: the Kintetsu
-            Express from Osaka-Namba takes <strong>about 34 minutes for ¥680</strong> one way, and the JR Nara Line
-            Rapid from Kyoto <strong>about 41 minutes for ¥720</strong> (the Kintetsu Limited Express from Kyoto is
-            34 minutes, ¥760 plus a ¥520 ticket). A half-day covers three sights within walking distance of
-            Kintetsu-Nara — Kofuku-ji&apos;s National Treasure Museum (¥900), the deer of Nara Park (free) and
-            Todai-ji&apos;s Great Buddha Hall (¥800) — for about ¥3,060 with the Namba return. A full day adds Kasuga
-            Taisha&apos;s inner sanctuary (¥700, 9:00–16:00). Times from Nara Prefecture&apos;s travel guide
-            ({TIMES_CHECKED}); fares and admissions from Kintetsu, JR West and each temple and shrine ({R04_CHECKED}).
+            An <strong>Osaka to Nara day trip</strong> is one direct train: the Kintetsu Rapid Express from
+            Osaka-Namba reaches Kintetsu-Nara in <strong>37–38 minutes for ¥680</strong>, and the JR Yamatoji Rapid
+            from Osaka Station reaches JR Nara in <strong>about 50 minutes for ¥840</strong> (33 minutes and ¥510
+            from Tennoji). Nara Park is about 5 minutes on foot from Kintetsu-Nara, so a half-day (Kofuku-ji, the
+            deer, Todai-ji&apos;s Great Buddha) fits between the 9:01 from Namba and being back in Namba at 13:16, for
+            ¥3,060 in trains and admissions; a full day adding Kasuga Taisha is ¥4,160, back at 17:09. Going from Osaka or Kyoto makes little
+            difference: the JR Nara Line Rapid from Kyoto is about 41 minutes for ¥720, so start from wherever you
+            are staying. Osaka timetables and fares from Kintetsu and JR West ({OSAKA_CHECKED}); Kyoto times from Nara
+            Prefecture&apos;s travel guide ({TIMES_CHECKED}) and fares ({FARES_CHECKED}).
           </p>
           <p className={styles.bodyText}>
             Would rather have a guide at Todai-ji and Kasuga Taisha? Our{" "}
@@ -389,8 +452,8 @@ export default function NaraDayTripPage({ updated }: { updated: PageUpdated }) {
           <div className={styles.verdictBody}>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>From Kyoto / Osaka</p>
-                <p className={styles.verdictStatValue}>34–41 min, ¥680–¥720</p>
+                <p className={styles.verdictStatLabel}>From Osaka (Kintetsu / JR)</p>
+                <p className={styles.verdictStatValue}>37 min ¥680 / 50 min ¥840</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Main draws</p>
@@ -442,15 +505,95 @@ export default function NaraDayTripPage({ updated }: { updated: PageUpdated }) {
           </p>
         </section>
 
-        {/* Trains */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Getting there</span>
-          <h2 className={styles.sectionTitle}>Which Train Goes to Nara from Kyoto or Osaka, and How Long Does It Take?</h2>
+        {/* Osaka → Nara (R06, 24 Dec 2026) */}
+        <section className={styles.comparisonSection} id="osaka-to-nara">
+          <span className={styles.sectionLabel}>From Osaka</span>
+          <h2 className={styles.sectionTitle}>How Do You Get from Osaka to Nara for a Day Trip?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>From Osaka, Kintetsu from Namba (34 min, ¥680); from Kyoto, the JR Nara Line (41 min, ¥720).</strong> Every
-            train below runs direct, so there is no change to make, and only the Kintetsu Limited Express from
-            Kyoto asks for an extra ticket. Arrive at Kintetsu-Nara if you can: Todai-ji is about 20 minutes on
-            foot from there, and JR Nara is further out.
+            <strong>Take the Kintetsu Rapid Express from Osaka-Namba: 37–38 minutes, ¥680, no reservation.</strong> If
+            you are staying around Umeda or hold a JR Pass, the JR Yamatoji Rapid from Osaka Station is the other
+            direct train, about 50 minutes for ¥840.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Route", "Train", "Time", "Adult fare", "To Nara Park / Todai-ji"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {osakaRows.map((row) => (
+                    <tr key={`${row.route}-${row.train}`}>
+                      <td className={styles.tdProvider}>{row.route}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.train}</td>
+                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.time}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.fare}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.walk}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Kintetsu times and fares from Kintetsu&apos;s route search (weekday timetable, e.g. the 9:01 from
+            Osaka-Namba arrives at 9:38); JR times from JR West&apos;s timetable (Osaka 10:43 → Tennoji 11:00 → Nara
+            11:33 on a daily Yamatoji Rapid) and fares from JR West&apos;s fare guide; walking times from Kintetsu&apos;s
+            and Todai-ji&apos;s sites. Weekend times differ slightly, and an ICOCA or other IC card pays either fare at
+            the gate. The Kintetsu Limited Express (AONIYOSHI included) adds a seat charge and saves only a few
+            minutes on this route.
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {OSAKA_LAST_CHECKED} · {KINTETSU_SEARCH_URL} · {KINTETSU_SPOTS_URL} · {JR_TIMETABLE_URL} ·{" "}
+            {JR_OSAKA_FARE_URL} · {TODAIJI_ACCESS_URL}
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            Rather not plan the trains? A guided day from Osaka covers the transport, and some add Kyoto the same
+            day; the <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka">Kyoto and Nara day tour from
+            Osaka</Link> comparison sets the itineraries side by side. A Kintetsu Rail Pass is only worth it if the
+            same day goes further than Nara (worked out below).
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={NARA_TOUR_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Nara day tours from Osaka on Klook →
+            </KlookLink>
+            <GygCompareButton slug="nara-day-trip" listing={gygNaraFromOsaka} />
+            <KlookLink href={kintetsuRailPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Kintetsu Rail Pass on Klook →
+            </KlookLink>
+          </div>
+        </section>
+
+        {/* Kintetsu vs JR (R06) */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Kintetsu or JR</span>
+          <h2 className={styles.sectionTitle}>Is Kintetsu or JR Better from Osaka to Nara?</h2>
+          <p className={styles.bodyText}>
+            <strong>Kintetsu, unless a JR Pass or Kansai Area Pass is already in your pocket.</strong> From
+            Osaka-Namba it is ¥160 cheaper and about 12 minutes quicker than JR from Osaka Station, and it stops
+            at Kintetsu-Nara, about 5 minutes from the deer of Nara Park and about 20 from Todai-ji. JR stops at
+            JR Nara, further west, and Todai-ji&apos;s own access page points JR arrivals to the city loop bus
+            (Todaiji Daibutsuden/Kasugataisha-mae stop, then 5 minutes on foot). The JR
+            Pass and the{" "}
+            <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> cover only the JR train;
+            Kintetsu is a private railway that neither covers, which is why the{" "}
+            <Link href="/guides/transport/kintetsu-rail-pass#jr-pass">Kintetsu Rail Pass</Link> guide sets the two
+            routes side by side. JR is also the easier start from Umeda hotels, and from Tennoji it is only 33
+            minutes for ¥510.
+          </p>
+        </section>
+
+        {/* Kyoto → Nara */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>From Kyoto</span>
+          <h2 className={styles.sectionTitle}>How Do You Get to Nara from Kyoto?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            <strong>The JR Nara Line Rapid: about 41 minutes for ¥720, and covered by the JR Pass.</strong> Both
+            trains below run direct; only the Kintetsu Limited Express asks for an extra ticket, and it arrives at
+            Kintetsu-Nara, the station closer to the park.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -479,8 +622,7 @@ export default function NaraDayTripPage({ updated }: { updated: PageUpdated }) {
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Journey times from Nara Prefecture&apos;s official travel guide, read {TIMES_CHECKED}; Kintetsu fares
             from Kintetsu&apos;s fare table and JR fares from JR West&apos;s fixed-fare list, read {FARES_CHECKED}.
-            Osaka Station–Nara is not one of JR West&apos;s fixed fares, so it is charged by distance; tapping an
-            ICOCA or other IC card pays it without working it out. Kintetsu is a private railway, so the{" "}
+            The Osaka routes are in the table above. Kintetsu is a private railway, so the{" "}
             <Link href="/guides/transport/jr-pass-guide">JR Pass</Link> does not cover it — whether the Kintetsu Rail Pass ever pays for a Nara-only trip is worked out in
             our <Link href="/guides/transport/kintetsu-rail-pass">Kintetsu Rail Pass</Link> guide. Choosing a
             base for this and the Kyoto day trips is covered in{" "}
@@ -500,10 +642,10 @@ export default function NaraDayTripPage({ updated }: { updated: PageUpdated }) {
         {/* Kyoto or Osaka (R04) */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Kyoto or Osaka</span>
-          <h2 className={styles.sectionTitle}>Should You Go to Nara from Kyoto or Osaka?</h2>
+          <h2 className={styles.sectionTitle}>Is It Better to Go to Nara from Osaka or Kyoto?</h2>
           <p className={styles.bodyText}>
             <strong>Go from whichever city you are sleeping in: the cost gap is ¥40 each way.</strong> From Osaka,
-            the Kintetsu from Osaka-Namba (¥680, about 34 minutes) is the easy answer, because it stops at
+            the Kintetsu from Osaka-Namba (¥680, 37–38 minutes) is the easy answer, because it stops at
             Kintetsu-Nara on the edge of the park. From Kyoto, the JR Nara Line Rapid (¥720, about 41 minutes)
             is the one to take on a JR Pass or Kansai Area Pass, and it stops at Inari, so Fushimi Inari fits in
             on the way out; the Kintetsu Limited Express saves about 7 minutes but costs ¥1,280 with its
@@ -523,13 +665,45 @@ export default function NaraDayTripPage({ updated }: { updated: PageUpdated }) {
         {/* Half-day and full-day plans (R04) */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Model days</span>
-          <h2 className={styles.sectionTitle}>Is a Half Day Enough for Nara?</h2>
+          <h2 className={styles.sectionTitle}>What Can You See in Nara in One Day from Osaka?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>Yes for the three main sights: about 4 hours and ¥3,060 from Osaka-Namba.</strong> Kofuku-ji,
-            the deer and Todai-ji sit in a line east of Kintetsu-Nara; a full day adds the Todaiji Museum and
-            Kasuga Taisha, whose inner sanctuary closes at 16:00.
+            <strong>Kofuku-ji, the deer of Nara Park, Todai-ji&apos;s Great Buddha and Kasuga Taisha: 9:01 from
+            Namba, back at 17:09, ¥4,160.</strong> The four sit in a line east of Kintetsu-Nara, so the day is one
+            walk out and one walk back. In winter, plan around the closing times: Todai-ji&apos;s Great Buddha Hall
+            shuts at 17:00 from November to March (the Todaiji Museum takes its last visitors at 16:30),
+            Kofuku-ji&apos;s National Treasure Museum at 17:00 (last entry 16:45), and Kasuga Taisha&apos;s grounds at
+            17:00 from November to February, with the inner sanctuary open only 9:00–16:00 and not at all from 20
+            December to 7 January.
           </p>
-          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem" }}>Half day from Osaka-Namba</h3>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem" }}>Full day from Osaka-Namba</h3>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Time", "Where", "Time there", "Adult cost"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {osakaFullDayRows.map((row) => (
+                    <tr key={row.time}>
+                      <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{row.time}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.stop}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.stay}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.cost}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>Is a half day enough for Nara?</h3>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Yes for the three main sights: about 4 hours and ¥3,060 from Osaka-Namba, leaving Kasuga Taisha and
+            the Todaiji Museum for a full day.
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -578,13 +752,15 @@ export default function NaraDayTripPage({ updated }: { updated: PageUpdated }) {
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            &quot;Time there&quot; is a suggested pace, not an official figure. Opening hours and admissions read off
-            Todai-ji&apos;s, Kofuku-ji&apos;s and Kasuga Taisha&apos;s own sites on {R04_CHECKED}; the Great Buddha Hall
-            opens at 7:30 from April to October and 8:00 from November to March. Kasuga Taisha&apos;s inner
-            sanctuary is closed until noon on set dates (the 1st, 11th and 21st of each month among them).
+            &quot;Time there&quot; is a suggested pace, not an official figure. Train times are Kintetsu&apos;s weekday
+            timetable read {OSAKA_CHECKED} (the return options also include 12:16 → 12:56 and 15:34 → 16:16).
+            Opening hours and admissions read off Todai-ji&apos;s, Kofuku-ji&apos;s and Kasuga Taisha&apos;s own sites on{" "}
+            {R04_CHECKED}; the Great Buddha Hall opens at 7:30 from April to October and 8:00 from November to
+            March. Kasuga Taisha&apos;s inner sanctuary is closed from 20 December to 7 January and until noon on set
+            dates (the 1st, 11th and 21st of each month among them).
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {LAST_CHECKED} · {TODAIJI_URL} · {KOFUKUJI_URL} · {KASUGA_URL}
+            Last checked: {OSAKA_LAST_CHECKED} · {KINTETSU_SEARCH_URL} · {TODAIJI_URL} · {KOFUKUJI_URL} · {KASUGA_URL}
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kyotoUjiNaraDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -638,7 +814,7 @@ export default function NaraDayTripPage({ updated }: { updated: PageUpdated }) {
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Adult prices. Kintetsu Rail Pass off Kintetsu&apos;s site and WEST QR Kansai Area Pass off JR West&apos;s
-            site, read {R04_CHECKED}; the ¥520 Kintetsu limited express charge and the ¥2,700 HARUKA One-way
+            site, read {FARES_CHECKED}; the ¥520 Kintetsu limited express charge and the ¥2,700 HARUKA One-way
             Ticket are as read on 27 Nov 2026 for our{" "}
             <Link href="/guides/transport/kintetsu-rail-pass">Kintetsu Rail Pass</Link> and{" "}
             <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link> guides, which work through
@@ -734,7 +910,7 @@ export default function NaraDayTripPage({ updated }: { updated: PageUpdated }) {
             takes cash only, and groups pay less at all three. Subject to change — confirm before you go.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {LAST_CHECKED} · {TODAIJI_URL} · {KOFUKUJI_URL} · {KASUGA_URL}
+            Last checked: {OSAKA_LAST_CHECKED} · {TODAIJI_URL} · {KOFUKUJI_URL} · {KASUGA_URL}
           </p>
         </section>
 
