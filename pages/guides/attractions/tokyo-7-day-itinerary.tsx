@@ -561,7 +561,12 @@ export default function Tokyo7DayItineraryPage({ updated }: { updated: PageUpdat
             costs from ¥45,780 for two with dinner on a December weekday, and Gora, where most of them are, is 40
             to 45 minutes past Hakone-Yumoto. For a bigger onsen town,{" "}
             <Link href="/guides/attractions/kusatsu-onsen-day-trip">Kusatsu Onsen from Tokyo</Link> is a long
-            day — about 4 hours each way by JR highway bus — and works better as a night away.
+            day — about 4 hours each way by JR highway bus — and works better as a night away. In winter, a ski
+            day fits the same slot: see{" "}
+            <Link href="/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo">GALA Yuzawa from Tokyo</Link>{" "}
+            — 71 minutes from Tokyo Station on the fastest direct shinkansen, which runs up to 7 times a day on
+            weekdays and 12 on weekends and holidays through 28 February 2027 (JR East timetable, checked
+            2026-12-24); the slope opening was postponed for lack of snow, so check GALA&apos;s site first.
           </p>
           <SimpleTable
             head={["Day trip", "Leaves from", "Journey time", "Official fare / pass (adult)", "Tour or on your own?", "Source & date checked"]}

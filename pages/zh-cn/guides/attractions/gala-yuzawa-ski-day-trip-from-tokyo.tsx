@@ -44,6 +44,7 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import HotelStayBlock from "../../../../components/HotelStayBlock";
 import EsimQuickLine from "../../../../components/EsimQuickLine";
 import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
+import GalaDirectTrains from "../../../../components/GalaDirectTrains";
 
 // Mirrors the English page (/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo) section by
 // section as of 2026-11-25 (task-jtk-20261125-TR03): same sections, tables, FAQ and Klook CTAs in
@@ -56,16 +57,23 @@ import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards"
 // FAQ items. Figures are the English page's re-read of 4 Dec 2026: GALA web prices lowered (1-day
 // ¥7,000 / ¥3,000, new 2-day pass), Echigo-Yuzawa shuttle ¥100 a ride 24 Dec–22 Mar, JR SKISKI
 // ワンデーGALA ¥18,700 (5 Jan 2027 departure, as of 3 Dec 2026), Tokyo–GALA ¥7,130 one way.
+//
+// Re-aligned 2026-12-24 (task jtk-20261224-R05): GalaDirectTrains timetable, postponed opening, JR Pass answer sentence, first-train FAQ.
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo";
 const TITLE = "东京到GALA汤泽 2026-27：新干线时间・票价・开放日";
 const H1 = "东京到 GALA 汤泽 2026-27：上越新干线直达时间、票价与开放日期";
 const DESC =
-  "东京到GALA汤泽乘新干线直达最快71分钟，单程¥7,130，可用JR Pass。2026-27雪季12月12日开放缆车，12月19日至5月5日可滑雪。";
+  "东京到GALA汤泽乘新干线直达最快71分钟，单程¥7,130，每天最多12班，可用JR Pass。2026-27雪季雪道开放因缺雪延后。";
 
 const OWN_ISO = "2026-12-04";
 const OWN = dateLabel(OWN_ISO, LOCALE);
+const NEW_ISO = "2026-12-24";
+const NEW = dateLabel(NEW_ISO, LOCALE);
+/** JR 东日本东京站时刻表上的东京 → GALA 汤泽直达列车数（平日／周末及节假日）。 */
+const DOWN_WEEKDAY = 7;
+const DOWN_HOLIDAY = 12;
 /** 东京–GALA 汤泽单程，指定席电子车票，通常期（票价 ¥3,850＋特急费 ¥3,280）。 */
 const FARE_ONE_WAY = "¥7,130";
 /** JR SKISKI ワンデーGALA，成人，2027 年 1 月 5 日出发，2026 年 12 月 3 日时点价格。 */
@@ -238,9 +246,9 @@ const costRows = [
 ];
 
 const seasonRows = [
-  { what: "雪道开放期间（双板和单板）", detail: `${SLOPES_OPEN} → ${SLOPES_CLOSE}` },
+  { what: "雪道（双板和单板）——结论", detail: `原定 ${SLOPES_OPEN} → ${SLOPES_CLOSE}，但 ${SLOPES_OPEN}的开放因缺雪延后（GALA 汤泽 2026 年 12 月 17 日公告）。12 月 24 日仍为观光运营，积雪 0 cm，缆车 8:00–16:30。GALA 汤泽会在前一天 15:00 前公布新的开放日` },
   { what: "观光项目开放期间", detail: `${SIGHTSEEING_OPEN} → 2026 年 12 月 18 日：只运行缆车和观光吊椅，无论积雪多少都不能滑雪` },
-  { what: "直达 GALA 汤泽的上越新干线", detail: "从 GALA 汤泽开始开放的 2026 年 12 月 12 日起，常规运行的谷川号延长运行到 GALA 汤泽，并加开临时列车（JR 东日本，2026 年 10 月 22 日）。该公告未写结束日期；GALA 汤泽春季观光营业至 2027 年 5 月 6 日" },
+  { what: "直达 GALA 汤泽的上越新干线", detail: "2026 年 12 月 12 日起（JR 东日本，2026 年 10 月 22 日）；JR 东日本车站时刻表列出至 2027 年 2 月 28 日平日每天最多 7 班、周末及节假日最多 12 班，而 3 月 1 日至 12 日显示常规列车只开到越后汤泽（春季列车尚未列出，12 月 24 日确认）" },
   { what: "夜间滑雪（18:00–20:00）", detail: "2027 年 1 月 15、16、29、30 日和 2 月 12、13、26、27 日；加开的返程列车谷川 198 号（GALA 汤泽 20:19 → 东京 21:40）仅在其中的周六运行（1 月 16 日、30 日，2 月 13 日、27 日）" },
   { what: "JR SKISKI 新干线＋缆车票套餐", detail: `已在 JR 东日本旅游网站发售：ワンデーGALA 成人 ${SKISKI_DAY}，2027 年 1 月 5 日出发（2026 年 12 月 3 日时点价格；提前 25 天以上预订 ${SKISKI_EARLY}）` },
   { what: "越后汤泽站接驳巴士", detail: "2026 年 12 月 12 日至 23 日及 2027 年 3 月 23 日至 5 月 5 日免费；2026 年 12 月 24 日至 2027 年 3 月 22 日每次 ¥100（非接触式信用卡或网上车票，不能用 Suica）" },
@@ -306,11 +314,11 @@ const shapeRows = [
 const faqItems: FaqItem[] = [
   {
     q: "从东京怎么去 GALA 汤泽？",
-    a: `从东京站乘上越新干线（谷川号）直达 GALA 汤泽站，最快 ${FASTEST}，指定席电子车票通常期单程 ${FARE_ONE_WAY}，无需换乘；车站位于滑雪中心内，缆车也从同一栋建筑出发。直达列车仅在特定季节运行：从雪场开始营业的 2026 年 12 月 12 日起，JR 东日本把常规运行的谷川号延长运行到 GALA 汤泽，并加开临时列车。如果所乘列车停靠越后汤泽站，可从东口乘接驳巴士，约 10 分钟（12 月 12 日至 23 日免费，12 月 24 日至 3 月 22 日每次 ¥100）。${OWN}确认。`,
+    a: `从东京站乘上越新干线（谷川号）直达 GALA 汤泽站，最快 ${FASTEST}，指定席电子车票通常期单程 ${FARE_ONE_WAY}，无需换乘；车站位于滑雪中心内，缆车也从同一栋建筑出发。直达列车仅在特定季节运行：从 2026 年 12 月 12 日起，按 JR 东日本时刻表至 2027 年 2 月 28 日，平日每天最多 ${DOWN_WEEKDAY} 班，周末及节假日最多 ${DOWN_HOLIDAY} 班。如果所乘列车停靠越后汤泽站，可从东口乘接驳巴士，约 10 分钟（12 月 12 日至 23 日免费，12 月 24 日至 3 月 22 日每次 ¥100）。${OWN}确认。`,
   },
   {
     q: "JR Pass／JR EAST PASS 可以乘车到 GALA 汤泽吗？",
-    a: `可以。全国版 JAPAN RAIL PASS 可乘坐 NOZOMI 和 MIZUHO 以外的所有 JR 集团新干线，因此前往 GALA 汤泽的上越新干线也在适用范围内（乘坐 Gran Class 车厢需另付费用）；7 日普通车厢周游券线上售价 ${JRP_7DAY}。JR EAST PASS（5 日 ${EAST_PASS_5DAY}）和 JR东京广域周游券（${PASS_ADULT}，连续 3 日）也可以使用，JR 东日本说明 GALA 汤泽站只在冬季和春季运营。只安排一次 GALA 汤泽一日游，两种地区周游券都不划算：往返车费为 ¥14,260。${OWN}确认。`,
+    a: `可以，新干线费用和普通车厢指定席均无需另付；只有绿色车厢和 GranClass 需要另付费用。全国版 JAPAN RAIL PASS 可乘坐 NOZOMI 和 MIZUHO 以外的所有 JR 集团新干线，因此前往 GALA 汤泽的上越新干线也在适用范围内；7 日普通车厢周游券线上售价 ${JRP_7DAY}。JR EAST PASS（5 日 ${EAST_PASS_5DAY}）和 JR东京广域周游券（${PASS_ADULT}，连续 3 日）也可以使用，JR 东日本说明 GALA 汤泽站只在冬季和春季运营。只安排一次 GALA 汤泽一日游，两种地区周游券都不划算：往返车费为 ¥14,260。${OWN}确认。`,
   },
   {
     q: "JR SKISKI 是什么？值得买吗？",
@@ -318,11 +326,11 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "GALA 汤泽 2026-27 雪季什么时候开放？",
-    a: `雪道于 ${SLOPES_OPEN}开放，预计开放至 ${SLOPES_CLOSE}。${SIGHTSEEING_OPEN}至 2026 年 12 月 18 日只运行缆车和观光吊椅，无论积雪多少都不能滑雪；直达的上越新干线也从 12 月 12 日随雪场一起开始运行。南区整季暂停开放，GALA 汤泽也说明开放日期和时间可能随积雪及天气调整。${OWN}确认。`,
+    a: `雪道原定于 ${SLOPES_OPEN}开放，但 GALA 汤泽因缺雪延后了开放（2026 年 12 月 17 日公告）；12 月 24 日仍为观光运营，缆车和玩雪项目照常运行，但不能滑雪。GALA 汤泽会在前一天 15:00 前于官网公布新的开放日，雪季仍预定持续到 ${SLOPES_CLOSE}。南区整季暂停开放。${NEW}确认。`,
   },
   {
-    q: "不滑雪也可以去 GALA 汤泽吗？",
-    a: `可以。缆车＋Barouche 吊椅票（线上 ¥5,500、售票处 ¥6,500）可乘缆车前往山顶站的雪上乐园，并乘 Barouche 吊椅式索道到可眺望谷川连峰的观景台；雪橇租金 ${SLED}，雪上乐园 8:30–16:00 开放。车站建筑内的 SPA GALA 之汤成人 ¥1,500，缆车与检票口在同一栋建筑，全程不需要任何滑雪装备。${OWN}确认。`,
+    q: "从东京到 GALA 汤泽的首班列车是几点？",
+    a: `谷川401号每天 6:36 从东京站出发，8:07 到达 GALA 汤泽；谷川73号（6:44 → 7:55，71 分钟）从 1 月 4 日起每天运行，部分周末及节假日还有谷川71号 6:24 出发、7:35 到达。末班直达返程列车大多数日子为谷川414号 19:11 出发（东京 20:40），夜间滑雪的 4 个周六则为谷川198号 20:19 出发。JR 东日本车站时刻表，${NEW}确认。`,
   },
 ];
 
@@ -485,7 +493,7 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
           <p className={styles.eyebrow}>{updatedLabel}更新</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            日本唯一一座内部设有新干线车站的滑雪场。雪道于 {SLOPES_OPEN}开放，而南区本雪季全程暂停开放。
+            日本唯一一座内部设有新干线车站的滑雪场。{SLOPES_OPEN}的雪道开放因缺雪延后，而南区本雪季全程暂停开放。
           </p>
           <div className={styles.heroBadges}>
             {[`${updatedLabel}更新`, "JR 东日本上越新干线直达所需时间", "JR Pass 使用规则", "GALA 汤泽官方 2026-27 价格"].map((t) => (
@@ -506,10 +514,10 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
         {/* Lead paragraph (task jtk-20261204-R07): the whole answer before anything else. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            按 JR 东日本公布的数据，<strong>从东京站乘上越新干线直达 GALA 汤泽最快 {FASTEST}，指定席电子车票通常期单程 {FARE_ONE_WAY}</strong>，滑雪中心就在车站内。按 GALA 汤泽官方日程，<strong>2026-27 雪季于 {SIGHTSEEING_OPEN}开始</strong>（仅开放缆车观光），雪道开放期间为 {SLOPES_OPEN}至 {SLOPES_CLOSE}。
+            按 JR 东日本公布的数据，<strong>从东京站乘上越新干线直达 GALA 汤泽最快 {FASTEST}，指定席电子车票通常期单程 {FARE_ONE_WAY}</strong>，滑雪中心就在车站内。<strong>平日每天最多 {DOWN_WEEKDAY} 班、周末及节假日最多 {DOWN_HOLIDAY} 班谷川号直达</strong>，每天最早 6:36 出发，按 JR 东日本时刻表运行至 2027 年 2 月 28 日。<strong>雪道尚未开放：</strong>GALA 汤泽因缺雪将 {SLOPES_OPEN}的雪道开放延后，截至 {NEW}只开放缆车观光和玩雪项目，新的雪道开放日会在前一天 15:00 前于官网公布。
           </p>
           <p className={styles.bodyText}>
-            JAPAN RAIL PASS、JR EAST PASS 和 JR东京广域周游券都可以乘坐这班列车；JR 东日本的 JR SKISKI 套餐把往返新干线和 1 日缆车票打包，售价 {SKISKI_DAY}。{OWN}确认。
+            JAPAN RAIL PASS、JR EAST PASS 和 JR东京广域周游券都可以乘坐这班列车，普通车厢座位无需另付费用；JR 东日本的 JR SKISKI 套餐把往返新干线和 1 日缆车票打包，售价 {SKISKI_DAY}。票价和套餐 {OWN}确认；列车和开放情况 {NEW}确认。
           </p>
           <Table
             head={["东京 → GALA 汤泽", "所需时间", "成人价格", "铁路周游券"]}
@@ -541,9 +549,12 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
           </div>
         </section>
 
+        {/* Direct-train timetable, shared with the other editions (task jtk-20261224-R05). */}
+        <GalaDirectTrains locale={LOCALE} />
+
         <WinterBookingTop
           heading="目前有哪些东京出发的 GALA 汤泽一日游产品可以预订？"
-          checkedIso={OWN_ISO}
+          checkedIso={NEW_ISO}
           tours={[
             {
               title: "GALA 汤泽滑雪场缆车票",
@@ -569,13 +580,13 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
           ]}
           deadline={
             <>
-              如果计划在 12 月 19 日雪道开放当天至新年期间前往，请在本周内预订；12 月 12 日至 18 日只运行缆车，不能滑雪。如果计划在 1 至 2 月前往，请至少提前 3 周预订：JR SKISKI 的早期割需提前 25 天（ワンデーGALA 成人 {SKISKI_DAY}，2027 年 1 月 5 日出发，早期割 {SKISKI_EARLY}，日文预订）。GALA 汤泽的 PICK UP BOX 装备租赁可在使用日前 1 个月起在线预约。
+              12 月 19 日的雪道开放因缺雪延后（GALA 汤泽 12 月 17 日公告，12 月 24 日仍只有观光运营），想滑雪请在 GALA 汤泽公布开放后再选日期，它会在前一天 15:00 前公布。如果计划在 1 至 2 月前往，请至少提前 3 周预订：JR SKISKI 的早期割需提前 25 天（ワンデーGALA 成人 {SKISKI_DAY}，2027 年 1 月 5 日出发，早期割 {SKISKI_EARLY}，日文预订）。GALA 汤泽的 PICK UP BOX 装备租赁可在使用日前 1 个月起在线预约。
             </>
           }
           primaryCta="在 Klook 查看 GALA 汤泽缆车票的可订日期与价格 →"
           primaryNote={
             <>
-              在商品页选择滑雪日期，即可查看价格及是否已开放预订：GALA 汤泽的雪道于 {SLOPES_OPEN}开放，2026-27 雪季的每日开放时间尚未公布。
+              在商品页选择滑雪日期，即可查看价格及是否已开放预订：GALA 汤泽因缺雪延后了 {SLOPES_OPEN}的雪道开放，新的开放日会在其官网公布。
             </>
           }
         />
@@ -596,8 +607,8 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
                 <p className={styles.verdictStatValue}>{FASTEST}直达，无需换乘</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>雪道开放</p>
-                <p className={styles.verdictStatValue}>2026/12/19 – 2027/5/5</p>
+                <p className={styles.verdictStatLabel}>雪道（12 月 24 日）</p>
+                <p className={styles.verdictStatValue}>开放延后；雪季至 2027 年 5 月 5 日</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>1 日缆车票</p>
@@ -609,7 +620,7 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>简而言之：</strong>持有 JR Pass 或 JR EAST PASS，就免费预订谷川号直达指定席，再在线购买 GALA 汤泽缆车票（{LIFT_WEB}，售票处 {LIFT_WINDOW}）；没有周游券，JR SKISKI 的ワンデーGALA {SKISKI_DAY}比分别购买新干线和缆车票的 {DIY_TOTAL}便宜。12 月 12 日至 18 日只能乘缆车观光，不能滑雪。{OWN}确认；2026-27 雪季每日开放时间尚待官方公布。
+              <strong>简而言之：</strong>持有 JR Pass 或 JR EAST PASS，就免费预订谷川号直达指定席，再在线购买 GALA 汤泽缆车票（{LIFT_WEB}，售票处 {LIFT_WINDOW}）；没有周游券，JR SKISKI 的ワンデーGALA {SKISKI_DAY}比分别购买新干线和缆车票的 {DIY_TOTAL}便宜。在 GALA 汤泽公布雪道开放之前，请不要预订滑雪日：12 月 24 日雪场仍为观光运营（缆车 8:00–16:30），不能滑雪，原定 12 月 19 日的开放已因缺雪延后。价格{OWN}确认。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={LIFT_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -721,17 +732,19 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>雪季</span>
           <h2 className={styles.sectionTitle}>GALA 汤泽 2026-27 雪季什么时候开放？</h2>
           <p className={styles.bodyText}>
-            <strong>雪道于 {SLOPES_OPEN}开放，预计开放至 {SLOPES_CLOSE}。</strong>此前一周，即 {SIGHTSEEING_OPEN}至 2026 年 12 月 18 日，仅开放观光项目：
+            <strong>GALA 汤泽的雪道原定于 {SLOPES_OPEN}开放，但因缺雪延后开放</strong>：{NEW}雪场只有观光运营（缆车和玩雪项目，雪场自报积雪 0 cm），新的开放日会在前一天 15:00 前于官网公布；雪季仍预定持续到 {SLOPES_CLOSE}。此前一周，即 {SIGHTSEEING_OPEN}至 2026 年 12 月 18 日，仅开放观光项目：
             仅运行缆车和观光吊椅，无论积雪多少，均不开放双板或单板滑雪；直达的上越新干线列车也将于 12 月 12 日开始运行。GALA 汤泽另行说明，开放日期及项目可能随积雪和天气调整。
             如果预订 12 月 12 日至 18 日的行程，即使计划滑雪，实际上也只能乘缆车观光。那几天想看雪山，可以改订<Link href="/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo" style={linkStyle}>东京出发富士山一日游</Link>。
           </p>
           <Table head={["2026-27", "日期"]} rows={seasonRows.map((r) => [r.what, r.detail])} />
-          <Sources>
-            {ext("https://gala.co.jp/winter/hours-pricing/", "gala.co.jp/winter/hours-pricing/")}、
+          <p className={styles.bodyText} style={noteStyle}>
+            最后确认：{NEW_ISO}。资料来源：{ext("https://gala.co.jp/winter/hours-pricing/", "gala.co.jp/winter/hours-pricing/")}、
+            {ext("https://gala.co.jp/winter/information/today/", "今日营业情况")}、
             {ext("https://gala.co.jp/winter/access/", "gala.co.jp/winter/access/")}、
             {ext("https://www.jreast.co.jp/press/2026/niigata_j/20261022_n01.pdf", "JR 东日本（2026 年 10 月 22 日）")}、
+            {ext("https://timetables.jreast.co.jp/timetable/list0408.html", "GALA 汤泽站时刻表")}、
             {ext("https://www.jre-travel.com/seasonal/ski/gala/", "JR 东日本旅游网站")}。
-          </Sources>
+          </p>
           <div style={{ marginTop: "1.25rem" }}>
             <Table head={["雪场", `GALA 汤泽 2026-27（${OWN}确认）`]} rows={mountainRows.map((r) => [r.what, r.detail])} />
           </div>
@@ -843,6 +856,9 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>周游券</span>
           <h2 className={styles.sectionTitle}>JR Pass／JR EAST PASS 可以乘车到 GALA 汤泽吗？</h2>
+          <p className={styles.bodyText}>
+            <strong>可以：JAPAN RAIL PASS、JR EAST PASS 和 JR东京广域周游券都可以乘坐直达 GALA 汤泽的上越新干线，新干线费用和普通车厢指定席均已包含，因此持周游券者乘坐这趟 ¥7,130 的列车无需另付费用；只有绿色车厢（持绿色车厢周游券除外）和 GranClass 需要另付费用。</strong>JR 东日本周游券页面，{NEW}确认。
+          </p>
           <p className={styles.bodyText}>
             <strong>可以，游客最常使用的三种周游券都能乘上越新干线到 GALA 汤泽。</strong>全国版 <strong>JAPAN RAIL PASS</strong> 可乘坐 NOZOMI 和
             MIZUHO 以外的所有 JR 集团新干线，因此前往 GALA 汤泽的上越新干线也在适用范围内（乘坐 Gran Class 车厢需另付费用）；7 日普通车厢周游券的线上售价为 <strong>{JRP_7DAY}</strong>，在海外代理商购买为
@@ -1049,7 +1065,7 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>从东京出发仅需 {FASTEST}，以及要预订的三项</h2>
             <p className={styles.ctaBannerDesc}>
-              雪道于 {SLOPES_OPEN}开放。缆车票现场 {LIFT_WINDOW}、线上 {LIFT_WEB}，装备租赁和滑雪课程均另计，所以建议先买周游券，再订课程。
+              雪道开放因缺雪延后，请先查看 GALA 汤泽官网。缆车票现场 {LIFT_WINDOW}、线上 {LIFT_WEB}，装备租赁和滑雪课程均另计，所以建议先买周游券，再订课程。
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
               <KlookLink href={WIDE_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>

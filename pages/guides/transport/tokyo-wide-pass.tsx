@@ -1721,9 +1721,10 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
             ticket, rental and lessons are separate; the full resort day, with GALA&apos;s own 2026-27 prices, is in
             our{" "}
             <Link href="/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={{ color: "var(--red)", fontWeight: 600 }}>
-              GALA Yuzawa ski day trip guide
-            </Link>
-            . In ski season, get the shinkansen seat ticket issued as soon as the pass is collected.
+              GALA Yuzawa from Tokyo
+            </Link>{" "}
+            guide, with the direct-train timetable (up to 7 trains a day on weekdays, 12 on weekends and holidays,
+            through 28 February 2027 on JR East&apos;s timetable, checked 2026-12-24). In ski season, get the shinkansen seat ticket issued as soon as the pass is collected.
           </p>
           <KlookLink
             href={galaNaebaSkiDayTripTokyo.url}

@@ -682,7 +682,9 @@ export default function BestSkiResortsJapanPage({ updated }: { updated: PageUpda
             <strong>GALA Yuzawa: 71 minutes from Tokyo Station on a direct shinkansen to its own station
             (¥7,130 one way), with a ¥8,000 day ticket.</strong> Naeba is about two hours away; for snow play near
             Mt. Fuji rather than skiing, Fujiten is the bus or tour option. On 21 December 2026 GALA&apos;s slope
-            opening had been postponed for lack of snow.
+            opening had been postponed for lack of snow. The direct trains, up to 7 a day on weekdays and 12 on
+            weekends and holidays, are timetabled in{" "}
+            <Link href="/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo">GALA Yuzawa from Tokyo</Link>.
           </p>
           <SimpleTable
             head={["Resort", "Time from Tokyo", "Train / fare", "Adult day ticket", "Note"]}

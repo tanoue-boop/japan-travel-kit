@@ -44,6 +44,7 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import HotelStayBlock from "../../../../components/HotelStayBlock";
 import EsimQuickLine from "../../../../components/EsimQuickLine";
 import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
+import GalaDirectTrains from "../../../../components/GalaDirectTrains";
 
 // Mirrors the English page (/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo) section by
 // section as of 2026-11-25 (task-jtk-20261125-TR03): same sections, tables, FAQ and Klook CTAs in
@@ -56,16 +57,23 @@ import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards"
 // cut to the same five questions. Figures re-read 4 Dec 2026 on the English page: GALA WEB lift
 // prices lowered (1-day ¥7,000 / ¥3,000, Barouche child ¥2,500, 4-hour ¥6,000 / ¥2,800, new
 // 2-day pass), Echigo-Yuzawa shuttle ¥100 a ride 24 Dec–22 Mar, JR SKISKI prices as of 3 Dec 2026.
+//
+// Re-aligned 2026-12-24 (task jtk-20261224-R05): GalaDirectTrains timetable, postponed opening, JR Pass answer sentence, first-train FAQ.
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo";
 const TITLE = "GALA Yuzawa เปิดเดือนไหน 2026-27";
 const H1 = "GALA Yuzawa จากโตเกียว 2026-27: เปิดเดือนไหน ชินคันเซ็นตรง 71 นาที ค่าโดยสาร และ JR Pass";
 const DESC =
-  "GALA Yuzawa เปิด 12 ธ.ค. สกี 19 ธ.ค. 2026–5 พ.ค. 2027 ชินคันเซ็น 71 นาที ¥7,130";
+  "GALA Yuzawa เลื่อนเปิดลานสกีเพราะหิมะน้อย ชินคันเซ็น 71 นาที ¥7,130 JR Pass ใช้ได้";
 
 const OWN_ISO = "2026-12-04";
 const OWN = dateLabel(OWN_ISO, LOCALE);
+const NEW_ISO = "2026-12-24";
+const NEW = dateLabel(NEW_ISO, LOCALE);
+/** Direct trains Tokyo → GALA Yuzawa on JR East's Tokyo Station pages (weekday / weekend and holiday). */
+const DOWN_WEEKDAY = 7;
+const DOWN_HOLIDAY = 12;
 /** Tokyo–GALA Yuzawa one way, e-ticket, reserved ordinary seat, regular season (¥3,850 fare + ¥3,280 charge). */
 const FARE_ONE_WAY = "¥7,130";
 /** JR SKISKI ワンデーGALA: round trip + 1-day gondola & lift pass, adult, 5 Jan 2027 departure, as of 3 Dec 2026. */
@@ -238,9 +246,9 @@ const costRows = [
 ];
 
 const seasonRows = [
-  { what: "ลานสกีเปิด (สกีและสโนว์บอร์ด)", detail: `${SLOPES_OPEN} → ${SLOPES_CLOSE}` },
+  { what: "ลานสกี (สกีและสโนว์บอร์ด) — คำตอบ", detail: `กำหนดการเดิมคือ ${SLOPES_OPEN} → ${SLOPES_CLOSE} แต่ GALA Yuzawa เลื่อนการเปิดลานสกีวันที่ ${SLOPES_OPEN} เพราะหิมะน้อย (ประกาศ 17 ธ.ค. 2026) วันที่ 24 ธ.ค. เปิดเฉพาะการชมวิว หิมะ 0 ซม. กอนโดลา 8:00–16:30 น. GALA จะประกาศวันเปิดใหม่ภายใน 15:00 น. ของวันก่อนหน้า` },
   { what: "ช่วงที่เปิดให้บริการสำหรับการชมวิวเท่านั้น", detail: `${SIGHTSEEING_OPEN} → 18 ธันวาคม 2026: เปิดเฉพาะกอนโดลาและลิฟต์ชมวิว เล่นสกีไม่ได้ไม่ว่าหิมะจะมากแค่ไหน` },
-  { what: "ชินคันเซ็นตรงถึง GALA Yuzawa", detail: "ตั้งแต่ 12 ธันวาคม 2026 ที่ GALA Yuzawa เริ่มเปิด JR East ขยายเส้นทางเดินรถของขบวน Tanigawa ที่ให้บริการตามปกติไปถึง GALA Yuzawa พร้อมเพิ่มขบวนพิเศษ (JR East, 22 ต.ค. 2026) ประกาศนี้ไม่ได้ระบุวันสิ้นสุด และสถานีเปิดเฉพาะฤดูหนาวและฤดูใบไม้ผลิ" },
+  { what: "ชินคันเซ็นตรงถึง GALA Yuzawa", detail: "ตั้งแต่ 12 ธันวาคม 2026 (JR East, 22 ต.ค. 2026) ตารางเดินรถประจำสถานีของ JR East ระบุขบวนตรงสูงสุด 7 ขบวนต่อวันในวันธรรมดา และ 12 ขบวนในวันหยุดสุดสัปดาห์และวันหยุดนักขัตฤกษ์ ถึง 28 กุมภาพันธ์ 2027 ส่วนวันที่ 1–12 มีนาคมแสดงว่าขบวนปกติสิ้นสุดที่เอจิโกะยูซาวะ (ยังไม่มีขบวนช่วงฤดูใบไม้ผลิในตาราง ตรวจสอบ 24 ธ.ค.)" },
   { what: "สกีกลางคืน (18:00–20:00)", detail: "15, 16, 29 และ 30 มกราคม และ 12, 13, 26 และ 27 กุมภาพันธ์ 2027 รถไฟขากลับขบวนพิเศษ Tanigawa 198 GALA Yuzawa 20:19 → โตเกียว 21:40 วิ่งเฉพาะวันเสาร์ (16 และ 30 ม.ค. 13 และ 27 ก.พ.)" },
   { what: "แพ็กเกจชินคันเซ็นพร้อมบัตรลิฟต์สกี JR SKISKI", detail: `เปิดขายแล้วบนเว็บไซต์ท่องเที่ยวของ JR East: ワンデーGALA ผู้ใหญ่ ${SKISKI_DAY} สำหรับวันออกเดินทาง 5 มกราคม 2027 (ราคา ณ 3 ธ.ค. 2026 จองล่วงหน้า 25 วันขึ้นไป ${SKISKI_EARLY})` },
   { what: "รถรับส่งจากเอจิโกะยูซาวะ", detail: "ฟรี 12–23 ธันวาคม 2026 และ 23 มีนาคม–5 พฤษภาคม 2027 ส่วน 24 ธันวาคม 2026–22 มีนาคม 2027 คิด ¥100 ต่อเที่ยว (บัตรแบบแตะจ่ายหรือตั๋วออนไลน์ ใช้ Suica ไม่ได้)" },
@@ -307,11 +315,11 @@ const shapeRows = [
 const faqItems: FaqItem[] = [
   {
     q: "เดินทางจากโตเกียวไป GALA Yuzawa อย่างไร",
-    a: `นั่งชินคันเซ็นสายโจเอ็ตสึ (ขบวน Tanigawa) จากสถานีโตเกียวตรงไปสถานี GALA Yuzawa ขบวนที่เร็วที่สุดใช้เวลา ${FASTEST} ค่าโดยสารเที่ยวเดียว ${FARE_ONE_WAY} สำหรับตั๋วอิเล็กทรอนิกส์แบบระบุที่นั่งในช่วงปกติ ไม่ต้องต่อรถ เพราะสถานีตั้งอยู่ภายในอาคารศูนย์บริการของลานสกี และขึ้นกอนโดลาได้จากอาคารเดียวกัน รถไฟขบวนตรงให้บริการเฉพาะฤดูกาล ตั้งแต่ 12 ธันวาคม 2026 ที่รีสอร์ตเริ่มเปิด JR East ขยายเส้นทางเดินรถของขบวน Tanigawa ที่ให้บริการตามปกติไปถึง GALA Yuzawa พร้อมเพิ่มขบวนพิเศษ หากรถไฟที่คุณโดยสารจอดที่เอจิโกะยูซาวะ ให้ต่อรถรับส่งจากทางออกฝั่งตะวันออก ประมาณ 10 นาที (ฟรี 12–23 ธันวาคม และคิด ¥100 ต่อเที่ยวตั้งแต่ 24 ธันวาคมถึง 22 มีนาคม) ตรวจสอบเมื่อ ${OWN}`,
+    a: `นั่งชินคันเซ็นสายโจเอ็ตสึ (ขบวน Tanigawa) จากสถานีโตเกียวตรงไปสถานี GALA Yuzawa ขบวนที่เร็วที่สุดใช้เวลา ${FASTEST} ค่าโดยสารเที่ยวเดียว ${FARE_ONE_WAY} สำหรับตั๋วอิเล็กทรอนิกส์แบบระบุที่นั่งในช่วงปกติ ไม่ต้องต่อรถ เพราะสถานีตั้งอยู่ภายในอาคารศูนย์บริการของลานสกี และขึ้นกอนโดลาได้จากอาคารเดียวกัน รถไฟขบวนตรงให้บริการเฉพาะฤดูกาล ตั้งแต่ 12 ธันวาคม 2026 สูงสุด ${DOWN_WEEKDAY} ขบวนต่อวันในวันธรรมดา และ ${DOWN_HOLIDAY} ขบวนในวันหยุดสุดสัปดาห์และวันหยุดนักขัตฤกษ์ ตามตารางเดินรถของ JR East ถึง 28 กุมภาพันธ์ 2027 หากรถไฟที่คุณโดยสารจอดที่เอจิโกะยูซาวะ ให้ต่อรถรับส่งจากทางออกฝั่งตะวันออก ประมาณ 10 นาที (ฟรี 12–23 ธันวาคม และคิด ¥100 ต่อเที่ยวตั้งแต่ 24 ธันวาคมถึง 22 มีนาคม) ตรวจสอบเมื่อ ${OWN}`,
   },
   {
     q: "JR Pass / JR EAST PASS ใช้ไป GALA Yuzawa ได้ไหม",
-    a: `ได้ JAPAN RAIL PASS สำหรับเดินทางทั่วญี่ปุ่นใช้กับชินคันเซ็นทุกสายของกลุ่ม JR ได้ ยกเว้น NOZOMI และ MIZUHO จึงใช้กับชินคันเซ็นสายโจเอ็ตสึไป GALA Yuzawa ได้ (หากใช้ Gran Class ต้องชำระเพิ่ม) พาสตู้โดยสารธรรมดาแบบ 7 วัน ราคา ${JRP_7DAY} เมื่อซื้อออนไลน์ JR EAST PASS (${EAST_PASS_5DAY} 5 วัน) และ JR TOKYO Wide Pass (${PASS_ADULT} 3 วันติดกัน) ก็ใช้ได้ และ JR East ระบุว่าสถานี GALA Yuzawa เปิดเฉพาะฤดูหนาวและฤดูใบไม้ผลิ การไป GALA Yuzawa เพียงวันเดียวไม่คุ้มกับพาสแบบภูมิภาคทั้งสองแบบ เพราะค่าโดยสารไป-กลับคือ ¥14,260 ตรวจสอบเมื่อ ${OWN}`,
+    a: `ได้ โดยไม่มีค่าใช้จ่ายเพิ่มสำหรับชินคันเซ็นหรือที่นั่งแบบระบุที่นั่งในตู้ธรรมดา เสียเพิ่มเฉพาะตู้ Green Car และ GranClass JAPAN RAIL PASS สำหรับเดินทางทั่วญี่ปุ่นใช้กับชินคันเซ็นทุกสายของกลุ่ม JR ได้ ยกเว้น NOZOMI และ MIZUHO จึงใช้กับชินคันเซ็นสายโจเอ็ตสึไป GALA Yuzawa ได้ พาสตู้โดยสารธรรมดาแบบ 7 วัน ราคา ${JRP_7DAY} เมื่อซื้อออนไลน์ JR EAST PASS (${EAST_PASS_5DAY} 5 วัน) และ JR TOKYO Wide Pass (${PASS_ADULT} 3 วันติดกัน) ก็ใช้ได้ และ JR East ระบุว่าสถานี GALA Yuzawa เปิดเฉพาะฤดูหนาวและฤดูใบไม้ผลิ การไป GALA Yuzawa เพียงวันเดียวไม่คุ้มกับพาสแบบภูมิภาคทั้งสองแบบ เพราะค่าโดยสารไป-กลับคือ ¥14,260 ตรวจสอบเมื่อ ${OWN}`,
   },
   {
     q: "JR SKISKI คืออะไร คุ้มไหม",
@@ -319,11 +327,11 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "GALA Yuzawa เปิดฤดูกาล 2026-27 เมื่อไร",
-    a: `ลานสกีเปิด ${SLOPES_OPEN} และมีกำหนดเปิดถึง ${SLOPES_CLOSE} ช่วง ${SIGHTSEEING_OPEN} ถึง 18 ธันวาคม 2026 เปิดเฉพาะกอนโดลาและลิฟต์ชมวิว เล่นสกีไม่ได้ไม่ว่าหิมะจะมากแค่ไหน ชินคันเซ็นขบวนตรงเริ่มให้บริการพร้อมการเปิดรีสอร์ตในวันที่ 12 ธันวาคม โซนใต้ปิดตลอดฤดูกาล และ GALA Yuzawa ระบุว่าวันและเวลาเปิดให้บริการอาจเปลี่ยนตามปริมาณหิมะและสภาพอากาศ ตรวจสอบเมื่อ ${OWN}`,
+    a: `ลานสกีมีกำหนดเปิดวันที่ ${SLOPES_OPEN} แต่ GALA Yuzawa เลื่อนการเปิดเพราะหิมะน้อย (ประกาศวันที่ 17 ธันวาคม 2026) วันที่ 24 ธันวาคมรีสอร์ตยังเปิดเฉพาะการชมวิว มีกอนโดลาและลานเล่นหิมะ แต่เล่นสกีไม่ได้ GALA จะประกาศวันเปิดใหม่บนเว็บไซต์ภายใน 15:00 น. ของวันก่อนหน้า และฤดูกาลยังมีกำหนดถึง ${SLOPES_CLOSE} โซนใต้ปิดตลอดฤดูกาล ตรวจสอบเมื่อ ${NEW}`,
   },
   {
-    q: "คนที่ไม่เล่นสกีไป GALA Yuzawa ได้ไหม",
-    a: `ได้ บัตรกอนโดลาและลิฟต์ Barouche (ออนไลน์ ¥5,500 เคาน์เตอร์ ¥6,500) ใช้ขึ้นกอนโดลาไปลานเล่นหิมะที่สถานีกอนโดลาด้านบน และขึ้นลิฟต์ชมวิว Barouche ไปจุดชมวิวเทือกเขาทานิงาวะ (Tanigawa) ได้ เช่าเลื่อนหิมะ ${SLED} ลานเล่นหิมะเปิด 8:30–16:00 น. SPA GALA no Yu ในอาคารสถานีราคาผู้ใหญ่ ¥1,500 และกอนโดลาออกจากอาคารเดียวกับประตูตรวจตั๋ว จึงไม่ต้องใช้อุปกรณ์สกีเลย ตรวจสอบเมื่อ ${OWN}`,
+    q: "รถไฟขบวนแรกจากโตเกียวไป GALA Yuzawa ออกกี่โมง",
+    a: `Tanigawa 401 ออกจากสถานีโตเกียวเวลา 6:36 น. ทุกวัน และถึง GALA Yuzawa เวลา 8:07 น. ส่วน Tanigawa 73 (6:44 → 7:55 น. ใช้เวลา 71 นาที) วิ่งทุกวันตั้งแต่ 4 มกราคม และในวันหยุดสุดสัปดาห์และวันหยุดบางวัน Tanigawa 71 ออกเวลา 6:24 น. ถึงเวลา 7:35 น. ขบวนตรงขากลับขบวนสุดท้ายคือ Tanigawa 414 เวลา 19:11 น. (ถึงโตเกียว 20:40 น.) ในเกือบทุกวัน หรือ Tanigawa 198 เวลา 20:19 น. ในวันเสาร์สกีกลางคืนทั้งสี่วัน ตามตารางเดินรถประจำสถานีของ JR East ตรวจสอบเมื่อ ${NEW}`,
   },
 ];
 
@@ -448,10 +456,10 @@ function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   );
 }
 
-function Sources({ children }: { children: ReactNode }) {
+function Sources({ children, iso = OWN_ISO }: { children: ReactNode; iso?: string }) {
   return (
     <p className={styles.bodyText} style={noteStyle}>
-      ตรวจสอบล่าสุด: {OWN_ISO} แหล่งข้อมูล: {children}
+      ตรวจสอบล่าสุด: {iso} แหล่งข้อมูล: {children}
     </p>
   );
 }
@@ -486,7 +494,7 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
           <p className={styles.eyebrow}>อัปเดต {updatedLabel}</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            ลานสกีแห่งเดียวในญี่ปุ่นที่มีสถานีชินคันเซ็นอยู่ภายในรีสอร์ต ลานสกีเปิด {SLOPES_OPEN} และโซนใต้ (South Area) ปิดตลอดฤดูกาลนี้
+            ลานสกีแห่งเดียวในญี่ปุ่นที่มีสถานีชินคันเซ็นอยู่ภายในรีสอร์ต การเปิดลานสกีวันที่ {SLOPES_OPEN} ถูกเลื่อนเพราะหิมะน้อย และโซนใต้ (South Area) ปิดตลอดฤดูกาลนี้
           </p>
           <div className={styles.heroBadges}>
             {[`อัปเดต ${updatedLabel}`, "ตารางเดินรถชินคันเซ็นจาก JR East โดยตรง", "เงื่อนไข JR Pass", "ราคาฤดูกาล 2026-27 จาก GALA Yuzawa โดยตรง"].map((t) => (
@@ -505,8 +513,8 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
         <EsimQuickLine />
 
         <section className={styles.bodySection}>
-          <p className={styles.bodyText}><strong>GALA Yuzawa ฤดูกาล 2026-27 เปิด {SIGHTSEEING_OPEN}</strong> (ถึง 18 ธันวาคมเปิดเฉพาะกอนโดลาเพื่อชมวิว ยังเล่นสกีไม่ได้) และ<strong>ลานสกีเปิด {SLOPES_OPEN} ถึง {SLOPES_CLOSE}</strong> ตามปฏิทินของ GALA Yuzawa เอง <strong>ชินคันเซ็นขบวนตรงจากสถานีโตเกียวไป GALA Yuzawa ใช้เวลาเร็วที่สุด {FASTEST} ค่าโดยสารเที่ยวเดียว {FARE_ONE_WAY}</strong> (ตั๋วอิเล็กทรอนิกส์แบบระบุที่นั่ง ช่วงปกติ) ตามข้อมูลของ JR East และศูนย์บริการลานสกีอยู่ในอาคารสถานี</p>
-          <p className={styles.bodyText}>JAPAN RAIL PASS, JR EAST PASS และ JR TOKYO Wide Pass ใช้กับรถไฟขบวนนี้ได้ทั้งหมด ส่วนแพ็กเกจ JR SKISKI ของ JR East รวมรถไฟไป-กลับกับบัตรลิฟต์สกี 1 วันในราคา {SKISKI_DAY} ตรวจสอบเมื่อ {OWN}</p>
+          <p className={styles.bodyText}><strong>ชินคันเซ็นขบวนตรงจากสถานีโตเกียวไป GALA Yuzawa ใช้เวลาเร็วที่สุด {FASTEST} ค่าโดยสารเที่ยวเดียว {FARE_ONE_WAY}</strong> (ตั๋วอิเล็กทรอนิกส์แบบระบุที่นั่ง ช่วงปกติ) และศูนย์บริการลานสกีอยู่ในอาคารสถานี <strong>มีขบวน Tanigawa ตรงสูงสุด {DOWN_WEEKDAY} ขบวนต่อวันในวันธรรมดา และสูงสุด {DOWN_HOLIDAY} ขบวนในวันหยุดสุดสัปดาห์และวันหยุดนักขัตฤกษ์</strong> โดยขบวนแรกออกเวลา 6:36 น. ทุกวัน ตามตารางเดินรถของ JR East ถึง 28 กุมภาพันธ์ 2027 <strong>ลานสกียังไม่เปิด</strong> GALA Yuzawa เลื่อนการเปิดลานสกีวันที่ {SLOPES_OPEN} เพราะหิมะน้อย และ ณ {NEW} เปิดเฉพาะกอนโดลาชมวิวและลานเล่นหิมะ โดยจะประกาศวันเปิดลานสกีบนเว็บไซต์ภายใน 15:00 น. ของวันก่อนหน้า</p>
+          <p className={styles.bodyText}>JAPAN RAIL PASS, JR EAST PASS และ JR TOKYO Wide Pass ใช้กับรถไฟขบวนนี้ได้ทั้งหมดโดยไม่มีค่าใช้จ่ายเพิ่มสำหรับที่นั่งในตู้ธรรมดา ส่วนแพ็กเกจ JR SKISKI ของ JR East รวมรถไฟไป-กลับกับบัตรลิฟต์สกี 1 วันในราคา {SKISKI_DAY} ตรวจสอบค่าโดยสารและแพ็กเกจเมื่อ {OWN} ตรวจสอบขบวนรถและการเปิดลานสกีเมื่อ {NEW}</p>
           <Table
             head={["โตเกียว → GALA Yuzawa", "เวลา", "ราคาผู้ใหญ่", "พาสรถไฟ"]}
             rows={summaryRows.map((r) => [r.option, r.time, r.price, r.pass])}
@@ -537,9 +545,11 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
           </div>
         </section>
 
+        <GalaDirectTrains locale={LOCALE} />
+
         <WinterBookingTop
           heading="ทริปวันเดียวไป GALA Yuzawa จากโตเกียวที่จองได้ตอนนี้"
-          checkedIso={OWN_ISO}
+          checkedIso="2026-12-24"
           tours={[
             {
               title: "บัตรลิฟต์สกี GALA Yuzawa",
@@ -565,14 +575,13 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
           ]}
           deadline={
             <>
-              หากไปตั้งแต่ 19 ธันวาคมที่ลานสกีเปิดวันแรกจนถึงช่วงปีใหม่ ควรจองภายในสัปดาห์นี้ ช่วง 12 ถึง 18 ธันวาคมเปิดเฉพาะกอนโดลา เล่นสกีไม่ได้ ถ้าไปเดือนมกราคมหรือกุมภาพันธ์ ควรจองล่วงหน้าอย่างน้อย 3 สัปดาห์ เพราะแพ็กเกจจองล่วงหน้าของ JR SKISKI ต้องจองก่อน 25 วัน (ワンデーGALA ผู้ใหญ่ {SKISKI_DAY} สำหรับวันออกเดินทาง 5 มกราคม หรือ {SKISKI_EARLY} เมื่อจองล่วงหน้า หน้าจองเป็นภาษาญี่ปุ่น) ส่วน PICK UP BOX ของ GALA Yuzawa จองออนไลน์ได้ตั้งแต่ 1 เดือนก่อนวันใช้บริการ
+              การเปิดลานสกีวันที่ 19 ธันวาคมถูกเลื่อนเพราะหิมะน้อย (ประกาศของ GALA 17 ธ.ค. และวันที่ 24 ธ.ค. ยังเปิดเฉพาะการชมวิว) จึงควรเลือกวันเล่นสกีหลังจาก GALA ประกาศวันเปิด ซึ่งจะประกาศภายใน 15:00 น. ของวันก่อนหน้า ถ้าไปเดือนมกราคมหรือกุมภาพันธ์ ควรจองล่วงหน้าอย่างน้อย 3 สัปดาห์ เพราะแพ็กเกจจองล่วงหน้าของ JR SKISKI ต้องจองก่อน 25 วัน (ワンデーGALA ผู้ใหญ่ {SKISKI_DAY} สำหรับวันออกเดินทาง 5 มกราคม หรือ {SKISKI_EARLY} เมื่อจองล่วงหน้า หน้าจองเป็นภาษาญี่ปุ่น) ส่วน PICK UP BOX ของ GALA Yuzawa จองออนไลน์ได้ตั้งแต่ 1 เดือนก่อนวันใช้บริการ
             </>
           }
           primaryCta="ดูวันที่และราคาบัตรลิฟต์สกี GALA Yuzawa บน Klook →"
           primaryNote={
             <>
-              เลือกวันที่ต้องการเล่นสกีบนหน้าสินค้าเพื่อตรวจสอบราคาและวันว่าง ลานสกีของ GALA Yuzawa เปิด {SLOPES_OPEN} และยังไม่มีประกาศเวลาเปิดให้บริการในแต่ละวัน
-              สำหรับฤดูกาล 2026-27
+              เลือกวันที่ต้องการเล่นสกีบนหน้าสินค้าเพื่อตรวจสอบราคาและวันว่าง GALA Yuzawa เลื่อนการเปิดลานสกีวันที่ {SLOPES_OPEN} เพราะหิมะน้อย และจะประกาศวันเปิดใหม่บนเว็บไซต์ของรีสอร์ต
             </>
           }
         />
@@ -593,8 +602,8 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
                 <p className={styles.verdictStatValue}>{FASTEST} ไม่ต้องต่อรถ</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>ลานสกีเปิด</p>
-                <p className={styles.verdictStatValue}>19 ธ.ค. 2026 – 5 พ.ค. 2027</p>
+                <p className={styles.verdictStatLabel}>ลานสกี (24 ธ.ค.)</p>
+                <p className={styles.verdictStatValue}>เลื่อนเปิด ฤดูกาลถึง 5 พ.ค. 2027</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>บัตรลิฟต์สกี 1 วัน</p>
@@ -605,7 +614,7 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
                 <p className={styles.verdictStatValue}>ใช้ไป GALA Yuzawa ได้ทั้งหมด</p>
               </div>
             </div>
-            <p className={styles.verdictText}><strong>สรุปสั้น ๆ:</strong> ถ้ามี JR Pass หรือ JR EAST PASS ให้จองที่นั่งขบวน Tanigawa ที่วิ่งตรงได้ฟรี แล้วซื้อบัตรลิฟต์สกีของ GALA Yuzawa ทางออนไลน์ ({LIFT_WEB} เทียบกับ {LIFT_WINDOW} ที่เคาน์เตอร์) ถ้าไม่มีพาส แพ็กเกจ ワンデーGALA ของ JR SKISKI ราคา {SKISKI_DAY} ถูกกว่าการซื้อรถไฟและบัตรลิฟต์สกีแยกกันซึ่งรวม {DIY_TOTAL} อย่าจองช่วง 12–18 ธันวาคมโดยหวังจะเล่นสกี เพราะสัปดาห์นั้นเปิดเฉพาะกอนโดลาชมวิว ตรวจสอบเมื่อ {OWN} เวลาเปิดให้บริการในแต่ละวันสำหรับฤดูกาล 2026-27 ยังอยู่ระหว่างรอประกาศอย่างเป็นทางการ</p>
+            <p className={styles.verdictText}><strong>สรุปสั้น ๆ:</strong> ถ้ามี JR Pass หรือ JR EAST PASS ให้จองที่นั่งขบวน Tanigawa ที่วิ่งตรงได้ฟรี แล้วซื้อบัตรลิฟต์สกีของ GALA Yuzawa ทางออนไลน์ ({LIFT_WEB} เทียบกับ {LIFT_WINDOW} ที่เคาน์เตอร์) ถ้าไม่มีพาส แพ็กเกจ ワンデーGALA ของ JR SKISKI ราคา {SKISKI_DAY} ถูกกว่าการซื้อรถไฟและบัตรลิฟต์สกีแยกกันซึ่งรวม {DIY_TOTAL} อย่าจองวันเล่นสกีก่อนที่ GALA จะประกาศวันเปิดลานสกี เพราะวันที่ {NEW} รีสอร์ตยังเปิดเฉพาะการชมวิว (กอนโดลา 8:00–16:30 น.) เล่นสกีไม่ได้ หลังจากเลื่อนการเปิดวันที่ 19 ธันวาคมเพราะหิมะน้อย ตรวจสอบราคาเมื่อ {OWN}</p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={LIFT_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 บัตรลิฟต์สกี GALA Yuzawa →
@@ -713,15 +722,17 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>ฤดูกาล</span>
           <h2 className={styles.sectionTitle}>GALA Yuzawa เปิดฤดูกาล 2026-27 เมื่อไร</h2>
           <p className={styles.bodyText}>
-            <strong>ลานสกีเปิด {SLOPES_OPEN} และมีกำหนดเปิดถึง {SLOPES_CLOSE}</strong> ในสัปดาห์ก่อนเปิดฤดูกาลสกี ตั้งแต่ {SIGHTSEEING_OPEN} ถึง 18 ธันวาคม 2026
+            <strong>ลานสกีมีกำหนดเปิดวันที่ {SLOPES_OPEN} แต่ GALA Yuzawa เลื่อนการเปิดเพราะหิมะน้อย</strong> วันที่ {NEW} รีสอร์ตเปิดเฉพาะการชมวิว (กอนโดลาและลานเล่นหิมะ หิมะ 0 ซม. ตามรายงานของรีสอร์ต) และจะประกาศวันเปิดใหม่บนเว็บไซต์ภายใน 15:00 น. ของวันก่อนหน้า ฤดูกาลยังมีกำหนดถึง {SLOPES_CLOSE} ในสัปดาห์ก่อนเปิดฤดูกาลสกี ตั้งแต่ {SIGHTSEEING_OPEN} ถึง 18 ธันวาคม 2026
             เปิดให้บริการสำหรับการชมวิวเท่านั้น มีกอนโดลาและลิฟต์ชมวิว แต่เล่นสกีและสโนว์บอร์ดไม่ได้ไม่ว่าหิมะจะมากแค่ไหน และชินคันเซ็นขบวนตรงเริ่มให้บริการในวันที่ 12 ธันวาคมเช่นกัน
             GALA Yuzawa ระบุว่าช่วงเวลาและรูปแบบการเปิดอาจเปลี่ยนตามปริมาณหิมะและสภาพอากาศ หากจองทริปช่วง 12 ถึง 18 ธันวาคมโดยตั้งใจจะเล่นสกี
             คุณจะได้เพียงขึ้นกอนโดลาเท่านั้น
           </p>
           <Table head={["2026-27", "วันที่"]} rows={seasonRows.map((r) => [r.what, r.detail])} />
-          <Sources>
+          <Sources iso={NEW_ISO}>
             {ext("https://gala.co.jp/winter/hours-pricing/", "gala.co.jp/winter/hours-pricing/")},{" "}
+            {ext("https://gala.co.jp/winter/information/today/", "การเปิดให้บริการวันนี้ของ GALA")},{" "}
             {ext("https://www.jreast.co.jp/press/2026/niigata_j/20261022_n01.pdf", "JR East (22 ต.ค. 2026)")},{" "}
+            {ext("https://timetables.jreast.co.jp/timetable/list0408.html", "ตารางเดินรถสถานี GALA Yuzawa")},{" "}
             {ext("https://www.jre-travel.com/seasonal/ski/gala/", "เว็บไซต์ท่องเที่ยวของ JR East")}
           </Sources>
           <div style={{ marginTop: "1.25rem" }}>
@@ -831,6 +842,9 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>พาส</span>
           <h2 className={styles.sectionTitle}>JR Pass / JR EAST PASS ใช้ไป GALA Yuzawa ได้ไหม</h2>
+          <p className={styles.bodyText}>
+            <strong>ได้ JAPAN RAIL PASS, JR EAST PASS และ JR TOKYO Wide Pass ใช้กับชินคันเซ็นสายโจเอ็ตสึขบวนตรงไป GALA Yuzawa ได้ทั้งหมด โดยรวมค่าธรรมเนียมชินคันเซ็นและที่นั่งแบบระบุที่นั่งในตู้ธรรมดาไว้แล้ว ผู้ถือพาสจึงไม่ต้องจ่ายค่าโดยสาร {FARE_ONE_WAY} เสียเพิ่มเฉพาะตู้ Green Car (ยกเว้นถือพาสแบบ Green) และ GranClass</strong> ตามหน้าพาสของ JR East ตรวจสอบเมื่อ {NEW}
+          </p>
           <p className={styles.bodyText}>
             <strong>ได้ พาสรถไฟทั้งสามแบบที่นักท่องเที่ยวนิยมใช้ สามารถใช้กับชินคันเซ็นไป GALA Yuzawa ได้ทั้งหมด</strong> <strong>JAPAN RAIL PASS</strong>{" "}
             สำหรับเดินทางทั่วญี่ปุ่นใช้กับชินคันเซ็นทุกสายของกลุ่ม JR ได้ ยกเว้น NOZOMI และ MIZUHO จึงรวมชินคันเซ็นสายโจเอ็ตสึ (หากใช้ Gran Class ต้องชำระเพิ่ม)
@@ -1041,7 +1055,7 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>เดินทางจากโตเกียวเพียง {FASTEST} กับสามรายการที่ต้องซื้อหรือจอง</h2>
             <p className={styles.ctaBannerDesc}>
-              ลานสกีเปิด {SLOPES_OPEN} บัตรลิฟต์สกีที่เคาน์เตอร์ {LIFT_WINDOW} ออนไลน์ {LIFT_WEB} ส่วนอุปกรณ์ต้องเช่าแยก และคอร์สเรียนสกีต้องจองแยก
+              การเปิดลานสกีถูกเลื่อนเพราะหิมะน้อย ควรตรวจสอบเว็บไซต์ของ GALA ก่อน บัตรลิฟต์สกีที่เคาน์เตอร์ {LIFT_WINDOW} ออนไลน์ {LIFT_WEB} ส่วนอุปกรณ์ต้องเช่าแยก และคอร์สเรียนสกีต้องจองแยก
               จึงแนะนำให้จองพาสก่อน แล้วจึงจองคอร์สเรียน
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>

@@ -44,6 +44,7 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import HotelStayBlock from "../../../../components/HotelStayBlock";
 import EsimQuickLine from "../../../../components/EsimQuickLine";
 import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
+import GalaDirectTrains from "../../../../components/GalaDirectTrains";
 
 // Mirrors the English page (/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo) section by
 // section as of 2026-11-25 (task-jtk-20261125-TR03): same sections, tables, FAQ and Klook CTAs in
@@ -56,16 +57,23 @@ import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards"
 // matched to them. Figures re-read on 4 Dec 2026 on the English page: WEB lift prices lowered
 // (1-day ¥7,000 / ¥3,000, Barouche child ¥2,500, 4-hour ¥6,000 / ¥2,800), new 2-day pass, shuttle
 // ¥100 a ride 24 Dec–22 Mar (free otherwise), JR SKISKI ワンデーGALA ¥18,700 (as of 3 Dec 2026).
+//
+// Re-aligned 2026-12-24 (task jtk-20261224-R05): GalaDirectTrains timetable, postponed opening, JR Pass answer sentence, first-train FAQ.
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo";
 const TITLE = "도쿄→갈라유자와 2026-27: 신칸센 시간·요금·개장일";
 const H1 = "도쿄에서 갈라유자와 2026-27: 신칸센 직행 시간·요금·개장일";
 const DESC =
-  "도쿄역→갈라유자와 신칸센 직행 71분, 편도 ¥7,130. JR 패스 사용 가능. 12월 12일 운영 시작, 슬로프 12월 19일~5월 5일.";
+  "도쿄역→갈라유자와 신칸센 직행 71분, 편도 ¥7,130. 하루 최대 12회. JR 패스 사용 가능. 적설 부족으로 슬로프 개장 연기.";
 
 const OWN_ISO = "2026-12-04";
 const OWN = dateLabel(OWN_ISO, LOCALE);
+const NEW_ISO = "2026-12-24";
+const NEW = dateLabel(NEW_ISO, LOCALE);
+/** JR 동일본 역 시각표의 도쿄 → 갈라유자와 직행 열차 수(평일 / 주말·공휴일). */
+const DOWN_WEEKDAY = 7;
+const DOWN_HOLIDAY = 12;
 /** 도쿄–갈라유자와 편도, e-티켓 지정석 통상기(운임 ¥3,850 + 특급요금 ¥3,280). */
 const FARE_ONE_WAY = "¥7,130";
 /** JR SKISKI ワンデーGALA, 어른, 2027년 1월 5일 출발, 2026년 12월 3일 기준. */
@@ -238,9 +246,9 @@ const costRows = [
 ];
 
 const seasonRows = [
-  { what: "슬로프 운영(스키와 스노보드)", detail: `${SLOPES_OPEN} → ${SLOPES_CLOSE}` },
+  { what: "슬로프 운영(스키와 스노보드) — 결론", detail: `${SLOPES_OPEN} → ${SLOPES_CLOSE} 예정이었으나, ${SLOPES_OPEN} 개장은 적설 부족으로 연기되었습니다(갈라유자와 공지, 2026년 12월 17일). 12월 24일 기준 관광 운영만 하며 적설 0cm, 곤돌라 8:00~16:30입니다. 새 개장일은 전날 15:00까지 갈라유자와가 공지합니다` },
   { what: "관광 시설 운영 기간", detail: `${SIGHTSEEING_OPEN} → 2026년 12월 18일: 곤돌라와 관광 리프트만 운행하며, 눈이 쌓여 있어도 스키는 탈 수 없습니다` },
-  { what: "갈라유자와행 신칸센 직행", detail: "갈라유자와가 운영을 시작하는 2026년 12월 12일부터 정규 다니가와 열차의 운행 구간을 갈라유자와까지 연장하고 임시 열차를 추가합니다(JR 동일본, 2026년 10월 22일). 이 안내에는 운행 종료일이 명시되어 있지 않으며, 역은 겨울과 봄에만 운영합니다" },
+  { what: "갈라유자와행 신칸센 직행", detail: "2026년 12월 12일부터(JR 동일본, 2026년 10월 22일). JR 동일본 역 시각표에는 2027년 2월 28일까지 평일 최대 7회, 주말·공휴일 최대 12회가 실려 있고, 3월 1~12일에는 정규 열차가 에치고유자와까지만 운행하는 것으로 나옵니다(봄 열차는 아직 게재되지 않음, 12월 24일 확인)" },
   { what: "야간 스키(18:00~20:00)", detail: "2027년 1월 15·16·29·30일과 2월 12·13·26·27일. 도쿄로 돌아가는 임시 열차 다니가와 198호(갈라유자와 20:19 → 도쿄 21:40)는 토요일(1월 16일·30일, 2월 13일·27일)에만 운행합니다" },
   { what: "JR SKISKI 신칸센 + 리프트권 패키지", detail: `JR 동일본 여행 사이트에서 판매 중: ワンデーGALA 어른 ${SKISKI_DAY}(2027년 1월 5일 출발, 2026년 12월 3일 기준, 25일 전까지 예약하면 ${SKISKI_EARLY})` },
   { what: "에치고유자와역 셔틀버스", detail: "2026년 12월 12~23일과 2027년 3월 23일~5월 5일은 무료, 2026년 12월 24일~2027년 3월 22일은 1회 ¥100(컨택리스 카드 또는 웹 티켓, Suica 불가)" },
@@ -306,11 +314,11 @@ const shapeRows = [
 const faqItems: FaqItem[] = [
   {
     q: "도쿄에서 갈라유자와까지 어떻게 가나요?",
-    a: `도쿄역에서 조에쓰 신칸센(다니가와)을 타고 갈라유자와역까지 바로 갑니다. 가장 빠른 열차로 ${FASTEST}, 통상기 지정석 e-티켓 편도 ${FARE_ONE_WAY}이고 환승이 없습니다. 역이 스키장 건물 안에 있고 곤돌라도 같은 건물에서 출발합니다. 직행 열차는 시즌 한정으로, 스키장이 운영을 시작하는 2026년 12월 12일부터 JR 동일본이 정규 다니가와 열차의 운행 구간을 갈라유자와까지 연장하고 임시 열차를 추가합니다. 열차가 에치고유자와역에 선다면 동쪽 출구에서 셔틀버스로 약 10분입니다(12월 12~23일 무료, 12월 24일~3월 22일 1회 ¥100). ${OWN} 확인.`,
+    a: `도쿄역에서 조에쓰 신칸센(다니가와)을 타고 갈라유자와역까지 바로 갑니다. 가장 빠른 열차로 ${FASTEST}, 통상기 지정석 e-티켓 편도 ${FARE_ONE_WAY}이고 환승이 없습니다. 역이 스키장 건물 안에 있고 곤돌라도 같은 건물에서 출발합니다. 직행 열차는 시즌 한정으로, 2026년 12월 12일부터 JR 동일본 시각표 기준 2027년 2월 28일까지 평일 하루 최대 ${DOWN_WEEKDAY}회, 주말·공휴일 최대 ${DOWN_HOLIDAY}회 운행합니다. 열차가 에치고유자와역에 선다면 동쪽 출구에서 셔틀버스로 약 10분입니다(12월 12~23일 무료, 12월 24일~3월 22일 1회 ¥100). ${OWN} 확인.`,
   },
   {
     q: "JR 패스나 JR EAST PASS로 갈라유자와까지 갈 수 있나요?",
-    a: `네. 전국용 JAPAN RAIL PASS는 노조미와 미즈호를 제외한 JR 그룹의 모든 신칸센에 사용할 수 있으므로 갈라유자와행 조에쓰 신칸센도 이용할 수 있습니다(그란 클래스는 추가 요금). 7일 보통차권은 온라인 ${JRP_7DAY}입니다. JR EAST PASS(5일 ${EAST_PASS_5DAY})와 JR 도쿄 와이드 패스(${PASS_ADULT}, 연속 3일)도 사용할 수 있으며, JR 동일본은 갈라유자와역이 겨울과 봄에만 운영한다고 안내합니다. 갈라유자와 하루만으로는 어느 지역 패스도 본전이 되지 않습니다. 왕복이 ¥14,260이기 때문입니다. ${OWN} 확인.`,
+    a: `네, 신칸센 요금과 보통차 지정석에 추가 요금은 없으며, 그린차와 그란 클래스만 추가 요금이 붙습니다. 전국용 JAPAN RAIL PASS는 노조미와 미즈호를 제외한 JR 그룹의 모든 신칸센에 사용할 수 있으므로 갈라유자와행 조에쓰 신칸센도 이용할 수 있습니다. 7일 보통차권은 온라인 ${JRP_7DAY}입니다. JR EAST PASS(5일 ${EAST_PASS_5DAY})와 JR 도쿄 와이드 패스(${PASS_ADULT}, 연속 3일)도 사용할 수 있으며, JR 동일본은 갈라유자와역이 겨울과 봄에만 운영한다고 안내합니다. 갈라유자와 하루만으로는 어느 지역 패스도 본전이 되지 않습니다. 왕복이 ¥14,260이기 때문입니다. ${OWN} 확인.`,
   },
   {
     q: "JR SKISKI란 무엇이고, 이용할 만한가요?",
@@ -318,11 +326,11 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "갈라유자와 2026-27 시즌은 언제 개장하나요?",
-    a: `슬로프는 ${SLOPES_OPEN}에 개장하고 ${SLOPES_CLOSE}까지 운영할 예정입니다. ${SIGHTSEEING_OPEN}부터 2026년 12월 18일까지는 곤돌라와 관광 리프트만 운행하며, 눈이 쌓여 있어도 스키는 탈 수 없습니다. 신칸센 직행은 스키장과 같은 12월 12일에 운행을 시작합니다. 남쪽 구역은 시즌 내내 운영하지 않으며, 갈라유자와는 적설과 날씨에 따라 운영 기간과 시간이 바뀔 수 있다고 안내합니다. ${OWN} 확인.`,
+    a: `슬로프는 ${SLOPES_OPEN} 개장 예정이었으나 갈라유자와가 적설 부족으로 개장을 연기했습니다(2026년 12월 17일 공지). 12월 24일 기준 스키장은 여전히 관광 운영이며 곤돌라와 눈놀이만 운영하고 스키는 탈 수 없습니다. 새 개장일은 전날 15:00까지 공식 웹사이트에 공지하며, 시즌은 여전히 ${SLOPES_CLOSE}까지 운영할 예정입니다. 남쪽 구역은 시즌 내내 운영하지 않습니다. ${NEW} 확인.`,
   },
   {
-    q: "스키를 타지 않는 사람도 갈라유자와에 갈 수 있나요?",
-    a: `네. 곤돌라·바루슈권(온라인 ¥5,500, 매표소 ¥6,500)으로 곤돌라 정상역의 눈놀이장과 다니가와 연봉(산맥)이 보이는 전망대까지 가는 바루슈 스카이 리프트를 이용할 수 있습니다. 썰매 대여는 ${SLED}, 눈놀이장은 8:30~16:00에 운영합니다. 역 건물 안의 SPA 갈라노유는 어른 ¥1,500이고, 곤돌라도 개찰구와 같은 건물에서 출발하므로 스키 장비가 전혀 필요 없습니다. ${OWN} 확인.`,
+    q: "도쿄에서 갈라유자와까지 첫차는 몇 시인가요?",
+    a: `다니가와 401호가 매일 도쿄역을 6:36에 출발해 갈라유자와에 8:07에 도착합니다. 다니가와 73호(6:44 → 7:55, 71분)는 1월 4일부터 매일 운행하고, 일부 주말·공휴일에는 다니가와 71호가 6:24에 출발해 7:35에 도착합니다. 돌아오는 마지막 직행 열차는 대부분의 날 다니가와 414호 19:11(도쿄 20:40)이고, 야간 스키가 있는 토요일 4일은 다니가와 198호 20:19입니다. JR 동일본 역 시각표, ${NEW} 확인.`,
   },
 ];
 
@@ -485,8 +493,8 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
           <p className={styles.eyebrow}>{updatedLabel} 업데이트</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            일본에서 유일하게 스키장 안에 신칸센역이 있는 곳입니다. 슬로프는 {SLOPES_OPEN}에 개장하고, 남쪽 구역은
-            이번 시즌 운영하지 않습니다.
+            일본에서 유일하게 스키장 안에 신칸센역이 있는 곳입니다. {SLOPES_OPEN} 슬로프 개장은 적설 부족으로 연기되었고,
+            남쪽 구역은 이번 시즌 운영하지 않습니다.
           </p>
           <div className={styles.heroBadges}>
             {[`${updatedLabel} 업데이트`, "JR 동일본 직행 신칸센 소요 시간", "JR 패스 이용 조건", "갈라유자와 공식 2026-27 요금"].map((t) => (
@@ -508,13 +516,15 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>도쿄역에서 갈라유자와까지 조에쓰 신칸센 직행은 가장 빠른 열차로 {FASTEST}, 편도 {FARE_ONE_WAY}</strong>입니다(통상기 지정석
-            e-티켓, JR 동일본 기준). 스키장은 역 안에 있습니다.{" "}
-            <strong>갈라유자와의 2026-27 시즌은 {SIGHTSEEING_OPEN}에 시작</strong>하며 처음 일주일은 곤돌라 관광만 운영하고,
-            슬로프는 {SLOPES_OPEN}부터 {SLOPES_CLOSE}까지 운영합니다(갈라유자와 공식 일정).
+            e-티켓), 스키장은 역 안에 있습니다. <strong>다니가와 직행 열차는 평일 최대 {DOWN_WEEKDAY}회, 주말·공휴일 최대 {DOWN_HOLIDAY}회
+            운행</strong>하며, 매일 아침 6:36부터 있습니다(JR 동일본 시각표, 2027년 2월 28일까지).{" "}
+            <strong>슬로프는 아직 열리지 않았습니다.</strong> 갈라유자와는 {SLOPES_OPEN} 개장을 적설 부족으로 연기했고, {NEW} 기준
+            곤돌라 관광과 눈놀이만 운영하며, 슬로프 개장일은 전날 15:00까지 공식 웹사이트에 공지합니다.
           </p>
           <p className={styles.bodyText}>
-            JAPAN RAIL PASS, JR EAST PASS, JR 도쿄 와이드 패스 모두 이 열차에 사용할 수 있고, JR 동일본의 JR SKISKI 패키지는
-            왕복 열차와 리프트 1일권을 묶어 {SKISKI_DAY}입니다. {OWN} 확인.
+            JAPAN RAIL PASS, JR EAST PASS, JR 도쿄 와이드 패스 모두 일반 좌석은 추가 요금 없이 이 열차에 사용할 수 있고, JR 동일본의
+            JR SKISKI 패키지는 왕복 열차와 리프트 1일권을 묶어 {SKISKI_DAY}입니다. 요금과 패키지는 {OWN}, 열차와 개장 상황은 {NEW}에
+            확인했습니다.
           </p>
           <Table
             head={["도쿄 → 갈라유자와", "소요 시간", "어른 요금", "철도 패스"]}
@@ -546,9 +556,12 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
           </div>
         </section>
 
+        {/* 다니가와 직행 열차 시각표(task jtk-20261224-R05) */}
+        <GalaDirectTrains locale={LOCALE} />
+
         <WinterBookingTop
           heading="지금 예약할 수 있는 도쿄 출발 갈라유자와 당일치기 상품은?"
-          checkedIso={OWN_ISO}
+          checkedIso="2026-12-24"
           tours={[
             {
               title: "갈라유자와 스키장 리프트권",
@@ -574,8 +587,8 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
           ]}
           deadline={
             <>
-              슬로프가 처음 개장하는 12월 19일부터 연말연시까지 방문할 계획이라면 이번 주에 예약하세요. 12월 12~18일은
-              곤돌라만 운행하고 스키는 탈 수 없습니다. 1~2월이라면 최소 3주 전에 예약하세요. JR SKISKI의 조기 할인 플랜은
+              12월 19일 슬로프 개장은 적설 부족으로 연기되었습니다(갈라유자와 12월 17일 공지, 12월 24일에도 관광 운영만).
+              스키를 타는 날은 갈라유자와가 개장을 공지한 뒤에 정하세요. 전날 15:00까지 공지합니다. 1~2월이라면 최소 3주 전에 예약하세요. JR SKISKI의 조기 할인 플랜은
               25일 전까지 예약해야 합니다(ワンデーGALA 2027년 1월 5일 출발 어른 {SKISKI_DAY}, 조기 할인 {SKISKI_EARLY}, 일본어
               예약). 갈라유자와의 PICK UP BOX 대여는 이용 1개월 전부터 온라인으로 예약합니다.
             </>
@@ -583,8 +596,8 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
           primaryCta="클룩에서 갈라유자와 리프트권 날짜와 가격 확인 →"
           primaryNote={
             <>
-              상품 페이지에서 스키 날짜를 고르면 가격과 판매 여부가 표시됩니다. 갈라유자와의 슬로프는 {SLOPES_OPEN}에
-              개장하며, 2026-27 시즌의 하루 운영 시간은 아직 공개되지 않았습니다.
+              상품 페이지에서 스키 날짜를 고르면 가격과 판매 여부가 표시됩니다. 갈라유자와는 {SLOPES_OPEN} 슬로프 개장을 적설
+              부족으로 연기했으며, 새 개장일은 공식 웹사이트에 공지합니다.
             </>
           }
         />
@@ -605,8 +618,8 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
                 <p className={styles.verdictStatValue}>{FASTEST}, 환승 없음</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>슬로프 운영</p>
-                <p className={styles.verdictStatValue}>2026년 12/19 – 2027년 5/5</p>
+                <p className={styles.verdictStatLabel}>슬로프(12월 24일)</p>
+                <p className={styles.verdictStatValue}>개장 연기, 시즌은 2027년 5월 5일까지</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>리프트권 1일</p>
@@ -620,8 +633,9 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
             <p className={styles.verdictText}>
               <strong>요약:</strong> JR 패스나 JR EAST PASS가 있다면 다니가와 직행 좌석을 무료로 지정하고 갈라유자와 리프트권을
               온라인으로 사세요(매표소 {LIFT_WINDOW} 대신 {LIFT_WEB}). 패스가 없다면 JR SKISKI의 ワンデーGALA({SKISKI_DAY})가 열차와
-              리프트권을 따로 사는 {DIY_TOTAL}보다 저렴합니다. 12월 12~18일은 곤돌라 관광만 운영하므로 스키를 탈 생각으로 예약하지
-              마세요. {OWN} 확인. 2026-27 시즌의 하루 운영 시간은 아직 공식 발표되지 않았습니다.
+              리프트권을 따로 사는 {DIY_TOTAL}보다 저렴합니다. 갈라유자와가 슬로프 개장을 공지하기 전에는 스키를 타는 날을 예약하지
+              마세요. {NEW}에도 12월 19일 개장을 적설 부족으로 연기한 뒤 관광 운영(곤돌라 8:00~16:30)만 했고 스키는 탈 수 없었습니다.
+              요금은 {OWN} 확인.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={LIFT_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -742,17 +756,21 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>시즌</span>
           <h2 className={styles.sectionTitle}>갈라유자와 2026-27 시즌은 언제 개장하나요?</h2>
           <p className={styles.bodyText}>
-            <strong>슬로프는 {SLOPES_OPEN}에 개장하고 {SLOPES_CLOSE}까지 운영할 예정입니다.</strong> 그 전 주인{" "}
+            <strong>슬로프는 {SLOPES_OPEN} 개장 예정이었으나 적설 부족으로 연기되었습니다.</strong> {NEW} 기준 관광 운영만
+            하고 있으며(곤돌라와 눈놀이, 갈라유자와 자체 보고 적설 0cm), 새 개장일은 전날 15:00까지 공식 웹사이트에 공지합니다.
+            시즌은 여전히 {SLOPES_CLOSE}까지 운영할 예정입니다. 그 전 주인{" "}
             {SIGHTSEEING_OPEN}~2026년 12월 18일은 관광 시설만 운영하며, 곤돌라와 관광 리프트는 운행하지만 눈이 쌓여 있어도 스키와
             스노보드는 탈 수 없습니다. 신칸센 직행도 같은 12월 12일에 운행을 시작합니다. 갈라유자와는 적설과 날씨에 따라 운영 기간과
             내용이 바뀔 수 있다고 안내합니다. 12월 12~18일에 스키를 타려고 예약하면 곤돌라만 타게 됩니다.
           </p>
           <Table head={["2026-27", "날짜"]} rows={seasonRows.map((r) => [r.what, r.detail])} />
-          <Sources>
-            {ext("https://gala.co.jp/winter/hours-pricing/", "gala.co.jp/winter/hours-pricing/")},{" "}
+          <p className={styles.bodyText} style={noteStyle}>
+            최종 확인: {NEW_ISO} — {ext("https://gala.co.jp/winter/hours-pricing/", "gala.co.jp/winter/hours-pricing/")},{" "}
+            {ext("https://gala.co.jp/winter/information/today/", "갈라유자와 오늘의 운영 상황")},{" "}
             {ext("https://www.jreast.co.jp/press/2026/niigata_j/20261022_n01.pdf", "JR 동일본(2026년 10월 22일)")},{" "}
+            {ext("https://timetables.jreast.co.jp/timetable/list0408.html", "JR 동일본 갈라유자와역 시각표")},{" "}
             {ext("https://www.jre-travel.com/seasonal/ski/gala/", "JR 동일본 여행 사이트")}.
-          </Sources>
+          </p>
           <div style={{ marginTop: "1.25rem" }}>
             <Table head={["스키장", `갈라유자와 2026-27(${OWN} 확인)`]} rows={mountainRows.map((r) => [r.what, r.detail])} />
           </div>
@@ -876,6 +894,11 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>패스</span>
           <h2 className={styles.sectionTitle}>JR 패스나 JR EAST PASS로 갈라유자와까지 갈 수 있나요?</h2>
+          <p className={styles.bodyText}>
+            <strong>네. JAPAN RAIL PASS, JR EAST PASS, JR 도쿄 와이드 패스 모두 갈라유자와까지 가는 조에쓰 신칸센 직행에 사용할 수
+            있으며, 신칸센 요금과 보통차 지정석이 포함되어 있어 패스 소지자는 ¥7,130인 이 구간에 추가 요금을 내지 않습니다.
+            그린차(그린 패스 소지자 제외)와 그란 클래스만 추가 요금이 붙습니다.</strong> JR 동일본 패스 안내 페이지, {NEW} 확인.
+          </p>
           <p className={styles.bodyText}>
             <strong>네. 여행객이 이용할 수 있는 세 가지 패스 모두 갈라유자와까지 신칸센에 사용할 수 있습니다.</strong>{" "}
             전국용 <strong>JAPAN RAIL PASS</strong>는 노조미와 미즈호를 제외한 JR 그룹의 모든 신칸센에 사용할 수 있으므로
@@ -1103,7 +1126,7 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>도쿄에서 {FASTEST}, 미리 준비해야 할 세 가지</h2>
             <p className={styles.ctaBannerDesc}>
-              슬로프는 {SLOPES_OPEN}에 개장합니다. 리프트권은 매표소 {LIFT_WINDOW}, 온라인 {LIFT_WEB}이고, 장비 대여와
+              슬로프 개장은 적설 부족으로 연기되었으니 갈라유자와 사이트를 먼저 확인하세요. 리프트권은 매표소 {LIFT_WINDOW}, 온라인 {LIFT_WEB}이고, 장비 대여와
               스키 강습은 각각 따로 예약해야 합니다. 따라서 패스를 먼저 예약하고, 그다음 스키 강습을 예약하는 것을 권합니다.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
