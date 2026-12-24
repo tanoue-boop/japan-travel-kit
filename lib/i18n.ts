@@ -1339,6 +1339,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "eSIM ญี่ปุ่น ไม่จำกัด 2026: ราคาต่อวันและเกณฑ์ลดความเร็วจริง",
     thLabel: "eSIM ญี่ปุ่น ไม่จำกัด",
   },
+  // Added 2026-12-24 (task jtk-20261225-TR03): Shiga Kogen lift ticket prices, season and access (English page 483
+  // impressions in 28 days at 8.2; no spare Klook ad id, so aid=119070). Titles carry each market's terms: 시가고원
+  // 스키장 / 리프트권 / 가격 (princehotels ko), 志賀高原 滑雪場 纜車票 價格 (princehotels zh-hant, watabi,
+  // snowmonkeyresorts zh-hant), 志贺高原 滑雪场 缆车票 价格 (princehotels zh-hans, ctrip, snowmonkeyresorts zh-hans)
+  // and Shiga Kogen + ลานสกี / บัตรลิฟต์สกี / ราคา in Thai.
+  {
+    en: "/guides/attractions/shiga-kogen-lift-ticket",
+    zhTw: "/zh-tw/guides/attractions/shiga-kogen-lift-ticket",
+    zhTitle: "志賀高原滑雪場纜車票價格 2026-27：一日 ¥9,500、線上 ¥8,500",
+    zhLabel: "志賀高原纜車票",
+    zhCn: "/zh-cn/guides/attractions/shiga-kogen-lift-ticket",
+    zhCnTitle: "志贺高原滑雪场缆车票价格 2026-27：一日 ¥9,500、网上 ¥8,500",
+    zhCnLabel: "志贺高原缆车票",
+    ko: "/ko/guides/attractions/shiga-kogen-lift-ticket",
+    koTitle: "시가고원 스키장 리프트권 가격 2026-27: 1일 ¥9,500, 온라인 ¥8,500",
+    koLabel: "시가고원 리프트권",
+    th: "/th/guides/attractions/shiga-kogen-lift-ticket",
+    thTitle: "ลานสกี Shiga Kogen ราคาบัตรลิฟต์สกี 2026-27: วันละ ¥9,500 ออนไลน์ ¥8,500",
+    thLabel: "บัตรลิฟต์สกี Shiga Kogen",
+  },
   // Added 2026-12-25 (task jtk-20261225-TR02): Japan eSIM data plans (Klook ad id 1528152 had the most
   // clicks on the site on 23 Dec; 474 GSC impressions at 21.4 in 28 days). Titles lead with each market's
   // phrasing (WebSearch, 24 Dec 2026): 일본 eSIM 데이터 요금제 비교 (holafly ko, navitime ko, tripstore.kr),

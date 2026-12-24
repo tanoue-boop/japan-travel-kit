@@ -141,6 +141,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/tokyo-snow-day-trip",
           "/zh-tw/guides/attractions/hakuba-happo-one-lift-ticket",
           "/zh-tw/guides/attractions/hakuba-iwatake-lift-ticket",
+          "/zh-tw/guides/attractions/shiga-kogen-lift-ticket",
           "/zh-tw/guides/attractions/hakuba-goryu-47-lift-ticket",
           "/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket",
           "/zh-tw/guides/attractions/fujiten-lift-ticket",
@@ -302,6 +303,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "白馬八方尾根滑雪場 2026-27 成人一日票 12 月 25 日前 ¥6,400（初滑價延長），之後旺季 ¥9,800，春季 ¥6,400，6～17 歲半價。早鳥票已於 11 月 30 日結束；白馬山谷共通票一天 ¥11,100。",
       "/zh-tw/guides/attractions/hakuba-iwatake-lift-ticket":
         "白馬岩岳雪場 2026-27 成人一日票 12 月 25 日前 ¥5,500，之後線上預先購票 ¥6,800、售票櫃檯 ¥7,500，兒童 ¥4,300。早鳥票已於 12 月 13 日結束；雪季至 3 月 28 日。",
+      "/zh-tw/guides/attractions/shiga-kogen-lift-ticket":
+        "志賀高原 18 個滑雪場共通的纜車票，成人一日票售票處 ¥9,500、線上 ¥8,500，兒童 ¥4,000。雪季 2026 年 12 月 5 日至 2027 年 5 月 5 日，長野站東口急行巴士 ¥3,000。",
       "/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket":
         "白馬栂池高原滑雪場 2026-27 成人一日票 ¥9,800、小學生 ¥7,000，季初與春季 ¥8,000。兩日票、半日票、初學者票，本季無夜間滑雪。",
       "/zh-tw/guides/attractions/fujiten-lift-ticket":
@@ -528,6 +531,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/tokyo-snow-day-trip",
           "/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket",
           "/zh-cn/guides/attractions/hakuba-iwatake-lift-ticket",
+          "/zh-cn/guides/attractions/shiga-kogen-lift-ticket",
           "/zh-cn/guides/attractions/hakuba-goryu-47-lift-ticket",
           "/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket",
           "/zh-cn/guides/attractions/fujiten-lift-ticket",
@@ -689,6 +693,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "白马八方尾根滑雪场 2026-27 成人一日票 12 月 25 日前 ¥6,400（初滑价延长），之后旺季 ¥9,800，春季 ¥6,400，6～17 岁半价。早鸟票已于 11 月 30 日结束；白马山谷通用票一天 ¥11,100。",
       "/zh-cn/guides/attractions/hakuba-iwatake-lift-ticket":
         "白马岩岳滑雪场 2026-27 成人一日票 12 月 25 日前 ¥5,500，之后提前网上购票 ¥6,800、售票处 ¥7,500，儿童 ¥4,300。早鸟票已于 12 月 13 日结束；雪季至 3 月 28 日。",
+      "/zh-cn/guides/attractions/shiga-kogen-lift-ticket":
+        "志贺高原 18 个滑雪场通用的缆车票，成人一日票售票处 ¥9,500、网上 ¥8,500，儿童 ¥4,000。雪季 2026 年 12 月 5 日至 2027 年 5 月 5 日，长野站东口急行巴士 ¥3,000。",
       "/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket":
         "白马栂池高原滑雪场 2026-27 成人一日票 ¥9,800、小学生 ¥7,000，季初与春季 ¥8,000。两日票、半日票、初学者票，本季无夜间滑雪。",
       "/zh-cn/guides/attractions/fujiten-lift-ticket":
@@ -922,6 +928,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/tokyo-snow-day-trip",
           "/ko/guides/attractions/hakuba-happo-one-lift-ticket",
           "/ko/guides/attractions/hakuba-iwatake-lift-ticket",
+          "/ko/guides/attractions/shiga-kogen-lift-ticket",
           "/ko/guides/attractions/hakuba-goryu-47-lift-ticket",
           "/ko/guides/attractions/tsugaike-kogen-lift-ticket",
           "/ko/guides/attractions/fujiten-lift-ticket",
@@ -1140,6 +1147,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "하쿠바 핫포오네 스키장 2026-27 성인 1일권은 12월 25일까지 ¥6,400(시즌 초 요금 연장), 이후 성수기 ¥9,800, 봄 시즌 ¥6,400이고, 6~17세는 절반 요금입니다. 얼리버드는 11월 30일에 판매가 끝났고, 하쿠바 밸리 공통권은 하루 ¥11,100입니다.",
       "/ko/guides/attractions/hakuba-iwatake-lift-ticket":
         "하쿠바 이와타케 스키장 2026-27 성인 1일권은 12월 25일까지 ¥5,500, 이후 온라인 사전 예매 ¥6,800·현장 매표소 ¥7,500이고, 초등학생(어린이)은 ¥4,300입니다. 얼리버드는 12월 13일에 종료되었고, 시즌은 3월 28일까지입니다.",
+      "/ko/guides/attractions/shiga-kogen-lift-ticket":
+        "시가고원 18개 스키장 공통 리프트권으로, 성인 1일권은 현장 ¥9,500, 온라인 ¥8,500, 어린이 ¥4,000입니다. 시즌은 2026년 12월 5일~2027년 5월 5일이며, 나가노역 동쪽 출구에서 급행버스(¥3,000)로 갑니다.",
       "/ko/guides/attractions/tsugaike-kogen-lift-ticket":
         "하쿠바 츠가이케 고원 스키장 2026-27 성인 1일권은 ¥9,800, 초등학생은 ¥7,000이고, 시즌 초와 봄 시즌에는 ¥8,000입니다. 2일권, 오전·오후권, 초보자 리프트권을 정리했고, 이번 시즌에는 야간 스키가 없습니다.",
       "/ko/guides/attractions/fujiten-lift-ticket":
@@ -1301,6 +1310,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/tokyo-snow-day-trip",
           "/th/guides/attractions/hakuba-happo-one-lift-ticket",
           "/th/guides/attractions/hakuba-iwatake-lift-ticket",
+          "/th/guides/attractions/shiga-kogen-lift-ticket",
           "/th/guides/attractions/hakuba-goryu-47-lift-ticket",
           "/th/guides/attractions/tsugaike-kogen-lift-ticket",
           "/th/guides/attractions/fujiten-lift-ticket",
@@ -1517,6 +1527,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "บัตรลิฟต์สกี Happo-one ฮาคุบะ 2026-27 ผู้ใหญ่วันละ ¥6,400 ถึง 25 ธ.ค. (ขยายราคาต้นฤดู) จากนั้น ¥9,800 ช่วงไฮซีซัน และ ¥6,400 ฤดูใบไม้ผลิ เด็ก 6–17 ปีครึ่งราคา บัตร Early Bird ปิดขายเมื่อ 30 พ.ย. ส่วนบัตร Hakuba Valley วันละ ¥11,100",
       "/th/guides/attractions/hakuba-iwatake-lift-ticket":
         "บัตรลิฟต์สกี Hakuba Iwatake 2026-27 ผู้ใหญ่วันละ ¥5,500 ถึง 25 ธ.ค. จากนั้นซื้อออนไลน์ล่วงหน้า ¥6,800 หรือ ¥7,500 ที่เคาน์เตอร์ เด็ก ¥4,300 Early Bird สิ้นสุดแล้วเมื่อ 13 ธ.ค. ฤดูกาลถึง 28 มี.ค.",
+      "/th/guides/attractions/shiga-kogen-lift-ticket":
+        "บัตรลิฟต์สกีรวม 18 ลานสกีของ Shiga Kogen ผู้ใหญ่ 1 วัน ¥9,500 ที่เคาน์เตอร์ ¥8,500 ออนไลน์ เด็ก ¥4,000 ฤดูกาล 5 ธันวาคม 2026 – 5 พฤษภาคม 2027 รถบัสด่วนจากทางออกฝั่งตะวันออกของสถานีนากาโนะ ¥3,000",
       "/th/guides/attractions/tsugaike-kogen-lift-ticket":
         "บัตรลิฟต์สกี Tsugaike Kogen ฮาคุบะ 2026-27 ผู้ใหญ่วันละ ¥9,800 เด็กประถม ¥7,000 ต้นฤดูกาลและฤดูใบไม้ผลิ ¥8,000 พร้อมบัตร 2 วัน ช่วงเช้าหรือบ่าย และบัตรผู้เริ่มต้น ฤดูกาลนี้ไม่มีสกีกลางคืน",
       "/th/guides/attractions/fujiten-lift-ticket":

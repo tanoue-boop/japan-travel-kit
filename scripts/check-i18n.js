@@ -990,6 +990,15 @@ const SEARCH_TERMS = {
     ko: "후지텐 스노우 리조트",
     th: "Fujiten Snow Resort",
   },
+  // Added 2026-12-24 (TR03, jtk-20261225): Shiga Kogen as the market results write it — 시가고원 스키장
+  // (princehotels ko), 志賀高原 / 志贺高原 (princehotels zh-hant / zh-hans, watabi, ctrip) and Shiga Kogen kept
+  // in English in Thai results.
+  "/guides/attractions/shiga-kogen-lift-ticket": {
+    "zh-tw": "志賀高原",
+    "zh-cn": "志贺高原",
+    ko: "시가고원 스키장",
+    th: "Shiga Kogen",
+  },
   // Added 2026-12-24 (TR01, jtk-20261225): Mt. Fuji Panoramic Ropeway as the market results write it — 후지산
   // 파노라마 로프웨이 (gltjp ko, japan.travel ko, livejapan ko), 富士山全景纜車 / 富士山全景缆车 (gltjp zh-hant,
   // japan.travel tw, bring-you; gltjp zh-hans, bring-you zh-hans) and กระเช้าลอยฟ้า in Thai (japan.travel th, gltjp th).
