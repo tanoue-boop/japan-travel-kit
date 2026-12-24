@@ -105,7 +105,7 @@ const KLOOK_SPECS_CHECKED = dateLabel(isoOfEnDate(klookEsim.specsCheckedAt), LOC
 const SIMBYE_CHECKED = dateLabel("2026-11-05", LOCALE);
 
 // English-only for now, so every link to it says so.
-const PLANS_HREF = "/guides/esim/japan-esim-data-plans";
+const PLANS_HREF = "/ko/guides/esim/japan-esim-data-plans";
 
 /** "Unlimited / 7 days" -> "무제한 / 7일". The figures are untouched. */
 function planName(name: string): string {
@@ -816,7 +816,7 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
             <span className={tools.liveBadge}><span className={tools.liveDot} /> 가격 매일 확인</span>
             <span>
               ‘최저가’는 {pricesCheckedAt} 기준 각 사업자의 가장 싼 일본 요금제입니다.{" "}
-              <Link href="/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>모든 요금제를 GB당 단가로 정렬해 보기(영어) →</Link>
+              <Link href="/ko/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>모든 요금제를 GB당 단가로 정렬해 보기 →</Link>
             </span>
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
@@ -944,8 +944,8 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
             판매 중인 가장 저렴한 요금제입니다. 이 사이트에는 Holafly 구매 링크가 없어 표의 이 두 열에서는
             제외했습니다. 일일 한도형 요금제는 표시된 총량이 아니라 한도 × 여행 일수로 계산했는데, 그래야 고정
             용량 요금제와 공정하게 나란히 놓을 수 있습니다.{" "}
-            <Link href="/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>
-              모든 요금제를 GB당 단가로 정렬해 보기(영어) →
+            <Link href="/ko/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>
+              모든 요금제를 GB당 단가로 정렬해 보기 →
             </Link>
           </p>
           <KlookEsimSlot why="클룩 자체 일본 eSIM은 500 MB부터 50 GB까지의 단계와 무제한 옵션으로 판매되어 같은 용량대를 모두 갖추고 있습니다 — US$1.05는 일수와 데이터를 고르기 전의 시작 가격이라 여기서는 요금제별 가격을 싣지 않습니다." />
@@ -1298,7 +1298,7 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
                         </Link>
                       )}
                       <Link href={PLANS_HREF} className={styles.pickCtaInternal}>
-                        모든 요금제 비교(영어)
+                        모든 요금제 비교
                       </Link>
                     </div>
                     {esimId === "simbye" && <SimbyeOffer copy={SIMBYE_OFFER} formatPlan={planName} />}
@@ -1338,7 +1338,7 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
                   클룩 eSIM 가격 보기 →
                 </KlookLink>
                 <Link href={PLANS_HREF} className={styles.pickCtaInternal}>
-                  모든 요금제 비교(영어)
+                  모든 요금제 비교
                 </Link>
               </div>
               <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.6rem", lineHeight: 1.6 }}>
@@ -1430,7 +1430,7 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
         <Related
           items={[
             { href: "/guides/esim/japan-esim-10-days", title: "일본 eSIM 10일: 데이터는 얼마나 필요할까?(영어)" },
-            { href: "/guides/esim/japan-esim-data-plans", title: "일본 eSIM 데이터 요금제 2026: 데이터는 얼마나 필요할까?(영어)" },
+            { href: "/ko/guides/esim/japan-esim-data-plans", title: "일본 eSIM 데이터 요금제 비교 2026: 1GB~무제한" },
             { href: "/guides/esim/japan-sim-card-long-term-stay", title: "일본 장기 체류용 SIM 카드: 90일 이상 요금제(영어)" },
             { href: "/guides/esim/cheapest-esim-japan", title: "일본에서 가장 싼 eSIM 2026: 저예산 추천(영어)" },
             { href: "/guides/esim/airalo-japan-review", title: "Airalo 일본 리뷰 2026: 살 만할까?(영어)" },
@@ -1451,7 +1451,7 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
               다섯 사업자의 모든 일본 eSIM 요금제를 GB당 단가로 정렬하고 매일 업데이트합니다.
             </p>
             <Link href={PLANS_HREF} className={styles.ctaBannerBtn}>
-              GB당 단가로 모든 요금제 보기(영어) →
+              GB당 단가로 모든 요금제 보기 →
             </Link>
           </div>
         </div>

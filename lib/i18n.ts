@@ -1339,6 +1339,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "eSIM ญี่ปุ่น ไม่จำกัด 2026: ราคาต่อวันและเกณฑ์ลดความเร็วจริง",
     thLabel: "eSIM ญี่ปุ่น ไม่จำกัด",
   },
+  // Added 2026-12-25 (task jtk-20261225-TR02): Japan eSIM data plans (Klook ad id 1528152 had the most
+  // clicks on the site on 23 Dec; 474 GSC impressions at 21.4 in 28 days). Titles lead with each market's
+  // phrasing (WebSearch, 24 Dec 2026): 일본 eSIM 데이터 요금제 비교 (holafly ko, navitime ko, tripstore.kr),
+  // 日本 eSIM 方案比較推薦 (saily zh-tw, tw.trip.com, holafly zh), 日本 eSIM 流量套餐对比推荐 (roamless zh,
+  // nomadesim zh-hans) and เปรียบเทียบแพ็กเกจ eSIM ญี่ปุ่น (th.trip.com, nomadesim th).
+  {
+    en: "/guides/esim/japan-esim-data-plans",
+    zhTw: "/zh-tw/guides/esim/japan-esim-data-plans",
+    zhTitle: "日本 eSIM 方案比較推薦 2026：1GB 到吃到飽",
+    zhLabel: "日本 eSIM 方案比較",
+    zhCn: "/zh-cn/guides/esim/japan-esim-data-plans",
+    zhCnTitle: "日本 eSIM 流量套餐对比推荐 2026：1GB 到无限流量",
+    zhCnLabel: "日本 eSIM 流量套餐对比",
+    ko: "/ko/guides/esim/japan-esim-data-plans",
+    koTitle: "일본 eSIM 데이터 요금제 비교 2026: 1GB~무제한",
+    koLabel: "일본 eSIM 데이터 요금제 비교",
+    th: "/th/guides/esim/japan-esim-data-plans",
+    thTitle: "เปรียบเทียบแพ็กเกจ eSIM ญี่ปุ่น",
+    thLabel: "เปรียบเทียบแพ็กเกจ eSIM ญี่ปุ่น",
+  },
   // Added 2026-12-16 (task jtk-20261216-TR03): Japan eSIM price tracker (English page 1,764 GSC
   // impressions and 11 clicks in 28 days, one of the most-shown untranslated eSIM pages). Titles lead
   // with each market's search phrase: 일본 eSIM 가격 비교 (Naver / Google Korea), 日本 eSIM 價格比較

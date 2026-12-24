@@ -138,7 +138,7 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
         <Link href="/zh-tw/guides/esim/best-esim-japan" style={linkStyle}>日本網卡推薦</Link>；論壇常見的「買吃到飽就對了」建議是否成立，在{" "}
         <Link href="/zh-tw/guides/esim/best-esim-japan-reddit" style={linkStyle}>日本 eSIM Reddit 推薦</Link>中檢視；如果固定流量就夠，{" "}
         <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>最便宜的日本 eSIM（英文）</Link>依每 GB 價格排序，並列出 1 GB、10 GB 與吃到飽的價格，
-        <Link href="/guides/esim/japan-esim-data-plans" style={linkStyle}>日本 eSIM 流量方案指南（英文）</Link>則依旅行天數計算固定方案需要幾 GB。以所有業者的中位數比較吃到飽每天價格與固定方案每
+        <Link href="/zh-tw/guides/esim/japan-esim-data-plans" style={linkStyle}>日本 eSIM 流量方案指南</Link>則依旅行天數計算固定方案需要幾 GB。以所有業者的中位數比較吃到飽每天價格與固定方案每
         GB 價格，在{" "}
         <Link href="/zh-tw/guides/esim/japan-esim-price-tracker" style={linkStyle}>日本 eSIM 價格比較</Link>。多人共用一個連線時，租借分享器通常比較便宜：各租借業者的每日流量上限整理在{" "}
         <Link href="/zh-tw/guides/esim/best-pocket-wifi-japan" style={linkStyle}>日本 WiFi 分享器吃到飽</Link>。
@@ -227,7 +227,7 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
     intro: (
       <>
         只有每天用量超過約 1 GB 時才需要。低於這個用量，固定流量方案更便宜，而且不會降速；{" "}
-        <Link href="/guides/esim/japan-esim-data-plans" style={linkStyle}>日本 eSIM 流量方案（英文）</Link>指南依旅行天數計算需要的流量，本頁只介紹吃到飽方案。
+        <Link href="/zh-tw/guides/esim/japan-esim-data-plans" style={linkStyle}>日本 eSIM 流量方案</Link>指南依旅行天數計算需要的流量，本頁只介紹吃到飽方案。
       </>
     ),
     headers: ["每天用量", "典型旅客", "需要吃到飽？", "建議方案"],

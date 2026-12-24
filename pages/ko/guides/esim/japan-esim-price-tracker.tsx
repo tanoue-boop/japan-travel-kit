@@ -85,7 +85,7 @@ const ko = (f: TrackerFigures): TrackerCopy => {
         <>
           1주일 3~10 GB는 {f.week3to10}, 1주일 무제한은 {f.unl7}입니다. 아래 표의 각 칸은 해당 이용 기간과 데이터 용량을 제공하는 요금제의 최저~최고
           가격입니다. 여행에 필요한 데이터 용량은{" "}
-          <Link href="/guides/esim/japan-esim-data-plans" className={linkCls}>일본 eSIM 데이터 요금제 가이드{EN}</Link>에서 계산합니다.
+          <Link href="/ko/guides/esim/japan-esim-data-plans" className={linkCls}>일본 eSIM 데이터 요금제 가이드</Link>에서 계산합니다.
         </>
       ),
       first: "여행 기간",
@@ -304,7 +304,7 @@ const ko = (f: TrackerFigures): TrackerCopy => {
         <>
           가격이 아니라 여행 유형별 추천은 <Link href="/ko/guides/esim/best-esim-japan" className={linkCls}>일본 이심 추천</Link>, 데이터
           용량별 최저 가격은 <Link href="/guides/esim/cheapest-esim-japan" className={linkCls}>가장 싼 일본 eSIM{EN}</Link>, 여행에 필요한
-          데이터 용량은 <Link href="/guides/esim/japan-esim-data-plans" className={linkCls}>일본 eSIM 데이터 요금제 가이드{EN}</Link>, 공정
+          데이터 용량은 <Link href="/ko/guides/esim/japan-esim-data-plans" className={linkCls}>일본 eSIM 데이터 요금제 가이드</Link>, 공정
           사용 제한은 <Link href="/ko/guides/esim/japan-esim-unlimited" className={linkCls}>일본 eSIM 무제한</Link> 비교에 있습니다.
           커뮤니티의 조언을 이 가격과 비교하려면{" "}
           <Link href="/ko/guides/esim/best-esim-japan-reddit" className={linkCls}>일본 eSIM 레딧 추천</Link>을 보세요. 나리타, 하네다, 간사이

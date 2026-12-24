@@ -86,7 +86,7 @@ const KLOOK_SPECS_CHECKED = dateLabel(isoOfEnDate(klookEsim.specsCheckedAt), LOC
 const SIMBYE_CHECKED = dateLabel("2026-11-05", LOCALE);
 
 // English-only for now, so every link to it says so.
-const PLANS_HREF = "/guides/esim/japan-esim-data-plans";
+const PLANS_HREF = "/th/guides/esim/japan-esim-data-plans";
 
 /** "Unlimited / 7 days" -> "ไม่จำกัด / 7 วัน". The figures are untouched. */
 function planName(name: string): string {
@@ -719,7 +719,7 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
             <span className={tools.liveBadge}><span className={tools.liveDot} /> ตรวจสอบราคาทุกวัน</span>
             <span>
               ‘ราคาเริ่มต้น’ คือแพ็กเกจญี่ปุ่นที่ถูกที่สุดของผู้ให้บริการแต่ละราย ณ {pricesCheckedAt}{" "}
-              <Link href="/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>ดูทุกแพ็กเกจเรียงตามราคาต่อ GB (ภาษาอังกฤษ) →</Link>
+              <Link href="/th/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>ดูทุกแพ็กเกจเรียงตามราคาต่อ GB →</Link>
             </span>
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
@@ -840,8 +840,8 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
             คอลัมน์ GB คำนวณจากตัวเลขวางแผนด้านบน คอลัมน์แพ็กคือแพ็กที่ถูกที่สุดที่ขายอยู่ซึ่งครอบคลุมปริมาณนั้น จากราคาที่
             อ่านเมื่อ {pricesCheckedAt} ไม่รวม Holafly ในสองคอลัมน์นี้ เพราะเว็บไซต์นี้ไม่มีลิงก์ให้ซื้อ แพ็กจำกัดรายวัน
             คิดเป็นขีดจำกัด × จำนวนวันของทริป แทนปริมาณรวมที่โฆษณา ซึ่งเป็นวิธีเดียวที่เทียบกับแพ็กปริมาณคงที่ได้อย่างเท่าเทียม{" "}
-            <Link href="/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>
-              ทุกแพ็กเกจ เรียงตามราคาต่อ GB (ภาษาอังกฤษ) →
+            <Link href="/th/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>
+              ทุกแพ็กเกจ เรียงตามราคาต่อ GB →
             </Link>
           </p>
           <KlookEsimSlot why="eSIM ญี่ปุ่นของ Klook เองขายเป็นขั้นตั้งแต่ 500 MB ถึง 50 GB พร้อมตัวเลือกไม่จำกัด จึงครอบคลุมขนาดเดียวกัน — ที่นี่ไม่แสดงราคาเพราะราคาเปลี่ยนตามวันที่" />
@@ -1108,7 +1108,7 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
                         </Link>
                       )}
                       <Link href={PLANS_HREF} className={styles.pickCtaInternal}>
-                        เทียบทุกแพ็กเกจ (ภาษาอังกฤษ)
+                        เทียบทุกแพ็กเกจ
                       </Link>
                     </div>
                     {esimId === "simbye" && <SimbyeOffer copy={SIMBYE_OFFER} formatPlan={planName} />}
@@ -1148,7 +1148,7 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
                   ดูราคา eSIM ของ Klook →
                 </KlookLink>
                 <Link href={PLANS_HREF} className={styles.pickCtaInternal}>
-                  เทียบทุกแพ็กเกจ (ภาษาอังกฤษ)
+                  เทียบทุกแพ็กเกจ
                 </Link>
               </div>
               <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.6rem", lineHeight: 1.6 }}>
@@ -1240,7 +1240,7 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
         <Related
           items={[
             { href: "/guides/esim/japan-esim-10-days", title: "eSIM ญี่ปุ่น 10 วัน: ต้องใช้เน็ตเท่าไร? (ภาษาอังกฤษ)" },
-            { href: "/guides/esim/japan-esim-data-plans", title: "แพ็กเน็ต eSIM ญี่ปุ่น 2026: ต้องใช้เน็ตเท่าไร? (ภาษาอังกฤษ)" },
+            { href: "/th/guides/esim/japan-esim-data-plans", title: "เปรียบเทียบแพ็กเกจ eSIM ญี่ปุ่น" },
             { href: "/guides/esim/japan-sim-card-long-term-stay", title: "ซิมญี่ปุ่นสำหรับอยู่ระยะยาว: แพ็ก 90 วันขึ้นไป (ภาษาอังกฤษ)" },
             { href: "/guides/esim/cheapest-esim-japan", title: "eSIM ญี่ปุ่นที่ถูกที่สุด 2026: ตัวเลือกงบประหยัด (ภาษาอังกฤษ)" },
             { href: "/guides/esim/airalo-japan-review", title: "รีวิว Airalo ญี่ปุ่น 2026: คุ้มไหม? (ภาษาอังกฤษ)" },
@@ -1261,7 +1261,7 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
               ทุกแพ็กเกจ eSIM ญี่ปุ่นจากผู้ให้บริการทั้งห้า เรียงตามราคาต่อ GB และอัปเดตทุกวัน
             </p>
             <Link href={PLANS_HREF} className={styles.ctaBannerBtn}>
-              ดูทุกแพ็กเกจตามราคาต่อ GB (ภาษาอังกฤษ) →
+              ดูทุกแพ็กเกจตามราคาต่อ GB →
             </Link>
           </div>
         </div>

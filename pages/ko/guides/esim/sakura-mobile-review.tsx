@@ -481,7 +481,7 @@ function PlanTable() {
         <span className={tools.liveBadge}><span className={tools.liveDot} /> 매일 가격 확인</span>
         <span>
           미국 달러 가격은 {provider.name} 공식 사이트 기준, {provider.fetchedAt ? dateLabel(provider.fetchedAt.slice(0, 10), LOCALE) : "확인 전"} 확인.{" "}
-          <Link href="/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>모든 업체 비교(영어) →</Link>
+          <Link href="/ko/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>모든 업체 비교 →</Link>
         </span>
       </p>
     </div>

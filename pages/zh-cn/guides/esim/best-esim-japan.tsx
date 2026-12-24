@@ -101,7 +101,7 @@ function networkLabel(s: string): string {
 }
 
 // The plan table is English-only, so links to it are labelled as English.
-const PLANS_HREF = "/guides/esim/japan-esim-data-plans";
+const PLANS_HREF = "/zh-cn/guides/esim/japan-esim-data-plans";
 
 const HOLAFLY_ALT = {
   esimId: "airalo" as EsimProviderId,
@@ -747,7 +747,7 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
             <span className={tools.liveBadge}><span className={tools.liveDot} /> 价格每天核查</span>
             <span>
               「最低价」是各服务商最便宜的日本套餐，时间点为 {pricesCheckedAt}。{" "}
-              <Link href="/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>查看所有套餐、按每 GB 单价排序（英文）→</Link>
+              <Link href="/zh-cn/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>查看所有套餐、按每 GB 单价排序→</Link>
             </span>
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
@@ -912,8 +912,8 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
             GB 列是按上面的估算数字计算的；套餐列是能覆盖该用量的最便宜在售套餐，价格读取于 {pricesCheckedAt}。Holafly 不列入这两列，因为本站没有可以购买它的链接。
             每日上限型套餐按“每日上限 × 行程天数”计算，而不是看标示的总量，这是和固定流量套餐公平比较的唯一方法。{" "}
-            <Link href="/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>
-              所有套餐，按每 GB 单价排序（英文）→
+            <Link href="/zh-cn/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>
+              所有套餐，按每 GB 单价排序→
             </Link>
           </p>
           <KlookEsimSlot why="Klook 的日本 eSIM 分档从 500 MB 到 50 GB，另有无限流量选项，所以同样覆盖这些用量。US$1.05 是选择套餐天数和流量前显示的起售价，因此这里不列各套餐价格。" />
@@ -1171,7 +1171,7 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
                         </Link>
                       )}
                       <Link href={PLANS_HREF} className={styles.pickCtaInternal}>
-                        比较所有套餐（英文）
+                        比较所有套餐
                       </Link>
                     </div>
                     {esimId === "simbye" && <SimbyeOffer copy={SIMBYE_OFFER} />}
@@ -1210,7 +1210,7 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
                   查看 Klook eSIM 价格 →
                 </KlookLink>
                 <Link href={PLANS_HREF} className={styles.pickCtaInternal}>
-                  比较所有套餐（英文）
+                  比较所有套餐
                 </Link>
               </div>
               <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.6rem", lineHeight: 1.6 }}>
@@ -1301,7 +1301,7 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
         <Related
           items={[
             { href: "/guides/esim/japan-esim-10-days", title: "日本 eSIM 10 天：需要多少流量？（英文）" },
-            { href: "/guides/esim/japan-esim-data-plans", title: "日本 eSIM 流量套餐 2026：需要多少流量？（英文）" },
+            { href: "/zh-cn/guides/esim/japan-esim-data-plans", title: "日本 eSIM 流量套餐对比推荐 2026：1GB 到无限流量" },
             { href: "/guides/esim/japan-sim-card-long-term-stay", title: "日本长期停留 SIM 卡：90 天以上套餐（英文）" },
             { href: "/guides/esim/cheapest-esim-japan", title: "日本最便宜的 eSIM 2026：省钱首选（英文）" },
             { href: "/guides/esim/airalo-japan-review", title: "Airalo 日本测评 2026：值得买吗？（英文）" },
@@ -1322,7 +1322,7 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
               五家服务商的每一个日本 eSIM 套餐，按每 GB 单价排序，每天更新。
             </p>
             <Link href={PLANS_HREF} className={styles.ctaBannerBtn}>
-              按每 GB 单价查看所有套餐（英文）→
+              按每 GB 单价查看所有套餐→
             </Link>
           </div>
         </div>

@@ -256,6 +256,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/esim/japan-esim-unlimited",
           "/zh-tw/guides/esim/japan-esim-price-tracker",
           "/zh-tw/guides/esim/best-esim-japan-reddit",
+          "/zh-tw/guides/esim/japan-esim-data-plans",
           "/zh-tw/guides/esim/sakura-mobile-review",
           "/zh-tw/guides/money/japan-ski-travel-insurance",
           "/zh-tw/guides/money/best-travel-insurance-japan",
@@ -471,6 +472,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "日本 eSIM（日本網卡）價格比較：各業者官網價格每天或每月重新確認，列出 1 週 3–10 GB 與吃到飽的價格區間、每 GB 與每天價格、各旅遊天數最便宜的方案，以及機場門市價格。",
       "/zh-tw/guides/esim/best-esim-japan-reddit":
         "Reddit 網友評價常提到的 Airalo、Holafly、eSIM Go 等 8 家日本 eSIM，以官網 7 天價格比較推薦理由、網路、吃到飽每日高速流量與注意事項，並列出 docomo、SoftBank、KDDI 網路的差別。",
+      "/zh-tw/guides/esim/japan-esim-data-plans":
+        "日本 eSIM 方案比較：每天約 1 GB（3 天 3 GB、1 週 7 GB、2 週 14 GB），看影片、熱點分享或遠距工作才需要吃到飽。依使用方式選方案，並比較僅限上網、附日本門號與月租方案。",
     },
     englishTitle: "還沒翻譯的部分",
     englishIntro:
@@ -640,6 +643,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/esim/japan-esim-unlimited",
           "/zh-cn/guides/esim/japan-esim-price-tracker",
           "/zh-cn/guides/esim/best-esim-japan-reddit",
+          "/zh-cn/guides/esim/japan-esim-data-plans",
           "/zh-cn/guides/esim/sakura-mobile-review",
           "/zh-cn/guides/money/japan-ski-travel-insurance",
           "/zh-cn/guides/money/best-travel-insurance-japan",
@@ -855,6 +859,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "日本 eSIM 价格比较：各服务商官网价格每天或每月重新核对，列出 1 周 3–10 GB 和无限流量的价格区间、每 GB 和每天价格、各行程天数最便宜的套餐，以及机场门店价格。",
       "/zh-cn/guides/esim/best-esim-japan-reddit":
         "Reddit 网友常提的 Airalo、Holafly、eSIM Go 等 8 家日本 eSIM 上网卡，按官网 7 天价格对比推荐理由、网络、无限流量每天的高速流量和注意事项，并说明 docomo、SoftBank、KDDI 网络的区别。",
+      "/zh-cn/guides/esim/japan-esim-data-plans":
+        "日本 eSIM 流量套餐对比：每天约 1 GB（3 天 3 GB、1 周 7 GB、2 周 14 GB），看视频、共享网络或远程办公才需要无限流量。按使用方式选择套餐，并对比仅限上网、带日本手机号码与月租套餐。",
     },
     englishTitle: "尚未推出中文版的内容",
     englishIntro:
@@ -992,6 +998,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/esim/japan-esim-unlimited",
           "/ko/guides/esim/japan-esim-price-tracker",
           "/ko/guides/esim/best-esim-japan-reddit",
+          "/ko/guides/esim/japan-esim-data-plans",
           "/ko/guides/esim/sakura-mobile-review",
           "/ko/guides/money/japan-ski-travel-insurance",
           "/ko/guides/money/best-travel-insurance-japan",
@@ -1239,6 +1246,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "일본 eSIM 가격 비교: 각 업체 공식 사이트 가격을 매일 또는 매월 다시 확인해 1주일 3~10 GB와 무제한의 가격 범위, 1 GB당 가격과 하루 가격, 여행 기간별 최저 요금제, 공항 매장 가격을 정리했습니다.",
       "/ko/guides/esim/best-esim-japan-reddit":
         "레딧(Reddit)에서 자주 거론되는 Airalo·Holafly·eSIM Go 등 일본 eSIM 8곳을 공식 7일 가격으로 비교했습니다. 추천 이유, 통신망, 무제한의 하루 고속 데이터, 주의할 점과 docomo·SoftBank·KDDI의 차이를 정리했습니다.",
+      "/ko/guides/esim/japan-esim-data-plans":
+        "일본 eSIM 데이터 요금제 비교: 하루 약 1 GB(3일 3 GB, 1주일 7 GB, 2주 14 GB)이며, 동영상, 테더링, 원격 근무를 할 때만 무제한이 필요합니다. 사용 방식별 요금제와 데이터 전용, 일본 전화번호, 월 요금제를 비교했습니다.",
     },
     englishTitle: "아직 번역되지 않은 부분",
     englishIntro:
@@ -1366,6 +1375,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/esim/japan-esim-unlimited",
           "/th/guides/esim/japan-esim-price-tracker",
           "/th/guides/esim/best-esim-japan-reddit",
+          "/th/guides/esim/japan-esim-data-plans",
           "/th/guides/esim/sakura-mobile-review",
           "/th/guides/money/japan-ski-travel-insurance",
           "/th/guides/money/best-travel-insurance-japan",
@@ -1609,6 +1619,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "eSIM ญี่ปุ่น เปรียบเทียบราคา: ราคาจากเว็บไซต์ทางการของผู้ให้บริการแต่ละราย ตรวจซ้ำทุกวันหรือทุกเดือน ช่วงราคา 1 สัปดาห์ 3–10 GB และแบบไม่จำกัด ราคาต่อ GB และต่อวัน แพ็กเกจที่ถูกที่สุดตามจำนวนวัน และราคาร้านในสนามบิน",
       "/th/guides/esim/best-esim-japan-reddit":
         "รีวิวจาก Reddit: eSIM ญี่ปุ่น 8 ราย เช่น Airalo, Holafly, eSIM Go เปรียบเทียบด้วยราคา 7 วันจากเว็บไซต์ทางการ พร้อมเหตุผลที่ถูกแนะนำ เครือข่าย ความเร็วสูงต่อวันของแพ็กเกจไม่จำกัด ข้อควรระวัง และความต่างของ docomo, SoftBank, KDDI",
+      "/th/guides/esim/japan-esim-data-plans":
+        "เปรียบเทียบแพ็กเกจ eSIM ญี่ปุ่น: ใช้วันละประมาณ 1 GB (3 วัน 3 GB, 1 สัปดาห์ 7 GB, 2 สัปดาห์ 14 GB) ต้องใช้แบบไม่จำกัดเฉพาะเมื่อดูวิดีโอ แชร์อินเทอร์เน็ต หรือทำงานทางไกล พร้อมเปรียบเทียบแบบอินเทอร์เน็ตอย่างเดียว แบบมีเบอร์ญี่ปุ่น และแบบรายเดือน",
     },
     englishTitle: "ส่วนที่ยังไม่ได้แปล",
     englishIntro:

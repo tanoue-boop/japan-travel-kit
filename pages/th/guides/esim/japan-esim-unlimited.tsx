@@ -152,7 +152,7 @@ const th = (f: Figures): EsimUnlimitedCopy => ({
         <Link href="/th/guides/esim/best-esim-japan-reddit" style={linkStyle}>eSIM ญี่ปุ่นที่ Reddit แนะนำ</Link> ถ้าแพ็กเกจแบบจำกัดปริมาณก็พอ{" "}
         <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>eSIM ญี่ปุ่นที่ถูกที่สุด (ภาษาอังกฤษ)</Link> เรียงตามราคาต่อ GB
         และแสดงราคาที่ 1 GB, 10 GB และไม่จำกัด ส่วน{" "}
-        <Link href="/guides/esim/japan-esim-data-plans" style={linkStyle}>คู่มือแพ็กเกจ eSIM ญี่ปุ่น (ภาษาอังกฤษ)</Link> คำนวณว่าต้องใช้กี่ GB
+        <Link href="/th/guides/esim/japan-esim-data-plans" style={linkStyle}>คู่มือแพ็กเกจ eSIM ญี่ปุ่น</Link> คำนวณว่าต้องใช้กี่ GB
         ตามจำนวนวันเดินทาง ราคาต่อวันของแบบไม่จำกัดเทียบกับราคาต่อ GB ของแพ็กเกจแบบจำกัดปริมาณ โดยใช้ค่ามัธยฐานของทุกเจ้า อยู่ใน{" "}
         <Link href="/th/guides/esim/japan-esim-price-tracker" style={linkStyle}>eSIM ญี่ปุ่น เปรียบเทียบราคา</Link> ถ้าใช้เน็ตร่วมกันหลายคน
         การเช่าเราเตอร์มักถูกกว่า ดู{" "}
@@ -251,7 +251,7 @@ const th = (f: Figures): EsimUnlimitedCopy => ({
     intro: (
       <>
         ต้องใช้เฉพาะเมื่อใช้มากกว่าประมาณวันละ 1 GB ถ้าน้อยกว่านั้น แพ็กเกจแบบจำกัดปริมาณถูกกว่าและไม่ถูกลดความเร็ว คู่มือ{" "}
-        <Link href="/guides/esim/japan-esim-data-plans" style={linkStyle}>แพ็กเกจ eSIM ญี่ปุ่น (ภาษาอังกฤษ)</Link> คำนวณปริมาณตามจำนวนวันเดินทาง
+        <Link href="/th/guides/esim/japan-esim-data-plans" style={linkStyle}>แพ็กเกจ eSIM ญี่ปุ่น</Link> คำนวณปริมาณตามจำนวนวันเดินทาง
         ส่วนคู่มือนี้พูดถึงเฉพาะแพ็กเกจไม่จำกัด
       </>
     ),

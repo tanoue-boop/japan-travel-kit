@@ -493,7 +493,7 @@ function PlanTable() {
         <span>
           ราคาดอลลาร์สหรัฐจากเว็บไซต์อย่างเป็นทางการของ {provider.name} ตรวจสอบเมื่อ{" "}
           {provider.fetchedAt ? dateLabel(provider.fetchedAt.slice(0, 10), LOCALE) : "ยังไม่ได้ตรวจสอบ"}{" "}
-          <Link href="/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>เทียบทุกเจ้า (ภาษาอังกฤษ) →</Link>
+          <Link href="/th/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>เทียบทุกเจ้า →</Link>
         </span>
       </p>
     </div>

@@ -84,7 +84,7 @@ const th = (f: TrackerFigures): TrackerCopy => {
         <>
           1 สัปดาห์ 3–10 GB ราคา {f.week3to10} และ 1 สัปดาห์แบบไม่จำกัดราคา {f.unl7} แต่ละช่องด้านล่างคือราคาต่ำสุด–สูงสุดของแพ็กเกจที่มีจำนวนวันและปริมาณเน็ตตามที่ระบุ
           ทริปหนึ่งต้องใช้เน็ตเท่าไรดูได้ในคู่มือ{" "}
-          <Link href="/guides/esim/japan-esim-data-plans" className={linkCls}>แพ็กเกจเน็ต eSIM ญี่ปุ่น{EN}</Link>
+          <Link href="/th/guides/esim/japan-esim-data-plans" className={linkCls}>แพ็กเกจเน็ต eSIM ญี่ปุ่น</Link>
         </>
       ),
       first: "จำนวนวัน",
@@ -302,7 +302,7 @@ const th = (f: TrackerFigures): TrackerCopy => {
           หากต้องการคำแนะนำตามรูปแบบทริปแทนการดูราคาอย่างเดียว อ่านคู่มือ <Link href="/th/guides/esim/best-esim-japan" className={linkCls}>eSIM ญี่ปุ่น</Link>{" "}
           ราคาต่ำสุดในแต่ละปริมาณเน็ตอยู่ในคู่มือ <Link href="/guides/esim/cheapest-esim-japan" className={linkCls}>eSIM ญี่ปุ่นที่ถูกที่สุด{EN}</Link>{" "}
           ทริปหนึ่งต้องใช้เน็ตเท่าไรอยู่ในคู่มือ{" "}
-          <Link href="/guides/esim/japan-esim-data-plans" className={linkCls}>แพ็กเกจเน็ต eSIM ญี่ปุ่น{EN}</Link> และเกณฑ์การใช้งานที่เป็นธรรมอยู่ในคู่มือ{" "}
+          <Link href="/th/guides/esim/japan-esim-data-plans" className={linkCls}>แพ็กเกจเน็ต eSIM ญี่ปุ่น</Link> และเกณฑ์การใช้งานที่เป็นธรรมอยู่ในคู่มือ{" "}
           <Link href="/th/guides/esim/japan-esim-unlimited" className={linkCls}>eSIM ญี่ปุ่น ไม่จำกัด</Link> หากต้องการเทียบคำแนะนำจากฟอรัมกับราคาเหล่านี้ ดูคู่มือ{" "}
           <Link href="/th/guides/esim/best-esim-japan-reddit" className={linkCls}>eSIM ญี่ปุ่นจาก Reddit</Link> หากกำลังเทียบราคาเหล่านี้กับ{" "}
           <Link href="/th/guides/esim/japan-airport-sim-cards" className={linkCls}>ซิมการ์ดที่สนามบินญี่ปุ่น</Link> ที่นาริตะ ฮาเนดะ หรือคันไซ

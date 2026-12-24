@@ -155,7 +155,7 @@ const ko = (f: Figures): EsimUnlimitedCopy => ({
         용량으로 충분하다면{" "}
         <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>가장 싼 일본 eSIM(영어)</Link>에서 1 GB당 가격순으로 정리하고
         1 GB, 10 GB, 무제한 가격을 보여 주며,{" "}
-        <Link href="/guides/esim/japan-esim-data-plans" style={linkStyle}>일본 eSIM 데이터 요금제 가이드(영어)</Link>에서 여행 기간별로
+        <Link href="/ko/guides/esim/japan-esim-data-plans" style={linkStyle}>일본 eSIM 데이터 요금제 가이드</Link>에서 여행 기간별로
         필요한 GB를 계산합니다. 모든 업체의 중앙값으로 본 무제한 하루 가격과 고정 요금제 1 GB당 가격은{" "}
         <Link href="/ko/guides/esim/japan-esim-price-tracker" style={linkStyle}>일본 eSIM 가격 비교</Link>에 있습니다. 여러 명이 한
         회선을 나눠 쓴다면 포켓 와이파이 대여가 대개 더 저렴합니다. 렌털 업체별 하루 데이터 한도는{" "}
@@ -251,7 +251,7 @@ const ko = (f: Figures): EsimUnlimitedCopy => ({
     intro: (
       <>
         하루 약 1 GB 넘게 쓸 때만 필요합니다. 그보다 적다면 고정 용량 요금제가 더 싸고 속도도 느려지지 않습니다. 여행 기간별 용량은{" "}
-        <Link href="/guides/esim/japan-esim-data-plans" style={linkStyle}>일본 eSIM 데이터 요금제(영어)</Link> 가이드에서 계산하고, 이
+        <Link href="/ko/guides/esim/japan-esim-data-plans" style={linkStyle}>일본 eSIM 데이터 요금제</Link> 가이드에서 계산하고, 이
         페이지는 무제한 요금제만 다룹니다.
       </>
     ),

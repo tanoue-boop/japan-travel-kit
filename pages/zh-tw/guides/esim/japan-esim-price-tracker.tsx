@@ -84,7 +84,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
       para: (
         <>
           1 週 3–10 GB 為 {f.week3to10}，1 週吃到飽為 {f.unl7}。下表每一格是該天數與流量方案的最低–最高價格；行程需要多少流量，請看{" "}
-          <Link href="/guides/esim/japan-esim-data-plans" className={linkCls}>日本 eSIM 流量方案指南{EN}</Link>。
+          <Link href="/zh-tw/guides/esim/japan-esim-data-plans" className={linkCls}>日本 eSIM 流量方案指南</Link>。
         </>
       ),
       first: "旅遊天數",
@@ -299,7 +299,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
         <>
           想依旅遊類型而非單純價格挑選，請看 <Link href="/zh-tw/guides/esim/best-esim-japan" className={linkCls}>日本網卡推薦</Link>；各流量的最低價格請看{" "}
           <Link href="/guides/esim/cheapest-esim-japan" className={linkCls}>最便宜的日本 eSIM{EN}</Link>；行程需要多少流量請看{" "}
-          <Link href="/guides/esim/japan-esim-data-plans" className={linkCls}>日本 eSIM 流量方案指南{EN}</Link>；合理使用限制請看{" "}
+          <Link href="/zh-tw/guides/esim/japan-esim-data-plans" className={linkCls}>日本 eSIM 流量方案指南</Link>；合理使用限制請看{" "}
           <Link href="/zh-tw/guides/esim/japan-esim-unlimited" className={linkCls}>日本 eSIM 吃到飽</Link>比較。想把論壇上的建議和這些價格對照，請看{" "}
           <Link href="/zh-tw/guides/esim/best-esim-japan-reddit" className={linkCls}>日本 eSIM Reddit 推薦</Link>。若要和成田、羽田或關西的{" "}
           <Link href="/zh-tw/guides/esim/japan-airport-sim-cards" className={linkCls}>日本機場 SIM 卡</Link>比較，該指南整理了各航廈的櫃檯、自動販賣機與營業時間。

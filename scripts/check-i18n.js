@@ -335,6 +335,16 @@ const SEARCH_TERMS = {
   // Added 2026-12-15 (TR03): unlimited Japan eSIM as each market searches it — 일본 eSIM 무제한 (Naver /
   // Google Korea), 日本 eSIM 吃到飽 (Taiwan / Hong Kong), 日本 eSIM 无限流量 (Singapore / Malaysia) and
   // eSIM ญี่ปุ่น ไม่จำกัด (Thailand).
+  // Added 2026-12-25 (TR02): Japan eSIM data plans as each market searches it (WebSearch, 24 Dec 2026) —
+  // 일본 eSIM 데이터 요금제 (holafly ko, navitime ko, tripstore.kr), 日本 eSIM 方案比較 (saily zh-tw,
+  // tw.trip.com, holafly zh), 日本 eSIM 流量套餐对比 (roamless zh, nomadesim zh-hans) and แพ็กเกจ eSIM
+  // ญี่ปุ่น (th.trip.com, nomadesim th).
+  "/guides/esim/japan-esim-data-plans": {
+    "zh-tw": "日本 eSIM 方案比較",
+    "zh-cn": "日本 eSIM 流量套餐对比",
+    ko: "일본 eSIM 데이터 요금제",
+    th: "แพ็กเกจ eSIM ญี่ปุ่น",
+  },
   "/guides/esim/japan-esim-unlimited": {
     "zh-tw": "日本 eSIM 吃到飽",
     "zh-cn": "日本 eSIM 无限流量",

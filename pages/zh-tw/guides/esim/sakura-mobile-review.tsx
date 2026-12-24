@@ -482,7 +482,7 @@ function PlanTable() {
         <span className={tools.liveBadge}><span className={tools.liveDot} /> 每天確認價格</span>
         <span>
           美元價格取自 {provider.name} 官方網站，{provider.fetchedAt ? dateLabel(provider.fetchedAt.slice(0, 10), LOCALE) : "尚未確認"}確認。{" "}
-          <Link href="/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>比較所有業者（英文）→</Link>
+          <Link href="/zh-tw/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>比較所有業者→</Link>
         </span>
       </p>
     </div>

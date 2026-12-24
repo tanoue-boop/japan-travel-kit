@@ -21,6 +21,7 @@ import {
   type EsimProviderId,
 } from "../../../lib/esim-prices";
 import { EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Rank pass, 30 Oct 2026.
@@ -486,6 +487,7 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/esim/japan-esim-data-plans" />
+        {hreflangLinks("/guides/esim/japan-esim-data-plans")}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/esim/japan-esim-data-plans" />
