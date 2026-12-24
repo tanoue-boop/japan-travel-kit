@@ -716,9 +716,9 @@ export default function KoUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
           <Table head={["방문 유형", "추천", "이유"]} rows={choiceRows.map((r) => [r.situation, r.pick, r.why])} />
           <LastChecked url={OFFICIAL_URL} label="skybldg.co.jp/en/observatory/(공식)" />
           <p className={styles.bodyText} style={{ marginTop: "0.5rem" }}>
-            패스로 이용할 수 있는 전체 시설 목록과 1일권·2일권 비용 비교는{" "}
+            패스로 이용할 수 있는 전체 시설 목록, 할인·특전과 1일권·2일권 비용 비교는{" "}
             <Link href="/ko/guides/attractions/osaka-attractions-pass" style={linkStyle}>
-              오사카 주유패스 가이드
+              오사카 주유패스 혜택 정리
             </Link>
             에서 확인하세요.
           </p>
@@ -793,7 +793,7 @@ export default function KoUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
           items={[
             { href: "/ko/guides/attractions/dotonbori-river-cruise", title: "도톤보리 리버크루즈(2026): 요금, 운항 시간, 선착장" },
             { href: "/ko/guides/attractions/osaka-castle-tickets", title: "오사카성 입장권(2026): 요금, 운영 시간, 패스 적용 범위" },
-            { href: "/ko/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 2026: 가격, 살 만할까, 1일 일정" },
+            { href: "/ko/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 혜택 2026: 가격·무료 시설·본전 계산" },
             { href: "/ko/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "가이유칸 수족관 입장권(2026): 요금, 운영 시간, 입장 시간대" },
             { href: "/guides/attractions/things-to-do-osaka", title: "오사카에서 즐길 거리(2026): 패스가 이득인 곳과 아닌 곳(영어)" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "오사카 2일 일정(2026): 일차별 코스와 예약(영어)" },

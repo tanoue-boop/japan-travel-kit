@@ -83,7 +83,7 @@ export default function KoKansaiWideAreaPassPage({ updated }: { updated: PageUpd
             간사이 와이드 패스 가격은 <strong>연속 5일권 성인 ¥12,000, 어린이(6~11세) ¥6,000</strong>입니다(JR 서일본 판매 가격, {CHECKED} 확인). 교토·오사카·고베·나라의 JR에 더해 <strong>산요 신칸센으로 오카야마</strong>, <strong>다카마쓰</strong>, <strong>기노사키 온천</strong>, <strong>아마노하시다테</strong>, 돗토리, <strong>시라하마</strong>까지 갈 수 있습니다. 장거리 왕복 한 번이면 본전입니다. 패스 없이 오사카–기노사키 온천 왕복은 <strong>¥12,280</strong>, 신오사카–오카야마 신칸센 왕복은 <strong>¥12,520</strong>입니다.
           </p>
           <p className={styles.bodyText}>
-            신칸센은 신오사카–오카야마 구간만(노조미 포함) 탈 수 있고, 도카이도 신칸센(교토–신오사카)과 오카야마 서쪽은 이용할 수 없습니다. 교토·오사카·나라·고베만 다닌다면 WEST QR 간사이 패스(1일 ¥2,700~4일 ¥6,700)가 맞습니다. 단기 체류 자격으로 입국한 외국인만 쓸 수 있으며, 출국 전에 클룩 등에서 교환권을 사거나 JR-WEST ONLINE TRAIN RESERVATION으로 예약한 뒤 JR 서일본 역에서 여권을 보여 주고 받습니다.
+            신칸센은 신오사카–오카야마 구간만(노조미 포함) 탈 수 있고, 도카이도 신칸센(교토–신오사카)과 오카야마 서쪽은 이용할 수 없습니다. 교토·오사카·나라·고베만 다닌다면 WEST QR 간사이 패스(1일 ¥2,700~4일 ¥6,700)가 맞습니다. 오사카 시내만 다니는 날에는 JR이 아닌 메트로·사철 무제한과 41곳 무료 입장이 들어 있는 <Link href="/ko/guides/attractions/osaka-attractions-pass" style={linkStyle}>오사카 주유패스</Link>(1일권 ¥3,500)가 따로 있습니다. 단기 체류 자격으로 입국한 외국인만 쓸 수 있으며, 출국 전에 클룩 등에서 교환권을 사거나 JR-WEST ONLINE TRAIN RESERVATION으로 예약한 뒤 JR 서일본 역에서 여권을 보여 주고 받습니다.
           </p>
         </>
       }

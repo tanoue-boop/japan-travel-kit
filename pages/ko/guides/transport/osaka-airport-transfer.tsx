@@ -739,7 +739,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>요금</span>
           <h2 className={styles.sectionTitle}>간사이 공항에서 난바까지 열차 요금은 얼마인가요?</h2>
           <p className={styles.bodyText}>
-            간사이 공항에서 난바까지 라피트는 난카이 라피트 디지털 티켓으로 성인 ¥1,410(어린이 ¥710)이며, 승차 운임과 레귤러 시트 요금이 포함됩니다. 슈퍼 시트는 ¥1,590입니다. 오사카역까지는 JR 간사이공항 쾌속이 ¥1,210, 하루카가 HARUKA 편도 티켓으로 ¥1,900입니다.
+            간사이 공항에서 난바까지 라피트는 난카이 라피트 디지털 티켓으로 성인 ¥1,410(어린이 ¥710)이며, 승차 운임과 레귤러 시트 요금이 포함됩니다. 슈퍼 시트는 ¥1,590입니다. 오사카역까지는 JR 간사이공항 쾌속이 ¥1,210, 하루카가 HARUKA 편도 티켓으로 ¥1,900입니다. 간사이 공항판 <Link href="/ko/guides/attractions/osaka-attractions-pass" style={linkStyle}>오사카 주유패스</Link>(28시간권 ¥5,300)는 간사이공항역 → 난바 난카이 1회 승차에 시내 전철·버스 무제한과 약 40곳 무료 입장이 붙지만, 라피트 지정석은 추가 요금입니다.
           </p>
           <SimpleTable
             head={["구간", "티켓", "성인", "어린이", "출처"]}

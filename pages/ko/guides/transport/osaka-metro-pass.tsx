@@ -752,7 +752,7 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
             31일까지입니다. ¥2,500과 ¥3,300으로 안내하는 페이지에는 이전 가격 정보가 실려 있습니다. 시간대별 1일·2일 코스, 2026년
             시설 목록 전체, 각 코스의 계산은{" "}
             <Link href="/ko/guides/attractions/osaka-attractions-pass" style={{ fontWeight: 600 }}>
-              오사카 주유패스 가이드
+              오사카 주유패스 혜택 정리
             </Link>
             에 있고, 이 표는 각 패스로 이용할 수 있는 범위만 비교합니다.
           </p>
@@ -1002,7 +1002,7 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
             { href: "/ko/guides/attractions/osaka-castle-tickets", title: "오사카성 천수각 입장료 2026: 시간, 주유패스" },
             { href: "/ko/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이 빌딩 전망대 입장권 가격 2026: ¥2,000" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, IC 카드(영어)" },
-            { href: "/ko/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 2026: 가격, 무료 시설, 살 만할까" },
+            { href: "/ko/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 혜택 2026: 가격·무료 시설·본전 계산" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "오사카 2일 일정(2026): 일차별 코스와 예약할 것(영어)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "오사카·교토 3일 일정(2026): 일차별 코스와 예약(영어)" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "오사카 숙소 위치 2026: 난바, 우메다, 신오사카 비교(영어)" },

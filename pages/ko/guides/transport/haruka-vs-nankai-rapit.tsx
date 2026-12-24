@@ -396,7 +396,7 @@ export default function KoHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
           <h2 className={styles.sectionTitle}>하루카와 라피트, 어느 쪽을 타야 하나요?</h2>
           <p className={styles.verdictText}>
             두 열차는 오사카의 서로 다른 지역으로 운행하므로 목적지에 맞춰 고르면 됩니다. <strong>난바</strong>와 오사카
-            남부라면 <strong>난카이 라피트</strong>가 직행 열차이고 할인 티켓도 더 저렴합니다.
+            남부라면 <strong>난카이 라피트</strong>가 직행 열차이고 할인 티켓도 더 저렴합니다. 도착 다음 날 시내 관광은 JR이 포함되지 않는 <Link href="/ko/guides/attractions/osaka-attractions-pass" style={linkStyle}>오사카 주유패스</Link>(1일권 ¥3,500, 메트로·사철 무제한 + 41곳 무료 입장)로 다닐 수 있습니다.
           </p>
           <p className={styles.verdictText}>
             <strong>덴노지, 우메다, 신오사카, 교토</strong>로 가거나 JR 패스, JR 간사이 패스가 있다면 <strong>JR 하루카</strong>로

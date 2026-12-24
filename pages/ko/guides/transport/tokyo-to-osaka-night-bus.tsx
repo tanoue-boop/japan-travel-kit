@@ -430,7 +430,7 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
           <h2 className={styles.sectionTitle}>야간버스로 도착한 이른 아침에 오사카에서 무엇을 할 수 있나요?</h2>
           <p className={styles.bodyText}>
             <strong>먼저 짐을 맡기고, 관광지가 문을 여는 9:00까지 아침을 먹고 주변을 둘러보세요.</strong> 야간버스는 5:59(JR, 오사카역)부터
-            7:30쯤(VIP 라이너, 난바) 사이에 도착하므로 오후 체크인까지 몇 시간이 남습니다. 오전에는 호텔이나 라운지에 캐리어를 맡긴 뒤 구로몬 시장에서 아침을 먹고, 무료로 입장할 수 있는 오사카성 공원을 둘러보거나 바로 유니버설 스튜디오 재팬으로 갈 수 있습니다.
+            7:30쯤(VIP 라이너, 난바) 사이에 도착하므로 오후 체크인까지 몇 시간이 남습니다. 오전에는 호텔이나 라운지에 캐리어를 맡긴 뒤 구로몬 시장에서 아침을 먹고, 무료로 입장할 수 있는 오사카성 공원을 둘러보거나 바로 유니버설 스튜디오 재팬으로 갈 수 있습니다. 천수각(¥1,200)과 우메다 스카이빌딩 전망대(¥2,000, 15:00까지)까지 가는 날이라면 <Link href="/ko/guides/attractions/osaka-attractions-pass" style={linkStyle}>오사카 주유패스</Link>(1일권 ¥3,500) 한 장으로 지하철과 두 곳의 입장이 해결됩니다.
           </p>
         </section>
 

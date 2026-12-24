@@ -931,7 +931,7 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     zhCnTitle: "大阪周游卡 2026：价格、免费景点与是否划算",
     zhCnLabel: "大阪周游卡",
     ko: "/ko/guides/attractions/osaka-attractions-pass",
-    koTitle: "오사카 주유패스 2026: 가격, 무료 시설, 살 만할까",
+    koTitle: "오사카 주유패스 혜택 2026: 가격·무료 시설·본전 계산",
     koLabel: "오사카 주유패스",
     th: "/th/guides/attractions/osaka-attractions-pass",
     thTitle: "Osaka Amazing Pass 2026: ราคา ที่เที่ยวฟรี คุ้มไหม",

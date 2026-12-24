@@ -668,7 +668,7 @@ export default function KoDotonboriRiverCruisePage({ updated }: { updated: PageU
             오사카성 천수각(¥1,200)을 더한 입장료 ¥3,200은 패스 가격에 조금 못 미칩니다. 15:00 전의 우메다 전망대를
             더하면 ¥5,200이 됩니다.
             포함 시설 전체 목록, 2일권 가격, 제외 항목은{" "}
-            <Link href="/guides/attractions/osaka-attractions-pass">오사카 주유패스 가이드(영어)</Link>에,
+            <Link href="/ko/guides/attractions/osaka-attractions-pass">오사카 주유패스 혜택 정리</Link>에,
             오사카에서의 하루 중 패스로 무료가 되는 항목과 따로 내야 하는 항목은{" "}
             <Link href="/guides/attractions/things-to-do-osaka">오사카 여행 가이드(영어)</Link>에 정리되어
             있습니다. 조건 확인일 {CHECKED}. 유니버설 스튜디오 재팬은 주유패스에 포함되지 않아 입장권을 따로
@@ -701,7 +701,7 @@ export default function KoDotonboriRiverCruisePage({ updated }: { updated: PageU
           items={[
             { href: "/guides/attractions/osaka-food-tour", title: "오사카 음식 투어(2026): 어떤 투어를 예약할까, 시간과 메뉴(영어)" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "오사카 2일 일정(2026): 날짜별 동선과 예약할 것(영어)" },
-            { href: "/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스(2026): 1일 ¥3,500, 본전을 뽑을까(영어)" },
+            { href: "/ko/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 혜택 2026: 가격·무료 시설·본전 계산" },
             { href: "/guides/attractions/things-to-do-osaka", title: "오사카에서 할 일(2026): 패스가 이득인 곳과 아닌 곳(영어)" },
             { href: "/ko/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이 빌딩 전망대 입장권 가격 2026: ¥2,000" },
             { href: "/guides/attractions/osaka-castle-tickets", title: "오사카성 티켓(2026): 요금, 운영 시간, 패스 적용 범위(영어)" },

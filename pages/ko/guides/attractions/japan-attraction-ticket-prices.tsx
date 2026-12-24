@@ -1502,7 +1502,7 @@ export default function KoJapanAttractionTicketPricesPage({ updated }: { updated
             { href: "/guides/attractions/things-to-do-tokyo", title: "도쿄 여행 가이드(2026): 미리 예매할 곳과 바로 갈 수 있는 곳(영어)" },
             { href: "/ko/guides/attractions/tokyo-observation-decks", title: "도쿄 전망대 추천 2026: 시부야 스카이 vs 스카이트리 vs 도쿄 타워" },
             { href: "/ko/guides/attractions/tokyo-disney-tickets", title: "도쿄 디즈니랜드·디즈니씨 티켓 2026 가격·예약 방법" },
-            { href: "/ko/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 2026: 가격, 무료 시설, 살 만할까" },
+            { href: "/ko/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 혜택 2026: 가격·무료 시설·본전 계산" },
             { href: "/about", title: "이 사이트의 요금 확인 방법(영어)" },
           ]}
         />
