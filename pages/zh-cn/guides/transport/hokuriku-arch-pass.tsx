@@ -53,10 +53,14 @@ const ROUTE = "/zh-cn/guides/transport/hokuriku-arch-pass";
 // Tokyo → Kanazawa → Kyoto → Osaka ¥21,480 row match the English page; Kurobe Gorge benefit (ended
 // 30 Nov) and the eki-net ¥7,200 paragraph (sale window closed) removed; FAQ now price / coverage /
 // worth it / vs JR Pass / where to buy. Official pages re-read on 7 Dec 2026.
-const TITLE = "JR 北陆拱型铁路周游券 2026 价格 ¥35,000 是否划算";
+// 24 Dec 2026 (task jtk-20261224-C01): landing queries "北陆拱形pass" / "北陆拱型铁路周游券", and JR West's
+// Simplified Chinese page names it 北陆拱型铁路周游券 (re-read today: adult ¥35,000, child ¥17,500, 7 days).
+// Title = H1 = og:title = headline lead on that official name with the English name in brackets, price and
+// 7 days in it (2nd and last title change). English page untouched.
+const TITLE = "北陆拱型铁路周游券（Hokuriku Arch Pass）2026：¥35,000・7天";
 const H1 = TITLE;
 const DESC =
-  "JR 北陆拱型铁路周游券价格：成人 ¥35,000、儿童 ¥17,500，连续 7 天，乘北陆新干线往返东京–金泽–大阪。适用范围与 JR Pass 比较。";
+  "北陆拱型铁路周游券（北陆拱形 Pass）成人 ¥35,000、儿童 ¥17,500，连续 7 天乘北陆新干线往返东京–金泽–大阪，与 JR Pass 比较。";
 const E5489_URL = "https://tickets.jr-odekake.net/shohindb/view/consumer/tokutoku/detail.html?shnId=125000391";
 const HOKURIKU_ONEWAY_URL = "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/hokuriku/";
 const HARUKA_ONEWAY_URL = "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/";
@@ -560,7 +564,7 @@ export default function ZhCnHokurikuArchPassPage({ updated }: { updated: PageUpd
           <p className={styles.eyebrow}>{updatedLabel}更新</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            经金泽往返东京和大阪，7 天内不限次数乘坐 JR。下面整理价格、可乘的列车，以及在哪些情况下比按区间单独购票划算。
+            北陆拱型铁路周游券（Hokuriku Arch Pass）成人 ¥35,000、连续 7 天（JR 西日本简体中文页面，{dateLabel("2026-12-24", LOCALE)}核实），经金泽往返东京和大阪，7 天内不限次数乘坐 JR。下面整理价格、可乘的列车，以及在哪些情况下比按区间单独购票划算。
           </p>
           <div className={styles.heroBadges}>
             {[`${RECHECKED}核实价格`, "JR 西日本与 JR 东日本官方数字", "是否划算的测算"].map((t) => (

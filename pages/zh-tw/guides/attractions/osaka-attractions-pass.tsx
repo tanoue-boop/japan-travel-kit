@@ -699,7 +699,7 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
             { href: "/zh-tw/guides/attractions/umeda-sky-building-tickets", title: "梅田藍天大廈空中庭園門票 2026：¥2,000・營業時間" },
             { href: "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "海遊館門票：成人 ¥2,700–3,500、兒童 ¥1,400 起" },
             { href: "/zh-tw/guides/attractions/usj-tickets-express-pass", title: "環球影城快速通關 2026：種類、價錢、購買方式" },
-            { href: "/zh-tw/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA vs 南海 Rapi:t 比較 2026：關西機場到京都、難波票價與時間" },
+            { href: "/zh-tw/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA vs 南海 Rapi:t 比較 2026：去難波搭哪個？" },
             { href: "/zh-tw/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪景點總整理（2026）：哪些景點適合使用周遊卡？（英文）" },
             { href: "/guides/attractions/nara-day-trip", title: "奈良一日遊（2026）：從大阪或京都出發，東大寺門票（英文）" },

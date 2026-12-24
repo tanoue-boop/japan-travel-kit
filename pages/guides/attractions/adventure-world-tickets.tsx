@@ -5,6 +5,8 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { kumanoShirahamaTwoDayTour, kumanoNachiHayatamaTour } from "../../../lib/klook-links";
 import { adventureWorldTicket, iseKumanoWakayamaAreaPass } from "../../../lib/klook-links-a35";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import { adventureWorldSameDayCards } from "../../../lib/klook-links-c1224";
 
 // Task jtk-20261130-A35 (day 4, run 28 Nov 2026). Every figure is from Adventure World's
 // own English page, read by node fetch on 28 Nov 2026: aws-s.com/en (1-Day Pass adult 18+
@@ -15,8 +17,16 @@ import { adventureWorldTicket, iseKumanoWakayamaAreaPass } from "../../../lib/kl
 // Osaka Station about 3 h 30 min, car via Hanwa Expressway about 2 h from Matsubara JCT).
 // No Klook price is printed (Klook answers automated reads with 403).
 const ROUTE = "/guides/attractions/adventure-world-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+// C01 (24 Dec 2026, task jtk-20261224-C01): aws-s.com/en/ re-read — 1-Day Pass 5,300 / 4,800 / 4,300 /
+// 3,300 unchanged; /en/guide/access/: JR Shirahama Station then a local bus about 10 min; Kisei Main Line
+// limited express about 2 h from Tennoji, 2 h 30 min from Shin-Osaka. Pandas: topics top4247 (24 Apr
+// 2025: the four giant pandas to return to Chengdu around the end of June 2025), top4515 (Jan 2026: "the
+// panda family living in China"), top4518 (red pandas on show at the Breeding Center outdoor area from
+// 23 Jan 2026). Title leads on "Adventure World Shirahama" with price and pandas (1st title change).
+const TITLE = "Adventure World Shirahama Tickets 2026: ¥5,300 & Pandas";
+const CHECKED = checkedLabel("2026-12-24");
 const OFFICIAL = "https://www.aws-s.com/en/";
+const PANDA_NOTICE = "https://www.aws-s.com/en/topics/detail?id=top4518";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -28,26 +38,30 @@ export default function AdventureWorldTicketsPage({ updated }: { updated: PageUp
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Adventure World Tickets"
-      title="Adventure World Tickets 2026: Shirahama Price & Hours"
-      description="Adventure World in Shirahama, Wakayama: 1-Day Pass ¥5,300 for adults, ¥3,300 for children. Opening hours, closed days and getting there from Osaka."
-      h1={<>Adventure World Tickets 2026: <br />Shirahama Price, Hours &amp; Access</>}
-      subtitle="The zoo, aquarium and amusement park in Shirahama, Wakayama: ticket prices by age, opening hours and the trip from Osaka."
+      title={TITLE}
+      description="Adventure World Shirahama tickets 2026: ¥5,300 adults, ¥3,300 children. No giant pandas since their 2025 return to China. 10 min by bus from Shirahama."
+      h1={<>Adventure World Shirahama Tickets 2026: <br />¥5,300 Price &amp; Pandas Now</>}
+      subtitle="The zoo, aquarium and amusement park in Shirahama, Wakayama: ticket prices by age, what happened to the pandas, opening hours and the trip from Osaka."
       badges={[`Checked ${CHECKED}`, "¥5,300 adult", "Wakayama"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="Going to Shirahama? What else to book" cards={adventureWorldSameDayCards} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            An Adventure World <strong>1-Day Pass is ¥5,300 for adults</strong> (18 and over), ¥4,300 for junior
-            and senior high school students, ¥3,300 for children (elementary school, age 4 and up) and ¥4,800 for
-            seniors 65 and over. The park in Shirahama, Wakayama, is a zoo, an aquarium and an amusement park in
-            one.
+            <strong>An Adventure World 1-Day Pass is ¥5,300 for adults (18 and over), and the park is a 10-minute local
+            bus ride from JR Shirahama Station</strong>, about 2 hours by Kisei Main Line limited express from JR
+            Tennoji in Osaka. Junior and senior high school students pay ¥4,300, children (elementary school, age 4 and
+            up) ¥3,300 and seniors 65 and over ¥4,800.
           </p>
           <p className={styles.bodyText}>
-            Opening hours change by date — on 28 November 2026 the park was open <strong>10:00–17:00</strong> — and
-            closed days are marked on the{" "}
-            <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>official schedule</a>. From Osaka it is
-            about 2 hours by limited express from JR Tennoji. Klook sells the admission ticket. Adventure World,
-            checked {CHECKED}.
+            <strong>There are no giant pandas at the park now:</strong> its four giant pandas returned to China in
+            2025 (the park announced their move to the Chengdu breeding base for the end of June 2025), and its
+            January 2026 notices refer to the &quot;panda family living in China&quot;. Red pandas went on show in the
+            Breeding Center outdoor area from 23 January 2026 — see the{" "}
+            <a href={PANDA_NOTICE} target="_blank" rel="noopener" style={linkStyle}>official notice</a>. Opening hours
+            change by date and closed days are marked on the{" "}
+            <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>official schedule</a>. Klook sells the
+            admission ticket. Adventure World, checked {CHECKED}.
           </p>
         </>
       }
@@ -125,16 +139,20 @@ export default function AdventureWorldTicketsPage({ updated }: { updated: PageUp
       }
       faq={[
         {
-          q: "How much is Adventure World?",
+          q: "How much do Adventure World tickets cost?",
           a: `A 1-Day Pass is ¥5,300 for adults, ¥4,300 for junior and senior high school students, ¥3,300 for children aged 4 and up in elementary school, and ¥4,800 for seniors. Adventure World, checked ${CHECKED}.`,
         },
         {
+          q: "Are there still pandas at Adventure World?",
+          a: "No giant pandas: the park's four giant pandas returned to the Chengdu breeding base in China in 2025 (announced for the end of June 2025). Red pandas have been on show in the Breeding Center outdoor area since 23 January 2026, according to the park's notice.",
+        },
+        {
           q: "What are Adventure World's opening hours?",
-          a: "They change by date; on 28 November 2026 the park opened 10:00–17:00. Check the official schedule for your day, including closed days.",
+          a: "They change by date (on 28 November 2026 the park opened 10:00–17:00). Check the official schedule for your day, including closed days.",
         },
         {
           q: "How long does it take to get from Osaka to Adventure World?",
-          a: "About 2 hours by limited express on the JR Kisei Main Line from Tennoji, or about 3 hours 30 minutes by express bus from Namba OCAT or Osaka Station.",
+          a: "About 2 hours by limited express on the JR Kisei Main Line from Tennoji (2 hours 30 minutes from Shin-Osaka) to Shirahama, then a local bus of about 10 minutes; or about 3 hours 30 minutes by express bus from Namba OCAT or Osaka Station.",
         },
         {
           q: "Who pays the child price?",

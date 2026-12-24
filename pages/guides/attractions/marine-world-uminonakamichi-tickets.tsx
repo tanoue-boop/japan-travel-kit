@@ -5,6 +5,8 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { teamlabForestFukuokaTicket, dazaifuYanagawaDayTour, fukuokaTouristCityPass } from "../../../lib/klook-links";
 import { marineWorldUminonakamichiTicket } from "../../../lib/klook-links-a35";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import { marineWorldSameDayCards } from "../../../lib/klook-links-c1224";
 
 // Task jtk-20261202-A35 (day 6, run 28 Nov 2026). Every figure is from Marine World
 // Uminonakamichi's own pages, read by node fetch on 28 Nov 2026: marine-world.jp/general-
@@ -19,9 +21,16 @@ import { marineWorldUminonakamichiTicket } from "../../../lib/klook-links-a35";
 // C01 (8 Dec 2026): regular-fees, hours and the show-pause notice re-read on marine-world.jp —
 // unchanged (today's hours 10:00-17:00, entry to 16:00). Title leads on "Marine World Fukuoka", the
 // landing query ("marine world fukuoka ticket price"), with the official name in brackets.
+// C01 (24 Dec 2026, task jtk-20261224-C01): regular-fees (adult 2,500 / 65+ 2,200 / school 1,200 /
+// age 3+ 700), /access/ (Hakata → Kashii 11 min, Kashii Line → Uminonakamichi 20 min) and the show
+// schedule re-read. /show_schedule/post-9098/ "26 winter weekdays 1 Dec – 11 Jan": dolphin and sea lion
+// show 11:30, 13:30, 15:00 (about 30 min), hours 10:00-17:00; /show_schedule/post-9104/ (24–25 Dec):
+// 10:00-21:00 with dolphin-only shows added at 17:00 and 19:00. Show pause 12 Jan – 9 Apr 2027 unchanged
+// (/news/post-8915/). Title leads on "Marine World Fukuoka ... Ticket Price" (2nd and last title change).
 const ROUTE = "/guides/attractions/marine-world-uminonakamichi-tickets";
-const CHECKED = checkedLabel("2026-12-08");
-const TITLE = "Marine World Fukuoka (Uminonakamichi) Tickets 2026: Price";
+const CHECKED = checkedLabel("2026-12-24");
+const TITLE = "Marine World Fukuoka (Uminonakamichi) Ticket Price: ¥2,500";
+const SHOWS = "https://marine-world.jp/show_schedule/";
 const OFFICIAL = "https://marine-world.jp/general-guide/regular-fees/";
 const HOURS = "https://marine-world.jp/general-guide/hours/";
 
@@ -36,24 +45,28 @@ export default function MarineWorldUminonakamichiTicketsPage({ updated }: { upda
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb={TITLE}
       title={TITLE}
-      description="Marine World Fukuoka (Uminonakamichi) tickets: ¥2,500 adults, ¥1,200 pupils, ¥700 from 3. Open 10:00–17:00 in winter; dolphin show paused 12 Jan–9 Apr."
+      description="Marine World Fukuoka ticket price: ¥2,500 adults, ¥1,200 pupils, ¥700 from 3. About 30 min from Hakata by JR; dolphin show 11:30, 13:30, 15:00 to 11 Jan."
       h1={TITLE}
-      subtitle="Fukuoka's aquarium at Uminonakamichi: prices by age, winter hours, the January closure and the show-pool repairs."
-      badges={[`Checked ${CHECKED}`, "¥2,500 adult", "Fukuoka"]}
+      subtitle="Fukuoka's aquarium at Uminonakamichi: prices by age, the JR trip from Hakata, dolphin show times, winter hours and the show-pool repairs."
+      badges={[`Checked ${CHECKED}`, "¥2,500 adult", "Dolphin show 11:30 · 13:30 · 15:00"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="Going to Marine World? What else to book in Fukuoka" cards={marineWorldSameDayCards} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            A Marine World Fukuoka (Uminonakamichi) ticket is <strong>¥2,500 for adults</strong> and for high school
-            and college students, ¥2,200 for over-65s, ¥1,200 for elementary and junior high pupils and ¥700 for
-            children from age 3. The aquarium is open <strong>10:00–17:00</strong> (last entry 16:00) from December
-            to February, about 30 minutes from Hakata by JR.
+            <strong>A Marine World Fukuoka (Uminonakamichi) ticket is ¥2,500 for adults</strong>, the aquarium is
+            about 30 minutes from Hakata by JR (Kagoshima Line to Kashii, 11 minutes, then the Kashii Line to
+            Uminonakamichi, 20 minutes), and the <strong>dolphin and sea lion show runs at 11:30, 13:30 and 15:00</strong>{" "}
+            on weekdays until 11 January 2027. High school and college students also pay ¥2,500, over-65s ¥2,200,
+            elementary and junior high pupils ¥1,200 and children from age 3 ¥700.
           </p>
           <p className={styles.bodyText}>
             From December to February it is open <strong>10:00–17:00</strong> (otherwise 9:30–17:30), with entry
-            until one hour before closing. It closes 18–21 January 2027, and the sea lion and dolphin show is
-            paused from 12 January to 9 April 2027 for pool repairs. Klook sells the ticket. Marine World,
-            checked {CHECKED}.
+            until one hour before closing; on 24–25 December it stays open to 21:00, with extra dolphin shows at
+            17:00 and 19:00. It closes 18–21 January 2027, and the sea lion and dolphin show is paused from 12
+            January to 9 April 2027 for pool repairs. Show times change by day:{" "}
+            <a href={SHOWS} target="_blank" rel="noopener" style={linkStyle}>official show schedule</a>. Klook sells
+            the ticket. Marine World, checked {CHECKED}.
           </p>
         </>
       }
@@ -90,7 +103,7 @@ export default function MarineWorldUminonakamichiTicketsPage({ updated }: { upda
             ],
             note: (
               <>
-                Last checked: 2026-12-08.{" "}
+                Last checked: 2026-12-24.{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official fees page (marine-world.jp)</a>.
                 Klook sells the ticket at its own price.
               </>
@@ -131,8 +144,12 @@ export default function MarineWorldUminonakamichiTicketsPage({ updated }: { upda
       }
       faq={[
         {
-          q: "How much is a Marine World Fukuoka (Uminonakamichi) ticket?",
-          a: `¥2,500 for adults and high school or college students, ¥2,200 for over-65s, ¥1,200 for elementary and junior high pupils and ¥700 from age 3. Checked ${CHECKED}.`,
+          q: "What is the Marine World Fukuoka ticket price?",
+          a: `¥2,500 for adults and high school or college students, ¥2,200 for over-65s, ¥1,200 for elementary and junior high pupils and ¥700 from 3. Checked ${CHECKED}.`,
+        },
+        {
+          q: "What time is the dolphin show at Marine World?",
+          a: `On weekdays from 1 December 2026 to 11 January 2027 the dolphin and sea lion show runs at 11:30, 13:30 and 15:00 (about 30 minutes); on 24–25 December dolphin-only shows are added at 17:00 and 19:00. Times change by day, so check the official show schedule. Checked ${CHECKED}.`,
         },
         {
           q: "What are the opening hours?",

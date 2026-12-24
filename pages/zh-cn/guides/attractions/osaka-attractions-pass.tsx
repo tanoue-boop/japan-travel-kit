@@ -977,7 +977,7 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
             { href: "/guides/attractions/osaka-3-day-itinerary", title: "大阪 3 天行程（2026）：逐日安排与预订（英文）" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪 2 天行程（2026）：逐日安排与预订（英文）" },
             { href: "/zh-cn/guides/attractions/dotonbori-river-cruise", title: "道顿堀游船 2026：¥2,000、约20分钟、班次时刻" },
-            { href: "/zh-cn/guides/attractions/osaka-castle-tickets", title: "大阪城天守阁门票 2026：票价、开放时间与御座船" },
+            { href: "/zh-cn/guides/attractions/osaka-castle-tickets", title: "大阪城天守阁门票 2026：多少钱？成人¥1,200・开放时间" },
             { href: "/zh-cn/guides/attractions/umeda-sky-building-tickets", title: "梅田蓝天大厦空中庭园门票 2026：¥2,000・开放时间" },
             { href: "/zh-cn/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "海游馆门票：成人 ¥2,700–3,500、儿童 ¥1,400 起" },
             { href: "/zh-cn/guides/attractions/usj-tickets-express-pass", title: "日本环球影城门票与快速通关（2026）：价格与购买方式" },

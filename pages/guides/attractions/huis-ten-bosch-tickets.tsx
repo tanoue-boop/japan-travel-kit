@@ -5,6 +5,8 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { jrKyushuRailPass, nagasakiSmallGroupDayTour } from "../../../lib/klook-links";
 import { huisTenBoschTicket, gunkanjimaCruiseTour } from "../../../lib/klook-links-a35";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import { huisTenBoschSameDayCards } from "../../../lib/klook-links-c1224";
 
 // Task jtk-20261129-A35 (day 3, run 28 Nov 2026). Every figure is from Huis Ten
 // Bosch's own English ticket page, read by node fetch on 28 Nov 2026:
@@ -19,7 +21,13 @@ const ROUTE = "/guides/attractions/huis-ten-bosch-tickets";
 // Re-read 9 Dec 2026 (task jtk-20261209-C01): /ticket/ same "from" prices; /event/illumination/ (Japanese
 // text): The Starlight Million illumination 6 Nov 2026 – 25 Feb 2027, renewed as "Crystal Stella" with a
 // new lighting show "Light of Wish" from 26 Dec 2026 (18:00); European Holy Christmas 6 Nov – 25 Dec.
-const CHECKED = checkedLabel("2026-12-09");
+// C01 (24 Dec 2026, task jtk-20261224-C01): /ticket/ re-read — same "from" prices (1 DAY adult 7,600~,
+// After 3 5,900~), "Prices change on designated dates"; /access/train: Hakata → JR Huis Ten Bosch Station
+// by the Huis Ten Bosch limited express about 1 h 45 min, station about 7 min on foot from the Welcome
+// Gate. 12/9 C01 swapped the words without a click, so this time the price goes into the title (2nd and
+// last title change).
+const TITLE = "Huis Ten Bosch Ticket Price 2026: 1 DAY Passport from ¥7,600";
+const CHECKED = checkedLabel("2026-12-24");
 const OFFICIAL = "https://english.huistenbosch.co.jp/ticket/";
 const ILLUMINATION = "https://english.huistenbosch.co.jp/event/illumination/";
 const HOURS = "https://english.huistenbosch.co.jp/opentime/";
@@ -34,28 +42,31 @@ export default function HuisTenBoschTicketsPage({ updated }: { updated: PageUpda
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Huis Ten Bosch Tickets"
-      title="Huis Ten Bosch Tickets 2026: 1-Day Passport & Illumination"
-      description="Huis Ten Bosch tickets 2026: 1-Day Passport from ¥7,600, After 3 from ¥5,900 for the evening lights. Winter illumination runs 6 Nov 2026 to 25 Feb 2027."
-      h1={<>Huis Ten Bosch Tickets 2026: <br />1-Day Passport &amp; Illumination</>}
-      subtitle="The Dutch-town theme park in Sasebo, Nagasaki: which passport to buy, what each costs and where to get it."
-      badges={[`Checked ${CHECKED}`, "1 DAY from ¥7,600", "Nagasaki"]}
+      title={TITLE}
+      description="Huis Ten Bosch ticket price 2026: 1 DAY Passport from ¥7,600 (higher on set dates), After 3 from ¥5,900. About 1h45m from Hakata by limited express."
+      h1={<>Huis Ten Bosch Ticket Price 2026: <br />1 DAY Passport from ¥7,600</>}
+      subtitle="The Dutch-town theme park in Sasebo, Nagasaki: what each passport costs, the dates when prices change, the train from Hakata and the winter illumination."
+      badges={[`Checked ${CHECKED}`, "1 DAY from ¥7,600", "Hakata 1h45m"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="Going to Huis Ten Bosch? What else to book" cards={huisTenBoschSameDayCards} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            A Huis Ten Bosch <strong>1 DAY Passport costs from ¥7,600 for adults</strong> (18+), from ¥6,600 for
-            youth (junior high and high school), from ¥5,000 for children (elementary school), from ¥3,800 for
-            preschoolers aged 4+ and from ¥5,900 for seniors 65+. Children 3 and under are free. The{" "}
-            <strong>After 3 Passport</strong> (from 15:00 to closing) starts at ¥5,900 for adults. The winter
-            illumination, <strong>The Starlight Million, runs from 6 November 2026 to 25 February 2027</strong>, with
-            a new lighting show from 26 December; both passports include it.
+            <strong>Huis Ten Bosch&apos;s entrance fee is from ¥7,600 for an adult 1 DAY Passport, or from ¥5,900 for
+            the After 3 Passport (from 15:00), and the park is about 1h45m from Hakata on the Huis Ten Bosch limited
+            express</strong> to JR Huis Ten Bosch Station, a 7-minute walk from the Welcome Gate. Prices are
+            &quot;from&quot; figures because the park raises them on designated dates.
           </p>
           <p className={styles.bodyText}>
-            The prices are &quot;from&quot; figures: the park raises them on specific days, such as fireworks
-            nights. Opening hours are set month by month on the park&apos;s{" "}
+            The 1 DAY Passport is from ¥6,600 for
+            youth (junior high and high school), from ¥5,000 for children (elementary school), from ¥3,800 for
+            preschoolers aged 4+ and from ¥5,900 for seniors 65+. Children 3 and under are free. The winter
+            illumination, <strong>The Starlight Million, runs from 6 November 2026 to 25 February 2027</strong>, with
+            a new lighting show from 26 December; both passports include it. Opening hours are set month by month on
+            the park&apos;s{" "}
             <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>business hours page</a>. Buy a web ticket
-            and you enter with your smartphone; Klook sells the ticket too. Huis Ten Bosch ticket page, checked{" "}
-            {CHECKED}.
+            and you enter with your smartphone; Klook sells the ticket too. Huis Ten Bosch ticket and train access
+            pages, checked {CHECKED}.
           </p>
         </>
       }
@@ -94,7 +105,7 @@ export default function HuisTenBoschTicketsPage({ updated }: { updated: PageUpda
             ],
             note: (
               <>
-                Last checked: 2026-12-09. Huis Ten Bosch ticket page.{" "}
+                Last checked: 2026-12-24. Huis Ten Bosch ticket page.{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.
                 Prices change on specific days. Klook sells the ticket at its own price.
               </>
@@ -176,8 +187,12 @@ export default function HuisTenBoschTicketsPage({ updated }: { updated: PageUpda
       }
       faq={[
         {
-          q: "How much is a Huis Ten Bosch 1 DAY Passport?",
-          a: `From ¥7,600 for adults, ¥6,600 for youth, ¥5,000 for children, ¥3,800 for preschoolers and ¥5,900 for seniors. Prices change on specific days. Huis Ten Bosch, checked ${CHECKED}.`,
+          q: "What is the Huis Ten Bosch ticket price?",
+          a: `The 1 DAY Passport is from ¥7,600 for adults, ¥6,600 for youth, ¥5,000 for children, ¥3,800 for preschoolers and ¥5,900 for seniors; the After 3 Passport is from ¥5,900 for adults. Prices change on designated dates. Huis Ten Bosch, checked ${CHECKED}.`,
+        },
+        {
+          q: "How do I get to Huis Ten Bosch from Hakata?",
+          a: `Take the Huis Ten Bosch limited express from JR Hakata Station to JR Huis Ten Bosch Station, about 1 hour 45 minutes, then walk about 7 minutes to the Welcome Gate. Huis Ten Bosch train access page, checked ${CHECKED}.`,
         },
         {
           q: "Is there a cheaper afternoon ticket?",
@@ -193,7 +208,7 @@ export default function HuisTenBoschTicketsPage({ updated }: { updated: PageUpda
         },
         {
           q: "When is the Huis Ten Bosch illumination in winter 2026-27?",
-          a: `The Starlight Million illumination runs from 6 November 2026 to 25 February 2027 inside the park, so a 1 DAY or After 3 Passport covers it. From 26 December 2026 it is renewed as "Crystal Stella" with a new lighting show, Light of Wish, at 18:00; European Holy Christmas runs until 25 December. Huis Ten Bosch illumination page, checked ${CHECKED}.`,
+          a: `The Starlight Million illumination runs from 6 November 2026 to 25 February 2027 inside the park, so a 1 DAY or After 3 Passport covers it. From 26 December 2026 it is renewed as "Crystal Stella" with a new lighting show, Light of Wish, at 18:00; European Holy Christmas runs until 25 December. Huis Ten Bosch illumination page, checked ${checkedLabel("2026-12-09")}.`,
         },
       ]}
       related={[

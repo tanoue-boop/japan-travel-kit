@@ -417,7 +417,7 @@ export default function ZhCnKansaiHokurikuAreaPassPage({ updated }: { updated: P
         },
       ]}
       related={[
-        { href: "/zh-cn/guides/transport/hokuriku-arch-pass", title: "JR 北陆拱型铁路周游券 2026 价格 ¥35,000 是否划算" },
+        { href: "/zh-cn/guides/transport/hokuriku-arch-pass", title: "北陆拱型铁路周游券（Hokuriku Arch Pass）2026：¥35,000・7天" },
         { href: "/guides/transport/hokuriku-area-pass", title: "JR 北陆周游券 2026：拱型、关西&北陆、北陆地区对比（英文）" },
         { href: "/guides/transport/takayama-hokuriku-area-pass", title: "高山北陆地区周游券 2026：价格与白川乡巴士（英文）" },
         { href: "/guides/transport/jr-west-all-area-pass", title: "JR 西日本全地区铁路周游券 2026：7 天 ¥26,000 与路线图（英文）" },

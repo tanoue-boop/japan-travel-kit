@@ -22,6 +22,8 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaTop } from "../../../components/EsimCta";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import SimbyeOffer from "../../../components/SimbyeOffer";
+import { simbyeTrackedUrl } from "../../../lib/simbye";
+import { JW_ESIM_PLANS_URL, JW_REL } from "../../../lib/japan-wireless";
 import { SIMBYE_SPECS_CHECKED_AT } from "../../../lib/esim-specs";
 import JwPocketWifiLine from "../../../components/JwPocketWifiLine";
 
@@ -362,8 +364,11 @@ const faqItems = faqSchemaItems;
 // the brackets.
 const TITLE = "Does eSIM Work in Japan? Yes – Networks, Bands & Phones (2026)";
 const SEO_TITLE = "Does eSIM Work in Japan? Yes – Networks, Bands, Phones 2026";
+// 24 Dec 2026 (task jtk-20261224-C01): AI-mode landing query "do travel esims work on japan's lte network
+// bands?" — description, hero and the bands H2 now answer it with each carrier's band list. Title and H1
+// unchanged (four title changes already).
 const DESCRIPTION =
-  "Does eSIM work in Japan? Yes: docomo, au (KDDI), SoftBank and Rakuten all sell eSIM, and travel eSIMs ride docomo or SoftBank. Bands and phones to check.";
+  "Does eSIM work in Japan? Yes. Travel eSIMs run on docomo or SoftBank, and LTE Bands 1, 3 and 28 are on all three carriers' lists. Phones to check.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/esim/does-esim-work-in-japan") } });
 
@@ -453,9 +458,10 @@ export default function DoesEsimWorkInJapanPage({ updated }: { updated: PageUpda
             {TITLE}
           </h1>
           <p className={styles.heroSubtitle}>
-            Does eSIM work in Japan, and on your phone? The networks
-            and LTE/5G bands, the phones that take an eSIM, and how to check yours is unlocked —
-            each from the carrier&apos;s or maker&apos;s own page.
+            Yes — travel eSIMs work in Japan on docomo or SoftBank, and any phone with LTE Bands 1
+            and 3 (on docomo&apos;s, SoftBank&apos;s and KDDI&apos;s own lists) can use them. Below: the
+            bands, the phones that take an eSIM, and how to check yours is unlocked — each from the
+            carrier&apos;s or maker&apos;s own page.
           </p>
           <div className={styles.heroBadges}>
             {[`Updated ${updated.label}`, "Band table", "Phone check"].map((t) => (
@@ -691,10 +697,20 @@ export default function DoesEsimWorkInJapanPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>LTE and 5G bands</span>
           <h2 className={styles.sectionTitle}>Do Travel eSIMs Work on Japan&apos;s LTE Network Bands?</h2>
           <p className={styles.bodyText}>
-            Yes, on any phone with LTE Bands 1 and 3: both appear on docomo&apos;s, KDDI&apos;s
-            and SoftBank&apos;s own band lists. The table is each carrier&apos;s list as it marks
-            it on a handset frequency sheet, so you can hold it against your phone&apos;s spec page.
+            <strong>Yes — travel eSIMs work on Japan&apos;s LTE bands on any phone with Bands 1 and 3, which
+            docomo, SoftBank and KDDI all list, along with Band 28: docomo uses {bandRows[0].lte}, SoftBank{" "}
+            {bandRows[2].lte} and KDDI (au) {bandRows[1].lte}</strong> (each carrier&apos;s handset frequency
+            sheet, checked {BANDS_CHECKED}). The table is each carrier&apos;s list as it marks it, so you can
+            hold it against your phone&apos;s spec page.
           </p>
+          <div className={styles.pickCtaRow} data-placement="bands-answer" style={{ marginTop: "0.5rem", marginBottom: "1rem" }}>
+            <a href={simbyeTrackedUrl("bands-answer", "does-esim-work-in-japan")} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check Simbye eSIM plans →
+            </a>
+            <a href={JW_ESIM_PLANS_URL} target="_blank" rel={JW_REL} className={styles.pickCta}>
+              Japan Wireless eSIM plans →
+            </a>
+          </div>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>

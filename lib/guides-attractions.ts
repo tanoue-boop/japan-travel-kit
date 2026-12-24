@@ -1407,7 +1407,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/huis-ten-bosch-tickets",
     badge: "Tickets",
-    title: "Huis Ten Bosch Tickets 2026: 1-Day Passport & Illumination",
+    title: "Huis Ten Bosch Ticket Price 2026: 1 DAY Passport from ¥7,600",
     desc: "1 DAY Passport from ¥7,600 for adults, After 3 Passport from ¥5,900, with higher prices on set days. Nagasaki.",
     group: "parks",
     city: "other",
@@ -1455,7 +1455,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/shima-spain-village-tickets",
     badge: "Tickets",
-    title: "Shima Spain Village Tickets 2026: Parque España Price",
+    title: "Shima Spain Village Prices 2026: 1-Day Passport ¥5,900",
     desc: "1-day Passport ¥5,900 for adults, 2-day ¥8,000; Kintetsu to Ugata then bus, about 2 h 30 min from Osaka.",
     group: "parks",
     city: "other",
@@ -1463,7 +1463,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/nijigen-no-mori-tickets",
     badge: "Tickets",
-    title: "Nijigen no Mori (Awaji Island) Tickets 2026: Price & Access",
+    title: "Naruto Theme Park Japan (Nijigen no Mori) Price: ¥3,300+",
     desc: "Free entry on Awaji Island, a ticket per attraction: NARUTO from ¥3,300, Godzilla from ¥2,800, Dragon Quest from ¥3,400.",
     group: "parks",
     city: "other",
@@ -1496,7 +1496,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/adventure-world-tickets",
     badge: "Tickets",
-    title: "Adventure World Tickets 2026: Shirahama Price & Hours",
+    title: "Adventure World Shirahama Tickets 2026: ¥5,300 & Pandas",
     desc: "Zoo, aquarium and park in Shirahama, Wakayama: 1-Day Pass ¥5,300 for adults; about 2 hours from Tennoji by limited express.",
     group: "parks",
     city: "other",
@@ -1682,7 +1682,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/marine-world-uminonakamichi-tickets",
     badge: "Tickets",
-    title: "Marine World Fukuoka (Uminonakamichi) Tickets 2026: Price",
+    title: "Marine World Fukuoka (Uminonakamichi) Ticket Price: ¥2,500",
     desc: "Fukuoka: ¥2,500 for adults, ¥1,200 for pupils; 10:00–17:00 in winter; dolphin show paused 12 January – 9 April 2027.",
     group: "tickets",
     city: "other",
@@ -1780,7 +1780,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/sagamiko-illumillion-tickets",
     badge: "Tickets",
-    title: "Sagamiko MORI MORI Illumillion 2026-27: Dates & Tickets",
+    title: "Sagamiko MORI MORI Illumillion 2026-27: ¥2,000, Dates, Hours",
     desc: "Sagamiko MORI MORI, Kanagawa: entry ¥2,000–2,400, Free Pass ¥4,700 for adults; lights from 16:00 until 9 May 2027.",
     group: "parks",
     city: "tokyo",
@@ -2169,7 +2169,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/yokohama-anpanman-museum-tickets",
     badge: "Kids",
-    title: "Yokohama Anpanman Museum Tickets 2026: Price & Booking",
+    title: "Yokohama Anpanman Children's Museum Tickets 2026: ¥2,200+",
     desc: "Dated web tickets only: ¥2,200–2,800 for everyone aged 1 and over, sold from 28 days before; the ground-floor shops are free.",
     group: "tickets",
     city: "tokyo",
@@ -2290,8 +2290,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/higashiyama-zoo-tickets",
     badge: "Zoo",
-    title: "Higashiyama Zoo Tickets 2026: Price, Hours & Sky Tower",
-    desc: "Nagoya: ¥500 for adults, free for junior high and younger, ¥640 with the Sky Tower; 9:00–16:50, closed Mondays; 3 minutes from Higashiyama Koen.",
+    title: "Higashiyama Zoo and Botanical Gardens Tickets 2026: ¥800",
+    desc: "Nagoya: ¥800 for adults, free for junior high and younger, ¥880 with the Sky Tower; 9:00–16:50, closed Mondays; 3 minutes from Higashiyama Koen.",
     group: "parks",
     city: "other",
   },

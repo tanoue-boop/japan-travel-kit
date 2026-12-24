@@ -54,10 +54,15 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/attractions/osaka-castle-tickets";
-const TITLE = "大阪城天守阁门票 2026：票价、开放时间与御座船";
-const H1 = "大阪城天守阁门票 2026：票价、开放时间与周游卡免费设施";
+// C01 (24 Dec 2026, task jtk-20261224-C01): landing queries "天守阁门票" / "大阪城天守阁门票"; Ctrip's
+// "门票多少钱 / 营业时间" pages lead the results. Title = H1 = og = JSON-LD headline, price and hours in
+// it (1st title change). osakacastle.net/guide/ re-read today: adult ¥1,200, university / high school
+// ¥600, junior high and under free, 9:00–18:00 (last entry 17:30), closed 28 Dec – 1 Jan.
+const TITLE = "大阪城天守阁门票 2026：多少钱？成人¥1,200・开放时间";
+const H1 = TITLE;
 const DESC =
-  "大阪城天守阁门票成人 ¥1,200、大学生与高中生 ¥600，初中生及以下免费。开放 9:00–18:00，最后入场 17:30。附城内四项收费设施与周游卡。";
+  "大阪城天守阁门票多少钱：成人 ¥1,200、大学生与高中生 ¥600，初中生及以下免费。开放 9:00–18:00（17:30 截止入场），12/28–1/1 闭馆。";
+const RECHECKED_ISO = "2026-12-24";
 
 /** Every figure on this page was read on this date (the English page's CHECKED_ISO). */
 const CHECKED_ISO = "2026-12-03";
@@ -228,7 +233,7 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "大阪城天守阁门票多少钱？",
-    a: `天守阁（大阪城天守阁博物馆）成人门票 ¥1,200。大学生与高中生出示学生证 ¥600，初中生及以下出示年龄证明免费。15 名及以上付费游客的团体票价分别为 ¥1,080 和 ¥540。门票同一天也可进入丰臣石垣馆。外国学生需出示 ISIC 国际学生证，没有证件按成人票价收费。以上均于${CHECKED}在 osakacastle.net 与大阪官方观光网站核查。`,
+    a: `天守阁（大阪城天守阁博物馆）成人门票 ¥1,200（${dateLabel(RECHECKED_ISO, LOCALE)}在 osakacastle.net 再次核查）。大学生与高中生出示学生证 ¥600，初中生及以下出示年龄证明免费。15 名及以上付费游客的团体票价分别为 ¥1,080 和 ¥540。门票同一天也可进入丰臣石垣馆。外国学生需出示 ISIC 国际学生证，没有证件按成人票价收费。以上均于${CHECKED}在 osakacastle.net 与大阪官方观光网站核查。`,
   },
   {
     q: "大阪城天守阁的开放时间是几点？",
@@ -418,7 +423,7 @@ export default function ZhCnOsakaCastleTicketsPage({ updated }: { updated: PageU
           <p className={styles.eyebrow}>{updatedLabel}更新</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            大阪城天守阁门票成人 <strong>¥1,200</strong>（大学生与高中生 ¥600，初中生及以下免费），开放时间 <strong>9:00 至 18:00，最晚入场 17:30</strong>。2026 年 12 月 27 日前每天开放，<strong>12 月 28 日至 1 月 1 日</strong>闭馆。不接受预约，也不设入场时段：当天在售票处购票，或提前网上购票即可；唯一需要留意的是售票队伍，人多时工作人员可能在 17:30 之前截止。
+            大阪城天守阁门票多少钱？成人 <strong>¥1,200</strong>（大学生与高中生 ¥600，初中生及以下免费），开放时间 <strong>9:00 至 18:00，最晚入场 17:30</strong>（{dateLabel(RECHECKED_ISO, LOCALE)}在 osakacastle.net 核查）。2026 年 12 月 27 日前每天开放，<strong>12 月 28 日至 1 月 1 日</strong>闭馆。不接受预约，也不设入场时段：当天在售票处购票，或提前网上购票即可；唯一需要留意的是售票队伍，人多时工作人员可能在 17:30 之前截止。
           </p>
           <div className={styles.heroBadges}>
             {[`${updatedLabel}更新`, "官方票价，附信息核实日期", "列出园内全部五处收费景点的门票价格"].map((t) => (

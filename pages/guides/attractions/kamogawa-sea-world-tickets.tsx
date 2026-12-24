@@ -9,6 +9,8 @@ import {
   enoshimaAquariumTicket,
   maxellAquaParkShinagawaTicket,
 } from "../../../lib/klook-links-a35";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import { kamogawaSameDayCards } from "../../../lib/klook-links-c1224";
 
 // Task jtk-20261201-A35 (day 5, run 28 Nov 2026). Every figure is from Kamogawa Sea
 // World's own pages, read by node fetch on 28 Nov 2026: /english/price_ticket/admission/
@@ -29,6 +31,11 @@ import {
 // ¥1,000 from age 4 plus ¥1,200 parking. Schedules from 14 Jan 2027 are not yet published.
 const ROUTE = "/guides/attractions/kamogawa-sea-world-tickets";
 const CHECKED = checkedLabel("2026-12-08");
+// C01 (24 Dec 2026, task jtk-20261224-C01): admission page (adult 3,300 / 2,000 / 1,300 / 3,000) and the
+// 24 Dec weekday grid re-read (dolphin 10:30/13:30/15:00, orca 11:00/14:00, sea lion 11:30/14:30). The
+// landing query is "kamogawa sea world show time": question H2 now names orca and dolphin shows. Title
+// unchanged — it already carries "Orca Show Times", and a word swap alone has not moved CTR.
+const RECHECKED = checkedLabel("2026-12-24");
 const SCHEDULE = "https://www.kamogawa-seaworld.jp/guide/schedule/";
 const NIGHT = "https://www.kamogawa-seaworld.jp/event/event_info/16236/";
 const TITLE = "Kamogawa Sea World Tickets 2026: ¥3,300 & Orca Show Times";
@@ -47,19 +54,20 @@ export default function KamogawaSeaWorldTicketsPage({ updated }: { updated: Page
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb={TITLE}
       title={TITLE}
-      description="Kamogawa Sea World tickets: ¥3,300 adults, shows included. Orca show times: 11:00 and 14:00 on weekdays, 10:30, 13:00 and 15:00 at weekends; closed days."
+      description="Kamogawa Sea World show times: orca 11:00 and 14:00, dolphins 10:30, 13:30, 15:00 on weekdays; more at weekends. Tickets ¥3,300 adults, all shows included."
       h1={TITLE}
-      subtitle="The seaside aquarium in Kamogawa, Chiba: prices by age, orca show times by day, the closed days this winter and the train or bus from Tokyo."
+      subtitle="The seaside aquarium in Kamogawa, Chiba: prices by age, orca and dolphin show times by day, the closed days this winter and the train or bus from Tokyo."
       badges={[`Checked ${CHECKED}`, "¥3,300 adult", "Chiba"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="Going to Kamogawa? What else to book" cards={kamogawaSameDayCards} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            A Kamogawa Sea World ticket is <strong>¥3,300 for adults</strong> (high school and older), ¥2,000 for
-            elementary and junior high school pupils, ¥1,300 for children aged 4 and up and ¥3,000 for visitors over
-            65, and it includes every show. The orca show runs at <strong>11:00 and 14:00 on weekdays</strong> and{" "}
-            <strong>10:30, 13:00 and 15:00 at weekends</strong> in December 2026, with four or five a day over the
-            New Year (official schedule, checked {CHECKED}).
+            <strong>A Kamogawa Sea World ticket is ¥3,300 for adults and includes every show: on weekdays the orca
+            show is at 11:00 and 14:00 and the dolphin show at 10:30, 13:30 and 15:00</strong>; at weekends the orcas
+            perform at 10:30, 13:00 and 15:00, with four or five a day over the New Year (official schedule, checked{" "}
+            {CHECKED}; prices and the weekday times re-checked {RECHECKED}). Elementary and junior high school pupils pay ¥2,000, children aged 4 and up ¥1,300 and
+            visitors over 65 ¥3,000.
           </p>
           <p className={styles.bodyText}>
             In December 2026 it opens <strong>9:00–16:00</strong> on most days and is{" "}
@@ -104,7 +112,7 @@ export default function KamogawaSeaWorldTicketsPage({ updated }: { updated: Page
             ],
             note: (
               <>
-                Kamogawa Sea World prices, checked {CHECKED}.{" "}
+                Kamogawa Sea World prices, checked {RECHECKED}.{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.
                 Klook sells the ticket at its own price.
               </>
@@ -113,11 +121,14 @@ export default function KamogawaSeaWorldTicketsPage({ updated }: { updated: Page
         },
         {
           label: "Show times",
-          title: "What time are the orca shows at Kamogawa Sea World?",
+          title: "What time are the orca and dolphin shows?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              Two a day on weekdays (11:00 and 14:00) and three at weekends (10:30, 13:00, 15:00) in Ocean Stadium,
-              more over the New Year. The dolphin show is in Surf Stadium and the sea lion show in Rocky Stadium; no
+              <strong>On weekdays the orca show is at 11:00 and 14:00 and the dolphin show at 10:30, 13:30 and 15:00;
+              at weekends the orcas perform at 10:30, 13:00 and 15:00 and the dolphins at 10:00, 12:30 and 14:30</strong>{" "}
+              — the times change by day, so check the official schedule for your date (weekday grid re-read for 24
+              December, {RECHECKED}). Orca shows are in Ocean Stadium, more over the New Year. The dolphin show is in
+              Surf Stadium and the sea lion show in Rocky Stadium; no
               beluga performance is on the winter schedule. Shows can change or be cancelled with the weather or the
               animals&apos; condition.
             </p>
@@ -201,8 +212,8 @@ export default function KamogawaSeaWorldTicketsPage({ updated }: { updated: Page
           a: `¥3,300 for adults (high school and older), ¥2,000 for elementary and junior high pupils, ¥1,300 for children aged 4 and up and ¥3,000 for over-65s. Checked ${CHECKED}.`,
         },
         {
-          q: "What time are the orca shows at Kamogawa Sea World?",
-          a: `In December 2026: 11:00 and 14:00 on weekdays, 10:30, 13:00 and 15:00 at weekends, and four or five a day from 27 December to 4 January. On 5–6, 12–13 and 19–25 December there is also an after-hours Special Night with Orca at 17:00 (¥1,000 from age 4). Official schedule, checked ${CHECKED}.`,
+          q: "What time are the orca and dolphin shows at Kamogawa Sea World?",
+          a: `Dolphin shows run at 10:30, 13:30 and 15:00 on weekdays and 10:00, 12:30 and 14:30 at weekends. Orca shows in December 2026: 11:00 and 14:00 on weekdays, 10:30, 13:00 and 15:00 at weekends, and four or five a day from 27 December to 4 January. On 5–6, 12–13 and 19–25 December there is also an after-hours Special Night with Orca at 17:00 (¥1,000 from age 4). Official schedule, checked ${CHECKED}.`,
         },
         {
           q: "Is Kamogawa Sea World still open in winter?",

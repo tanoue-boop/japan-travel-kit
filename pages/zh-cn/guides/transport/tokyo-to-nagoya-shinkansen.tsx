@@ -49,10 +49,13 @@ import ShinkansenWhereToBuy, { JbtButton } from "../../../../components/Shinkans
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/transport/tokyo-to-nagoya-shinkansen";
-const TITLE = "东京到名古屋新干线：最快93分钟、¥11,100（2026）";
-const H1 = "东京到名古屋新干线：希望号最快 93 分钟、指定席 ¥11,100";
+// 24 Dec 2026 (task jtk-20261224-C01): the landing query is "东京到名古屋新干线多久", so title = H1 =
+// og:title = headline open with that question, keeping the time and fare (2nd and last title change).
+// Figures unchanged from the 6 Dec check (JR Central train info, smartEX PDF).
+const TITLE = "东京到名古屋新干线多久？最快93分钟・¥11,100（2026）";
+const H1 = TITLE;
 const DESC =
-  "东京到名古屋新干线乘希望号最快 93 分钟直达，指定席单程 ¥11,100（2026 年 11 月核对）。JR Pass 可乘光号，1 小时 41 分起。";
+  "东京到名古屋新干线多久：希望号直达最快 93 分钟，多数 1 小时 33–41 分，smartEX 指定席单程 ¥11,100；JR Pass 可乘光号。";
 
 const OWN_ISO = "2026-10-28";
 const OWN = dateLabel(OWN_ISO, LOCALE);
@@ -290,7 +293,7 @@ const fromNagoyaRows = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "从东京乘坐新干线到名古屋需要多久、票价多少？",
+    q: "东京到名古屋新干线多久、票价多少？",
     a: `乘坐希望号最快 ${NOZOMI_FASTEST_MIN}，指定席单程 ${SMART_EX_NOZOMI}。根据 JR东海列车信息，直达的希望号车程为 ${NOZOMI_RANGE}；JR smartEX 成人普通车厢指定席单程 ${SMART_EX_NOZOMI}（光号・回声号 ${SMART_EX_HIKARI}，自由席 ${SMART_EX_NON_RESERVED}）。${CHECKED}核对。`,
   },
   {
@@ -445,7 +448,7 @@ export default function ZhCnTokyoToNagoyaShinkansenPage({ updated }: { updated: 
           <p className={styles.eyebrow}>更新于 {updatedLabel}</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            直达的希望号每隔几分钟一班。在东海道新干线的这一区间，持周游券乘坐列车只需多花几分钟，而不是 1 小时 15 分。
+            东京到名古屋新干线多久？希望号直达最快 {NOZOMI_FASTEST}，多数为 {NOZOMI_RANGE}；smartEX 指定席单程 {SMART_EX_NOZOMI}（JR东海与 smart-ex.jp，{CHECKED}核对）。直达的希望号每隔几分钟一班，持周游券乘光号也只多花几分钟。
           </p>
           <div className={styles.heroBadges}>
             {[`更新于 ${updatedLabel}`, "smartEX 与 JR 集团官方票价（注明核对日期）", "JR Pass 是否划算", "从名古屋出发的旅游目的地"].map((t) => (
@@ -503,7 +506,7 @@ export default function ZhCnTokyoToNagoyaShinkansenPage({ updated }: { updated: 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>简短回答</span>
-          <h2 className={styles.sectionTitle}>从东京乘坐新干线到名古屋需要多久、票价多少？</h2>
+          <h2 className={styles.sectionTitle}>东京到名古屋新干线多久、票价多少？</h2>
           <p className={styles.bodyText}>
             <strong>直达的希望号最快 {NOZOMI_FASTEST_MIN}，指定席单程 {SMART_EX_NOZOMI}</strong>（几乎所有希望号都是 {NOZOMI_RANGE}，smartEX 成人一般期票价）。
           </p>

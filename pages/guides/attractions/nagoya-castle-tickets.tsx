@@ -687,7 +687,7 @@ export default function NagoyaCastleTicketsPage({ updated }: { updated: PageUpda
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            On the subway east, <Link href="/guides/attractions/higashiyama-zoo-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Higashiyama Zoo</Link> is ¥500 for adults, or ¥640 with the Sky Tower.
+            On the subway east, <Link href="/guides/attractions/higashiyama-zoo-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Higashiyama Zoo</Link> is ¥800 for adults, or ¥880 with the Sky Tower.
           </p>
         </section>
         <EsimCtaBottom />

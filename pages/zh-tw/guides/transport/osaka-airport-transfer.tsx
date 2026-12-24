@@ -956,7 +956,7 @@ export default function ZhTwOsakaAirportTransferPage({ updated }: { updated: Pag
           items={[
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "大阪住宿地點 2026：難波、梅田、新大阪比較（英文）" },
             { href: "/zh-tw/guides/attractions/kansai-area-pass", title: "JR 關西地區鐵路周遊券：價格與適用範圍" },
-            { href: "/zh-tw/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA vs 南海 Rapi:t 比較 2026：關西機場到京都、難波票價與時間" },
+            { href: "/zh-tw/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA vs 南海 Rapi:t 比較 2026：去難波搭哪個？" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪 2 天行程（英文）" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "大阪、京都 3 天行程（英文）" },
             { href: "/zh-tw/guides/transport/tokyo-airport-transfer", title: "成田機場到東京：成田與羽田機場交通比較" },

@@ -5,6 +5,8 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { keioMtTakaoTicket, fujiQHighlandAdmission } from "../../../lib/klook-links";
 import { sagamikoMoriMoriTicket, mtFujiPanoramicRopewayTicket } from "../../../lib/klook-links-a35";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import { sagamikoSameDayCards } from "../../../lib/klook-links-c1224";
 
 // Task jtk-20261204-A35 (day 8, run 28 Nov 2026). Every figure is from Sagamiko MORI MORI's own site (Fujikyu), read by node fetch on 28 Nov 2026:
 // sagamiko-resort.jp/illumillion/summary/ (season 14 Nov 2026 - 9 May 2027, weekends and holidays only from
@@ -19,10 +21,16 @@ import { sagamikoMoriMoriTicket, mtFujiPanoramicRopewayTicket } from "../../../l
 // 16:00 on 2, 3, 9 and 10 Dec). The 2026-12.html calendar URL now 404s, so HOURS points at the index.
 // Title leads on "Sagamiko MORI MORI" + "Illumillion 2026-27", the landing queries.
 const ROUTE = "/guides/attractions/sagamiko-illumillion-tickets";
-const CHECKED = checkedLabel("2026-12-08");
+// C01 (24 Dec 2026, task jtk-20261224-C01): summary page re-read — season 14 Nov 2026 – 9 May 2027,
+// entry B 2,000 / C 2,400 (child and senior 1,300 / 1,700), Free Pass 4,700, Night Free Pass 3,000 /
+// 3,400 unchanged; /illumillion/access/: JR Chuo Line to Sagamiko Station, Kanachu bus for Mikagi about
+// 8 min; direct highway bus from Shinjuku and Yokohama until 3 Jan. The price goes into the title (2nd
+// and last title change); the old name stays in the description, H1 subtitle and FAQ.
+const CHECKED = checkedLabel("2026-12-24");
 const OFFICIAL = "https://www.sagamiko-resort.jp/illumillion/summary/index.html";
 const HOURS = "https://www.sagamiko-resort.jp/calender/index.html";
-const TITLE = "Sagamiko MORI MORI Illumillion 2026-27: Dates & Tickets";
+const ACCESS = "https://www.sagamiko-resort.jp/illumillion/access/index.html";
+const TITLE = "Sagamiko MORI MORI Illumillion 2026-27: ¥2,000, Dates, Hours";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -35,15 +43,23 @@ export default function SagamikoIllumillionTicketsPage({ updated }: { updated: P
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb={TITLE}
       title={TITLE}
-      description="Sagamiko MORI MORI Illumillion 2026-27 runs 14 Nov 2026–9 May 2027. Tickets: entry ¥2,000–2,400 adults, Night Free Pass ¥3,000. Lights 16:00–20:30/21:00."
+      description="Sagamiko MORI MORI (ex-Pleasure Forest) Illumillion 2026-27: 14 Nov–9 May, entry ¥2,000–2,400, lights from 16:00. JR Chuo Line from Shinjuku + 8-min bus."
       h1={TITLE}
       subtitle="The winter light show at Sagamiko MORI MORI (formerly Sagamiko Resort Pleasure Forest), the hillside park in western Kanagawa: dates, ticket prices, December hours, and the train and bus from Tokyo."
       badges={[`Checked ${CHECKED}`, "¥2,000 entry", "Lights from 16:00"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="Going to Sagamiko? What else to book" cards={sagamikoSameDayCards} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            The 2026-27 Sagamiko Illumillion runs from <strong>14 November 2026 to 9 May 2027</strong> (weekends and
+            <strong>Sagamiko MORI MORI Illumillion 2026-27 runs from 14 November 2026 to 9 May 2027, entry with the
+            lights is ¥2,000 for adults (¥2,400 on high-season days), and from Shinjuku you take the JR Chuo Line to
+            Sagamiko Station and the Kanachu bus for Mikagi, about 8 minutes</strong>; until 3 January a direct
+            highway bus also runs from Shinjuku — see the{" "}
+            <a href={ACCESS} target="_blank" rel="noopener" style={linkStyle}>official access page</a>.
+          </p>
+          <p className={styles.bodyText}>
+            The season runs from <strong>14 November 2026 to 9 May 2027</strong> (weekends and
             holidays only from 5 April), with the lights on from <strong>16:00</strong> to 20:30, or 21:00 at weekends
             and from 24 December. It is included in entry to <strong>Sagamiko MORI MORI</strong> (the park formerly
             called Sagamiko Resort Pleasure Forest): <strong>¥2,000 for adults</strong> on ordinary days and ¥2,400 on
@@ -90,7 +106,7 @@ export default function SagamikoIllumillionTicketsPage({ updated }: { updated: P
             ],
             note: (
               <>
-                Last checked: 2026-12-08.{" "}
+                Last checked: 2026-12-24.{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official prices (sagamiko-resort.jp)</a>.{" "}
                 Klook sells admission at its own price; check which ticket type the option includes.
               </>
@@ -129,7 +145,7 @@ export default function SagamikoIllumillionTicketsPage({ updated }: { updated: P
       }
       faq={[
         {
-          q: "How much are Sagamiko MORI MORI Illumillion tickets?",
+          q: "How much are Sagamiko MORI MORI tickets for the Illumillion?",
           a: `Entry to Sagamiko MORI MORI, which includes the Illumillion, is ¥2,000 for adults on ordinary days and ¥2,400 on high-season days. The Free Pass with rides is ¥4,700. Checked ${CHECKED}.`,
         },
         {
@@ -142,7 +158,7 @@ export default function SagamikoIllumillionTicketsPage({ updated }: { updated: P
         },
         {
           q: "How do I get to Sagamiko from Tokyo?",
-          a: "Take the JR Chuo Line to Sagamiko Station, then the Kanachu bus for Mikagi, about 8 minutes, to Sagamiko MORI MORI-mae.",
+          a: `Take the JR Chuo Line from Shinjuku to Sagamiko Station, then the Kanachu bus for Mikagi, about 8 minutes, to Sagamiko MORI MORI-mae. Until 3 January a direct highway bus also runs from Shinjuku. Official access page, checked ${CHECKED}.`,
         },
         {
           q: "Is it the same place as Sagamiko Pleasure Forest?",

@@ -10,6 +10,8 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { checkedLabel, PRICES } from "../../../lib/attraction-prices";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import { tokyoTowerSameDayCards } from "../../../lib/klook-links-c1224";
 
 // Sources, all re-read on 8 Nov 2026:
 // - tokyotower.co.jp/fee/ — Main Deck and Top Deck Tour prices (WEB vs 窓口),
@@ -30,6 +32,13 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 // no Klook price appears anywhere on this page.
 const P = PRICES.tokyoTower;
 const CHECKED = checkedLabel("2026-11-08");
+// C01 (24 Dec 2026, task jtk-20261224-C01): /fee/ re-read — Main Deck 1,500 / 1,200 / 900 / 600 (no web
+// discount), Top Deck Tour 3,300 web / 3,500 window, hours 9:00–23:00 (last entry 22:30); /ticket/ lists
+// official web purchase for the Main Deck, Top Deck Tour and Tokyo Diamond Tour. The landing query is
+// "where can I buy tickets for Tokyo Tower?", answered by a question H2 under the Quick Answer. Title and
+// H1 unchanged: two title changes already (28 Oct, 8 Nov).
+const PRICE_RECHECKED = checkedLabel("2026-12-24");
+const TICKET_URL = "https://www.tokyotower.co.jp/ticket/";
 
 const FEE_URL = "https://www.tokyotower.co.jp/fee/";
 const TDT_FAQ_URL = "https://tdt.tokyotower.co.jp/topdecktour/faq/";
@@ -161,6 +170,10 @@ const steps = [
 
 const faqItems = [
   {
+    q: "Where can I buy tickets for Tokyo Tower?",
+    a: `On the official website (Main Deck, Top Deck Tour and Tokyo Diamond Tour), at the ticket counter in the tower, or through a reseller such as Klook. The Main Deck costs ¥1,500 for an adult either way; the Top Deck Tour is ¥3,300 online and ¥3,500 at the window. Checked ${PRICE_RECHECKED}.`,
+  },
+  {
     q: "How much are Tokyo Tower tickets?",
     a: `Main Deck admission on the official site is ¥1,500 for an adult, ¥1,200 for a high-school student, ¥900 for elementary and junior-high children and ¥600 for a child aged 4 and over. The Top Deck Tour, which covers both the 150 m and 250 m levels, is ¥3,300 for an adult booked online or ¥3,500 at the window, with child tiers from ¥1,500. Prices read off tokyotower.co.jp on ${CHECKED}.`,
   },
@@ -210,7 +223,7 @@ export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/at
 
 const TITLE = "Tokyo Tower Tickets 2026: Price, Main Deck vs Top Deck";
 const DESCRIPTION =
-  "Tokyo Tower tickets price: Main Deck (150 m) ¥1,500, Top Deck Tour (250 m) ¥3,300 online. Main Deck vs Top Deck, hours to 23:00, best time, booking rules.";
+  "Tokyo Tower tickets: Main Deck ¥1,500, Top Deck Tour ¥3,300 online or ¥3,500 at the window. Where to buy: official site, counter or Klook. Open to 23:00.";
 
 const linkStyle = { color: "var(--text)", fontWeight: 600 } as const;
 
@@ -298,9 +311,10 @@ export default function TokyoTowerTicketsPage({ updated }: { updated: PageUpdate
             Tokyo Tower Tickets 2026: <br />Price, Main Deck vs Top Deck &amp; How to Book
           </h1>
           <p className={styles.heroSubtitle}>
-            Tokyo Tower tickets come in two kinds: the Main Deck (150 m) at ¥1,500 for an adult, the same price
-            online and at the window, and the Top Deck Tour (250 m, reserved entry time) at ¥3,300 online or
-            ¥3,500 at the window (official site, checked {CHECKED}). For the view alone the Main Deck is
+            Tokyo Tower tickets are sold on the tower&apos;s official website, at its ticket counter and through
+            resellers such as Klook: the Main Deck (150 m) is ¥1,500 for an adult, the same price online and at the
+            window, and the Top Deck Tour (250 m, reserved entry time) is ¥3,300 online or ¥3,500 at the window
+            (official site, re-checked {PRICE_RECHECKED}). For the view alone the Main Deck is
             enough; to go to the top for sunset into the night, book the Top Deck Tour online for a date and
             time. Last entry is 22:30 for the Main Deck and 22:15 for the Top Deck Tour.
           </p>
@@ -360,6 +374,27 @@ export default function TokyoTowerTicketsPage({ updated }: { updated: PageUpdate
             </KlookLink>
           </div>
         </div>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Where to buy</span>
+          <h2 className={styles.sectionTitle}>Where can I buy tickets for Tokyo Tower?</h2>
+          <p className={styles.bodyText}>
+            <strong>Three places: the official website (Main Deck, Top Deck Tour and Tokyo Diamond Tour), the ticket
+            counter at the tower, or a reseller such as Klook</strong> — the Main Deck is ¥1,500 for an adult either
+            way, the Top Deck Tour is ¥200 cheaper online (¥3,300 against ¥3,500 at the window), and Klook adds an
+            English checkout with its own change and cancellation terms.{" "}
+            <a href={TICKET_URL} target="_blank" rel="noopener noreferrer" style={linkStyle}>Official ticket page</a>,{" "}
+            <a href={FEE_URL} target="_blank" rel="noopener noreferrer" style={linkStyle}>fees</a>, checked{" "}
+            {PRICE_RECHECKED}.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={tokyoTowerTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Buy Tokyo Tower tickets on Klook →
+            </KlookLink>
+          </div>
+        </section>
+
+        <KlookSameDayCards heading="Going to Tokyo Tower? What else to book for the evening" cards={tokyoTowerSameDayCards} />
 
         <EsimCtaTop />
 

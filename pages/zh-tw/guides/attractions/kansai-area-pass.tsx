@@ -902,7 +902,7 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/attractions/himeji-castle-day-trip", title: "姬路城一日遊（2026）：門票 ¥2,500 與時間（英文）" },
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "大阪出發京都奈良一日遊（2026）：該訂哪一個（英文）" },
             { href: "/guides/attractions/kobe-day-trip-from-osaka", title: "大阪出發神戶一日遊（2026）：路線、神戶牛與一天行程（英文）" },
-            { href: "/zh-tw/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA vs 南海 Rapi:t 比較 2026：關西機場到京都、難波票價與時間" },
+            { href: "/zh-tw/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA vs 南海 Rapi:t 比較 2026：去難波搭哪個？" },
             { href: "/zh-tw/guides/transport/osaka-airport-transfer", title: "關西機場到大阪市區交通 2026：南海 Rapi:t、HARUKA、利木津巴士" },
             { href: "/guides/transport/kyoto-transportation", title: "京都交通攻略（2026）：公車、電車與計程車（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地鐵、電車與 IC 卡（英文）" },

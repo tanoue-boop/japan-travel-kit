@@ -896,7 +896,7 @@ export default function Nagoya2DayItineraryPage({ updated }: { updated: PageUpda
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            For animals, <Link href="/guides/attractions/higashiyama-zoo-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Higashiyama Zoo</Link> and Botanical Gardens is ¥500 for adults and free for junior high and younger; closed Mondays.
+            For animals, <Link href="/guides/attractions/higashiyama-zoo-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Higashiyama Zoo</Link> and Botanical Gardens is ¥800 for adults and free for junior high and younger; closed Mondays.
           </p>
         </section>
         <EsimCtaBottom />

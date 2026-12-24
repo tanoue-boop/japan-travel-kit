@@ -955,7 +955,7 @@ export default function ZhCnOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
         <Related
           items={[
             { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "冲绳美丽海水族馆门票 2026：票价、开放时间与交通（英文）" },
-            { href: "/zh-cn/guides/attractions/osaka-castle-tickets", title: "大阪城天守阁门票 2026：票价、开放时间与御座船" },
+            { href: "/zh-cn/guides/attractions/osaka-castle-tickets", title: "大阪城天守阁门票 2026：多少钱？成人¥1,200・开放时间" },
             { href: "/zh-cn/guides/attractions/umeda-sky-building-tickets", title: "梅田蓝天大厦空中庭园门票 2026：¥2,000・开放时间" },
             { href: "/guides/attractions/osaka-attractions-pass", title: "大阪周游卡 2026：¥3,500 值得买吗？附一日行程（英文）" },
             { href: "/zh-cn/guides/attractions/usj-tickets-express-pass", title: "日本环球影城门票与快速通行证（2026）" },

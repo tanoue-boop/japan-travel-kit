@@ -5,6 +5,8 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { kintetsuRailPass, iseShrineOkageGuidedTour } from "../../../lib/klook-links";
 import { parqueEspanaTicket, iseKumanoWakayamaAreaPass } from "../../../lib/klook-links-a35";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import { shimaSpainSameDayCards } from "../../../lib/klook-links-c1224";
 
 // Task jtk-20261129-A35 (day 3, run 28 Nov 2026). Every figure is from Shima Spain
 // Village's own English page, read by node fetch on 28 Nov 2026:
@@ -17,7 +19,10 @@ import { parqueEspanaTicket, iseKumanoWakayamaAreaPass } from "../../../lib/kloo
 // 1,400 / child 1,000). Park hours are on parque-net.com/calendar/, not printed here.
 // No Klook price is printed (403).
 const ROUTE = "/guides/attractions/shima-spain-village-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+// C01 (24 Dec 2026, task jtk-20261224-C01): /foreign/index.html re-read — same Passport prices and
+// access times. The landing query is "shima spain village prices" (1st title change).
+const TITLE = "Shima Spain Village Prices 2026: 1-Day Passport ¥5,900";
+const CHECKED = checkedLabel("2026-12-24");
 const OFFICIAL = "https://www.parque-net.com/foreign/index.html";
 const CALENDAR = "https://www.parque-net.com/calendar/index.html";
 
@@ -31,23 +36,25 @@ export default function ShimaSpainVillageTicketsPage({ updated }: { updated: Pag
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Shima Spain Village Tickets"
-      title="Shima Spain Village Tickets 2026: Parque España Price"
-      description="Parque España 1-day Passport is ¥5,900 for adults: admission, shows and rides. 2-day price, what costs extra and getting there by Kintetsu from Osaka."
-      h1={<>Shima Spain Village Tickets 2026: <br />Parque España Price &amp; Access</>}
+      title={TITLE}
+      description="Shima Spain Village prices 2026: Parque España 1-day Passport ¥5,900 adults, ¥4,100 children, 2-day ¥8,000. Kintetsu to Ugata, then a 13-minute bus."
+      h1={<>Shima Spain Village Prices 2026: <br />Parque España 1-Day Passport ¥5,900</>}
       subtitle="The Spanish-themed park in Ise-Shima, Mie: what the Passport costs, what it leaves out and how to get there."
       badges={[`Checked ${CHECKED}`, "1-day ¥5,900", "Ise-Shima"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="Going to Ise-Shima? What else to book" cards={shimaSpainSameDayCards} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            A Parque España <strong>1-day Passport is ¥5,900 for adults</strong> (18–64), ¥4,700 for juniors
-            (12–17) and seniors 65+, and ¥4,100 for children aged 3–11. The <strong>2-day Passport is ¥8,000</strong>{" "}
+            <strong>Shima Spain Village (Parque España) costs ¥5,900 for an adult 1-day Passport, and you get there by
+            Kintetsu limited express to Ugata Station and the Mie Kotsu bus, about 13 minutes</strong>. Juniors (12–17)
+            and seniors 65+ pay ¥4,700 and children aged 3–11 ¥4,100; the <strong>2-day Passport is ¥8,000</strong>{" "}
             for adults. It includes park admission, the shows and the attractions; Carmen Hall, Carnival House and
             Treasure Hunting in Dragon&apos;s Castle cost extra.
           </p>
           <p className={styles.bodyText}>
-            By train, take the <strong>Kintetsu limited express to Ugata</strong> (about 2 h 10 min from Nagoya,
-            2 h 30 min from Osaka) and the Mie Kotsu bus (about 13 min). Opening days and hours are on the{" "}
+            The Kintetsu limited express to Ugata takes about 2 h 10 min from Nagoya and 2 h 30 min from Osaka
+            (Uehommachi). Opening days and hours are on the{" "}
             <a href={CALENDAR} target="_blank" rel="noopener" style={linkStyle}>park calendar</a>. Klook sells the
             Passport. Shima Spain Village English page, checked {CHECKED}.
           </p>
@@ -138,7 +145,7 @@ export default function ShimaSpainVillageTicketsPage({ updated }: { updated: Pag
       }
       faq={[
         {
-          q: "How much is Shima Spain Village?",
+          q: "What are Shima Spain Village prices?",
           a: `The Parque España 1-day Passport is ¥5,900 for adults, ¥4,700 for juniors and seniors, ¥4,100 for children 3–11; the 2-day Passport is ¥8,000 for adults. Checked ${CHECKED}.`,
         },
         {

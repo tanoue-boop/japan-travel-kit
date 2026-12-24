@@ -47,15 +47,19 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/transport/haruka-vs-nankai-rapit";
-const TITLE = "HARUKA vs 南海 Rapi:t 比較 2026：關西機場到京都、難波票價與時間";
+// C01 (24 Dec 2026, task jtk-20261224-C01): the landing query is "haruka namba" — readers asking whether
+// HARUKA goes to Namba. Title = H1 = og = JSON-LD headline now answer that (1st title change). Fares
+// re-read today: JR West HARUKA One-way Ticket Tennoji ¥1,600 / Osaka, Shin-Osaka ¥1,900 / Kyoto ¥2,700;
+// Nankai Rapi:t digital ticket ¥1,410 (Super Seat ¥1,590).
+const TITLE = "HARUKA vs 南海 Rapi:t 比較 2026：去難波搭哪個？";
 const H1_LINE = "HARUKA vs 南海 Rapi:t 比較 2026：";
-const H1_REST = "票價、時間與該搭哪一種";
+const H1_REST = "去難波搭哪個？最快 34 分鐘";
 const DESC =
-  "HARUKA vs 南海 Rapi:t 比較（2026）：從關西機場去京都搭 HARUKA（¥2,700，約 75 分鐘），去難波搭 Rapi:t（¥1,410，最快 34 分鐘）。新大阪、梅田與 JR Pass 規定一次看懂。";
+  "HARUKA 不停難波：關西機場到難波搭南海 Rapi:t，最快 34 分鐘、¥1,410。HARUKA 開往天王寺、大阪、新大阪與京都（京都 ¥2,700）。";
+const FARES_CHECKED = dateLabel("2026-12-24", "zh-tw");
 
 const CHECKED = dateLabel("2026-11-08", LOCALE);
 const FREQ_CHECKED = dateLabel("2026-11-06", LOCALE);
-const C01_CHECKED = dateLabel("2026-12-05", LOCALE);
 const HARUKA_SRC = "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/";
 const RAPIT_SRC = "https://www.nankai.co.jp/en_railway/ticket/rapit";
 
@@ -135,11 +139,11 @@ const questionSections = [
 ];
 
 const faqItems: FaqItem[] = [
-  ...questionSections.map((s) => ({ q: s.q, a: s.a })),
   {
     q: "HARUKA 有停難波嗎？",
-    a: "沒有。HARUKA 從關西機場開往天王寺、大阪站、新大阪與京都。往難波最快的列車是南海 Rapi:t，最快 34 分鐘。",
+    a: `沒有。HARUKA 從關西機場開往天王寺、大阪站、新大阪與京都。往難波最快的列車是南海 Rapi:t，最快 34 分鐘，Rapi:t 數位車票 ¥1,410（${FARES_CHECKED}在南海官網確認）。`,
   },
+  ...questionSections.map((s) => ({ q: s.q, a: s.a })),
   {
     q: "可以在關西機場購買 HARUKA 單程票嗎？",
     a: "不可以。JR 西日本表示 HARUKA 單程票不在日本境內販售。請在出發前購買，抵達日本後憑護照領取或啟用。Rapi:t 數位車票由南海在線上販售，須指定日期。",
@@ -249,8 +253,16 @@ export default function ZhTwHarukaVsNankaiRapitPage({ updated }: { updated: Page
         <Disclosure />
 
         <p className={styles.bodyText}>
-          <strong>去京都搭 HARUKA，去難波搭南海 Rapi:t。</strong>JR HARUKA 從關西機場直達京都約 75 分鐘，使用 JR 西日本的 HARUKA 單程票 ¥2,700；搭乘南海 Rapi:t，使用 Rapi:t 數位車票為 ¥1,410，最快 34 分鐘抵達難波。<strong>去新大阪與梅田（大阪站）</strong>同樣是 HARUKA 直達，分別約 50 與 45 分鐘，票價都是 ¥1,900；JR Pass 可搭 HARUKA，但不能搭 Rapi:t。成人票價於{C01_CHECKED}在 JR 西日本與南海官網重新確認；車程時間依關西機場與南海的資料，{CHECKED}確認。
+          <strong>HARUKA 不停難波：HARUKA 停靠天王寺、大阪、新大阪與京都，從關西機場去難波請搭南海 Rapi:t，最快 34 分鐘、Rapi:t 數位車票 ¥1,410。</strong>JR HARUKA 從關西機場直達京都約 75 分鐘，使用 JR 西日本的 HARUKA 單程票 ¥2,700。<strong>去新大阪與梅田（大阪站）</strong>同樣是 HARUKA 直達，分別約 50 與 45 分鐘，票價都是 ¥1,900；JR Pass 可搭 HARUKA，但不能搭 Rapi:t。成人票價於{FARES_CHECKED}在 JR 西日本與南海官網重新確認；車程時間依關西機場與南海的資料，{CHECKED}確認。
         </p>
+        <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem", marginBottom: "1.25rem" }}>
+          <KlookLink href={RAPIT_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+            去難波：在 Klook 查看 Rapi:t 車票 →
+          </KlookLink>
+          <KlookLink href={HARUKA_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+            去京都、梅田：在 Klook 查看 HARUKA 車票 →
+          </KlookLink>
+        </div>
 
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>
@@ -319,7 +331,7 @@ export default function ZhTwHarukaVsNankaiRapitPage({ updated }: { updated: Page
             HARUKA 票價：JR 西日本的 HARUKA 單程票，適用於持外國護照、以「短期滯在」身分入境的旅客，2026 年 11 月 1 日起售出的車票調整價格。Rapi:t 票價：南海的 Rapi:t 數位車票（一般席；括號內為超級座席）。HARUKA 車程與班距：關西機場（班距於{FREQ_CHECKED}確認）；Rapi:t 車程：南海。周遊券適用範圍：JR 西日本與 JAPAN RAIL PASS 官方網站。JR 西日本的車票頁面沒有列出 ICOCA &amp; HARUKA 套票；目前外國旅客的 HARUKA 優惠車票是 HARUKA 單程票，ICOCA 卡須在車站另外購買。HARUKA 的一般票價與南海的普通車資，在本次查閱的頁面中皆未公布，因此未列出。
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            最後確認：2026-12-05；{HARUKA_SRC}；{RAPIT_SRC}；https://www.nankai.co.jp/en_railway/access-timetable
+            最後確認：票價 2026-12-24、時刻 2026-12-05；{HARUKA_SRC}；{RAPIT_SRC}；https://www.nankai.co.jp/en_railway/access-timetable
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1.5rem" }}>
             <KlookLink href={HARUKA_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>

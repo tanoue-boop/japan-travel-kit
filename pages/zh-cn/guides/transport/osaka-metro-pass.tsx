@@ -915,7 +915,7 @@ export default function ZhCnOsakaMetroPassPage({ updated }: { updated: PageUpdat
 
         <Related
           items={[
-            { href: "/zh-cn/guides/attractions/osaka-castle-tickets", title: "大阪城天守阁门票 2026：票价、开放时间与御座船" },
+            { href: "/zh-cn/guides/attractions/osaka-castle-tickets", title: "大阪城天守阁门票 2026：多少钱？成人¥1,200・开放时间" },
             { href: "/zh-cn/guides/attractions/umeda-sky-building-tickets", title: "梅田蓝天大厦空中庭园门票 2026：¥2,000・开放时间" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通指南（2026）：地铁、电车与 IC 卡（英文）" },
             { href: "/zh-cn/guides/attractions/osaka-attractions-pass", title: "大阪周游卡 2026：价格、免费景点与是否划算" },

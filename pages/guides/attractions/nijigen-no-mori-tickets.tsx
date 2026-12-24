@@ -4,6 +4,8 @@ import ProductTicketGuide from "../../../components/ProductTicketGuide";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { nijigenNarutoTicket, nijigenGodzillaTicket, nijigenDragonQuestTicket } from "../../../lib/klook-links-a35";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import { nijigenSameDayCards } from "../../../lib/klook-links-c1224";
 
 // Task jtk-20261129-A35 (day 3, run 28 Nov 2026). Every figure is from Nijigen no
 // Mori's own English price page, read by node fetch on 28 Nov 2026:
@@ -20,7 +22,13 @@ const ROUTE = "/guides/attractions/nijigen-no-mori-tickets";
 // text): about 1 h from Osaka and 30 min from Kobe by car, 3 min from Awaji IC; highway bus from Umeda
 // from about 1h30m (direct bus 3 round trips a day), from Sannomiya from about 45 min (direct bus 2
 // round trips a day), from Shin-Kobe from about 1 h; from Tokyo by shinkansen + bus from about 4 h.
-const CHECKED = checkedLabel("2026-12-09");
+// C01 (24 Dec 2026, task jtk-20261224-C01): /en/price/ re-read — NARUTO & BORUTO Shinobi-Zato Light
+// 3,300~4,100 / child 1,800~2,200, Golden 4,800~5,600 / 3,100~3,500, Godzilla and Dragon Quest unchanged,
+// hours 10:00-20:30. Landing query "naruto theme park japan price", so the title leads on that name with
+// the official park name in brackets (2nd and last title change).
+const TITLE = "Naruto Theme Park Japan (Nijigen no Mori) Price: ¥3,300+";
+const CHECKED = checkedLabel("2026-12-24");
+const ACCESS_CHECKED = checkedLabel("2026-12-09");
 const OFFICIAL = "https://nijigennomori.com/en/price/";
 const ACCESS = "https://nijigennomori.com/en/access/";
 
@@ -34,26 +42,28 @@ export default function NijigenNoMoriTicketsPage({ updated }: { updated: PageUpd
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Nijigen no Mori Tickets"
-      title="Nijigen no Mori (Awaji Island) Tickets 2026: Price & Access"
-      description="Nijigen no Mori (Awaji Island) tickets 2026: free entry, then per attraction — NARUTO from ¥3,300, Godzilla ¥2,800, Dragon Quest ¥3,400. Osaka bus 1h30m."
-      h1={<>Nijigen no Mori (Awaji Island) Tickets 2026: <br />Price &amp; Access</>}
-      subtitle="The anime park on Awaji Island: how its per-attraction tickets work, what the Light and Golden tickets cost, and its hours."
-      badges={[`Checked ${CHECKED}`, "Free entry", "NARUTO, Godzilla, Dragon Quest"]}
+      title={TITLE}
+      description="Naruto Theme Park Japan is NARUTO & BORUTO Shinobi-Zato at Nijigen no Mori, Awaji Island: Light Ticket ¥3,300–4,100, Golden ¥4,800–5,600. Osaka bus 1h30m."
+      h1={<>Naruto Theme Park Japan (Nijigen no Mori) 2026: <br />Shinobi-Zato Price &amp; How to Get There</>}
+      subtitle="NARUTO & BORUTO Shinobi-Zato on Awaji Island: what the Light and Golden tickets cost, how to get there from Osaka or Kobe, and the hours."
+      badges={[`Checked ${CHECKED}`, "Light Ticket from ¥3,300", "Free park entry"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="Going to Awaji Island? What else to book" cards={nijigenSameDayCards} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>Entry to Nijigen no Mori is free; you buy a ticket for each attraction.</strong> The NARUTO
-            &amp; BORUTO Shinobi-Zato <strong>Light Ticket is ¥3,300–¥4,100 for adults</strong> (12+) and
-            ¥1,800–¥2,200 for children 5–11; Godzilla Interception Operation starts at ¥2,800 and Dragon Quest
-            Island at ¥3,400. Prices move within those ranges by season.
+            <strong>Japan&apos;s Naruto theme park is NARUTO &amp; BORUTO Shinobi-Zato at Nijigen no Mori on Awaji
+            Island, about 1h30m by direct highway bus from Umeda (Osaka) or 45 minutes from Sannomiya (Kobe), and its
+            Light Ticket is ¥3,300–¥4,100 for adults</strong> (12+) and ¥1,800–¥2,200 for children 5–11; the Golden
+            Ticket, which adds one special mission, is ¥4,800–¥5,600. Entry to the park itself is free and each
+            attraction has its own ticket: Godzilla Interception Operation starts at ¥2,800 and Dragon Quest Island at
+            ¥3,400. Prices move within those ranges by season.
           </p>
           <p className={styles.bodyText}>
-            To get there, take the <strong>direct highway bus from Umeda (Osaka), about 1h30m</strong>, or from
-            Sannomiya (Kobe), about 45 minutes; by car it is about 1 hour from Osaka and 3 minutes from Awaji IC. The
-            park is open <strong>10:00–20:30</strong>, with hours varying by season. Advance tickets are for a time
-            slot and sold online; same-day tickets are sold at each attraction&apos;s desk. Nijigen no Mori price and
-            access pages, checked {CHECKED}.
+            By car it is about 1 hour from Osaka and 3 minutes from Awaji IC. The park is open{" "}
+            <strong>10:00–20:30</strong>, with hours varying by season. Advance tickets are for a time slot and sold
+            online; same-day tickets are sold at each attraction&apos;s desk. Nijigen no Mori price page, checked{" "}
+            {CHECKED}; access page, checked {ACCESS_CHECKED}.
           </p>
         </>
       }
@@ -89,7 +99,7 @@ export default function NijigenNoMoriTicketsPage({ updated }: { updated: PageUpd
             ],
             note: (
               <>
-                Last checked: 2026-12-09. Nijigen no Mori price page.{" "}
+                Last checked: 2026-12-24. Nijigen no Mori price page.{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.
                 Prices vary by season. Godzilla tickets bought at the on-site counter cost ¥500 more. Klook sells
                 the tickets at its own price.
@@ -169,12 +179,12 @@ export default function NijigenNoMoriTicketsPage({ updated }: { updated: PageUpd
       }
       faq={[
         {
-          q: "Is Nijigen no Mori free to enter?",
-          a: "Yes. Entry to the park is free; each attraction (NARUTO, Godzilla, Dragon Quest and others) has its own ticket.",
+          q: "How much is the Naruto theme park in Japan?",
+          a: `NARUTO & BORUTO Shinobi-Zato at Nijigen no Mori sells a Light Ticket at ¥3,300–¥4,100 for adults and ¥1,800–¥2,200 for children 5–11, and a Golden Ticket at ¥4,800–¥5,600 (child ¥3,100–¥3,500). Prices vary by season. Checked ${CHECKED}.`,
         },
         {
-          q: "How much is the NARUTO ticket at Nijigen no Mori?",
-          a: `The Light Ticket is ¥3,300–¥4,100 for adults and ¥1,800–¥2,200 for children 5–11; the Golden Ticket ¥4,800–¥5,600. Prices vary by season. Checked ${CHECKED}.`,
+          q: "Is Nijigen no Mori free to enter?",
+          a: "Yes. Entry to the park is free; each attraction (NARUTO, Godzilla, Dragon Quest and others) has its own ticket.",
         },
         {
           q: "How much is the Godzilla attraction?",
@@ -186,7 +196,7 @@ export default function NijigenNoMoriTicketsPage({ updated }: { updated: PageUpd
         },
         {
           q: "How do I get to Nijigen no Mori from Osaka or Kobe?",
-          a: `By highway bus: from Umeda (Osaka) about 1h30m, with a direct Nijigen no Mori bus three round trips a day, or from Sannomiya (Kobe) about 45 minutes, two direct round trips a day. By car it is about 1 hour from Osaka and 30 minutes from Kobe, 3 minutes from Awaji IC. From Tokyo, shinkansen to Shin-Kobe plus the bus takes about 4 hours. Nijigen no Mori access page, checked ${CHECKED}.`,
+          a: `By highway bus: from Umeda (Osaka) about 1h30m, with a direct Nijigen no Mori bus three round trips a day, or from Sannomiya (Kobe) about 45 minutes, two direct round trips a day. By car it is about 1 hour from Osaka and 30 minutes from Kobe, 3 minutes from Awaji IC. From Tokyo, shinkansen to Shin-Kobe plus the bus takes about 4 hours. Nijigen no Mori access page, checked ${ACCESS_CHECKED}.`,
         },
       ]}
       related={[

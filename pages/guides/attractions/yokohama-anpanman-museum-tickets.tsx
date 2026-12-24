@@ -5,6 +5,8 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { yokohamaChinatownGourmetTicket, cupNoodlesMuseumGuidedTour } from "../../../lib/klook-links";
 import { yokohamaAnpanmanMuseumTicket, hakkeijimaSeaParadiseTicket } from "../../../lib/klook-links-a35";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import { anpanmanSameDayCards } from "../../../lib/klook-links-c1224";
 
 // Task jtk-20261208-A35 (day 12, run 28 Nov 2026). Every figure is from the museum's own pages, read by node fetch on 28 Nov 2026:
 // yokohama-anpanman.jp/guide/ (2nd/3rd floor museum: everyone aged 1 and over 2,200-2,800 yen, tax included; dated
@@ -14,7 +16,13 @@ import { yokohamaAnpanmanMuseumTicket, hakkeijimaSeaParadiseTicket } from "../..
 // time-limited session; same-day re-entry; no age limit; children up to elementary school with a guardian). Top
 // page: renewal of three areas opens 16 Apr 2027. No Klook price is printed (Klook answers 403).
 const ROUTE = "/guides/attractions/yokohama-anpanman-museum-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+// C01 (24 Dec 2026, task jtk-20261224-C01): /guide/ re-read — "1歳以上 2,200円~2,800円" (tax included),
+// a dated web ticket is required for the 2nd/3rd floor museum, ground floor free, last entry 16:00. The
+// landing query is the official name, so the title leads on "Yokohama Anpanman Children's Museum"
+// (1st title change).
+const TITLE = "Yokohama Anpanman Children's Museum Tickets 2026: ¥2,200+";
+const CHECKED = checkedLabel("2026-12-24");
+const QA_CHECKED = checkedLabel("2026-11-28");
 const OFFICIAL = "https://www.yokohama-anpanman.jp/guide/";
 const HOURS = "https://www.yokohama-anpanman.jp/guide/";
 
@@ -28,19 +36,20 @@ export default function YokohamaAnpanmanMuseumTicketsPage({ updated }: { updated
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Yokohama Anpanman Museum tickets"
-      title="Yokohama Anpanman Museum Tickets 2026: Price & Booking"
-      description="Yokohama Anpanman Children's Museum 2026: dated web tickets only, ¥2,200–2,800 for everyone aged 1+, on sale 28 days before. Ground floor shops are free."
-      h1={<>Yokohama Anpanman Museum Tickets 2026: <br />Price &amp; Booking</>}
+      title={TITLE}
+      description="Yokohama Anpanman Children's Museum tickets 2026: ¥2,200–2,800 by date, one price for adults and all aged 1+, dated web tickets only (28 days ahead)."
+      h1={<>Yokohama Anpanman Children&apos;s Museum Tickets 2026: <br />¥2,200+, Same Price from Age 1, Dated Web Tickets</>}
       subtitle="What a ticket for the Anpanman museum in Minatomirai costs, when it goes on sale and what you can see without one."
       badges={[`Checked ${CHECKED}`, "¥2,200–2,800", "Ages 1+"]}
       updated={updated}
+      underMainCta={<KlookSameDayCards heading="Going to Minatomirai? What else to book" cards={anpanmanSameDayCards} />}
       answer={
         <>
           <p className={styles.bodyText}>
-            Tickets for the Yokohama Anpanman Children&apos;s Museum are <strong>¥2,200 to ¥2,800 for everyone aged 1 and
-            over</strong>, adults included; the price depends on the date. The 2nd and 3rd floor museum needs a
-            <strong> dated web ticket</strong>, sold from 28 days before at 10 a.m.; there is no ticket window for general
-            sale.
+            <strong>Yokohama Anpanman Children&apos;s Museum tickets are ¥2,200 to ¥2,800 depending on the date, one
+            price for everyone aged 1 and over (adults included), and you must buy a dated web ticket in advance</strong>{" "}
+            — the 2nd and 3rd floor museum has no ticket window for general sale. Tickets go on sale 28 days before at
+            10 a.m. (museum FAQ, checked {QA_CHECKED}); under-1s are free.
           </p>
           <p className={styles.bodyText}>
             The ground-floor shops and restaurants are free to enter. Last entry to the museum is 4 p.m. on the official
@@ -117,8 +126,8 @@ export default function YokohamaAnpanmanMuseumTicketsPage({ updated }: { updated
       }
       faq={[
         {
-          q: "How much is the Yokohama Anpanman Museum?",
-          a: `Tickets are ¥2,200 to ¥2,800 depending on the date, for everyone aged 1 and over. Under-1s are free. Checked ${CHECKED}.`,
+          q: "How much are Yokohama Anpanman Children's Museum tickets?",
+          a: `¥2,200 to ¥2,800 depending on the date, the same for adults and everyone aged 1 and over, as a dated web ticket bought in advance. Under-1s are free. Checked ${CHECKED}.`,
         },
         {
           q: "Do adults need a ticket?",
