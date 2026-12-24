@@ -548,11 +548,16 @@ const timingRows = [
 ];
 
 const faqItems: FaqItem[] = [
-  // R04 (16 Dec 2026): the first five are the FAQPage set and match the question H2s (哪家好・漫遊・網卡・幾 GB・線路);
+  // R04 (16 Dec 2026): the first five are the FAQPage set and match the question H2s (哪家好・怎麼買・漫遊・網卡・幾 GB; 24 Dec 2026 R04 put 怎麼買 in, so 線路 moved to the visible list);
   // 北海道 and iPhone stay in the visible list below them.
   {
     q: "日本 eSIM 哪家好？",
     a: `只看價格選 Simbye：本頁比較的 7 款中，10 GB／7 天最便宜是 ${SIX.week[0].name} 的 ${formatUsd(SIX.week[0].plan.priceUsd)}（${planName(SIX.week[0].plan.name)}），吃到飽 10 天最便宜是 ${SIX.unlimited[0].name} 的 ${formatUsd(SIX.unlimited[0].plan.priceUsd)}（價格查詢日期：${pricesCheckedAt}）。已經在 Klook 訂門票或交通的人選 Klook eSIM，商品頁顯示 ${KLOOK_ESIM_FROM} 起（未選天數與流量前的起價，${KLOOK_SPECS_CHECKED} 商品頁），可同一個帳號結帳。需要日本電話號碼，只有 Sakura Mobile 的語音＋數據 eSIM。`,
+  },
+  {
+    // R04 (24 Dec 2026): matches the new "日本 eSIM 怎麼買？" H2.
+    q: "日本 eSIM 怎麼買？",
+    a: "出發前在台灣做完 3 步驟：1. 確認手機支援 eSIM（iPhone XS、XS Max、XR 或後續機型，且沒有被電信商鎖定）；2. 在業者官網或 Klook 選天數與流量並付款，取得 QR Code（Japan Wireless eSIM 下單後立即寄出）；3. 連 Wi-Fi 用「相機」或「設定」→「行動服務」→「加入 eSIM」掃描安裝。抵達日本後開啟這個 eSIM 的數據漫遊、把行動數據設為 eSIM 即可；台灣門號可以開著收簡訊，但要關閉它的數據漫遊（2026-12-24 Apple 與 Japan Wireless 官網）。",
   },
   {
     q: "去日本用 eSIM 還是開漫遊比較划算？",
@@ -822,13 +827,23 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
 
         {/* The answer first (R01, 9 Dec 2026): the pick by use, then the 7- and 15-day data and prices, all from data/esim-prices.json. */}
         <section className={styles.bodySection}>
+          {/* R04 (24 Dec 2026): "esim 日本" is partly "can I use an eSIM in Japan, and how do I buy one", so the first
+              paragraph is three sentences — networks, price per day, how to buy — all from data/esim-prices.json,
+              lib/japan-wireless.ts and support.apple.com/zh-tw/118669 (read 24 Dec 2026). */}
           <p className={styles.bodyText}>
-            {/* R04 (16 Dec 2026): the answer to "esim 日本／日本esim" — price band, networks, set-up — first. */}
             <strong>
-              esim 日本怎麼選：7 天 10 GB 左右的日本 eSIM 約 {formatUsd(SIX.week[0].plan.priceUsd)}～{formatUsd(SIX.week[2].plan.priceUsd)}（{SIX.week[0].name} {formatUsd(SIX.week[0].plan.priceUsd)}、{SIX.week[1].name}{" "}
-              {formatUsd(SIX.week[1].plan.priceUsd)}、{SIX.week[2].name} {formatUsd(SIX.week[2].plan.priceUsd)}；Japan Wireless eSIM 7 天 5 GB 是 {jwTripPlan(7, 5)}，價格查詢日期：{pricesCheckedAt}／{JW_ESIM_READ_1216}），
-              都連 docomo、SoftBank 或 KDDI（au）的全國網路；出發前在台灣用 Wi-Fi 安裝，抵達日本開啟數據漫遊就能上網。
+              日本可以用 eSIM：旅客用的日本 eSIM 連的是 docomo、SoftBank、KDDI（au）的全國網路，東京、大阪、北海道用同一張就好，iPhone XS／XR 以後等支援 eSIM、沒有被電信商鎖定的手機都能安裝。
             </strong>{" "}
+            <strong>
+              價格：7 天 10 GB 約 {formatUsd(SIX.week[0].plan.priceUsd)}～{formatUsd(SIX.week[2].plan.priceUsd)}，換算每天約 {formatUsd(SIX.week[0].plan.priceUsd / 7)}～{formatUsd(SIX.week[2].plan.priceUsd / 7)}（{SIX.week[0].name}、{SIX.week[1].name}、{SIX.week[2].name}）；吃到飽 10 天最便宜是{" "}
+              {SIX.unlimited[0].name} {formatUsd(SIX.unlimited[0].plan.priceUsd)}（每天約 {formatUsd(SIX.unlimited[0].plan.priceUsd / 10)}），沒有每日流量上限的 Japan Wireless 5G 吃到飽 7 天是 {jwTripPlan(7, 1000)}，結帳輸入 JTK10 再 10% off（價格查詢日期：{pricesCheckedAt}／{JW_ESIM_READ_1216}）。
+            </strong>{" "}
+            <strong>
+              買法：出發前在業者官網或 Klook 線上購買，付款後收到 QR Code，在台灣連 Wi-Fi 掃描安裝，抵達日本開啟這個 eSIM 的數據漫遊就能上網（3 步驟見
+              <a href="#how-to-buy" className={tools.inlineLink}>日本 eSIM 怎麼買？</a>）。
+            </strong>
+          </p>
+          <p className={styles.bodyText}>
             <strong>
               日本 eSIM 推薦：短期旅行選 {SIX.week[0].name}（10 GB／7 天最便宜 {formatUsd(SIX.week[0].plan.priceUsd)}，{planName(SIX.week[0].plan.name)}），吃到飽選{" "}
               {SIX.unlimited[0].name}（10 天行程最便宜 {formatUsd(SIX.unlimited[0].plan.priceUsd)}，{planName(SIX.unlimited[0].plan.name)}），要日本電話號碼選 Sakura Mobile（7 款中唯一附號碼）。
@@ -892,13 +907,9 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
             速度參考（第三方測速，非本站測試）：Tokyo Cheapo 繁體中文版「去日本旅行的最佳 eSIM 卡推介」的平均下載速度為 ESIMJAPAN.com 約 191 Mbps、Airalo 與 Sakura Mobile 約 181 Mbps、Ubigi 約 147 Mbps（2026-12-16 讀取 tokyocheapo.com；數字依地點與時段而變）。
           </p>
+          {/* R04 (24 Dec 2026): the three partner buttons (Simbye first, Klook eSIM, Japan Wireless eSIM with JTK10) under the network table. */}
+          <EsimPartnerTrio locale="zh-tw" pageTag="zh-tw-best-esim-japan-network" />
           <div className={styles.pickCtaRow}>
-            <KlookLink href={zhKlookEsim.url} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-              查看 Klook 日本 eSIM 方案 →
-            </KlookLink>
-            <a href={getProvider("simbye").affiliateUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
-              取得 Simbye eSIM →
-            </a>
             <a href={getProvider("sakura").affiliateUrl} className={styles.pickCtaInternal} target="_blank" rel="noopener noreferrer nofollow">
               Sakura Mobile（附日本號碼）→
             </a>
@@ -1123,12 +1134,75 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
           <SimbyeOffer copy={SIMBYE_OFFER} />
         </section>
 
+        {/* R04 (24 Dec 2026): "日本 eSIM 怎麼買？" — the three steps Japan Wireless lists on japan-wireless.com/esim/
+            (check the phone, buy and get the QR code at once, scan to install) and Apple's requirements and QR-code
+            set-up on support.apple.com/zh-tw/118669, both read 24 Dec 2026. The Klook-specific steps follow it. */}
+        <section className={styles.comparisonSection} id="how-to-buy">
+          <span className={styles.sectionLabel}>購買步驟</span>
+          <h2 className={styles.sectionTitle}>日本 eSIM 怎麼買？台灣出發前 3 步驟</h2>
+          <p className={styles.bodyText}>
+            3 步驟：確認手機支援 eSIM → 在業者官網或 Klook 線上購買、取得 QR Code → 在台灣連 Wi-Fi 掃描安裝；抵達日本只要開啟這個 eSIM 的數據漫遊。
+            不用到機場領卡，台灣門號可以留著收簡訊。
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>步驟</th>
+                    <th>怎麼做</th>
+                    <th>注意</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>結論</td>
+                    <td className={styles.tdBestFor} colSpan={2}>出發前在台灣做完 3 步驟，落地開數據漫遊就能上網；手機不支援 eSIM 才改買實體網卡或 WiFi 機</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ minWidth: "130px" }}>1. 確認手機支援 eSIM</td>
+                    <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "280px" }}>
+                      iPhone 需為 iPhone XS、iPhone XS Max、iPhone XR 或後續機型（Apple 官方）；Android 依機型而定，可在「設定」→「關於手機」看有沒有 EID。
+                    </td>
+                    <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "220px" }}>手機必須沒有被電信商鎖定；不支援的話看{" "}
+                      <Link href="/zh-tw/guides/esim/japan-airport-sim-cards" className={tools.inlineLink}>日本機場 SIM 卡</Link>。
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ minWidth: "130px" }}>2. 線上購買、取得 QR Code</td>
+                    <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "280px" }}>
+                      選天數與流量後付款。Japan Wireless eSIM 下單後立即寄出 QR Code；Simbye、Klook 也是以 QR Code 提供。
+                    </td>
+                    <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "220px" }}>
+                      Simbye、eSIM Go 在日本第一次連網才開始計算天數；Sakura Mobile 每日 3 GB 方案安裝後就開始計算，要抵達後再裝。
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ minWidth: "130px" }}>3. 用 Wi-Fi 掃描 QR Code 安裝</td>
+                    <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "280px" }}>
+                      在台灣連上 Wi-Fi，用 iPhone「相機」App 掃描 QR Code（或「設定」→「行動服務」→「加入 eSIM」），依畫面指示加入；抵達日本後開啟這個 eSIM 的「數據漫遊」，並把行動數據設為 eSIM。
+                    </td>
+                    <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "220px" }}>台灣門號可以開著收簡訊，但要關閉它的數據漫遊，避免產生漫遊費。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-24。官方頁面：https://support.apple.com/zh-tw/118669（iPhone 支援機型與行動條碼設定）·
+            https://www.japan-wireless.com/esim/（「檢查設備兼容性 → 購買 eSIM → 安裝」3 步驟、下單後立即收到 QR Code）·
+            https://simbye.com（掃描 QR Code 安裝）。各業者的天數計算方式見下方「何時開始計算使用期限」。
+          </p>
+          <EsimPartnerTrio locale="zh-tw" pageTag="zh-tw-best-esim-japan-howto" />
+        </section>
+
         {/* Klook 網卡 how-to (R04): purchase -> QR -> install -> switch on after landing. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Klook 網卡</span>
           <h2 className={styles.sectionTitle}>Klook 日本網卡怎麼買？</h2>
           <p className={styles.bodyText}>
             Klook 網卡（Klook 日本 eSIM）是以 QR Code 安裝的 eSIM，不用到機場領卡：出發前先購買並透過 Wi-Fi 安裝，抵達日本後開啟 eSIM 就能上網。
+            各家共通的 3 步驟在上方「日本 eSIM 怎麼買？」，這裡是在 Klook 購買時的 4 個步驟。
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>

@@ -368,7 +368,11 @@ export default function ZhTwNewChitoseAirportToSapporoPage({ updated }: { update
             <Link href="/zh-tw/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
               二世谷接送
             </Link>
-            也從同一座機場出發。
+            也從同一座機場出發。JR 停駛或改搭計程車時要即時查替代交通，出發前在台灣裝好 eSIM，落地就能上網；北海道與雪場的收訊和線路請見
+            <Link href="/zh-tw/guides/esim/best-esim-japan" style={linkStyle}>
+              esim 日本推薦
+            </Link>
+            。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TRANSFERS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -404,7 +408,7 @@ export default function ZhTwNewChitoseAirportToSapporoPage({ updated }: { update
             <Link href="/guides/transport/japan-luggage-delivery" style={linkStyle}>
               日本行李寄送（英文）
             </Link>
-            ；在機場查 JR 列車時刻與巴士乘車處要用到的網卡，6 款價格比較見
+            ；在機場查 JR 列車時刻與巴士乘車處要用到的網卡，7 款價格比較見
             <Link href="/zh-tw/guides/esim/best-esim-japan" style={linkStyle}>
               日本 eSIM 推薦
             </Link>

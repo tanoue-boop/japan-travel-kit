@@ -46,8 +46,8 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
     intro: [intro1, intro2, intro3],
     navPara: (
       <>
-        本頁整理 eSIM 的價格。若要依電信網路、吃到飽的降速門檻、電話號碼與熱點分享挑選業者，請看{" "}
-        <Link href="/zh-tw/guides/esim/best-esim-japan" className={linkCls}>日本網卡推薦（7 個方案的價格與網路比較）</Link>；各流量最便宜的方案與推薦，請看{" "}
+        本頁只整理日本 eSIM 網卡的價格（每 GB、每天）。若要依電信網路、吃到飽的降速門檻、電話號碼與熱點分享挑選業者，或想知道 eSIM 怎麼買，請看{" "}
+        <Link href="/zh-tw/guides/esim/best-esim-japan" className={linkCls}>日本 eSIM 推薦（7 款比較與購買 3 步驟）</Link>；各流量最便宜的方案與推薦，請看{" "}
         <Link href="/guides/esim/cheapest-esim-japan" className={linkCls}>最便宜的日本 eSIM{EN}</Link>；吃到飽方案的降速門檻，請看{" "}
         <Link href="/zh-tw/guides/esim/japan-esim-unlimited" className={linkCls}>日本 eSIM 吃到飽</Link>比較。
       </>

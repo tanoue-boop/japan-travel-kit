@@ -799,7 +799,8 @@ export default function ZhTokyoAirportTransferPage({ updated }: { updated: PageU
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             一句話：成田出發住東側（上野、淺草）搭 Skyliner 或京成線，住東京車站與西側（新宿、澀谷）搭 N&apos;EX；羽田出發都搭京急。如果您已經知道要住哪裡，看這張表就能掌握各區域的交通選擇。找到您的住宿區域後，往右查看最快、最便宜的交通方式，
             以及是否有不必拖著行李箱轉車的選項。從成田出發，前往東京西側適合搭 N&apos;EX，前往東側則適合搭京成電鐵；
-            從羽田出發，搭京急線都能前往這五個區域。
+            從羽田出發，搭京急線都能前往這五個區域。轉乘時要即時查路線，出發前在台灣裝好 eSIM，落地開啟數據漫遊就能上網；esim 日本該選哪一家，請見{" "}
+            <Link href="/zh-tw/guides/esim/best-esim-japan">日本 eSIM 推薦</Link>。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

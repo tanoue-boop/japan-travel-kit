@@ -451,7 +451,8 @@ const copy: YenCopy = {
       <>長途可以；短程只能用 IC 卡。JNTO 說明成田特快與新幹線車資可以刷卡，同時也說明「短程的列車與地鐵車資不一定能用」。Suica 或 PASMO 可以補上這個缺口：JNTO 說明押金為「購買卡片時 500 日圓」，並指出 Welcome Suica 與 TOURIST PASMO 不需押金。</>,
       <>
         剩下的問題在加值：IC 卡讓驗票閘門不需要現金，但多數路線的加值機仍收硬幣與紙鈔。解決方法有兩種：出發前買好 24、48 或 72 小時的地鐵車票，或使用手機版 IC 卡，在 App 內用信用卡加值。各城市可用哪張 IC 卡、閘門以外還能付什麼，請見
-        <Link href="/zh-tw/guides/transport/ic-cards-japan" style={L}>日本交通 IC 卡</Link>攻略。{D.official}確認。
+        <Link href="/zh-tw/guides/transport/ic-cards-japan" style={L}>日本交通 IC 卡</Link>攻略。{D.official}確認。手機版 IC 卡在 App 內加值需要行動數據，出發前在台灣裝好的 eSIM 抵達日本就能用，哪一款適合請見
+        <Link href="/zh-tw/guides/esim/best-esim-japan" style={L}>日本 eSIM 推薦</Link>。
       </>,
     ],
   },

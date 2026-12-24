@@ -140,7 +140,7 @@ const copy: SkiInsuranceCopy = {
     ],
     sameDayFootnote: (
       <>
-        各雪場的纜車券價格，請看<Link href="/zh-tw/guides/attractions/niseko-lift-ticket">二世谷</Link>、<Link href="/guides/attractions/rusutsu-lift-ticket" hrefLang="en">留壽都（英文）</Link>與<Link href="/zh-tw/guides/attractions/hakuba-happo-one-lift-ticket">白馬八方尾根</Link>的纜車券指南。
+        各雪場的纜車券價格，請看<Link href="/zh-tw/guides/attractions/niseko-lift-ticket">二世谷</Link>、<Link href="/guides/attractions/rusutsu-lift-ticket" hrefLang="en">留壽都（英文）</Link>與<Link href="/zh-tw/guides/attractions/hakuba-happo-one-lift-ticket">白馬八方尾根</Link>的纜車券指南。雪場多在山區，停駛通知要在山上收得到，哪些日本 eSIM 能連 docomo 線路請見<Link href="/zh-tw/guides/esim/best-esim-japan">日本 eSIM 推薦</Link>。
       </>
     ),
   },

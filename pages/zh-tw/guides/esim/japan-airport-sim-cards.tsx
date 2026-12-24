@@ -467,6 +467,8 @@ export default function ZhTwJapanAirportSimCardsPage({ updated }: { updated: Pag
           <h2 className={styles.sectionTitle}>該在機場買，還是出發前買 eSIM？</h2>
           <p className={styles.bodyText}>
             手機支援 eSIM 就出發前買：不用找櫃檯、不用趕營業時間，關閉飛航模式線路就能使用。手機不支援的話，預訂機場領取的 SIM 卡是次佳選擇。
+            esim 日本怎麼買（確認機種、線上購買、用 QR Code 安裝 3 步驟）與該選哪一家，整理在{" "}
+            <Link href="/zh-tw/guides/esim/best-esim-japan#how-to-buy" style={linkStyle}>esim 日本：推薦與購買步驟</Link>。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
