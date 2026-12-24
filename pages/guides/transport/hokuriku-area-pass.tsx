@@ -460,7 +460,7 @@ export default function HokurikuAreaPassPage({ updated }: { updated: PageUpdated
       related={[
         { href: "/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass 2026: ¥35,000 Price, Route & Worth It?" },
         { href: "/guides/transport/kansai-hokuriku-area-pass", title: "Kansai Hokuriku Area Pass 2026: ¥19,000, Trains & Worth It" },
-        { href: "/guides/transport/takayama-hokuriku-area-pass", title: "Takayama-Hokuriku Area Pass 2026: Price & Shirakawa-go Buses" },
+        { href: "/guides/transport/takayama-hokuriku-area-pass", title: "Takayama-Hokuriku Area Pass 2026: Price, Coverage & Worth It" },
         { href: "/guides/transport/tokyo-to-kanazawa", title: "Tokyo to Kanazawa" },
       ]}
       banner={{

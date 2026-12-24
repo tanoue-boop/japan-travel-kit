@@ -349,7 +349,9 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
               <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>Kansai-Hokuriku Area Pass</Link>.
               Days around Kanazawa and Toyama only: the ¥7,000{" "}
               <Link href="/guides/transport/hokuriku-area-pass" style={linkStyle}>Hokuriku Area Pass</Link>, one of the
-              four JR Hokuriku passes compared there.
+              four JR Hokuriku passes compared there. Kanazawa with Shirakawa-go and Takayama: JR Central&apos;s{" "}
+              <Link href="/guides/transport/takayama-hokuriku-area-pass" style={linkStyle}>Takayama-Hokuriku Area Pass</Link>{" "}
+              (¥19,800, 5 days), the one pass here that includes the Shirakawa-go buses.
               Hiroshima and back in five days: the{" "}
               <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>Kansai-Hiroshima Area Pass</Link>{" "}
               (¥17,000, NOZOMI included between Shin-Osaka and Hiroshima). Kansai, Hiroshima and Shikoku by boat: the

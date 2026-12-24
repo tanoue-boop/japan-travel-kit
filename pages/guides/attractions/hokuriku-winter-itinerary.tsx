@@ -490,6 +490,9 @@ export default function HokurikuWinterItineraryPage({ updated }: { updated: Page
             {ext(LIGHTUP_URL, "shirakawa-go.gr.jp")} and {ext(LIGHTUP_BUS_URL, "Hokutetsu's light-up bus notice")}.
             All 11 daily departures each way, how to book them and the Takayama leg are on the{" "}
             <Link href="/guides/transport/shirakawa-go-bus">Kanazawa to Shirakawa-go bus</Link> timetable page.
+            Going on to Takayama instead of back to Kanazawa, the{" "}
+            <Link href="/guides/transport/takayama-hokuriku-area-pass">Takayama-Hokuriku Area Pass</Link> (¥19,800, 5
+            days) includes these buses and the JR line from Takayama to Nagoya.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shirakawagoGokayamaKanazawaBusTour.url} {...btn} className={styles.pickCta}>

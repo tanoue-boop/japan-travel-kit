@@ -622,6 +622,7 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             On ordinary days, the <Link href="/guides/transport/shirakawa-go-bus" style={{ color: "var(--red)", fontWeight: 600 }}>Shirakawa-go bus</Link> from Takayama is ¥2,900 one way from 1 December 2026; to Kanazawa it is also ¥2,900.
+            {" "}Riding both on a Takayama–Shirakawa-go–Kanazawa trip, the <Link href="/guides/transport/takayama-hokuriku-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Takayama-Hokuriku Area Pass</Link> (¥19,800, 5 days) includes the route buses, though not the light-up buses.
           </p>
         </section>
         <section className={styles.bodySection}>

@@ -63,8 +63,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/takayama-hokuriku-area-pass",
     badge: "Pass",
-    title: "Takayama-Hokuriku Area Pass 2026: Price & Shirakawa-go Buses",
-    desc: "¥19,800 for 5 days from Osaka or Nagoya through Takayama and Shirakawa-go to Kanazawa and Toyama, with the Nohi and World Heritage buses and six free reserved seats.",
+    title: "Takayama-Hokuriku Area Pass 2026: Price, Coverage & Worth It",
+    desc: "¥19,800 for 5 days from Osaka or Nagoya through Takayama and Shirakawa-go to Kanazawa and Toyama, with the Shirakawa-go buses; an Osaka loop costs ¥26,200 without it.",
     group: "passes",
     city: "other",
   },

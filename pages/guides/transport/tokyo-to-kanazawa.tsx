@@ -704,6 +704,7 @@ export default function TokyoToKanazawaPage({ updated }: { updated: PageUpdated 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             From Kanazawa, the <Link href="/guides/transport/shirakawa-go-bus" style={{ color: "var(--red)", fontWeight: 600 }}>Shirakawa-go bus</Link> is ¥2,900 one way from 1 December 2026.
+            {" "}For the next five days through Shirakawa-go and Takayama, the <Link href="/guides/transport/takayama-hokuriku-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Takayama-Hokuriku Area Pass</Link> (¥19,800, 5 days) covers the buses, Kanazawa to Osaka by THUNDERBIRD and Takayama to Nagoya on the Hida.
           </p>
         </section>
         <section className={styles.bodySection}>
