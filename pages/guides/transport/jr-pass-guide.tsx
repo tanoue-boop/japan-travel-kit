@@ -1345,7 +1345,12 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
               JR Hokkaido Rail Pass
             </Link>{" "}
             is ¥22,000 for 5 days against ¥53,000 for the 7-day JR Pass, and breaks even on a Sapporo–Hakodate
-            return plus the airport train; it does not cover the Hokkaido Shinkansen.
+            return plus the airport train; it does not cover the Hokkaido Shinkansen. In Shikoku, the{" "}
+            <Link href="/guides/transport/all-shikoku-rail-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
+              ALL SHIKOKU Rail Pass
+            </Link>{" "}
+            is ¥15,000 for 3 days or ¥23,000 for 7 since 1 December 2026, with reserved seats, Kotoden and the
+            Kochi trams included; Takamatsu → Kochi → Takamatsu → Matsuyama already costs ¥16,940 in tickets.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1536,7 +1541,7 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            More regional passes with their own pages: the <Link href="/guides/transport/okayama-hiroshima-yamaguchi-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Okayama-Hiroshima-Yamaguchi Area Pass</Link>, the <Link href="/guides/transport/all-shikoku-rail-pass" style={{ color: "var(--red)", fontWeight: 600 }}>ALL SHIKOKU Rail Pass</Link> (new prices from 1 December 2026), JR Central&apos;s <Link href="/guides/transport/ise-kumano-wakayama-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Ise-Kumano-Wakayama Area Tourist Pass</Link> and the <Link href="/guides/transport/mt-fuji-shizuoka-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Mt. Fuji-Shizuoka Area Tourist Pass Mini</Link>.
+            More regional passes with their own pages: the <Link href="/guides/transport/okayama-hiroshima-yamaguchi-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Okayama-Hiroshima-Yamaguchi Area Pass</Link>, the <Link href="/guides/transport/all-shikoku-rail-pass" style={{ color: "var(--red)", fontWeight: 600 }}>ALL SHIKOKU Rail Pass</Link> (3 days ¥15,000 since 1 December 2026), JR Central&apos;s <Link href="/guides/transport/ise-kumano-wakayama-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Ise-Kumano-Wakayama Area Tourist Pass</Link> and the <Link href="/guides/transport/mt-fuji-shizuoka-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Mt. Fuji-Shizuoka Area Tourist Pass Mini</Link>.
           </p>
         </section>
         <EsimCtaBottom />

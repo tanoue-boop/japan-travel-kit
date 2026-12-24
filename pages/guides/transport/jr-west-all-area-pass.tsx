@@ -355,7 +355,10 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
               Hiroshima and back in five days: the{" "}
               <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>Kansai-Hiroshima Area Pass</Link>{" "}
               (¥17,000, NOZOMI included between Shin-Osaka and Hiroshima). Kansai, Hiroshima and Shikoku by boat: the
-              Setouchi Area Pass (¥22,000). Arriving in Tokyo and leaving from Osaka via Kanazawa: the{" "}
+              Setouchi Area Pass (¥22,000). Touring Shikoku itself — Kochi, Kotohira and Tokushima as well as
+              Takamatsu and Matsuyama — JR Shikoku&apos;s{" "}
+              <Link href="/guides/transport/all-shikoku-rail-pass" style={linkStyle}>ALL SHIKOKU Rail Pass</Link>{" "}
+              (¥15,000 for 3 days, valid from Kojima south). Arriving in Tokyo and leaving from Osaka via Kanazawa: the{" "}
               <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass</Link>. Kansai
               only: the{" "}
               <Link href="/guides/attractions/kansai-area-pass" style={linkStyle}>JR Kansai Area Pass</Link> or the{" "}

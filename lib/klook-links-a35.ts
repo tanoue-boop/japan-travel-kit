@@ -112,6 +112,12 @@ export const allShikokuRailPass: KlookTour = {
   url: klookLink("https://www.klook.com/en-US/activity/68089-7-day-jr-all-shikoku-rail-pass/"),
 };
 
+/**
+ * Klook's Takamatsu hotel list (city 15969, from the www.klook.com search index on 24 Dec
+ * 2026; the index has no Matsuyama or Kochi city list). Klook hotels: 6.5% band.
+ */
+export const takamatsuHotelsUrl = klookLink("https://www.klook.com/en-US/hotels/city/15969-takamatsu-hotels/");
+
 /** JR Central Ise-Kumano-Wakayama Area Tourist Pass — 5 days. */
 export const iseKumanoWakayamaAreaPass: KlookTour = {
   title: "JR Ise-Kumano-Wakayama Area Tourist Pass (5 days)",

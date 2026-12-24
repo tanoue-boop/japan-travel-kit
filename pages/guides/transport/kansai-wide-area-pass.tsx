@@ -411,7 +411,8 @@ export default function KansaiWideAreaPassPage({ updated }: { updated: PageUpdat
           <Link href="/guides/transport/jr-west-all-area-pass" style={linkStyle}>JR West All Area Pass</Link>. Going on
           round Shikoku? The{" "}
           <Link href="/guides/transport/all-shikoku-rail-pass" style={linkStyle}>ALL SHIKOKU Rail Pass</Link>{" "}
-          covers JR Shikoku and the island&apos;s private lines; its prices change for passes sold from 1 December 2026.
+          covers JR Shikoku and the island&apos;s private lines from Kojima south: ¥15,000 for 3 days or ¥23,000 for
+          7 since 1 December 2026, reserved seats included.
           {" "}In Kobe, <Link href="/guides/attractions/kobe-suma-seaworld-tickets" style={linkStyle}>Kobe Suma Sea World</Link> is ¥2,900–3,700 for adults by season, usually 10:00–18:00.
           {" "}From Himeji, <Link href="/guides/attractions/himeji-central-park-tickets" style={linkStyle}>Himeji Central Park</Link> has a safari and rides; entry is ¥4,200–4,600 for adults by date.
         </p>

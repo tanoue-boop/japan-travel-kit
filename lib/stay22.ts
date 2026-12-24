@@ -108,6 +108,9 @@ export const STAY22_PLACES = {
   nagasaki: { address: "Nagasaki Station, Nagasaki, Japan", name: { en: "Nagasaki Station", ko: "나가사키역", "zh-tw": "長崎站", "zh-cn": "长崎站", th: "สถานีนางาซากิ" } },
   kumanoHongu: { address: "Kumano Hongu Taisha, Wakayama, Japan", name: { en: "Kumano Hongu Taisha", ko: "구마노 혼구 타이샤", "zh-tw": "熊野本宮大社", "zh-cn": "熊野本宫大社", th: "คุมาโนะฮงงูไทชะ" } },
   takamatsu: { address: "Takamatsu Station, Kagawa, Japan", name: { en: "Takamatsu Station", ko: "다카마쓰역", "zh-tw": "高松站", "zh-cn": "高松站", th: "สถานีทาคามัตสึ" } },
+  // "Matsuyama Station, Ehime, Japan" is a 404 on the embed (24 Dec 2026); Okaido resolves to
+  // the shopping street by the castle, where most of the city's hotels are.
+  matsuyama: { address: "Okaido, Matsuyama, Ehime, Japan", name: { en: "Okaido, Matsuyama", ko: "마쓰야마 오카이도", "zh-tw": "松山大街道", "zh-cn": "松山大街道", th: "โอไคโด มัตสึยามะ" } },
   koyasan: { address: "Koyasan, Koya, Wakayama, Japan", name: { en: "Koyasan", ko: "고야산", "zh-tw": "高野山", "zh-cn": "高野山", th: "โคยะซัง" } },
   nikko: { address: "Nikko Station, Nikko, Japan", name: { en: "Nikko Station", ko: "닛코역", "zh-tw": "日光站", "zh-cn": "日光站", th: "สถานีนิกโก้" } },
 } satisfies Record<string, { address: string; name: HotelText }>;

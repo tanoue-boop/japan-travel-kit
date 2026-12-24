@@ -131,7 +131,7 @@ export default function ShikokuAquariumTicketsPage({ updated }: { updated: PageU
         },
       ]}
       related={[
-        { href: "/guides/transport/all-shikoku-rail-pass", title: "All Shikoku Rail Pass" },
+        { href: "/guides/transport/all-shikoku-rail-pass", title: "All Shikoku Rail Pass 2026: New Price, Coverage & Worth It" },
         { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "Osaka Aquarium Kaiyukan" },
         { href: "/guides/attractions/kyoto-aquarium-tickets", title: "Kyoto Aquarium Tickets" },
         { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "Okinawa Churaumi Aquarium" },

@@ -274,7 +274,7 @@ export default function ZhCnKansaiWideAreaPassPage({ updated }: { updated: PageU
           <Link href="/zh-cn/guides/attractions/kansai-area-pass" style={linkStyle}>JR 关西地区铁路周游券</Link>攻略；可以用这张周游券完成的 5 天行程，请看{" "}
           <Link href="/guides/attractions/kansai-5-day-itinerary" hrefLang="en" style={linkStyle}>关西 5 天行程（英文）</Link>。如想凭一张周游券乘遍 JR 西日本，可选择{" "}
           <Link href="/guides/transport/jr-west-all-area-pass" hrefLang="en" style={linkStyle}>JR 西日本全地区铁路周游券（英文）</Link>。要继续环游四国的话，{" "}
-          <Link href="/guides/transport/all-shikoku-rail-pass" hrefLang="en" style={linkStyle}>ALL SHIKOKU Rail Pass（英文）</Link>可乘 JR 四国和岛上的私铁；2026 年 12 月 1 日起售出的票价格有变。
+          <Link href="/guides/transport/all-shikoku-rail-pass" hrefLang="en" style={linkStyle}>ALL SHIKOKU Rail Pass（英文）</Link>可乘 JR 四国和岛上的私铁；2026 年 12 月 1 日起售出的票为 3 日 ¥15,000、7 日 ¥23,000，含指定席。
           {" "}神户的<Link href="/guides/attractions/kobe-suma-seaworld-tickets" hrefLang="en" style={linkStyle}>神户须磨海洋世界（英文）</Link>成人按季节 ¥2,900–3,700，通常 10:00–18:00 开放。
           {" "}从姬路可以去<Link href="/guides/attractions/himeji-central-park-tickets" hrefLang="en" style={linkStyle}>姬路中央公园（英文）</Link>，有野生动物园和游乐设施，成人门票按日期 ¥4,200–4,600。
         </p>

@@ -858,6 +858,9 @@ const days: Day[] = [
         the train choices in our{" "}
         <Link href="/guides/transport/osaka-to-hiroshima-shinkansen">Osaka to Hiroshima shinkansen guide</Link>;
         a guided day from Shin-Osaka with the bullet train included is the hands-off version.
+        With days to spare after Hiroshima, Shikoku is across the bridge from Okayama: the{" "}
+        <Link href="/guides/transport/all-shikoku-rail-pass">ALL SHIKOKU Rail Pass</Link> is ¥15,000 for
+        3 days of Takamatsu, Kochi and Matsuyama, valid from Kojima south.
         If you stay in Osaka instead, it is the pass if this is a city day and the park ticket if it
         is not. The Osaka Amazing Pass is{" "}
         {PRICES.osakaAmazingPass.adult} for one day and ¥5,000 for two, and it bundles unlimited

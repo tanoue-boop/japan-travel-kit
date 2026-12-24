@@ -129,8 +129,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/all-shikoku-rail-pass",
     badge: "Pass",
-    title: "All Shikoku Rail Pass 2026: Price & December Changes",
-    desc: "Sold from 1 Dec 2026: 3 days ¥15,000, 7 days ¥23,000, reserved seats included (until 30 Nov: 3, 4, 5 or 7 days from ¥12,000). JR Shikoku plus the island's private lines and trams.",
+    title: "All Shikoku Rail Pass 2026: New Price, Coverage & Worth It",
+    desc: "3 days ¥15,000 or 7 days ¥23,000 (since 1 Dec 2026), reserved seats included. JR Shikoku plus Kotoden and the Kochi trams; worth it from three long rides in three days.",
     group: "passes",
     city: "other",
   },

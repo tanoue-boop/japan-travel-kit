@@ -117,6 +117,9 @@ export default function OkayamaCastleTicketsPage({ updated }: { updated: PageUpd
           <Link href="/guides/transport/jr-west-all-area-pass" style={linkStyle}>JR West All Area Pass</Link>{" "}
           (¥26,000, 7 days) covers the whole line. Nearby in Kojima, the{" "}
           <Link href="/guides/attractions/betty-smith-jeans-making-experience" style={linkStyle}>Betty Smith jeans making experience</Link> makes a second stop.
+          {" "}Crossing the bridge to Shikoku next, the{" "}
+          <Link href="/guides/transport/all-shikoku-rail-pass" style={linkStyle}>ALL SHIKOKU Rail Pass</Link>{" "}
+          (¥15,000 for 3 days) starts at Kojima, so Okayama–Kojima needs its own ticket.
         </p>
       }
       faq={[

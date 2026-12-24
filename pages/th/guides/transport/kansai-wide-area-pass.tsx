@@ -276,7 +276,7 @@ export default function ThKansaiWideAreaPassPage({ updated }: { updated: PageUpd
           <Link href="/guides/attractions/kansai-5-day-itinerary" hrefLang="en" style={linkStyle}>แผนเที่ยวคันไซ 5 วัน (ภาษาอังกฤษ)</Link> หากต้องการพาสเดียวที่ใช้ได้ทั่วพื้นที่ของ JR West ให้เลือก{" "}
           <Link href="/guides/transport/jr-west-all-area-pass" hrefLang="en" style={linkStyle}>JR West All Area Pass (ภาษาอังกฤษ)</Link> หากมีแผนเดินทางต่อไปเที่ยวทั่วเกาะชิโกกุ{" "}
           <Link href="/guides/transport/all-shikoku-rail-pass" hrefLang="en" style={linkStyle}>ALL SHIKOKU Rail Pass (ภาษาอังกฤษ)</Link>{" "}
-          ใช้กับ JR Shikoku และรถไฟเอกชนบนเกาะได้ มีการปรับราคาสำหรับพาสที่จำหน่ายตั้งแต่ 1 ธันวาคม 2026
+          ใช้กับ JR Shikoku และรถไฟเอกชนบนเกาะได้ พาสที่จำหน่ายตั้งแต่ 1 ธันวาคม 2026 ราคา 3 วัน ¥15,000 และ 7 วัน ¥23,000 รวมที่นั่งสำรอง
           {" "}ที่โกเบ <Link href="/guides/attractions/kobe-suma-seaworld-tickets" hrefLang="en" style={linkStyle}>Kobe Suma Sea World (ภาษาอังกฤษ)</Link> ค่าเข้าชมสำหรับผู้ใหญ่ ¥2,900–3,700 ขึ้นอยู่กับฤดูกาล ปกติเปิด 10:00–18:00 น.
           {" "}จากฮิเมจิ <Link href="/guides/attractions/himeji-central-park-tickets" hrefLang="en" style={linkStyle}>Himeji Central Park (ภาษาอังกฤษ)</Link> มีซาฟารีและเครื่องเล่น ค่าเข้าชมสำหรับผู้ใหญ่ ¥4,200–4,600 ขึ้นอยู่กับวันที่
         </p>

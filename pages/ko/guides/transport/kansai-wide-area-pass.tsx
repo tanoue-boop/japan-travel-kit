@@ -386,7 +386,7 @@ export default function KoKansaiWideAreaPassPage({ updated }: { updated: PageUpd
           <Link href="/ko/guides/transport/osaka-airport-transfer" style={linkStyle}>오사카 공항 이동</Link> 가이드를, 이 패스로 다닐 수 있는 5일 일정은{" "}
           <Link href="/guides/attractions/kansai-5-day-itinerary" hrefLang="en" style={linkStyle}>간사이 5일 여행 일정(영어)</Link>을 참고하세요. JR 서일본 전체를 하나의 패스로 다니려면{" "}
           <Link href="/guides/transport/jr-west-all-area-pass" hrefLang="en" style={linkStyle}>JR 서일본 전 지역 패스(영어)</Link>가 있습니다. 시코쿠를 한 바퀴 돈다면{" "}
-          <Link href="/guides/transport/all-shikoku-rail-pass" hrefLang="en" style={linkStyle}>ALL SHIKOKU Rail Pass(영어)</Link>로 JR 시코쿠와 시코쿠 지역의 사철을 탈 수 있으며, 2026년 12월 1일 판매분부터 가격이 바뀝니다.
+          <Link href="/guides/transport/all-shikoku-rail-pass" hrefLang="en" style={linkStyle}>ALL SHIKOKU Rail Pass(영어)</Link>로 JR 시코쿠와 시코쿠 지역의 사철을 탈 수 있으며, 2026년 12월 1일 판매분부터 3일권 ¥15,000·7일권 ¥23,000(지정석 포함)입니다.
           {" "}고베의 <Link href="/guides/attractions/kobe-suma-seaworld-tickets" hrefLang="en" style={linkStyle}>고베 스마 시월드(영어)</Link>는 시기에 따라 성인 ¥2,900~3,700이며 보통 10:00~18:00에 운영합니다.
           {" "}히메지의 <Link href="/guides/attractions/himeji-central-park-tickets" hrefLang="en" style={linkStyle}>히메지 센트럴 파크(영어)</Link>에는 사파리와 놀이기구가 있으며, 입장료는 날짜에 따라 성인 ¥4,200~4,600입니다.
         </p>
