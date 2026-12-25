@@ -146,7 +146,7 @@ const MAJOR_ROWS: MajorRow[] = [
     ticket: "1-Day Passport, one park",
     adult: "¥8,900–¥12,400 by date",
     bookAhead: "Yes — dates open 2 months ahead at 14:00 JST",
-    sellsOut: "Can — popular dates sell out; the ¥12,400 top price is on 12, 19, 25 and 26 Dec 2026",
+    sellsOut: "Can — popular dates sell out; the ¥12,400 top price is on 25 and 26 Dec 2026",
     sameDay: "No — no gate sales",
     klookUrl: tokyoDisneyOneDayPassport.url,
     klookLabel: "Disney 1-Day Passport",
@@ -157,7 +157,7 @@ const MAJOR_ROWS: MajorRow[] = [
     ticket: "1-Day Studio Pass",
     adult: "¥8,400–¥11,900 by date",
     bookAhead: "Yes — date-specified tickets only, about 2 months ahead",
-    sellsOut: "¥11,900 on 11–12 and 25–30 Dec 2026; Express Passes sell out first",
+    sellsOut: "¥11,900 on 25–30 Dec 2026; Express Passes sell out first",
     sameDay: "No — date-specified tickets only",
     klookUrl: usjStudioPassUrl,
     klookLabel: "USJ Studio Pass",
@@ -386,7 +386,7 @@ const PASS_ROWS = [
     covers:
       "JR West local, rapid and special rapid trains around Osaka, Kyoto, Kobe, Nara and Himeji, plus unlimited non-reserved HARUKA from Kansai Airport and two reserved HARUKA seats. No subway, no city bus, no private railway and no shinkansen.",
     breakEven:
-      "The airport run does most of the work: from 1 November 2026 the discounted HARUKA one-way ticket to Kyoto is ¥2,700 — exactly the price of a 1-day pass, with every other JR ride that day on top of it.",
+      "The airport run does most of the work: since 1 November 2026 the discounted HARUKA one-way ticket to Kyoto is ¥2,700 — exactly the price of a 1-day pass, with every other JR ride that day on top of it.",
     price: "¥2,700 (1 day) to ¥6,700 (4 days) adult, children half",
     source: "westjr.co.jp, read 25 October 2026",
     url: jrKansaiAreaPass.url,
@@ -596,36 +596,14 @@ const faqItems = [
     a: "Three kinds: Shibuya Sky's sunset slots, which go first after each date opens at 00:00 JST two weeks ahead; teamLab's timed slots, which teamLab itself says can sell out — Biovortex Kyoto especially on weekends and holidays; and the Ghibli tickets, where Ghibli Park opens a whole month of dates on the 10th at 14:00 JST two months ahead and the Ghibli Museum sells nothing at the door. Tokyo Disney and Universal Studios Japan sell date-specified tickets only, with no gate sales at Disney, so a ticket for your date is the entry itself. Tokyo Tower and Tokyo Skytree sell same-day tickets.",
   },
   {
-    q: "Do I need to book Japan attraction tickets in advance?",
-    a: `For the big ones, yes: Tokyo Disneyland and DisneySea, Universal Studios Japan, Ghibli Park, the Ghibli Museum and teamLab Planets sell only date-specified tickets or nothing at the gate, so book them before you fly. Shibuya Sky needs booking only for a sunset slot, and Tokyo Skytree is ¥500 cheaper booked ahead. ${S.mustBook.length} of the ${ROW_COUNT} here sell only a date- or time-specified ticket that has to be bought before you arrive: ${names(S.mustBook)}. ${S.noSameDay.length ? `${names(S.noSameDay)} sell no same-day tickets at the gate at all. ` : ""}Another ${attractionPrices.filter((p) => p.booking === "Advised").length} are worth booking — slots sell out or online is cheaper — and the other ${S.noBooking.length} are walk-up. Universal Studios Japan also sells date-specified Studio Passes only, at ¥8,400–¥11,900 by date in its official store calendar.`,
-  },
-  {
-    q: "Which Japanese attractions raised prices in 2026?",
-    a: `${REVISED_2026.length} in this table have a 2026 fee revision announced on their own official site: ${REVISED_2026.map((r) => `${r.name} (${r.revisionNote}, from ${d(r.revisedOn)})`).join("; ")}. The table lists only revisions the operator itself publishes.`,
-  },
-  {
     q: "Is it cheaper to buy attraction tickets online?",
     a: `Sometimes, by ¥100 to ¥500 a ticket. Shibuya Sky is ${PRICES.shibuyaSky.adult} online against ${PRICES.shibuyaSky.atDoor} at the counter (before / from 15:00), Tokyo Skytree's counter adds a ¥500 fee, and teamLab Borderless and Tokyo Tower's Top Deck Tour are ¥200 more on site; the Hakone Open-Air Museum is ¥200 cheaper online and Matsumoto Castle's e-ticket ¥100 below paper. Tokyo Tower's Main Deck is ${PRICES.tokyoTower.adult} either way, and most temple and museum admissions have no online price at all. For Tokyo Disney, USJ, Ghibli Park and teamLab Planets, online is not cheaper — it is the only way in.`,
   },
-  {
-    q: "Is it cheaper to buy a pass or individual attraction tickets in Japan?",
-    a: "It depends on the pass, and the four in the pass comparison have a clear break-even. The Tokyo Subway Ticket is transport only — against Tokyo Metro fares of ¥178 to ¥324 a ride, the ¥1,000 24-hour tier needs five or six rides in one window. The ¥3,500 Osaka Amazing Pass competes with admissions directly: Osaka Castle (¥1,200), the Umeda Sky Building (¥2,000) and the Tombori River Cruise (¥2,000) are ¥5,200 at the gate, though Universal Studios Japan and the Kaiyukan are not included. The ¥7,100 two-day Hakone Freepass pays for itself if you ride the whole loop, where the ropeway alone is ¥2,000 one way. The WEST QR Kansai Area Pass is decided by the airport run. A pass bought for a light day almost never adds up.",
-  },
-  {
-    q: "Why does the same Japanese ticket show different prices?",
-    a: `Because ${S.variable.length} of the ${ROW_COUNT} attractions here price by date or time of day rather than at a flat rate — the table publishes a range or a "from" price for those. A Sanrio Puroland Day Passport is ${PRICES.sanrioPuroland.adult}, LEGOLAND Japan and Fuji-Q Highland move by thousands of yen across their calendars, and Shibuya Sky costs more from 15:00. On those tickets, moving your visit by a day saves more than shopping around between sellers.`,
-  },
-  {
-    q: "Do Japanese attractions charge a child price?",
-    a: "Almost all of them, but the age bands differ by venue — the table's child column names the band for each one. Temples and museums typically use elementary and junior high school age, observation decks start charging around age 4 to 6, and theme parks treat teenagers as juniors. Many public sites are free for children of junior high age and younger — Shinjuku Gyoen, the Edo-Tokyo Museum, the Peace Memorial Museum, Nagoya Castle and Asahiyama Zoo among them — and the Tokyo National Museum and, since March 2026, Himeji Castle are free for everyone under 18. The Osaka Amazing Pass sells no child pass at all.",
-  },
-  {
-    q: "How current are the prices on this page, and can I reuse them?",
-    a: `Every row carries the date its figures were read and a link to the official page. ${FRESH} of ${ROW_COUNT} were read on ${AS_OF}; the rest keep their last official reading because the operator's page could not be read that day, and say so. ${PRICE_UPDATE_POLICY} The full table is a free CSV under CC BY 4.0 — cite the page URL and check date.`,
-  },
 ];
 
-/** FAQPage carries the five questions this page is built to answer; the visible list keeps all of them. */
+/** FAQPage and the visible list carry the same five questions (F03, 25 Dec 2026: the other six were cut —
+ * each repeated a section of the page: advance booking, 2026 price rises, passes, date pricing, child
+ * bands and the data policy). */
 const FAQ_SCHEMA_QS = new Set([
   "How much do attractions cost in Japan in 2026?",
   "Which Japan attractions need advance booking?",
@@ -950,9 +928,7 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
         <p className={styles.bodyText} style={{ fontSize: "1.02rem" }}>
           Japan&apos;s best-known attraction tickets cost ¥1,500 to ¥12,400 for an adult in 2026, from Tokyo Tower
           (¥1,500) to a Tokyo Disneyland or DisneySea 1-Day Passport (¥8,900–¥12,400 by date), on each operator&apos;s
-          own site on {checkedLabel(MAJOR_CHECKED)}. Tokyo Skytree is from ¥1,800, Shibuya Sky ¥2,700 (¥3,400 from 15:00),
-          Ghibli Park ¥3,300 on a weekday, teamLab Borderless from ¥3,400, teamLab Planets from ¥3,800 and a Universal
-          Studios Japan 1-Day Studio Pass ¥8,400–¥11,900 by date. Tokyo Disney, USJ, Ghibli Park, the Ghibli Museum and
+          own site on {checkedLabel(MAJOR_CHECKED)}. Tokyo Disney, USJ, Ghibli Park, the Ghibli Museum and
           teamLab Planets must be booked before you fly, because all five sell date-specified tickets only; teamLab
           Borderless and Shibuya Sky&apos;s sunset slots are worth booking as soon as your dates are fixed, and Tokyo
           Tower and Skytree can be bought on the day. The{" "}
@@ -994,16 +970,6 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td colSpan={6} style={{ fontSize: "0.9rem", background: "var(--paper-alt, #f6f5f2)" }}>
-                      <strong>
-                        Bottom line — what most people should book in advance: Tokyo Disney, Universal Studios Japan,
-                        Ghibli Park, the Ghibli Museum and teamLab Planets.
-                      </strong>{" "}
-                      None of the five sells a ticket at the gate. Book teamLab Borderless and a Shibuya Sky sunset slot
-                      once your dates are fixed; buy Tokyo Tower and Skytree on the day.
-                    </td>
-                  </tr>
                   {MAJOR_ROWS.map((row) => (
                     <tr key={row.name}>
                       <td className={styles.tdProvider}>

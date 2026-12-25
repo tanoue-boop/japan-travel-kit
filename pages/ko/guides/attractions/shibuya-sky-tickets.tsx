@@ -130,9 +130,8 @@ const priceRows = [
 /** When a date opens, in Korean time (no time difference with Japan). */
 const openRows = [
   { what: "결론: 예약 오픈 시간", detail: "입장일 2주 전 0:00(일본 시간 = 한국 시간)" },
-  { what: "예: 12월 1일 입장", detail: "11월 17일 0:00 오픈" },
-  { what: "예: 12월 24일 입장", detail: "12월 10일 0:00 오픈" },
-  { what: "예: 1월 2일 입장", detail: "12월 19일 0:00 오픈(1월 1일은 휴무)" },
+  { what: "예: 1월 10일 입장", detail: "12월 27일 0:00 오픈" },
+  { what: "예: 2월 1일 입장", detail: "1월 18일 0:00 오픈" },
   { what: "티켓 형태", detail: "입장 날짜와 20분 단위 입장 시간을 지정하는 일시 지정권" },
   { what: "온라인에서 매진되면", detail: "성인 현장 티켓도 구매 불가 — 현장 구매는 온라인 잔여분이 있을 때만" },
 ];
@@ -281,7 +280,7 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "시부야 스카이 예약은 언제 열리나요?",
-    a: `입장일 2주 전 0시(일본 시간)에 열립니다. 한국과 일본은 시차가 없으므로 한국 시간으로도 0시입니다. 예를 들어 12월 1일 입장분은 11월 17일 0시에 판매가 시작됩니다. 티켓은 날짜와 20분 단위 입장 시간을 지정하는 방식이고, 선셋(일몰) 시간대가 가장 먼저 매진되므로 일몰이 목적이라면 오픈 직후에 예약하세요. 운영사 2025년 2월 27일 공지와 공식 티켓 페이지("2주 후 날짜까지 판매") 기준, ${dateLabel("2026-11-20", LOCALE)} 확인.`,
+    a: `입장일 2주 전 0시(일본 시간)에 열립니다. 한국과 일본은 시차가 없으므로 한국 시간으로도 0시입니다. 예를 들어 1월 10일 입장분은 12월 27일 0시에 판매가 시작됩니다. 티켓은 날짜와 20분 단위 입장 시간을 지정하는 방식이고, 선셋(일몰) 시간대가 가장 먼저 매진되므로 일몰이 목적이라면 오픈 직후에 예약하세요. 운영사 2025년 2월 27일 공지와 공식 티켓 페이지("2주 후 날짜까지 판매") 기준, ${dateLabel("2026-11-20", LOCALE)} 확인.`,
   },
   {
     q: "시부야 스카이 티켓 가격은 얼마인가요?",
@@ -293,7 +292,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "시부야 스카이 일몰 시간 티켓은 언제 매진되나요?",
-    a: "운영사는 매진 시각을 공개하지 않습니다. 다만 일몰 시간대는 도쿄도 공식 관광 사이트도 '인기 시간대'로 안내하는 시간이라 가장 먼저 매진되므로, 일몰 30~60분 전 입장 시간대를 판매가 열리는 2주 전 0시에 바로 예약하세요. 2026년 도쿄 일몰(각 월 15일, 일본 국립천문대)은 11월 16:35, 12월 16:29, 1월 16:50, 2월 17:22이므로, 11월은 15:35~16:05, 12월은 15:29~15:59, 1월은 15:50~16:20, 2월은 16:22~16:52 입장이 기준입니다. 모두 ¥3,400 시간대이고, 체류 시간 제한이 없어 그대로 야경까지 볼 수 있습니다. 선셋 시간대가 매진됐다면 늦은 시간대로 야경을 보는 것이 대안입니다.",
+    a: "운영사는 매진 시각을 공개하지 않습니다. 다만 일몰 시간대는 도쿄도 공식 관광 사이트도 '인기 시간대'로 안내하는 시간이라 가장 먼저 매진되므로, 일몰 30~60분 전 입장 시간대를 판매가 열리는 2주 전 0시에 바로 예약하세요. 2026년 도쿄 일몰(각 월 15일, 일본 국립천문대)은 12월 16:29, 1월 16:50, 2월 17:22이므로, 12월은 15:29~15:59, 1월은 15:50~16:20, 2월은 16:22~16:52 입장이 기준입니다. 모두 ¥3,400 시간대이고, 체류 시간 제한이 없어 그대로 야경까지 볼 수 있습니다. 선셋 시간대가 매진됐다면 늦은 시간대로 야경을 보는 것이 대안입니다.",
   },
   {
     q: "Klook과 공식 사이트 중 어디서 시부야 스카이를 예약하는 게 좋나요?",
@@ -461,16 +460,8 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText}>
             <strong>시부야 스카이 예약은 입장일 2주 전 0시(일본 시간 = 한국 시간)에 열립니다.</strong> 성인(중학생 이상) 티켓은
             웹 예매가 15시 전 입장 ¥2,700・15시부터 ¥3,400이고, 당일 현장(14층 창구) 구매는 ¥3,000・¥3,700으로 ¥300
-            비쌉니다. 12월이라면 일몰 16:28~16:37(일본 국립천문대, 2026년)에 맞춘 15:30~16:00 입장 같은 일몰 시간대가 가장 먼저
+            비쌉니다. 일몰 30~60분 전 입장 같은 일몰 시간대가 가장 먼저
             매진되며, 성인 티켓이 온라인에서 매진되면 현장 매표소에서도 살 수 없습니다(2026년 12월 4일 운영사 공식 티켓 페이지에서 확인).
-          </p>
-          <p className={styles.bodyText}>
-            초등학생(어린이)은 당일 창구에서만 ¥1,200, 만 5세 이하 유아는 무료입니다. 시부야 스카이는 10:00~22:30 운영(마지막 입장 21:20)이며, 입장 후 체류 시간 제한이 없고 대부분의
-            방문객은 약 90분 머뭅니다. 운영사 공식 사이트나
-            클룩 같은 예약 플랫폼에서 살 수 있습니다 — 공식 사이트에서는 2024년 7월부터 해외 발급 카드로 결제할 때
-            승인이 거절되는 경우가 많습니다. 가격은 시부야 스크램블 스퀘어가 2025년 2월 27일에 발표한 입장권 요금 개정 내용을 기준으로 했으며
-            ({CHECKED} 확인), 가격・현장 판매 규정・운영 시간은 {TODAY_CHECKED}에 도쿄도 공식 관광 사이트에서
-            다시 확인했습니다.
           </p>
         </section>
 
@@ -507,7 +498,6 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
               <KlookLink href={SHIBUYA_SKY_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 시부야 스카이 티켓 보기 →
               </KlookLink>
-              <GygCompareButton slug={GYG_SLUG} listing={gygShibuyaSky} />
             </div>
             {/* A32 (27 Nov 2026): what the Klook listing says before the reader picks a date (same facts as the English page). */}
             <p className={styles.bodyText} style={{ marginTop: "0.5rem", marginBottom: 0, fontSize: "0.85rem" }}>
@@ -515,23 +505,8 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
               없습니다. 클룩 상품 페이지는 2026년 11월 19일 이후 입장분에 대해 예약한 모든 사람이 예약 시 입력한 정보와 같은 여권
               원본을 지참하도록 안내합니다.
             </p>
-            {/* A34 (27 Nov 2026): the next booking of the same trip (high-EPC guides) — lib/next-booking.ts. */}
-            <NextBookingBlock region="tokyo" locale="ko" />
           </div>
         </div>
-
-        {/* P01: the 6.5% / 5% bookings of the same day, directly under the 2% ticket CTA. */}
-        <KlookSameDayCards heading="시부야 스카이와 같은 날 예약해 두면 좋은 것" cards={sameDayCards} />
-
-        <BookingEsimCard />
-
-        {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
-        <HotelStayBlock city="tokyo" areas={["shibuya", "shinjuku", "tokyoStation", "ueno"]} />
-
-        <EsimCtaTop />
-
-        {/* jtk-20261217-P01 (17 Dec 2026): Japan Wireless eSIM (JTK10) at the end of the first H2 section, below the Klook CTA. */}
-        <ArrivalQuickBlock placement="attraction-esim-h2" lead="휴대폰 티켓은 입장 게이트에서 데이터가 필요합니다:" />
 
         {/* Q1 — price */}
         <section className={styles.comparisonSection}>
@@ -541,6 +516,14 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
             성인(중학생 이상) 온라인 예매는 15시 전 입장 ¥2,700, 15시부터 ¥3,400이고, 현장 구매는 각각 ¥300이 더
             붙습니다. 초등학생은 창구에서만 ¥1,200, 만 5세 이하는 무료입니다. 많은 가이드가 아직도 잘못 안내하는 부분이 바로 이 두 가지 요금 체계입니다. 시부야 스크램블
             스퀘어가 입장 시간별로 가격을 나눈 2025년 4월 1일 이후, 시부야 스카이에는 단일 요금이 없습니다.
+          </p>
+          <p className={styles.bodyText}>
+            시부야 스카이는 10:00~22:30 운영(마지막 입장 21:20)이며, 입장 후 체류 시간 제한이 없고 대부분의
+            방문객은 약 90분 머뭅니다. 운영사 공식 사이트나
+            클룩 같은 예약 플랫폼에서 살 수 있습니다 — 공식 사이트에서는 2024년 7월부터 해외 발급 카드로 결제할 때
+            승인이 거절되는 경우가 많습니다. 가격은 시부야 스크램블 스퀘어가 2025년 2월 27일에 발표한 입장권 요금 개정 내용을 기준으로 했으며
+            ({CHECKED} 확인), 가격・현장 판매 규정・운영 시간은 {TODAY_CHECKED}에 도쿄도 공식 관광 사이트에서
+            다시 확인했습니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -599,9 +582,6 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>당일권</span>
           <h2 className={styles.sectionTitle}>시부야 스카이 현장 구매 가능한가요?</h2>
-          <p className={styles.bodyText}>
-            가능하지만 14층 창구 가격은 ¥3,000・¥3,700으로 온라인보다 ¥300 비싸고, 성인 티켓이 온라인에서 매진되면 현장 매표소에서도 살 수 없습니다.
-          </p>
           <p className={styles.bodyText}>
             당일권은 살 수 있지만 온라인보다 ¥300 비싸고, 성인 티켓이 온라인에서 매진되면 현장(14층) 매표소에서도 구매할 수 없습니다. 그래서 선셋처럼
             인기 있는 시간대는 당일 현장에서 살 수 없는 경우가 많습니다. 반대로 초등학생 티켓은 창구에서만 팝니다 —
@@ -664,6 +644,9 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
             입장하면 22:30 폐장 전까지 그대로 남아 야경까지 볼 수 있습니다. 입장한 후에는 환불받을 수 없습니다.
           </p>
         </section>
+
+        {/* jtk-20261217-P01 Japan Wireless eSIM; F03 (25 Dec 2026): moved from the opening. */}
+        <ArrivalQuickBlock placement="attraction-esim-h2" lead="휴대폰 티켓은 입장 게이트에서 데이터가 필요합니다:" />
 
         {/* Q3 — booking window, then the CTA stack */}
         <section className={styles.comparisonSection}>
@@ -780,6 +763,9 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
           </p>
         </section>
 
+        {/* F03 (25 Dec 2026): moved from the opening. */}
+        <EsimCtaTop />
+
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>가는 법</span>
           <h2 className={styles.sectionTitle}>시부야 스카이 가는 법은?</h2>
@@ -794,6 +780,9 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
           </p>
         </section>
 
+        {/* A28: Klook hotel search by area (6.5%); F03 (25 Dec 2026): moved from the opening. */}
+        <HotelStayBlock city="tokyo" areas={["shibuya", "shinjuku", "tokyoStation", "ueno"]} />
+
         {/* Q4 — which slot */}
         <section className={styles.whoForSection}>
           <span className={styles.sectionLabel}>추천 시간대</span>
@@ -807,8 +796,8 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
             시부야 스카이 선셋 시간 예약 팁은?
           </h3>
           <p className={styles.bodyText}>
-            아래 일몰 시각보다 30~60분 이른 입장을 예약하세요. 11~2월이라면 대략 15:30~16:50 사이 입장이고(11월
-            일몰 16:35, 12월 16:29, 1월 16:50, 2월 17:22), 도쿄도 관광 사이트도 일몰 30분 전쯤을 추천합니다. 그 시간대가 가장 먼저 매진되므로, 2주 전 일본 시간
+            아래 일몰 시각보다 30~60분 이른 입장을 예약하세요. 12~2월이라면 대략 15:30~16:50 사이에 입장하면 되고(12월
+            일몰 16:29, 1월 16:50, 2월 17:22), 도쿄도 관광 사이트도 일몰 30분 전쯤을 추천합니다. 그 시간대가 가장 먼저 매진되므로, 2주 전 일본 시간
             00:00에 판매가 시작되면 바로 예약하세요.
           </p>
           <div className={styles.tableWrap}>
@@ -854,8 +843,6 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
                 <thead><tr><th>날짜(2026년)</th><th>도쿄 일몰</th><th>예약할 입장 시간</th><th>성인(웹)</th></tr></thead>
                 <tbody>
                   <tr><td colSpan={4} style={{ fontSize: "0.9rem" }}><strong>결론: 12월에는 입장일 2주 전 일본 시간 0시에 15:30~16:00 입장을 ¥3,400에 예약하세요.</strong></td></tr>
-                  <tr><td className={styles.tdProvider}>12월 1~13일</td><td className={styles.tdPrice}>16:28</td><td style={{ fontSize: "0.88rem" }}>15:30–16:00</td><td className={styles.tdPrice}>¥3,400</td></tr>
-                  <tr><td className={styles.tdProvider}>12월 14~19일</td><td className={styles.tdPrice}>16:29–16:30</td><td style={{ fontSize: "0.88rem" }}>15:30–16:00</td><td className={styles.tdPrice}>¥3,400</td></tr>
                   <tr><td className={styles.tdProvider}>12월 20~25일(크리스마스)</td><td className={styles.tdPrice}>16:31–16:33</td><td style={{ fontSize: "0.88rem" }}>15:35–16:00</td><td className={styles.tdPrice}>¥3,400</td></tr>
                   <tr><td className={styles.tdProvider}>12월 26~31일</td><td className={styles.tdPrice}>16:34–16:37</td><td style={{ fontSize: "0.88rem" }}>15:40–16:05</td><td className={styles.tdPrice}>¥3,400</td></tr>
                 </tbody>
@@ -957,6 +944,9 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
           </p>
         </section>
 
+        {/* P01 same-day cards; F03 (25 Dec 2026): moved from the opening. */}
+        <KlookSameDayCards heading="시부야 스카이와 같은 날 예약해 두면 좋은 것" cards={sameDayCards} />
+
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>옥상 규정</span>
           <h2 className={styles.sectionTitle}>시부야 스카이 옥상에는 무엇을 가지고 올라갈 수 있나요?</h2>
@@ -970,6 +960,9 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
             운영사 티켓 FAQ의 검색 색인 기준, 2026년 11월 6일 확인. 규정은 바뀔 수 있으니 당일 실제 페이지에서 다시 확인하세요.
           </p>
         </section>
+
+        {/* F03 (25 Dec 2026): moved from the opening. */}
+        <BookingEsimCard />
 
         {/* How to book */}
         <section className={styles.installSection}>
@@ -987,6 +980,9 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
             ))}
           </div>
         </section>
+
+        {/* A34 next booking of the same trip; F03 (25 Dec 2026): moved from the opening. */}
+        <NextBookingBlock region="tokyo" locale="ko" />
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>

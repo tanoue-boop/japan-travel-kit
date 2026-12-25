@@ -303,14 +303,6 @@ const steps = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "USJ 익스프레스 패스는 패스트 패스와 같은 건가요?",
-    a: `사실상 같습니다. 유니버설 스튜디오 재팬의 유료 대기 단축 티켓의 이름은 유니버설 익스프레스 패스이고, “USJ 패스트 패스”는 많은 방문객이 이를 검색할 때 쓰는 이름입니다. USJ 공식 티켓 페이지에는 패스트 패스라는 별도 상품이 없습니다. 주로 익스프레스 패스 4와 익스프레스 패스 7로 팔리며, 하나의 날짜에 묶여 있고, 같은 날짜의 스튜디오 패스가 필요합니다. usj.co.jp에서 ${CHECKED_USJ} 확인.`,
-  },
-  {
-    q: "USJ 티켓은 꼭 미리 사야 하나요?",
-    a: "그렇습니다. 유니버설 스튜디오 재팬은 게이트에서 당일권 판매를 중단했으므로 가기 전에 온라인으로 사야 합니다. 클룩 같은 판매처를 통해 예약하면 영어 결제 화면을 쓸 수 있고, 해외 카드를 받으며, 입장할 때 스캔하는 전자 티켓을 보내 줍니다.",
-  },
-  {
     q: "익스프레스 패스는 꼭 필요한가요?",
     a: `붐비는 날이라면 그렇습니다. 2026년은 USJ 25주년이고(파크 공식 뉴스룸에 2026년 9월 14일과 28일 기념 보도자료가 올라왔습니다, ${CHECKED_USJ} 확인), 주말이나 공휴일에는 익스프레스 패스로 일반 대기줄 대신 우선 탑승 전용 대기줄을 이용할 수 있어 몇 시간씩 걸리는 대기 시간을 줄여 주며, 입장 확약권이 포함된 버전이라면 슈퍼 닌텐도 월드 입장도 해결됩니다. 한가한 비수기 평일에는 훨씬 덜 필요합니다. 일반 대기 줄이 가장 짧고, 앱을 통한 무료 정리권도 남아 있을 가능성이 가장 높기 때문입니다.`,
   },
@@ -319,56 +311,20 @@ const faqItems: FaqItem[] = [
     a: "숫자는 우선 탑승 혜택을 이용할 수 있는 어트랙션 수, 즉 4개 또는 7개를 뜻하고, USJ 공식 최저가는 익스프레스 패스 4가 ¥6,800~, 7이 ¥14,100~입니다(2026년 12월 5일 확인). USJ는 익스프레스 패스 4를 꼭 타야 할 어트랙션을 위한 패스로 설명하고, 익스프레스 패스 7은 둘 중 범위가 넓은 패스입니다. 실제 어트랙션 목록은 버전과 날짜별로 정해지고, 슈퍼 닌텐도 월드 입장 확약권은 포함된다고 명시된 버전에만 제공되므로 사기 전에 본인 날짜의 포함 내용을 확인하세요.",
   },
   {
-    q: "익스프레스 패스는 어디서 사는 게 가장 싼가요?",
-    a: `가격은 판매처가 아니라 USJ가 입장일과 종류별로 정하므로, 기준이 되는 가격은 USJ 공식 WEB 티켓 스토어에서 그 날짜를 골랐을 때의 금액입니다. USJ가 공식 판매처로 밝힌 곳은 WEB 티켓 스토어와 로손 티켓이고, 클룩·GetYourGuide 같은 판매처는 같은 날짜 지정 상품을 한국어·영어 결제 화면과 해외 카드로 팝니다. 판매처에서는 같은 날짜를 넣어 공식 가격과 비교하고, 판매 수량은 판매처별로 배정되므로 한 곳에서 매진된 날짜도 다른 곳에 남아 있을 수 있습니다. ${CHECKED_R11} 확인.`,
-  },
-  {
     q: "USJ 익스프레스 패스는 언제 매진되나요?",
     a: `그날 판매 수량이 다 팔리면 매진되며, 주말·일본 공휴일·연말 날짜가 먼저 팔립니다. USJ 공식 페이지는 하루 수량이 한정되어 미리 매진되는 경우가 많다고 밝히고, 판매는 방문일 약 2개월 전에 시작됩니다. ${CHECKED_R04} 공식 WEB 티켓 스토어 캘린더에서 익스프레스 패스 7 ～트로코＆셀렉션～은 2027년 1월 31일까지 구매 가능한 날짜가 없었고, 익스프레스 패스 4 ～트로코＆쥬라기 공원～은 12월 중 9일만 남아 있었습니다.`,
-  },
-  {
-    q: "익스프레스 패스는 당일 구매가 되나요?",
-    a: `파크 입장 게이트에서는 살 수 없습니다. USJ는 현재 게이트에서 당일권을 팔지 않으므로 익스프레스 패스도 온라인으로 사야 하고, 하루 판매 수량이 한정되어 주말·일본 공휴일·겨울 방학 날짜에는 미리 매진되는 경우가 많습니다. 당일 구매를 전제로 하지 말고, 방문일 약 2개월 전 판매가 시작되면 바로 예약하세요. ${CHECKED_R11} 확인.`,
   },
   {
     q: "익스프레스 패스는 입장권과 같이 사야 하나요?",
     a: `그렇습니다. 익스프레스 패스만으로는 입장할 수 없습니다. USJ 공식 익스프레스 패스 페이지는 파크 입장에 스튜디오 패스(또는 연간 패스)가 필요하며, 익스프레스 패스와 별도로 테마파크 입장권이 필요하다고 밝힙니다. 익스프레스 패스는 입장한 뒤 어트랙션 대기 시간을 줄여 줄 뿐입니다. ${CHECKED_USJ} 확인.`,
   },
   {
-    q: "유니버설 스튜디오 재팬 익스프레스 패스는 얼마나 미리 살 수 있나요?",
-    a: `방문일 약 2개월 전입니다. USJ의 2025년 4월 21일 구매 기간 안내에 따르면 스튜디오 패스, 익스프레스 등의 티켓은 공식 WEB 티켓 스토어와 로손 티켓에서 약 2개월 전에 판매가 시작되고, 오사카 엑스포 기간에는 2025년 10월 13일까지의 방문일에 대해 3개월로 늘었다가 그 뒤 약 2개월로 돌아간다고 했습니다. ${CHECKED_USJ} 확인.`,
-  },
-  {
-    q: "USJ 익스프레스 패스의 날짜를 바꾸거나 환불받을 수 있나요?",
-    a: `날짜는 변경할 수 없다고 보세요. USJ 공식 익스프레스 패스 페이지는 미리 산 패스는 적힌 날짜에만 유효하고, 시간 지정 어트랙션에 늦게 도착하면 환불도 다른 시간대로의 변경도 없다고 밝힙니다. ${CHECKED_USJ} 확인.`,
-  },
-  {
-    q: "슈퍼 닌텐도 월드는 어떻게 들어가나요?",
-    a: `USJ가 직접 밝힌 방법은 두 가지입니다. 입장 확약권이 포함된 익스프레스 패스 버전으로 미리 확보하거나, 파크에 입장한 뒤 USJ 공식 앱으로 받는 것입니다. USJ 시간 지정 입장 페이지에 따르면 2026년 1월 5일부터 정리권과 스탠바이 입장권을 받으려면 공식 앱이 필요하고, 먼저 앱에 입장권을 등록해야 합니다. ${CHECKED_USJ} 확인. 한가한 날에는 그냥 들어갈 수도 있지만, 그것을 전제로 여행을 짜서는 안 됩니다.`,
-  },
-  {
     q: "익스프레스 패스 가격은 얼마인가요?",
     a: `USJ 공식 티켓 종류 페이지의 최저가는 익스프레스 패스 4 ¥6,800~, 5 ¥12,200~, 7 ¥14,100~, 8 ¥15,500~, 프리미엄 ¥27,600~(세금 포함, 전 연령 공통)이고, 2026년 12월 5일 공식 WEB 티켓 스토어 캘린더에서 에리어 입장 확약권이 포함된 익스프레스 패스 4는 2027년 1월 31일까지 날짜별 ¥12,800~¥26,800이었습니다. 공식 익스프레스 패스 페이지는 유효한 익스프레스 패스의 종류와 가격이 날짜에 따라 다르다고 하고, 2026년 6월 30일 스튜디오 패스 가격 안내는 익스프레스 패스가 2018년부터 수요 기반 체계로 가격이 정해져 왔으며 변경 계획이 없다고 밝힙니다. 해당 날짜의 실제 가격은 결제 화면에서 확인할 수 있습니다. 가격 체계는 ${CHECKED_USJ} 확인.`,
   },
-  {
-    q: "유니버설 스튜디오 재팬에 가려면 어디에 묵어야 하나요?",
-    a: `개장 시간에 맞춰 입장하려면 유니버설시티, 그렇지 않다면 우메다·오사카역 주변이 좋습니다. 파크 게이트는 JR 유메사키선 유니버설시티역에서 걸어서 약 5분이고, 파크는 오사카역에서 약 20분입니다. 두 수치 모두 오사카 관광국(Osaka Convention & Tourism Bureau)의 것으로 ${CHECKED} 확인했습니다. JR 서일본의 목적지 페이지는 유니버설시티역을 파크의 가장 가까운 역으로 꼽고 파크가 역 ‘바로 옆’에 있다고 설명합니다. 반면 여행의 다른 일정을 생각하면 선택이 달라집니다. 우메다와 오사카역은 JR 주요 노선 위에 있고, 유니버설시티 호텔은 몇 곳이 모여 있을 뿐이라 붐비는 날짜에는 가장 먼저 객실이 찹니다.`,
-  },
-  {
-    q: "간사이 공항이나 오사카역에서 USJ까지 어떻게 가나요?",
-    a: `역은 JR 유메사키선(사쿠라지마선) 유니버설시티역이고, 보통 니시쿠조에서 갈아탑니다. 오사카 관광국은 파크까지 오사카역에서 약 20분으로 봅니다. 간사이 공항에서는 직통 열차가 없습니다. JR 서일본의 하루카는 덴노지, 오사카, 신오사카, 교토까지 환승 없이 가며, 단기 체류로 입국한 외국 여권 소지자용 할인 편도는 2026년 10월 31일까지 덴노지 ¥1,300, 오사카·신오사카 ¥1,800이고 2026년 11월 1일부터 각각 ¥1,600과 ¥1,900으로 인상됩니다. 또는 난카이 라피트가 운임과 별도로 어른 ¥700의 특급권으로 난바까지 최소 34분에 갑니다. 어느 쪽이든 환상선으로 니시쿠조까지 간 뒤 유메사키선으로 갈아탑니다. 모든 수치는 ${CHECKED} 확인.`,
-  },
-  {
-    q: "USJ 익스프레스 패스는 당일에 어떻게 사용하나요?",
-    a: "익스프레스 패스 입구에서 QR 코드가 포함된 티켓 화면 전체를 크루에게 보여 줍니다. 일부 어트랙션은 이용 시간이 티켓에 지정되어 있고, 나머지는 운영 시간 중 언제든 탈 수 있습니다. 지정 시간에 늦어도 환불이나 시간 변경은 되지 않으며, 티켓은 1인 1매입니다. usj.co.jp의 검색 색인 기준, 2026년 11월 6일 확인.",
-  },
-  {
-    q: "오사카나 간사이 패스로 USJ가 커버되나요?",
-    a: `파크 자체는 오사카 주유패스에 포함되지 않고, 유니버설시티까지의 JR 구간을 커버하는 오사카 메트로 패스도 없습니다. 철도 쪽에서는 JR 서일본의 간사이 에어리어 패스 페이지가 WEST QR 간사이 미니 패스를 “Kyoto, Universal Studios Japan, Osaka, Namba, Kobe and Nara 3-Day Unlimited Rides”라고 소개합니다. 연속 3일 동안 보통·쾌속·신쾌속 열차를 탈 수 있고 어른 ¥3,000, 어린이 ¥1,500이며, 하루카를 포함한 특급 열차에는 쓸 수 없습니다. WEST QR 간사이 에어리어 패스는 하루카를 커버하며(자유석 무제한, 지정석 2회), 1일권 ¥2,700부터 4일권 ¥6,700까지입니다. ${CHECKED} 확인. 두 패스 모두 파크 입장권은 포함하지 않습니다. 입장하려면 별도의 스튜디오 패스가 필요합니다.`,
-  },
 ];
 
-/** The FAQPage markup carries five questions; the visible list keeps all of them. */
+/** The FAQPage markup carries the same five questions as the visible list (F03, 25 Dec 2026: the other eleven repeated body sections). */
 // 2026-12-05 (R04): the five question H2s the task names — price, 4 vs 7, need, sell-out, entry ticket.
 const FAQ_SCHEMA_QS = new Set([
   "익스프레스 패스 가격은 얼마인가요?",
@@ -605,18 +561,6 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             7 ～트로코＆셀렉션～은 ¥21,800~였습니다. 익스프레스 패스는 입장권이 아니므로 같은 날짜의 스튜디오
             패스(1일권 어른 ¥8,400~¥11,900)를 따로 사야 합니다.
           </p>
-          <p className={styles.bodyText}>
-            <strong>유니버설 스튜디오 재팬 익스프레스 패스</strong>(USJ의 유료 &ldquo;패스트 패스&rdquo;)는{" "}
-            <strong>5종류</strong>로 팔립니다: 익스프레스 패스 4(¥6,800~), 5(¥12,200~), 7(¥14,100~), 8(¥15,500~),
-            프리미엄(¥27,600~). 입장권인 스튜디오 패스는 1일권(어른 ¥8,400~¥11,900), 1.5일권(¥13,600~¥18,200),
-            2일권(¥16,000~¥21,400)의 3종류입니다(USJ 공식 가격 캘린더, 2026년 12월 2일~2027년 1월 31일 입장분).
-            가격은 고정 금액이 없고 입장일과 종류별로 달라지며, 가장 비싼 날은 2026년 12월 4~5일·11~12일·25~30일,
-            가장 싼 날은 2027년 1월 7일입니다. 익스프레스 패스는 입장권이 아니므로 같은 날짜의 스튜디오
-            패스(또는 연간 패스)를 따로 사야 합니다. 판매는 방문일 약 2개월 전에 시작되고 하루 판매 수량이 한정되어,
-            주말·일본 공휴일·겨울 방학(2026년은 USJ 25주년) 날짜에는 미리 매진되는 경우가 많으니 그런 날짜라면 판매가
-            시작되자마자 구매하세요. 한가한 평일이라면 대개 스튜디오 패스만으로 충분합니다. 스튜디오 패스 가격은 usj.co.jp에서
-            2026년 12월 2일, 익스프레스 패스 가격은 2026년 12월 5일 확인.
-          </p>
         </section>
 
         <div className={styles.verdictBox}>
@@ -656,65 +600,8 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
               가격은 입장일마다 다르고, 클룩 상품 페이지에는 붐비는 날짜의 판매가 중단될 수 있다는 안내가 있으니
               방문 날짜를 골라 그날 가격과 판매 여부를 확인하세요.
             </p>
-            {/* A34 (27 Nov 2026): the next booking of the same trip (high-EPC guides) — lib/next-booking.ts. */}
-            <NextBookingBlock region="osaka" locale="ko" />
           </div>
         </div>
-
-        {/* 22 Nov 2026 (task-jtk-20261122-04): the same-day bookings moved up from under the
-            Express Pass box to directly under the first Klook button, as three cards. */}
-        <KlookSameDayCards heading="같은 날 예약할 것: USJ 공식 호텔·오사카 투어·패스·공항 버스" cards={koUsjSameDayCards(sameDayPrep)} />
-
-        <BookingEsimCard />
-
-        <div className={styles.verdictBox}>
-          <div className={styles.verdictHeader}>
-            <span className={styles.verdictLabel}>익스프레스 패스</span>
-          </div>
-          <div className={styles.verdictBody}>
-            <p className={styles.verdictText}>
-              익스프레스 패스는 입장권이 아닌 추가 상품입니다. 같은 날짜의 스튜디오 패스가 필요하고, 하루 판매
-              수량이 정해져 있습니다. 아래 내용을 보고 방문 날짜에 맞춰 선택하세요.
-            </p>
-            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
-              <KlookLink href={koUsjExpressPass.url} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
-                USJ 익스프레스 패스 →
-              </KlookLink>
-            </div>
-            <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
-              <GygCompareButton slug={GYG_SLUG} listing={gygUsjExpressPass} label="익스프레스 패스를 GetYourGuide에서 비교 →" />
-            </div>
-          </div>
-        </div>
-
-        {/* 15 Dec 2026 (task-jtk-20261215-P01): as on the English page — 6.5% tours and the 5% Rapi:t,
-            then the Simbye / Japan Wireless eSIM line. GA4 placements usj-after-park / usj-esim-top. */}
-        <KlookSameDayCards
-          heading="파크 일정 전후의 오사카 저녁과 공항 열차"
-          cards={koAfterParkCards(sameDayPrep)}
-          adPlacement="usj-after-park"
-        />
-        <ArrivalQuickBlock simbye placement="usj-esim-top" lead="파크에서 쓸 데이터 — QR 티켓과 USJ 공식 앱:" />
-
-        <KlookSameDayCards
-          heading="익스프레스 패스와 같은 날 예약할 것: 유니버설시티 호텔·하루카·eSIM"
-          cards={koExpressSameDayCards(sameDayPrep)}
-          adPlacement="express-same-day"
-        />
-
-        {/* 21 Nov 2026 (P01): 5% / 6.5% for the days either side of the park, under the 0% Express Pass. GA4 placement usj-highrate-top. */}
-        <div data-placement="usj-highrate-top">
-          <KlookTripPrep
-            label="파크 방문 전후 일정"
-            heading="USJ 방문 전후에 예약해 두면 좋은 것"
-            intro="익스프레스 패스로 파크 방문 날짜가 정해지면 나머지 오사카 일정도 함께 정해 두기 좋습니다. 교토·나라 당일 투어, 공항과 호텔 사이 짐 배송, JR 간사이 패스입니다."
-            items={highRateTopPrep}
-            adPlacement="usj-highrate-top"
-            headingLevel={3}
-          />
-        </div>
-
-        <EsimCtaTop />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>패스 자체</span>
@@ -795,9 +682,17 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           </p>
         </section>
 
+        {/* F03 (25 Dec 2026): moved here from the opening (eSIM row). */}
+        <EsimCtaTop />
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>가격</span>
           <h2 className={styles.sectionTitle}>익스프레스 패스 가격은 얼마인가요?</h2>
+          <p className={styles.bodyText}>
+            입장권인 스튜디오 패스는 1일권(어른 ¥8,400~¥11,900), 1.5일권(¥13,600~¥18,200), 2일권(¥16,000~¥21,400)의
+            3종류입니다(USJ 공식 가격 캘린더, 2026년 12월 2일~2027년 1월 31일 입장분, usj.co.jp에서 2026년 12월 2일
+            확인). 이 기간의 남은 날짜 중 가장 비싼 날은 2026년 12월 25~30일, 가장 싼 날은 2027년 1월 7일입니다.
+          </p>
           <p className={styles.bodyText}>
             USJ 공식 최저가는 익스프레스 패스 4 ¥6,800~, 7 ¥14,100~이고, 2026년 12월 5일 공식 WEB 티켓 스토어
             캘린더에서 에리어 입장 확약권이 포함된 익스프레스 패스 4는 2027년 1월 31일까지 날짜별 ¥12,800~¥26,800이었습니다.
@@ -891,6 +786,10 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           </div>
         </section>
 
+        {/* F03 (25 Dec 2026): moved here from the opening (next booking). */}
+        {/* A34 (27 Nov 2026): the next booking of the same trip (high-EPC guides) — lib/next-booking.ts. */}
+        <NextBookingBlock region="osaka" locale="ko" />
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>구매할까 말까</span>
           <h2 className={styles.sectionTitle}>익스프레스 패스는 꼭 필요한가요?</h2>
@@ -958,6 +857,19 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           </div>
         </section>
 
+        {/* F03 (25 Dec 2026): moved here from the opening (days either side of the park). */}
+        {/* 21 Nov 2026 (P01): 5% / 6.5% for the days either side of the park, under the 0% Express Pass. GA4 placement usj-highrate-top. */}
+        <div data-placement="usj-highrate-top">
+          <KlookTripPrep
+            label="파크 방문 전후 일정"
+            heading="USJ 방문 전후에 예약해 두면 좋은 것"
+            intro="익스프레스 패스로 파크 방문 날짜가 정해지면 나머지 오사카 일정도 함께 정해 두기 좋습니다. 교토·나라 당일 투어, 공항과 호텔 사이 짐 배송, JR 간사이 패스입니다."
+            items={highRateTopPrep}
+            adPlacement="usj-highrate-top"
+            headingLevel={3}
+          />
+        </div>
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>매진</span>
           <h2 className={styles.sectionTitle}>USJ 익스프레스 패스는 언제 매진되나요?</h2>
@@ -996,6 +908,9 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             날짜별이자 판매처별로 배정되므로, 한 사이트에서 매진된 날짜가 모든 곳에서 매진된 것은 아닙니다.
           </p>
         </section>
+
+        {/* F03 (25 Dec 2026): moved here from the opening (eSIM card). */}
+        <BookingEsimCard />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>구매 방법</span>
@@ -1037,7 +952,7 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ 익스프레스 패스 페이지</a>.
             판매처와 판매 기간은 USJ의 2025년 4월 21일 구매 기간 안내에서, 여행사를 통한 슈퍼 닌텐도 월드 입장은
             USJ 시간 지정 입장 페이지에서 확인했습니다. 둘 다 {CHECKED_USJ} 확인. 어느 판매처를 쓰든 패스는 날짜
-            지정이고 변경과 환불이 제한됩니다. 날짜를 확정하기 전에 아래 FAQ의 취소 관련 항목을 보세요.
+            지정이고, USJ 공식 페이지에 따르면 적힌 날짜에만 유효하며 시간 지정 어트랙션에 늦어도 환불·변경이 없습니다.
           </p>
           <div className={styles.stepsList} style={{ marginTop: "1.5rem" }}>
             {steps.map((step, i) => (
@@ -1051,6 +966,27 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             ))}
           </div>
         </section>
+
+        {/* F03 (25 Dec 2026): moved here from the opening (Express Pass buttons). */}
+        <div className={styles.verdictBox}>
+          <div className={styles.verdictHeader}>
+            <span className={styles.verdictLabel}>익스프레스 패스</span>
+          </div>
+          <div className={styles.verdictBody}>
+            <p className={styles.verdictText}>
+              익스프레스 패스는 입장권이 아닌 추가 상품입니다. 같은 날짜의 스튜디오 패스가 필요하고, 하루 판매
+              수량이 정해져 있습니다. 방문 날짜에 맞춰 선택하세요.
+            </p>
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
+              <KlookLink href={koUsjExpressPass.url} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
+                USJ 익스프레스 패스 →
+              </KlookLink>
+            </div>
+            <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+              <GygCompareButton slug={GYG_SLUG} listing={gygUsjExpressPass} label="익스프레스 패스를 GetYourGuide에서 비교 →" />
+            </div>
+          </div>
+        </div>
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>당일 구매</span>
@@ -1091,6 +1027,9 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           </p>
         </section>
 
+        {/* F03 (25 Dec 2026): moved here from the opening (data for the QR ticket and app). */}
+        <ArrivalQuickBlock simbye placement="usj-esim-top" lead="파크에서 쓸 데이터 — QR 티켓과 USJ 공식 앱:" />
+
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>슈퍼 닌텐도 월드</span>
           <h2 className={styles.sectionTitle}>익스프레스 패스에 슈퍼 닌텐도 월드가 포함되나요?</h2>
@@ -1109,6 +1048,13 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             처리하는 것은 충분히 피할 수 있는 문제입니다.
           </p>
         </section>
+
+        {/* F03 (25 Dec 2026): moved here from the opening (same-day bookings with the Express Pass). */}
+        <KlookSameDayCards
+          heading="익스프레스 패스와 같은 날 예약할 것: 유니버설시티 호텔·하루카·eSIM"
+          cards={koExpressSameDayCards(sameDayPrep)}
+          adPlacement="express-same-day"
+        />
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>어디에 묵을까</span>
@@ -1136,6 +1082,9 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           </p>
         </section>
 
+        {/* F03 (25 Dec 2026): moved here from the opening (same-day bookings). */}
+        <KlookSameDayCards heading="같은 날 예약할 것: USJ 공식 호텔·오사카 투어·패스·공항 버스" cards={koUsjSameDayCards(sameDayPrep)} />
+
         <KlookStayAreas
           heading="USJ 호텔 검색, 지역별로"
           intro="어떤 객실이 남아 있고 얼마인지는 날짜별 문제이므로, 각 지역은 클룩의 해당 지역 호텔 검색으로 바로 연결됩니다. 스튜디오 패스의 날짜를 넣고 유니버설시티와 JR 쪽 거점 한 곳을 비교해 보세요. 한가한 평일에는 보통 가격 차이이고, 기념일 주말에는 보통 객실이 있느냐의 차이입니다."
@@ -1154,8 +1103,8 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           <p className={styles.bodyText}>
             <strong>간사이 공항</strong>에서 시내로 들어가는 합리적인 방법은 두 가지이고, 둘 다 파크까지 바로
             가지는 않습니다. JR 서일본의 하루카는 공항에서 덴노지, 오사카, 신오사카, 교토까지 환승 없이 갑니다.
-            할인 편도 티켓은 단기 체류로 입국한 외국 여권 소지자에게만 판매되며, 2026년 10월 31일까지 덴노지
-            ¥1,300, 오사카·신오사카 ¥1,800이고 2026년 11월 1일부터 각각 ¥1,600과 ¥1,900으로 인상되며, 어린이는 반액입니다.
+            할인 편도 티켓은 단기 체류로 입국한 외국 여권 소지자에게만 판매되며, 2026년 11월 1일 인상 후 덴노지
+            ¥1,600, 오사카·신오사카 ¥1,900(그 전 ¥1,300·¥1,800)이고, 어린이는 반액입니다.
             난카이 라피트는 환승 없이 난바까지 최소 34분이며, 보통 운임에 더해 어른 ¥700, 어린이 ¥350의 특급권이
             필요합니다. 차내에서 사면 ¥300 더 비싸고, 티켓리스로 사면 ¥150 저렴합니다. JR 서일본과 난카이 수치,
             둘 다 {CHECKED} 확인. 어느 쪽이든 그다음 환상선으로 니시쿠조까지 가서 유메사키선으로 갈아탑니다.
@@ -1204,6 +1153,15 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             가이드에 정리했습니다.
           </p>
         </section>
+
+        {/* F03 (25 Dec 2026): moved here from the opening (Osaka evening and airport train). */}
+        {/* 15 Dec 2026 (task-jtk-20261215-P01): as on the English page — 6.5% tours and the 5% Rapi:t,
+            then the Simbye / Japan Wireless eSIM line. GA4 placements usj-after-park / usj-esim-top. */}
+        <KlookSameDayCards
+          heading="파크 일정 전후의 오사카 저녁과 공항 열차"
+          cards={koAfterParkCards(sameDayPrep)}
+          adPlacement="usj-after-park"
+        />
 
         <KlookTripPrep
           label="파크 방문 전후"

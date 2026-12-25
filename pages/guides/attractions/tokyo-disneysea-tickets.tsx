@@ -51,6 +51,8 @@ import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
  */
 const ROUTE = "/guides/attractions/tokyo-disneysea-tickets";
 const LAST_CHECKED = "2026-12-06";
+// F03 (25 Dec 2026): price calendar (as of 11:20 a.m. / 11:35 a.m., 25 Dec 2026) and the closure list re-read.
+const PRICE_CHECKED = "2026-12-25";
 const CAL_URL = "https://www.tokyodisneyresort.jp/en/ticket/index.html";
 const CAL_DEC_URL = "https://www.tokyodisneyresort.jp/en/ticket/index/202612/";
 const ATTR_URL = "https://www.tokyodisneyresort.jp/en/tds/attraction.html";
@@ -65,14 +67,13 @@ const noteStyle = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-m
 
 /** Price by date, adult / junior (12–17) / child (4–11). First row is the answer. */
 const priceRows: ReactNode[][] = [
-  ["Answer: any date, 6 Dec 2026 – 3 Apr 2027", "¥8,900–¥12,400", "¥7,400–¥10,200", "¥5,300–¥5,900", "Varies by date"],
-  ["December 2026 weekdays (7–11, 14–18, 21–23 Dec)", "¥10,900", "¥9,000", "¥5,600", "On sale"],
-  ["December Sundays (6, 13, 20), 24 Dec and 27–31 Dec", "¥11,900", "¥9,800", "¥5,900", "On sale"],
-  ["12, 19, 25 and 26 December (highest)", "¥12,400", "¥10,200", "¥5,900", "On sale"],
+  ["Answer: any date, 25 Dec 2026 – 3 Apr 2027", "¥8,900–¥12,400", "¥7,400–¥10,200", "¥5,300–¥5,900", "Varies by date"],
+  ["27–31 December 2026", "¥11,900", "¥9,800", "¥5,900", "On sale"],
+  ["25 and 26 December (highest)", "¥12,400", "¥10,200", "¥5,900", "On sale"],
   ["1–3 January 2027", "¥11,900", "¥9,800", "¥5,900", "On sale"],
   ["6–8 January (lowest)", "¥8,900", "¥7,400", "¥5,300", "On sale"],
-  ["January–March weekdays (and 4, 5, 11 Jan)", "¥9,900", "¥8,200", "¥5,600", "On sale to 6 Feb; later dates open daily at 14:00 JST"],
-  ["January–March weekends, and 20–26 March", "¥10,900", "¥9,000", "¥5,600", "On sale to 6 Feb; later dates open daily at 14:00 JST"],
+  ["January–March weekdays (and 4, 5, 11 Jan, 11 and 23 Feb)", "¥9,900", "¥8,200", "¥5,600", "On sale to 24 Feb; later dates open daily at 14:00 JST"],
+  ["January–March weekends, and 20–26 March", "¥10,900", "¥9,000", "¥5,600", "On sale to 24 Feb; later dates open daily at 14:00 JST"],
   ["27 March – 3 April (spring holidays)", "¥11,900", "¥9,800", "¥5,900", "Not on sale yet"],
 ];
 
@@ -100,7 +101,7 @@ const areaRows: ReactNode[][] = [
   ["American Waterfront", "Toy Story Mania!, Tower of Terror (\"Level 13\" version 13 Jan – 31 Mar 2027)", "Both are on Premier Access"],
   ["Port Discovery", "Nemo & Friends SeaRider, DisneySea Electric Railway", "Electric Railway closed 8 Jan – 10 Feb 2027"],
   ["Lost River Delta", "Indiana Jones Adventure: Temple of the Crystal Skull, Raging Spirits", "Raging Spirits closed 17 Mar – 10 Apr 2027"],
-  ["Arabian Coast", "Sindbad's Storybook Voyage, The Magic Lamp Theater", "Magic Lamp closed 8–22 Dec 2026"],
+  ["Arabian Coast", "Sindbad's Storybook Voyage, The Magic Lamp Theater", "Sindbad closed 17 Mar – 16 Apr 2027"],
   ["Mermaid Lagoon", "The Whirlpool, Blowfish Balloon Race, Ariel's Playground (indoor)", "The small-children area; Ariel's Playground closed 5 Jan – 15 Feb 2027"],
   ["Mysterious Island (inside the volcano)", "Journey to the Center of the Earth, 20,000 Leagues Under the Sea", "Journey closed 8 Jan – 8 Mar 2027"],
 ];
@@ -119,7 +120,6 @@ const dpaRows: ReactNode[][] = [
 /** Closures that change a 2026–27 visit. First row is the answer. */
 const closureRows: ReactNode[][] = [
   ["Answer: for every big ride, go before 8 Jan or after 8 Mar 2027", "Journey to the Center of the Earth is the only headline ride closed for weeks this winter"],
-  ["The Magic Lamp Theater", "8–22 December 2026"],
   ["Ariel's Playground", "5 January – 15 February 2027"],
   ["Journey to the Center of the Earth", "8 January – 8 March 2027"],
   ["DisneySea Electric Railway (both stations)", "8 January – 10 February 2027"],
@@ -133,7 +133,7 @@ const closureRows: ReactNode[][] = [
 const faqItems = [
   {
     q: "How much is a Tokyo DisneySea ticket?",
-    a: `An adult Tokyo DisneySea 1-Day Passport costs ¥8,900 to ¥12,400 depending on the date on Tokyo Disney Resort's official price calendar (6 December 2026 to 3 April 2027): ¥10,900 to ¥12,400 in December 2026, ¥8,900 on 6–8 January 2027 and ¥9,900 on most weekdays from January to March. Juniors (12–17) pay ¥7,400 to ¥10,200, children (4–11) ¥5,300 to ¥5,900, and ages 3 and under are free. Last checked: ${LAST_CHECKED}.`,
+    a: `An adult Tokyo DisneySea 1-Day Passport costs ¥8,900 to ¥12,400 depending on the date on Tokyo Disney Resort's official price calendar (25 December 2026 to 3 April 2027): ¥11,900 to ¥12,400 for 25–31 December 2026, ¥8,900 on 6–8 January 2027 and ¥9,900 on most weekdays from January to March. Juniors (12–17) pay ¥7,400 to ¥10,200, children (4–11) ¥5,300 to ¥5,900, and ages 3 and under are free. Last checked: ${PRICE_CHECKED}.`,
   },
   {
     q: "How do I book Tokyo DisneySea tickets?",
@@ -145,7 +145,7 @@ const faqItems = [
   },
   {
     q: "What is the cheapest day to visit Tokyo DisneySea?",
-    a: `6, 7 and 8 January 2027, at ¥8,900 for an adult — the lowest price on the official calendar from December 2026 to early April 2027. Most weekdays from 4 January to mid-March are ¥9,900, weekends ¥10,900, and 12, 19, 25 and 26 December the highest at ¥12,400. Journey to the Center of the Earth is closed from 8 January to 8 March 2027. Last checked: ${LAST_CHECKED}.`,
+    a: `6, 7 and 8 January 2027, at ¥8,900 for an adult — the lowest price on the official calendar from late December 2026 to early April 2027. Most weekdays from 4 January to mid-March are ¥9,900, weekends ¥10,900, and 25 and 26 December the highest at ¥12,400. Journey to the Center of the Earth is closed from 8 January to 8 March 2027. Last checked: ${PRICE_CHECKED}.`,
   },
   {
     q: "Can you do Tokyo Disneyland and DisneySea in one day?",
@@ -325,12 +325,12 @@ export default function TokyoDisneySeaTicketsPage({ updated }: { updated: PageUp
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             A <strong>Tokyo DisneySea 1-Day Passport costs an adult ¥8,900 to ¥12,400</strong>, set per date on Tokyo
-            Disney Resort&apos;s official calendar: ¥10,900 to ¥12,400 in December 2026, ¥8,900 on 6–8 January 2027 and
+            Disney Resort&apos;s official calendar: ¥11,900 to ¥12,400 for 25–31 December 2026, ¥8,900 on 6–8 January 2027 and
             ¥9,900 on most weekdays from January to March (juniors ¥7,400–¥10,200, children ¥5,300–¥5,900).{" "}
             <strong>Tickets are sold only online</strong> — on the official website or app from 14:00 Japan time two
             months before the date, or through an authorised seller such as Klook — and none are sold at the gate.
             Fantasy Springs needs no extra ticket: any guest in the park can enter and ride by waiting in line, or pay
-            ¥2,000–¥2,500 for Disney Premier Access. Prices, sale times and rules checked on the resort&apos;s own pages on{" "}
+            ¥2,000–¥2,500 for Disney Premier Access. Prices re-checked on the resort&apos;s own calendar on {PRICE_CHECKED}; sale times and rules on{" "}
             {LAST_CHECKED}.
           </p>
           <p className={styles.bodyText}>
@@ -382,21 +382,8 @@ export default function TokyoDisneySeaTicketsPage({ updated }: { updated: PageUp
                 Check Tokyo DisneySea tickets on Klook →
               </KlookLink>
             </div>
-            {/* The park ticket pays 2%: the same-day hotel (6.5%), airport bus (5%) and eSIM (20%) sit directly under it. */}
-            <KlookSameDayCards
-              heading="Book the DisneySea Day Around the Ticket: Hotel, Airport Bus, eSIM"
-              cards={tokyoDisneySeaSameDayCards}
-              footnote={
-                <>
-                  Disney Hotels, Official Hotels and which ones give early entry to DisneySea are compared in{" "}
-                  <Link href="/guides/attractions/tokyo-disney-hotels">Tokyo Disney hotels</Link>.
-                </>
-              }
-            />
           </div>
         </div>
-
-        <EsimCtaTop />
 
         {/* Q1 — price */}
         <section className={styles.comparisonSection}>
@@ -405,14 +392,14 @@ export default function TokyoDisneySeaTicketsPage({ updated }: { updated: PageUp
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             ¥8,900 to ¥12,400 for an adult 1-Day Passport, depending on the date — the resort uses variable pricing,
             and Tokyo Disneyland is priced the same on every date. The evening tickets are cheaper: the After 5 Passport
-            (weekdays, from 17:00) is ¥6,600 for an adult on December weekdays, and the After 3 Passport (weekends and
-            holidays, from 15:00) ¥9,500–¥9,900 on December weekends.
+            (weekdays, from 17:00) is ¥6,000 for an adult on most January–February weekdays, and the After 3 Passport
+            (weekends and holidays, from 15:00) ¥8,700 on January–February weekends.
           </p>
           <Table head={["Dates (Tokyo DisneySea)", "Adult (18+)", "Junior (12–17)", "Child (4–11)", "Sale status"]} rows={priceRows} />
           <p className={styles.bodyText} style={noteStyle}>
-            <strong>Last checked: {LAST_CHECKED}</strong> · Source: <Source href={CAL_URL}>tokyodisneyresort.jp/en/ticket/</Source>{" "}
+            <strong>Last checked: {PRICE_CHECKED}</strong> · Source: <Source href={CAL_URL}>tokyodisneyresort.jp/en/ticket/</Source>{" "}
             and the monthly calendars from <Source href={CAL_DEC_URL}>/en/ticket/index/202612/</Source> to 202703, as of
-            2:20 p.m. on 6 December 2026. Ages 3 and under are free. Dates from 7 February 2027 show a price but open
+            11:20–11:35 a.m. on 25 December 2026. Ages 3 and under are free. Dates from 25 February 2027 show a price but open
             for sale one day at a time, at 14:00 JST two months before; prices are set by the resort and can change.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -475,19 +462,31 @@ export default function TokyoDisneySeaTicketsPage({ updated }: { updated: PageUp
           </p>
         </section>
 
+        {/* Same-day hotel, airport bus and eSIM cards; F03 (25 Dec 2026): moved from the opening. */}
+        <KlookSameDayCards
+          heading="Book the DisneySea Day Around the Ticket: Hotel, Airport Bus, eSIM"
+          cards={tokyoDisneySeaSameDayCards}
+          footnote={
+            <>
+              Disney Hotels, Official Hotels and which ones give early entry to DisneySea are compared in{" "}
+              <Link href="/guides/attractions/tokyo-disney-hotels">Tokyo Disney hotels</Link>.
+            </>
+          }
+        />
+
         {/* Q4 — best days */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Best days</span>
           <h2 className={styles.sectionTitle}>What Are the Best Days to Visit Tokyo DisneySea in 2026–27?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             On price, 6–8 January 2027 (¥8,900) and then the ¥9,900 weekdays from January to mid-March; the resort
-            publishes no crowd forecast, but its calendar charges the most on December Saturdays and Christmas (¥12,400)
+            publishes no crowd forecast, but its calendar charges the most on 25–26 December (¥12,400)
             and the New Year and spring holidays (¥11,900). Check the closures before you settle on a winter date: Journey
             to the Center of the Earth is shut from 8 January to 8 March 2027.
           </p>
           <Table head={["Closure or change", "Dates"]} rows={closureRows} />
           <p className={styles.bodyText} style={noteStyle}>
-            <strong>Last checked: {LAST_CHECKED}</strong> · Source: <Source href={ATTR_URL}>Tokyo DisneySea attractions —
+            <strong>Last checked: {PRICE_CHECKED}</strong> · Source: <Source href={ATTR_URL}>Tokyo DisneySea attractions —
             Temporary Closure of Park Facilities</Source>, and the hours per date on the{" "}
             <Source href={CAL_DEC_URL}>official ticket calendar</Source>. Normal hours are 9:00–21:00. Closures are set by
             the resort and can be added or moved.
@@ -551,6 +550,9 @@ export default function TokyoDisneySeaTicketsPage({ updated }: { updated: PageUp
             ))}
           </div>
         </section>
+
+        {/* F03 (25 Dec 2026): moved from the opening. */}
+        <EsimCtaTop />
 
         {/* Related articles */}
         <section className={styles.relatedSection}>

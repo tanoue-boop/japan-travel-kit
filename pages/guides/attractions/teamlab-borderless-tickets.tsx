@@ -38,7 +38,7 @@ const SAME_DAY_CARDS = borderlessSameDayCards("en", teamlabBorderlessTripPrep())
 const P = PRICES.teamlabBorderless;
 const CHECKED_ISO = "2026-12-07";
 const CHECKED = checkedLabel(CHECKED_ISO);
-const HOURS_CHECKED_ISO = "2026-12-07";
+const HOURS_CHECKED_ISO = "2026-12-25"; // F03: hours, shorter/longer days and closed days re-read on teamlab.art
 const HOURS_CHECKED = checkedLabel(HOURS_CHECKED_ISO);
 const OFFICIAL_URL = "https://www.teamlab.art/e/tokyo/";
 const FAQ_URL = "https://www.teamlab.art/faq/tokyo/";
@@ -113,12 +113,12 @@ const saleRows = [
   },
   {
     item: "Worked example",
-    detail: "Visiting in January 2027 → sales open around 1 November 2026; February 2027 → around 1 December 2026",
+    detail: "Visiting in April 2027 → sales open around 1 February 2027; May 2027 → around 1 March 2027",
     source: "The FAQ rule applied",
   },
   {
     item: "March 2027 dates",
-    detail: "On sale at 12:00 on 24 December 2026 (tentative), per the official ticket store on 7 December 2026",
+    detail: "Set for 12:00 on 24 December 2026 (tentative) by the official ticket store, as read on 7 December 2026",
     source: "Ticket store",
   },
   {
@@ -161,12 +161,12 @@ const hoursRows = [
   { item: "Last entry", detail: "One hour before closing — a 21:00 close means in by 20:00", source: `teamlab.art, ${HOURS_CHECKED}` },
   {
     item: "Shorter and longer days",
-    detail: "22:00 close on 26–30 December 2026; 17:00 close on 9 and 16 February 2027",
+    detail: "22:00 close on 26–30 December 2026 and on 21 and 24–31 March 2027; 17:00 close on 9 and 16 February 2027",
     source: `teamlab.art, ${HOURS_CHECKED}`,
   },
   {
     item: "Closed days",
-    detail: "Tuesday 8 December 2026; Wednesday 13 January, Tuesday 19 January, Tuesday 2 February, and Wednesday 17–Thursday 18 February 2027",
+    detail: "Wednesday 13 January, Tuesday 19 January, Tuesday 2 February, Wednesday 17–Thursday 18 February, and Tuesday 16 and Tuesday 23 March 2027",
     source: `teamlab.art, ${HOURS_CHECKED}`,
   },
   {
@@ -280,40 +280,6 @@ const buyingRows = [
   },
 ];
 
-const whoFor = [
-  {
-    title: "Buy on the official site if…",
-    desc: "You want the lowest base price and the most flexibility on dates. teamLab lets you change the date of an officially bought ticket up to three times, which is useful if your Tokyo itinerary is still moving around.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4 4h16v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
-        <path d="M8 9h8M8 13h5" />
-      </svg>
-    ),
-  },
-  {
-    title: "Buy on Klook if…",
-    desc: "You'd rather check out in your own currency, in English, with a card issued outside Japan and an e-ticket in the app alongside your other bookings. teamLab's ticket notes say tickets are sold on its official website and on online booking sites, and Klook is one of those sites — check the option's own change terms before paying.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="6" width="20" height="12" rx="2" />
-        <path d="M14 6v12" strokeDasharray="2 2" />
-        <path d="M6 10h4M6 14h4" />
-      </svg>
-    ),
-  },
-  {
-    title: "Don't plan on buying at the door if…",
-    desc: "You have one fixed day for Borderless. On-site tickets cost ¥200 more for an adult and only exist while slots remain, and teamLab itself warns that tickets can sell out.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 8v4M12 16h.01" />
-      </svg>
-    ),
-  },
-];
-
 // How to book, as two numbered lists for the two official sales sites (teamLab names only
 // its own ticket site and Klook) — 28 Nov 2026, R02 third pass, replacing the side-by-side
 // table of 20 Nov. The official steps are teamLab's own FAQ and ticket notes (read
@@ -422,7 +388,7 @@ const faqItems = [
   },
   {
     q: "When do teamLab Borderless tickets go on sale?",
-    a: `Around the 1st of the month, two months before your admission date — February 2027 is on sale now, and the official ticket store says March 2027 goes on sale at 12:00 on 24 December 2026 (tentative). teamLab's FAQ, read on ${CHECKED}, says tickets can sell out and recommends buying as soon as your dates are set.`,
+    a: `Around the 1st of the month, two months before your admission date — the official ticket store set 12:00 on 24 December 2026 (tentative) as the start for March 2027 dates. teamLab's FAQ, read on ${CHECKED}, says tickets can sell out and recommends buying as soon as your dates are set.`,
   },
   {
     q: "Can I cancel or change a teamLab Borderless ticket?",
@@ -430,7 +396,7 @@ const faqItems = [
   },
   {
     q: "What if teamLab Borderless is sold out?",
-    a: `Check the official calendar for another date or admission time, and check an online booking site such as Klook. Same-day tickets are sold on the official ticket site and at the door (adult +¥200) only if any remain. On ${CHECKED} no date from 7 December 2026 to 28 February 2027 was marked sold out on the official calendar, and 7 December showed "A few left".`,
+    a: `Check the official calendar for another date or admission time, and check an online booking site such as Klook. Same-day tickets are sold on the official ticket site and at the door (adult +¥200) only if any remain.`,
   },
 ];
 
@@ -560,6 +526,52 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
           comparison answers that; this page is about booking Borderless itself.
         </p>
 
+        {/* Quick Answer Box — F03 (25 Dec 2026): moved up under the answer as the one main CTA; GetYourGuide stays further down. */}
+        <div className={styles.verdictBox}>
+          <div className={styles.verdictHeader}>
+            <span className={styles.verdictLabel}>Quick Answer</span>
+          </div>
+          <div className={styles.verdictBody}>
+            <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>Adult ticket</p>
+                <p className={styles.verdictStatValue}>¥3,400–¥5,800</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>Entry</p>
+                <p className={styles.verdictStatValue}>Date + time slot</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>Time needed</p>
+                <p className={styles.verdictStatValue}>About 1.5–2 hours</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>On sale</p>
+                <p className={styles.verdictStatValue}>~1st of the month, 2 months ahead</p>
+              </div>
+            </div>
+            <p className={styles.verdictText}>
+              <strong>In short:</strong> Adult admission starts from ¥3,400 and is dynamically priced, so your
+              date and slot decide the final figure. Tickets are date- and time-specified, cannot be cancelled,
+              and can sell out; buying on site costs ¥200 more for an adult and depends on slots being left. The
+              museum is open roughly 08:30–21:00 with last entry an hour before closing. Allow 1.5–2 hours, and get there via Kamiyacho
+              (Hibiya line, 2 minutes on foot) or Roppongi-itchome (Namboku line, 6 minutes) — both connect
+              underground. Buy on the official site for the base price and up to three free date changes; buy
+              through Klook for an English, own-currency checkout that accepts foreign cards.
+            </p>
+            <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+              <KlookLink href={BORDERLESS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+                Book teamLab Borderless tickets →
+              </KlookLink>
+            </div>
+            <p className={styles.bodyText} style={{ marginTop: "0.75rem", marginBottom: 0, fontSize: "0.82rem", color: "var(--text-muted)" }}>
+              Prices and booking rules on this page were read from the official teamLab site on {CHECKED}; hours
+              and closed dates on {HOURS_CHECKED}. Borderless uses dynamic pricing and a shifting calendar, so
+              confirm both for your own date at checkout.
+            </p>
+          </div>
+        </div>
+
         {/* How to book — the landing query as a question, answered with two numbered lists
             (official site: 5 steps, Klook: 4 steps) straight under the answer paragraph. The
             Klook ticket button and the same-day bookings sit directly under it. */}
@@ -600,62 +612,6 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
             </KlookLink>
           </div>
         </section>
-
-        {/* Directly under the booking steps and the Borderless CTA: what else to book for the same day.
-            Cards since 6 Dec 2026 (task-jtk-20261206-04): night tour and Roppongi hotels 6.5%,
-            Tokyo Subway Ticket 5%, eSIM 20%; GA4 placement "same-day-cards". */}
-        <KlookSameDayCards heading="What else should you book for a teamLab Borderless day?" cards={SAME_DAY_CARDS} />
-
-        {/* Quick Answer Box */}
-        <div className={styles.verdictBox}>
-          <div className={styles.verdictHeader}>
-            <span className={styles.verdictLabel}>Quick Answer</span>
-          </div>
-          <div className={styles.verdictBody}>
-            <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Adult ticket</p>
-                <p className={styles.verdictStatValue}>¥3,400–¥5,800</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Entry</p>
-                <p className={styles.verdictStatValue}>Date + time slot</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Time needed</p>
-                <p className={styles.verdictStatValue}>About 1.5–2 hours</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>On sale</p>
-                <p className={styles.verdictStatValue}>~1st of the month, 2 months ahead</p>
-              </div>
-            </div>
-            <p className={styles.verdictText}>
-              <strong>In short:</strong> Adult admission starts from ¥3,400 and is dynamically priced, so your
-              date and slot decide the final figure. Tickets are date- and time-specified, cannot be cancelled,
-              and can sell out; buying on site costs ¥200 more for an adult and depends on slots being left. The
-              museum is open roughly 08:30–21:00 with last entry an hour before closing. Allow 1.5–2 hours, and get there via Kamiyacho
-              (Hibiya line, 2 minutes on foot) or Roppongi-itchome (Namboku line, 6 minutes) — both connect
-              underground. Buy on the official site for the base price and up to three free date changes; buy
-              through Klook for an English, own-currency checkout that accepts foreign cards.
-            </p>
-            <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-              <KlookLink href={BORDERLESS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-                Book teamLab Borderless tickets →
-              </KlookLink>
-              <GygCompareButton slug="teamlab-borderless-tickets" listing={gygTeamlabBorderless} />
-            </div>
-            <p className={styles.bodyText} style={{ marginTop: "0.75rem", marginBottom: 0, fontSize: "0.82rem", color: "var(--text-muted)" }}>
-              Prices and booking rules on this page were read from the official teamLab site on {CHECKED}; hours
-              and closed dates on {HOURS_CHECKED}. Borderless uses dynamic pricing and a shifting calendar, so
-              confirm both for your own date at checkout.
-            </p>
-          </div>
-        </div>
-
-        <BookingEsimCard />
-
-        <EsimCtaTop />
 
         {/* Prices — the heading is the search query, and the first sentence is the answer. */}
         <section className={styles.comparisonSection}>
@@ -764,6 +720,9 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
           </p>
         </section>
 
+        {/* F03 (25 Dec 2026): moved from the opening. */}
+        <BookingEsimCard />
+
         {/* What it is */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>What you&apos;re buying</span>
@@ -808,6 +767,11 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
             the art.
           </p>
         </section>
+
+        {/* F03 (25 Dec 2026): moved from the opening. Same-day cards: what else to book for the same day.
+            Cards since 6 Dec 2026 (task-jtk-20261206-04): night tour and Roppongi hotels 6.5%,
+            Tokyo Subway Ticket 5%, eSIM 20%; GA4 placement "same-day-cards". */}
+        <KlookSameDayCards heading="What else should you book for a teamLab Borderless day?" cards={SAME_DAY_CARDS} />
 
         {/* The booking decision: when to buy, whether the door is an option, and what
             moving a ticket costs. The CTA sits directly after it, because this is the
@@ -977,21 +941,6 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
           </p>
         </section>
 
-        {/* Which route suits you */}
-        <section className={styles.whoForSection}>
-          <span className={styles.sectionLabel}>Which route suits you</span>
-          <h2 className={styles.sectionTitle}>How Should You Buy?</h2>
-          <div className={styles.whoForGrid}>
-            {whoFor.map((item) => (
-              <div key={item.title} className={styles.whoForCard}>
-                <div className={styles.whoForIcon}>{item.icon}</div>
-                <p className={styles.whoForTitle}>{item.title}</p>
-                <p className={styles.whoForDesc}>{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
         <p className={styles.bodyText}>
           Ready to lock a slot in?{" "}
           <KlookLink href={BORDERLESS_URL} target="_blank" rel="sponsored nofollow noopener">
@@ -1102,6 +1051,9 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
             covers the lines in more detail.
           </p>
         </section>
+
+        {/* F03 (25 Dec 2026): moved from the opening. */}
+        <EsimCtaTop />
 
         <EsimCtaBottom />
 

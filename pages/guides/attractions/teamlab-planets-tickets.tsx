@@ -39,6 +39,7 @@ const PLANETS_URL = teamlabPlanetsTicketUrl;
 // length, so those two say "Not stated officially" and the time to allow is labelled ours.
 const P = PRICES.teamlabPlanets;
 const CHECKED = checkedLabel(P.checked);
+const RECHECKED_ISO = "2026-12-25";
 
 const priceRows = [
   {
@@ -73,7 +74,7 @@ const priceRows = [
 const hoursRows = [
   { item: "Opening hours", detail: "08:00–22:00; 08:00–20:30 from Thursday 31 December to Saturday 2 January", source: `teamlab.art, ${CHECKED}` },
   { item: "Last entry", detail: "One hour before closing", source: `teamlab.art, ${CHECKED}` },
-  { item: "Closed days", detail: "Thursday 3 December 2026, Thursday 14 January and Thursday 4 February 2027", source: `teamlab.art, ${CHECKED}` },
+  { item: "Closed days", detail: "Thursday 14 January and Thursday 4 February 2027", source: `teamlab.art, ${RECHECKED_ISO}` },
   { item: "Run", detail: "7 July 2018 to the end of 2027", source: `teamlab.art, ${CHECKED}` },
   {
     item: "Admission time",
@@ -103,7 +104,7 @@ const hoursRows = [
 // difference the official store claims for the Premium Pass is the entry queue.
 const ticketChoice = [
   {
-    title: "Entrance Pass — ¥3,600–¥5,800 for an adult (Dec–Jan)",
+    title: "Entrance Pass — ¥3,600–¥5,800 for an adult (late Dec–Feb)",
     desc: `The normal ticket, and the one almost everyone wants. It fixes a date and an admission time, and the official store prices each combination separately, so the date you pick matters more than the seller you pick. Read on ${CHECKED}.`,
   },
   {
@@ -138,14 +139,17 @@ const prepRows = [
 // Premium Pass changes until 08:00 on the day (store Help page).
 // Re-read 8 Dec 2026 (C01): store calendar ¥3,600–¥5,800 for 10 Dec–31 Jan, most dates to
 // 13 Jan marked "few left"; teamlab.art hours, closed days and ¥3,800 headline unchanged.
-const RECHECKED_ISO = "2026-12-08";
+// F03 (25 Dec 2026): store calendar re-read for 26 Dec 2026 – 28 Feb 2027 (adult ¥3,600–¥5,800; 26 Dec–2 Jan
+// ¥4,600–¥5,800, 3 Jan ¥4,200–¥5,400, other January dates ¥3,800–¥5,200, 25 Jan–14 Feb ¥3,600–¥4,800,
+// 15–22 Feb ¥3,800–¥5,000; nearly every date to 19 Jan "few left"); teamlab.art hours and closed days unchanged
+// apart from 3 Dec having passed. (RECHECKED_ISO is declared next to CHECKED above.)
 const OFFICIAL_URL = "https://www.teamlab.art/e/planets/";
 const STORE_URL = "https://teamlabplanets.dmm.com/en/ticket";
 
 const faqItems = [
   {
     q: "How much are teamLab Planets tickets in 2026?",
-    a: "On the official ticket store's calendar, checked on 8 Dec 2026, an adult pays ¥3,600–¥5,800 between 10 December 2026 and 31 January 2027 depending on the date and admission time: ¥3,800–¥5,000 on most December and January dates, ¥4,200–¥5,400 from 19 to 25 December, ¥4,600–¥5,800 from 26 December to 2 January, and ¥3,600–¥4,800 on 25–31 January. Children aged 4–12 pay ¥1,500 and junior and senior high school students ¥2,800 on every date; children 3 and under are free, and the Premium Pass is ¥12,000.",
+    a: "On the official ticket store's calendar, checked on 25 Dec 2026, an adult pays ¥3,600–¥5,800 between 26 December 2026 and 28 February 2027 depending on the date and admission time: ¥4,600–¥5,800 from 26 December to 2 January, ¥3,800–¥5,200 on most other January dates, ¥3,600–¥4,800 from 25 January to 14 February, and ¥3,800–¥5,000 from 15 to 22 February. Children aged 4–12 pay ¥1,500 and junior and senior high school students ¥2,800 on every date; children 3 and under are free, and the Premium Pass is ¥12,000.",
   },
   {
     q: "Can you buy teamLab Planets tickets at the door?",
@@ -157,12 +161,12 @@ const faqItems = [
   },
   {
     q: "Do teamLab Planets tickets sell out?",
-    a: "Individual admission times do. On 8 Dec 2026 the official calendar marked almost every date from 10 December to 13 January as \"few left\", and 14 January (a closed day) had no stock; there is no door sale to fall back on. Book once your dates are fixed; an Entrance Pass can be moved up to 2 hours before its admission time, three changes at most.",
+    a: "Individual admission times do. On 25 Dec 2026 the official calendar marked almost every date from 26 December to 19 January as \"few left\", and 14 January and 4 February (closed days) had no stock; there is no door sale to fall back on. Book once your dates are fixed; an Entrance Pass can be moved up to 2 hours before its admission time, three changes at most.",
   },
   {
     // C01 (30 Nov 2026): replaces "How long do you need" (still answered in the hours table).
     q: "Is Klook cheaper than the official teamLab ticket store?",
-    a: "Not as a rule. The official teamLab Planets TOKYO ticket store (teamlabplanets.dmm.com) charges an adult ¥3,600–¥5,800 by date and admission time for December 2026 to January 2027, and Klook's teamLab Planets ticket starts from US$22.59 and also prices by date. Compare the same date and slot on both; Klook is one of the sellers the official store names. Checked 30 Nov 2026.",
+    a: "Not as a rule. The official teamLab Planets TOKYO ticket store (teamlabplanets.dmm.com) charges an adult ¥3,600–¥5,800 by date and admission time for late December 2026 to February 2027 (checked 25 Dec 2026), and Klook's teamLab Planets ticket starts from US$22.59 and also prices by date. Compare the same date and slot on both; Klook is one of the sellers the official store names. Checked 30 Nov 2026.",
   },
 ];
 
@@ -305,14 +309,12 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>teamLab Planets tickets</strong> cost an adult <strong>¥3,600–¥5,800</strong> by date and
-            admission time on the official ticket store&apos;s calendar checked on 8 Dec 2026:{" "}
-            <strong>¥3,800–¥5,000</strong> on ordinary December and January dates, <strong>¥4,200–¥5,400</strong>{" "}
-            from 19 to 25 December, <strong>¥4,600–¥5,800</strong> from 26 December to 2 January and{" "}
-            <strong>¥3,600–¥4,800</strong> from 25 January. Ages 4–12 pay a flat <strong>¥1,500</strong>, junior
-            and senior high school students ¥2,800, and children 3 and under are free. A visit takes about 1.5–2
-            hours (our planning figure — teamLab states none), and on 8 Dec the store marked nearly every date from
-            10 December to 13 January as &ldquo;few left&rdquo;, so book once your date is fixed: nothing is sold at
-            the museum. The official teamLab Planets TOKYO ticket store is <strong>{STORE_URL}</strong>, and Klook
+            admission time on the official ticket store&apos;s calendar checked on 25 Dec 2026:{" "}
+            <strong>¥4,600–¥5,800</strong> from 26 December to 2 January, <strong>¥3,800–¥5,200</strong> on most
+            other January dates and <strong>¥3,600–¥4,800</strong> from 25 January to 14 February. Ages 4–12 pay a
+            flat <strong>¥1,500</strong>, junior and senior high school students ¥2,800, and children 3 and under are
+            free. On 25 Dec the store marked nearly every date to 19 January as &ldquo;few left&rdquo;, so book once
+            your date is fixed: nothing is sold at the museum. The official teamLab Planets TOKYO ticket store is <strong>{STORE_URL}</strong>, and Klook
             is one of the three other sellers it names.
           </p>
         </section>
@@ -320,34 +322,15 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
         {/* The answer first: the table and the Klook button. */}
         <PlanetsAnswer />
 
-        {/* jtk-20261205-04: the same-day cards sit directly under the first Klook button (in
-            PlanetsAnswer), as on the ko/zh-tw/zh-cn/th editions. Until 5 Dec they were below
-            the booking steps, two sections further down. */}
-        <KlookSameDayCards
-          heading={SAME_DAY.heading}
-          cards={SAME_DAY.cards}
-          footnote={
-            <>
-              For the ride and the phone ticket: the{" "}
-              <KlookLink href={tokyoSubwayTicket.url} target="_blank" rel="sponsored nofollow noopener">Tokyo Subway Ticket</KlookLink>{" "}
-              covers the Yurakucho Line to Toyosu Station (not the Yurikamome; prices in our{" "}
-              <Link href="/guides/attractions/tokyo-subway-ticket">72-hour Tokyo Subway Ticket</Link> guide), and a{" "}
-              <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener">Klook Japan eSIM</KlookLink>{" "}
-              keeps the QR code loading at the gate.
-            </>
-          }
-        />
-
-        <EsimCtaTop />
-
         {/* Prices — the heading is the search query, and the first sentence is the answer. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Pricing</span>
           <h2 className={styles.sectionTitle}>How much are teamLab Planets tickets in 2026?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            An adult pays between <strong>¥3,600 and ¥5,800</strong> from December 2026 to January 2027,
+            An adult pays between <strong>¥3,600 and ¥5,800</strong> from late December 2026 to February 2027,
             depending on the date and the admission time; children aged 4–12 pay ¥1,500 on every date. The
-            cheapest week is 25–31 January and the dearest run is 26 December to 2 January.
+            cheapest dates run from 25 January to 14 February and the dearest from 26 December to 2 January
+            (official store calendar, 25 Dec 2026).
           </p>
           <PlanetsDatePrices />
           <p className={styles.bodyText} style={{ marginTop: "1.25rem", marginBottom: "1rem" }}>
@@ -392,7 +375,7 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
           </p>
         </section>
 
-        {/* How to book — numbered steps, then the Klook button (same-day cards are under the first button, above). */}
+        {/* How to book — numbered steps, then the same-day cards. */}
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>Step-by-step</span>
           <h2 className={styles.sectionTitle}>How do I book teamLab Planets Tokyo?</h2>
@@ -402,6 +385,22 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
           </p>
           <PlanetsBookingSteps />
         </section>
+
+        {/* jtk-20261205-04 same-day cards; F03 (25 Dec 2026): moved from the opening. */}
+        <KlookSameDayCards
+          heading={SAME_DAY.heading}
+          cards={SAME_DAY.cards}
+          footnote={
+            <>
+              For the ride and the phone ticket: the{" "}
+              <KlookLink href={tokyoSubwayTicket.url} target="_blank" rel="sponsored nofollow noopener">Tokyo Subway Ticket</KlookLink>{" "}
+              covers the Yurakucho Line to Toyosu Station (not the Yurikamome; prices in our{" "}
+              <Link href="/guides/attractions/tokyo-subway-ticket">72-hour Tokyo Subway Ticket</Link> guide), and a{" "}
+              <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener">Klook Japan eSIM</KlookLink>{" "}
+              keeps the QR code loading at the gate.
+            </>
+          }
+        />
 
         {/* Hours, slots, how long to allow — the table the rest of the day is built on. */}
         <section className={styles.comparisonSection}>
@@ -445,10 +444,6 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
           </p>
           <ul className={styles.bodyList}>
             <li><strong>Barefoot:</strong> shoes, socks and tights come off at the lockers. The experience is barefoot throughout.</li>
-            <li><strong>Water:</strong> some artworks are water spaces and the water can rise to adult knee height. Wear shorts or trousers you can roll up.</li>
-            <li><strong>Mirrored floors:</strong> skirts and wide-leg trousers are a problem — the official FAQ says underwear may be visible. Free rental shorts are available in sizes XS to 6L.</li>
-            <li><strong>With kids:</strong> bring a change of clothes. Strollers can&apos;t come inside — there&apos;s stroller parking outside, and baby carriers are accepted.</li>
-            <li><strong>Luggage:</strong> the free lockers take 23 × 34 × 37 cm. There is no cloakroom, so a suitcase gets wire-locked at the stroller parking by you.</li>
             <li><strong>Water hygiene:</strong> the official FAQ states the water is filtered constantly and its chlorine measured hourly, with sanitised towels at the exits.</li>
             <li><strong>Wheelchairs:</strong> access is available and staff explain the route; some artworks cannot be reached, and the water areas need a transfer to a special wheelchair with a companion.</li>
           </ul>
@@ -704,6 +699,9 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
             From the official ticket store and its Help pages, read on {PREP_CHECKED}.
           </p>
         </section>
+
+        {/* F03 (25 Dec 2026): moved from the opening. */}
+        <EsimCtaTop />
 
         {/* Getting there */}
         <section className={styles.bodySection}>

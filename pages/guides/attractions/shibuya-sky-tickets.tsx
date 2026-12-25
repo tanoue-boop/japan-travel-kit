@@ -172,8 +172,6 @@ const NAOJ_DEC_URL = "https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html";
 
 /** R05: Tokyo sunset in December 2026 (NAOJ, daily table) and the entry window 30–60 min before it. */
 const decemberRows = [
-  { dates: "1–13 December", sunset: "16:28", entry: "15:30–16:00" },
-  { dates: "14–19 December", sunset: "16:29–16:30", entry: "15:30–16:00" },
   { dates: "20–25 December (Christmas)", sunset: "16:31–16:33", entry: "15:35–16:00" },
   { dates: "26–31 December", sunset: "16:34–16:37", entry: "15:40–16:05" },
 ];
@@ -452,62 +450,6 @@ const faqItems = [
   },
 ];
 
-/** Further questions, shown on the page but kept out of the FAQPage schema. */
-const moreFaqItems = [
-  {
-    q: "When do Shibuya Sky sunset slots sell out?",
-    a: `Shibuya Scramble Square does not publish a sell-out time, but no slot can be bought earlier than 00:00 Japan time exactly two weeks before the date, and sunset is the slot in demand — so book it at that moment. Every sunset entry is in the ¥3,400 band, from 16:29 sunset in mid-December to 18:58 in mid-June (NAOJ 2026). If the slot has gone on the official site, check Klook, which shows its own availability. Re-checked ${LAST_CHECKED}.`,
-  },
-  {
-    q: "Is Shibuya Sky worth it?",
-    a: "If you want the open-air rooftop 229 m above the Scramble Crossing, yes — no other Tokyo deck looks straight down on it. It costs ¥2,700 before 15:00 or ¥3,400 from 15:00 online, with no time limit inside. If the budget matters more than the crossing, the Tokyo Metropolitan Government Building decks in Shinjuku are free, and Tokyo Skytree is the pick for sheer height.",
-  },
-  {
-    q: "What time is Shibuya Sky open, and when is last admission?",
-    a: `Shibuya Sky is open 10:00 to 22:30 with last admission at 21:20, on the Tokyo Metropolitan Government's official tourism listing read on ${CHECKED}. It closes on New Year's Day and may close temporarily or run shortened hours on other days. The hours matter for the price as well as the plan: the ¥2,700 band ends at 14:59 and everything from 15:00 to the 21:20 cut-off is ¥3,400.`,
-  },
-  {
-    q: "How long can you stay at Shibuya Sky?",
-    a: `As long as you like: Shibuya Sky has no time limit once you are inside, and most visitors spend about 90 minutes there, according to the Tokyo Metropolitan Government's official tourism listing read on ${LAST_CHECKED}. Your ticket fixes only the time you enter, and the deck closes at 22:30. No refund is given after entry, and the open-air rooftop can close in bad weather.`,
-  },
-  {
-    q: "Do you need to book Shibuya Sky in advance?",
-    a: "For sunset, yes — treat it as the whole decision. For a daytime or late slot, usually not, but booking still saves ¥300 a head against the counter and removes the risk that your preferred time has gone. The counter on the 14th floor does sell on the day, so a visit is not impossible without a booking; what you cannot do on the day is choose when you go up.",
-  },
-  {
-    q: "Which Shibuya Sky time slot sells out first?",
-    a: "Sunset, and by a wide margin — it is the one slot that delivers daylight, golden hour and the night cityscape in a single visit, and in Tokyo it moves from 16:29 in mid-December to 18:58 in mid-June (NAOJ, 2026), so the slot in demand changes month by month. Daytime bands are the most relaxed. Late evening is the usual fallback: same ¥3,400 band, far less competition, and the city lit up instead of the horizon.",
-  },
-  {
-    q: "Can I cancel or change a Shibuya Sky ticket?",
-    a: `Web tickets bought from the operator cancel free until the day before your visit, and on the day if the rooftop is closed at your entry time; counter tickets cannot be cancelled, and the date and time cannot be changed — you cancel and rebook. Klook's listing states free cancellation until 23:59 JST the day before. Both re-checked ${LAST_CHECKED}.`,
-  },
-  {
-    q: "Can I buy Shibuya Sky tickets with a foreign credit card?",
-    a: "Try the official site first; if the checkout declines your card, Klook sells the same timed ticket with an English checkout and e-ticket and states free cancellation until 23:59 JST the day before. For visits from 19 Nov 2026, Klook's listing asks everyone in the booking to bring the original passport whose details were entered.",
-  },
-  {
-    q: "How high is Shibuya Sky and what will you see?",
-    a: "Shibuya Sky is a rooftop observation deck about 229 metres above Shibuya, across open-air and indoor areas. From the top you get a 360-degree view over the Shibuya Scramble Crossing, Tokyo's skyline and — on clear days — Mt. Fuji. The open-air rooftop is the highlight, so dress for wind and check the weather before you go.",
-  },
-  {
-    q: "Shibuya Sky vs Skytree — which should you pick?",
-    a: `Shibuya Sky is the experience and the photo: an open-air rooftop ~229 m above the Scramble Crossing, best at sunset, at ¥2,700 before 15:00 or ¥3,400 after. Tokyo Skytree is altitude and reach: decks at 350 m and 450 m, a glass-floor section and far-distance views, from ${PRICES.tokyoSkytree.adult} for Floor 350. Choose Shibuya Sky for the crossing shot and the atmosphere, Skytree for the highest, widest panorama.`,
-  },
-  {
-    q: "Are there any free observation decks in Tokyo?",
-    a: `Yes. The Tokyo Metropolitan Government Building (Tocho) in Shinjuku has decks at about 202 m that are free to enter — the best no-cost city view in Tokyo, and a sensible swap if ¥3,400 at sunset is not where you want the budget to go. Hours and deck availability vary, so confirm before you go.`,
-  },
-  {
-    q: "Can I take a bag up to the Shibuya Sky rooftop?",
-    a: `No. Bags, rucksacks, umbrellas and selfie sticks are not allowed on the rooftop and go in the lockers on 46F first; phones and pocketable cameras are fine. Tripods and monopods can be used indoors on 46F only, and staff may stop that at busy times. From the operator's ticket FAQ as indexed on ${RULES_CHECKED}.`,
-  },
-  {
-    q: "Can you see Mt. Fuji from Shibuya Sky?",
-    a: "On a clear day, yes — though Tokyo Skytree offers the better chance thanks to its height. Visibility is weather-dependent and tends to be best in the cooler, drier months and early in the day, which is an argument for the ¥2,700 daytime band if Fuji is the reason you are going up. There is never a guarantee on any given day.",
-  },
-];
-
 const TITLE = "SHIBUYA SKY Tickets 2026: Price, Booking Time & Sunset Slots";
 const DESCRIPTION =
   "SHIBUYA SKY tickets: ¥2,700 online before 15:00, ¥3,400 from 15:00 (+¥300 at the counter). Booking opens 00:00 JST 2 weeks ahead; sunset slots go first.";
@@ -650,22 +592,6 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
             timed ticket in English with free cancellation until 23:59 JST the day before, against the official
             web ticket&apos;s free cancellation until the day before the visit — both checked on {LAST_CHECKED}.
           </p>
-          <p className={styles.bodyText}>
-            Ages 6–11 are ¥1,200 at the counter only, and children aged 5 and under enter free. Shibuya Sky
-            is open 10:00–22:30 (last admission 21:20), has no time limit inside, and most visitors spend about
-            90 minutes. Prices are Shibuya Scramble Square&apos;s own ticket revision of 27 February 2025;
-            prices, the sale window and cancellation terms were re-checked on {LAST_CHECKED} against that
-            release, the Tokyo Metropolitan Government&apos;s tourism listing and Klook&apos;s SHIBUYA SKY
-            listing.
-          </p>
-          <p className={styles.bodyText}>
-            Still deciding between decks? The{" "}
-            <Link href="/guides/attractions/tokyo-observation-decks" style={{ color: "var(--red)", fontWeight: 600 }}>
-              Shibuya Sky vs Skytree
-            </Link>{" "}
-            comparison puts SHIBUYA SKY, Tokyo Skytree, Tokyo Tower and the free Tokyo Metropolitan Government
-            Building side by side, with what to do if your slot is sold out.
-          </p>
         </section>
 
         {/* Quick Answer Box */}
@@ -697,46 +623,14 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
               sunset, book it the minute your date opens two weeks out — on the official site or on Klook,
               which checks out in English and states free cancellation until 23:59 JST the day before.
             </p>
-            {/* The Klook CTA is unchanged; GetYourGuide sells the same rooftop and sits beside it. */}
+            {/* F03 (25 Dec 2026): one main CTA in the opening; GetYourGuide stays in the buying section below. */}
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={SHIBUYA_SKY_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles.verdictBtn}>
                 Check Shibuya Sky Tickets →
               </KlookLink>
-              <GygCompareButton slug="shibuya-sky-tickets" listing={gygShibuyaSky} />
             </div>
-            {/* A34 (27 Nov 2026): the next booking of the same trip (high-EPC guides) — lib/next-booking.ts. */}
-            <NextBookingBlock region="tokyo" />
           </div>
         </div>
-
-        {/* R01: the 6.5% / 5% / 20% bookings of the same day, directly under the 2% ticket CTA.
-            P01 (6 Dec 2026): first card is now TOKYO SKYTREE (5%), the same view-ticket search. */}
-        <KlookSameDayCards
-          heading="Book the Rest of Your Shibuya Day"
-          cards={shibuyaSkyAnswerCards}
-          footnote={
-            <>
-              For the bed, see{" "}
-              <Link href="/guides/attractions/where-to-stay-in-tokyo" style={{ color: "var(--text)", fontWeight: 600 }}>
-                where to stay in Tokyo
-              </Link>
-              ; whether the pass pays off is worked out in the{" "}
-              <Link href="/guides/attractions/tokyo-subway-ticket" style={{ color: "var(--text)", fontWeight: 600 }}>
-                Tokyo Subway Ticket guide
-              </Link>
-              .
-            </>
-          }
-        />
-
-        {/* P01 (4 Dec 2026): Simbye-first eSIM row before the first H2 (the hotel block's), the same slot as BookingEsimCard on ko/zh-tw/zh-cn/th. */}
-        <EsimCtaTop />
-
-        {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
-        <HotelStayBlock city="tokyo" areas={["shibuya", "shinjuku", "tokyoStation", "ueno"]} />
-
-        {/* jtk-20261217-P01 (17 Dec 2026): Japan Wireless eSIM (JTK10) at the end of the first H2 section, below the Klook CTA. */}
-        <ArrivalQuickBlock placement="attraction-esim-h2" lead="Tickets on your phone need data at the gate:" />
 
         {/* Q1 — price */}
         <section className={styles.comparisonSection}>
@@ -747,6 +641,14 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
             the counter instead of online. That two-band structure is the thing most guides still get wrong:
             there has been no single Shibuya Sky price since 1 April 2025, when Shibuya Scramble Square split
             admission by entry time.
+          </p>
+          <p className={styles.bodyText}>
+            Ages 6–11 are ¥1,200 at the counter only, and children aged 5 and under enter free. Shibuya Sky
+            is open 10:00–22:30 (last admission 21:20), has no time limit inside, and most visitors spend about
+            90 minutes. Prices are Shibuya Scramble Square&apos;s own ticket revision of 27 February 2025;
+            prices, the sale window and cancellation terms were re-checked on {LAST_CHECKED} against that
+            release, the Tokyo Metropolitan Government&apos;s tourism listing and Klook&apos;s SHIBUYA SKY
+            listing.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -962,8 +864,8 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
           <span className={styles.sectionLabel}>Booking window</span>
           <h2 className={styles.sectionTitle}>When Do SHIBUYA SKY Tickets Go on Sale?</h2>
           <p className={styles.bodyText}>
-            At <strong>00:00 Japan time exactly two weeks before the admission date</strong> — so a 25 December
-            visit opens at 00:00 JST on 11 December. In winter that is 15:00 the previous afternoon in London,
+            At <strong>00:00 Japan time exactly two weeks before the admission date</strong> — so a 10 January
+            visit opens at 00:00 JST on 27 December. In winter that is 15:00 the previous afternoon in London,
             10:00 in New York and 07:00 in Los Angeles (an hour later in each during summer time).
           </p>
           <p className={styles.bodyText}>
@@ -1043,6 +945,9 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
             <a href={GOTOKYO_URL} target="_blank" rel="noopener" style={sourceLink}>gotokyo.org</a>.
           </p>
         </section>
+
+        {/* jtk-20261217-P01 Japan Wireless eSIM; F03 (25 Dec 2026): moved from the opening to the on-the-day section. */}
+        <ArrivalQuickBlock placement="attraction-esim-h2" lead="Tickets on your phone need data at the gate:" />
 
         {/* R05 — the December sunset slot */}
         <section className={styles.comparisonSection}>
@@ -1297,6 +1202,25 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
           </p>
         </section>
 
+        {/* R01 same-day cards; F03 (25 Dec 2026): moved from the opening to after the deck comparison. */}
+        <KlookSameDayCards
+          heading="Book the Rest of Your Shibuya Day"
+          cards={shibuyaSkyAnswerCards}
+          footnote={
+            <>
+              For the bed, see{" "}
+              <Link href="/guides/attractions/where-to-stay-in-tokyo" style={{ color: "var(--text)", fontWeight: 600 }}>
+                where to stay in Tokyo
+              </Link>
+              ; whether the pass pays off is worked out in the{" "}
+              <Link href="/guides/attractions/tokyo-subway-ticket" style={{ color: "var(--text)", fontWeight: 600 }}>
+                Tokyo Subway Ticket guide
+              </Link>
+              .
+            </>
+          }
+        />
+
         {/* Rooftop rules, which the ticket page never gets round to and competitors lead with. */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Rooftop rules</span>
@@ -1311,6 +1235,9 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
             them on the day.
           </p>
         </section>
+
+        {/* F03 (25 Dec 2026): moved from the opening. */}
+        <EsimCtaTop />
 
         {/* R10 — weather closures */}
         <section className={styles.bodySection}>
@@ -1336,6 +1263,9 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
           </p>
         </section>
 
+        {/* A34 next booking of the same trip; F03 (25 Dec 2026): moved from the opening. */}
+        <NextBookingBlock region="tokyo" />
+
         {/* How to book */}
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>Step-by-step</span>
@@ -1352,6 +1282,9 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
             ))}
           </div>
         </section>
+
+        {/* A28: Klook hotel search by area (6.5%); F03 (25 Dec 2026): moved from the opening. */}
+        <HotelStayBlock city="tokyo" areas={["shibuya", "shinjuku", "tokyoStation", "ueno"]} />
 
         <EsimCtaBottom />
 
@@ -1384,22 +1317,6 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
               Check sunset slots for your date →
             </KlookLink>
             <GygCompareButton slug="shibuya-sky-tickets" listing={gygShibuyaSky} />
-          </div>
-          <h3 className={styles.pickName} style={{ marginTop: "1.75rem", marginBottom: "0.6rem" }}>
-            More Questions About Shibuya Sky
-          </h3>
-          <div className={styles.faqList}>
-            {moreFaqItems.map((item, i) => (
-              <details key={item.q} className={styles.faqItem}>
-                <summary className={styles.faqSummary}>
-                  <span>{faqItems.length + i + 1}. {item.q}</span>
-                  <svg className={styles.faqChevron} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </summary>
-                <div className={styles.faqBody}>{item.a}</div>
-              </details>
-            ))}
           </div>
         </section>
 

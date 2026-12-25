@@ -120,21 +120,20 @@ const LAST_CHECKED_RULES = "2026-11-11";
  */
 const LAST_CHECKED_PRICES = "2026-12-04";
 const LAST_CHECKED_CHANGES = "2026-12-04";
-const PRICE_CHECKED = checkedLabel(LAST_CHECKED_PRICES);
+// F03 (25 Dec 2026): calendar prices from 25 Dec 2026 re-read on /en/ticket/index/202612/–202703/
+// ("As of 11:20 a.m., December 25, 2026"); the published minimums (index.html) keep LAST_CHECKED_PRICES.
+const CALENDAR_CHECKED = "2026-12-25";
+const CALENDAR_CHECKED_LABEL = checkedLabel(CALENDAR_CHECKED);
 const PRICE_MIN = "¥8,900";
 const PRICE_MAX = "¥12,400";
-const CALENDAR_SPAN = "4 December 2026 to 6 March 2027";
+const CALENDAR_SPAN = "25 December 2026 to 3 April 2027";
 
 /**
  * Date band × ticket, adult / junior (12–17) / child (4–11), both parks the same. First row is
  * the answer. From the official calendar popups for 202612 and 202701, read 4 Dec 2026.
  */
 const dateBandRows = [
-  { dates: "Answer: any date, 4 Dec 2026 – 31 Jan 2027", oneDay: "¥8,900–¥12,400 / ¥7,400–¥10,200 / ¥5,300–¥5,900", after3: "¥7,900–¥9,900 / ¥6,600–¥8,200 / ¥4,400–¥4,700", after5: "¥5,400–¥7,600 / ¥4,600–¥6,600 / ¥3,600–¥4,100" },
-  { dates: "December weekdays (4–23 Dec)", oneDay: "¥10,900 / ¥9,000 / ¥5,600", after3: "—", after5: "¥6,600 / ¥5,700 / ¥3,800" },
-  { dates: "December Saturdays (5, 12, 19 Dec)", oneDay: "¥12,400 / ¥10,200 / ¥5,900", after3: "¥9,900 / ¥8,200 / ¥4,700", after5: "—" },
-  { dates: "December Sundays (6, 13, 20 Dec)", oneDay: "¥11,900 / ¥9,800 / ¥5,900", after3: "¥9,500 / ¥7,900 / ¥4,700", after5: "—" },
-  { dates: "24 Dec (Thu)", oneDay: "¥11,900 / ¥9,800 / ¥5,900", after3: "—", after5: "¥7,300 / ¥6,300 / ¥4,100" },
+  { dates: "Answer: any date, 25 Dec 2026 – 31 Jan 2027", oneDay: "¥8,900–¥12,400 / ¥7,400–¥10,200 / ¥5,300–¥5,900", after3: "¥7,900–¥9,900 / ¥6,600–¥8,200 / ¥4,400–¥4,700", after5: "¥5,400–¥7,600 / ¥4,600–¥6,600 / ¥3,600–¥4,100" },
   { dates: "25 Dec (Fri)", oneDay: "¥12,400 / ¥10,200 / ¥5,900", after3: "—", after5: "¥7,600 / ¥6,600 / ¥4,100" },
   { dates: "26 Dec (Sat) / 27 Dec (Sun)", oneDay: "¥12,400 / ¥11,900 adult (junior ¥10,200 / ¥9,800, child ¥5,900)", after3: "¥9,900 / ¥9,500 adult", after5: "—" },
   { dates: "28–31 Dec", oneDay: "¥11,900 / ¥9,800 / ¥5,900", after3: "—", after5: "¥7,300 / ¥6,300 / ¥4,100" },
@@ -144,7 +143,7 @@ const dateBandRows = [
   { dates: "January weekends (9–10, 16–17, 23–24, 30–31 Jan)", oneDay: "¥10,900 / ¥9,000 / ¥5,600", after3: "¥8,700 / ¥7,200 / ¥4,400", after5: "—" },
   { dates: "11 Jan (Coming of Age Day holiday)", oneDay: "¥9,900 / ¥8,200 / ¥5,600", after3: "¥7,900 / ¥6,600 / ¥4,400", after5: "—" },
   { dates: "January weekdays (12–29 Jan)", oneDay: "¥9,900 / ¥8,200 / ¥5,600", after3: "—", after5: "¥6,000 / ¥5,200 / ¥3,800" },
-  { dates: "1 Feb – 6 Mar 2027 (on sale day by day from 4 Feb)", oneDay: "¥9,900 weekdays, ¥10,900 weekends (adult)", after3: "Shown when the date opens", after5: "Shown when the date opens" },
+  { dates: "1–24 Feb 2027 (25 Feb onward not yet on sale)", oneDay: "¥9,900 / ¥8,200 / ¥5,600 weekdays and 11, 23 Feb; ¥10,900 / ¥9,000 / ¥5,600 weekends", after3: "¥8,700 / ¥7,200 / ¥4,400 weekends; ¥7,900 / ¥6,600 / ¥4,400 on 11 and 23 Feb", after5: "¥6,000 / ¥5,200 / ¥3,800 weekdays" },
 ];
 
 /** Where to buy — first row is the recommendation. Validity and change rules from the resort. */
@@ -242,7 +241,7 @@ const accessRows = [
 const SALE_RULE = "2 months ahead, daily 14:00 JST";
 const priceRows = [
   { ticket: "1-Day Passport (full day, from opening) — the usual ticket", adult: `${PRICE_MIN}–${PRICE_MAX}`, junior: "From ¥7,400", child: "From ¥5,300", sale: SALE_RULE },
-  { ticket: "1-Day Passport, December 2026 dates", adult: "¥10,900–¥12,400", junior: "¥9,000–¥10,200", child: "¥5,600–¥5,900", sale: "On sale now" },
+  { ticket: "1-Day Passport, 25–31 December 2026", adult: "¥11,900–¥12,400", junior: "¥9,800–¥10,200", child: "¥5,900", sale: "On sale now" },
   { ticket: "1-Day Passport, January 2027 dates", adult: "¥8,900–¥11,900", junior: "¥7,400–¥9,800", child: "¥5,300–¥5,900", sale: "On sale now" },
   { ticket: "After 3 Passport (fixed date and time; weekends and holidays, from 15:00)", adult: "From ¥7,900", junior: "From ¥6,600", child: "From ¥4,400", sale: SALE_RULE },
   { ticket: "After 5 Passport (fixed date and time; weekdays, from 17:00)", adult: "From ¥5,400", junior: "From ¥4,600", child: "From ¥3,600", sale: SALE_RULE },
@@ -446,7 +445,7 @@ const steps = [
 const faqItems = [
   {
     q: "How much is a Tokyo Disneyland ticket in December 2026 and January 2027?",
-    a: `An adult 1-Day Passport costs ¥10,900 to ¥12,400 in December 2026 and ¥8,900 to ¥11,900 in January 2027 on Tokyo Disney Resort's official calendar, with Tokyo DisneySea priced the same. ¥12,400 falls on December Saturdays and 25–26 December; ¥8,900 on 6–8 January. Juniors (12–17) pay ¥7,400 to ¥10,200 and children (4–11) ¥5,300 to ¥5,900 across the two months; ages 3 and under are free. Last checked: ${LAST_CHECKED_PRICES}.`,
+    a: `An adult 1-Day Passport costs ¥11,900 to ¥12,400 for the rest of December 2026 (25–31 December) and ¥8,900 to ¥11,900 in January 2027 on Tokyo Disney Resort's official calendar, with Tokyo DisneySea priced the same. ¥12,400 falls on 25–26 December; ¥8,900 on 6–8 January. Juniors (12–17) pay ¥7,400 to ¥10,200 and children (4–11) ¥5,300 to ¥5,900 over those dates; ages 3 and under are free. Last checked: ${CALENDAR_CHECKED}.`,
   },
   {
     q: "Are the dates on Tokyo Disneyland tickets flexible?",
@@ -559,7 +558,7 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
             Tokyo Disneyland Tickets 2026-27: <br />Price by Date &amp; How to Buy
           </h1>
           <p className={styles.heroSubtitle}>
-            The Tokyo Disneyland ticket price for each December and January date, how flexible the date is,
+            The Tokyo Disneyland ticket price for each date to February 2027, how flexible the date is,
             how long a ticket stays valid, and where to buy an official one from outside Japan.
           </p>
           <div className={styles.heroBadges}>
@@ -586,9 +585,9 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             The <strong>Tokyo Disneyland ticket price</strong> for an adult 1-Day Passport is{" "}
-            <strong>¥10,900 to ¥12,400 in December 2026</strong> and{" "}
+            <strong>¥11,900 to ¥12,400 for 25–31 December 2026</strong> and{" "}
             <strong>¥8,900 to ¥11,900 in January 2027</strong> on Tokyo Disney Resort&apos;s official calendar
-            (checked {PRICE_CHECKED}), with Tokyo DisneySea priced the same, ages 12–17 paying ¥7,400 to
+            (checked {CALENDAR_CHECKED_LABEL}), with Tokyo DisneySea priced the same, ages 12–17 paying ¥7,400 to
             ¥10,200, ages 4–11 ¥5,300 to ¥5,900 and ages 3 and under free.
             The date is <strong>not open</strong>: every ticket is fixed to one park and one date, and only a
             ticket bought on the official website or app can be moved to another date — online, free, within
@@ -598,27 +597,7 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
             website or app or through an authorised seller such as Klook, and neither park sells tickets at
             the gate.
           </p>
-          <p className={styles.bodyText}>
-            One ticket covers one park on one date: Tokyo Disneyland suits a first visit and younger
-            children, Tokyo DisneySea suits adults and its 25th anniversary year (April 2026 – March 2027).
-            A sold-out date cannot be entered. Validity and date-change rules re-checked on the
-            resort&apos;s own pages on {PRICE_CHECKED}; in-park rules read on its FAQ on 11 November 2026.
-            Planning more of
-            Tokyo? Compare the city&apos;s other dated tickets in our{" "}
-            <Link href="/guides/attractions/teamlab-tokyo-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
-              teamLab Tokyo tickets comparison
-            </Link>{" "}
-            and the{" "}
-            <Link href="/guides/attractions/things-to-do-tokyo" style={{ color: "var(--text)", fontWeight: 600 }}>
-              things to do in Tokyo
-            </Link>{" "}
-            guide.
-          </p>
         </section>
-
-        {/* A29 (27 Nov 2026): the next step right under the answer — this page sent 0 affiliate_click
-            in GA4 for 20–26 Nov. Cards per path in lib/next-step.ts. */}
-        <NextStepCards as="h3" />
 
         {/* Quick Answer Box */}
         <div className={styles.verdictBox}>
@@ -629,7 +608,7 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>1-Day Passport, Dec 2026 / Jan 2027</p>
-                <p className={styles.verdictStatValue}>¥10,900–¥12,400 / ¥8,900–¥11,900 adult</p>
+                <p className={styles.verdictStatValue}>¥11,900–¥12,400 / ¥8,900–¥11,900 adult</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Date changes</p>
@@ -654,33 +633,16 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
               <KlookLink href={DISNEY_TICKET_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles.verdictBtn}>
                 Check Tokyo Disney Tickets →
               </KlookLink>
-              <GygCompareButton slug="tokyo-disney-tickets" listing={gygTokyoDisneyResort} />
             </div>
-            {/* A34 (27 Nov 2026): the next booking of the same trip (high-EPC guides) — lib/next-booking.ts. */}
-            {/* jtk-20261203-04: same-day cards under the Klook Disney button — Maihama hotels 6.5%,
-                Haneda limousine bus 5%, Klook eSIM 20%. The list below drops those three. */}
-            <KlookSameDayCards
-              heading="Book the Park Day Around the Ticket: Hotel, Airport Bus, eSIM"
-              cards={tokyoDisneySameDayCards}
-              footnote={
-                <>
-                  Disney Hotels, Official Hotels and when each opens for booking are compared in{" "}
-                  <Link href="/guides/attractions/tokyo-disney-hotels">Tokyo Disney hotels</Link>.
-                </>
-              }
-            />
-            <NextBookingBlock region="tokyo" />
           </div>
         </div>
-
-        <EsimCtaTop />
 
         {/* Q1 — price */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Price</span>
           <h2 className={styles.sectionTitle}>How Much Is a Tokyo Disneyland Ticket in December 2026 and January 2027?</h2>
           <p className={styles.bodyText}>
-            ¥10,900 to ¥12,400 for an adult 1-Day Passport in December 2026 and ¥8,900 to ¥11,900 in January
+            ¥11,900 to ¥12,400 for an adult 1-Day Passport for 25–31 December 2026 and ¥8,900 to ¥11,900 in January
             2027, depending on the date; Tokyo DisneySea is priced the same. The evening tickets cost less: the
             After 3 Passport (weekends and holidays, from 15:00) is ¥7,900 to ¥9,900 and the After 5 Passport
             (weekdays, from 17:00) ¥5,400 to ¥7,600 for an adult over the same two months.
@@ -709,10 +671,9 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>Last checked: {LAST_CHECKED_PRICES}</strong> · Source:
-            https://www.tokyodisneyresort.jp/en/ticket/index/202612/ and
-            https://www.tokyodisneyresort.jp/en/ticket/index/202701/ (price per date and ticket type, as of 10:35
-            a.m. on 4 December 2026). Junior is ages 12–17, child ages 4–11; &ldquo;—&rdquo; means that pass is
+            <strong>Last checked: {CALENDAR_CHECKED}</strong> · Source:
+            https://www.tokyodisneyresort.jp/en/ticket/index/202612/, /202701/ and /202702/ (price per date and
+            ticket type, as of 11:20 a.m. on 25 December 2026). Junior is ages 12–17, child ages 4–11; &ldquo;—&rdquo; means that pass is
             not sold on those dates (After 3 on weekends and holidays only, After 5 on weekdays only). Prices
             are set by the resort and can change; check your own date before you buy.
           </p>
@@ -755,8 +716,8 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             <strong>Last checked: {LAST_CHECKED_PRICES}</strong> · Source: https://www.tokyodisneyresort.jp/en/ticket/index.html
             (published minimums and sales schedule), https://www.tokyodisneyresort.jp/en/ticket/index/202612/ and
-            https://www.tokyodisneyresort.jp/en/ticket/index/202701/ (daily price calendar, as of 10:35
-            a.m. on 4 December 2026).{" "}
+            https://www.tokyodisneyresort.jp/en/ticket/index/202701/ (daily price calendar, re-read at 11:20
+            a.m. on 25 December 2026).{" "}
             The adult 1-Day Passport range is the lowest and highest price shown on the calendar for{" "}
             {CALENDAR_SPAN}. Later dates can differ, so check your own date before you buy. Prices are in
             yen and set by the resort; the multi-day row reflects the FAQ on ticket types, read on {CHECKED}.
@@ -808,6 +769,19 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
             https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/.
           </p>
         </section>
+
+        {/* jtk-20261203-04 same-day cards (Maihama hotels, Haneda limousine bus, Klook eSIM);
+            F03 (25 Dec 2026): moved from the opening. */}
+        <KlookSameDayCards
+          heading="Book the Park Day Around the Ticket: Hotel, Airport Bus, eSIM"
+          cards={tokyoDisneySameDayCards}
+          footnote={
+            <>
+              Disney Hotels, Official Hotels and when each opens for booking are compared in{" "}
+              <Link href="/guides/attractions/tokyo-disney-hotels">Tokyo Disney hotels</Link>.
+            </>
+          }
+        />
 
         {/* Validity — added 27 Nov 2026 (R03). First row is the answer. */}
         <section className={styles.comparisonSection}>
@@ -1040,6 +1014,9 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
           </p>
         </section>
 
+        {/* F03 (25 Dec 2026): moved from the opening. */}
+        <EsimCtaTop />
+
         {/* Q4 — the booking window, sell-outs and refunds, then the CTA stack.
             This is the part an AI answer does not finish: the 14:00 moment, what a
             sold-out date actually means, and what can and cannot be undone. */}
@@ -1112,6 +1089,20 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
             </Link>{" "}
             guide.
           </p>
+          <p className={styles.bodyText}>
+            A sold-out date cannot be entered. Validity and date-change rules re-checked on the
+            resort&apos;s own pages on {checkedLabel(LAST_CHECKED_CHANGES)}; in-park rules read on its FAQ on 11 November 2026.
+            Planning more of
+            Tokyo? Compare the city&apos;s other dated tickets in our{" "}
+            <Link href="/guides/attractions/teamlab-tokyo-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
+              teamLab Tokyo tickets comparison
+            </Link>{" "}
+            and the{" "}
+            <Link href="/guides/attractions/things-to-do-tokyo" style={{ color: "var(--text)", fontWeight: 600 }}>
+              things to do in Tokyo
+            </Link>{" "}
+            guide.
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -1181,6 +1172,9 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
           </p>
         </section>
 
+        {/* A29 next-step cards; F03 (25 Dec 2026): moved from the opening. */}
+        <NextStepCards as="h3" />
+
         {/* Premier Access — added 11 Nov 2026 (R08). First row is the recommendation. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Skipping the line</span>
@@ -1237,6 +1231,9 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
             ))}
           </div>
         </section>
+
+        {/* A34 next booking of the same trip; F03 (25 Dec 2026): moved from the opening. */}
+        <NextBookingBlock region="tokyo" />
 
         {/* The stay-near-the-resort block (tokyoDisneyTripPrep) now sits right after the answer (R04). */}
         <p className={styles.bodyText}>
