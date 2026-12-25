@@ -105,23 +105,23 @@ const steps: Step[] = [
     where: "japanrailpass.net และหน้าพาสของ JR คิวชู",
   },
   {
-    step: "2. นับสิทธิ์จองที่นั่งฟรี",
-    what: "All Kyushu: ไม่จำกัด Northern Kyushu: รวมสูงสุด 6 ครั้ง ที่นั่ง Yufuin no Mori ใช้ 1 ครั้งต่อเที่ยว (ไป-กลับใช้ 2 ครั้ง)",
+    step: "2. ตรวจสอบจำนวนครั้งที่จองที่นั่งได้ฟรี",
+    what: "All Kyushu: ไม่จำกัด Northern Kyushu: รวมสูงสุด 6 ครั้ง การจองที่นั่งบน Yufuin no Mori ใช้สิทธิ์ 1 ครั้งต่อเที่ยว (ไป-กลับใช้สิทธิ์ 2 ครั้ง)",
     where: "หน้าพาสของ JR คิวชู",
   },
   {
     step: "3. เลือกเที่ยวรถไฟ",
-    what: "ขบวนที่ 1, 3, 5 ออกจากฮากาตะ (9:17, 10:11, 14:38) ขบวนที่ 2, 4, 6 ขากลับ (ออกจากยูฟุอิน 12:01, 15:56, 17:17) ทุกตู้เป็นแบบระบุที่นั่ง",
+    what: "ขบวนที่ 1, 3, 5 ออกจากฮากาตะ (9:17, 10:11, 14:38) ขบวนที่ 2, 4, 6 ขากลับ (ออกจากยูฟุอิน 12:01, 15:56, 17:17) ทุกที่นั่งในทุกตู้เป็นแบบระบุที่นั่ง",
     where: "ตารางเวลาด้านบน",
   },
   {
     step: "4. จองที่นั่งก่อนขึ้นรถไฟ",
-    what: "จองฟรีที่เคาน์เตอร์ขายตั๋ว JR คิวชู (Midori no Madoguchi) หรือเครื่องออกตั๋วแบบระบุที่นั่งในคิวชู จองที่นั่งบนรถไฟไม่ได้",
+    what: "จองฟรีที่เคาน์เตอร์จำหน่ายตั๋ว JR (Midori no Madoguchi) ของ JR คิวชู หรือเครื่องจำหน่ายตั๋วแบบระบุที่นั่งในคิวชู ไม่สามารถจองที่นั่งหลังขึ้นรถไฟแล้วได้",
     where: "สถานีฮากาตะหรือสถานี JR คิวชูทุกแห่ง",
   },
   {
     step: "หรือ: จองล่วงหน้าก่อนเดินทาง",
-    what: "JR KYUSHU RAIL PASS Online Booking มีที่นั่งของรถไฟท่องเที่ยว D&S (Design & Story) อย่างรถไฟสายนี้ในราคา ¥1,500 ต่อช่วง (เด็กครึ่งราคา) และไม่นับรวมใน 6 ครั้ง",
+    what: "JR KYUSHU RAIL PASS Online Booking มีที่นั่งของรถไฟท่องเที่ยว D&S (Design & Story) อย่างรถไฟขบวนนี้ในราคา ¥1,500 ต่อช่วง (เด็กครึ่งราคา) โดยไม่นับรวมในสิทธิ์จองที่นั่งฟรี 6 ครั้ง",
     where: "JR KYUSHU RAIL PASS Online Booking",
   },
   {
@@ -134,26 +134,26 @@ const steps: Step[] = [
 type Fare = { item: string; price: string; note: string };
 
 const fares: Fare[] = [
-  { item: "ฮากาตะ → ยูฟุอิน ตั๋วปกติ", price: FARE, note: `ค่าโดยสาร + ค่ารถด่วนพิเศษแบบระบุที่นั่ง ผู้ใหญ่เที่ยวเดียว ไป-กลับ ${RETURN}` },
+  { item: "ฮากาตะ → ยูฟุอิน ตั๋วปกติ", price: FARE, note: `ค่าโดยสาร + ค่าธรรมเนียมรถด่วนพิเศษแบบระบุที่นั่ง ผู้ใหญ่เที่ยวเดียว ไป-กลับ ${RETURN}` },
   { item: "ฮากาตะ → ยูฟุอิน Kyushu Net Kippu (ซื้อออนไลน์เท่านั้น)", price: NET_FARE, note: "ตั๋วลดราคาที่ JR คิวชูขายทางเว็บเท่านั้น แบบระบุที่นั่ง" },
   { item: "ฮากาตะ → ฮิตะ ตั๋วปกติ", price: "¥4,160", note: "Kyushu Net Kippu ¥3,030" },
-  { item: "ช่วงคนมากและช่วงคนน้อย", price: "แตกต่างตามวัน", note: "JR คิวชู: ค่ารถด่วนพิเศษแบบระบุที่นั่งต่างกันตามวันเดินทาง ¥6,130 ด้านบนคือยอดรวมที่ JR คิวชูประกาศ" },
+  { item: "ช่วงไฮซีซันและโลว์ซีซัน", price: "แตกต่างตามวัน", note: "JR คิวชู: ค่าธรรมเนียมรถด่วนพิเศษแบบระบุที่นั่งต่างกันตามวันเดินทาง ¥6,130 ด้านบนคือยอดรวมที่ JR คิวชูประกาศ" },
   { item: "ผู้ถือพาสจองที่นั่งล่วงหน้าทางออนไลน์", price: "¥1,500", note: "ต่อช่วงบน JR KYUSHU RAIL PASS Online Booking จองที่สถานีในคิวชูได้ฟรี" },
-  { item: "เปรียบเทียบ: รถบัสทางด่วน ฟุกุโอกะ (เท็นจิน) → ยูฟุอิน", price: "¥3,250", note: "ราว 2 ชม. 25 นาที ราคาเว็บ ¥2,880" },
+  { item: "เปรียบเทียบ: รถบัสด่วนระหว่างเมือง ฟุกุโอกะ (เท็นจิน) → ยูฟุอิน", price: "¥3,250", note: "ราว 2 ชม. 25 นาที ราคาจองออนไลน์ ¥2,880" },
 ];
 
 const faqItems: FaqItem[] = [
   {
     q: "ใช้ JR Pass ขึ้นรถไฟยูฟุอินโนะโมริได้ไหม",
-    a: "ได้ JAPAN RAIL PASS ใช้กับรถด่วนพิเศษทุกสายของ JRแบบระบุที่นั่งได้ ส่วน JR Kyushu Rail Pass ใช้ได้กับแบบ All Kyushu (จองที่นั่งฟรีไม่จำกัด) และ Northern Kyushu (สูงสุด 6 ครั้ง) แบบ Southern Kyushu ใช้ไม่ได้ ทุกที่นั่งเป็นแบบระบุที่นั่ง จึงต้องจองที่นั่งก่อนขึ้นรถไฟ",
+    a: "ได้ JAPAN RAIL PASS ใช้กับรถด่วนพิเศษทุกสายของ JR แบบระบุที่นั่งได้ ส่วน JR Kyushu Rail Pass ใช้ได้กับแบบ All Kyushu (จองที่นั่งฟรีไม่จำกัด) และ Northern Kyushu (สูงสุด 6 ครั้ง) แบบ Southern Kyushu ใช้ไม่ได้ รถไฟขบวนนี้เป็นแบบระบุที่นั่งทั้งหมด จึงต้องจองที่นั่งก่อนขึ้นรถไฟ",
   },
   {
     q: "จองที่นั่งรถไฟยูฟุอินโนะโมริด้วย JR Pass อย่างไร",
-    a: "จองที่นั่งฟรีที่เคาน์เตอร์ขายตั๋ว JR คิวชู (Midori no Madoguchi) หรือเครื่องออกตั๋วแบบระบุที่นั่งในคิวชูก่อนขึ้นรถไฟ ผู้ถือ JR Kyushu Rail Pass จองล่วงหน้าบน JR KYUSHU RAIL PASS Online Booking ได้ในราคา ¥1,500 ต่อช่วง จองที่นั่งบนรถไฟไม่ได้",
+    a: "จองที่นั่งฟรีที่เคาน์เตอร์จำหน่ายตั๋ว JR (Midori no Madoguchi) ของ JR คิวชู หรือเครื่องจำหน่ายตั๋วแบบระบุที่นั่งในคิวชูก่อนขึ้นรถไฟ ผู้ถือ JR Kyushu Rail Pass จองล่วงหน้าบน JR KYUSHU RAIL PASS Online Booking ได้ในราคา ¥1,500 ต่อช่วง ไม่สามารถจองที่นั่งหลังขึ้นรถไฟแล้วได้",
   },
   {
     q: "ถ้าไม่มีพาส รถไฟยูฟุอินโนะโมริราคาเท่าไร",
-    a: `ผู้ใหญ่เที่ยวเดียวจากฮากาตะถึงยูฟุอิน ${FARE} (ค่าโดยสารรวมค่ารถด่วนพิเศษแบบระบุที่นั่ง ซึ่งต่างกันตามวันเดินทาง) ไป-กลับ ${RETURN} หรือ ${NET_FARE} ถ้าซื้อ Kyushu Net Kippu ออนไลน์ของ JR คิวชู ฮากาตะ–ฮิตะ ¥4,160 ตรวจสอบจากหน้ารถไฟของ JR คิวชูเมื่อ ${CHECKED}`,
+    a: `ผู้ใหญ่เที่ยวเดียวจากฮากาตะถึงยูฟุอิน ${FARE} (ค่าโดยสารรวมค่าธรรมเนียมรถด่วนพิเศษแบบระบุที่นั่ง ซึ่งต่างกันตามวันเดินทาง) ไป-กลับ ${RETURN} หรือ ${NET_FARE} ถ้าซื้อ Kyushu Net Kippu ออนไลน์ของ JR คิวชู ฮากาตะ–ฮิตะ ¥4,160 ตรวจสอบจากหน้าข้อมูลรถไฟ Yufuin no Mori บนเว็บไซต์ JR คิวชูเมื่อ ${CHECKED}`,
   },
   {
     q: "ตารางเวลารถไฟยูฟุอินโนะโมริ ออกจากฮากาตะกี่โมง",
@@ -161,7 +161,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "รถไฟยูฟุอินโนะโมริวิ่งทุกวันไหม",
-    a: "ตามปฏิทินของ JR คิวชู (ข้อมูล ณ 22 ตุลาคม 2026) ทั้ง 3 เที่ยวในแต่ละทิศวิ่งทุกวันตั้งแต่ 5 ธันวาคม 2026 ถึง 28 กุมภาพันธ์ 2027 ยกเว้นวันที่ 13–15 และ 18–21 มกราคม 2027 ที่ขบวนที่ 3 และ 4 วิ่งเป็นรถด่วนพิเศษยูฟุในเวลาเดิม วันวิ่งตั้งแต่มีนาคม 2027 จะประกาศราวกลางเดือนมกราคม",
+    a: "ตามปฏิทินของ JR คิวชู (ข้อมูล ณ 22 ตุลาคม 2026) ทั้ง 3 เที่ยวในแต่ละทิศวิ่งทุกวันตั้งแต่ 5 ธันวาคม 2026 ถึง 28 กุมภาพันธ์ 2027 ยกเว้นวันที่ 13–15 และ 18–21 มกราคม 2027 ซึ่งรถไฟขบวนที่ 3 และ 4 จะเปลี่ยนเป็นรถไฟด่วนพิเศษยูฟุในเวลาเดิม วันเดินรถตั้งแต่มีนาคม 2027 จะประกาศราวกลางเดือนมกราคม",
   },
 ];
 
@@ -169,7 +169,7 @@ const PREP_TH: Partial<KlookTripPrepItem>[] = [
   {
     label: "JR Kyushu Rail Pass (Northern, Southern หรือ All Kyushu)",
     ctaLabel: "ดู JR Kyushu Rail Pass →",
-    why: "ไป-กลับฮากาตะ–ยูฟุอินด้วยตั๋วเที่ยวเดียว ¥12,260 ส่วนพาส Northern Kyushu 3 วัน ¥15,000 รวมที่นั่ง Yufuin no Mori แล้ว จึงคุ้มเมื่อไปเบปปุหรือนางาซากิในช่วงวันเดียวกันด้วย",
+    why: "ราคาตั๋วไป-กลับฮากาตะ–ยูฟุอิน เมื่อซื้อตั๋วเที่ยวเดียวแยก 2 ใบ รวม ¥12,260 ส่วนพาส Northern Kyushu 3 วัน ¥15,000 ใช้โดยสารและจองที่นั่งบนรถไฟ Yufuin no Mori ได้ จึงคุ้มค่าหากเดินทางไปเบปปุหรือนางาซากิเพิ่มเติมภายในช่วงวันที่ใช้พาส",
   },
   {
     label: "โรงแรมในยูฟุอิน",
@@ -260,7 +260,7 @@ export default function ThYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
             รถไฟท่องเที่ยวด่วนพิเศษของ JR คิวชูจากฮากาตะไปยูฟุอินในปี 2026: เวลาของทุกเที่ยว วิธีจองที่นั่งด้วย JR Pass หรือ JR Kyushu Rail Pass และราคาเมื่อไม่มีพาส
           </p>
           <div className={styles.heroBadges}>
-            {[`อัปเดต ${updatedLabel}`, "เวลาและราคาจาก JR คิวชู", "ปฏิทินถึง ก.พ. 2027"].map((t) => (
+            {[`อัปเดต ${updatedLabel}`, "เวลาและราคาจาก JR คิวชู", "ปฏิทินวันเดินรถถึง ก.พ. 2027"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -292,7 +292,7 @@ export default function ThYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
               </div>
             </div>
             <p className={styles.verdictText}>
-              ทุกที่นั่งบน<strong>รถไฟยูฟุอินโนะโมริ</strong> (Yufuin no Mori) เป็นแบบระบุที่นั่ง ใช้เวลาจากฮากาตะถึงยูฟุอินราว 2 ชั่วโมง 10–20 นาที วันละ 3 เที่ยวในแต่ละทิศ <strong>JAPAN RAIL PASS</strong> และ <strong>JR Kyushu Rail Pass แบบ All Kyushu หรือ Northern Kyushu</strong> ใช้กับรถไฟสายนี้ได้ และจองที่นั่งฟรีที่เคาน์เตอร์ขายตั๋วหรือเครื่องออกตั๋วของ JR คิวชูก่อนขึ้นรถไฟ (Northern Kyushu จองฟรีได้ 6 ครั้ง All Kyushu ไม่จำกัด) ถ้าไม่มีพาส ผู้ใหญ่<strong>เที่ยวเดียว {FARE}</strong> รวมค่าโดยสารและค่าที่นั่งแล้ว ({NET_FARE} ถ้าซื้อ Kyushu Net Kippu ออนไลน์ของ JR คิวชู) ตัวเลขจาก JR คิวชู ตรวจสอบเมื่อ {CHECKED}
+              ทุกที่นั่งบน<strong>รถไฟยูฟุอินโนะโมริ</strong> (Yufuin no Mori) เป็นแบบระบุที่นั่ง ใช้เวลาจากฮากาตะถึงยูฟุอินราว 2 ชั่วโมง 10–20 นาที วันละ 3 เที่ยวในแต่ละทิศ <strong>JAPAN RAIL PASS</strong> และ <strong>JR Kyushu Rail Pass แบบ All Kyushu หรือ Northern Kyushu</strong> ใช้กับรถไฟขบวนนี้ได้ และจองที่นั่งฟรีที่เคาน์เตอร์ขายตั๋วหรือเครื่องจำหน่ายตั๋วของ JR คิวชูก่อนขึ้นรถไฟ (Northern Kyushu จองฟรีได้ 6 ครั้ง All Kyushu ไม่จำกัด) ถ้าไม่มีพาส ผู้ใหญ่<strong>เที่ยวเดียว {FARE}</strong> รวมค่าโดยสารและค่าธรรมเนียมรถด่วนพิเศษแบบระบุที่นั่งแล้ว ({NET_FARE} ถ้าซื้อ Kyushu Net Kippu ออนไลน์ของ JR คิวชู) ตัวเลขจาก JR คิวชู ตรวจสอบเมื่อ {CHECKED}
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -309,7 +309,7 @@ export default function ThYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
           headingLevel={3}
           label="จองในวันเดียวกัน"
           heading="สิ่งที่ควรจองในวันเดียวกับที่นั่ง"
-          intro="ที่นั่งจองกับ JR คิวชูโดยตรง ส่วนพาสที่รวมที่นั่งได้ ที่พักในยูฟุอิน ทางเลือกสำรองเมื่อรถไฟเต็ม และอินเทอร์เน็ตมือถือสำหรับรับตั๋ว ควรจัดการไปพร้อมกันตอนที่เปิดหน้าจองอยู่"
+          intro="ที่นั่งจองกับ JR คิวชูโดยตรง ส่วนพาสที่ใช้จองที่นั่งได้ ที่พักในยูฟุอิน ทางเลือกสำรองเมื่อรถไฟเต็ม และอินเทอร์เน็ตมือถือสำหรับรับตั๋ว ควรจัดการไปพร้อมกันตอนที่เปิดหน้าจองอยู่"
           items={prepItems}
         />
 
@@ -317,7 +317,7 @@ export default function ThYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>ตารางเวลา</span>
           <h2 className={styles.sectionTitle}>ตารางเวลารถไฟยูฟุอินโนะโมริ 2026</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>วันละ 3 เที่ยวในแต่ละทิศ: ออกจากฮากาตะ 9:17, 10:11 และ 14:38 ขากลับออกจากยูฟุอิน 12:01, 15:56 และ 17:17</strong> ขบวนที่ 3 วิ่งเลยยูฟุอินต่อไปโออิตะและเบปปุ (13:31) และขบวนที่ 4 ออกจากเบปปุ (14:36) อีก 4 เที่ยววิ่งเฉพาะระหว่างฮากาตะกับยูฟุอิน นี่คือตารางเวลาของ JR คิวชู ฉบับ 14 มีนาคม 2026 ซึ่งยังใช้อยู่เมื่อ {CHECKED}
+            <strong>วันละ 3 เที่ยวในแต่ละทิศ: ออกจากฮากาตะ 9:17, 10:11 และ 14:38 ขากลับออกจากยูฟุอิน 12:01, 15:56 และ 17:17</strong> รถไฟขบวนที่ 3 เดินทางต่อจากยูฟุอินไปยังโออิตะและเบปปุ (13:31) และขบวนที่ 4 ออกจากเบปปุ (14:36) อีก 4 เที่ยววิ่งเฉพาะระหว่างฮากาตะกับยูฟุอิน นี่คือตารางเวลาของ JR คิวชู ฉบับ 14 มีนาคม 2026 ซึ่งยังใช้อยู่เมื่อ {CHECKED}
           </p>
           <TrainTable caption="ฮากาตะ → ยูฟุอิน / เบปปุ" trains={down} toLabel="ยูฟุอิน" />
           <TrainTable caption="ยูฟุอิน / เบปปุ → ฮากาตะ" trains={up} toLabel="ถึง" />
@@ -325,7 +325,7 @@ export default function ThYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
             ตรวจสอบล่าสุด: {CHECKED_ISO} แหล่งข้อมูล: {ext(JRK_TRAIN_URL, "ตารางเวลา Yufuin no Mori ของ JR คิวชู (ภาษาญี่ปุ่น)")} ({JRK_TRAIN_URL}) ทุกเที่ยวจอดที่โทสุ คุรุเมะ อามากาเสะ และบุงโงะโมริด้วย สำหรับขบวนที่ 3 JR คิวชูแสดงเวลาออกจากยูฟุอิน (12:32) ไม่ใช่เวลาถึง หน้าภาษาอังกฤษของ JR คิวชูยังแสดงตารางเวลาที่ใช้ถึง 13 มีนาคม 2026
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>วันเดินรถ:</strong> ตามปฏิทินของ JR คิวชู (ข้อมูล ณ 22 ตุลาคม 2026) ทั้ง 6 เที่ยววิ่งทุกวันตั้งแต่ 5 ธันวาคม 2026 ถึง 28 กุมภาพันธ์ 2027 ยกเว้นวันที่ 13–15 และ 18–21 มกราคม 2027 ซึ่งขบวนที่ 3 และ 4 วิ่งเป็น<em>รถด่วนพิเศษยูฟุ</em>ในเวลาและสถานีจอดเดิม โดยไม่มีพนักงานบริการบนรถและการขายของบนรถ ส่วนขบวนที่ 1, 2, 5 และ 6 ใช้รถรุ่นแรก วันเดินรถตั้งแต่มีนาคม 2027 จะประกาศราวกลางเดือนมกราคม 2027
+            <strong>วันเดินรถ:</strong> ตามปฏิทินของ JR คิวชู (ข้อมูล ณ 22 ตุลาคม 2026) ทั้ง 6 เที่ยววิ่งทุกวันตั้งแต่ 5 ธันวาคม 2026 ถึง 28 กุมภาพันธ์ 2027 ยกเว้นวันที่ 13–15 และ 18–21 มกราคม 2027 โดยรถไฟขบวนที่ 3 และ 4 จะเปลี่ยนเป็น<em>รถไฟด่วนพิเศษยูฟุ</em> ซึ่งใช้ตารางเวลาและจอดตามสถานีเดิม โดยไม่มีพนักงานให้บริการผู้โดยสารและไม่มีบริการจำหน่ายสินค้าบนรถไฟ ส่วนขบวนที่ 1, 2, 5 และ 6 ใช้ขบวนรถรุ่นแรก วันเดินรถตั้งแต่มีนาคม 2027 จะประกาศราวกลางเดือนมกราคม 2027
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={SEAT_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -342,15 +342,15 @@ export default function ThYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>จองด้วย JR Pass</span>
           <h2 className={styles.sectionTitle}>จองที่นั่งรถไฟยูฟุอินโนะโมริด้วย JR Pass อย่างไร</h2>
           <p className={styles.bodyText}>
-            <strong>จองที่นั่งฟรีที่เคาน์เตอร์ขายตั๋วหรือเครื่องออกตั๋วแบบระบุที่นั่งของ JR คิวชูก่อนขึ้นรถไฟ</strong> JAPAN RAIL PASS และ JR Kyushu Rail Pass แบบ All Kyushu และ Northern Kyushu รวมที่นั่ง Yufuin no Mori แล้ว ส่วนแบบ Southern Kyushu ใช้กับเส้นทางนี้ไม่ได้
+            <strong>จองที่นั่งฟรีที่เคาน์เตอร์ขายตั๋วหรือเครื่องจำหน่ายตั๋วแบบระบุที่นั่งของ JR คิวชูก่อนขึ้นรถไฟ</strong> JAPAN RAIL PASS และ JR Kyushu Rail Pass แบบ All Kyushu และ Northern Kyushu ใช้โดยสารและจองที่นั่งบนรถไฟ Yufuin no Mori ได้ ส่วนแบบ Southern Kyushu ใช้กับเส้นทางนี้ไม่ได้
           </p>
           <Table head={["ขั้นตอน", "สิ่งที่ต้องทำ", "ที่ไหน"]}>
             <tr>
               <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>สรุป</td>
               <td style={cell}>
-                <strong>JR Pass หรือพาส Northern / All Kyushu → จองฟรีในคิวชู ส่วนพาส Southern → ซื้อตั๋ว</strong>
+                <strong>JR Pass หรือพาส Northern / All Kyushu → จองฟรีในคิวชู ส่วนพาส Southern → ต้องซื้อตั๋วแยก</strong>
               </td>
-              <td style={cell}>จองในวันที่เปิดจอง JR คิวชูแจ้งว่ารถไฟสายนี้เต็มทุกวัน</td>
+              <td style={cell}>ควรจองทันทีในวันที่เปิดให้จอง เนื่องจาก JR คิวชูแจ้งว่ารถไฟขบวนนี้ถูกจองเต็มทุกวัน</td>
             </tr>
             {steps.map((s) => (
               <tr key={s.step}>
@@ -369,7 +369,7 @@ export default function ThYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>ถ้าไม่มีพาส</strong> จองบน JR-KYUSHU Train Reservation (ภาษาอังกฤษ) ได้ตั้งแต่ 10:00 ตามเวลาญี่ปุ่น 1 เดือนก่อนวันเดินทาง จนถึง 6 นาทีก่อนรถออก ระหว่าง 5:30–23:30 ตามเวลาญี่ปุ่น แล้วรับตั๋วที่เคาน์เตอร์ขายตั๋วหรือเครื่องออกตั๋วแบบระบุที่นั่งของ JR คิวชูหรือ JR เวสต์ ตั๋วแบบนี้ใช้ร่วมกับ JR Kyushu Rail Pass ไม่ได้ พาสแบบไหนคุ้มกับเส้นทางของคุณ ดูได้ในคู่มือ{" "}
+            <strong>ถ้าไม่มีพาส</strong> จองบน JR-KYUSHU Train Reservation (ภาษาอังกฤษ) ได้ตั้งแต่ 10:00 ตามเวลาญี่ปุ่น 1 เดือนก่อนวันเดินทาง จนถึง 6 นาทีก่อนรถออก ระหว่าง 5:30–23:30 ตามเวลาญี่ปุ่น แล้วรับตั๋วที่เคาน์เตอร์ขายตั๋วหรือเครื่องจำหน่ายตั๋วแบบระบุที่นั่งของ JR คิวชูหรือ JR เวสต์ ตั๋วแบบนี้ใช้ร่วมกับ JR Kyushu Rail Pass ไม่ได้ พาสแบบไหนคุ้มกับเส้นทางของคุณ ดูได้ในคู่มือ{" "}
             <Link href="/th/guides/transport/jr-kyushu-rail-pass" style={linkStyle}>JR Kyushu Rail Pass</Link> แค่ไป-กลับฮากาตะ–ยูฟุอินก็ {RETURN} เทียบกับพาส Northern 3 วัน ¥15,000
           </p>
           <p className={styles.bodyText} style={muted}>
@@ -386,7 +386,7 @@ export default function ThYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>ราคา</span>
           <h2 className={styles.sectionTitle}>ถ้าไม่มีพาส รถไฟยูฟุอินโนะโมริราคาเท่าไร</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>ผู้ใหญ่เที่ยวเดียวจากฮากาตะถึงยูฟุอิน {FARE} ไป-กลับ {RETURN}</strong> JR คิวชูประกาศค่าโดยสารและค่ารถด่วนพิเศษแบบระบุที่นั่งเป็นยอดรวม และระบุว่าค่ารถด่วนพิเศษต่างกันตามวันเดินทาง ส่วน Kyushu Net Kippu ออนไลน์ราคา {NET_FARE}
+            <strong>ผู้ใหญ่เที่ยวเดียวจากฮากาตะถึงยูฟุอิน {FARE} ไป-กลับ {RETURN}</strong> JR คิวชูประกาศค่าโดยสารและค่าธรรมเนียมรถด่วนพิเศษแบบระบุที่นั่งเป็นยอดรวม และระบุว่าค่าธรรมเนียมรถด่วนพิเศษต่างกันตามวันเดินทาง ส่วน Kyushu Net Kippu ออนไลน์ราคา {NET_FARE}
           </p>
           <Table head={["ตั๋ว", "ราคา (ผู้ใหญ่ เที่ยวเดียว)", "หมายเหตุ"]}>
             <tr>
@@ -403,7 +403,7 @@ export default function ThYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
             ))}
           </Table>
           <p className={styles.bodyText} style={muted}>
-            ตรวจสอบล่าสุด: {CHECKED_ISO} แหล่งข้อมูล: {ext(JRK_TRAIN_URL, "ราคา Yufuin no Mori ของ JR คิวชู")} ({JRK_TRAIN_URL}), {ext(JRK_PASS_URL, "การจองที่นั่งด้วย JR Kyushu Rail Pass")}, {ext(BUS_URL, "รถบัสทางด่วนฟุกุโอกะ–ยูฟุอินของนิชิเท็ตสึ")}
+            ตรวจสอบล่าสุด: {CHECKED_ISO} แหล่งข้อมูล: {ext(JRK_TRAIN_URL, "ราคา Yufuin no Mori ของ JR คิวชู")} ({JRK_TRAIN_URL}), {ext(JRK_PASS_URL, "การจองที่นั่งด้วย JR Kyushu Rail Pass")}, {ext(BUS_URL, "รถบัสด่วนระหว่างเมืองฟุกุโอกะ–ยูฟุอินของนิชิเท็ตสึ")}
           </p>
         </section>
 
@@ -411,7 +411,7 @@ export default function ThYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>รถไฟหรือรถบัส</span>
           <h2 className={styles.sectionTitle}>จากฟุกุโอกะ รถบัสถูกกว่ารถไฟยูฟุอินโนะโมริไหม</h2>
           <p className={styles.bodyText}>
-            <strong>ถูกกว่า: ¥3,250 เทียบกับ {FARE} แต่ใช้เวลานานกว่า 5–15 นาที</strong> รถบัสทางด่วนจากเท็นจินถึงสถานียูฟุอินใช้เวลาราว 2 ชั่วโมง 25 นาที (ราคาเว็บ ¥2,880) และเป็นแบบระบุที่นั่งทั้งหมด รถไฟ Yufuin no Mori วิ่งวันละ 3 เที่ยว มีตู้บุฟเฟต์และหน้าต่างบานใหญ่ ถ้ามี JR Pass หรือพาสรถไฟคิวชู นั่งรถไฟได้โดยไม่เสียเพิ่ม จึงเลือกรถไฟได้เลย ถ้าอยากเที่ยวทั้งยูฟุอินและบ่อนรกเบปปุในวันเดียว ทัวร์รถบัสไปได้ทั้งสองที่ เปรียบเทียบไว้ในคู่มือ{" "}
+            <strong>รถบัสถูกกว่า: ¥3,250 เทียบกับรถไฟ {FARE} แต่ใช้เวลานานกว่า 5–15 นาที</strong> รถบัสด่วนระหว่างเมืองจากเท็นจินถึงสถานียูฟุอินใช้เวลาราว 2 ชั่วโมง 25 นาที (ราคาจองออนไลน์ ¥2,880) และเป็นแบบระบุที่นั่งทั้งหมด รถไฟ Yufuin no Mori วิ่งวันละ 3 เที่ยว มีตู้จำหน่ายอาหารและเครื่องดื่มและหน้าต่างบานใหญ่ หากถือ JR Pass หรือ JR Kyushu Rail Pass แบบที่ใช้กับรถไฟขบวนนี้ได้ ก็โดยสารได้โดยไม่เสียค่าใช้จ่ายเพิ่มเติม จึงเลือกรถไฟได้เลย ถ้าอยากเที่ยวทั้งยูฟุอินและบ่อนรกเบปปุในวันเดียว ทัวร์รถบัสไปได้ทั้งสองที่ เปรียบเทียบไว้ในคู่มือ{" "}
             <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" hrefLang="en" style={linkStyle}>
               ทัวร์ยูฟุอินและเบปปุจากฟุกุโอกะ (ภาษาอังกฤษ)
             </Link>{" "}
@@ -419,7 +419,7 @@ export default function ThYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
             <Link href="/guides/attractions/beppu-hells-tickets" hrefLang="en" style={linkStyle}>บัตรเข้าชมบ่อนรกเบปปุ (ภาษาอังกฤษ)</Link>
           </p>
           <p className={styles.bodyText} style={muted}>
-            ตรวจสอบล่าสุด: {CHECKED_ISO} {ext(BUS_URL, "รถบัสทางด่วนฟุกุโอกะ–ยูฟุอินของนิชิเท็ตสึ")}
+            ตรวจสอบล่าสุด: {CHECKED_ISO} {ext(BUS_URL, "รถบัสด่วนระหว่างเมืองฟุกุโอกะ–ยูฟุอินของนิชิเท็ตสึ")}
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -428,10 +428,10 @@ export default function ThYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>ที่พัก:</strong> รถไฟเที่ยวสุดท้ายกลับออกจากยูฟุอิน 17:17 การค้างคืนทำให้เที่ยวได้เต็มวัน ดู{" "}
-            <KlookLink href={HOTELS_URL} target="_blank" rel={KLOOK_REL} style={linkStyle}>โรงแรมยูฟุอินบน Klook</KlookLink>,{" "}
-            <a href={TRIPCOM_YUFUIN} target="_blank" rel={pRel} data-partner="tripcom" style={linkStyle}>ยูฟุอินบน Trip.com</a>,{" "}
-            <a href={AGODA_YUFUIN} target="_blank" rel={pRel} data-partner="agoda" style={linkStyle}>ยูฟุอินบน Agoda</a> หรือ{" "}
-            <a href={TRIPCOM_BEPPU} target="_blank" rel={pRel} data-partner="tripcom" style={linkStyle}>เบปปุบน Trip.com</a> (ขบวนที่ 4 ออกจากเบปปุ 14:36)
+            <KlookLink href={HOTELS_URL} target="_blank" rel={KLOOK_REL} style={linkStyle}>โรงแรมในยูฟุอินบน Klook</KlookLink>,{" "}
+            <a href={TRIPCOM_YUFUIN} target="_blank" rel={pRel} data-partner="tripcom" style={linkStyle}>ที่พักในยูฟุอินบน Trip.com</a>,{" "}
+            <a href={AGODA_YUFUIN} target="_blank" rel={pRel} data-partner="agoda" style={linkStyle}>ที่พักในยูฟุอินบน Agoda</a> หรือ{" "}
+            <a href={TRIPCOM_BEPPU} target="_blank" rel={pRel} data-partner="tripcom" style={linkStyle}>ที่พักในเบปปุบน Trip.com</a> (ขบวนที่ 4 ออกจากเบปปุ 14:36)
           </p>
         </section>
 
@@ -457,7 +457,7 @@ export default function ThYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>จองที่นั่งในวันที่เปิดจอง</h2>
             <p className={styles.ctaBannerDesc}>
-              JR คิวชูแจ้งว่า Yufuin no Mori เต็มทุกวัน จัดการพาสและที่พักในยูฟุอินให้เรียบร้อยก่อน
+              JR คิวชูแจ้งว่าที่นั่งบนรถไฟ Yufuin no Mori ถูกจองเต็มทุกวัน จัดการพาสและที่พักในยูฟุอินให้เรียบร้อยก่อน
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
