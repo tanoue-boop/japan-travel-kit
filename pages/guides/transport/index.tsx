@@ -390,13 +390,11 @@ export default function GuidesTransportPage({ updated, dates }: { updated: PageU
         dates={dates}
         lead={
           <>
-            {/* A29 (27 Nov 2026): one paid entry per purpose at the top — 0 affiliate_click in GA4 for 20–26 Nov. Set in lib/next-step.ts. */}
-            <NextStepCards />
             <section className={styles.bodySection} style={{ marginBottom: "2rem" }}>
               <p className={styles.bodyText}>
-                Public transport in Japan costs <strong>¥178</strong> for the shortest Tokyo Metro ride and{" "}
-                <strong>¥155</strong> for the shortest JR ride on an IC card, <strong>¥14,720</strong> for a reserved
-                Nozomi shinkansen seat from Tokyo to Osaka, and <strong>¥1,000</strong> for a 24-hour Tokyo Subway
+                Public transport in Japan costs <strong>¥14,720</strong> for a reserved Nozomi shinkansen seat from
+                Tokyo to Osaka, <strong>¥155</strong> for the shortest JR ride and <strong>¥178</strong> for the
+                shortest Tokyo Metro ride on an IC card, and <strong>¥1,000</strong> for a 24-hour Tokyo Subway
                 Ticket (¥820 for Osaka&apos;s Enjoy Eco Card on a weekday). A city sightseeing day of four rides comes to
                 about <strong>¥620–¥840</strong> on an IC card, and a day with a shinkansen leg over ¥15,000. The
                 7-day JAPAN RAIL PASS is ¥53,000 from an overseas agency since the 1 October 2026 revision, so for one
@@ -414,18 +412,11 @@ export default function GuidesTransportPage({ updated, dates }: { updated: PageU
                 Nozomi fare from JR Central (2026-11-30). Other fares are dated in the table below.
               </p>
               <p className={styles.bodyText}>
-                This page covers Japan as a whole. For the trains inside one city — JR from ¥155 and Tokyo Metro
-                from ¥178 on an IC card, and about ¥620–¥840 for a day of four rides — see{" "}
+                This page covers Japan as a whole. For the trains inside one city, see{" "}
                 <Link href="/guides/transport/tokyo-transportation">how to get around Tokyo</Link>, which compares the
                 subway, JR, IC cards and day passes by cost.
               </p>
             </section>
-            <KlookTripPrep
-              label="Before you land"
-              heading="What to book before you arrive"
-              intro="The airport leg and a regional pass are the two transport bookings that can be fixed before the flight; data on your phone is what makes the rest work."
-              items={transportHubArrivalPrep}
-            />
           </>
         }
         picks={
@@ -514,6 +505,9 @@ export default function GuidesTransportPage({ updated, dates }: { updated: PageU
                 up by travel style and by city.
               </p>
             </section>
+
+            {/* A29 (27 Nov 2026): one paid entry per purpose (F03, 25 Dec 2026: moved below the fare table) — 0 affiliate_click in GA4 for 20–26 Nov. Set in lib/next-step.ts. */}
+            <NextStepCards />
 
             {/* Which-pass table — first row is the conclusion. */}
             <section className={styles.comparisonSection} style={{ marginTop: "2.5rem" }}>
@@ -612,6 +606,14 @@ export default function GuidesTransportPage({ updated, dates }: { updated: PageU
                 </KlookLink>
               </div>
             </section>
+
+            {/* F03 (25 Dec 2026): moved here from the top of the page. */}
+            <KlookTripPrep
+              label="Before you land"
+              heading="What to book before you arrive"
+              intro="The airport leg and a regional pass are the two transport bookings that can be fixed before the flight; data on your phone is what makes the rest work."
+              items={transportHubArrivalPrep}
+            />
 
             <PartnerPick
               label="Ready to book"

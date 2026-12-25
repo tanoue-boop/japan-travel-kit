@@ -213,8 +213,8 @@ const steps = [
 ];
 
 // The five questions in FAQPage (23 Nov 2026): the 2026 price plus the four the task named
-// (when the 72 hours start, child price, JR, buying at the airport). The rest sit in
-// `moreQuestions`, rendered as question headings outside the FAQPage.
+// (when the 72 hours start, child price, JR, buying at the airport). F03 (25 Dec 2026): the five
+// extra questions outside the FAQPage were removed; each answer is in the body already.
 const faqItems = [
   {
     q: "How much is the Tokyo Subway Ticket in 2026?",
@@ -235,29 +235,6 @@ const faqItems = [
   {
     q: "Can I buy the Tokyo Subway Ticket at Narita or Haneda airport?",
     a: `Yes. Tokyo Metro's sales list names the Terminal 1 and Terminal 2 arrival lobbies (1F) at Narita and the Keikyu Tourist Information Center and the Tokyo Tourist Information Center on Terminal 3's 2nd floor at Haneda; a passport is checked when you buy in Japan. The pass does not cover the airport train or bus itself, which is why Skyliner and Limousine Bus bundles exist. Checked ${CHECKED}.`,
-  },
-];
-
-const moreQuestions = [
-  {
-    q: "How much is one subway ride in Tokyo?",
-    a: `On Tokyo Metro, an adult single ride costs ¥178 to ¥324 on an IC card such as Suica or PASMO, or ¥180 to ¥330 on a paper ticket, depending on distance; children pay about half. Most central-Tokyo hops are in the first two bands, ¥178 or ¥209. Toei Subway sets its own fares. Fares from Tokyo Metro's fare table, checked ${CHECKED}.`,
-  },
-  {
-    q: "Physical ticket or digital QR version?",
-    a: "The official Tokyo Metro site offers both: a standard Tokyo Subway Ticket, and a QR version that can be distributed to several mobile devices when you buy more than one. Since 25 March 2026 the QR version can be used on Tokyo Metro and Toei Subway lines directly, so buying and riding happen on one phone. The validity period and the price are the same either way.",
-  },
-  {
-    q: "Can I use the Tokyo Subway Ticket to get to Tokyo Skytree?",
-    a: "Yes. Skytree sits above Oshiage Station, which is served by the Tokyo Metro Hanzomon Line and the Toei Asakusa Line, so the pass covers the journey. Asakusa is two stops away on the same Asakusa Line, which makes Senso-ji and Skytree an easy pair on one pass day.",
-  },
-  {
-    q: "Is there a cheaper Tokyo subway pass?",
-    a: `The Tokyo Metro 24-hour Ticket is cheaper at ¥700 adult (¥350 child), but it covers only the nine Tokyo Metro lines and not the four Toei lines — and the Oedo, Asakusa and Shinjuku lines are Toei. The Common One-day Ticket for Tokyo Metro & Toei costs ¥1,100 (¥900 before 14 March 2026) and runs for one day rather than 24 hours, so the ¥1,000 Tokyo Subway Ticket beats it for anyone eligible. Prices from tokyometro.jp, checked ${CHECKED}.`,
-  },
-  {
-    q: "Does the Tokyo Subway Ticket cover the Toei Oedo and Asakusa lines?",
-    a: "Yes. The official page says the pass is valid on all lines of Tokyo Metro and Toei Subway, and the Oedo, Asakusa, Mita and Shinjuku lines are the four Toei lines. That is the main difference from the Tokyo Metro 24-hour Ticket, which stops at the Metro network.",
   },
 ];
 
@@ -391,9 +368,6 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
             <a href={PRICE_NOTICE} target="_blank" rel="noopener">Tokyo Metro / Toei price-change notice of 30 January 2026</a> and{" "}
             <a href={OFFICIAL_FARES} target="_blank" rel="noopener">Tokyo Metro&apos;s fare table</a>.
           </p>
-          <KlookLink href={tokyoSubwayTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta} style={{ marginTop: "0.75rem" }}>
-            Check Tokyo Subway Ticket dates on Klook →
-          </KlookLink>
         </section>
 
         {/* Disclosure */}
@@ -441,11 +415,6 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
             </KlookLink>
           </div>
         </div>
-
-        <EsimCtaTop />
-
-        {/* P01 (3 Dec 2026): the 6.5% tours of a pass trip, directly under the main button and the eSIM card. */}
-        <KlookSameDayCards heading="Book the Rest of Your Tokyo Days" cards={tokyoSubwayTicketSameDayCards} />
 
         {/* Price table */}
         <section className={styles.comparisonSection}>
@@ -541,8 +510,7 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
             makes it the cheapest per day of the three lengths.
           </p>
           <p className={styles.bodyText}>
-            The 72 hours run from the first ticket gate you pass, not from purchase, so a ticket first used at 14:00
-            on a Monday is valid until 14:00 on Thursday. Tokyo Metro&apos;s Japanese page caps the number of tickets
+            Tokyo Metro&apos;s Japanese page caps the number of tickets
             sold at the number of days of your stay, and a passport is checked when you buy one in Japan. Prices from the{" "}
             <a href={OFFICIAL} target="_blank" rel="noopener">official Tokyo Subway Ticket page</a>, checked{" "}
             {CHECKED}.
@@ -607,6 +575,8 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
             <Link href="/guides/attractions/tokyo-3-day-itinerary">3-day plan</Link>.
           </p>
         </section>
+
+        <EsimCtaTop />
 
         {/* Break-even */}
         <section className={styles.comparisonSection}>
@@ -864,6 +834,9 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
           </p>
         </section>
 
+        {/* P01 (3 Dec 2026): the 6.5% tours of a pass trip, moved under the trip-length table by F03 (25 Dec 2026). */}
+        <KlookSameDayCards heading="Book the Rest of Your Tokyo Days" cards={tokyoSubwayTicketSameDayCards} />
+
         {/* Where to buy */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Where to buy</span>
@@ -1051,20 +1024,6 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
               </details>
             ))}
           </div>
-        </section>
-
-        {/* More questions — outside the FAQPage, which carries the five above */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>More questions</span>
-          <h2 className={styles.sectionTitle}>More Tokyo Subway Ticket Questions</h2>
-          {moreQuestions.map((item) => (
-            <div key={item.q}>
-              <h3 style={{ fontSize: "1.05rem", fontWeight: 800, color: "var(--sumi)", marginTop: "1.25rem", marginBottom: "0.4rem" }}>
-                {item.q}
-              </h3>
-              <p className={styles.bodyText}>{item.a}</p>
-            </div>
-          ))}
         </section>
 
         <KlookTourPicks

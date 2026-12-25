@@ -637,12 +637,6 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             if you fly out the next day the 2-day pass (¥4,700) still beats two singles by ¥700. Without the
             airport run it rarely pays: an Osaka–Kyoto return is only ¥1,160 at JR West&apos;s fare.
           </p>
-          <p className={styles.bodyText}>
-            Only the paper version ended (sales stopped on 30 September 2026); the pass on sale is the QR code on
-            your phone. It does not cover the subway or the Kintetsu, Hankyu, Keihan and Nankai lines — the
-            private-railway Kansai Thru Pass ended with fiscal 2023 sales, and its successor, the KANSAI RAILWAY
-            PASS LITE (¥5,200 for 2 days, ¥6,500 for 3), has no JR and no HARUKA.
-          </p>
         </section>
 
         {/* Quick Answer Box */}
@@ -669,35 +663,13 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
                 <p className={styles.verdictStatValue}>Not included</p>
               </div>
             </div>
-            {/* Answer-first: the first body paragraph of the article, not the hero line. */}
-            <p className={styles.verdictText}>
-              The <strong>JR West Kansai Area Pass</strong> costs <strong>{QR_1_DAY} for 1 day</strong>, ¥4,700 for
-              2, ¥5,500 for 3 and <strong>{QR_4_DAY} for 4 days</strong> (adult; children 6–11 half — JR
-              West&apos;s WEST QR Kansai Area Pass, read off westjr.co.jp on {R21_CHECKED}). It gives unlimited
-              non-reserved rides on the <strong>HARUKA between Kansai Airport and Tennoji, Shin-Osaka and
-              Kyoto</strong> (plus two reserved seats) and on JR West Special Rapid, Rapid and Local trains
-              around Osaka, Kyoto, Kobe, Nara and Himeji. It does <strong>not</strong> cover the shinkansen,
-              any other limited express, the Osaka Metro or Kyoto subway, city buses, or the private railways
-              — Hankyu, Keihan, Kintetsu and Nankai. It pays off when you <strong>land at Kansai Airport and
-              head for Kyoto</strong>: the HARUKA single to Kyoto is also ¥2,700, so the 1-day pass costs the
-              same and every other JR ride that day is free. The paper version stopped selling on 30 September
-              2026. It gets you to Sannomiya for an{" "}
-              <Link href="/guides/attractions/arima-onsen-day-trip">Arima Onsen day trip</Link>, but not the
-              coach or the Kobe subway from there to the baths.
-            </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={KANSAI_PASS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
                 Kansai Area Pass on Klook →
               </KlookLink>
-              <KlookLink href={HARUKA_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
-                Single Haruka Ticket Instead →
-              </KlookLink>
             </div>
           </div>
         </div>
-
-        {/* P01 (5 Dec 2026): Simbye-first eSIM line directly under the main CTA, before the first H2. */}
-        <EsimQuickLine />
 
         {/* Price table */}
         <section className={styles.comparisonSection}>
@@ -887,8 +859,6 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             Shinkansen&quot;, not even Shin-Osaka–Kyoto. On the HARUKA you get unlimited non-reserved seats and an
             ordinary-car reserved seat twice. JR Nara
             Station is covered too, by the JR Nara Line from Kyoto (¥720 single) or the Yamatoji Line from Tennoji (¥510). It does
-            not cover the Kintetsu into Kintetsu-Nara, the shinkansen or the subway — beyond the HARUKA it is JR
-            Station, by the JR Nara Line from Kyoto (¥720 single) or the Yamatoji Line from Tennoji (¥510). It does
             not cover the Kintetsu into Kintetsu-Nara, the shinkansen or the subway — beyond the HARUKA it is JR
             West ordinary trains only (Special Rapid, Rapid and Local), with no other limited express, bus or
             private railway. The exclusions decide this purchase more often than the inclusions do.
@@ -1175,14 +1145,6 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             adds the one thing a plain IC card cannot: the Kansai-Airport Express HARUKA, unlimited in
             non-reserved seats and twice in an ordinary-car reserved seat.
           </p>
-          <p className={styles.bodyText}>
-            One change matters more than the price in 2026. JR West&apos;s own page now states that sales of
-            the Kansai Area Pass <strong>ended as of 30 September 2026</strong>, with passes bought before
-            that date still valid for their full period. The product has not gone away — it has become the{" "}
-            <strong>WEST QR Kansai Area Pass</strong>, the same 1-to-4-day coverage sold as a QR code you
-            register online and scan at the gate, at slightly lower prices. If you read an older guide
-            quoting ¥2,800 for a day, that is the superseded figure.
-          </p>
         </section>
 
         {/* R04 (4 Dec 2026): the area map, as a table of the lines on JR West's own map image. */}
@@ -1196,6 +1158,9 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             Amanohashidate are outside it. From JR Kameoka, the pier for{" "}
             <Link href="/guides/attractions/hozugawa-river-boat-ride">Hozugawa river boat tickets</Link> is 8
             minutes on foot; the boat (¥6,000, not covered by the pass) floats back to Arashiyama in about 2 hours.
+            It gets you to Sannomiya for an{" "}
+            <Link href="/guides/attractions/arima-onsen-day-trip">Arima Onsen day trip</Link>, but not the
+            coach or the Kobe subway from there to the baths.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1245,11 +1210,6 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             Tennoji, Shin-Osaka and Kyoto are unlimited, and an ordinary-car reserved seat is included twice (the
             Green Car is extra).
           </p>
-          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem" }}>What if you need the shinkansen?</h3>
-          <p className={styles.bodyText}>
-            No. JR West states the pass &quot;cannot be used on the Shinkansen, even if you pay an additional
-            fare&quot;. Buy the shinkansen leg as a separate ticket.
-          </p>
           <p className={styles.bodyText}>
             On arrival day, press &quot;Use ticket&quot; (after 04:00), scan the QR code at the JR gate at Kansai
             Airport and board the HARUKA to <strong>Tennoji</strong>, <strong>Shin-Osaka</strong> or{" "}
@@ -1290,6 +1250,9 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
           </div>
         </section>
 
+        {/* P01 (5 Dec 2026) eSIM line; F03 (25 Dec 2026) moved here from under the main CTA. */}
+        <EsimQuickLine />
+
         {/* R04 (4 Dec 2026): Kansai Thru Pass status, read off Surutto KANSAI. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Kansai Thru Pass</span>
@@ -1297,9 +1260,7 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             No. Surutto KANSAI announced on 22 February 2024 that the KANSAI THRU PASS ended with its fiscal 2023
             sales; the private-railway pass on sale now is the KANSAI RAILWAY PASS LITE at ¥5,200 for 2 days and
-            ¥6,500 for 3 days (adult, online only, sold 1 October 2026 to 31 March 2027). Neither covers JR, so
-            for the HARUKA from Kansai Airport the JR Kansai Area Pass is the pass to buy — and it is still on
-            sale: only its paper version ended, on 30 September 2026.
+            ¥6,500 for 3 days (adult, online only, sold 1 October 2026 to 31 March 2027). Neither covers JR.
           </p>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             The Thru Pass&apos;s last price (¥4,480 for 2 days), how the LITE differs and the private-railway
@@ -1527,14 +1488,6 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             consecutive dates you nominate. Vouchers are typically sold with a redemption window rather than a
             fixed date, so check that window against your flight before you buy.
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={KANSAI_PASS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Check the Kansai Area Pass →
-            </KlookLink>
-            <KlookLink href={HARUKA_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Compare a Single Haruka Ticket →
-            </KlookLink>
-          </div>
         </section>
 
         {/* Break-even itineraries */}

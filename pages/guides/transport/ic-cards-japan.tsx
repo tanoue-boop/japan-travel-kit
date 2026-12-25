@@ -896,44 +896,8 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
             Japan is generally not supported, and PASMO PASSPORT is no longer sold. Read on JR East&apos;s,
             PASMO&apos;s, JR West&apos;s and JR Central&apos;s own pages {TODAY}.
           </p>
-          <p className={styles.bodyText}>
-            Every one of them pays trains, subways and buses in every IC area of Japan, plus convenience stores and
-            vending machines showing the IC mark — the only rule is that one journey cannot cross from one IC area
-            into another. Klook also sells a Suica for collection in Japan:
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", marginTop: "0.75rem" }}>
-            <KlookLink
-              href={SUICA_KLOOK_URL}
-              className={styles.verdictBtn}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-            >
-              Suica IC card on Klook →
-            </KlookLink>
-          </div>
-          <p className={styles.bodyText}>
-            This page is about <strong>transit IC cards</strong> (Suica, PASMO, ICOCA). For the credit or debit card to
-            bring for shops, hotels and ATMs, see{" "}
-            <Link href="/guides/money/best-travel-card-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              the best travel card for Japan
-            </Link>
-            ; for the cash to top a card up at a machine, see{" "}
-            <Link href="/guides/money/atms-in-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              which ATMs in Japan accept foreign cards
-            </Link>
-            .
-          </p>
         </section>
 
-        {/* Pay before you land (task jtk-20261127-R04): directly under the IC card answer. The card
-            cannot buy a reserved seat or a pass, so these are the three things to settle at home. */}
-        <KlookTripPrep
-          label="Pay before you land"
-          heading="What Should You Book Before You Land, Besides the IC Card?"
-          intro="An IC card pays fares as you go; it does not buy a subway pass, an airport-express seat or mobile data. These are all on Klook before you fly — pick the airport line for the airport you land at:"
-          items={icCardsPayBeforeLand}
-          headingLevel={3}
-        />
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>
             <span className={styles.verdictLabel}>Quick Answer</span>
@@ -962,8 +926,6 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
             </KlookLink>
           </div>
         </div>
-
-        <EsimCtaTop />
 
         {/* The card-by-card table */}
         <section className={styles.comparisonSection}>
@@ -1069,8 +1031,7 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
             <a href={SOURCES.toicaRefund} target="_blank" rel="noopener">TOICA refund</a> and{" "}
             <a href={SOURCES.toicaIos} target="_blank" rel="noopener">TOICA on iPhone</a>. PASMO&apos;s card price and
             ¥220 fee and the ICOCA card refund were read {CHECKED}; Welcome Suica Mobile from its App Store listing by
-            East Japan Railway Company, {RECHECKED}. The regular Suica and PASMO returned to sale on 1 March 2025 after
-            the chip shortage that suspended them in 2023.
+            East Japan Railway Company, {RECHECKED}.
           </p>
         </section>
 
@@ -1242,9 +1203,8 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
             instructions are Add → Transit Card → pick <strong>Suica, PASMO, ICOCA or TOICA</strong> → Add New Card →
             choose an amount. There is no ¥500 deposit, because there is no card to hand back, and Express Mode — tapping
             through a gate without unlocking the phone — is turned on automatically for your first transit card, one card
-            at a time. Android is the case to check before you fly, not after: PASMO says handsets bought outside Japan
-            are generally not compatible, and Welcome Suica Mobile is iPhone-only until the Samsung Galaxy version JR
-            East plans for the first half of 2027. Checked {RECHECKED}.
+            at a time. Welcome Suica Mobile stays iPhone-only until the Samsung Galaxy version JR East plans for the
+            first half of 2027. Checked {RECHECKED}.
           </p>
           <p className={styles.bodyText}>
             The app is also the way round the cash-only rule for plastic cards: a phone Suica is topped up from the
@@ -1264,6 +1224,8 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
             ))}
           </div>
         </section>
+
+        <EsimCtaTop />
 
         {/* Q: Do I need an IC card if I have a JR Pass? */}
         <section className={styles.bodySection}>
@@ -1286,6 +1248,16 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
           </p>
           <KlookPicks items={jrPassPaths} />
         </section>
+
+        {/* Pay before you land (task jtk-20261127-R04): moved below the JR Pass answer by F03 (25 Dec 2026). The card
+            cannot buy a reserved seat or a pass, so these are the three things to settle at home. */}
+        <KlookTripPrep
+          label="Pay before you land"
+          heading="What Should You Book Before You Land, Besides the IC Card?"
+          intro="An IC card pays fares as you go; it does not buy a subway pass, an airport-express seat or mobile data. These are all on Klook before you fly — pick the airport line for the airport you land at:"
+          items={icCardsPayBeforeLand}
+          headingLevel={3}
+        />
 
         {/* Q: Is an IC card cheaper than a subway pass? */}
         <section className={styles.comparisonSection}>
@@ -1562,6 +1534,18 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
             <a href={SOURCES.stera} target="_blank" rel="noopener">stera transit operator list</a> (237 announced schemes
             in 46 prefectures at the end of October 2026). The Osaka Metro, Nankai and Fukuoka details are the operator
             figures in our contactless payment guide, read 12 November 2026.
+          </p>
+          <p className={styles.bodyText}>
+            This page is about <strong>transit IC cards</strong> (Suica, PASMO, ICOCA). For the credit or debit card to
+            bring for shops, hotels and ATMs, see{" "}
+            <Link href="/guides/money/best-travel-card-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              the best travel card for Japan
+            </Link>
+            ; for the cash to top a card up at a machine, see{" "}
+            <Link href="/guides/money/atms-in-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              which ATMs in Japan accept foreign cards
+            </Link>
+            .
           </p>
         </section>
 

@@ -95,8 +95,9 @@ const TITLE = "Kintetsu Rail Pass 2026: 1, 2, 5-Day Prices & Is It Worth It";
 // Dec 19 C01: "kintetsu railway" (639 impressions, position 6) is the landing query, so the meta and
 // the first paragraph now open with Kintetsu Railway itself. Title kept (changed twice already).
 // Fare bands ¥680 (31–35 km) and ¥760 (36–40 km) re-read in kirotei_20260314.pdf on 19 Dec 2026.
+// F03 (25 Dec 2026): meta restored to the 4 Dec version; do not change before 8 Jan 2027.
 const DESCRIPTION =
-  "Kintetsu Railway 2026: Osaka-Namba–Nara ¥680 (about 34 min), Kyoto–Nara ¥760; no JR Pass. Kintetsu Rail Pass ¥1,900–¥6,700, limited express extra.";
+  "Kintetsu Rail Pass price 2026: ¥1,900 1 day, ¥3,700 2 days, ¥4,900 5 days, ¥6,700 5day Plus. Limited express extra; JR Pass not valid; when it pays.";
 
 const smallNote = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
 
@@ -497,16 +498,8 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
               express ticket is always extra.
             </p>
             <p className={styles.verdictText}>
-              <strong>Can you use the JR Pass on the Kintetsu Railway? No.</strong> Kintetsu is a separate private railway, so the
-              JR Pass covers none of its trains, and its limited express tickets are separate too. With a JR Pass,
-              ride JR instead: Kyoto to JR Nara takes about 41 minutes (¥720 without a pass), and Nagoya to Ise-shi
-              on the JR Rapid Mie about 1 hour 20 minutes, where the pass still leaves the Ise Railway section
-              between Kawarada and Tsu to pay.
-            </p>
-            <p className={styles.verdictText}>
-              The 1day and 2day cover Kintetsu lines around Osaka, Nara and Kyoto, while both 5-day passes reach Nagoya
-              and Ise-Shima. The pass pays on two connected journeys, such as Osaka, Nara and Kyoto in one day (¥2,580 in
-              fares), not on a plain Nara return (¥1,360).
+              The pass pays on two connected journeys, such as Osaka, Nara and Kyoto in one day (¥2,580 in fares),
+              not on a plain Nara return (¥1,360).
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink
@@ -518,59 +511,9 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
               >
                 Kintetsu Rail Pass on Klook →
               </KlookLink>
-              <KlookLink
-                href={kyotoNaraKiyomizuTour.url}
-                target="_blank"
-                rel="sponsored nofollow noopener"
-                className={styles.verdictBtn}
-                style={{ flex: "1 1 200px" }}
-              >
-                Or a Guided Nara Day →
-              </KlookLink>
-              <KlookLink
-                href={klookEsim.url}
-                target="_blank"
-                rel="sponsored nofollow noopener"
-                className={styles.verdictBtn}
-                style={{ flex: "1 1 200px" }}
-              >
-                {klookEsim.ctaLabel}
-              </KlookLink>
             </div>
           </div>
         </div>
-
-        <NextStepCards
-          set={{
-            heading: "Next step: data for the QR pass, then the pass itself",
-            intro: "The pass is a live QR code that refreshes every 5 minutes, so the gate needs your phone online.",
-            cards: [
-              {
-                kind: "eSIM",
-                title: "Klook Japan eSIM",
-                why: "Screenshots are refused at the gate, so keep data on for the whole trip.",
-                cta: "See Klook eSIM plans →",
-                href: klookEsim.url,
-              },
-              {
-                kind: "Rail pass",
-                title: "Kintetsu Rail Pass (1, 2 or 5 days)",
-                why: "Osaka, Nara and Kyoto on the 1day and 2day; Nagoya and Ise-Shima on the 5-day passes.",
-                cta: "Check the Kintetsu Rail Pass →",
-                href: kintetsuRailPass.url,
-              },
-              {
-                kind: "Hotel",
-                title: "Hotels in Namba",
-                why: "Osaka-Namba is where the Kintetsu trains to Nara start.",
-                cta: "See hotels on Klook →",
-                href: osakaStayAreas[1].url,
-              },
-            ],
-          }}
-        />
-
-        <EsimCtaTop />
 
         {/* JR Pass vs Kintetsu (Dec 12 R04) */}
         <section className={styles.comparisonSection} id="jr-pass">
@@ -673,6 +616,8 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
           </p>
           <KintetsuMapLinks locale="en" />
         </section>
+
+        <EsimCtaTop />
 
         {/* Limited express */}
         <section className={styles.bodySection}>
@@ -947,6 +892,36 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
             comparison ranks the alternatives.
           </p>
         </section>
+
+        <NextStepCards
+          set={{
+            heading: "Next step: data for the QR pass, then the pass itself",
+            intro: "The pass is a live QR code that refreshes every 5 minutes, so the gate needs your phone online.",
+            cards: [
+              {
+                kind: "eSIM",
+                title: "Klook Japan eSIM",
+                why: "Screenshots are refused at the gate, so keep data on for the whole trip.",
+                cta: "See Klook eSIM plans →",
+                href: klookEsim.url,
+              },
+              {
+                kind: "Rail pass",
+                title: "Kintetsu Rail Pass (1, 2 or 5 days)",
+                why: "Osaka, Nara and Kyoto on the 1day and 2day; Nagoya and Ise-Shima on the 5-day passes.",
+                cta: "Check the Kintetsu Rail Pass →",
+                href: kintetsuRailPass.url,
+              },
+              {
+                kind: "Hotel",
+                title: "Hotels in Namba",
+                why: "Osaka-Namba is where the Kintetsu trains to Nara start.",
+                cta: "See hotels on Klook →",
+                href: osakaStayAreas[1].url,
+              },
+            ],
+          }}
+        />
 
         {/* Stay */}
         <section className={styles.bodySection}>

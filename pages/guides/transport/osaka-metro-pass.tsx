@@ -267,16 +267,6 @@ const passTableRows: { pass: string; cells: string[]; verdict?: boolean }[] = [
   },
 ];
 
-/** Table 2 (R02): break-even by number of rides, at the 1-, 2- and 3-ku adult fares. */
-const rideCounts = [2, 3, 4, 5, 6];
-const breakEvenFares = [190, 240, 290];
-const rideCell = (rides: number, fare: number) => {
-  const total = rides * fare;
-  const wd = total > ECO_WEEKDAY;
-  const we = total > ECO_WEEKEND;
-  return `${yen(total)}: ${wd ? `pass wins weekdays (+${yen(total - ECO_WEEKDAY)})` : we ? "pass wins at weekends only" : "pay per ride"}`;
-};
-
 /** Sample Osaka subway days, adult single fares from Osaka Metro's route & fare search. */
 const routeRows = [
   {
@@ -447,32 +437,15 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
           The Osaka Metro 1-day pass is the Enjoy Eco Card: <strong>{yen(ECO_WEEKDAY)} for adults on weekdays and{" "}
           {yen(ECO_WEEKEND)} on Saturdays, Sundays and holidays</strong> (children {yen(ECO_CHILD)}), for unlimited
           rides on Osaka Metro (except Yumeshima Station) and Osaka City Bus for one calendar day (Osaka Metro, checked{" "}
-          {ECO_CHECKED}). The 1-day and 2-day &quot;Osaka Metro Pass&quot; for overseas visitors has no current official
-          price, because Osaka Metro&apos;s own listing for it ended on 31 March 2020; the official 2-day option is the
-          ¥1,200 Yoh-okoshi 30h Pass, and the{" "}
-          <Link href="/guides/attractions/osaka-attractions-pass" style={{ fontWeight: 600 }}>Osaka Amazing Pass</Link>{" "}
-          with about 40 attractions is {yen(AMAZING_1_DAY)} for one day and {yen(AMAZING_2_DAY)} for two. The{" "}
+          {ECO_CHECKED}). The{" "}
           {yen(ECO_WEEKDAY)} pass pays off on the {ridesToBeat(ECO_WEEKDAY, FARE_2KU)}th {yen(FARE_2KU)} ride on a
           weekday ({ridesToBeat(ECO_WEEKDAY, 190)}th at the ¥190 minimum fare) and the{" "}
           {ridesToBeat(ECO_WEEKEND, FARE_2KU)}rd at weekends, so a day of Namba, Osaka Castle, Umeda and Tennoji (
           {yen(routeRows[0].total)} in single fares) saves {yen(routeRows[0].total - ECO_WEEKDAY)} on a weekday.
         </p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", margin: "0.25rem 0 1.5rem" }}>
-          <KlookLink href={METRO_URL} className={styles.verdictBtn} target="_blank" rel="sponsored nofollow noopener">
-            Check Osaka Metro Pass prices on Klook →
-          </KlookLink>
-          <KlookLink href={osakaAmazingPass.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
-            Check the Osaka Amazing Pass on Klook →
-          </KlookLink>
-        </div>
 
-        {/* P01 (1 Dec 2026): one eSIM line under the answer; the first eSIM link was ~3,600 px down. */}
-        <EsimQuickLine />
-
-        {/* P01 (3 Dec 2026): the 6.5% bookings of a pass day, directly under the main button. */}
-        <KlookSameDayCards heading="Book the Rest of Your Pass Day" cards={osakaMetroPassSameDayCards} />
-
-        {/* Quick Answer */}
+        {/* Quick Answer — F03 (25 Dec 2026): its Klook button is the page's only CTA before the first H2;
+            the eSIM line and the same-day cards moved below the sections they belong to. */}
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>
             <span className={styles.verdictLabel}>Quick Answer</span>
@@ -579,55 +552,6 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
 
         {/* R02 (13 Dec 2026): the arrival-day bookings under table 1 — Haruka (5%) and the Klook eSIM (20%). */}
         <KlookSameDayCards heading="Arriving the Same Day? Book the Airport Train and Data" cards={osakaMetroPassArrivalCards} />
-
-        {/* Table 2: break-even by number of rides */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Break-even</span>
-          <h2 className={styles.sectionTitle}>How Many Rides Make the Osaka Metro Pass Worth It?</h2>
-          <p className={styles.bodyText}>
-            Four rides on a weekday and three at the weekend: four {yen(FARE_2KU)} rides cost {yen(FARE_2KU * 4)} against
-            the {yen(ECO_WEEKDAY)} pass, and three cost {yen(FARE_2KU * 3)} against the {yen(ECO_WEEKEND)} weekend price.
-            Osaka Metro fares start at ¥190 (1-ku, up to 3 km), and most central hops such as Umeda–Namba are ¥240.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Rides in a day", ...breakEvenFares.map((f) => `At ${yen(f)} a ride`)].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className={styles.tdProvider}>Break-even ride</td>
-                    {breakEvenFares.map((f) => (
-                      <td key={f} style={{ fontWeight: 700, fontSize: "0.85rem" }}>
-                        Ride {ridesToBeat(ECO_WEEKDAY, f)} on a weekday, ride {ridesToBeat(ECO_WEEKEND, f)} at weekends
-                      </td>
-                    ))}
-                  </tr>
-                  {rideCounts.map((n) => (
-                    <tr key={n}>
-                      <td className={styles.tdProvider}>{n} rides</td>
-                      {breakEvenFares.map((f) => (
-                        <td key={f} style={{ fontSize: "0.85rem" }}>{rideCell(n, f)}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
-            Last checked: {TABLE_CHECKED_ISO} (pass prices); zone fares {PRICE_CHECKED_ISO}. Sources:{" "}
-            <a href={OFFICIAL_FARES_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Osaka Metro fares</a>{" "}
-            and{" "}
-            <a href={OFFICIAL_ECO_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Enjoy Eco Card</a>.
-            Adult fares include the barrier-free fee; the ride counts are arithmetic on those fares.
-          </p>
-        </section>
 
         {/* Sample day: single fares vs the pass */}
         <section className={styles.comparisonSection}>
@@ -810,6 +734,9 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
           </p>
         </section>
 
+        {/* P01 (1 Dec 2026) eSIM line; F03 (25 Dec 2026) moved here from under the answer. */}
+        <EsimQuickLine />
+
         {/* Discounts */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Discounts</span>
@@ -854,6 +781,9 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
             (in Japanese).
           </p>
         </section>
+
+        {/* P01 (3 Dec 2026) bookings of a pass day; F03 (25 Dec 2026) moved here from under the answer. */}
+        <KlookSameDayCards heading="Book the Rest of Your Pass Day" cards={osakaMetroPassSameDayCards} />
 
         {/* Amazing Pass comparison, then the booking slots */}
         <section className={styles.comparisonSection}>

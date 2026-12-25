@@ -62,12 +62,12 @@ const TAXI_FARES = "https://www.taxi-tokyo.or.jp/call/pricelist.html";
 
 const TITLE = "How to Get Around Tokyo: Subway vs JR vs Pass, Cost per Day";
 const H1_LINE1 = "How to Get Around Tokyo:";
-const H1_LINE2 = "Subway vs JR vs Pass, Cost per Day";
-// Dec 19 C01: meta leads with the fare answer ("how much is the train / bus in Tokyo"); title kept
-// (changed 5 times already). Tokyo Metro fares re-read on tokyometro.jp and the Toei Bus fare in
-// Toei's own pages (search index) on 19 Dec 2026.
+const H1_LINE2 = "Subway vs JR vs IC Card vs Pass, Cost per Day";
+// Dec 19 C01 changed the meta and H1 line 2; title kept (changed 5 times already). Tokyo Metro fares
+// re-read on tokyometro.jp and the Toei Bus fare in Toei's own pages (search index) on 19 Dec 2026.
+// F03 (25 Dec 2026): meta restored to the 4 Dec version; do not change before 8 Jan 2027.
 const DESCRIPTION =
-  "Tokyo train and bus fares 2026: a subway ride is ¥178 on IC (¥180 ticket), JR from ¥155, a Toei bus a flat ¥210. A day of 4 rides costs about ¥620–¥840.";
+  "Getting around Tokyo costs about ¥620–¥840 a day for 4 rides on Suica: subway from ¥178, JR from ¥155, a 72-hour pass ¥667 a day, taxis from ¥500.";
 
 // Row 1 is the answer; the rest are the options in the order a first visit uses them.
 const modeRows = [
@@ -454,11 +454,6 @@ export default function TokyoTransportationPage({ updated }: { updated: PageUpda
             fares from its{" "}
             <a href={JR_FARES} target="_blank" rel="noopener noreferrer">fare revision release</a> (checked{" "}
             {JR_CHECKED}).
-          </p>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            Arriving or leaving by plane is a different question with its own fares: the{" "}
-            <Link href="/guides/transport/tokyo-airport-transfer" style={{ color: "var(--text)", fontWeight: 600 }}>Tokyo airport transfer guide</Link>{" "}
-            compares Narita and Haneda to the city by train, bus and taxi.
           </p>
         </section>
 
