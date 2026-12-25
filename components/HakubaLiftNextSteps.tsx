@@ -20,7 +20,7 @@ const COPY: Record<Locale, { eyebrow: string; shuttle: string; note: string }> =
   ko: {
     eyebrow: "다음 단계: 버스와 숙소",
     shuttle: "클룩에서 나가노역~하쿠바 셔틀버스 예약하기 →",
-    note: "나가노역(신칸센)에서 하쿠바 각 스키장까지, 스키·스노보드 보관 포함.",
+    note: "나가노역(신칸센)에서 하쿠바 각 스키장까지, 스키·스노보드 적재 가능.",
   },
   "zh-tw": {
     eyebrow: "下一步：巴士與住宿",

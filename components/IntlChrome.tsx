@@ -73,7 +73,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
     disclosureLabel: "제휴 링크 안내: ",
     disclosureText:
       "이 페이지의 일부 링크는 제휴 링크입니다. 이 링크로 예약하시면 저희가 소액의 수수료를 받을 수 있으며, 이용자에게 추가 비용은 발생하지 않습니다.",
-    disclosureLink: "제휴 링크 관련 고지 전문(영어) →",
+    disclosureLink: "제휴 링크 관련 안내 전문(영어) →",
     faqHeading: "자주 묻는 질문",
     relatedLabel: "함께 읽기",
     relatedTitle: "다른 가이드",

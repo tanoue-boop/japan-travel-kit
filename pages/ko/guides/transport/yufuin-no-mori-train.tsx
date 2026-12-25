@@ -88,7 +88,7 @@ type Train = { no: string; from: string; dep: string; hita: string; yufuin: stri
 /** JR 큐슈 2026년 3월 14일 시간표(2026년 12월 18일 일본어 열차 페이지에서 확인). */
 const down: Train[] = [
   { no: "유후인노모리 1호", from: "하카타", dep: "9:17", hita: "10:37", yufuin: "11:31 도착", end: "유후인 종착" },
-  { no: "유후인노모리 3호", from: "하카타", dep: "10:11", hita: "11:33", yufuin: "12:32 출발", end: "오이타 13:20, 벳푸 13:31 도착까지 운행" },
+  { no: "유후인노모리 3호", from: "하카타", dep: "10:11", hita: "11:33", yufuin: "12:32 출발", end: "오이타 13:20 경유, 벳푸 13:31 도착" },
   { no: "유후인노모리 5호", from: "하카타", dep: "14:38", hita: "15:56", yufuin: "16:50 도착", end: "유후인 종착" },
 ];
 const up: Train[] = [
@@ -107,27 +107,27 @@ const steps: Step[] = [
   },
   {
     step: "2. 무료 지정석 예약 횟수 확인",
-    what: "전큐슈: 무제한. 북큐슈: 모두 합쳐 최대 6회이며, 유후인노모리 좌석 1회에 1회를 사용합니다(왕복이면 2회).",
+    what: "전큐슈: 무제한. 북큐슈: 모두 합쳐 최대 6회이며, 유후인노모리 지정석을 편도로 예약할 때마다 1회가 차감됩니다(왕복이면 2회).",
     where: "JR 큐슈 레일패스 페이지",
   },
   {
     step: "3. 열차 선택",
-    what: "하카타 출발 1·3·5호(9:17, 10:11, 14:38), 돌아오는 2·4·6호(유후인 12:01, 15:56, 17:17). 전 차량이 지정석입니다.",
+    what: "하카타 출발 1·3·5호(9:17, 10:11, 14:38), 돌아오는 2·4·6호(유후인 12:01, 15:56, 17:17). 모든 좌석이 지정석입니다.",
     where: "위의 시간표",
   },
   {
     step: "4. 승차 전에 좌석 예약",
-    what: "큐슈 지역의 JR 큐슈 매표소(미도리노마도구치)나 지정석 자동발매기에서 무료로 예약합니다. 열차 안에서는 좌석을 지정할 수 없습니다.",
+    what: "큐슈 지역의 JR 큐슈 매표소(미도리노 마도구치)나 지정석 자동발매기에서 무료로 예약합니다. 열차에 탑승한 후에는 지정석을 예약할 수 없습니다.",
     where: "하카타역 또는 JR 큐슈 각 역",
   },
   {
-    step: "또는: 일본 도착 전에 미리 예약",
-    what: "JR KYUSHU RAIL PASS Online Booking에서 이 열차와 같은 D&S(디자인 & 스토리) 열차의 좌석을 구간당 ¥1,500(어린이는 절반)에 예약할 수 있으며, 무료 6회에는 포함되지 않습니다.",
+    step: "일본 도착 전 온라인 사전 예약",
+    what: "JR KYUSHU RAIL PASS Online Booking에서 이 열차와 같은 D&S(디자인 & 스토리) 열차의 좌석을 구간당 ¥1,500(어린이는 절반)에 예약할 수 있으며, 무료 지정석 예약 6회 한도에는 포함되지 않습니다.",
     where: "JR KYUSHU RAIL PASS Online Booking",
   },
   {
     step: "5. 승차",
-    what: "패스로 개찰구를 통과하고 지정석 승차권은 패스와 함께 가지고 있으세요. JR 큐슈는 지정석 승차권만으로는 자동 개찰구를 통과할 수 없다고 안내합니다.",
+    what: "패스로 개찰구를 통과하고 지정석 승차권은 패스와 함께 소지하세요. JR 큐슈는 지정석 승차권만으로는 자동 개찰구를 통과할 수 없다고 안내합니다.",
     where: "하카타, 유후인 또는 벳푸",
   },
 ];
@@ -135,34 +135,34 @@ const steps: Step[] = [
 type Fare = { item: string; price: string; note: string };
 
 const fares: Fare[] = [
-  { item: "하카타 → 유후인, 정규 승차권", price: FARE, note: `승차권 + 지정석 특급권, 성인 편도. 왕복 ${RETURN}` },
-  { item: "하카타 → 유후인, 큐슈 넷 킷푸(온라인 전용)", price: NET_FARE, note: "JR 큐슈의 웹 전용 할인 승차권, 지정석" },
-  { item: "하카타 → 히타, 정규 승차권", price: "¥4,160", note: "큐슈 넷 킷푸는 ¥3,030" },
-  { item: "성수기와 비수기", price: "날짜에 따라 다름", note: "JR 큐슈: 지정석 특급 요금은 승차일에 따라 다르며, 위의 ¥6,130은 JR 큐슈가 게재한 합계입니다" },
+  { item: "하카타 → 유후인, 일반 승차권", price: FARE, note: `승차권 + 지정석 특급권, 성인 편도. 왕복 ${RETURN}` },
+  { item: "하카타 → 유후인, 큐슈 넷 티켓(온라인 전용)", price: NET_FARE, note: "JR 큐슈의 웹 전용 할인 승차권, 지정석" },
+  { item: "하카타 → 히타, 일반 승차권", price: "¥4,160", note: "큐슈 넷 티켓은 ¥3,030" },
+  { item: "성수기와 비수기", price: "날짜에 따라 다름", note: "JR 큐슈: 지정석 특급 요금은 승차일에 따라 다르며, 위의 ¥6,130은 JR 큐슈가 안내하는 합산 요금입니다" },
   { item: "패스 소지자의 온라인 사전 좌석 예약", price: "¥1,500", note: "JR KYUSHU RAIL PASS Online Booking에서 구간당. 큐슈 지역 역에서는 무료" },
   { item: "참고: 고속버스 후쿠오카(텐진) → 유후인", price: "¥3,250", note: "약 2시간 25분, 웹 할인 요금 ¥2,880" },
 ];
 
 const faqItems: FaqItem[] = [
   {
-    q: "유후인노모리는 JR패스로 탈 수 있나요?",
-    a: "네. JAPAN RAIL PASS(전국 JR 패스)는 모든 JR 특급 열차의 지정석에 사용할 수 있고, JR 큐슈 레일패스는 전큐슈(무료 지정석 예약 무제한)와 북큐슈(최대 6회) 패스로 탈 수 있습니다. 남큐슈 패스로는 탈 수 없습니다. 전 좌석이 지정석이므로 승차 전에 좌석을 예약하세요.",
+    q: "유후인노모리는 JR 패스로 탈 수 있나요?",
+    a: "네. JAPAN RAIL PASS(전국 JR 패스)는 모든 JR 특급 열차의 지정석에 사용할 수 있고, JR 큐슈 레일패스 중에서는 전큐슈 패스(무료 지정석 예약 무제한)와 북큐슈 패스(최대 6회)로 이용할 수 있습니다. 남큐슈 패스로는 유후인노모리를 이용할 수 없습니다. 모든 좌석이 지정석이므로 승차 전에 좌석을 예약하세요.",
   },
   {
-    q: "JR패스로 유후인노모리를 예약하려면 어떻게 하나요?",
-    a: "승차 전에 큐슈 지역의 JR 큐슈 매표소(미도리노마도구치)나 지정석 자동발매기에서 무료로 좌석을 예약합니다. JR 큐슈 레일패스 소지자는 JR KYUSHU RAIL PASS Online Booking에서 구간당 ¥1,500에 미리 예약할 수도 있습니다. 열차 안에서는 좌석을 지정할 수 없습니다.",
+    q: "JR 패스로 유후인노모리를 예약하려면 어떻게 하나요?",
+    a: "승차 전에 큐슈 지역의 JR 큐슈 매표소(미도리노 마도구치)나 지정석 자동발매기에서 무료로 좌석을 예약합니다. JR 큐슈 레일패스 소지자는 JR KYUSHU RAIL PASS Online Booking에서 구간당 ¥1,500에 미리 예약할 수도 있습니다. 열차에 탑승한 후에는 지정석을 예약할 수 없습니다.",
   },
   {
     q: "패스 없이 유후인노모리를 타면 요금은 얼마인가요?",
-    a: `하카타에서 유후인까지 성인 편도 ${FARE}(승차권 + 지정석 특급권. 특급 요금은 승차일에 따라 다름), 왕복 ${RETURN}이며, JR 큐슈의 온라인 승차권 큐슈 넷 킷푸로는 ${NET_FARE}입니다. 하카타–히타는 ¥4,160입니다. ${CHECKED} JR 큐슈 열차 페이지에서 확인했습니다.`,
+    a: `하카타에서 유후인까지 성인 편도 ${FARE}(승차권 + 지정석 특급권. 특급 요금은 승차일에 따라 다름), 왕복 ${RETURN}이며, JR 큐슈의 온라인 승차권 큐슈 넷 티켓으로는 ${NET_FARE}입니다. 하카타–히타는 ¥4,160입니다. ${CHECKED} JR 큐슈 열차 페이지에서 확인했습니다.`,
   },
   {
     q: "유후인노모리 시간표: 하카타에서 몇 시에 출발하나요?",
-    a: "9:17(1호), 10:11(3호, 벳푸 13:31까지 운행), 14:38(5호)에 출발합니다. 유후인에서 돌아오는 열차는 12:01, 15:56(4호, 벳푸 14:36 출발), 17:17에 출발해 하카타에 14:19, 18:10, 19:27에 도착합니다. JR 큐슈 2026년 3월 14일 시간표 기준입니다.",
+    a: "9:17(1호), 10:11(3호, 벳푸 13:31 도착), 14:38(5호)에 출발합니다. 유후인에서 돌아오는 열차는 12:01, 15:56(4호, 벳푸 14:36 출발), 17:17에 출발해 하카타에 14:19, 18:10, 19:27에 도착합니다. JR 큐슈 2026년 3월 14일 시간표 기준입니다.",
   },
   {
     q: "유후인노모리는 매일 운행하나요?",
-    a: "JR 큐슈 운행 일정표(2026년 10월 22일 기준)에 따르면 2026년 12월 5일부터 2027년 2월 28일까지 하루 왕복 3편이 매일 운행합니다. 다만 2027년 1월 13~15일과 18~21일에는 3호와 4호가 같은 시각에 특급 유후로 운행합니다. 2027년 3월 이후 운행일은 1월 중순쯤 발표될 예정입니다.",
+    a: "JR 큐슈 운행 일정표(2026년 10월 22일 기준)에 따르면 2026년 12월 5일부터 2027년 2월 28일까지 매일 3왕복 운행합니다. 다만 2027년 1월 13~15일과 18~21일에는 3호와 4호는 같은 시각에 특급 유후가 대신 운행합니다. 2027년 3월 이후 운행일은 1월 중순쯤 발표될 예정입니다.",
   },
 ];
 
@@ -178,9 +178,9 @@ const PREP_KO: Partial<KlookTripPrepItem>[] = [
     why: "하카타로 돌아가는 유후인노모리 막차는 유후인에서 17:17에 출발합니다. 유후인에서 하룻밤 묵으면 편도 2시간을 이동해도 마을에서 하루를 온전히 보낼 수 있습니다.",
   },
   {
-    label: "큐슈 당일 투어: 유후인노모리 열차, 유후인, 뇨이린지, 다자이후, 벳푸 지옥 온천 순례",
+    label: "큐슈 당일 투어: 유후인노모리 열차, 유후인, 뇨이린지, 다자이후, 벳푸 지옥온천 순례",
     ctaLabel: "유후인·벳푸 투어 보기 →",
-    why: "원하는 날짜에 열차가 매진되었다면 후쿠오카 출발 버스 당일 투어 하나로 유후인과 벳푸 지옥 온천 순례를 함께 다녀올 수 있습니다.",
+    why: "원하는 날짜에 열차가 매진되었다면 후쿠오카 출발 버스 당일 투어 하나로 유후인과 벳푸 지옥온천 순례를 함께 다녀올 수 있습니다.",
   },
   {
     label: "클룩 일본 eSIM",
@@ -258,7 +258,7 @@ export default function KoYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
           <p className={styles.eyebrow}>{updatedLabel} 업데이트</p>
           <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
-            하카타와 유후인을 잇는 JR 큐슈의 관광 특급 유후인노모리 2026년 정보: 모든 열차의 시각, JR패스나 JR 큐슈 레일패스로 지정석을 예약하는 방법, 패스가 없을 때의 요금을 정리했습니다.
+            하카타와 유후인을 잇는 JR 큐슈의 관광 특급 유후인노모리 2026년 정보: 모든 열차의 시각, JR 패스나 JR 큐슈 레일패스로 지정석을 예약하는 방법, 패스가 없을 때의 요금을 정리했습니다.
           </p>
           <div className={styles.heroBadges}>
             {[`${updatedLabel} 업데이트`, "JR 큐슈 공식 시각과 요금", "2027년 2월까지 운행 일정"].map((t) => (
@@ -284,7 +284,7 @@ export default function KoYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
                 <p className={styles.verdictStatValue}>약 2시간 10~20분</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>JR패스 또는 북큐슈·전큐슈 패스</p>
+                <p className={styles.verdictStatLabel}>JR 패스 또는 북큐슈·전큐슈 패스</p>
                 <p className={styles.verdictStatValue}>추가 요금 없이 지정석</p>
               </div>
               <div className={styles.verdictStat}>
@@ -293,7 +293,7 @@ export default function KoYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>유후인노모리</strong>는 전 좌석 지정석이며, 하카타에서 유후인까지 약 2시간 10~20분 걸리고 하루 왕복 3편 운행합니다. <strong>JAPAN RAIL PASS</strong>(전국 JR 패스)와 <strong>전큐슈·북큐슈 레일패스</strong>로 탈 수 있고, 승차 전에 JR 큐슈 매표소나 자동발매기에서 무료로 좌석을 예약합니다(북큐슈 패스는 무료 지정석 예약 6회, 전큐슈 패스는 무제한). 패스 없이 타면 승차권과 지정석 특급권을 합쳐 성인 <strong>편도 {FARE}</strong>입니다(JR 큐슈의 온라인 승차권 큐슈 넷 킷푸는 {NET_FARE}). JR 큐슈 공식 수치이며 {CHECKED}에 확인했습니다.
+              <strong>유후인노모리</strong>는 모든 좌석이 지정석이며, 하카타에서 유후인까지 약 2시간 10~20분 걸리고 하루 3왕복 운행합니다. <strong>JAPAN RAIL PASS</strong>(전국 JR 패스)와 <strong>전큐슈·북큐슈 레일패스</strong>로 탈 수 있고, 승차 전에 JR 큐슈 매표소나 자동발매기에서 무료로 좌석을 예약합니다(북큐슈 패스는 무료 지정석 예약 6회, 전큐슈 패스는 무제한). 패스 없이 타면 승차권과 지정석 특급권을 합쳐 성인 <strong>편도 {FARE}</strong>입니다(JR 큐슈의 온라인 승차권 큐슈 넷 티켓(九州ネットきっぷ)은 {NET_FARE}). JR 큐슈의 공식 요금 및 운행 정보이며 {CHECKED}에 확인했습니다.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -308,9 +308,9 @@ export default function KoYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
 
         <KlookTripPrep
           headingLevel={3}
-          label="좌석과 같은 날 예약"
+          label="좌석 예약과 함께 준비할 것"
           heading="좌석을 예약하는 날 함께 예약할 것"
-          intro="좌석 자체는 JR 큐슈에서 예약합니다. 좌석이 포함되는 패스, 유후인 숙소, 열차가 매진되었을 때의 대안, 승차권 발급에 필요한 모바일 데이터는 예약 화면을 열어 둔 김에 함께 정해 두세요."
+          intro="유후인노모리 지정석은 JR 큐슈에서 예약합니다. 좌석이 포함되는 패스, 유후인 숙소, 열차가 매진되었을 때의 대안, 승차권 발급에 필요한 모바일 데이터도 좌석을 예약할 때 함께 준비하세요."
           items={prepItems}
         />
 
@@ -318,19 +318,19 @@ export default function KoYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>시간표</span>
           <h2 className={styles.sectionTitle}>2026년 유후인노모리 시간표는?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>하루 왕복 3편: 하카타 출발 9:17, 10:11, 14:38, 유후인 출발 12:01, 15:56, 17:17입니다.</strong> 3호는 유후인을 지나 오이타와 벳푸(13:31)까지 운행하고, 4호는 벳푸에서 출발합니다(14:36). 나머지 4편은 하카타–유후인 구간만 운행합니다. JR 큐슈의 2026년 3월 14일 시간표이며, {CHECKED}에도 바뀌지 않았습니다.
+            <strong>하루 3왕복: 하카타 출발 9:17, 10:11, 14:38, 유후인 출발 12:01, 15:56, 17:17입니다.</strong> 3호는 유후인과 오이타를 거쳐 벳푸(13:31 도착)까지 운행하고, 4호는 벳푸에서 출발합니다(14:36). 나머지 4편은 하카타–유후인 구간만 운행합니다. JR 큐슈의 2026년 3월 14일 시간표이며, {CHECKED}에 확인했을 때도 변경 사항은 없었습니다.
           </p>
           <TrainTable caption="하카타 → 유후인·벳푸" trains={down} toLabel="유후인" />
           <TrainTable caption="유후인·벳푸 → 하카타" trains={up} toLabel="도착" />
           <p className={styles.bodyText} style={muted}>
-            최종 확인: {CHECKED_ISO}. 출처: {ext(JRK_TRAIN_URL, "JR 큐슈 유후인노모리 시간표(일본어)")} ({JRK_TRAIN_URL}). 모든 열차가 도스, 구루메, 아마가세, 분고모리에도 정차합니다. 3호는 JR 큐슈가 유후인 도착 시각이 아니라 출발 시각(12:32)을 게재하고 있습니다. JR 큐슈 영어 페이지에는 아직 2026년 3월 13일까지의 시간표가 실려 있습니다.
+            최종 확인: {CHECKED}. 출처: {ext(JRK_TRAIN_URL, "JR 큐슈 유후인노모리 시간표(일본어)")} ({JRK_TRAIN_URL}). 모든 열차가 도스, 구루메, 아마가세, 분고모리에도 정차합니다. 3호는 JR 큐슈가 유후인 도착 시각이 아니라 출발 시각(12:32)을 안내하고 있습니다. JR 큐슈 영어 페이지에는 아직 2026년 3월 13일까지의 시간표가 게시되어 있습니다.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>운행일:</strong> JR 큐슈 운행 일정표(2026년 10월 22일 기준)에 따르면 2026년 12월 5일부터 2027년 2월 28일까지 6편 모두 매일 운행합니다. 다만 2027년 1월 13~15일과 18~21일에는 3호와 4호가 같은 시각과 정차역으로 <em>특급 유후</em>로 운행하며(객실 승무원과 차내 판매 없음), 1·2·5·6호는 1세대 차량으로 운행합니다. 2027년 3월 이후 운행일은 2027년 1월 중순쯤 발표될 예정입니다.
+            <strong>운행일:</strong> JR 큐슈 운행 일정표(2026년 10월 22일 기준)에 따르면 2026년 12월 5일부터 2027년 2월 28일까지 6편 모두 매일 운행합니다. 다만 2027년 1월 13~15일과 18~21일에는 3호와 4호는 같은 시각·정차역으로 <em>특급 유후</em>가 대신 운행하며(객실 승무원 서비스 및 차내 판매 없음), 1·2·5·6호는 1세대 차량으로 운행합니다. 2027년 3월 이후 운행일은 2027년 1월 중순쯤 발표될 예정입니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={SEAT_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              클룩에서 유후인노모리 좌석 보기 →
+              클룩에서 유후인노모리 예약 상품 보기 →
             </KlookLink>
           </div>
         </section>
@@ -340,18 +340,18 @@ export default function KoYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
         <EsimCtaTop />
 
         <section className={styles.bodySection} id="jr-pass">
-          <span className={styles.sectionLabel}>JR패스로 예약</span>
-          <h2 className={styles.sectionTitle}>유후인노모리 JR패스 예약은 어떻게 하나요?</h2>
+          <span className={styles.sectionLabel}>JR 패스로 예약</span>
+          <h2 className={styles.sectionTitle}>유후인노모리 JR 패스 예약은 어떻게 하나요?</h2>
           <p className={styles.bodyText}>
-            <strong>승차 전에 JR 큐슈 매표소나 지정석 자동발매기에서 무료로 좌석을 예약하세요.</strong> JAPAN RAIL PASS와 전큐슈·북큐슈 레일패스에는 유후인노모리 지정석이 포함되며, 남큐슈 패스로는 이 노선을 이용할 수 없습니다.
+            <strong>승차 전에 JR 큐슈 매표소나 지정석 자동발매기에서 무료로 좌석을 예약하세요.</strong> JAPAN RAIL PASS와 전큐슈·북큐슈 레일패스로 유후인노모리 지정석을 이용할 수 있으며, 남큐슈 패스로는 이 노선을 이용할 수 없습니다.
           </p>
           <Table head={["단계", "할 일", "장소"]}>
             <tr>
-              <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>결론</td>
+              <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>요약</td>
               <td style={cell}>
-                <strong>JR패스나 북큐슈·전큐슈 패스 → 큐슈에서 무료 예약, 남큐슈 패스 → 승차권 구매</strong>
+                <strong>JR 패스나 북큐슈·전큐슈 패스 → 큐슈에서 무료 예약, 남큐슈 패스 → 승차권 구매</strong>
               </td>
-              <td style={cell}>예매가 시작되는 날 예약하세요. JR 큐슈는 이 열차가 연일 만석이라고 안내합니다</td>
+              <td style={cell}>예매 시작일에 맞춰 지정석을 예약하세요. JR 큐슈는 이 열차의 좌석이 연일 매진된다고 안내합니다</td>
             </tr>
             {steps.map((s) => (
               <tr key={s.step}>
@@ -362,7 +362,7 @@ export default function KoYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
             ))}
           </Table>
           <p className={styles.bodyText} style={muted}>
-            최종 확인: {CHECKED_ISO}. 출처: {ext(JRK_PASS_URL, "JR 큐슈 레일패스")} ({JRK_PASS_URL}), {ext(JRP_ROUTE_URL, "JAPAN RAIL PASS 이용 범위")}, {ext(JRK_TRAIN_URL, "JR 큐슈 유후인노모리")}.
+            최종 확인: {CHECKED}. 출처: {ext(JRK_PASS_URL, "JR 큐슈 레일패스")} ({JRK_PASS_URL}), {ext(JRP_ROUTE_URL, "JAPAN RAIL PASS 이용 범위")}, {ext(JRK_TRAIN_URL, "JR 큐슈 유후인노모리")}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -370,11 +370,11 @@ export default function KoYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>패스가 없다면</strong> JR-KYUSHU Train Reservation(영어)에서 승차일 1개월 전 10:00(일본 시간)부터 출발 6분 전까지, 5:30~23:30(일본 시간)에 예약하고 JR 큐슈나 JR 서일본의 매표소 또는 지정석 자동발매기에서 승차권을 발급받으세요. 이 승차권은 JR 큐슈 레일패스와 함께 사용할 수 없습니다. 내 일정에 맞는 패스는{" "}
-            <Link href="/ko/guides/transport/jr-kyushu-rail-pass" style={linkStyle}>JR 큐슈 레일패스</Link> 가이드에서 계산했습니다. 하카타–유후인 왕복만으로 {RETURN}이고, 북큐슈 패스 3일권은 ¥15,000입니다.
+            <strong>패스가 없다면</strong> JR-KYUSHU Train Reservation(영어)에서 승차일 1개월 전 10:00(일본 시간)부터 출발 6분 전까지, 5:30~23:30(일본 시간)에 예약하고 JR 큐슈나 JR 서일본의 매표소 또는 지정석 자동발매기에서 승차권을 발급받으세요. 이 승차권은 JR 큐슈 레일패스와 함께 사용할 수 없습니다. 일정에 따라 어떤 패스가 더 경제적인지는{" "}
+            <Link href="/ko/guides/transport/jr-kyushu-rail-pass" style={linkStyle}>JR 큐슈 레일패스</Link> 가이드에서 비교했습니다. 하카타–유후인 왕복만으로 {RETURN}이고, 북큐슈 패스 3일권은 ¥15,000입니다.
           </p>
           <p className={styles.bodyText} style={muted}>
-            최종 확인: {CHECKED_ISO}. {ext(JRK_BOOK_FAQ, "JR-KYUSHU Train Reservation FAQ")}, {ext(JRK_EN_URL, "JR 큐슈 유후인노모리(영어)")}.
+            최종 확인: {CHECKED}. {ext(JRK_BOOK_FAQ, "JR-KYUSHU Train Reservation FAQ")}, {ext(JRK_EN_URL, "JR 큐슈 유후인노모리(영어)")}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <a href={JRK_BOOK_URL} target="_blank" rel="noopener noreferrer" className={styles.pickCta}>
@@ -387,13 +387,13 @@ export default function KoYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>요금</span>
           <h2 className={styles.sectionTitle}>패스 없이 유후인노모리를 타면 얼마인가요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>하카타에서 유후인까지 성인 편도 {FARE}, 왕복 {RETURN}입니다.</strong> JR 큐슈는 승차권과 지정석 특급권을 합친 금액으로 게재하며, 특급 요금은 승차일에 따라 다르다고 안내합니다. 온라인 승차권 큐슈 넷 킷푸는 {NET_FARE}입니다.
+            <strong>하카타에서 유후인까지 성인 편도 {FARE}, 왕복 {RETURN}입니다.</strong> JR 큐슈는 승차권과 지정석 특급권을 합산한 요금을 안내하며, 특급 요금은 승차일에 따라 다르다고 안내합니다. 온라인 승차권 큐슈 넷 티켓은 {NET_FARE}입니다.
           </p>
           <Table head={["승차권", "요금(성인 편도)", "비고"]}>
             <tr>
-              <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>결론</td>
+              <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>요금 요약</td>
               <td className={styles.tdPrice} style={cell}><strong>{FARE}</strong></td>
-              <td style={cell}><strong>온라인 {NET_FARE}, JR패스나 북큐슈·전큐슈 패스가 있으면 추가 요금 없음</strong></td>
+              <td style={cell}><strong>온라인 {NET_FARE}, JR 패스나 북큐슈·전큐슈 패스가 있으면 추가 요금 없음</strong></td>
             </tr>
             {fares.map((f) => (
               <tr key={f.item}>
@@ -404,7 +404,7 @@ export default function KoYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
             ))}
           </Table>
           <p className={styles.bodyText} style={muted}>
-            최종 확인: {CHECKED_ISO}. 출처: {ext(JRK_TRAIN_URL, "JR 큐슈 유후인노모리 요금")} ({JRK_TRAIN_URL}), {ext(JRK_PASS_URL, "JR 큐슈 레일패스 지정석 예약")}, {ext(BUS_URL, "니시테쓰 후쿠오카–유후인 고속버스")}.
+            최종 확인: {CHECKED}. 출처: {ext(JRK_TRAIN_URL, "JR 큐슈 유후인노모리 요금")} ({JRK_TRAIN_URL}), {ext(JRK_PASS_URL, "JR 큐슈 레일패스 지정석 예약")}, {ext(BUS_URL, "니시테쓰 후쿠오카–유후인 고속버스")}.
           </p>
         </section>
 
@@ -412,16 +412,16 @@ export default function KoYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>열차와 버스</span>
           <h2 className={styles.sectionTitle}>후쿠오카에서 유후인까지 버스가 유후인노모리보다 저렴한가요?</h2>
           <p className={styles.bodyText}>
-            <strong>네. {FARE} 대신 ¥3,250이고, 시간은 5~15분 더 걸립니다.</strong> 텐진에서 유후인역까지 가는 고속버스는 약 2시간 25분 걸리며(웹 할인 요금 ¥2,880) 전석 지정석입니다. 유후인노모리는 하루 3편 운행하며 뷔페 칸과 큰 창이 있습니다. JR 패스나 JR 큐슈 레일패스가 있다면 열차는 추가 요금이 없으므로 열차를 타세요. 유후인과 벳푸 지옥 온천 순례를 하루에 둘러보고 싶다면 버스 투어로 두 곳을 모두 다녀올 수 있습니다. 투어 비교는{" "}
+            <strong>네. {FARE} 대신 ¥3,250이고, 시간은 5~15분 더 걸립니다.</strong> 텐진에서 유후인역까지 가는 고속버스는 약 2시간 25분 걸리며(웹 할인 요금 ¥2,880) 모든 좌석이 지정석입니다. 유후인노모리는 하루 3편 운행하며 뷔페 칸(차내 판매 코너)과 넓은 차창이 있습니다. JR 패스나 JR 큐슈 레일패스가 있다면 열차는 추가 요금이 없으므로 열차를 타세요. 유후인과 벳푸 지옥온천 순례를 하루에 둘러보고 싶다면 버스 투어로 두 곳을 모두 다녀올 수 있습니다. 투어 비교는{" "}
             <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" hrefLang="en" style={linkStyle}>
               후쿠오카 출발 유후인·벳푸 투어(영어)
             </Link>
-            , 지옥 온천 입장권은{" "}
-            <Link href="/guides/attractions/beppu-hells-tickets" hrefLang="en" style={linkStyle}>벳푸 지옥 온천 순례 입장권(영어)</Link>
+            , 지옥온천 입장권은{" "}
+            <Link href="/guides/attractions/beppu-hells-tickets" hrefLang="en" style={linkStyle}>벳푸 지옥온천 순례 입장권(영어)</Link>
             에 정리했습니다.
           </p>
           <p className={styles.bodyText} style={muted}>
-            최종 확인: {CHECKED_ISO}. {ext(BUS_URL, "니시테쓰 후쿠오카–유후인 고속버스")}.
+            최종 확인: {CHECKED}. {ext(BUS_URL, "니시테쓰 후쿠오카–유후인 고속버스")}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -447,7 +447,7 @@ export default function KoYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
           items={[
             { href: "/ko/guides/transport/jr-kyushu-rail-pass", title: "JR 큐슈 레일패스 2026: 전큐슈·북큐슈·남큐슈 가격" },
             { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "후쿠오카 출발 유후인·벳푸 투어 2026: 투어, 열차, 온천 시간(영어)" },
-            { href: "/guides/attractions/beppu-hells-tickets", title: "벳푸 지옥 온천 순례 입장권 2026: 요금, 운영 시간, 7곳 공통권(영어)" },
+            { href: "/guides/attractions/beppu-hells-tickets", title: "벳푸 지옥온천 순례 입장권 2026: 요금, 운영 시간, 7곳 통합 입장권(영어)" },
             { href: "/guides/attractions/kyushu-5-day-itinerary", title: "큐슈 5일 일정 2026: 후쿠오카, 벳푸, 구마모토, 다카치호(영어)" },
             { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "후쿠오카 2일 일정 2026: 다자이후, 야나가와, 유후인(영어)" },
             { href: "/guides/transport/sunq-pass", title: "SUNQ 패스 2026: 큐슈 버스 패스 가격과 이용 범위(영어)" },
@@ -457,9 +457,9 @@ export default function KoYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
 
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
-            <h2 className={styles.ctaBannerTitle}>예매가 시작되는 날 좌석을 예약하세요</h2>
+            <h2 className={styles.ctaBannerTitle}>예매 시작일에 맞춰 지정석을 예약하세요</h2>
             <p className={styles.ctaBannerDesc}>
-              JR 큐슈는 유후인노모리가 연일 만석이라고 안내합니다. 패스와 유후인 숙소를 먼저 정해 두세요.
+              JR 큐슈는 유후인노모리의 좌석이 연일 매진된다고 안내합니다. 패스와 유후인 숙소를 먼저 정해 두세요.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>

@@ -92,10 +92,10 @@ const COPY: Record<Locale, Copy> = {
   ko: {
     eyebrow: "예약 후 준비할 것",
     title: "출국 전에 일본 eSIM도 준비하세요",
-    intro: "출발 전에 QR 코드로 eSIM을 설치해 두면 도착하자마자 사용할 수 있습니다. 공항에 도착하자마자 휴대폰으로 티켓, 지도, 열차 시간표를 확인할 수 있습니다.",
+    intro: "출발 전에 QR 코드로 eSIM을 설치해 두면 도착하자마자 사용할 수 있습니다. 공항에서 바로 휴대폰으로 티켓, 지도, 열차 시간표를 확인할 수 있습니다.",
     guideEyebrow: "일본 여행용 모바일 데이터",
-    guideIntro: "출발 전에 QR 코드로 eSIM을 설치해 두면 도착하자마자 쓸 수 있습니다. 공항에 도착하자마자 휴대폰으로 지도와 열차 시간표를 확인할 수 있습니다.",
-    lowest: "확인한 요금제 중 최저가",
+    guideIntro: "출발 전에 QR 코드로 eSIM을 설치해 두면 도착하자마자 쓸 수 있습니다. 공항에서 바로 휴대폰으로 지도와 열차 시간표를 확인할 수 있습니다.",
+    lowest: "확인한 요금제 중 가장 저렴한 상품",
     simbyeFrom: "{price}부터 ({plan})",
     simbyeCode: "코드 {code} 입력 시 {percent}% 할인: {discounted}",
     simbyeCta: "Simbye {price}부터 보기 →",

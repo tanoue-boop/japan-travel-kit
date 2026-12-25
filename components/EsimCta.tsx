@@ -73,6 +73,10 @@ type Copy = {
   days: string;
   /** After a bold label: ": " or a full-width colon. */
   sep: string;
+  /** Optional clause shown instead of "<Klook need><sep>" before the Klook facts. */
+  klookLead?: string;
+  /** Optional subject shown instead of "<number need><sep>" before the Sakura number clause. */
+  numberLead?: string;
 };
 
 const COPY: Record<Locale, Copy> = {
@@ -108,8 +112,8 @@ const COPY: Record<Locale, Copy> = {
   ko: {
     topLabel: "일본 여행용 모바일 데이터",
     topLine: "가장 먼저 추천하는 상품은 Simbye입니다. {plan} {price}부터, 코드 {code}을 입력하면 {percent}% 할인된 {discounted}입니다.",
-    topLowest: "저희가 확인한 요금제 중 최저가입니다.",
-    networks: "Simbye가 안내하는 일본 현지 통신망: {networks}.",
+    topLowest: "저희가 확인한 요금제 중 가장 저렴한 상품입니다.",
+    networks: "Simbye가 안내하는 일본 현지 지원 통신망: {networks}.",
     others: "그 밖의 추천 상품:",
     bottomHeading: "출발 전 준비 사항: 모바일 데이터",
     bottomIntro:
@@ -120,18 +124,20 @@ const COPY: Record<Locale, Copy> = {
     hotspot: "일본용 요금제는 모두 테더링을 지원합니다.",
     from: "{price}부터 ({plan}).",
     orderNote:
-      "이 순서로 추천하는 이유: {simbye}. 클룩 eSIM은 클룩에서 예약한 다른 상품과 함께 같은 계정에서 관리할 수 있습니다. Airalo는 자체 앱으로 eSIM을 설치할 수 있고 실시간 채팅을 지원합니다. Sakura Mobile에서는 일본 전화번호가 제공되는 요금제를 선택할 수 있습니다. 가격은 매일 확인한 요금 정보를 기준으로 하며 마지막 확인일은 {date}입니다.",
+      "이 순서로 추천하는 이유: {simbye}. 클룩 eSIM은 클룩에서 예약한 다른 상품과 동일한 계정으로 관리할 수 있습니다. Airalo는 자체 앱으로 eSIM을 설치할 수 있고 실시간 채팅을 지원합니다. Sakura Mobile에서는 일본 전화번호가 제공되는 요금제를 선택할 수 있습니다. 가격은 매일 확인하는 요금 정보를 기준으로 작성했으며, 최종 확인일은 {date}입니다.",
     orderLowest: "Simbye는 저희가 확인한 요금제 중 가장 저렴합니다",
     orderNetworks: "Simbye는 일본 4개 통신사 회선을 모두 표시합니다",
     insuranceName: "여행자 보험",
-    insuranceText: "SafetyWing Nomad Insurance는 출발 전은 물론 여행 중에도 가입할 수 있는 구독형 보험이며, 두 보험 플랜 모두 자기부담금이 없습니다.",
+    insuranceText: "SafetyWing Nomad Insurance는 출발 전은 물론 여행 중에도 가입할 수 있는 구독형 보험이며, 두 가지 보험 상품 모두 자기부담금이 없습니다.",
     insuranceSki: "헬멧을 착용하고 정규 슬로프에서 스키나 스노보드를 타다가 발생한 사고는 보장하며, 오프피스트(정규 슬로프 외 구역)에서 타다가 발생한 사고는 보장하지 않습니다.",
     insuranceCta: "SafetyWing 보험료 견적 확인하기 →",
-    insuranceMore: { href: "/ko/guides/money/best-travel-insurance-japan", label: "보험사 비교" },
+    insuranceMore: { href: "/ko/guides/money/best-travel-insurance-japan", label: "여행자 보험 비교" },
     note: "제휴 링크이며, 추가 비용 없이 저희가 수수료를 받을 수 있습니다. 구매 전에 각 판매처의 상품 페이지에서 요금제와 이용 조건을 확인하세요.",
     swNote: "SafetyWing 조건 확인일: {swdate}.",
     days: "{n}일",
     sep: ": ",
+    klookLead: "클룩의 다른 여행 상품과 함께 결제할 수 있으며,",
+    numberLead: "일본 전화번호는",
   },
   "zh-tw": {
     topLabel: "日本行動上網",
@@ -345,7 +351,12 @@ export function EsimCtaBottom({ insurance }: { insurance?: boolean }) {
           <div>
             <p className={styles.name}>2. Klook eSIM</p>
             <p className={styles.text}>
-              <strong>{picks.rows.klook.need}{locale === "zh-tw" || locale === "zh-cn" ? "。" : copy.sep}</strong> {KLOOK_ESIM_FACTS[locale]}
+              {copy.klookLead ? (
+                <strong>{copy.klookLead}</strong>
+              ) : (
+                <strong>{picks.rows.klook.need}{locale === "zh-tw" || locale === "zh-cn" ? "。" : copy.sep}</strong>
+              )}{" "}
+              {KLOOK_ESIM_FACTS[locale]}
             </p>
           </div>
           <OutLink href={href.klook} className={styles.buySecondary} klook>
@@ -372,6 +383,10 @@ export function EsimCtaBottom({ insurance }: { insurance?: boolean }) {
               {locale === "th" ? (
                 <>
                   <strong>{picks.rows.number.need}</strong>{picks.rows.number.why}
+                </>
+              ) : copy.numberLead ? (
+                <>
+                  <strong>{copy.numberLead}</strong> {picks.rows.number.why}
                 </>
               ) : (
                 <>

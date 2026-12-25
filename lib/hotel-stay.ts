@@ -585,7 +585,7 @@ export const HOTEL_AREAS = {
     station: { en: "Beppu Station (JR Nippo Line)", ko: "벳푸역(JR 닛포선)", "zh-tw": "別府站（JR 日豐本線）", "zh-cn": "别府站（JR 日丰本线）", th: "สถานีเบปปุ (JR Nippo Line)" },
     feature: {
       en: "Onsen hotels in Japan's biggest hot-spring town, with the Hells (jigoku) a bus ride from the station.",
-      ko: "일본 최대 온천 마을의 온천 호텔. 지옥 순례(지고쿠)는 역에서 버스로 갑니다.",
+      ko: "일본 최대 온천 도시의 온천 호텔. 지옥온천 순례는 역에서 버스로 이동합니다.",
       "zh-tw": "日本規模最大溫泉鄉的溫泉飯店，地獄巡禮從車站搭巴士就到。",
       "zh-cn": "日本规模最大温泉乡的温泉酒店，地狱巡游从车站坐巴士就到。",
       th: "โรงแรมออนเซ็นในเมืองออนเซ็นที่ใหญ่ที่สุดของญี่ปุ่น บ่อนรก (จิโกกุ) นั่งรถบัสจากสถานีไปได้",
@@ -597,7 +597,7 @@ export const HOTEL_AREAS = {
     station: { en: "Yufuin Station (JR Kyudai Line)", ko: "유후인역(JR 규다이선)", "zh-tw": "由布院站（JR 久大本線）", "zh-cn": "由布院站（JR 久大本线）", th: "สถานียูฟุอิน (JR Kyudai Line)" },
     feature: {
       en: "Ryokan in the valley town under Mt Yufu, quiet once the day-trip buses leave.",
-      ko: "유후다케 아래 계곡 마을의 료칸. 당일 관광버스가 떠나면 조용해집니다.",
+      ko: "유후다케 아래 계곡 마을의 료칸. 당일치기 관광객을 태운 버스가 떠나면 마을이 조용해집니다.",
       "zh-tw": "由布岳下山谷小鎮的旅館，一日遊巴士離開後就安靜下來。",
       "zh-cn": "由布岳下山谷小镇的旅馆，一日游大巴离开后就安静下来。",
       th: "เรียวกังในเมืองหุบเขาใต้ภูเขายูฟุ เงียบสงบเมื่อรถบัสทัวร์ไปกลับออกไปแล้ว",

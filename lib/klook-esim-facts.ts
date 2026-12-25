@@ -24,7 +24,7 @@ export const KLOOK_ESIM_FROM_LABEL: Record<Locale, string> = {
 
 export const KLOOK_ESIM_FACTS: Record<Locale, string> = {
   en: `Klook eSIM: from ${KLOOK_ESIM_FROM}, the price Klook shows before you choose days and data; it does not say which plan that is. Rated 4.6 (50K+ reviews), 2M+ booked. SoftBank 5G / IIJ (Docomo), tethering allowed, and unlimited plans run at high speed up to 10 GB a day. Listing read 6 Nov 2026.`,
-  ko: `클룩 eSIM은 ${KLOOK_ESIM_FROM}부터입니다. 이용 기간과 데이터 용량을 선택하기 전에 표시되는 최저가이며, 어떤 요금제에 해당하는 가격인지는 표시되어 있지 않습니다. 평점 4.6(리뷰 5만 건 이상), 누적 예약 200만 건 이상. SoftBank 5G / IIJ(Docomo) 회선, 테더링 가능, 무제한 요금제는 하루 10 GB까지 고속 데이터를 사용할 수 있습니다. 2026년 11월 6일 상품 페이지 확인.`,
+  ko: `클룩 eSIM은 ${KLOOK_ESIM_FROM}부터입니다. 이용 기간과 데이터 용량을 선택하기 전에 표시되는 최저가이며, 해당 가격이 어느 요금제에 적용되는지는 표시되어 있지 않습니다. 평점 4.6(리뷰 5만 건 이상), 누적 예약 200만 건 이상. SoftBank 5G / IIJ(Docomo) 회선, 테더링 가능, 무제한 요금제에서는 하루 10 GB까지 고속 데이터를 사용할 수 있습니다. 2026년 11월 6일 상품 페이지 확인.`,
   "zh-tw": `Klook eSIM：${KLOOK_ESIM_FROM} 起。此為選擇使用天數及流量前所顯示的最低價格，商品頁面未註明此價格適用於哪一種方案。評分 4.6（超過 5 萬則評論），累計預訂量超過 200 萬筆。使用 SoftBank 5G／IIJ（Docomo）網路，可分享熱點，吃到飽方案每日前 10 GB 的用量可享高速上網。商品頁面資訊確認日期：2026年11月6日。`,
   "zh-cn": `Klook eSIM：${KLOOK_ESIM_FROM} 起。这是页面在选择套餐有效期和流量之前显示的最低价格，页面未注明该价格对应的具体套餐。评分 4.6（超过 5 万条评价），累计预订量已超过 200 万次。使用 SoftBank 5G／IIJ（docomo）网络，支持热点共享，无限流量套餐每日前 10 GB 为高速流量。商品信息核实日期：2026年11月6日。`,
   th: `Klook eSIM มีราคาเริ่มต้นที่ ${KLOOK_ESIM_FROM} เป็นราคาที่แสดงก่อนเลือกระยะเวลาใช้งานและปริมาณอินเทอร์เน็ต โดยยังไม่ระบุว่าเป็นราคาของแพ็กเกจใด ได้คะแนน 4.6 (รีวิว 50K+) และมียอดจอง 2M+ ใช้เครือข่าย SoftBank 5G / IIJ (Docomo) แชร์เน็ตได้ และแพ็กเกจอินเทอร์เน็ตไม่จำกัดปริมาณ ใช้งานความเร็วสูงได้สูงสุด 10 GB ต่อวัน ตรวจสอบข้อมูลจากหน้ารายละเอียดเมื่อ 6 พ.ย. 2026`,
