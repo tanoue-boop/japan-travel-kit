@@ -520,26 +520,13 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
 
         {/* P01: the sign-up button straight under the opening, before anything else, with one
             line for the reader who is only comparing prices. Same links as before the move. */}
-        <div className={styles.pickCtaRow} style={{ marginBottom: "0.6rem" }}>
+        {/* F03 (25 Dec 2026): one main CTA in the opening; the short-trip Simbye / Klook buttons
+            moved under the Sakura vs Japan Wireless comparison, where those eSIMs are compared. */}
+        <div className={styles.pickCtaRow} style={{ marginBottom: "1.5rem" }}>
           <a href={SAKURA_AFFILIATE} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
             Get Sakura Mobile →
           </a>
-          <a href={esimLink("simbye")} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
-            Short trip: Simbye eSIM →
-          </a>
-          <KlookLink href={klookEsim.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
-            Short trip: Klook eSIM →
-          </KlookLink>
         </div>
-        <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", margin: "0 0 1.5rem", lineHeight: 1.6 }}>
-          Comparing on price? Simbye&apos;s Japan eSIM starts at {SIMBYE_FROM}, and its code{" "}
-          <strong>{SIMBYE_DISCOUNT_CODE}</strong> takes {SIMBYE_DISCOUNT_PERCENT}% off (price feed checked{" "}
-          {pricesCheckedAt}).{" "}
-          <a href={esimLink("simbye")} className={tools.inlineLink} target="_blank" rel="sponsored nofollow noopener">
-            See Simbye&apos;s Japan plans →
-          </a>{" "}
-          No Klook price is shown — it changes by date.
-        </p>
 
         {/* P01: the three things the "sakura mobile sim card / esim" searcher asks, answered
             in the first screen. The full tables are further down the page. */}
@@ -598,26 +585,6 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
             </a>
             .
           </p>
-          <h2 className={styles.sectionTitle}>Sakura Mobile eSIM vs SIM card — which to choose?</h2>
-          <p className={styles.bodyText}>
-            Same networks and plans (3 GB/day on docomo or Unlimited on au), different delivery: the eSIM is a QR
-            code sent by email, sold for 1–90 days, while the SIM card is a physical card sold for 4–93 days that you
-            collect in Japan. Take the SIM card if your phone cannot take an eSIM, including China, Hong Kong and
-            Macau iPhones; after 3 GB in a day it slows to 1 Mbps rather than the eSIM&apos;s 200 kbps.
-          </p>
-          <h2 className={styles.sectionTitle}>How much is Sakura Mobile?</h2>
-          <p className={styles.bodyText}>
-            The travel eSIM is from {verdictPrices.sakuraTravelFrom}; 7 days is {verdictPrices.sakuraTravel7Days3Gb}{" "}
-            (3 GB/day) or {verdictPrices.sakuraTravel7DaysUnlimited} (Unlimited), and the SIM card is from{" "}
-            {SIM_CARD_FROM}, tax included. The monthly plan with a Japanese number is {verdictPrices.sakuraMonthly5Gb}{" "}
-            a month plus {verdictPrices.sakuraActivation} activation.
-          </p>
-          <h2 className={styles.sectionTitle}>Can you pick up a Sakura Mobile SIM card at the airport?</h2>
-          <p className={styles.bodyText}>
-            Yes — at counters in 4 airports: Narita, Haneda, Kansai and Fukuoka, if you order at least 3 days
-            before the pickup date. It can also be sent to your hotel or a post office; the data eSIM needs no
-            pickup at all.
-          </p>
         </section>
 
         {/* The one conclusion box (A31): the brand searcher's sign-up button first, then the
@@ -647,19 +614,8 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
           SIM card or a stay of over a month (3 GB/day runs to 90 days), Sakura Mobile is the one to buy (read on
           sakuramobile.jp {R01_CHECKED_ISO} and japan-wireless.com {JW_ESIM_RECHECKED}).
         </p>
-        <p className={styles.bodyText}>
-          <strong>Sakura Mobile</strong> is a Japanese provider that sells both short-term travel plans — a{" "}
-          <strong>Sakura Mobile eSIM</strong> from <strong>¥4,620 for 7 days</strong> or a SIM card from ¥3,850 —
-          and month-to-month resident plans, where a <strong>Sakura Mobile SIM card</strong> or eSIM with a
-          070/080/090 Japanese number costs from <strong>¥3,278 a month</strong> on docomo plus a ¥5,500
-          activation fee (tax included, sakuramobile.jp, {PLANS_CHECKED}). Take the monthly plan if you are
-          staying three months or more — study, a working holiday or a job — and the travel eSIM for a few weeks
-          to a month; for one or two weeks of data only, a data-only eSIM such as Simbye or Klook&apos;s costs less.
-        </p>
 
         <EsimBrandCompare brand="sakura" />
-
-        <EsimCtaTop />
 
         {/* Every plan, one table. The first row is the decision; the rest is the price list. */}
         <section className={styles.comparisonSection}>
@@ -992,6 +948,9 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
           </p>
         </section>
 
+        {/* F03 (25 Dec 2026): moved here from under the opening, after the phone-compatibility section. */}
+        <EsimCtaTop />
+
         {/* SIM card or eSIM */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>SIM vs eSIM</span>
@@ -1320,6 +1279,23 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
             <strong>Need a Japanese phone number, a physical SIM, or a month or more in Japan?</strong> That is
             Sakura Mobile, and the premium buys something the other three do not sell. Airalo starts at {AIRALO_FROM}{" "}
             against Sakura Mobile&apos;s {FROM}, for readers who already use its app.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem", marginBottom: "0.6rem" }}>
+            <a href={esimLink("simbye")} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              Short trip: Simbye eSIM →
+            </a>
+            <KlookLink href={klookEsim.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              Short trip: Klook eSIM →
+            </KlookLink>
+          </div>
+          <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", margin: 0, lineHeight: 1.6 }}>
+            Comparing on price? Simbye&apos;s Japan eSIM starts at {SIMBYE_FROM}, and its code{" "}
+            <strong>{SIMBYE_DISCOUNT_CODE}</strong> takes {SIMBYE_DISCOUNT_PERCENT}% off (price feed checked{" "}
+            {pricesCheckedAt}).{" "}
+            <a href={esimLink("simbye")} className={tools.inlineLink} target="_blank" rel="sponsored nofollow noopener">
+              See Simbye&apos;s Japan plans →
+            </a>{" "}
+            No Klook price is shown — it changes by date.
           </p>
         </section>
 

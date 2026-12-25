@@ -682,49 +682,6 @@ const compareRows: CompareRow[] = [
   SILKROAM_ROW,
 ];
 
-const USE_CASE_CTA: Partial<Record<EsimProviderId, string>> = {
-  simbye: "Get Simbye eSIM →",
-  airalo: "Get Airalo eSIM →",
-  sakura: "Get Sakura Mobile →",
-};
-
-/** Five ways readers describe their trip, each with the one to buy (task R02, 14 Nov 2026). */
-const useCaseRows = [
-  {
-    use: "Short trip (up to 10 days)",
-    pick: "Simbye",
-    why: () => `${planLabel(SHORT_TRIP_PLAN)} — a gigabyte a day for ten days, tethering allowed.`,
-    esimId: "simbye" as EsimProviderId,
-  },
-  {
-    use: "Long stay (a month or more)",
-    pick: "Simbye for data; Sakura Mobile with a number",
-    why: () =>
-      `${planLabel(cheapestAtLeastGb("simbye", 50))} on Simbye for data only; Sakura Mobile's Voice + Data eSIM runs to 90 days with up to 480 call minutes.`,
-    esimId: "simbye" as EsimProviderId,
-  },
-  {
-    use: "You need a Japanese phone number",
-    pick: "Sakura Mobile Voice + Data",
-    why: () => "The only plan of the seven with a Japanese number; in-person ID check in Japan before use.",
-    esimId: "sakura" as EsimProviderId,
-  },
-  {
-    use: "Family or group",
-    pick: "One eSIM each, or Airalo unlimited as a shared hotspot",
-    why: () =>
-      `Airalo states no limit on tethering on its unlimited plans — ${planLabel(AIRALO_UNLIMITED)}. Holafly caps the hotspot at 1 GB a day.`,
-    esimId: "airalo" as EsimProviderId,
-  },
-  {
-    use: "iPhone",
-    pick: "Any of them — Simbye on price",
-    why: () =>
-      "All seven install as a standard eSIM profile on iPhone XS or later; the handset must be carrier-unlocked.",
-    esimId: "simbye" as EsimProviderId,
-  },
-];
-
 /**
  * What "unlimited" means on each plan, and whether the allowance covers a hotspot.
  * No plan on sale for Japan is unlimited at full speed indefinitely; the figures below
@@ -1097,13 +1054,11 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
           </p>
         </div>
 
-        {/* The one conclusion box (A31), then the answer by use with each price and date. */}
-        <EsimVerdictBox route="/guides/esim/best-esim-japan" />
-
         {/* R06: the answer in numbers first, then the six plans at the same size right under it. */}
         <section className={styles.bodySection} style={{ marginBottom: "1.5rem" }}>
           <p className={styles.bodyText}>
-            The best eSIM for Japan on price is <strong>{SIX_WEEK[0].name}</strong>:{" "}
+            The best eSIM for Japan depends on one need — price, no daily cap, or a Japanese number. On price it
+            is <strong>{SIX_WEEK[0].name}</strong>:{" "}
             <strong>{formatUsd(SIX_WEEK[0].plan.priceUsd)}</strong> buys 10 GB lasting at least 7 days (
             {SIX_WEEK[0].plan.name}), the lowest of the seven eSIMs compared here, against{" "}
             {formatUsd(SIX_WEEK[1].plan.priceUsd)} on {SIX_WEEK[1].name} and {formatUsd(SIX_WEEK[2].plan.priceUsd)} on{" "}
@@ -1114,6 +1069,9 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             Sakura Mobile&apos;s voice price and Ubigi read on their own sites on {SAKURA_VOICE_CHECKED}.
           </p>
         </section>
+
+        {/* F03 (25 Dec 2026): answer first, then the one conclusion box (A31) as the opening's only CTA. */}
+        <EsimVerdictBox route="/guides/esim/best-esim-japan" />
 
         <EsimSixCompare
           pageTag="best-esim-japan"
@@ -1360,33 +1318,6 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             tickets are already in a Klook basket; Sakura Mobile if you need a Japanese phone number; Airalo if a
             laptop or a family shares one unlimited hotspot.
           </p>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>Pick by use:</p>
-          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    <th>Your use</th>
-                    <th>Pick</th>
-                    <th>Why</th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {useCaseRows.map((row) => (
-                    <tr key={row.use}>
-                      <td className={styles.tdProvider} style={{ minWidth: "160px" }}>{row.use}</td>
-                      <td className={styles.tdBestFor} style={{ minWidth: "170px" }}>{row.pick}</td>
-                      <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "260px" }}>{row.why()}</td>
-                      <td>
-                        <CompareCtaLink cta={{ kind: "provider", esimId: row.esimId, label: USE_CASE_CTA[row.esimId] ?? "See plans →" }} />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
             Last checked: {(latestCheckedAt() ?? "").slice(0, 10)} (prices); Sakura Mobile call minutes and
             Holafly hotspot on {COMPARE_CHECKED_ISO}, sakuramobile.jp/travel/esim and esim.holafly.com/esim-japan.

@@ -416,10 +416,6 @@ const faqItems = [
 /** Asked often enough to answer under a question heading, but kept out of FAQPage (3–5 there). */
 const moreQuestions = [
   {
-    q: "What is the best travel insurance for Japan?",
-    a: `For most visitors it is SafetyWing Essential: a US$250,000 medical limit, US$100,000 for evacuation, no deductible, and US$31.36 for a 14-day trip at ages 10–39. Choose Heymondo for trip cancellation cover and World Nomads Explorer for backcountry skiing. Read on ${RECHECKED}.`,
-  },
-  {
     q: "Does travel insurance cover climbing Mt Fuji?",
     a: `On SafetyWing Essential, hiking and trekking are covered below 4,500 m, and Mt Fuji's summit is 3,776 m, so a summer climb on the trails falls inside it. Higher altitudes need the adventure sports add-on. Check other insurers' activity lists before you buy. Read on ${RECHECKED}.`,
   },
@@ -583,21 +579,19 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
             <span className={styles.verdictLabel}>Quick Answer</span>
           </div>
           <div className={styles.verdictBody}>
+            {/* F03 (25 Dec 2026): the pick and its price lead; "is it required" is the opening of
+                japan-travel-insurance, so it follows here in one clause. */}
             <p className={styles.verdictText}>
-              <strong>Travel insurance is not required to visit Japan as a tourist</strong>, but visitors are
-              outside Japan&apos;s public health insurance and the two hospital bills JNTO publishes reached ¥7.5
-              million and ¥10 million. <strong>For a 7- to 14-day trip, SafetyWing Essential costs US$15.68 for 7
-              days and US$31.36 for 14 days</strong> at ages 10–39 (US$109.48 for 14 days at 60–69), with a
-              US$250,000 medical limit and no deductible. Heymondo and World Nomads publish no price and quote by
-              trip. Prices from SafetyWing&apos;s calculator on {CALC_CHECKED}, 4-week rate (US$62.72) rechecked on{" "}
-              {RECHECKED}.
+              <strong>For a 7- to 14-day trip, SafetyWing Essential costs US$15.68 for 7 days and US$31.36 for 14
+              days</strong> at ages 10–39 (US$109.48 for 14 days at 60–69), with a US$250,000 medical limit and no
+              deductible; Heymondo and World Nomads publish no price and quote by trip. Insurance is not required
+              to visit Japan as a tourist, but visitors are outside Japan&apos;s public health insurance and the two
+              hospital bills JNTO publishes reached ¥7.5 million and ¥10 million. Prices from SafetyWing&apos;s
+              calculator on {CALC_CHECKED}, 4-week rate (US$62.72) rechecked on {RECHECKED}.
             </p>
             <SafetyWingButton label="Check SafetyWing for your dates →" className={styles.verdictBtn} />
           </div>
         </div>
-
-        {/* P01 (5 Dec 2026): Simbye-first eSIM line directly under the main CTA, before the first H2. */}
-        <EsimQuickLine />
 
         {/* 4 Dec 2026 (R01): "do I need it" first, one or two sentences, full rules on the requirements page. */}
         <section className={styles.bodySection}>
@@ -850,6 +844,9 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
             and <a href={SW_FAQ_URL} target="_blank" rel={PLAIN_REL}>SafetyWing&apos;s FAQ</a>.
           </p>
         </section>
+
+        {/* Simbye-first eSIM line, moved from above the first H2 (F03, 25 Dec 2026). */}
+        <EsimQuickLine />
 
         {/* 4. Ski and snowboard: short answer here, ski queries go to the ski page (R01, 4 Dec). */}
         <section className={styles.bodySection}>

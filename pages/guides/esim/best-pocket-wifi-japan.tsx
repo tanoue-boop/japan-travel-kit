@@ -167,16 +167,20 @@ const TAG = pageTag(ROUTE);
  * under it), Klook WiFi airport pickup beside it. `placement` goes on the Japan Wireless link
  * (data-placement → affiliate_click) so the two positions have their own GA4 line.
  */
-function RentalCtaRow({ placement }: { placement: string }) {
+// F03 (25 Dec 2026): `single` = the opening's one CTA (Japan Wireless only); the Klook airport
+// button stays in the row under the price table.
+function RentalCtaRow({ placement, single }: { placement: string; single?: boolean }) {
   return (
     <div style={{ margin: "1.25rem 0 1.5rem" }}>
       <div className={styles.pickCtaRow}>
         <a href={JW_URL} target="_blank" rel={JW_REL} className={styles.pickCta} data-placement={placement}>
           Book Japan Wireless: unlimited, no daily cap →
         </a>
-        <KlookLink href={AIRPORT.affiliateUrl} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
-          Klook WiFi: airport pickup →
-        </KlookLink>
+        {!single && (
+          <KlookLink href={AIRPORT.affiliateUrl} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
+            Klook WiFi: airport pickup →
+          </KlookLink>
+        )}
       </div>
       <JwCouponNote />
     </div>
@@ -521,7 +525,7 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
             sites, checked {PRICES_CHECKED}). Both hand the router over at an airport counter at Narita, Haneda or
             Kansai or deliver it to your hotel or home, and it goes back in a prepaid envelope in any post box.
           </p>
-          <RentalCtaRow placement="jw-cta-lead" />
+          <RentalCtaRow placement="jw-cta-lead" single />
           <p className={styles.bodyText}>
             Staying a month or more? See{" "}
             <a href="#long-term" style={{ color: "var(--accent)", fontWeight: 600 }}>long-term pocket WiFi prices for 1 to 3 months</a>.

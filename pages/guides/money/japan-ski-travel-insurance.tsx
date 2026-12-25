@@ -752,8 +752,7 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
             own published policy and coverage pages on {CHECKED}. Cover and price vary by age, country of
             residence, trip length and plan, and the wording changes. Read the policy document for your own
             quote before you buy — and get anything ambiguous confirmed in writing. Some links on this page,
-            including the <a href={SAFETYWING_URL} target="_blank" rel={SPONSORED_REL} style={{ color: "var(--text)", fontWeight: 600 }}>SafetyWing</a>{" "}
-            and Klook links, are affiliate links; we may earn a small commission at no extra cost to you.{" "}
+            including the SafetyWing and Klook links, are affiliate links; we may earn a small commission at no extra cost to you.{" "}
             <Link href="/disclaimer" style={{ color: "var(--text)", fontWeight: 600 }}>Full disclaimer →</Link>
           </p>
         </div>
@@ -801,27 +800,11 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
                 Get a SafetyWing quote →
               </a>
             </div>
-            {/* R04: the same-trip bookings straight after the insurance button — lift + transfer, rental. */}
-            <p className={styles.verdictText} style={{ marginTop: "1rem", marginBottom: "0.5rem" }}>
-              Booking the lift days at the same time? Check whether the lift pass, rental and transfer are in
-              the package, and the cancellation window, on each listing.
-            </p>
-            <div className={styles.pickCtaRow}>
-              <KlookLink href={nisekoHirafuLiftPassBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-                Niseko lift pass + bus →
-              </KlookLink>
-              <KlookLink href={RENTAL_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-                Reserve Ski Rental →
-              </KlookLink>
-              <KlookLink href={galaNaebaSkiDayTripTokyo.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-                Ski day trip from Tokyo →
-              </KlookLink>
-            </div>
+            {/* F03 (25 Dec 2026): the three Klook lift / rental / day-trip buttons that sat here are the
+                same listings as "What to Book Next" below, and the eSIM line moved under the hospital
+                section — one CTA in the opening. */}
           </div>
         </div>
-
-        {/* P01 (1 Dec 2026): one eSIM line under the answer; the first eSIM link was ~4,400 px down. */}
-        <EsimQuickLine />
 
         {/* R02 (6 Dec 2026): the insurer comparison moved up under the answer, with lift pass and age columns. */}
         <section className={styles.comparisonSection}>
@@ -1311,6 +1294,9 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
           </p>
         </section>
 
+        {/* eSIM line, moved from under the opening answer (F03, 25 Dec 2026). */}
+        <EsimQuickLine />
+
         {/* Niseko: the resort the backcountry exclusion bites hardest at. */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Niseko</span>
@@ -1339,29 +1325,8 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
           <Stay22Map place="hakuba" />
         </section>
 
-        {/* Book on the same trip (R03): Klook ski tours, 6.5% tours band. */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Book on the same trip</span>
-          <h2 className={styles.sectionTitle}>What to Book with Your Ski Insurance</h2>
-          <p className={styles.bodyText}>
-            The insurance covers you; the lift days still need booking. Check whether the lift ticket and rental
-            are in the package, and the cancellation window, on each listing before you pay.
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={nisekoHirafuLiftPassBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Niseko lift pass + bus from Sapporo →
-            </KlookLink>
-            <KlookLink href={teineAllInclusiveSkiDayTrip.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Teine all-inclusive ski day →
-            </KlookLink>
-            <KlookLink href={galaNaebaSkiDayTripTokyo.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Ski day trip from Tokyo →
-            </KlookLink>
-            <KlookLink href={RENTAL_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Niseko ski rental →
-            </KlookLink>
-          </div>
-        </section>
+        {/* F03 (25 Dec 2026): "What to Book with Your Ski Insurance" repeated "What to Book Next" further
+            down (same listings, same advice); its buttons now sit in that one section. */}
 
         {/* R04: resort off-piste rules — Niseko, Hakuba, Nozawa, Yuzawa. */}
         <section className={styles.comparisonSection}>
@@ -1546,6 +1511,15 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
             <KlookLink href={DAY_TRIP_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
               Hakuba Day Trip From Tokyo →
             </KlookLink>
+            <KlookLink href={nisekoHirafuLiftPassBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Niseko lift pass + bus from Sapporo →
+            </KlookLink>
+            <KlookLink href={teineAllInclusiveSkiDayTrip.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Teine all-inclusive ski day →
+            </KlookLink>
+            <KlookLink href={galaNaebaSkiDayTripTokyo.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Ski day trip from Tokyo →
+            </KlookLink>
             <KlookLink href={RENTAL_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
               Niseko Ski Rental →
             </KlookLink>
@@ -1554,12 +1528,7 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            For lift prices by resort, see <Link href="/guides/attractions/niseko-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Niseko lift ticket prices</Link>, <Link href="/guides/attractions/hakuba-goryu-47-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Hakuba47 and Goryu</Link> (¥10,000 a day at the window) and <Link href="/guides/attractions/tsugaike-kogen-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Tsugaike</Link> (¥9,800 a day).
-          </p>
-        </section>
-        <section className={styles.bodySection}>
-          <p className={styles.bodyText}>
-            For lift prices, see <Link href="/guides/attractions/ishiuchi-maruyama-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Ishiuchi Maruyama</Link> (¥8,500 a day at the window), <Link href="/guides/attractions/kandatsu-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Kandatsu</Link> (¥5,800 on weekdays), <Link href="/guides/attractions/appi-kogen-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>APPI Kogen</Link> (¥9,500) and <Link href="/guides/attractions/karuizawa-prince-ski-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Karuizawa Prince Hotel Ski Resort</Link> (¥10,000 in the main season).
+            For lift prices by resort, see <Link href="/guides/attractions/niseko-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Niseko lift ticket prices</Link>, <Link href="/guides/attractions/hakuba-goryu-47-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Hakuba47 and Goryu</Link> (¥10,000 a day at the window), <Link href="/guides/attractions/tsugaike-kogen-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Tsugaike</Link> (¥9,800 a day), <Link href="/guides/attractions/ishiuchi-maruyama-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Ishiuchi Maruyama</Link> (¥8,500 a day at the window), <Link href="/guides/attractions/kandatsu-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Kandatsu</Link> (¥5,800 on weekdays), <Link href="/guides/attractions/appi-kogen-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>APPI Kogen</Link> (¥9,500) and <Link href="/guides/attractions/karuizawa-prince-ski-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Karuizawa Prince Hotel Ski Resort</Link> (¥10,000 in the main season).
           </p>
         </section>
         <EsimCtaBottom />

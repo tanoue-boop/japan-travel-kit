@@ -264,18 +264,9 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
       </section>
 
       <div className={styles.content}>
-        {/* Disclaimer */}
-        <div className={styles.disclosure}>
-          <p className={styles.disclosureText}>
-            <strong>Not financial advice.</strong> This guide is general information only. Card fees and free ATM/FX
-            allowances are current as of 2026, can change, and depend on the country where your account is registered
-            (Wise revised its ATM fee structure on 1 May 2026). Always confirm the latest on the official{" "}
-            <a href={WISE_FEES_URL} target="_blank" rel={WISE_REL} style={{ color: "var(--text)", fontWeight: 600 }}>Wise</a>{" "}
-            and{" "}
-            <a href="https://www.revolut.com/" target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--text)", fontWeight: 600 }}>Revolut</a>{" "}
-            fees pages before you rely on them.
-          </p>
-        </div>
+        {/* F03 (25 Dec 2026): opening = answer → one Wise CTA. The disclaimer (with its Wise / Revolut
+            links) moved above the FAQ, "Pay before you land" under the card-vs-cash section it belongs to,
+            the eSIM row under the airport section. */}
 
         {/* Answer first (task jtk-20261128-03, re-dated 9 Dec 2026 jtk-20261209-03): same-day
             posted rates, then the ATM route. */}
@@ -292,45 +283,16 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
             A city exchange bureau beats the airport by only about 0.3% on the dollar (about ¥490 on $1,000)
             and 0.1% on the pound, where both counters sat 6.4% under mid-market. At the ATM, choose to be
             charged in yen: the home-currency (DCC) offer converts at the ATM operator&apos;s rate instead of
-            your card&apos;s.
-          </p>
-          <p className={styles.bodyText}>
-            The cash itself is needed mainly for small restaurants, temples, coin lockers and IC card top-ups.
-            This page answers where to exchange money in Japan and at what rate; the amount to carry per day and
-            for 3, 7 and 14 days is in our{" "}
-            <Link href="/guides/money/how-much-yen-to-bring-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              how much yen to bring guide
-            </Link>
-            . Every rate and hour is in the{" "}
-            <a href="#options" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              comparison table ↓
-            </a>
-          </p>
-        </section>
-
-        {/* Pay before you land (task jtk-20261128-03): directly under the answer. Klook eSIM (20%),
-            airport access and the Tokyo Subway Ticket (5%), one day tour (6.5%). */}
-        <div id="pay-before-you-land">
-          <KlookTripPrep
-            label="Pay before you land"
-            heading="What Can You Pay For Before You Change Any Money?"
-            intro="Every one of these is booked on Klook in your own currency before you fly, so none of it comes out of the yen you change at a 2.7–6.4% counter margin. Pick the airport line for the airport you land at:"
-            items={currencyExchangePayBeforeLand}
-            headingLevel={3}
-          />
-          {/* Wise CTA in the same block (9 Dec 2026): the card for the cash that is left. */}
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            For the cash you still need, a Wise card converts at the mid-market rate ({RATES.usd.mid} per $1 on{" "}
+            your card&apos;s. A Wise card converts at the mid-market rate ({RATES.usd.mid} per $1 on{" "}
             {RATE_DAY}) and withdraws at the 7-Eleven and Japan Post ATMs below.
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
-            <a href={WISE_URL} className={styles.pickCta} target="_blank" rel={WISE_REL}>
-              Get a Wise card →
-            </a>
-          </div>
-        </div>
-
-        <EsimCtaTop />
+          {/* The one CTA of the opening (F03): the card the answer names. Where cash is needed, and how
+              much, is in the card-vs-cash and how-much-cash sections below (the paragraph that repeated
+              them here was removed). */}
+          <a href={WISE_URL} className={styles.verdictBtn} target="_blank" rel={WISE_REL}>
+            Get a Wise card →
+          </a>
+        </section>
 
         {/* Options compared — official figures only, dated, best first */}
         <section className={styles.comparisonSection} id="options">
@@ -399,35 +361,9 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
         {/* eSIM card after the table keeps its own placement id (#booking-esim-card). */}
         <BookingEsimCard lead="Exchange plan sorted? Get mobile data before you land." />
 
-        {/* Quick Answer Box */}
-        <div className={styles.verdictBox}>
-          <div className={styles.verdictHeader}>
-            <span className={styles.verdictLabel}>Quick Answer</span>
-          </div>
-          <div className={styles.verdictBody}>
-            <div className={styles.verdictGrid}>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Best option</p>
-                <p className={styles.verdictStatValue}>7-Eleven ATM with a no-fee card</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Second best</p>
-                <p className={styles.verdictStatValue}>Japan Post ATM</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Avoid</p>
-                <p className={styles.verdictStatValue}>Airport exchange counters &amp; hotels</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Bring</p>
-                <p className={styles.verdictStatValue}>A travel card with no foreign fees</p>
-              </div>
-            </div>
-            <a href="#fx-comparison" className={styles.verdictBtn}>
-              Compare fees on my amount ↓
-            </a>
-          </div>
-        </div>
+        {/* F03 (25 Dec 2026): the "Quick Answer" box that sat here repeated the opening answer and the
+            table (7-Eleven ATM first, Japan Post second, avoid counters) and linked to the tool directly
+            below it, so it was removed. */}
 
         {/* Fee comparison tool */}
         <section className={styles.comparisonSection}>
@@ -512,6 +448,9 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
           </p>
         </section>
 
+        {/* eSIM row, moved from above the first H2 (F03, 25 Dec 2026): the airport is where data is needed first. */}
+        <EsimCtaTop />
+
         {/* Keeping the cost below a counter's — the Wise route */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Cheaper than a counter</span>
@@ -521,8 +460,7 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
             separately, then keep cash withdrawals inside the card&apos;s free ATM allowance.
           </p>
           <p className={styles.bodyText}>
-            A counter&apos;s cost is hidden in its rate, so you cannot see what you paid. A multi-currency card
-            inverts that: the rate is the public one and the fee is printed separately. Wise states on its
+            A counter&apos;s cost is hidden in its rate, so you cannot see what you paid. Wise states on its
             pricing page that it uses {WISE_VERIFIED.rateClaim} — no markup buried in the rate
             (checked {WISE_VERIFIED.checkedAt}).
           </p>
@@ -659,7 +597,7 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
             .
           </p>
           <p className={styles.bodyText}>
-            Planning a big shopping day? From 1 November 2026 shops charge the full price including the 10%
+            Planning a big shopping day? Since 1 November 2026 shops charge the full price including the 10%
             consumption tax and refund it only after a customs check at departure, so you front the tax in yen or on
             your card — how the refund works, the ¥5,000-per-shop minimum and where to claim it at the airport are in
             our guide to{" "}
@@ -669,6 +607,31 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
             .
           </p>
         </section>
+
+        {/* Pay before you land (task jtk-20261128-03; moved here from under the answer, F03 25 Dec 2026).
+            Klook eSIM (20%), airport access and the Tokyo Subway Ticket (5%), one day tour (6.5%). */}
+        <div id="pay-before-you-land">
+          <KlookTripPrep
+            label="Pay before you land"
+            heading="What Can You Pay For Before You Change Any Money?"
+            intro="Every one of these is booked on Klook in your own currency before you fly, so none of it comes out of the yen you change at a 2.7–6.4% counter margin. Pick the airport line for the airport you land at:"
+            items={currencyExchangePayBeforeLand}
+            headingLevel={3}
+          />
+        </div>
+
+        {/* Disclaimer (moved from the top, F03 25 Dec 2026) */}
+        <div className={styles.disclosure}>
+          <p className={styles.disclosureText}>
+            <strong>Not financial advice.</strong> This guide is general information only. Card fees and free ATM/FX
+            allowances are current as of 2026, can change, and depend on the country where your account is registered
+            (Wise revised its ATM fee structure on 1 May 2026). Always confirm the latest on the official{" "}
+            <a href={WISE_FEES_URL} target="_blank" rel={WISE_REL} style={{ color: "var(--text)", fontWeight: 600 }}>Wise</a>{" "}
+            and{" "}
+            <a href="https://www.revolut.com/" target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--text)", fontWeight: 600 }}>Revolut</a>{" "}
+            fees pages before you rely on them.
+          </p>
+        </div>
 
         <EsimCtaBottom />
 

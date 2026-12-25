@@ -337,10 +337,6 @@ const faqItems = [
     a: "For someone with a Japanese address, Wise and Revolut both publish Japan-resident fees and both give 25,000 JPY of free ATM cash a month. Wise's Japanese card costs 1,200 JPY with no overseas transaction fee and charges 100 JPY + 1.75% above the allowance; Revolut's free Standard plan charges 2% above it and 0.5% on exchanges over 300,000 JPY a month (1% at weekends). Read on wise.com/jp and revolut.com/en-JP, 30 November 2026; Revolut's ¥25,000 and 2% re-checked 7 December 2026.",
   },
   {
-    q: "What are the top-rated multi-currency cards for expats and students in Japan?",
-    a: "For someone with a Japanese address, Wise and Revolut both publish Japan-resident fees and both give 25,000 JPY of free ATM cash a month. Wise's Japanese card costs 1,200 JPY with no overseas transaction fee and charges 100 JPY + 1.75% above the allowance; Revolut's free Standard plan charges 2% above it and 0.5% on exchanges over 300,000 JPY a month (1% at weekends). Read on wise.com/jp and revolut.com/en-JP, 30 November 2026.",
-  },
-  {
     q: "Can I use a credit card in Japan?",
     a: "Yes — credit cards are accepted at most hotels, department stores, convenience stores, chain restaurants, and tourist-facing businesses. However, many smaller restaurants, local cafes, temples, and market vendors are cash only. Always carry ¥10,000–¥20,000 in cash as a backup, even if you plan to pay by card wherever possible.",
   },
@@ -520,20 +516,9 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
         </div>
       </section>
       <div className={styles.content}>
-        {/* Disclaimer */}
-        <div className={styles.disclosure}>
-          <p className={styles.disclosureText}>
-            <strong>Not financial advice.</strong> This guide is general information only. Card fees and free ATM/FX
-            allowances are current as of 2026, can change, and depend on the country where your account is registered
-            (Wise revised its ATM fee structure on 1 May 2026). Always confirm the latest on the official{" "}
-            <a href={WISE_FEES_URL} target="_blank" rel={WISE_REL} style={{ color: "var(--text)", fontWeight: 600 }}>Wise</a>{" "}
-            and{" "}
-            <a href="https://www.revolut.com/" target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--text)", fontWeight: 600 }}>Revolut</a>{" "}
-            fees pages before you rely on them.
-          </p>
-        </div>
-
-        {/* Answer first — the paragraph the search result is asking for, before anything else. */}
+        {/* Answer first — the paragraph the search result is asking for, before anything else.
+            F03 (25 Dec 2026): opening = answer → one Wise CTA; the disclaimer (with its Wise / Revolut
+            fee links), the eSIM line and the eSIM top row moved down the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
@@ -545,16 +530,7 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
             </strong>{" "}
             At every terminal and ATM, pay in yen (JPY): the Japanese machine&apos;s own fee — ¥220 per use at
             Japan Post Bank for certain overseas cards — is separate from your card&apos;s. Wise, Starling and
-            Japan Post Bank figures re-read 7 December 2026. For the detail on one card, see the{" "}
-            <Link href="/guides/money/wise-card-japan" style={{ color: "var(--red)", fontWeight: 600 }}>Wise card in Japan</Link>{" "}
-            and{" "}
-            <Link href="/guides/money/revolut-card-japan" style={{ color: "var(--red)", fontWeight: 600 }}>Revolut in Japan</Link>{" "}
-            guides (the Revolut one sets out the free ATM allowance on each plan), or{" "}
-            <Link href="/guides/money/wise-vs-revolut-japan" style={{ color: "var(--red)", fontWeight: 600 }}>Wise vs Revolut in Japan</Link>{" "}
-            for the two side by side. For the transit IC cards that pay train and bus fares (Suica, PASMO, ICOCA), see{" "}
-            <Link href="/guides/transport/ic-cards-japan" style={{ color: "var(--red)", fontWeight: 600 }}>IC cards in Japan</Link>.
-            How the card sits next to cash, ATMs and tax-free shopping is set out in our{" "}
-            <Link href="/guides/money" style={{ color: "var(--red)", fontWeight: 600 }}>money in Japan</Link> guide.
+            Japan Post Bank figures re-read 7 December 2026.
           </p>
           {/* 30 Nov 2026 (C01): one row per country the queries name (from Australia / UK / US). */}
           <div className={styles.tableWrap}>
@@ -596,37 +572,9 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
           </a>
         </section>
 
-        {/* P01 (1 Dec 2026): one eSIM line under the answer table; the first eSIM link was ~2,500 px down. */}
-        <EsimQuickLine />
-
-        {/* Quick Answer Box */}
-        <div className={styles.verdictBox}>
-          <div className={styles.verdictHeader}>
-            <span className={styles.verdictLabel}>Quick Answer</span>
-          </div>
-          <div className={styles.verdictBody}>
-            <div className={styles.verdictGrid}>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Suits most visitors</p>
-                <p className={styles.verdictStatValue}>Wise</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>From the US</p>
-                <p className={styles.verdictStatValue}>Wise + no-FX credit card</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>From the UK</p>
-                <p className={styles.verdictStatValue}>Monzo / Starling</p>
-              </div>
-            </div>
-            <p className={styles.verdictText}>
-              <strong>Key rule:</strong> Always pay in <strong>Japanese yen (JPY)</strong> at terminals —
-              never accept Dynamic Currency Conversion (DCC). And always carry some cash:
-              many restaurants, temples, and local shops are still cash only.
-            </p>
-          </div>
-        </div>
-        <EsimCtaTop />
+        {/* F03 (25 Dec 2026): the "Quick Answer" box repeated the country table above (Wise / US / UK)
+            and the pay-in-yen rule of the lead, so it was removed; the cash point is the "Do I Still
+            Need Cash" section. */}
 
         {/* Q1 — the comparison table the pages ranking above this one lead with. */}
         <section className={styles.comparisonSection}>
@@ -712,6 +660,18 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
             All six work in Japan; what separates them is the condition each one suits. Figures are from each
             issuer&apos;s own page, read {CHECKED}.
           </p>
+          <p className={styles.bodyText}>
+            For the detail on one card, see the{" "}
+            <Link href="/guides/money/wise-card-japan" style={{ color: "var(--red)", fontWeight: 600 }}>Wise card in Japan</Link>{" "}
+            and{" "}
+            <Link href="/guides/money/revolut-card-japan" style={{ color: "var(--red)", fontWeight: 600 }}>Revolut in Japan</Link>{" "}
+            guides (the Revolut one sets out the free ATM allowance on each plan), or{" "}
+            <Link href="/guides/money/wise-vs-revolut-japan" style={{ color: "var(--red)", fontWeight: 600 }}>Wise vs Revolut in Japan</Link>{" "}
+            for the two side by side. For the transit IC cards that pay train and bus fares (Suica, PASMO, ICOCA), see{" "}
+            <Link href="/guides/transport/ic-cards-japan" style={{ color: "var(--red)", fontWeight: 600 }}>IC cards in Japan</Link>.
+            How the card sits next to cash, ATMs and tax-free shopping is set out in our{" "}
+            <Link href="/guides/money" style={{ color: "var(--red)", fontWeight: 600 }}>money in Japan</Link> guide.
+          </p>
           {sixCards.map((card) => (
             <div key={card.name} className={styles.providerBlock}>
               <div className={styles.providerHeader}>
@@ -733,6 +693,9 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
             </div>
           ))}
         </section>
+
+        {/* eSIM row, moved from above the first H2 (F03, 25 Dec 2026). */}
+        <EsimCtaTop />
 
         {/* "does starling work in japan" / "starling bank in japan", as a verbatim H2 (22 Nov 2026). */}
         <section className={styles.bodySection}>
@@ -1103,7 +1066,7 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
             for where tapping works, trains included.
           </p>
           <p className={styles.bodyText}>
-            Paying in yen matters more on a shopping day from 1 November 2026, because{" "}
+            Paying in yen matters more on a shopping day since 1 November 2026, because{" "}
             <Link href="/guides/money/tax-free-shopping-japan" style={{ color: "var(--red)", fontWeight: 600 }}>
               Japan tax free shopping is now a refund
             </Link>
@@ -1128,6 +1091,9 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
             ))}
           </div>
         </section>
+
+        {/* eSIM line, moved from under the answer table (F03, 25 Dec 2026). */}
+        <EsimQuickLine />
 
         {/* Do I Still Need Cash? */}
         <section className={styles.bodySection}>
@@ -1160,6 +1126,19 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
             <Link href="/guides/attractions/teamlab-planets-tickets" style={{ color: "var(--accent)", fontWeight: 600 }}>teamLab Planets tickets</Link> in Tokyo and the <Link href="/guides/attractions/usj-tickets-express-pass" style={{ color: "var(--accent)", fontWeight: 600 }}>USJ Express Pass</Link> in Osaka.
           </p>
         </section>
+
+        {/* Disclaimer (moved from the top, F03 25 Dec 2026) */}
+        <div className={styles.disclosure}>
+          <p className={styles.disclosureText}>
+            <strong>Not financial advice.</strong> This guide is general information only. Card fees and free ATM/FX
+            allowances are current as of 2026, can change, and depend on the country where your account is registered
+            (Wise revised its ATM fee structure on 1 May 2026). Always confirm the latest on the official{" "}
+            <a href={WISE_FEES_URL} target="_blank" rel={WISE_REL} style={{ color: "var(--text)", fontWeight: 600 }}>Wise</a>{" "}
+            and{" "}
+            <a href="https://www.revolut.com/" target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--text)", fontWeight: 600 }}>Revolut</a>{" "}
+            fees pages before you rely on them.
+          </p>
+        </div>
 
         <EsimCtaBottom />
 
