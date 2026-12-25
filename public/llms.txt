@@ -545,6 +545,7 @@ A trial edition of 36 guides in Taiwanese Traditional Chinese, under /zh-tw/, wi
 - [JR 北陸拱型鐵路周遊券 2026：¥35,000 價格與是否划算](https://www.japan-travel-kit.com/zh-tw/guides/transport/hokuriku-arch-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/hokuriku-arch-pass
 - [成田機場 SIM 卡、羽田機場 SIM 卡 2026：各航廈購買地點與價格](https://www.japan-travel-kit.com/zh-tw/guides/esim/japan-airport-sim-cards): 繁體中文 version of https://www.japan-travel-kit.com/guides/esim/japan-airport-sim-cards
 - [日本 WiFi 分享器租借 2026：每天 ¥830 起價格比較](https://www.japan-travel-kit.com/zh-tw/guides/esim/best-pocket-wifi-japan): 繁體中文 version of https://www.japan-travel-kit.com/guides/esim/best-pocket-wifi-japan
+- [Airalo 日本 eSIM 評價 2026：方案費用、網路與設定](https://www.japan-travel-kit.com/zh-tw/guides/esim/airalo-japan-review): 繁體中文 version of https://www.japan-travel-kit.com/guides/esim/airalo-japan-review
 - [Sakura Mobile 評價 2026：日本 eSIM 與 SIM 卡價格、可靠嗎？](https://www.japan-travel-kit.com/zh-tw/guides/esim/sakura-mobile-review): 繁體中文 version of https://www.japan-travel-kit.com/guides/esim/sakura-mobile-review
 - [日本 eSIM 吃到飽推薦 2026：每天價格與實際降速門檻](https://www.japan-travel-kit.com/zh-tw/guides/esim/japan-esim-unlimited): 繁體中文 version of https://www.japan-travel-kit.com/guides/esim/japan-esim-unlimited
 - [日本 eSIM 方案比較推薦 2026：1GB 到吃到飽](https://www.japan-travel-kit.com/zh-tw/guides/esim/japan-esim-data-plans): 繁體中文 version of https://www.japan-travel-kit.com/guides/esim/japan-esim-data-plans
@@ -657,6 +658,7 @@ The same 36 guides in Simplified Chinese, under /zh-cn/, with its own entry page
 - [JR 北陆拱型铁路周游券 2026 价格 ¥35,000 是否划算](https://www.japan-travel-kit.com/zh-cn/guides/transport/hokuriku-arch-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/hokuriku-arch-pass
 - [成田机场 SIM 卡、羽田机场电话卡 2026：各航站楼购买地点与价格](https://www.japan-travel-kit.com/zh-cn/guides/esim/japan-airport-sim-cards): 简体中文 version of https://www.japan-travel-kit.com/guides/esim/japan-airport-sim-cards
 - [日本随身 WiFi 租赁 2026：每天 ¥830 起价格比较](https://www.japan-travel-kit.com/zh-cn/guides/esim/best-pocket-wifi-japan): 简体中文 version of https://www.japan-travel-kit.com/guides/esim/best-pocket-wifi-japan
+- [Airalo 日本 eSIM 测评 2026：价格、网络与设置](https://www.japan-travel-kit.com/zh-cn/guides/esim/airalo-japan-review): 简体中文 version of https://www.japan-travel-kit.com/guides/esim/airalo-japan-review
 - [Sakura Mobile 日本 eSIM 评测 2026：eSIM 与 SIM 卡价格、是否可靠](https://www.japan-travel-kit.com/zh-cn/guides/esim/sakura-mobile-review): 简体中文 version of https://www.japan-travel-kit.com/guides/esim/sakura-mobile-review
 - [日本 eSIM 无限流量推荐 2026：每天价格与实际降速门槛](https://www.japan-travel-kit.com/zh-cn/guides/esim/japan-esim-unlimited): 简体中文 version of https://www.japan-travel-kit.com/guides/esim/japan-esim-unlimited
 - [日本 eSIM 流量套餐对比推荐 2026：1GB 到无限流量](https://www.japan-travel-kit.com/zh-cn/guides/esim/japan-esim-data-plans): 简体中文 version of https://www.japan-travel-kit.com/guides/esim/japan-esim-data-plans
@@ -770,6 +772,7 @@ A trial edition of 32 guides in Korean, under /ko/ (hreflang ko-KR), with its ow
 - [JR 호쿠리쿠 아치 패스 2026 가격 ¥35,000·살 만할까](https://www.japan-travel-kit.com/ko/guides/transport/hokuriku-arch-pass): 한국어 version of https://www.japan-travel-kit.com/guides/transport/hokuriku-arch-pass
 - [나리타 공항 유심, 하네다 공항 유심 2026: 터미널별 구매 장소와 가격](https://www.japan-travel-kit.com/ko/guides/esim/japan-airport-sim-cards): 한국어 version of https://www.japan-travel-kit.com/guides/esim/japan-airport-sim-cards
 - [일본 포켓와이파이 대여 2026: 하루 ¥830부터 가격 비교](https://www.japan-travel-kit.com/ko/guides/esim/best-pocket-wifi-japan): 한국어 version of https://www.japan-travel-kit.com/guides/esim/best-pocket-wifi-japan
+- [에어알로(Airalo) 일본 eSIM 후기 2026: 요금·통신망·설정](https://www.japan-travel-kit.com/ko/guides/esim/airalo-japan-review): 한국어 version of https://www.japan-travel-kit.com/guides/esim/airalo-japan-review
 - [사쿠라 모바일 후기 2026: Sakura Mobile eSIM·SIM 카드 가격, 믿을 만할까?](https://www.japan-travel-kit.com/ko/guides/esim/sakura-mobile-review): 한국어 version of https://www.japan-travel-kit.com/guides/esim/sakura-mobile-review
 - [일본 eSIM 무제한 추천 2026: 하루 가격과 실제 속도 제한](https://www.japan-travel-kit.com/ko/guides/esim/japan-esim-unlimited): 한국어 version of https://www.japan-travel-kit.com/guides/esim/japan-esim-unlimited
 - [일본 eSIM 데이터 요금제 비교 2026: 1GB~무제한](https://www.japan-travel-kit.com/ko/guides/esim/japan-esim-data-plans): 한국어 version of https://www.japan-travel-kit.com/guides/esim/japan-esim-data-plans
@@ -879,6 +882,7 @@ The same 32 guides in Thai, under /th/ (hreflang th-TH), with its own entry page
 - [JR Hokuriku Arch Pass ราคา ¥35,000](https://www.japan-travel-kit.com/th/guides/transport/hokuriku-arch-pass): ไทย version of https://www.japan-travel-kit.com/guides/transport/hokuriku-arch-pass
 - [ซิมการ์ด สนามบินนาริตะ ฮาเนดะ 2026: จุดซื้อแต่ละอาคารและราคา](https://www.japan-travel-kit.com/th/guides/esim/japan-airport-sim-cards): ไทย version of https://www.japan-travel-kit.com/guides/esim/japan-airport-sim-cards
 - [เช่า Pocket WiFi ญี่ปุ่น 2026: เริ่มต้นวันละ ¥830 เทียบราคา](https://www.japan-travel-kit.com/th/guides/esim/best-pocket-wifi-japan): ไทย version of https://www.japan-travel-kit.com/guides/esim/best-pocket-wifi-japan
+- [รีวิว Airalo eSIM ญี่ปุ่น 2026: ราคา เครือข่าย และวิธีตั้งค่า](https://www.japan-travel-kit.com/th/guides/esim/airalo-japan-review): ไทย version of https://www.japan-travel-kit.com/guides/esim/airalo-japan-review
 - [รีวิว Sakura Mobile 2026: ราคา eSIM และซิมการ์ดญี่ปุ่น เชื่อถือได้ไหม](https://www.japan-travel-kit.com/th/guides/esim/sakura-mobile-review): ไทย version of https://www.japan-travel-kit.com/guides/esim/sakura-mobile-review
 - [eSIM ญี่ปุ่น ไม่จำกัด 2026: ราคาต่อวันและเกณฑ์ลดความเร็วจริง](https://www.japan-travel-kit.com/th/guides/esim/japan-esim-unlimited): ไทย version of https://www.japan-travel-kit.com/guides/esim/japan-esim-unlimited
 - [เปรียบเทียบแพ็กเกจ eSIM ญี่ปุ่น](https://www.japan-travel-kit.com/th/guides/esim/japan-esim-data-plans): ไทย version of https://www.japan-travel-kit.com/guides/esim/japan-esim-data-plans

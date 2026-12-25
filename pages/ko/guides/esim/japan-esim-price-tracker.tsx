@@ -253,7 +253,7 @@ const ko = (f: TrackerFigures): TrackerCopy => {
           각 업체의 1 GB당 최저 가격순이며, 무제한 요금제만 파는 업체는 그 뒤에 7일 가격순으로 넣었습니다. 빈칸은 확인한 페이지에 그
           정보가 없다는 뜻이며, 추측해서 채우지 않았습니다. Airalo, Holafly, eSIM Go, Sakura Mobile, Simbye의 통신망, 테더링, 전화번호
           정보는 {f.factsAuto}(Simbye는 {f.factsSimbye})에 확인했고, 가격은 매일 다시 확인합니다.{" "}
-          <Link href="/guides/esim/airalo-japan-review" className={linkCls}>Airalo 일본 eSIM{EN}</Link> 리뷰에서는 Airalo 요금제를 같은
+          <Link href="/ko/guides/esim/airalo-japan-review" className={linkCls}>에어알로 일본 eSIM 후기</Link>에서는 Airalo 요금제를 같은
           일수와 데이터의 클룩 eSIM, Simbye, Sakura Mobile과 나란히 놓고, Airalo 일본 페이지에 표시된 통신망도 정리했습니다.
         </>
       ),

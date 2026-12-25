@@ -354,7 +354,7 @@ const related: RelatedItem[] = [
   { href: "/guides/esim/japan-home-internet-for-foreigners", title: "外國人的日本家用網路：價格與安裝（英文）" },
   { href: "/guides/esim/japan-sim-card-long-term-stay", title: "日本長期停留 SIM 卡：90 天以上方案（英文）" },
   { href: "/zh-tw/guides/esim/best-esim-japan", title: "日本網卡推薦：eSIM 價格與網路比較" },
-  { href: "/guides/esim/airalo-japan-review", title: "Airalo 日本評測 2026：值得買嗎？（英文）" },
+  { href: "/zh-tw/guides/esim/airalo-japan-review", title: "Airalo 日本 eSIM 評價 2026：方案費用、網路與設定" },
   { href: "/guides/esim/japan-sim-card-vs-esim-2026", title: "日本 SIM 卡與 eSIM 比較 2026：該買哪個？（英文）" },
   { href: "/guides/esim/pocket-wifi-vs-esim-japan", title: "日本 WiFi 分享器與 eSIM 比較（2026）：哪個比較好？（英文）" },
   { href: "/guides/esim/esim-go-japan-review", title: "eSIM Go 日本評測 2026：最划算的平價 eSIM？（英文）" },

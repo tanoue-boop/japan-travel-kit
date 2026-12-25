@@ -184,6 +184,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/esim/japan-airport-sim-cards",
       "/zh-cn/guides/esim/best-pocket-wifi-japan",
       "/zh-cn/guides/esim/sakura-mobile-review",
+      "/zh-cn/guides/esim/airalo-japan-review",
       "/zh-cn/guides/money/japan-ski-travel-insurance",
       "/zh-cn/guides/money/best-travel-insurance-japan",
       "/zh-cn/guides/money/best-travel-card-japan",
@@ -366,6 +367,8 @@ const BLURBS: Record<string, string> = {
     "对比 Klook 日本 eSIM 与 Airalo、Holafly、eSIM Go、Sakura Mobile 的价格和网络。价格每天核查。",
   "/zh-cn/guides/esim/sakura-mobile-review":
     "Sakura Mobile 评测：旅行 eSIM ¥1,375 起，7 天 ¥4,620（每天 3 GB）或无限流量 ¥5,775，SIM 卡 ¥3,850 起，可在成田、羽田、关西、福冈机场柜台领取。带日本手机号码的月租套餐每月 ¥3,278 起，Trustpilot 4.8 分。",
+  "/zh-cn/guides/esim/airalo-japan-review":
+    "Airalo 日本 eSIM（Moshi Moshi）测评：使用 SoftBank 5G 网络，KDDI、Rakuten 为其他可用网络，仅限上网。价格与 Simbye、Japan Wireless、Klook eSIM 对比，以及出发前的设置方法。",
   "/zh-cn/guides/money/japan-ski-travel-insurance":
     "日本滑雪旅游保险推荐：SafetyWing Essential 4 周 US$62.72（10～39 岁），正规雪道内的双板与单板滑雪为基本保障，但不含雪道外与搜救；二世谷野雪区救援最低 ¥100,000 由本人承担。另比较 World Nomads、Heymondo 与北海道亲子滑雪的儿童条件。",
   "/zh-cn/guides/money/best-travel-insurance-japan":

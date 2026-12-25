@@ -1959,7 +1959,7 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
             { href: "/zh-tw/guides/esim/japan-esim-data-plans", title: "日本 eSIM 方案比較推薦 2026：1GB 到吃到飽" },
             { href: "/guides/esim/japan-sim-card-long-term-stay", title: "日本長期停留 SIM 卡：90 天以上方案（英文）" },
             { href: "/guides/esim/cheapest-esim-japan", title: "日本最便宜的 eSIM 2026：省錢首選（英文）" },
-            { href: "/guides/esim/airalo-japan-review", title: "Airalo 日本評測 2026：值得買嗎？（英文）" },
+            { href: "/zh-tw/guides/esim/airalo-japan-review", title: "Airalo 日本 eSIM 評價 2026：方案費用、網路與設定" },
             { href: "/zh-tw/guides/esim/sakura-mobile-review", title: "Sakura Mobile 評價 2026：日本 eSIM 與 SIM 卡價格、可靠嗎？" },
             { href: "/zh-tw/guides/esim/japan-esim-unlimited", title: "日本 eSIM 吃到飽推薦 2026：每天價格與實際降速門檻" },
             { href: "/zh-tw/guides/esim/japan-esim-price-tracker", title: "日本 eSIM 網卡價格 2026：每 GB 與每天比較" },

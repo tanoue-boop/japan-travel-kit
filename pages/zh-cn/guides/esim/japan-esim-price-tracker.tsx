@@ -249,7 +249,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
         <>
           按各服务商每 GB 最低价格排列，只销售无限流量套餐的服务商排在后面，按 7 天价格排列。空白表示核对的页面没有公开该信息，我们不会凭推测填写。Airalo、Holafly、eSIM
           Go、Sakura Mobile、Simbye 的运营商网络、热点共享和电话号码信息于 {f.factsAuto}（Simbye 为 {f.factsSimbye}）核对，价格每天重新核对。{" "}
-          <Link href="/guides/esim/airalo-japan-review" className={linkCls}>Airalo 日本 eSIM{EN}</Link>评测把 Airalo 的套餐与相同天数、流量的
+          <Link href="/zh-cn/guides/esim/airalo-japan-review" className={linkCls}>Airalo 日本 eSIM</Link>评测把 Airalo 的套餐与相同天数、流量的
           Klook eSIM、Simbye、Sakura Mobile 并列，并列出 Airalo 日本页面标示的运营商网络。
         </>
       ),

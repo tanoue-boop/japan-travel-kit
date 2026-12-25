@@ -341,7 +341,7 @@ const ko = (v: Values): DataPlansCopy => ({
       <>
         모든 무제한 요금제는 기준을 공개하지만 그 기준은 서로 다릅니다. Airalo는 하루 3 GB까지 고속, 이후 24시간이 지나 초기화될
         때까지 1 Mbps입니다(어떤 Airalo 요금제가 어떤 여행에 맞는지는{" "}
-        <EnLink href="/guides/esim/airalo-japan-review">Airalo 일본 eSIM 리뷰{EN}</EnLink>). eSIM Go의 Premium Unlimited는 5일 30 GB,
+        <Link href="/ko/guides/esim/airalo-japan-review" className={tools.inlineLink}>에어알로 일본 eSIM 후기</Link>). eSIM Go의 Premium Unlimited는 5일 30 GB,
         10일 60 GB, 15일 90 GB까지 고속이고 이후 속도가 느려집니다. Sakura Mobile 무제한 요금제는 휴대폰에서는 무제한이지만 핫스팟은
         요금제 기간에 따라 2~30 GB로 제한됩니다. 클룩 상품의 무제한 요금제는 하루 10 GB까지 고속, 이후 128 kbps입니다. 기준은{" "}
         {v.specs}, 클룩 수치는 {v.klookDate} 기준 상품 페이지 정보로 확인했습니다.

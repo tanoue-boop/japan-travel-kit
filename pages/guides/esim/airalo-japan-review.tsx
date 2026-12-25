@@ -28,6 +28,7 @@ import { esimProductJsonLd } from "../../../lib/esim-picks";
 import { EsimCtaTop } from "../../../components/EsimCta";
 import EsimPromoLine from "../../../components/EsimPromoLine";
 import { isEsimPromoLive } from "../../../lib/esim-verdict";
+import { hreflangLinks } from "../../../components/Hreflang";
 import JwCouponNote from "../../../components/JwCouponNote";
 import {
   JW_ESIM_4G_FIXED,
@@ -376,6 +377,7 @@ export default function AiraloJapanReviewPage({ updated, promoLive }: { updated:
           content={DESCRIPTION}
         />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/esim/airalo-japan-review" />
+        {hreflangLinks("/guides/esim/airalo-japan-review")}
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/esim/airalo-japan-review" />
         <meta property="og:description" content={DESCRIPTION} />

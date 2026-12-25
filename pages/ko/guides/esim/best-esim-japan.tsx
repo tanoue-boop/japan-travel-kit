@@ -1433,7 +1433,7 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
             { href: "/ko/guides/esim/japan-esim-data-plans", title: "일본 eSIM 데이터 요금제 비교 2026: 1GB~무제한" },
             { href: "/guides/esim/japan-sim-card-long-term-stay", title: "일본 장기 체류용 SIM 카드: 90일 이상 요금제(영어)" },
             { href: "/guides/esim/cheapest-esim-japan", title: "일본에서 가장 싼 eSIM 2026: 저예산 추천(영어)" },
-            { href: "/guides/esim/airalo-japan-review", title: "Airalo 일본 리뷰 2026: 살 만할까?(영어)" },
+            { href: "/ko/guides/esim/airalo-japan-review", title: "에어알로(Airalo) 일본 eSIM 후기 2026: 요금·통신망·설정" },
             { href: "/ko/guides/esim/sakura-mobile-review", title: "사쿠라 모바일 후기 2026: Sakura Mobile eSIM·SIM 카드 가격, 믿을 만할까?" },
             { href: "/ko/guides/esim/japan-esim-unlimited", title: "일본 eSIM 무제한 추천 2026: 하루 가격과 실제 속도 제한" },
             { href: "/ko/guides/esim/japan-esim-price-tracker", title: "일본 eSIM 가격 비교 2026: 1 GB당 가격과 하루 가격" },

@@ -1301,6 +1301,24 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "เช่า Pocket WiFi ญี่ปุ่น 2026: เริ่มต้นวันละ ¥830 เทียบราคา",
     thLabel: "Pocket WiFi ญี่ปุ่น",
   },
+  // Added 2026-12-26 (task jtk-20261226-TR01): Airalo Japan eSIM review (English page 1,081 GSC
+  // impressions at 9.8 in 28 days). Korean writes the brand 에어알로(Airalo) as airalo.com/ko does;
+  // zh-tw / zh-cn / th keep the Latin "Airalo" with 評價 / 测评 / รีวิว (airalo.com/zh-TW, /th).
+  {
+    en: "/guides/esim/airalo-japan-review",
+    zhTw: "/zh-tw/guides/esim/airalo-japan-review",
+    zhTitle: "Airalo 日本 eSIM 評價 2026：方案費用、網路與設定",
+    zhLabel: "Airalo 日本 eSIM 評價",
+    zhCn: "/zh-cn/guides/esim/airalo-japan-review",
+    zhCnTitle: "Airalo 日本 eSIM 测评 2026：价格、网络与设置",
+    zhCnLabel: "Airalo 日本 eSIM 测评",
+    ko: "/ko/guides/esim/airalo-japan-review",
+    koTitle: "에어알로(Airalo) 일본 eSIM 후기 2026: 요금·통신망·설정",
+    koLabel: "에어알로 일본 eSIM 후기",
+    th: "/th/guides/esim/airalo-japan-review",
+    thTitle: "รีวิว Airalo eSIM ญี่ปุ่น 2026: ราคา เครือข่าย และวิธีตั้งค่า",
+    thLabel: "รีวิว Airalo eSIM ญี่ปุ่น",
+  },
   // Added 2026-12-11 (task jtk-20261211-TR01): Sakura Mobile review (English page 4,974 GSC
   // impressions at 8.7 in 28 days, the most of any untranslated page). Titles lead with the brand
   // as each market writes it: 사쿠라 모바일 (thebitjoy.com/ko, gigago.com/ko), and the Latin "Sakura

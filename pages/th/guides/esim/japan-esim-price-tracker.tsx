@@ -250,7 +250,7 @@ const th = (f: TrackerFigures): TrackerCopy => {
           เรียงตามราคาต่อ GB ต่ำสุดของแต่ละราย ผู้ให้บริการที่ขายเฉพาะแพ็กเกจไม่จำกัดอยู่ถัดไปโดยเรียงตามราคา 7 วัน
           ช่องว่างหมายความว่าหน้าที่ตรวจสอบไม่ได้เผยแพร่ข้อมูลนั้น เราเว้นว่างไว้โดยไม่คาดเดา ข้อมูลเครือข่าย การแชร์เน็ต และเบอร์โทรของ Airalo, Holafly,
           eSIM Go, Sakura Mobile และ Simbye ตรวจสอบเมื่อ {f.factsAuto} (Simbye เมื่อ {f.factsSimbye}) ส่วนราคาตรวจสอบใหม่ทุกวัน คู่มือรีวิว{" "}
-          <Link href="/guides/esim/airalo-japan-review" className={linkCls}>Airalo eSIM ญี่ปุ่น{EN}</Link> วางแพ็กเกจของ Airalo
+          <Link href="/th/guides/esim/airalo-japan-review" className={linkCls}>Airalo eSIM ญี่ปุ่น</Link> วางแพ็กเกจของ Airalo
           เทียบกับ Klook eSIM, Simbye และ Sakura Mobile ในจำนวนวันและปริมาณเน็ตเดียวกัน พร้อมเครือข่ายที่หน้าญี่ปุ่นของ Airalo ระบุ
         </>
       ),

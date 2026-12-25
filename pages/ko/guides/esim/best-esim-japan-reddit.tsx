@@ -270,7 +270,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
           {f.airalo7Unl ? `, 7일 무제한 ${f.airalo7Unl}` : ""}을 SoftBank 망으로 제공하며, 무제한은 하루 3 GB 이후 1 Mbps로 느려집니다.
           클룩은 일 단위 요금제를 SoftBank 5G로, 총용량 요금제를 IIJ(docomo)로 제공하고, 무제한은 하루 10 GB 이후 128 kbps이며 가격은
           날짜에 따라 바뀝니다. 둘 다 모바일 데이터 전용입니다. Airalo 요금제 전체는{" "}
-          {inlineLink("/guides/esim/airalo-japan-review", `Airalo 일본 eSIM 리뷰${EN}`)}를 보세요.
+          {inlineLink("/ko/guides/esim/airalo-japan-review", "에어알로 일본 eSIM 후기")}를 보세요.
         </>
       ),
     },
@@ -762,7 +762,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       { href: "/ko/guides/esim/best-esim-japan", title: "일본 이심 추천 2026: eSIM 7곳 비교·7일 가격" },
       { href: "/ko/guides/esim/japan-esim-unlimited", title: "일본 eSIM 무제한 추천 2026: 하루 가격과 실제 속도 제한" },
       { href: "/ko/guides/esim/japan-esim-price-tracker", title: "일본 eSIM 가격 비교 2026: 1 GB당 가격과 하루 가격" },
-      { href: "/guides/esim/airalo-japan-review", title: `Airalo 일본 리뷰 2026: 살 만할까?${EN}` },
+      { href: "/ko/guides/esim/airalo-japan-review", title: "에어알로(Airalo) 일본 eSIM 후기 2026: 요금·통신망·설정" },
       { href: "/guides/esim/cheapest-esim-japan", title: `일본에서 가장 싼 eSIM 2026: 저예산 추천${EN}` },
       { href: "/guides/esim/airalo-vs-holafly-japan", title: `일본에서 Airalo vs Holafly: 어느 eSIM이 더 나을까?${EN}` },
       { href: "/guides/esim/japan-esim-2-weeks", title: `일본 eSIM 2주: 데이터는 얼마나 필요할까?${EN}` },

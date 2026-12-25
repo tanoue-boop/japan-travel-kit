@@ -301,7 +301,7 @@ const zhTw = (v: Values): DataPlansCopy => ({
         而以每天 1 GB 用 10 天的 {v.tenPick} 為 {v.tenPickPrice}。
       </>,
       <>
-        每個吃到飽方案都公布門檻，但門檻各不相同。Airalo 每天 3 GB 內高速，之後 1 Mbps 直到 24 小時重置（哪個 Airalo 方案適合哪種行程，請看 <EnLink href="/guides/esim/airalo-japan-review">Airalo 日本 eSIM 評價{EN}</EnLink>）。eSIM Go 的 Premium Unlimited 在 5 天 30 GB、10 天 60 GB 或 15 天 90 GB 內高速，之後降速。Sakura Mobile 吃到飽方案在手機上不限量，但熱點分享依方案天數限制在 2–30 GB。Klook 商品的吃到飽方案每天 10 GB 高速，之後 128 kbps。門檻於 {v.specs} 確認；Klook 的數字來自其 {v.klookDate} 的商品頁資訊。
+        每個吃到飽方案都公布門檻，但門檻各不相同。Airalo 每天 3 GB 內高速，之後 1 Mbps 直到 24 小時重置（哪個 Airalo 方案適合哪種行程，請看 <Link href="/zh-tw/guides/esim/airalo-japan-review" className={tools.inlineLink}>Airalo 日本 eSIM 評價</Link>）。eSIM Go 的 Premium Unlimited 在 5 天 30 GB、10 天 60 GB 或 15 天 90 GB 內高速，之後降速。Sakura Mobile 吃到飽方案在手機上不限量，但熱點分享依方案天數限制在 2–30 GB。Klook 商品的吃到飽方案每天 10 GB 高速，之後 128 kbps。門檻於 {v.specs} 確認；Klook 的數字來自其 {v.klookDate} 的商品頁資訊。
       </>,
       <>
         需要吃到飽的情況是用熱點分享給筆電、每天視訊通話，或無法事先排定天數的行程。各方案、每天價格、合理使用上限與網路，在{" "}

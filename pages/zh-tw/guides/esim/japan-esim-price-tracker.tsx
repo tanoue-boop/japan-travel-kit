@@ -249,7 +249,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
         <>
           依各業者每 GB 最低價格排列，只販售吃到飽方案的業者排在後面，依 7 天價格排列。空白表示確認的頁面沒有公開該資訊，我們不會以推測填寫。Airalo、Holafly、eSIM
           Go、Sakura Mobile、Simbye 的電信網路、熱點分享與電話號碼資訊於 {f.factsAuto}（Simbye 為 {f.factsSimbye}）確認，價格每天重新確認。{" "}
-          <Link href="/guides/esim/airalo-japan-review" className={linkCls}>Airalo 日本 eSIM{EN}</Link>評測把 Airalo 的方案與相同天數、流量的
+          <Link href="/zh-tw/guides/esim/airalo-japan-review" className={linkCls}>Airalo 日本 eSIM</Link>評測把 Airalo 的方案與相同天數、流量的
           Klook eSIM、Simbye、Sakura Mobile 並列，並列出 Airalo 日本頁面標示的電信網路。
         </>
       ),

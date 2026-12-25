@@ -352,7 +352,7 @@ const related: RelatedItem[] = [
   { href: "/guides/esim/japan-home-internet-for-foreigners", title: "외국인을 위한 일본 집 인터넷: 가격과 설치(영어)" },
   { href: "/guides/esim/japan-sim-card-long-term-stay", title: "일본 장기 체류 SIM 카드: 90일 이상 요금제(영어)" },
   { href: "/ko/guides/esim/best-esim-japan", title: "일본 이심 추천 2026: eSIM 7곳 비교·7일 가격" },
-  { href: "/guides/esim/airalo-japan-review", title: "Airalo 일본 리뷰 2026: 살 만할까?(영어)" },
+  { href: "/ko/guides/esim/airalo-japan-review", title: "에어알로(Airalo) 일본 eSIM 후기 2026: 요금·통신망·설정" },
   { href: "/guides/esim/japan-sim-card-vs-esim-2026", title: "일본 SIM 카드 vs eSIM 2026: 무엇을 살까?(영어)" },
   { href: "/guides/esim/pocket-wifi-vs-esim-japan", title: "일본 포켓와이파이 vs eSIM(2026): 어느 쪽이 나을까?(영어)" },
   { href: "/guides/esim/esim-go-japan-review", title: "eSIM Go 일본 리뷰 2026: 가장 좋은 저가 eSIM?(영어)" },

@@ -1243,7 +1243,7 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
             { href: "/th/guides/esim/japan-esim-data-plans", title: "เปรียบเทียบแพ็กเกจ eSIM ญี่ปุ่น" },
             { href: "/guides/esim/japan-sim-card-long-term-stay", title: "ซิมญี่ปุ่นสำหรับอยู่ระยะยาว: แพ็ก 90 วันขึ้นไป (ภาษาอังกฤษ)" },
             { href: "/guides/esim/cheapest-esim-japan", title: "eSIM ญี่ปุ่นที่ถูกที่สุด 2026: ตัวเลือกงบประหยัด (ภาษาอังกฤษ)" },
-            { href: "/guides/esim/airalo-japan-review", title: "รีวิว Airalo ญี่ปุ่น 2026: คุ้มไหม? (ภาษาอังกฤษ)" },
+            { href: "/th/guides/esim/airalo-japan-review", title: "รีวิว Airalo eSIM ญี่ปุ่น 2026: ราคา เครือข่าย และวิธีตั้งค่า" },
             { href: "/th/guides/esim/sakura-mobile-review", title: "รีวิว Sakura Mobile 2026: ราคา eSIM และซิมการ์ดญี่ปุ่น เชื่อถือได้ไหม" },
             { href: "/th/guides/esim/japan-esim-unlimited", title: "eSIM ญี่ปุ่น ไม่จำกัด 2026: ราคาต่อวันและเกณฑ์ลดความเร็วจริง" },
             { href: "/th/guides/esim/japan-esim-price-tracker", title: "eSIM ญี่ปุ่น เปรียบเทียบราคา 2026: ราคาต่อ GB และต่อวัน" },

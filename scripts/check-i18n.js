@@ -876,6 +876,14 @@ const SEARCH_TERMS = {
   // "사쿠라 모바일 포켓 와이파이 사용기", gigago.com/ko), Sakura Mobile 評價 (Trustpilot / tokyocheapo
   // zh_hk results for "Sakura Mobile 評價"), Sakura Mobile 日本 eSIM (cybernews, tokyocheapo in the
   // SG/MY-style query) and รีวิว Sakura Mobile (Thai results keep the brand in Latin).
+  // Added 2026-12-26 (TR01): 에어알로(Airalo) as airalo.com/ko, haniseoul ko and saily ko write it;
+  // Airalo with 評價 (airalo.com/zh-TW), 测评, and รีวิว (airalo.com/th), checked 25 Dec 2026.
+  "/guides/esim/airalo-japan-review": {
+    "zh-tw": "Airalo 日本 eSIM 評價",
+    "zh-cn": "Airalo 日本 eSIM 测评",
+    ko: "에어알로(Airalo) 일본 eSIM",
+    th: "รีวิว Airalo",
+  },
   "/guides/esim/sakura-mobile-review": {
     "zh-tw": "Sakura Mobile 評價",
     "zh-cn": "Sakura Mobile 日本 eSIM",

@@ -271,8 +271,8 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
           {airalo7 ? `${airalo7.name} ${airalo7.price}` : `套餐 ${f.from("airalo")} 起`}
           {f.airalo7Unl ? `，无限流量 7 天 ${f.airalo7Unl}` : ""}，每天 3 GB 后降到 1 Mbps；Klook 的按天套餐使用 SoftBank 5G，总流量套餐使用
           IIJ（Docomo），无限流量每天 10 GB 后降到 128 kbps，价格随日期变化。两者都只有数据服务。Airalo 的完整套餐列表见{" "}
-          {inlineLink("/guides/esim/airalo-japan-review", "Airalo 日本 eSIM 评测")}
-          {EN}。
+          {inlineLink("/zh-cn/guides/esim/airalo-japan-review", "Airalo 日本 eSIM 评测")}
+          。
         </>
       ),
     },
@@ -692,7 +692,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
     },
     related: [
       { href: `${P}/best-esim-japan`, title: "日本 eSIM 推荐 2026：方案比较与 Klook 日本 eSIM" },
-      { href: "/guides/esim/airalo-japan-review", title: `Airalo 日本评测 2026：值得买吗？${EN}` },
+      { href: "/zh-cn/guides/esim/airalo-japan-review", title: "Airalo 日本 eSIM 测评 2026：价格、网络与设置" },
       { href: "/guides/esim/cheapest-esim-japan", title: `日本最便宜的 eSIM 2026：经济之选${EN}` },
       { href: "/guides/esim/airalo-vs-holafly-japan", title: `日本 eSIM：Airalo 与 Holafly 哪个更好？${EN}` },
       { href: "/guides/esim/japan-esim-2-weeks", title: `日本 eSIM 两周：需要多少流量${EN}` },

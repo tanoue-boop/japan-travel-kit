@@ -300,7 +300,7 @@ const zhCn = (v: Values): DataPlansCopy => ({
         <strong>只有每天超过约 2 GB 时才值得</strong>，例如几乎每天看视频、给笔记本电脑共享网络或远程办公。低于这个用量，10～20 GB 固定套餐不会降速，价格也更低；而且日本的“无限流量”套餐没有一个是全程高速的。{v.unlAny ? `本页比较的一周以上套餐中，最便宜的无限流量是 ${v.unlAny.provider} ${v.unlAny.name}，${v.unlAny.price}（${v.checked}确认）；` : "无限流量套餐请在价格比较页面上比较；"}按每天 1 GB 用 10 天的 {v.tenPick} 为 {v.tenPickPrice}。
       </>,
       <>
-        每个无限流量套餐都公布了门槛，但门槛各不相同。Airalo 每天前 3 GB 高速，之后 1 Mbps 直到 24 小时重置（哪个 Airalo 套餐适合哪种行程，见 <EnLink href="/guides/esim/airalo-japan-review">Airalo 日本 eSIM 评测{EN}</EnLink>）。eSIM Go 的 Premium Unlimited 在 5 天 30 GB、10 天 60 GB 或 15 天 90 GB 后降速。Sakura Mobile 的无限流量套餐在手机上不限量，但热点按套餐天数限制在 2～30 GB。Klook 商品的无限流量套餐每天前 10 GB 高速，之后 128 kbps。门槛于 {v.specs}确认，Klook 数据来自 {v.klookDate}的商品页面信息。
+        每个无限流量套餐都公布了门槛，但门槛各不相同。Airalo 每天前 3 GB 高速，之后 1 Mbps 直到 24 小时重置（哪个 Airalo 套餐适合哪种行程，见 <Link href="/zh-cn/guides/esim/airalo-japan-review" className={tools.inlineLink}>Airalo 日本 eSIM 评测</Link>）。eSIM Go 的 Premium Unlimited 在 5 天 30 GB、10 天 60 GB 或 15 天 90 GB 后降速。Sakura Mobile 的无限流量套餐在手机上不限量，但热点按套餐天数限制在 2～30 GB。Klook 商品的无限流量套餐每天前 10 GB 高速，之后 128 kbps。门槛于 {v.specs}确认，Klook 数据来自 {v.klookDate}的商品页面信息。
       </>,
       <>
         需要无限流量的情况是给笔记本电脑共享网络、每天视频通话，或行程天数无法事先确定。各套餐、每天价格、公平使用上限与网络在{" "}
