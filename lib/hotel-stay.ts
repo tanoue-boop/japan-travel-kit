@@ -599,7 +599,7 @@ export const HOTEL_AREAS = {
       en: "Ryokan in the valley town under Mt Yufu, quiet once the day-trip buses leave.",
       ko: "유후다케 아래 계곡 마을의 료칸. 당일치기 관광객을 태운 버스가 떠나면 마을이 조용해집니다.",
       "zh-tw": "位於由布岳山腳下山谷小鎮的旅館，一日遊的觀光巴士離開後，小鎮便會恢復寧靜。",
-      "zh-cn": "由布岳下山谷小镇的旅馆，一日游大巴离开后就安静下来。",
+      "zh-cn": "位于由布岳山脚下山谷小镇的旅馆，一日游的旅游巴士离开后，小镇便会恢复宁静。",
       th: "เรียวกังในเมืองหุบเขาใต้ภูเขายูฟุ เงียบสงบเมื่อรถบัสทัวร์ไปกลับออกไปแล้ว",
     },
     path: "destination/p50200619-yufuin/3-hotel/",
@@ -912,7 +912,7 @@ export const HOTEL_CITIES = {
     areas: ["hakata", "tenjin"],
   },
   "beppu-yufuin": {
-    name: { en: "Beppu and Yufuin", ko: "벳푸・유후인", "zh-tw": "別府・由布院", "zh-cn": "别府・由布院", th: "เบปปุและยูฟุอิน" },
+    name: { en: "Beppu and Yufuin", ko: "벳푸・유후인", "zh-tw": "別府・由布院", "zh-cn": "别府和由布院", th: "เบปปุและยูฟุอิน" },
     areas: ["beppu", "yufuin"],
   },
   // Task jtk-20261221-R03: the three stations a Hokkaido Rail Pass route sleeps at.

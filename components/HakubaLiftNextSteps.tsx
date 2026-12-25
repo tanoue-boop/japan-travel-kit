@@ -28,9 +28,9 @@ const COPY: Record<Locale, { eyebrow: string; shuttle: string; note: string }> =
     note: "從長野站（新幹線）直達白馬各雪場，可放雙板與單板。",
   },
   "zh-cn": {
-    eyebrow: "下一步：巴士与住宿",
+    eyebrow: "交通及住宿预订",
     shuttle: "在 Klook 预订长野站⇔白马接驳巴士 →",
-    note: "从长野站（新干线）直达白马各雪场，可存放双板与单板。",
+    note: "从长野站（新干线车站）直达白马各雪场，可携带双板或单板滑雪装备。",
   },
   th: {
     eyebrow: "ขั้นต่อไป: รถบัสและที่พัก",

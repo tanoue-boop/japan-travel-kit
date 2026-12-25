@@ -247,7 +247,7 @@ export const esimPicksCopy: Record<"en" | "ko" | "zh-tw" | "zh-cn" | "th", EsimP
       klook: { need: "可与其他 Klook 订单一起结算", why: "以二维码凭证销售，商品说明标注支持热点共享。" },
       iphone: { need: "适合首次在 iPhone 上使用 eSIM 的用户", why: "可直接通过 Airalo 官方 App 安装 eSIM，遇到问题时可以联系在线客服。" },
       tether: { need: "适合笔记本电脑共享网络的无限流量套餐", why: "每天 3 GB 全速，之后 1 Mbps。热点共享无上限。" },
-      number: { need: "日本手机号码", why: "只有语音＋数据流量（Voice + Data）套餐提供日本手机号码，且需在日本境内完成身份验证。" },
+      number: { need: "日本手机号码", why: "仅语音通话及上网（Voice + Data）套餐提供日本手机号码，且需在日本境内完成身份验证。" },
     },
     cta: { simbye: "查看 Simbye →", klook: "查看 Klook eSIM →", airalo: "查看 Airalo →", sakura: "查看 Sakura Mobile →" },
     noPrice: { klook: "见商品页", sakura: "见套餐" },

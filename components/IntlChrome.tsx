@@ -61,7 +61,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
     disclosureLabel: "推广链接声明：",
     disclosureText:
       "本页部分链接为推广联盟链接。如果你通过这些链接预订，我们可能获得少量推广佣金，你无需支付额外费用。",
-    disclosureLink: "完整声明（英文）→",
+    disclosureLink: "完整披露声明（英文）→",
     faqHeading: "常见问题",
     relatedLabel: "延伸阅读",
     relatedTitle: "其他攻略",

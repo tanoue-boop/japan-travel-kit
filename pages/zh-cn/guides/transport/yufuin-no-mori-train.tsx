@@ -101,12 +101,12 @@ type Step = { step: string; what: string; where: string };
 const steps: Step[] = [
   {
     step: "1. 确认周游券可以乘坐",
-    what: "JAPAN RAIL PASS（全国版 JR Pass）：可以（所有 JR 特急）。JR九州铁路周游券：全九州版和北部九州版可以，南部九州版不行。",
+    what: "JAPAN RAIL PASS（全国版 JR Pass）：可以（所有 JR 特急）。JR 九州铁路周游券：全九州版及北部九州版适用，南部九州版不适用。",
     where: "japanrailpass.net、JR 九州周游券页面",
   },
   {
     step: "2. 确认免费订座次数",
-    what: "全九州版：不限次数。北部九州版：合计最多 6 次，由布院之森每个座位用 1 次（往返用 2 次）。",
+    what: "全九州版：不限次数。北部九州版：合计最多 6 次，每预约一次由布院之森的指定席，使用 1 次免费预约额度（往返共使用 2 次）。",
     where: "JR 九州周游券页面",
   },
   {
@@ -116,17 +116,17 @@ const steps: Step[] = [
   },
   {
     step: "4. 上车前订座",
-    what: "在九州的 JR 九州售票处（绿色窗口）或指定席自动售票机免费订座。车上不能指定座位。",
+    what: "在九州的 JR 九州售票处（绿色窗口）或指定席自动售票机免费订座。不可在列车上办理座位预约。",
     where: "博多站或 JR 九州各站",
   },
   {
-    step: "或者：到日本之前提前订座",
-    what: "在 JR KYUSHU RAIL PASS Online Booking 预订这类 D&S（观光列车）的座位，每个区间 ¥1,500（儿童半价），不计入 6 次免费额度。",
+    step: "另一种方式：抵达日本前提前预约座位",
+    what: "在 JR KYUSHU RAIL PASS Online Booking 预订这类 D&S（观光列车）的座位，每个区间 ¥1,500（儿童半价），不占用 6 次免费预约额度。",
     where: "JR KYUSHU RAIL PASS Online Booking",
   },
   {
     step: "5. 上车",
-    what: "用周游券通过检票口，指定席车票与周游券一起保管。JR 九州说明只持指定席车票不能通过自动检票口。",
+    what: "使用铁路周游券通过检票闸机，指定席车票与周游券一起保管。JR 九州说明只持指定席车票不能通过自动检票闸机。",
     where: "博多、由布院或别府",
   },
 ];
@@ -134,10 +134,10 @@ const steps: Step[] = [
 type Fare = { item: string; price: string; note: string };
 
 const fares: Fare[] = [
-  { item: "博多 → 由布院，普通车票", price: FARE, note: `票价 + 指定席特急券，成人单程。往返 ${RETURN}` },
+  { item: "博多 → 由布院，常规车票", price: FARE, note: `基本车费及指定席特急费用，成人单程。往返 ${RETURN}` },
   { item: "博多 → 由布院，九州网络车票（仅限网上）", price: NET_FARE, note: "JR 九州仅限网上购买的优惠车票，指定席" },
-  { item: "博多 → 日田，普通车票", price: "¥4,160", note: "九州网络车票为 ¥3,030" },
-  { item: "旺季与淡季", price: "按日期不同", note: "JR 九州：指定席特急费按乘车日期不同，上面的 ¥6,130 是 JR 九州公布的合计金额" },
+  { item: "博多 → 日田，常规车票", price: "¥4,160", note: "九州网络车票为 ¥3,030" },
+  { item: "旺季与淡季", price: "因日期而异", note: "JR 九州：指定席特急费用因乘车日期而异，上面的 ¥6,130 是 JR 九州公布的合计金额" },
   { item: "持周游券网上提前订座", price: "¥1,500", note: "JR KYUSHU RAIL PASS Online Booking 每个区间；在九州的车站订座免费" },
   { item: "参考：高速巴士 福冈（天神）→ 由布院", price: "¥3,250", note: "约 2 小时 25 分钟，网上优惠票价 ¥2,880" },
 ];
@@ -145,15 +145,15 @@ const fares: Fare[] = [
 const faqItems: FaqItem[] = [
   {
     q: "由布院之森可以用 JR Pass 乘坐吗？",
-    a: "可以。JAPAN RAIL PASS（全国版 JR Pass）可以乘坐所有 JR 特急列车的指定席；JR九州铁路周游券中，全九州版（免费订座不限次数）和北部九州版（最多 6 次）可以乘坐，南部九州版不行。全车均为指定席，请在上车前订座。",
+    a: "可以。JAPAN RAIL PASS（全国版 JR Pass）可以乘坐所有 JR 特急列车的指定席；JR 九州铁路周游券中，全九州版（免费订座不限次数）和北部九州版（最多 6 次）可以乘坐，南部九州版不行。全车均为指定席，请在上车前订座。",
   },
   {
     q: "持 JR Pass 怎样预约由布院之森？",
-    a: "上车前在九州的 JR 九州售票处（绿色窗口）或指定席自动售票机免费订座。持 JR九州铁路周游券的旅客也可以在 JR KYUSHU RAIL PASS Online Booking 提前订座，每个区间 ¥1,500。车上不能指定座位。",
+    a: "上车前在九州的 JR 九州售票处（绿色窗口）或指定席自动售票机免费订座。持 JR 九州铁路周游券的旅客也可以在 JR KYUSHU RAIL PASS Online Booking 提前订座，每个区间 ¥1,500。不可在列车上办理座位预约。",
   },
   {
     q: "不用周游券乘坐由布院之森要多少钱？",
-    a: `博多到由布院成人单程 ${FARE}（票价加指定席特急费，特急费按乘车日期不同），往返 ${RETURN}；JR 九州网上的九州网络车票为 ${NET_FARE}。博多到日田为 ¥4,160。${CHECKED}在 JR 九州列车页面确认。`,
+    a: `博多到由布院成人单程 ${FARE}（基本车费及指定席特急费用，特急费用因乘车日期而异），往返 ${RETURN}；JR 九州网上发售的“九州网络车票”为 ${NET_FARE}。博多到日田为 ¥4,160。${CHECKED}在 JR 九州列车页面确认。`,
   },
   {
     q: "由布院之森时刻表：博多几点发车？",
@@ -161,15 +161,15 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "由布院之森每天都运行吗？",
-    a: "根据 JR 九州运行日历（2026 年 10 月 22 日版），2026 年 12 月 5 日至 2027 年 2 月 28 日每天往返各 3 班都运行，但 2027 年 1 月 13～15 日和 18～21 日，3 号和 4 号以相同时刻改为特急由布号运行。2027 年 3 月起的运行日预计在 1 月中旬公布。",
+    a: "根据 JR 九州运行日历（2026 年 10 月 22 日版），2026 年 12 月 5 日至 2027 年 2 月 28 日每天往返各 3 班都运行，但 2027 年 1 月 13～15 日和 18～21 日，3 号和 4 号将改由特急“由布号”列车运行，运行时刻不变。2027 年 3 月起的运行日预计在 1 月中旬公布。",
   },
 ];
 
 const PREP_ZH: Partial<KlookTripPrepItem>[] = [
   {
-    label: "JR九州铁路周游券（北部九州、南部九州、全九州）",
-    ctaLabel: "查看 JR九州周游券 →",
-    why: "博多–由布院往返单独购票 ¥12,260；北部九州版 3 天 ¥15,000，含由布院之森指定席，同几天还去别府或长崎时就比较划算。",
+    label: "JR 九州铁路周游券（北部九州、南部九州、全九州）",
+    ctaLabel: "查看 JR 九州周游券 →",
+    why: "博多–由布院往返单独购票 ¥12,260；北部九州版 3 天 ¥15,000，含由布院之森指定席，如果在这几天内还计划前往别府或长崎，购买周游券会更划算。",
   },
   {
     label: "由布院酒店",
@@ -257,7 +257,7 @@ export default function ZhCnYufuinNoMoriTrainPage({ updated }: { updated: PageUp
           <p className={styles.eyebrow}>{updatedLabel}更新</p>
           <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
-            JR 九州从博多开往由布院的观光特急「由布院之森」（ゆふいんの森）2026 年信息：每班列车的时刻、持 JR Pass 或 JR九州铁路周游券订座的方法，以及没有周游券时的票价。
+            JR 九州从博多开往由布院的观光特急「由布院之森」（ゆふいんの森）2026 年信息：每班列车的时刻、持 JR Pass 或 JR 九州铁路周游券订座的方法，以及没有周游券时的票价。
           </p>
           <div className={styles.heroBadges}>
             {[`${updatedLabel}更新`, "JR 九州公布的时刻与票价", "运行日历至 2027 年 2 月"].map((t) => (
@@ -292,11 +292,11 @@ export default function ZhCnYufuinNoMoriTrainPage({ updated }: { updated: PageUp
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>由布院之森</strong>全车均为指定席，博多到由布院约 2 小时 10～20 分钟，每天往返各 3 班。<strong>JAPAN RAIL PASS</strong>和<strong>全九州版、北部九州版铁路周游券</strong>都可以乘坐，上车前在 JR 九州售票处或自动售票机免费订座即可（北部九州版免费订座 6 次，全九州版不限次数）。没有周游券时，票价加指定席特急费合计成人<strong>单程 {FARE}</strong>（JR 九州网上的九州网络车票为 {NET_FARE}）。以上是 JR 九州公布的数字，{CHECKED}确认。
+              <strong>由布院之森</strong>全车均为指定席，博多到由布院约 2 小时 10～20 分钟，每天往返各 3 班。<strong>JAPAN RAIL PASS</strong>和<strong>全九州版、北部九州版铁路周游券</strong>都可以乘坐，上车前在 JR 九州售票处或自动售票机免费订座即可（北部九州版免费订座 6 次，全九州版不限次数）。没有周游券时，基本车费及指定席特急费用合计成人<strong>单程 {FARE}</strong>（JR 九州网上发售的“九州网络车票”为 {NET_FARE}）。以上是 JR 九州公布的数字，{CHECKED}确认。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-                JR九州铁路周游券 →
+                JR 九州铁路周游券 →
               </KlookLink>
               <KlookLink href={HOTELS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 由布院酒店 →
@@ -307,9 +307,9 @@ export default function ZhCnYufuinNoMoriTrainPage({ updated }: { updated: PageUp
 
         <KlookTripPrep
           headingLevel={3}
-          label="与座位同一天预订"
+          label="预约座位时一并预订"
           heading="订座当天一起预订的项目"
-          intro="座位本身向 JR 九州预订。可以包含座位的周游券、由布院的住宿、列车售罄时的替代方案，以及取票需要的移动数据，建议在订座页面打开时一起决定。"
+          intro="列车座位需通过 JR 九州预约。可以包含座位的周游券、由布院的住宿、列车售罄时的替代方案，以及取票需要的移动数据，建议在预约座位时一并确定。"
           items={prepItems}
         />
 
@@ -317,7 +317,7 @@ export default function ZhCnYufuinNoMoriTrainPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>时刻表</span>
           <h2 className={styles.sectionTitle}>2026 年由布院之森时刻表</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>每天往返各 3 班：博多 9:17、10:11、14:38 发车，由布院 12:01、15:56、17:17 回程。</strong>3 号过了由布院继续开往大分和别府（13:31），4 号从别府发车（14:36），其余 4 班只运行博多–由布院。这是 JR 九州 2026 年 3 月 14 日的时刻表，{CHECKED}仍然有效。
+            <strong>每天往返各 3 班：博多 9:17、10:11、14:38 发车，由布院 12:01、15:56、17:17 回程。</strong>3 号列车经由布院继续前往大分及别府（13:31 抵达别府），4 号从别府发车（14:36），其余 4 班列车仅往返于博多与由布院之间。以上为 JR 九州 2026 年 3 月 14 日版时刻表，截至 {CHECKED} 仍然有效。
           </p>
           <TrainTable caption="博多 → 由布院、别府" trains={down} toLabel="由布院" />
           <TrainTable caption="由布院、别府 → 博多" trains={up} toLabel="到达" />
@@ -325,7 +325,7 @@ export default function ZhCnYufuinNoMoriTrainPage({ updated }: { updated: PageUp
             最后确认：{CHECKED_ISO}。资料来源：{ext(JRK_TRAIN_URL, "JR 九州 由布院之森时刻表（日文）")}（{JRK_TRAIN_URL}）。所有班次也停靠鸟栖、久留米、天濑、丰后森。3 号在由布院 JR 九州公布的是发车时刻（12:32），而不是到达时刻。JR 九州英文页面仍是 2026 年 3 月 13 日以前的时刻表。
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>运行日：</strong>根据 JR 九州运行日历（2026 年 10 月 22 日版），2026 年 12 月 5 日至 2027 年 2 月 28 日 6 班每天运行，但 2027 年 1 月 13～15 日和 18～21 日，3 号和 4 号以相同时刻和停靠站改为<em>特急由布号</em>运行（没有车厢乘务员和车上售卖），1、2、5、6 号则使用第一代车厢运行。2027 年 3 月起的运行日预计在 2027 年 1 月中旬公布。
+            <strong>运行日：</strong>根据 JR 九州运行日历（2026 年 10 月 22 日版），2026 年 12 月 5 日至 2027 年 2 月 28 日 6 班每天运行，但 2027 年 1 月 13～15 日和 18～21 日，3 号和 4 号将改由<em>特急“由布号”</em>列车运行，运行时刻及停靠站不变（不提供客舱乘务服务及车内商品销售服务），1、2、5、6 号则使用第一代列车车组运行。2027 年 3 月起的运行日预计在 2027 年 1 月中旬公布。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={SEAT_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -342,7 +342,7 @@ export default function ZhCnYufuinNoMoriTrainPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>持 JR Pass 订座</span>
           <h2 className={styles.sectionTitle}>持 JR Pass 怎样预约由布院之森？</h2>
           <p className={styles.bodyText}>
-            <strong>上车前在 JR 九州售票处或指定席自动售票机免费订座。</strong>JAPAN RAIL PASS 和全九州版、北部九州版铁路周游券都包含由布院之森的指定席；南部九州版不能乘坐这条线路。
+            <strong>上车前在 JR 九州售票处或指定席自动售票机免费订座。</strong>JAPAN RAIL PASS 和全九州版、北部九州版铁路周游券均包含由布院之森的指定席预约权益；南部九州版铁路周游券不适用于该线路。
           </p>
           <Table head={["步骤", "要做什么", "地点"]}>
             <tr>
@@ -361,16 +361,16 @@ export default function ZhCnYufuinNoMoriTrainPage({ updated }: { updated: PageUp
             ))}
           </Table>
           <p className={styles.bodyText} style={muted}>
-            最后确认：{CHECKED_ISO}。资料来源：{ext(JRK_PASS_URL, "JR九州铁路周游券")}（{JRK_PASS_URL}）、{ext(JRP_ROUTE_URL, "JAPAN RAIL PASS 适用范围")}、{ext(JRK_TRAIN_URL, "JR 九州 由布院之森")}。
+            最后确认：{CHECKED_ISO}。资料来源：{ext(JRK_PASS_URL, "JR 九州铁路周游券")}（{JRK_PASS_URL}）、{ext(JRP_ROUTE_URL, "JAPAN RAIL PASS 适用范围")}、{ext(JRK_TRAIN_URL, "JR 九州 由布院之森")}。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              JR九州铁路周游券（北部九州或全九州）→
+              JR 九州铁路周游券（北部九州或全九州）→
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>没有周游券时</strong>，可以在 JR-KYUSHU Train Reservation（英文）订票，开放时间为乘车日 1 个月前的日本时间 10:00 至发车前 6 分钟，每天日本时间 5:30～23:30 可以操作，之后在 JR 九州或 JR 西日本的售票处或指定席自动售票机取票。这种车票不能与 JR九州铁路周游券一起使用。哪一种周游券适合你的行程，请看{" "}
-            <Link href="/zh-cn/guides/transport/jr-kyushu-rail-pass" style={linkStyle}>JR九州铁路周游券</Link>
+            <strong>没有周游券时</strong>，可以在 JR-KYUSHU Train Reservation（英文）订票，开放时间为乘车日 1 个月前的日本时间 10:00 至发车前 6 分钟，每天日本时间 5:30～23:30 可以操作，之后在 JR 九州或 JR 西日本的售票处或指定席自动售票机取票。这种车票不能与 JR 九州铁路周游券一起使用。哪一种周游券适合你的行程，请看{" "}
+            <Link href="/zh-cn/guides/transport/jr-kyushu-rail-pass" style={linkStyle}>JR 九州铁路周游券</Link>
             攻略；单是博多–由布院往返就要 {RETURN}，北部九州版 3 天为 ¥15,000。
           </p>
           <p className={styles.bodyText} style={muted}>
@@ -387,11 +387,11 @@ export default function ZhCnYufuinNoMoriTrainPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>票价</span>
           <h2 className={styles.sectionTitle}>不用周游券乘坐由布院之森要多少钱？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>博多到由布院成人单程 {FARE}，往返 {RETURN}。</strong>JR 九州把票价和指定席特急费合计公布，并说明特急费按乘车日期不同；网上的九州网络车票为 {NET_FARE}。
+            <strong>博多到由布院成人单程 {FARE}，往返 {RETURN}。</strong>JR 九州把基本车费及指定席特急费用合计公布，并说明特急费用因乘车日期而异；JR 九州网上发售的“九州网络车票”为 {NET_FARE}。
           </p>
           <Table head={["车票", "票价（成人单程）", "备注"]}>
             <tr>
-              <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>结论</td>
+              <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>票价总览</td>
               <td className={styles.tdPrice} style={cell}><strong>{FARE}</strong></td>
               <td style={cell}><strong>网上 {NET_FARE}；持 JR Pass 或北部九州、全九州版无需另付费</strong></td>
             </tr>
@@ -404,7 +404,7 @@ export default function ZhCnYufuinNoMoriTrainPage({ updated }: { updated: PageUp
             ))}
           </Table>
           <p className={styles.bodyText} style={muted}>
-            最后确认：{CHECKED_ISO}。资料来源：{ext(JRK_TRAIN_URL, "JR 九州 由布院之森票价")}（{JRK_TRAIN_URL}）、{ext(JRK_PASS_URL, "JR九州铁路周游券 指定席订座")}、{ext(BUS_URL, "西铁 福冈–由布院高速巴士")}。
+            最后确认：{CHECKED_ISO}。资料来源：{ext(JRK_TRAIN_URL, "JR 九州 由布院之森票价")}（{JRK_TRAIN_URL}）、{ext(JRK_PASS_URL, "JR 九州铁路周游券 指定席订座")}、{ext(BUS_URL, "西铁 福冈–由布院高速巴士")}。
           </p>
         </section>
 
@@ -412,11 +412,11 @@ export default function ZhCnYufuinNoMoriTrainPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>火车或巴士</span>
           <h2 className={styles.sectionTitle}>从福冈出发，巴士比由布院之森便宜吗？</h2>
           <p className={styles.bodyText}>
-            <strong>是的：¥3,250 对比 {FARE}，多花 5～15 分钟。</strong>从天神到由布院站的高速巴士约 2 小时 25 分钟（网上优惠票价 ¥2,880），全车指定席。由布院之森每天 3 班，设有自助餐车厢和大车窗。持 JR Pass 或九州的铁路周游券时坐火车无需另付费，那就选火车。如果想一天内同时去由布院和别府地狱，巴士一日游可以两地都去，比较请看{" "}
+            <strong>是的。巴士票价为 ¥3,250，低于由布院之森的 {FARE}，但车程长 5～15 分钟。</strong>从天神到由布院站的高速巴士约 2 小时 25 分钟（网上优惠票价 ¥2,880），全车指定席。由布院之森每天 3 班，设有餐饮吧台和宽大的观景车窗。持 JR Pass 或九州的铁路周游券时坐火车无需另付费，那就选火车。如果想一天内同时去由布院和别府地狱，巴士一日游可以两地都去，比较请看{" "}
             <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" hrefLang="en" style={linkStyle}>
               福冈出发由布院、别府一日游（英文）
             </Link>
-            ，地狱本身的门票请看{" "}
+            ；有关别府地狱景点的门票信息，请参阅{" "}
             <Link href="/guides/attractions/beppu-hells-tickets" hrefLang="en" style={linkStyle}>别府地狱巡游门票（英文）</Link>
             。
           </p>
@@ -447,7 +447,7 @@ export default function ZhCnYufuinNoMoriTrainPage({ updated }: { updated: PageUp
           items={[
             { href: "/zh-cn/guides/transport/jr-kyushu-rail-pass", title: "JR九州铁路周游券 2026：全九州版、北部九州版、南部九州版价格" },
             { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "福冈出发由布院、别府一日游 2026：旅游团、火车与温泉时间（英文）" },
-            { href: "/guides/attractions/beppu-hells-tickets", title: "别府地狱巡游门票 2026：票价、开放时间与 7 地狱通票（英文）" },
+            { href: "/guides/attractions/beppu-hells-tickets", title: "别府地狱巡游门票 2026：票价、开放时间与 7 大地狱景点通票（英文）" },
             { href: "/guides/attractions/kyushu-5-day-itinerary", title: "九州 5 天行程 2026：福冈、别府、熊本、高千穗（英文）" },
             { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "福冈 2 天行程 2026：太宰府、柳川或由布院（英文）" },
             { href: "/guides/transport/sunq-pass", title: "SUNQ PASS 2026：九州巴士周游券价格与适用范围（英文）" },
@@ -463,7 +463,7 @@ export default function ZhCnYufuinNoMoriTrainPage({ updated }: { updated: PageUp
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
-                JR九州铁路周游券 →
+                JR 九州铁路周游券 →
               </KlookLink>
               <KlookLink href={HOTELS_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
                 由布院酒店 →

@@ -86,7 +86,7 @@ const COPY: Record<Locale, Copy> = {
     simbyeCta: "查看 Simbye，{price} 起 →",
     klookTag: "可与其他 Klook 订单统一管理",
     klookCta: "查看 Klook eSIM →",
-    note: "以上部分链接为推广联盟链接，你无需支付额外费用，我们可能获得佣金。Simbye 价格核实日期：{date}。Klook 未注明起售价对应的具体套餐，因此无法在相同条件下直接比较两者的价格。",
+    note: "以上部分链接为推广联盟链接，你无需支付额外费用，我们可能获得佣金。Simbye 价格核实日期：{date}。Klook 未注明最低价格对应的具体套餐，因此无法在相同条件下直接比较两者的价格。",
     days: "{n} 天",
   },
   ko: {
