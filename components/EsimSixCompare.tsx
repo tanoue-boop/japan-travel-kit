@@ -281,7 +281,7 @@ export const SIX_COMPARE_COPY: Record<Locale, Copy> = {
       holafly: "只有吃到飽——本站無連結",
       ubigi: "明列 3 家電信，吃到飽超量後 2 Mbps",
     },
-    simbyeVerdictAlt: "綜合第 1 名——4 家電信、可分享熱點",
+    simbyeVerdictAlt: "綜合第 1 名——4 家電信、支援熱點分享",
     throttle: {
       simbye: "每天 2 GB 高速，之後 1 Mbps",
       klook: "每天 10 GB 高速，之後 128 kbps",

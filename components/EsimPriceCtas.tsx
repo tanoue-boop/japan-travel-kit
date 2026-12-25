@@ -50,7 +50,7 @@ const COPY: Record<Locale, Copy> = {
     klookCta: "查看 Klook eSIM →",
     jw: (p) => `Japan Wireless eSIM：KDDI 5G 吃到飽，7 天 ${p}。`,
     jwCta: "查看 Japan Wireless eSIM →",
-    note: "以上為聯盟連結，您支付的價格不變，我們可能獲得分潤。",
+    note: "以上為聯盟連結，您無須因此支付額外費用，我們可能獲得分潤。",
   },
   "zh-cn": {
     lead: "购买套餐：",

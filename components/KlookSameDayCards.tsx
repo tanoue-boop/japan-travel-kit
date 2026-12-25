@@ -36,7 +36,7 @@ const COPY: Record<Locale, { label: string; note: string }> = {
   },
   "zh-tw": {
     label: "同時預訂其他旅遊服務",
-    note: "連結將導向 Klook，若透過連結預訂，我們會獲得分潤，您支付的價格不變。請於商品頁面選擇出發日期，查看實際價格。",
+    note: "連結將導向 Klook，若透過連結預訂，我們會獲得分潤，您無須因此支付額外費用。請於商品頁面選擇出發日期，查看實際價格。",
   },
   "zh-cn": {
     label: "同时预订",

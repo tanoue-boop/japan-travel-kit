@@ -31,7 +31,7 @@ const COPY: Record<Locale, { title: (a: string) => string; caption: string }> = 
   },
   "zh-tw": {
     title: (a) => `${a}周邊住宿地圖`,
-    caption: "地圖由 Stay22 提供，房價與房型資訊來自 Booking.com、Expedia 等合作網站。透過地圖預訂，我們會獲得分潤，您支付的價格不變。",
+    caption: "地圖由 Stay22 提供，房價與房型資訊來自 Booking.com、Expedia 等合作網站。透過地圖預訂，我們會獲得分潤，您無須因此支付額外費用。",
   },
   "zh-cn": {
     title: (a) => `${a}周边住宿地图`,

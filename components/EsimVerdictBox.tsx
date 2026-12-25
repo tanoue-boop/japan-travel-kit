@@ -263,10 +263,10 @@ const LOCAL_COPY: Record<TranslatedLocale, LocalCopy> = {
     sakuraPrice: "月租 {monthly}（5 GB）＋開通費 {activation}；通話另計",
     sakuraCta: "申辦 Sakura →",
     klookTrip: "想用新台幣、和 Klook 訂單同帳號結帳",
-    klookGet: "Klook 日本 eSIM——SoftBank 5G 或 IIJ（docomo），可分享熱點",
+    klookGet: "Klook 日本 eSIM——SoftBank 5G 或 IIJ（docomo），支援熱點分享",
     klookPrice: "依日期變動；Klook 會在付款前顯示實際價格",
     klookCta: "查看 Klook eSIM →",
-    hotspot: "，可分享熱點",
+    hotspot: "，支援熱點分享",
     note:
       "以上為聯盟連結。Simbye 價格取自其價格資料（{feed} 取得，美元，折扣前）；Airalo 於 {verdict} 在 {airalo} 確認（以日圓顯示，您看到的幣別可能不同），速度條件見 {fairUse}；Sakura Mobile 於 {verdict} 在 {sakura} 確認（含稅）。Klook 的網路與熱點條件來自其 {klook} 的商品資料。",
     days: "{n} 天",

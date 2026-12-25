@@ -77,6 +77,10 @@ type Copy = {
   klookLead?: string;
   /** Optional subject shown instead of "<number need><sep>" before the Sakura number clause. */
   numberLead?: string;
+  /** Optional replacement for the Sakura number clause when numberLead already names the number. */
+  numberWhy?: string;
+  /** Optional separator after the iPhone need, used instead of sep (no space follows it). */
+  iphoneSep?: string;
 };
 
 const COPY: Record<Locale, Copy> = {
@@ -141,30 +145,33 @@ const COPY: Record<Locale, Copy> = {
   },
   "zh-tw": {
     topLabel: "日本行動上網",
-    topLine: "首選 Simbye：{plan} {price} 起，輸入折扣碼 {code} 享 {percent}% 折扣，為 {discounted}。",
+    topLine: "首選 Simbye：{plan} {price} 起，輸入折扣碼 {code} 可享 {percent}% 折扣，折扣後價格為 {discounted}。",
     topLowest: "這是我們查詢過的方案中價格最低的一款。",
     networks: "Simbye 公布的日本電信網路：{networks}。",
     others: "其他選擇：",
     bottomHeading: "出發前的準備：日本行動上網",
-    bottomIntro: "出發前掃描 QR Code 設定 eSIM，抵達後馬上就能上網。以下依推薦順序介紹四種選擇及推薦理由。",
+    bottomIntro: "出發前掃描 QR Code 設定 eSIM，抵達後馬上就能上網。以下依推薦順序介紹四種方案及其特色。",
     simbyeFrom: "{price} 起（{plan}）。",
-    simbyeCode: "輸入折扣碼 {code} 享 {percent}% 折扣：{discounted}。",
+    simbyeCode: "輸入折扣碼 {code} 可享 {percent}% 折扣，折扣後價格為 {discounted}。",
     lowest: "在我們查詢過的方案中，價格最低。",
     hotspot: "所有日本上網方案皆支援熱點分享。",
     from: "{price} 起（{plan}）。",
     orderNote:
-      "推薦順序說明：{simbye}；Klook eSIM 與其他 Klook 訂單可透過同一個帳號管理；Airalo 可透過官方 App 安裝，並提供線上客服；Sakura Mobile 提供附有日本門號的方案。以上價格均經每日確認，最近一次確認日期為 {date}。",
+      "推薦順序說明：{simbye}；Klook eSIM 與其他 Klook 訂單可透過同一個帳號管理；Airalo 可透過官方 App 安裝，並提供線上客服；Sakura Mobile 提供附有日本門號的方案。以上價格皆每日確認，最近一次確認日期為 {date}。",
     orderLowest: "Simbye 是我們已確認的方案中價格最低的選擇",
     orderNetworks: "Simbye 標示涵蓋日本四家電信線路",
     insuranceName: "旅遊保險",
-    insuranceText: "SafetyWing Nomad Insurance 採訂閱制，出發前或旅途中都能開始投保，兩種方案都沒有自負額。",
-    insuranceSki: "在正規雪道並配戴安全帽進行雙板或單板滑雪，屬於保障範圍；雪道外滑雪（off-piste）不在保障範圍內。",
+    insuranceText: "SafetyWing Nomad Insurance 採訂閱制，無論出發前或旅途中皆可投保，兩種方案都沒有自負額。",
+    insuranceSki: "在正式開放的雪道上佩戴安全帽進行雙板或單板滑雪，屬於保障範圍；在雪道範圍外滑雪（off-piste）不在保障範圍內。",
     insuranceCta: "查看 SafetyWing 報價 →",
     insuranceMore: { href: "/zh-tw/guides/money/best-travel-insurance-japan", label: "比較保險公司" },
-    note: "以上為聯盟行銷連結，您支付的價格不變，我們可能獲得分潤。購買前請至各業者的網站確認方案內容及相關條款。",
+    note: "以上為聯盟行銷連結，您無須因此支付額外費用，我們可能獲得分潤。購買前請至各業者的網站確認方案內容及相關條款。",
     swNote: "SafetyWing 條款確認日：{swdate}。",
     days: "{n} 天",
     sep: "：",
+    iphoneSep: "，",
+    numberLead: "若需要日本手機門號，",
+    numberWhy: "只有語音通話＋上網（Voice + Data）方案才提供，且須在日本當地完成身分驗證。",
   },
   "zh-cn": {
     topLabel: "日本手机上网",
@@ -368,7 +375,7 @@ export function EsimCtaBottom({ insurance }: { insurance?: boolean }) {
             <p className={styles.name}>3. Airalo</p>
             <p className={styles.text}>
               {fromLine(airalo)}
-              <strong>{picks.rows.iphone.need}{/다$/.test(picks.rows.iphone.need) ? ". " : copy.sep}</strong> {picks.rows.iphone.why}
+              <strong>{picks.rows.iphone.need}{/다$/.test(picks.rows.iphone.need) ? ". " : copy.iphoneSep ?? copy.sep}</strong>{copy.iphoneSep ? "" : " "}{picks.rows.iphone.why}
             </p>
           </div>
           <OutLink href={href.airalo} className={styles.buySecondary}>
@@ -386,7 +393,7 @@ export function EsimCtaBottom({ insurance }: { insurance?: boolean }) {
                 </>
               ) : copy.numberLead ? (
                 <>
-                  <strong>{copy.numberLead}</strong> {picks.rows.number.why}
+                  <strong>{copy.numberLead}</strong>{copy.numberWhy ? "" : " "}{copy.numberWhy ?? picks.rows.number.why}
                 </>
               ) : (
                 <>

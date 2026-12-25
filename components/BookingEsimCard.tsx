@@ -67,11 +67,11 @@ const COPY: Record<Locale, Copy> = {
     guideIntro: "出發前掃描 QR Code 完成設定，抵達後馬上就能上網。從抵達機場開始，就能用手機查地圖和電車時刻表。",
     lowest: "在我們查詢過的方案中，價格最低",
     simbyeFrom: "{price} 起（{plan}）",
-    simbyeCode: "輸入折扣碼 {code} 享 {percent}% 折扣：{discounted}",
+    simbyeCode: "輸入折扣碼 {code} 可享 {percent}% 折扣，折扣後價格為 {discounted}",
     simbyeCta: "查看 Simbye，{price} 起 →",
     klookTag: "可與其他 Klook 訂單一起管理",
     klookCta: "查看 Klook eSIM →",
-    note: "以上為聯盟行銷連結，您支付的價格不變，我們可能獲得分潤。Simbye 價格查核日：{date}。Klook 未註明最低價格適用的方案，因此無法以相同方案條件比較兩者的價格。",
+    note: "以上為聯盟行銷連結，您無須因此支付額外費用，我們可能獲得分潤。Simbye 價格確認日期：{date}。Klook 未註明最低價格適用的方案，因此無法以相同方案條件比較兩者的價格。",
     days: "{n} 天",
   },
   "zh-cn": {

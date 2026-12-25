@@ -586,7 +586,7 @@ export const HOTEL_AREAS = {
     feature: {
       en: "Onsen hotels in Japan's biggest hot-spring town, with the Hells (jigoku) a bus ride from the station.",
       ko: "일본 최대 온천 도시의 온천 호텔. 지옥온천 순례는 역에서 버스로 이동합니다.",
-      "zh-tw": "日本規模最大溫泉鄉的溫泉飯店，地獄巡禮從車站搭巴士就到。",
+      "zh-tw": "別府擁有日本規模最大的溫泉鄉，可入住溫泉飯店，從車站搭巴士即可前往地獄巡禮。",
       "zh-cn": "日本规模最大温泉乡的温泉酒店，地狱巡游从车站坐巴士就到。",
       th: "โรงแรมออนเซ็นในเมืองออนเซ็นที่ใหญ่ที่สุดของญี่ปุ่น บ่อนรก (จิโกกุ) นั่งรถบัสจากสถานีไปได้",
     },
@@ -598,7 +598,7 @@ export const HOTEL_AREAS = {
     feature: {
       en: "Ryokan in the valley town under Mt Yufu, quiet once the day-trip buses leave.",
       ko: "유후다케 아래 계곡 마을의 료칸. 당일치기 관광객을 태운 버스가 떠나면 마을이 조용해집니다.",
-      "zh-tw": "由布岳下山谷小鎮的旅館，一日遊巴士離開後就安靜下來。",
+      "zh-tw": "位於由布岳山腳下山谷小鎮的旅館，一日遊的觀光巴士離開後，小鎮便會恢復寧靜。",
       "zh-cn": "由布岳下山谷小镇的旅馆，一日游大巴离开后就安静下来。",
       th: "เรียวกังในเมืองหุบเขาใต้ภูเขายูฟุ เงียบสงบเมื่อรถบัสทัวร์ไปกลับออกไปแล้ว",
     },

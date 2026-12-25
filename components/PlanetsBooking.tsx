@@ -78,7 +78,7 @@ const COPY: Record<Locale, Copy> = {
       { title: "Klook 日本 eSIM", why: "QR Code 門票要用手機開啟，到了入口就需要網路。", cta: "查看 Klook eSIM →" },
       { title: "東京地鐵票", why: "可搭有樂町線到豐洲站，但不含百合海鷗號。", cta: "查看地鐵票 →" },
     ],
-    sameNote: "以上為聯盟連結，您支付的價格不變，Klook 會支付我們分潤。Klook 價格依日期而變，因此這裡不列 Klook 價格。",
+    sameNote: "以上為聯盟連結，您無須因此支付額外費用，Klook 會支付我們分潤。Klook 價格依日期而變，因此這裡不列 Klook 價格。",
   },
   "zh-cn": {
     label: "快速解答",
