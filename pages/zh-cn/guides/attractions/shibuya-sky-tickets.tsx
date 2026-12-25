@@ -15,7 +15,6 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
-import KlookDeals from "../../../../components/KlookDeals";
 import NextBookingBlock from "../../../../components/NextBookingBlock";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
@@ -477,8 +476,6 @@ export default function CnShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
               <strong>付款：</strong>用信用卡结账；如果境外发行的信用卡付款失败，可在 Klook 购买同样的指定时段门票。
             </li>
           </ol>
-          {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
-          <KlookDeals ids={["code-yearendjpatt5"]} locale="zh-cn" />
           <div className={styles.pickCtaRow}>
             <KlookLink href={SHIBUYA_SKY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
               在 Klook 预订 SHIBUYA SKY 门票 →

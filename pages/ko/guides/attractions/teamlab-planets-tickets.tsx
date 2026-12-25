@@ -19,7 +19,6 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
-import KlookDeals from "../../../../components/KlookDeals";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import { GygCompareButton } from "../../../../components/GygCompare";
 import { PlanetsAnswer, PlanetsSameDay } from "../../../../components/PlanetsBooking";
@@ -483,8 +482,6 @@ export default function KoTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             <strong>입장 시간은:</strong> 어느 시간대가 가장 붐비는지는 공식 안내가 없고, 팀랩은 회차별 가격표도
             공개하지 않습니다. 시간별 금액은 아래 두 판매처 어디서든 한 번만 클릭하면 달력에서 볼 수 있습니다.
           </p>
-          {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
-          <KlookDeals ids={["code-yearendjpatt5"]} locale="ko" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
             <KlookLink href={PLANETS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               팀랩 플래닛 날짜와 회차 보기 →

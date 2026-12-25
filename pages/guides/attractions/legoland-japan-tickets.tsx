@@ -6,7 +6,6 @@ import BookingEsimCard from "../../../components/BookingEsimCard";
 import GygCompare, { GygCompareButton } from "../../../components/GygCompare";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
-import KlookDeals from "../../../components/KlookDeals";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { hreflangLinks } from "../../../components/Hreflang";
@@ -305,8 +304,6 @@ export default function LegolandJapanTicketsPage({ updated }: { updated: PageUpd
               a headline figure. The park runs 10:00 to 18:00, which is short enough that the hotel package
               with two-day tickets is the booking worth comparing if you have travelled to get there.
             </p>
-            {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
-            <KlookDeals ids={["code-yearendjpatt5"]} />
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={legolandJapanHotelPackage.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Check the LEGOLAND Japan Hotel →

@@ -49,7 +49,6 @@ export default function EnoshimaAquariumTicketsPage({ updated }: { updated: Page
         </>
       }
       main={{ href: enoshimaAquariumTicket.url, label: "Check Enoshima Aquarium tickets on Klook →" }}
-      deals={["code-yearendjpatt5"]}
       stats={[
         { label: "Adult", value: "¥2,800" },
         { label: "Junior high / elementary", value: "¥1,300" },

@@ -1,7 +1,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import KlookStayAreas from "../../../components/KlookStayAreas";
-import { STAY22_TOKYO_MAPS, stay22MapsWithout } from "../../../lib/stay22";
+import { STAY22_TOKYO_MAPS } from "../../../lib/stay22";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
@@ -11,7 +11,6 @@ import { hreflangLinks } from "../../../components/Hreflang";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { luggageDeliveryCards, whereToStayTokyoAreas, whereToStayTokyoTripPrep } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
-import Stay22Map from "../../../components/Stay22Map";
 
 /**
  * Where to Stay in Tokyo — five areas compared on the lines that serve them and
@@ -362,11 +361,6 @@ export default function WhereToStayInTokyoPage({ updated }: { updated: PageUpdat
 
         <EsimCtaTop />
 
-        {/* Stay22 hotel map and button right after the answer (task jtk-20261221-A50). */}
-        <div className={styles.bodySection}>
-          <Stay22Map address={STAY22_TOKYO_MAPS.Shinjuku} label="Shinjuku" withButton />
-        </div>
-
         {/* Answer-first intro */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>The short answer</span>
@@ -441,7 +435,7 @@ export default function WhereToStayInTokyoPage({ updated }: { updated: PageUpdat
           heading="Where to Stay in Tokyo: Hotel Search by Area"
           intro="This is the step the comparison above cannot finish for you. Which rooms are left, at what price, is a per-date question, so each area below links straight into Klook's own hotel search for that district — set your dates and compare two or three of them against each other."
           areas={whereToStayTokyoAreas}
-          maps={stay22MapsWithout(STAY22_TOKYO_MAPS, "Shinjuku")}
+          maps={STAY22_TOKYO_MAPS}
         />
 
         {/* Question headings */}

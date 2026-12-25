@@ -16,7 +16,6 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
-import KlookDeals from "../../../../components/KlookDeals";
 import NextBookingBlock from "../../../../components/NextBookingBlock";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
@@ -465,8 +464,6 @@ export default function ThShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
               ให้จองทันทีที่ตั๋วสำหรับวันที่ต้องการเปิดขายล่วงหน้าสองสัปดาห์ ถ้าบัตรของคุณออกนอกญี่ปุ่น ให้จองผ่าน Klook
               ซึ่งรับบัตรต่างประเทศและระบุว่ายกเลิกฟรีได้ถึง 24 ชั่วโมงก่อน
             </p>
-            {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
-            <KlookDeals ids={["code-yearendjpatt5"]} locale="th" />
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={SHIBUYA_SKY_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 ดูตั๋ว Shibuya Sky →

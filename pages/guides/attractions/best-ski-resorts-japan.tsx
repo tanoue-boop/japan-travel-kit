@@ -3,7 +3,6 @@ import Head from "next/head";
 import Link from "next/link";
 import { hreflangLinks } from "../../../components/Hreflang";
 import KlookLink from "../../../components/KlookLink";
-import Stay22Button from "../../../components/Stay22Button";
 import Stay22Map from "../../../components/Stay22Map";
 import EsimPriceCtas from "../../../components/EsimPriceCtas";
 import styles from "../../../styles/BestEsimJapan.module.css";
@@ -569,10 +568,6 @@ export default function BestSkiResortsJapanPage({ updated }: { updated: PageUpda
               with most between ¥8,000 and ¥10,000. Prices from each resort&apos;s own site, checked {CHECKED};
               on that day Nozawa Onsen and GALA Yuzawa had postponed their opening for lack of snow.
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.6rem", marginTop: "1rem" }}>
-              <Stay22Button place="hakuba" />
-              <Stay22Button place="niseko" />
-            </div>
           </div>
         </div>
 
@@ -603,12 +598,6 @@ export default function BestSkiResortsJapanPage({ updated }: { updated: PageUpda
             online and multi-day prices are on each resort&apos;s lift-ticket page.
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>Where to stay at the four main ski areas</h3>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.6rem", marginTop: "0.5rem" }}>
-            <Stay22Button place="hakuba" />
-            <Stay22Button place="niseko" />
-            <Stay22Button place="nozawa" />
-            <Stay22Button place="yuzawa" />
-          </div>
           <Stay22Map place="hakuba" />
           <p className={styles.bodyText} style={sourceNote}>
             Which village to book: <Link href="/guides/attractions/where-to-stay-in-hakuba">where to stay in Hakuba</Link>{" "}
@@ -633,13 +622,8 @@ export default function BestSkiResortsJapanPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText} style={sourceNote}>
             Last checked: {CHECKED} — {ext(SRC.niseko, "niseko.ne.jp/en/lift/")}, {ext(SRC.valley, "hakubavalley.com/en/ticket_en/")},{" "}
             {ext(SRC.happo, "happo-one.jp")} and {ext(SRC.goryu, "hakuba47.co.jp")}; Goryu night skiing from
-            hakubaescal.com (9 Dec). Nightly hotel rates are not published by area, so none are quoted: the buttons
-            below show live prices for your dates.
+            hakubaescal.com (9 Dec). Nightly hotel rates are not published by area, so none are quoted.
           </p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.6rem", marginTop: "1rem" }}>
-            <Stay22Button place="niseko" />
-            <Stay22Button place="hakuba" />
-          </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             Planning the days: the <Link href="/guides/attractions/niseko-5-day-itinerary">Niseko itinerary</Link>, the{" "}
             <Link href="/guides/attractions/hakuba-5-day-ski-itinerary">Hakuba ski itinerary</Link> and, for both on one
@@ -702,7 +686,6 @@ export default function BestSkiResortsJapanPage({ updated }: { updated: PageUpda
             <a href={jbtUrls.home} target="_blank" rel={INBOUND_REL} className={styles.pickCta} data-partner="japan-bullet-train">
               Book the shinkansen in English →
             </a>
-            <Stay22Button place="yuzawa" />
           </CtaRow>
         </section>
 
@@ -807,10 +790,6 @@ export default function BestSkiResortsJapanPage({ updated }: { updated: PageUpda
             <p className={styles.ctaBannerDesc}>
               Ski villages fill over New Year and the February holidays; the lift ticket can wait until you know the resort.
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.6rem" }}>
-              <Stay22Button place="hakuba" />
-              <Stay22Button place="niseko" />
-            </div>
           </div>
         </div>
       </div>

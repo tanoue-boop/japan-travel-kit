@@ -16,7 +16,6 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
-import KlookDeals from "../../../../components/KlookDeals";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
@@ -448,8 +447,6 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
                 <p className={styles.verdictStatValue}>ตั๋วอิเล็กทรอนิกส์เท่านั้น</p>
               </div>
             </div>
-            {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
-            <KlookDeals ids={["code-oap5offyearend"]} locale="th" />
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={OSAKA_AMAZING_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
                 Osaka Amazing Pass →

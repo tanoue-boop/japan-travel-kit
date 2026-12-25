@@ -14,7 +14,6 @@ import {
 import { nikkoPassTobu } from "../../../lib/klook-links-a35";
 import type { GygListing } from "../../../lib/gyg-links";
 import { GygCompareButton } from "../../../components/GygCompare";
-import Stay22Button from "../../../components/Stay22Button";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import Stay22Map from "../../../components/Stay22Map";
@@ -678,8 +677,7 @@ export default function NikkoDayTripPage({ updated }: { updated: PageUpdated }) 
             minutes from Shimo-imaichi on the Tobu line, for a hot-spring night (Tobu access page, checked{" "}
             {R03_CHECKED}). A night in either turns the 4-day NIKKO PASS all area into a saving.
           </p>
-          <Stay22Map place="nikko" withButton />
-          <Stay22Button address="Kinugawa-Onsen Station, Nikko, Japan" label="Kinugawa-Onsen Station" style={{ marginTop: "0.75rem" }} />
+          <Stay22Map place="nikko" />
         </section>
 
         {/* R03: winter */}

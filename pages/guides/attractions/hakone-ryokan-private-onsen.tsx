@@ -651,11 +651,6 @@ export default function HakoneRyokanPrivateOnsenPage({ updated }: { updated: Pag
           </p>
         </section>
 
-        {/* Stay22 hotel map and button right after the answer (task jtk-20261221-A50). */}
-        <div className={styles.bodySection}>
-          <Stay22Map place="hakoneOnsen" withButton />
-        </div>
-
         {/* The list: one row per inn, price for two, nearest station, Klook. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>The list</span>
@@ -867,6 +862,7 @@ export default function HakoneRyokanPrivateOnsenPage({ updated }: { updated: Pag
             others. The Hakone Tozan Train, cable car, ropeway and Hakone Tozan Bus are covered by the 2-day{" "}
             <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass</Link>; Izu-Hakone Bus is not.
           </p>
+          <Stay22Map place="hakoneOnsen" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={hakoneHotels.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
               Hakone ryokan on Klook →

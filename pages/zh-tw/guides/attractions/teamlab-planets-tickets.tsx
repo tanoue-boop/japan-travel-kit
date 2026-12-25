@@ -20,7 +20,6 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
-import KlookDeals from "../../../../components/KlookDeals";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import { GygCompareButton } from "../../../../components/GygCompare";
 import {
@@ -484,8 +483,6 @@ export default function ZhTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             <strong>至於選哪個入場時間：</strong>哪些時段最擁擠，官方未公布，teamLab 也沒有公布各時段的
             價目表。各時段的價格要看預約日曆，在下面任一個賣家點一下就能看到。
           </p>
-          {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
-          <KlookDeals ids={["code-yearendjpatt5"]} locale="zh-tw" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
             <KlookLink href={PLANETS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               查看 teamLab Planets 日期與時段 →

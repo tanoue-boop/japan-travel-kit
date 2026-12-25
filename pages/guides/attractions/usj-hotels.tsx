@@ -1,10 +1,9 @@
 import Head from "next/head";
 import Link from "next/link";
 import KlookLink from "../../../components/KlookLink";
-import KlookDeals from "../../../components/KlookDeals";
 import KlookTourPicks from "../../../components/KlookTourPicks";
 import KlookStayAreas from "../../../components/KlookStayAreas";
-import { STAY22_OSAKA_MAPS, stay22MapsWithout } from "../../../lib/stay22";
+import { STAY22_OSAKA_MAPS } from "../../../lib/stay22";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import Stay22Map from "../../../components/Stay22Map";
@@ -412,11 +411,6 @@ export default function UsjHotelsPage({ updated }: { updated: PageUpdated }) {
 
         <EsimCtaTop />
 
-        {/* Stay22 hotel map and button right after the answer (task jtk-20261221-A50). */}
-        <div className={styles.bodySection}>
-          <Stay22Map address="Universal City, Osaka, Japan" label="Universal Studios Japan" withButton />
-        </div>
-
         {/* Hotels */}
         <section className={styles.comparisonSection} id="official-hotels">
           <span className={styles.sectionLabel}>Official hotels</span>
@@ -501,6 +495,7 @@ export default function UsjHotelsPage({ updated }: { updated: PageUpdated }) {
               Prices and availability are each site&apos;s own and change by date. On Trip.com and Agoda, search
               &quot;Universal City&quot; inside the Osaka list for the official hotels.
             </p>
+            <Stay22Map address="Universal City, Osaka, Japan" label="Universal Studios Japan" />
           </div>
         </section>
 
@@ -517,8 +512,6 @@ export default function UsjHotelsPage({ updated }: { updated: PageUpdated }) {
             walk: you can be at the gates at opening, which is when app slots are easiest to get. Read on{" "}
             <a href="https://www.usj.co.jp/web/en/us/enjoy/numbered-ticket/timed-entry-ticket" target="_blank" rel="noopener">usj.co.jp</a>, {CHECKED}.
           </p>
-          {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
-          <KlookDeals ids={["usj-b1g1"]} />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={usjStudioPassUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               USJ Studio Pass on Klook →
@@ -627,7 +620,7 @@ export default function UsjHotelsPage({ updated }: { updated: PageUpdated }) {
           heading="Hotels Near Universal Studios Japan, Area by Area"
           intro="Rooms and prices change by date, so each area links to Klook's hotel search for it."
           areas={usjStayAreas}
-          maps={stay22MapsWithout(STAY22_OSAKA_MAPS, "Universal City")}
+          maps={STAY22_OSAKA_MAPS}
         />
 
         {/* Booking */}

@@ -52,7 +52,6 @@ export default function KyotoAquariumTicketsPage({ updated }: { updated: PageUpd
         </>
       }
       main={{ href: kyotoAquariumTicket.url, label: "Check Kyoto Aquarium tickets on Klook →" }}
-      deals={["code-yearendjpatt5"]}
       stats={[
         { label: "Adult", value: "¥2,600" },
         { label: "High school", value: "¥2,000" },

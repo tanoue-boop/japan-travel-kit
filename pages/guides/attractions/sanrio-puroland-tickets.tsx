@@ -7,7 +7,6 @@ import BookingEsimCard from "../../../components/BookingEsimCard";
 import { GygCompareButton } from "../../../components/GygCompare";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
-import KlookDeals from "../../../components/KlookDeals";
 import { gygSanrioPuroland } from "../../../lib/gyg-links";
 import {
   sanrioPurolandAnswerCards,
@@ -591,8 +590,6 @@ export default function SanrioPurolandTicketsPage({ updated }: { updated: PageUp
 
         {/* R03 (19 Nov 2026): the ticket button sits directly under the answer, then the
             same-day hotel and eSIM cards. No Klook or GetYourGuide price. */}
-        {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
-        <KlookDeals ids={["code-yearendjpatt5"]} />
         <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
           <KlookLink href={sanrioPurolandTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
             Check Sanrio Puroland tickets for your date on Klook →

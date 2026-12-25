@@ -16,7 +16,6 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
-import KlookDeals from "../../../../components/KlookDeals";
 import NextBookingBlock from "../../../../components/NextBookingBlock";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
@@ -504,8 +503,6 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
               전 판매가 시작되는 순간 예약하세요. 카드가 해외 발급이라면 클룩으로 예약하세요. 해외 카드로
               결제되고, 24시간 전까지 무료 취소라고 명시하고 있습니다.
             </p>
-            {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
-            <KlookDeals ids={["code-yearendjpatt5"]} locale="ko" />
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={SHIBUYA_SKY_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 시부야 스카이 티켓 보기 →

@@ -15,7 +15,6 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
-import KlookDeals from "../../../../components/KlookDeals";
 import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import { borderlessSameDayCards } from "../../../../lib/same-day-cards-1206";
 import { GygCompareButton } from "../../../../components/GygCompare";
@@ -499,8 +498,6 @@ export default function ThTeamLabBorderlessPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             ตรวจสอบล่าสุด: {CHECKED_ISO} —{" "}<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">teamlab.art/e/tokyo</a> (ประเภทตั๋ว ราคา การชำระเงิน ช่องทางขาย) และ{" "}<a href={FAQ_URL} target="_blank" rel="noopener noreferrer">teamlab.art/faq/tokyo</a> (วันเปิดขาย การรับตั๋ว การพิมพ์ตั๋ว การเปลี่ยนวัน) ซื้อจากเว็บไซต์ทางการถ้าต้องการราคาพื้นฐานและเปลี่ยนวันได้สูงสุด 3 ครั้ง ซื้อผ่าน Klook ถ้าต้องการชำระด้วยสกุลเงินของตัวเอง โดยใช้เงื่อนไขเปลี่ยนวันของแพ็กเกจนั้น
           </p>
-          {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
-          <KlookDeals ids={["code-yearendjpatt5"]} locale="th" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={BORDERLESS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               จองตั๋ว teamLab Borderless แบบระบุรอบเวลาบน Klook →

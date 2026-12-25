@@ -6,7 +6,6 @@ import KlookTripPrep from "../../../components/KlookTripPrep";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
-import KlookDeals from "../../../components/KlookDeals";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { priceById, checkedLabel, PRICES } from "../../../lib/attraction-prices";
@@ -637,8 +636,6 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
             <Link href="/guides/attractions/usj-hotels#official-hotels">hotels near Universal Studios Japan</Link> is The
             Park Front Hotel, right outside the main gate.
           </p>
-          {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
-          <KlookDeals ids={["usj-b1g1"]} />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={usjStudioPassUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               USJ Studio Pass on Klook →

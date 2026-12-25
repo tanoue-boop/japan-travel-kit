@@ -426,11 +426,6 @@ export default function WhereToStayInHakubaPage({ updated }: { updated: PageUpda
         {/* Ski cards under the main CTA (task jtk-20261208-P01). */}
         <WinterSkiSameDayCards page="hakuba" />
 
-        {/* Stay22 hotel map and button right after the answer (task jtk-20261221-A50). */}
-        <div className={styles.bodySection}>
-          <Stay22Map address="Hakuba, Nagano, Japan" label="Hakuba" withButton />
-        </div>
-
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare</span>
           <h2 className={styles.sectionTitle}>Where Should You Stay in Hakuba in 2026-27?</h2>
@@ -521,6 +516,7 @@ export default function WhereToStayInHakubaPage({ updated }: { updated: PageUpda
             and check that the nearest free shuttle stop is on the{" "}
             {ext(HV_TIMETABLE_URL, "Hakuba Valley 2026–27 timetable")}.
           </p>
+          <Stay22Map address="Hakuba, Nagano, Japan" label="Hakuba" />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>After the room:</strong> the bus in, then the lift ticket. Prices for a day on Happo-one are in{" "}
             <Link href="/guides/attractions/hakuba-happo-one-lift-ticket">Hakuba Happo-one lift ticket</Link>, and

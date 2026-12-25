@@ -34,7 +34,6 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import ThunderbirdLine from "../../../../components/ThunderbirdLine";
 import HokurikuArchExtras from "../../../../components/HokurikuArchExtras";
 import Stay22Map from "../../../../components/Stay22Map";
-import Stay22Button from "../../../../components/Stay22Button";
 
 // Traditional Chinese edition of /guides/transport/hokuriku-arch-pass, as of 2026-12-05 (task
 // jtk-20261205-TR01). Same sections, tables, FAQ (5) and Klook CTAs as the English page, in the
@@ -843,7 +842,6 @@ export default function ZhTwHokurikuArchPassPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>金澤住一晚：</strong>周遊券不含住宿，金澤站周邊方便早上搭新幹線或往敦賀轉雷鳥號。
           </p>
-          <Stay22Button place="kanazawa" locale={LOCALE} />
           <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
             <KlookLink href={KANAZAWA_HOTELS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               在 Klook 查看金澤飯店 →

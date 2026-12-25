@@ -608,11 +608,6 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
           </p>
         </section>
 
-        {/* Stay22 hotel map and button right after the answer (task jtk-20261221-A50). */}
-        <div className={styles.bodySection}>
-          <Stay22Map place="hakoneOnsen" locale={LOCALE} withButton />
-        </div>
-
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>료칸 목록</span>
           <h2 className={styles.sectionTitle}>예산별 하코네 개인 온천 료칸 추천은?</h2>
@@ -780,6 +775,7 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
             ). 신주쿠에서는 하코네유모토까지 로망스카 시간을 더하세요. 가장 빠른 열차는 75분, 다른 열차는 약 90분입니다. 하코네 등산전차, 케이블카, 로프웨이, 하코네 등산버스는 2일권{" "}
             <Link href="/ko/guides/attractions/hakone-free-pass" style={linkStyle}>하코네 프리패스</Link>로 탈 수 있고, 이즈하코네 버스는 탈 수 없습니다.
           </p>
+          <Stay22Map place="hakoneOnsen" locale={LOCALE} />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={HOTELS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               클룩 하코네 료칸 →

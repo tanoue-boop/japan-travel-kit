@@ -53,7 +53,6 @@ export default function ToeiKyotoStudioParkTicketsPage({ updated }: { updated: P
         </>
       }
       main={{ href: toeiKyotoStudioParkTicket.url, label: "Check Toei Kyoto Studio Park tickets on Klook →" }}
-      deals={["code-yearendjpatt5"]}
       stats={[
         { label: "1DAY (adult / child)", value: "¥2,800 / ¥1,600" },
         { label: "Night from 17:00 (adult / child)", value: "¥2,000 / ¥1,300" },

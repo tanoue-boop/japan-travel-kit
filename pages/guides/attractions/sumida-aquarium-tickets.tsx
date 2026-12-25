@@ -52,7 +52,6 @@ export default function SumidaAquariumTicketsPage({ updated }: { updated: PageUp
         </>
       }
       main={{ href: sumidaAquariumTicket.url, label: "Check Sumida Aquarium tickets on Klook →" }}
-      deals={["code-yearendjpatt5"]}
       stats={[
         { label: "Adult", value: "¥2,700" },
         { label: "High school", value: "¥2,000" },

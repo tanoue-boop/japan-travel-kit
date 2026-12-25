@@ -34,7 +34,6 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import ThunderbirdLine from "../../../../components/ThunderbirdLine";
 import HokurikuArchExtras from "../../../../components/HokurikuArchExtras";
 import Stay22Map from "../../../../components/Stay22Map";
-import Stay22Button from "../../../../components/Stay22Button";
 
 // Korean edition of /guides/transport/hokuriku-arch-pass, as of 2026-12-05 (task jtk-20261205-TR01).
 // Same sections, tables, FAQ (5) and Klook CTAs as the English page, in the same order. Every
@@ -860,7 +859,6 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>가나자와 1박:</strong> 패스에는 숙박이 포함되지 않습니다. 가나자와역 주변이면 아침 신칸센이나 쓰루가 방면 환승 열차를 타기 편합니다.
           </p>
-          <Stay22Button place="kanazawa" locale={LOCALE} />
           <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
             <KlookLink href={KANAZAWA_HOTELS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               클룩에서 가나자와 호텔 보기 →

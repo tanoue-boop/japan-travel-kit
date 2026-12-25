@@ -71,7 +71,6 @@ export default function HuisTenBoschTicketsPage({ updated }: { updated: PageUpda
         </>
       }
       main={{ href: huisTenBoschTicket.url, label: "Check Huis Ten Bosch tickets on Klook →" }}
-      deals={["code-yearendjpatt5"]}
       stats={[
         { label: "1 DAY Passport (adult)", value: "from ¥7,600" },
         { label: "After 3 Passport (adult)", value: "from ¥5,900" },

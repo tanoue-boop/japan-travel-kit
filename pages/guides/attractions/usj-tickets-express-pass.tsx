@@ -4,7 +4,6 @@ import KlookStayAreas from "../../../components/KlookStayAreas";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
-import KlookDeals from "../../../components/KlookDeals";
 import NextBookingBlock from "../../../components/NextBookingBlock";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
@@ -632,8 +631,6 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
               date is quieter or you only want the top few; a version with area entry if Super Nintendo World
               is the point of the trip. Sales open about 2 months ahead and are capped per day.
             </p>
-            {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
-            <KlookDeals ids={["usj-b1g1"]} />
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={STUDIO_PASS_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
                 Check Studio Pass dates &amp; prices on Klook →

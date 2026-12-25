@@ -24,7 +24,6 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import Stay22Map from "../../../components/Stay22Map";
-import Stay22Button from "../../../components/Stay22Button";
 import { agodaCityUrl } from "../../../lib/agoda-links";
 import { tripcomHotelListUrl } from "../../../lib/tripcom-links";
 
@@ -33,14 +32,14 @@ const TRIPCOM_URL = tripcomHotelListUrl("fujikawaguchiko", "kawaguchiko-ryokan-m
 const SMALL_BTN = { fontSize: "0.76rem", fontWeight: 600, color: "var(--accent)", whiteSpace: "nowrap" as const };
 
 /**
- * The booking cell of each inn row, in the order of the A50 hotel blocks (23eb4f3): Stay22 first,
- * Klook hotels second (the inn's own Klook page, or Klook's Fujikawaguchiko hotel list when Klook
- * does not list it), then Agoda and Trip.com's Fujikawaguchiko lists.
+ * The booking cell of each inn row: Klook hotels first (the inn's own Klook page, or Klook's
+ * Fujikawaguchiko hotel list when Klook does not list it), then Agoda and Trip.com's
+ * Fujikawaguchiko lists. The Stay22 Allez button that led the cell was removed with the A50
+ * revert (task jtk-20261225-F02).
  */
 function BookCell({ inn }: { inn: Inn }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "0.3rem", minWidth: "9.5rem" }}>
-      <Stay22Button address={inn.address} variant="card" />
       <KlookLink href={(inn.klook ?? fujikawaguchikoHotels).url} target="_blank" rel="sponsored nofollow noopener" style={SMALL_BTN}>
         {inn.klook ? "Klook →" : "Klook hotels →"}
       </KlookLink>
@@ -637,11 +636,6 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
 
         <EsimCtaTop />
 
-        {/* Stay22 hotel map and button right after the answer (task jtk-20261221-A50). */}
-        <div className={styles.bodySection}>
-          <Stay22Map place="lakeKawaguchi" withButton />
-        </div>
-
         {/* Inns: the every-room answer first (task jtk-20261221-R01). */}
         <section className={styles.comparisonSection} data-product-type="hotel">
           <span className={styles.sectionLabel}>Mt Fuji view hotels, Kawaguchiko</span>
@@ -669,9 +663,7 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
                     <td style={{ fontSize: "0.86rem" }}>Yes at Mifujien, Ubuya, KUKUNA, Konansou, Ooike, Maruei</td>
                     <td style={{ fontSize: "0.86rem" }}>Onsen in every room: Fufu only. Some rooms: Konansou, KUKUNA</td>
                     <td style={{ fontSize: "0.86rem" }}>Most pick up if you phone or book</td>
-                    <td style={{ fontSize: "0.82rem" }}>
-                      <Stay22Button place="lakeKawaguchi" variant="card" />
-                    </td>
+                    <td style={{ fontSize: "0.82rem" }} />
                   </tr>
                   {inns.map((row) => (
                     <tr key={row.name}>
@@ -701,8 +693,7 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
             https://www.maruei55.com/, https://en.asafuji.jp/, https://mifujien.co.jp/,
             https://go-kpgluxuryhotels.reservation.jp/en/hotels/fufukawaguchiko,
             https://dormy-hotels.com/resort/hotels/la_kawaguchiko/hotspring/, https://fuji-royalhotel.jp/,
-            https://kawaguchikohotel.com/. Fufu&apos;s row comes from its operator&apos;s booking page. The Stay22
-            button opens the partners&apos; list of places to stay around the inn; Agoda and Trip.com open their
+            https://kawaguchikohotel.com/. Fufu&apos;s row comes from its operator&apos;s booking page. Agoda and Trip.com open their
             Fujikawaguchiko hotel lists. Each pays us a commission at no extra cost to you.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
@@ -764,9 +755,6 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
             otherwise; Fufu&apos;s and Ubuya&apos;s also include service. Klook shows its own price for your dates.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <Stay22Button place="lakeKawaguchi" />
-          </div>
-          <div className={styles.pickCtaRow} style={{ marginTop: "0.6rem" }}>
             <KlookLink href={kawaguchikoMifujien.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Check Mifujien on Klook →
             </KlookLink>
@@ -783,6 +771,7 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
               Compare on Trip.com →
             </a>
           </div>
+          <Stay22Map place="lakeKawaguchi" />
         </section>
 
         {/* Day-use onsen (task jtk-20261221-R01: "kawaguchiko onsen"). */}

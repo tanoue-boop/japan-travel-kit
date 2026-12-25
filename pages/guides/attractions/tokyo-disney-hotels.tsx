@@ -579,11 +579,6 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
 
         <EsimCtaTop />
 
-        {/* Stay22 hotel map and button right after the answer (task jtk-20261221-A50). */}
-        <div className={styles.bodySection}>
-          <Stay22Map address="Tokyo Disney Resort, Urayasu, Japan" label="Tokyo Disney Resort" withButton />
-        </div>
-
         {/* All hotels */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>All 16 nearest hotels</span>
@@ -924,6 +919,7 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
               Hotels near DisneySea →
             </KlookLink>
           </div>
+          <Stay22Map address="Tokyo Disney Resort, Urayasu, Japan" label="Tokyo Disney Resort" />
         </section>
 
         {/* Haneda */}

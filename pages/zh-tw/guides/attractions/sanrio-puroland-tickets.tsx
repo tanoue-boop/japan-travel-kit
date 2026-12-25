@@ -16,7 +16,6 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
-import KlookDeals from "../../../../components/KlookDeals";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
 import KlookSameDayCards from "../../../../components/KlookSameDayCards";
@@ -520,8 +519,6 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
 
         <Disclosure />
 
-        {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
-        <KlookDeals ids={["code-yearendjpatt5"]} locale="zh-tw" />
         <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
           <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
             在 Klook 查看入園當天的三麗鷗彩虹樂園門票 →

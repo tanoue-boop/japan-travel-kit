@@ -1,5 +1,4 @@
 import KlookLink from "./KlookLink";
-import Stay22Button from "./Stay22Button";
 import { useComponentLocale } from "./componentLocale";
 import { naganoHakubaShuttleBus } from "../lib/klook-links";
 import { klookFor } from "../lib/klook-locale";
@@ -40,7 +39,9 @@ const COPY: Record<Locale, { eyebrow: string; shuttle: string; note: string }> =
   },
 };
 
-export default function HakubaLiftNextSteps({ place, locale }: { place: Stay22Place; locale?: Locale }) {
+// The Stay22 Allez button that sat under the shuttle was removed with the A50 revert (task
+// jtk-20261225-F02); `place` is kept so the Hakuba lift pages need no change.
+export default function HakubaLiftNextSteps({ locale }: { place: Stay22Place; locale?: Locale }) {
   const loc = useComponentLocale(locale);
   const t = COPY[loc];
   const shuttleUrl = loc === "en" ? naganoHakubaShuttleBus.url : klookFor(naganoHakubaShuttleBus.url, loc);
@@ -61,7 +62,6 @@ export default function HakubaLiftNextSteps({ place, locale }: { place: Stay22Pl
           </KlookLink>
           <p style={{ margin: "0.35rem 0 0", fontSize: "0.85rem", color: "var(--text-muted)" }}>{t.note}</p>
         </div>
-        <Stay22Button place={place} locale={loc} />
       </div>
     </div>
   );

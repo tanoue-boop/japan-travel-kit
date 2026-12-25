@@ -18,7 +18,6 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
-import KlookDeals from "../../../../components/KlookDeals";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import { GygCompareButton } from "../../../../components/GygCompare";
 import { PlanetsAnswer, PlanetsSameDay } from "../../../../components/PlanetsBooking";
@@ -472,8 +471,6 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             <strong>至于选哪个入场时间：</strong>哪些时段人最多，官方未公布，teamLab 也没有公布各时段的价目表。
             点击下方任意一个售票平台，日历上就能看到每个时间的价格。
           </p>
-          {/* A51 (21 Dec 2026): Klook year-end deal above the main button; hidden after its end date (data/klook-deals.json). */}
-          <KlookDeals ids={["code-yearendjpatt5"]} locale="zh-cn" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
             <KlookLink href={PLANETS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               查看 teamLab Planets 日期与时段 →

@@ -132,32 +132,6 @@ export function stay22MapUrl(address: string, campaign: string): string {
   return `https://www.stay22.com/embed/gm?aid=${STAY22_AID}&address=${encodeURIComponent(address)}&campaign=${encodeURIComponent(campaign)}`;
 }
 
-/**
- * Allez link to the partners' hotel list around `address` (task jtk-20261221-A50).
- * Format from Stay22's developer docs (dev.stay22.com/docs/allez/quick-start and
- * /parameters, read 21 Dec 2026): `https://www.stay22.com/allez/roam?aid=<AID>&address=…`,
- * where `roam` lets Stay22 pick the partner (Booking.com, Expedia, …) for each reader, and
- * `campaign` splits the bookings by page in the Hub, the same value as the map embed.
- */
-export function stay22AllezUrl(address: string, campaign: string): string {
-  return `https://www.stay22.com/allez/roam?aid=${STAY22_AID}&address=${encodeURIComponent(address)}&campaign=${encodeURIComponent(campaign)}`;
-}
-
-/** Every area name used by the where-to-stay KlookStayAreas lists, with its checked address. */
-export const STAY22_AREA_ADDRESSES: Record<string, string> = {
-  ...STAY22_TOKYO_MAPS,
-  ...STAY22_OSAKA_MAPS,
-  ...STAY22_KYOTO_MAPS,
-};
-
-/**
- * A per-area map table without the areas whose map already opens the page (A50: the lead
- * map moved above the first h2), so the same map is not embedded twice.
- */
-export function stay22MapsWithout(maps: Record<string, string>, ...areas: string[]): Record<string, string> {
-  return Object.fromEntries(Object.entries(maps).filter(([area]) => !areas.includes(area)));
-}
-
 /** "usj-hotels" on /guides/attractions/usj-hotels, "ko-usj-hotels" on /ko/…. */
 export function stay22Campaign(pathname: string, locale: Locale): string {
   const slug = pathname.split("?")[0].split("/").filter(Boolean).pop() || "home";

@@ -3,7 +3,6 @@ import Head from "next/head";
 import Link from "next/link";
 import { hreflangLinks } from "../../../components/Hreflang";
 import KlookLink from "../../../components/KlookLink";
-import Stay22Button from "../../../components/Stay22Button";
 import Stay22Map from "../../../components/Stay22Map";
 import EsimPriceCtas from "../../../components/EsimPriceCtas";
 import { GygCompareButton } from "../../../components/GygCompare";
@@ -448,10 +447,6 @@ export default function JapanCherryBlossomSeasonPage({ updated }: { updated: Pag
               normal; its next update is due 5 January 2027. Weathernews and the Japan Weather Association had not
               yet published a 2027 forecast on {CHECKED}.
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.6rem", marginTop: "1rem" }}>
-              <Stay22Button place="ueno" />
-              <Stay22Button place="gion" />
-            </div>
           </div>
         </div>
 
@@ -521,8 +516,8 @@ export default function JapanCherryBlossomSeasonPage({ updated }: { updated: Pag
             busy days in the season may need an advance entry reservation. A room near Ueno puts Ueno Park and
             Yanaka on foot; one in Gion puts Maruyama Park&apos;s light-up a short walk away.
           </p>
-          <Stay22Map place="ueno" withButton />
-          <Stay22Map place="gion" withButton />
+          <Stay22Map place="ueno" />
+          <Stay22Map place="gion" />
           <CtaRow>
             <K href={tokyoStayAreas[2].url}>Ueno / Asakusa hotels on Klook →</K>
             <K href={kyotoStayAreas[2].url}>Gion / Higashiyama hotels on Klook →</K>
@@ -660,10 +655,6 @@ export default function JapanCherryBlossomSeasonPage({ updated }: { updated: Pag
             <p className={styles.ctaBannerDesc}>
               A free-cancellation booking in Tokyo and Kyoto now; the next forecast update is due 5 January 2027.
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.6rem" }}>
-              <Stay22Button place="ueno" />
-              <Stay22Button place="gion" />
-            </div>
           </div>
         </div>
       </div>
