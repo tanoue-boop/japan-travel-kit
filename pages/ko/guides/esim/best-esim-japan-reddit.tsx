@@ -23,6 +23,12 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
     return parts.length ? parts.join(", ") : "아래 표 참고";
   };
   const simbyeName = f.simbyeCheapestWeek ? "Simbye — 추천" : "Simbye";
+  /** "$10.00 (무제한 / 3일)" -> "무제한 / 3일 $10.00", so it can sit inside parentheses. */
+  const unlPlain = (id: "airalo" | "holafly") => {
+    const s = f.unlFrom(id);
+    const m = s.match(/^(\S+) \((.+)\)$/);
+    return m ? `${m[2]} ${m[1]}` : s;
+  };
   return {
     title: "일본 eSIM 추천 후기 2026: 레딧(Reddit)에서 꼽는 8곳 가격 비교",
     h1: "일본 eSIM 추천 후기 2026: 레딧(Reddit)에서 꼽는 8곳 가격 비교",
@@ -33,14 +39,14 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
     heroSubtitle: (
       <>
         레딧(Reddit)의 일본 eSIM 글에서 반복해서 거론되는 곳은 Airalo({og("airalo")}), Holafly({og("holafly")}, 무제한 전용),
-        eSIM Go({og("esimgo")}) 세 곳입니다. 저희 추천인 Simbye는 {og("simbye")}입니다. 모두 각 업체의 정가이며, 확인일은{" "}
+        eSIM Go({og("esimgo")}) 세 곳입니다. 저희가 추천하는 Simbye는 {og("simbye")}입니다. 모두 각 업체의 정가이며, 확인일은{" "}
         {f.dates.prices}입니다.
       </>
     ),
     badges: (u) => [`업데이트 ${u}`, "조언을 현재 가격과 대조", "공식 가격 매일 확인"],
     intro: [
       <>
-        레딧(r/JapanTravel, r/JapanTravelTips)에서 반복되는 조언을 기준으로 보면, 일본 eSIM 추천은 사용량에 따라 갈립니다. 하루 1 GB
+        레딧(r/JapanTravel, r/JapanTravelTips)에서 반복되는 조언을 기준으로 보면, 일본 eSIM은 데이터 사용량에 따라 선택이 달라집니다. 하루 1 GB
         미만이면{" "}
         <strong>Simbye</strong>
         {f.simbye7 ? ` ${f.simbye7.name} ${f.simbye7.price}` : ` ${f.from("simbye")}부터`}나 <strong>Saily</strong> 1 GB / 7일{" "}
@@ -53,7 +59,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
         <strong>Airalo</strong>는{" "}
         {f.airalo7 ? `${f.airalo7.name} ${f.airalo7.price}` : `${f.from("airalo")}부터`}이고 SoftBank 망을 사용합니다.{" "}
         <strong>클룩 eSIM</strong>은 SoftBank 5G 또는 IIJ(docomo) 망을 사용하며, 여행의 다른 예약을 이미 클룩에서 했다면 함께 결제하기
-        편합니다. 1 GB 최저가 요금제 기준으로 7일·15일 표 상위의 모바일 데이터 전용 eSIM 세 곳은 {g1}입니다(각 업체 정가,{" "}
+        편합니다. 1 GB 최저가 요금제 기준으로 7일·15일 비교표 상단의 모바일 데이터 전용 eSIM 세 곳은 {g1}입니다(각 업체 정가,{" "}
         {f.dates.prices} 확인).
       </>,
       <>
@@ -222,7 +228,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       intro: (
         <>
           Japan Wireless eSIM의 5G 무제한{f.jw7 ? `(7일 ${f.jw7})` : ""}과 Holafly는 휴대폰 사용에 하루 한도가 없다고 명시하지만, 둘 다
-          핫스팟은 하루 1 GB로 제한됩니다. 이 밖의 무제한 요금제는 모두 하루 고속 데이터를 다 쓰면 속도가 느려지며, 그 한도는 10 GB(클룩)와
+          핫스팟은 하루 1 GB로 제한됩니다. 이 밖의 무제한 요금제는 모두 하루 고속 데이터 한도를 다 쓰면 속도가 느려지며, 그 한도는 10 GB(클룩)와
           5 GB(Saily, Ubigi)부터 2 GB(Simbye)까지입니다.
         </>
       ),
@@ -234,7 +240,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
         klook: { name: "클룩 eSIM", daily: "하루 10 GB", after: "128 kbps", hotspot: "가능" },
         saily: { name: "Saily", daily: "하루 5 GB", after: "최대 1 Mbps", hotspot: "공유 가능" },
         ubigi: { name: "Ubigi", daily: "하루 5 GB", after: "2 Mbps", hotspot: "데이터 공유 가능", week: `${f.ubigi.unl8}(8일)` },
-        airalo: { name: "Airalo", daily: "하루 3 GB", after: "1 Mbps", hotspot: "기기와 통신망이 허용하는 경우" },
+        airalo: { name: "Airalo", daily: "하루 3 GB", after: "1 Mbps", hotspot: "기기와 통신망이 지원하는 경우" },
         simbye: { name: "Simbye", daily: "하루 2 GB", after: "1 Mbps", hotspot: "가능" },
       },
       note: (
@@ -303,7 +309,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
           fix: "노트북이나 동행자와 나눠 쓴다면 모든 일본 요금제에 테더링을 명시한 업체를 고르세요. Simbye, 또는 추가 요금 없는 eSIM Go입니다.",
         },
         {
-          problem: "도시 밖에서 신호가 약함",
+          problem: "도시 외 지역에서 신호가 약함",
           cause: "eSIM은 모두 docomo, au(KDDI), SoftBank 중 하나의 망을 빌려 씁니다. Airalo와 Holafly는 도시에서 가장 강한 SoftBank 중심입니다.",
           fix: "지방 일정이라면 docomo를 명시한 요금제를 고르세요. Simbye, eSIM Go, Sakura Mobile의 하루 3 GB 요금제, 클룩의 IIJ(docomo) 총용량 요금제입니다.",
         },
@@ -327,7 +333,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       h2: "레딧(Reddit) 글은 어디서 직접 읽을 수 있을까?",
       body: (
         <>
-          일본 여행 서브레딧에서 인기순(top)으로 정렬해 보면 됩니다. 이 페이지는 댓글을 인용하지 않고 추천 수도 세지 않습니다. 흔한 일본
+          일본 여행 서브레딧에서 인기순(top)으로 정렬해 보면 됩니다. 이 페이지는 댓글을 인용하지 않고 추천 수를 집계하지도 않습니다. 흔한 일본
           eSIM 조언을 현재 가격과 대조한 내용은 {inlineLink("#claim-check", "아래")}에 있습니다. 아래 검색 링크는 레딧에서 열립니다.
         </>
       ),
@@ -349,7 +355,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
         <>
           그래서 이 페이지는 업체 순위를 다시 매기지 않습니다. 순위는{" "}
           {inlineLink("/ko/guides/esim/best-esim-japan", "일본 eSIM 추천 비교")}에서 정리했습니다. 이 페이지는 흔한 일본 eSIM 조언 네
-          가지를 매일 다시 확인하는 현재 가격과 대조합니다. 조언이 여전히 맞으면 맞다고 쓰고, 가격이 바뀌었다면 그 차이를 보여 줍니다.
+          가지를 매일 확인하는 최신 가격과 대조합니다. 조언이 여전히 맞으면 맞다고 쓰고, 가격이 바뀌었다면 그 차이를 보여 줍니다.
         </>,
       ],
     },
@@ -363,7 +369,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
             <>
               저희 추천은 Simbye로, {f.from("simbye")}부터이며 모바일 데이터 전용입니다. eSIM Go는 {f.from("esimgo")}부터, Airalo는{" "}
               {f.from("airalo")}부터이고 Airalo는 SoftBank를 주 통신망으로 쓰며 자체 앱으로 설치합니다. 일본 전화번호가 필요하다면 이 중
-              Sakura Mobile만 제공합니다. 이 페이지는 레딧의 조언을 정리한 것이며, 같은 용량(10 GB / 7일, 무제한 / 10일)의 일곱 요금제를
+              Sakura Mobile만 제공합니다. 이 페이지는 레딧의 조언을 정리한 것이며, 같은 조건(10 GB / 7일, 무제한 / 10일)의 일곱 요금제를
               통신망, 무제한 속도 제한, 테더링, 전화번호와 함께 나란히 비교한 내용은{" "}
               {inlineLink("/ko/guides/esim/best-esim-japan", "일본 eSIM 추천 2026: 가격·통신망 비교")}에 있습니다.
             </>
@@ -373,7 +379,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
           q: "일본 여행에 eSIM이 필요할까?",
           a: (
             <>
-              어떤 형태로든 모바일 데이터는 필요하고, 그중 eSIM이 가장 번거롭지 않습니다. 일본의 공공 와이파이는 역과 체인점 밖에서는
+              어떤 형태로든 모바일 데이터는 필요하고, 그중 eSIM이 가장 간편합니다. 일본의 공공 와이파이는 역과 체인점 밖에서는
               잘 잡히지 않고, 교통카드 충전, 식당 대기 앱, 전철 환승, Visit Japan Web 등 여행 중 할 일 대부분이 인터넷 연결을 전제로 합니다.
               포켓 와이파이나 실물 SIM도 쓸 수 있지만, eSIM은 출국 전에 설치하고 일본에 도착해서 켜면 됩니다.
             </>
@@ -384,8 +390,8 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
           a: (
             <>
               네. 일본의 세 통신사 docomo, SoftBank, KDDI(au) 모두 여행용 eSIM 회선을 제공하며, 이 페이지의 모든 업체가 그중 하나의 망을
-              씁니다. 제약은 일본이 아니라 휴대폰에 있습니다. 확인할 두 가지는{" "}
-              {inlineLink("/guides/esim/does-esim-work-in-japan", `일본에서 eSIM을 쓸 수 있을까${EN}`)}를 보세요. 휴대폰이 eSIM을 지원하지
+              씁니다. 사용 가능 여부는 일본이 아니라 휴대전화에 달려 있습니다. 확인해야 할 두 가지는{" "}
+              {inlineLink("/guides/esim/does-esim-work-in-japan", `일본에서 eSIM을 쓸 수 있을까${EN}`)}에서 확인하세요. 휴대폰이 eSIM을 지원하지
               않거나 일본 번호가 필요하다면{" "}
               {inlineLink("/guides/esim/japan-sim-card-vs-esim-2026", `일본 eSIM과 SIM 카드 비교${EN}`)}에서 실물 SIM과 월 단위 요금제
               가격을 정리했습니다.
@@ -397,8 +403,9 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
           a: (
             <>
               현재 가격으로는 대부분의 사람에게 Airalo입니다. Airalo는 {f.from("airalo")}부터 소용량 요금제를 제공하지만 Holafly는 무제한만
-              제공하고, Airalo의 가장 저렴한 무제한({f.unlFrom("airalo")})이 Holafly({f.unlFrom("holafly")})보다 저렴합니다. Holafly의
-              분명한 장점은 남은 용량을 볼 필요가 없다는 점이지만, 핫스팟이 하루 1 GB로 제한되며 Airalo에는 이 제한이 없습니다. 자세한
+              제공하고, Airalo의 최저가 무제한 요금제({unlPlain("airalo")})가 Holafly({unlPlain("holafly")})보다 저렴합니다. Holafly의
+              분명한 장점은 남은 데이터 용량을 확인할 필요가 없다는 점이지만, 핫스팟이 하루 1 GB로 제한되며 Airalo에는 이런 핫스팟 제한이
+              없습니다. 자세한
               비교: {inlineLink("/guides/esim/airalo-vs-holafly-japan", `일본 Airalo vs Holafly${EN}`)}.
             </>
           ),
@@ -407,7 +414,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
           q: "2주 일본 여행에는 데이터가 얼마나 필요할까?",
           a: (
             <>
-              지도, 전철, 메신저, 가끔 보는 영상이라면 하루 약 1 GB, 2주에 약 14 GB를 잡으세요. 노트북 테더링이나 스트리밍을 한다면 두 배를
+              지도, 전철, 메신저, 가끔 보는 영상이라면 하루 약 1 GB, 2주에 약 14 GB로 예상하세요. 노트북 테더링이나 스트리밍을 한다면 두 배를
               잡으세요. 현재 가격으로 14일 동안 이만큼 쓸 수 있는 가장 저렴한 요금제는{" "}
               {f.trips[1].allowance
                 ? `${f.trips[1].allowance.provider}의 ${f.trips[1].allowance.name} ${f.trips[1].allowance.price}`
@@ -424,8 +431,9 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       h2: "일본 eSIM은 어느 통신망이 좋을까? docomo, SoftBank, KDDI",
       intro: (
         <>
-          도시 밖으로 나간다면 docomo, 도시 안에서는 세 곳 모두 강합니다. 일본에는 전국 통신망이 세 개 있고, 여행용 eSIM은 자체 망이
-          없으며 모두 그중 한두 곳의 망을 빌려 씁니다. 그래서 &lsquo;어느 eSIM인가&rsquo;와 &lsquo;어느 통신망인가&rsquo;는 다른 질문이며,
+          도시 외 지역에 간다면 docomo가 유리하고, 도시에서는 세 통신사 모두 품질이 좋습니다. 일본에는 전국 단위 이동통신망이 세 곳 있고,
+          여행용 eSIM은 자체 망이 없으며 모두 그중 한두 곳의 망을 빌려 씁니다. 그래서 &lsquo;어떤 eSIM을 고르느냐&rsquo;와 &lsquo;어떤
+          통신망을 쓰느냐&rsquo;는 별개의 문제이며,
           가격이 크게 다른 두 eSIM이 같은 전철 안에서 똑같이 작동할 수 있습니다. 아래 내용은 모두 각 업체 공식 사이트에 나온 것으로,{" "}
           {f.dates.spec}에 확인했습니다.
         </>
@@ -433,7 +441,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       cards: [
         {
           carrier: "docomo",
-          what: "도시 밖에서 가장 넓은 지역에 연결되므로, 지방 일정이라면 찾아야 할 통신망입니다.",
+          what: "도시 외 지역에서 통신 가능 범위가 가장 넓으므로, 지방 일정이라면 찾아야 할 통신망입니다.",
           who: [
             "eSIM Go / Breeze — breezesim.com의 일본 페이지가 지원 통신망으로 NTT docomo를 명시합니다.",
             "Sakura Mobile — 하루 3 GB 요금제가 docomo입니다.",
@@ -444,7 +452,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
           carrier: "SoftBank",
           what: "도시와 주요 관광 동선에서 강하며, 저렴한 여행자용 eSIM 대부분이 이 망을 씁니다.",
           who: [
-            `Airalo — airalo.com은 Moshi Moshi Japan 요금제의 주 통신망으로 Softbank를 표시하고, 이름을 밝히지 않은 망 두 곳을 더 씁니다(${f.dates.airaloNet} 확인).`,
+            `Airalo — airalo.com은 Moshi Moshi Japan 요금제의 주 통신망으로 Softbank를 표시하고, 이름을 공개하지 않은 통신망 두 곳도 함께 사용합니다(${f.dates.airaloNet} 확인).`,
             "Holafly — 일본 페이지에 KDDI / Softbank라고 나와 있습니다.",
             "클룩 eSIM — 상품 페이지에 일 단위 요금제는 SoftBank 5G라고 나와 있습니다.",
           ],
@@ -457,8 +465,8 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       ],
       footnote: (
         <>
-          분명히 말해 두면, 정말 외진 산간이나 작은 섬에서는 세 통신망 모두 신호가 약해집니다. docomo의 장점은 실제로 있지만, 범위가 조금
-          넓은 정도이지 지도가 완전히 다른 것은 아닙니다.
+          다만, 정말 외진 산간이나 작은 섬에서는 세 통신망 모두 신호가 약해집니다. docomo의 장점은 실제로 있지만, 통신 가능 범위가 조금
+          넓은 정도이고, 커버리지 지도가 완전히 다른 수준은 아닙니다.
         </>
       ),
     },
@@ -470,7 +478,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
           {f.trips[0].allowance
             ? `1주일이라면 ${f.trips[0].allowance.provider}의 ${f.trips[0].allowance.name} ${f.trips[0].allowance.price}이 가장 저렴한 요금제입니다. `
             : ""}
-          실제로 내는 금액은 이 선택으로 정해집니다. 지도, 전철, 메신저, 가끔 보는 영상에는 <strong>하루 약 1 GB</strong>를 잡고, 스트리밍이나
+          실제 결제 금액은 어떤 요금제를 고르느냐로 정해집니다. 지도, 전철, 메신저, 가끔 보는 영상에는 <strong>하루 약 1 GB</strong>를 잡고, 스트리밍이나
           노트북 테더링을 한다면 두 배로 잡으세요. 오른쪽 두 열은 사이트 전체에서 각 여행 기간에 맞는 가장 저렴한 요금제로, 각 업체 공식
           사이트에서 {f.dates.prices}에 확인했습니다.
         </>
@@ -478,7 +486,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       headers: ["여행 기간", "어떤 여행인가", "필요 데이터", "가장 저렴한 요금제", "가장 저렴한 무제한"],
       rows: [
         { label: "7일", use: "1주일, 도시 한두 곳: 지도, 전철, 메신저, 사진 조금." },
-        { label: "14일", use: "2주일, 여러 도시: 가장 많은 일정이 이 길이입니다." },
+        { label: "14일", use: "2주일, 여러 도시: 이 기간의 여행 일정이 가장 많습니다." },
         { label: "30일", use: "한 달 또는 장기 체류: 1 GB당 가격으로 고르거나 무제한을 보세요." },
       ],
       note: (
@@ -496,7 +504,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
           스트리밍을 할 때만 쓸 만한 금액입니다.
         </>,
         <>
-          공항이 아니라 출국 전에 사세요. 집의 와이파이로 프로필을 설치해 두고 꺼 두었다가 일본에 도착하면 켜면 됩니다. 설치 방법은{" "}
+          공항에서 사지 말고 출국 전에 구매하세요. 집의 와이파이로 프로필을 설치해 두고 꺼 두었다가 일본에 도착하면 켜면 됩니다. 설치 방법은{" "}
           {inlineLink("/guides/esim/how-to-set-up-esim-japan", `eSIM 설정 단계별 가이드${EN}`)}에, 14일 계산은{" "}
           {inlineLink("/guides/esim/japan-esim-2-weeks", `2주 가이드${EN}`)}에 더 자세히 있습니다.
         </>,
@@ -505,8 +513,8 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
         <>
           <strong>구매처 하나 더:</strong> 클룩에서도 자체 일본 eSIM을 제공하며, 상품명은 &ldquo;eSIM Japan | Softbank 5G / IIJ (Docomo) 4G
           LTE&rdquo;입니다. 상품 페이지에는 500 MB~50 GB, 일 단위 요금제와 무제한 요금제(무제한: 하루 10 GB까지 고속, 이후 128 kbps)가 있고,
-          SoftBank 5G(일 단위 요금제) / IIJ(Docomo) 4G LTE(총용량 요금제)를 쓰며, 테더링이 가능하고 전화번호는 없습니다. 위 표와 같은 용량대를
-          제공합니다(상품 페이지 {f.dates.klook} 확인). 클룩 가격은 날짜에 따라 바뀌고 확인하지 않은 가격은 싣지 않기 때문에 가격은 적지
+          SoftBank 5G(일 단위 요금제) / IIJ(Docomo) 4G LTE(총용량 요금제)를 쓰며, 테더링이 가능하고 전화번호는 없습니다. 위 표와 비슷한 데이터 용량의
+          요금제를 제공합니다(상품 페이지 {f.dates.klook} 확인). 클룩 가격은 날짜에 따라 바뀌고 확인하지 않은 가격은 싣지 않기 때문에 가격은 적지
           않았습니다.
         </>
       ),
@@ -516,13 +524,13 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       h2: "무제한 데이터, 전화번호, 테더링이 필요할까?",
       intro: (
         <>
-          세 가지 질문으로 일본 eSIM 선택이 거의 정해집니다. 표의 내용은 모두 각 업체 공식 사이트나 고객센터에 나온 것으로 {f.dates.spec}에
-          확인했습니다. 차이는 조건에 있으므로 여기에는 가격을 넣지 않았습니다.
+          다음 세 가지를 확인하면 일본 eSIM을 거의 고를 수 있습니다. 표의 내용은 모두 각 업체 공식 사이트나 고객센터에 나온 것으로 {f.dates.spec}에
+          확인했습니다. 업체별 차이는 요금제 조건에 있으므로 여기에는 가격을 넣지 않았습니다.
         </>
       ),
       headers: ["업체", "무제한 요금제", "테더링·핫스팟", "일본 전화번호"],
       rows: {
-        airalo: { provider: "Airalo", unlimited: "있음, 3~30일", tethering: "기기와 통신망이 허용하는 경우 핫스팟 가능(Airalo 고객센터)", phone: "없음 — 모바일 데이터 전용" },
+        airalo: { provider: "Airalo", unlimited: "있음, 3~30일", tethering: "기기와 통신망이 지원하는 경우 핫스팟 가능(Airalo 고객센터)", phone: "없음 — 모바일 데이터 전용" },
         holafly: { provider: "Holafly", unlimited: "무제한 전용", tethering: "하루 1 GB까지 공유 가능, 여행 전체 한도는 요금제 기간에 비례", phone: "없음 — 일본 페이지에 현지 전화번호가 없다고 명시" },
         esimgo: { provider: "eSIM Go(Breeze)", unlimited: "있음, 1~15일", tethering: "모든 일본 요금제에 테더링 명시, 추가 요금 없음", phone: "없음 — “SMS와 음성 통화는 포함되지 않으며 데이터 전용”" },
         sakura: { provider: "Sakura Mobile", unlimited: "있음, 3~30일", tethering: "요금제 기간에 따라 핫스팟 한도", phone: "Voice + Data eSIM만, 일본 번호와 국내 통화 포함" },
@@ -532,17 +540,17 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       paras: [
         <>
           <strong>무제한인가, 용량제인가?</strong> 일반적인 여행에는 용량제가 더 저렴하며, &lsquo;무제한&rsquo; 요금제 중 사용량을 전혀
-          제한하지 않는 것은 없습니다. Holafly는 핫스팟을 제한하고, eSIM Go의 Unlimited Essential은 하루 고속 데이터 이후 느려지며, Airalo는
+          제한하지 않는 것은 없습니다. Holafly는 핫스팟을 제한하고, eSIM Go의 Unlimited Essential은 하루 고속 데이터 한도를 다 쓰면 속도가 느려지며, Airalo는
           공정 사용 정책을 적용하고, Sakura Mobile은 요금제 기간에 따라 핫스팟을 제한합니다. 무제한은 속도 제한이 없어서가 아니라 남은
-          용량을 신경 쓰지 않으려고 사는 것입니다.
+          데이터 용량을 신경 쓰지 않아도 되기 때문에 선택하는 것입니다.
         </>,
         <>
-          <strong>전화번호가 필요한가?</strong> 일본 번호로 SMS를 받거나 전화를 받아야 할 때만 필요합니다. 예약을 확인하는 식당, 병원,
-          집주인 같은 경우입니다. 이 페이지의 업체 중 일본 번호와 국내 통화가 포함된 Voice + Data eSIM을 제공하는 곳은 Sakura Mobile뿐이며,
+          <strong>전화번호가 필요한가?</strong> 일본 번호로 SMS를 받거나 전화를 받아야 할 때만 필요합니다. 식당 예약 확인이나 병원·집주인과의
+          연락 같은 경우입니다. 이 페이지의 업체 중 일본 번호와 국내 통화가 포함된 Voice + Data eSIM을 제공하는 곳은 Sakura Mobile뿐이며,
           클룩을 포함한 나머지는 모두 모바일 데이터 전용이라 한국 번호는 다른 SIM에 그대로 둡니다.
         </>,
         <>
-          <strong>테더링을 할 것인가?</strong> 노트북이나 동행자와 연결을 나눠 쓴다면 표시 가격보다 핫스팟 조건이 더 중요합니다. 먼저
+          <strong>테더링을 할 것인가?</strong> 노트북이나 동행자의 기기와 인터넷을 공유한다면 표시 가격보다 핫스팟 조건이 더 중요합니다. 먼저
           Holafly의 하루 1 GB 공유 한도를 확인하세요.
         </>,
         <>
@@ -559,7 +567,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       intro: (
         <>
           조건은 두 가지이고 각각 1분이면 확인할 수 있으며, 둘 중 하나라도 맞지 않으면 이 페이지의 나머지 내용은 소용이 없습니다. 공항
-          입국장이 아니라 결제 전에 확인하세요.
+          입국장에서가 아니라 결제 전에 확인하세요.
         </>
       ),
       steps: [
@@ -577,7 +585,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
           title: "SIM 잠금이 해제되어 있나?",
           desc: (
             <>
-              통신사 SIM 잠금이 해제되지 않은 휴대폰은 두 번째 프로필을 받지 않을 수 있으며, 이는 eSIM 업체가 아니라 가입한 통신사에 문의해야
+              통신사 SIM 잠금이 해제되지 않은 휴대폰은 두 번째 eSIM을 설치하지 못할 수 있으며, 이는 eSIM 업체가 아니라 가입한 통신사에 문의해야
               하는 문제입니다. 그러니 공항 입국장이 아니라 출국 전에 문의하세요. 미국에서 판매된 아이폰 14 이후 모델은 eSIM 전용이고 잠금
               해제 상태로 판매되므로 따로 할 일이 없습니다.
             </>
@@ -597,10 +605,10 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       h2: "레딧(Reddit)에서 보는 Airalo, 일본에서 쓸 만할까?",
       paras: [
         <>
-          쉽게 쓰는 기본 선택으로는 그렇지만, 최저가는 아닙니다. 정가 기준으로{" "}
-          {f.airalo7 ? `${f.airalo7.name}이 ${f.airalo7.price}` : ""}
-          {f.simbye7 ? `로 Simbye ${f.simbye7.name} ${f.simbye7.price}보다 비쌉니다` : ""}({f.dates.prices} 확인). 무제한 요금제는 하루
-          3 GB 이후 1 Mbps로 느려집니다. 일본용은 출국 전에 자체 앱으로 설치하고 도착 후 켜면 되며, 일본 페이지에 주 통신망으로 SoftBank가
+          사용하기 쉬운 기본 선택이지만, 최저가는 아닙니다. 정가 기준으로{" "}
+          {f.airalo7 ? `Airalo ${f.airalo7.name}이 ${f.airalo7.price}` : ""}
+          {f.simbye7 ? `으로 Simbye ${f.simbye7.name} ${f.simbye7.price}보다 비쌉니다` : ""}({f.dates.prices} 확인). 무제한 요금제는 하루
+          3 GB 이후 1 Mbps로 느려집니다. 일본 요금제는 출국 전에 Airalo 앱으로 설치하고 도착 후 켜면 되며, 일본 페이지에 주 통신망으로 SoftBank가
           나와 있습니다. 최저 요금이 {f.fromLabel("airalo")}이라, 가장 저렴하지는 않아도 부담 없이 시작할 수 있습니다.
         </>,
         <>
@@ -615,11 +623,11 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       label: "무제한 데이터라면",
       h2: "무제한 데이터라면: Holafly",
       paras: [
-        <>Holafly는 무제한 요금제만 제공하며, 그것이 장점입니다. 가격이 정해져 있고, 바쁜 여행 중에 남은 용량을 볼 필요가 없습니다.</>,
+        <>Holafly는 무제한 요금제만 제공한다는 점이 장점입니다. 가격이 정해져 있고, 바쁜 여행 중에 남은 용량을 볼 필요가 없습니다.</>,
         <>
-          가격이 바뀐 부분: Holafly는 더 이상 일본 무제한 데이터를 가장 싸게 사는 방법이 아닙니다. 가장 저렴한 무제한 요금제가{" "}
+          가격 변화: Holafly는 더 이상 일본 무제한 요금제 중 가장 저렴한 선택이 아닙니다. 가장 저렴한 무제한 요금제가{" "}
           {f.unlFrom("holafly")}으로, eSIM Go {f.unlFrom("esimgo")}, Airalo {f.unlFrom("airalo")}보다 비쌉니다. 노트북 테더링이나 동행자와
-          공유할 계획이라면 하루 1 GB 핫스팟 한도도 확인하세요. Holafly가 쓰는 SoftBank 망은 도시 밖에서 Docomo보다 조금 약합니다.
+          공유할 계획이라면 하루 1 GB 핫스팟 한도도 확인하세요. Holafly가 쓰는 SoftBank 망은 도시 외 지역에서 Docomo보다 통신 가능 범위가 조금 좁습니다.
         </>,
       ],
       cta: "Airalo 무제한 eSIM 보기 →",
@@ -635,11 +643,11 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       h2: "저예산 선택: eSIM Go",
       paras: [
         <>
-          eSIM Go(소비자용 브랜드 Breeze)는 최저 요금이 {f.fromLabel("esimgo")}으로 Airalo보다 저렴하고, breezesim.com의 일본 페이지에는 지원
-          통신망으로 NTT docomo가 나와 있습니다({f.dates.spec} 확인). docomo는 도시 밖에서 가장 넓은 지역에 연결되는 통신망입니다.
+          eSIM Go(소비자용 브랜드 Breeze)는 최저 요금이 {f.fromLabel("esimgo")}로 Airalo보다 저렴하고, breezesim.com의 일본 페이지에는 지원
+          통신망으로 NTT docomo가 나와 있습니다({f.dates.spec} 확인). docomo는 도시 외 지역에서 통신 가능 범위가 가장 넓은 통신망입니다.
         </>,
         <>
-          지도와 메신저가 주로 필요한 1~2주 여행이라면, 낮은 최저 요금과 docomo 망이라는 조합이 eSIM Go를 고를 이유입니다. 일본 전화번호가
+          지도와 메신저가 주로 필요한 1~2주 여행이라면, 낮은 최저 요금과 docomo 망이라는 조합이 eSIM Go를 선택할 이유입니다. 일본 전화번호가
           필요하거나 한 달 이상 머문다면 Sakura Mobile을 보세요.
         </>,
       ],
@@ -650,8 +658,8 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       h2: "왜 일본 eSIM으로 Simbye를 추천할까?",
       body: (
         <>
-          가격 확인 결과 때문입니다. 최저 요금이 {f.fromLabel("simbye")}으로 eSIM Go의 {f.fromLabel("esimgo")}보다 저렴하고, 가격 정보에는{" "}
-          {f.network("simbye")}가 나와 있습니다. 모바일 데이터 전용이며 일본 번호는 없습니다.{" "}
+          가격을 비교한 결과입니다. 최저 요금이 {f.fromLabel("simbye")}로 eSIM Go의 {f.fromLabel("esimgo")}보다 저렴하고, 가격 정보에는{" "}
+          {f.network("simbye")}이 이용 통신망으로 나와 있습니다. 모바일 데이터 전용이며 일본 번호는 없습니다.{" "}
           {inlineLink("/guides/esim/simbye-japan-review", `Simbye 자세히${EN} →`)}
         </>
       ),
@@ -667,19 +675,19 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       items: [
         {
           q: "조언: 출국 전에 Airalo를 사라. 지금도 기본 선택으로 맞을까?",
-          a: `맞지만 한 가지 수정이 필요합니다. Airalo는 SoftBank를 주 통신망으로 쓰고 자체 iOS 앱으로 설치합니다. 다만 저렴한 선택은 아닙니다. Airalo는 ${f.from("airalo")}부터이고 eSIM Go는 ${f.from("esimgo")}, Simbye는 ${f.from("simbye")}부터입니다. 가격이 아니라 앱과 고객 지원을 보고 Airalo를 고르세요.`,
+          a: `맞는 조언이지만 가격 면에서 한 가지 수정이 필요합니다. Airalo는 SoftBank를 주 통신망으로 쓰고 자체 iOS 앱으로 설치합니다. 다만 저렴한 선택은 아닙니다. Airalo는 ${f.from("airalo")}부터이고 eSIM Go는 ${f.from("esimgo")}, Simbye는 ${f.from("simbye")}부터입니다. 가격이 아니라 앱과 고객 지원을 보고 Airalo를 고르세요.`,
         },
         {
           q: "조언: 무제한이라면 Holafly. 지금 가격으로도 그럴까?",
-          a: `가격으로는 아닙니다. Holafly의 가장 저렴한 무제한 요금제는 ${f.unlFrom("holafly")}이고, Airalo는 ${f.unlFrom("airalo")}, eSIM Go는 ${f.unlFrom("esimgo")}입니다. 핫스팟도 하루 1 GB로 제한되므로 테더링을 한다면 중요합니다.`,
+          a: `가격만 보면 그렇지 않습니다. Holafly의 가장 저렴한 무제한 요금제는 ${f.unlFrom("holafly")}이고, Airalo는 ${f.unlFrom("airalo")}, eSIM Go는 ${f.unlFrom("esimgo")}입니다. 핫스팟도 하루 1 GB로 제한되므로 테더링을 한다면 중요합니다.`,
         },
         {
           q: "조언: 무제한은 진짜 무제한이다. 약관에는 뭐라고 되어 있을까?",
-          a: "절대적인 상한은 없지만, 고속 데이터를 전혀 제한 없이 제공하는 업체는 없습니다. Holafly는 핫스팟을 하루 1 GB로 제한합니다. eSIM Go의 무제한은 \"Unlimited Essential\"로 하루 고속 데이터 이후 속도가 느려집니다. Airalo는 공정 사용 정책을 적용합니다. Sakura Mobile은 휴대폰 사용은 무제한이지만 요금제 기간에 따라 핫스팟을 제한합니다. ‘무제한’이라는 말이 아니라 사려는 요금제의 약관을 읽으세요.",
+          a: "절대적인 상한은 없지만, 고속 데이터를 전혀 제한 없이 제공하는 업체는 없습니다. Holafly는 핫스팟을 하루 1 GB로 제한합니다. eSIM Go의 무제한은 \"Unlimited Essential\"로 하루 고속 데이터 한도를 다 쓰면 속도가 느려집니다. Airalo는 공정 사용 정책을 적용합니다. Sakura Mobile은 휴대폰 사용은 무제한이지만 요금제 기간에 따라 핫스팟을 제한합니다. ‘무제한’이라는 말이 아니라 가입하려는 요금제의 이용약관을 확인하세요.",
         },
         {
           q: "조언: 지방에 간다면 docomo. 통신망 선택이 중요할까?",
-          a: "방향은 맞습니다. Docomo는 지방에서 가장 넓은 지역에 연결되며, eSIM Go와 Sakura Mobile 모두 docomo 망을 씁니다. Holafly는 SoftBank/KDDI, Airalo는 SoftBank를 주 통신망으로 쓰며(일본 페이지에 이름이 없는 망 두 곳 추가), 도시와 주요 관광 동선에서는 아주 좋습니다. 정말 외진 산간이나 작은 섬에서는 어느 업체를 고르든 신호가 약해집니다.",
+          a: "방향은 맞습니다. Docomo는 지방에서 통신 가능 범위가 가장 넓으며, eSIM Go와 Sakura Mobile 모두 docomo 망을 씁니다. Holafly는 SoftBank/KDDI, Airalo는 SoftBank를 주 통신망으로 쓰며(일본 페이지에 이름이 없는 망 두 곳 추가), 도시와 주요 관광 동선에서는 아주 좋습니다. 정말 외진 산간이나 작은 섬에서는 어느 업체를 고르든 신호가 약해집니다.",
         },
       ],
     },
@@ -692,9 +700,9 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
           <strong>Airalo</strong>는 설치가 쉬운 무난한 기본 선택이지만, 최저가는 아닙니다.
         </>,
         <>
-          세부 사항은 특수한 경우와 한 가지 수정에 있습니다. 예산이 빠듯하거나 여행이 짧다면 {f.from("esimgo")}부터인 eSIM Go가 저렴합니다.
-          한 달 넘게 머물거나 일본 전화번호가 필요하다면 Sakura Mobile을 보세요. 그리고 무제한이라면 당연히 Holafly라는 글을 보았다면, 결정하기
-          전에 가격을 확인하세요. 지금은 Airalo와 eSIM Go 모두 무제한을 더 싸게 제공합니다.
+          다만 예외가 되는 경우와 한 가지 바로잡을 점이 있습니다. 예산이 빠듯하거나 여행이 짧다면 {f.from("esimgo")}부터인 eSIM Go가 저렴합니다.
+          한 달 넘게 머물거나 일본 전화번호가 필요하다면 Sakura Mobile을 보세요. 그리고 &lsquo;무제한이라면 당연히 Holafly&rsquo;라는 조언을 봤다면,
+          결정하기 전에 가격을 확인하세요. 지금은 Airalo와 eSIM Go의 무제한 요금제가 더 저렴합니다.
         </>,
         <>
           어느 곳을 고르든 <strong>출국 전에 사세요</strong>. eSIM은 집의 와이파이로 설치할 수 있지만, 공항 카운터는 줄을 서야 하고 영업
@@ -702,7 +710,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
         </>,
         <>
           입장권, 패스, 공항 이동 등 여행의 다른 예약을 이미 클룩에서 했다면, 같은 결제에서 eSIM도 사는 것이 도착하자마자 인터넷을 쓰는 가장
-          간단한 방법입니다. 위 업체들과 같은 용량대를 제공하지만, 확인된 가격이 없어 순위에는 넣지 않았습니다.
+          간단한 방법입니다. 위 업체들과 비슷한 데이터 용량의 요금제를 제공하지만, 확인된 가격이 없어 순위에는 넣지 않았습니다.
         </>,
       ],
       airaloCta: "Airalo 일본 eSIM 보기 →",
@@ -716,7 +724,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
         holafly: { price: `${f.from("holafly")}부터`, data: "무제한 전용", verdict: "더 이상 가장 저렴한 무제한이 아님" },
         esimgo: { price: `${f.from("esimgo")}부터`, data: "1~100 GB, 무제한", verdict: "Airalo, Holafly보다 저렴하게 시작" },
         sakura: { price: `${f.from("sakura")}부터`, data: "9~90 GB, 무제한", verdict: "장기 체류 또는 일본 번호" },
-        simbye: { price: `${f.from("simbye")}부터`, data: "1~50 GB, 무제한", verdict: "추천, 이 비교에서 최저 요금이 가장 낮음" },
+        simbye: { price: `${f.from("simbye")}부터`, data: "1~50 GB, 무제한", verdict: "추천, 이 비교에서 가장 저렴한 요금부터 시작" },
       },
       klook: {
         name: "클룩 일본 eSIM",
@@ -738,7 +746,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       items: [
         {
           q: "레딧(Reddit)에서는 일본 eSIM으로 어디를 추천하나요?",
-          a: `레딧에 공식 순위는 없습니다. 일본 eSIM 글에서 반복되는 조언은 적게 쓰면 소용량 요금제, 영상이나 테더링을 쓰면 무제한, 일본 번호가 필요할 때만 Sakura Mobile을 사라는 것입니다. 각 업체의 7일 정가(${f.dates.r02} 확인)로 비교하면 두 경우 모두 Simbye가 가장 저렴합니다. ${f.simbye7 ? `${f.simbye7.name} ${f.simbye7.price}` : `${f.from("simbye")}부터`}${f.simbye7Unl ? `, 7일 무제한 ${f.simbye7Unl}` : ""}입니다. Saily는 1 GB / 7일 ${f.saily.gb1d7}, Airalo는 ${f.airalo7 ? `${f.airalo7.name} ${f.airalo7.price}` : `${f.from("airalo")}부터`}${f.jw7 ? `, Japan Wireless eSIM은 5G 무제한 7일 ${f.jw7}` : ""}입니다.`,
+          a: `레딧에 공식 순위는 없습니다. 일본 eSIM 글에서 반복되는 조언은 적게 쓰면 소용량 요금제, 영상이나 테더링을 쓰면 무제한, 일본 번호가 필요할 때만 Sakura Mobile을 사라는 것입니다. 각 업체의 7일 정가(${f.dates.r02} 확인)로 비교하면 두 조건 모두 Simbye가 가장 저렴합니다. ${f.simbye7 ? `${f.simbye7.name} ${f.simbye7.price}` : `${f.from("simbye")}부터`}${f.simbye7Unl ? `, 7일 무제한 ${f.simbye7Unl}` : ""}입니다. Saily는 1 GB / 7일 ${f.saily.gb1d7}, Airalo는 ${f.airalo7 ? `${f.airalo7.name} ${f.airalo7.price}` : `${f.from("airalo")}부터`}${f.jw7 ? `, Japan Wireless eSIM은 5G 무제한 7일 ${f.jw7}` : ""}입니다.`,
         },
         {
           q: "일본 eSIM, 클룩 eSIM과 Airalo 중 어디가 좋나요?",
@@ -746,11 +754,11 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
         },
         {
           q: "일본 eSIM은 어느 통신망이 가장 좋나요?",
-          a: `도시 밖으로 나간다면 docomo입니다. 지방에서 가장 넓은 지역에 연결됩니다. SoftBank와 au(KDDI)는 도시와 주요 관광 동선에서 강합니다. Simbye, eSIM Go, Sakura Mobile의 하루 3 GB 요금제, 클룩의 총용량 요금제가 docomo를 명시하고, Airalo는 SoftBank를 주 통신망으로, Holafly는 KDDI / SoftBank를 표시합니다(각 업체 공식 페이지, ${f.dates.spec}~${f.dates.airaloNet} 확인).`,
+          a: `도시 외 지역에 간다면 docomo입니다. 지방에서 통신 가능 범위가 가장 넓습니다. SoftBank와 au(KDDI)는 도시와 주요 관광 동선에서 강합니다. Simbye, eSIM Go, Sakura Mobile의 하루 3 GB 요금제, 클룩의 총용량 요금제가 docomo를 명시하고, Airalo는 SoftBank를 주 통신망으로, Holafly는 KDDI / SoftBank를 표시합니다(각 업체 공식 페이지, ${f.dates.spec}~${f.dates.airaloNet} 확인).`,
         },
         {
           q: "일본 eSIM 중 진짜 무제한은 어디인가요?",
-          a: `Japan Wireless eSIM의 5G 무제한과 Holafly는 휴대폰 사용에 하루 한도가 없다고 명시하지만, 둘 다 핫스팟은 하루 1 GB로 제한됩니다. 나머지는 하루 고속 데이터를 다 쓰면 느려집니다. 클룩은 10 GB, Saily와 Ubigi는 5 GB, Airalo는 3 GB, Simbye는 2 GB 이후입니다(각 업체 약관, ${f.dates.speed}~${f.dates.r02} 확인). 지도, 전철, 메신저에는 하루 약 1 GB면 되므로 대부분의 여행에는 무제한이 필요 없습니다.`,
+          a: `Japan Wireless eSIM의 5G 무제한과 Holafly는 휴대폰 사용에 하루 한도가 없다고 명시하지만, 둘 다 핫스팟은 하루 1 GB로 제한됩니다. 나머지는 하루 고속 데이터 한도를 다 쓰면 속도가 느려집니다. 클룩은 10 GB, Saily와 Ubigi는 5 GB, Airalo는 3 GB, Simbye는 2 GB 이후입니다(각 업체 약관, ${f.dates.speed}~${f.dates.r02} 확인). 지도, 전철, 메신저에는 하루 약 1 GB면 되므로 대부분의 여행에는 무제한이 필요 없습니다.`,
         },
         {
           q: "일본 여행에 일본 전화번호가 필요한가요?",
@@ -770,7 +778,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
     ],
     banner: {
       title: "설치가 쉬운 기본 선택을 원한다면",
-      desc: `Airalo는 출국 전에 자체 앱으로 설치하며 ${f.fromLabel("airalo")}부터입니다. 최저가는 아니며, Simbye는 ${f.from("simbye")}부터입니다.`,
+      desc: `Airalo는 출국 전에 자체 앱으로 설치할 수 있으며, 요금은 ${f.fromLabel("airalo")}부터입니다. 최저가는 아니며, Simbye는 ${f.from("simbye")}부터입니다.`,
       cta: "Airalo 일본 eSIM 보기 →",
     },
   };

@@ -119,7 +119,7 @@ type Inn = {
   priceNote: string;
 };
 
-const CALENDAR_ONLY = "예약 캘린더에서만 표시";
+const CALENDAR_ONLY = "요금은 예약 캘린더에서만 확인 가능";
 
 const inns: Inn[] = [
   {
@@ -141,7 +141,7 @@ const inns: Inn[] = [
     official: true,
     area: "하코네유모토",
     type: "모든 객실 + 전세탕 2곳",
-    roomBath: "56개 전 객실: 스쿠모강 옆 노천탕(온천수가 아님. 58㎡ 객실만 온천탕)",
+    roomBath: "전 객실 56실: 스쿠모강 옆 노천탕(온천수가 아님. 58㎡ 객실만 온천탕)",
     reservedBath: "전세탕 2곳",
     meals: "석식·조식 포함 플랜 또는 객실만",
     access: "하코네유모토역에서 걸어서 10분 또는 ¥200 셔틀버스",
@@ -173,14 +173,14 @@ const inns: Inn[] = [
     access: "호라이엔 버스 정류장, 또는 고라역에서 셔틀버스로 약 10분",
     station: "고라에서 셔틀버스로 약 10분",
     price: "¥73,920부터",
-    priceNote: "노천탕 객실, 석식·조식 포함, 12월 16일",
+    priceNote: "노천탕이 딸린 객실, 석식·조식 포함, 12월 16일",
   },
   {
     hotel: hakoneRyokanKyuan,
     ja: "弓庵",
     area: "니노타이라(고와쿠다니)",
     type: "모든 객실",
-    roomBath: "10개 전 객실: 노천탕 2실, 반노천탕 8실. 대욕장 없음",
+    roomBath: "총 10실:노천탕 2실, 반노천탕 8실. 대욕장 없음",
     reservedBath: "류진(Ryujin), 40분, 유료, 사전 예약",
     meals: "가이세키 석식과 조식, 일부 객실은 객실 식사",
     access: "조코쿠노모리역 등에서 픽업, 14:30~17:30, 요청 시",
@@ -193,7 +193,7 @@ const inns: Inn[] = [
     ja: "箱根小涌園 天悠",
     area: "니노타이라(고와쿠다니)",
     type: "모든 객실",
-    roomBath: "150개 전 객실: 시가라키야키 욕조의 온천 노천탕",
+    roomBath: "전 객실 150실:시가라키야키 욕조의 온천 노천탕",
     reservedBath: "기재 없음: 객실 노천탕이 개인 온천",
     meals: "다이닝 하코네의 일식·양식 뷔페 또는 코스 요리, 특별실 6실은 객실 석식",
     access: "하코네유모토에서 버스로 약 20분(덴유 정류장), 고라에서 무료 셔틀버스로 약 10분",
@@ -207,7 +207,7 @@ const inns: Inn[] = [
     area: "고라",
     type: "일부 객실 + 전세탕",
     roomBath: "노천탕: 아오이·후지·우메 스위트, 마쓰·쓰바키·스즈카케와 큰 돌 욕조 객실",
-    reservedBath: "전세탕이 있다고 안내합니다. 예약 방법은 문의하세요",
+    reservedBath: "전세탕이 있다고 안내합니다. 예약 방법은 료칸에 직접 문의하세요",
     meals: "석식과 조식, 기본적으로 객실에서",
     access: "고라역에서 걸어서 5분, 또는 전화로 부르는 무료 셔틀버스",
     station: "고라, 도보 5분",
@@ -232,7 +232,7 @@ const inns: Inn[] = [
     ja: "季の湯 雪月花",
     area: "고라",
     type: "모든 객실 + 전세탕 3곳",
-    roomBath: "158개 전 객실: 편백나무 노천탕. 료칸은 객실 노천탕이 온천수가 아니라고 안내합니다",
+    roomBath: "전 객실 158실:편백나무 노천탕. 료칸은 객실 노천탕이 온천수가 아니라고 안내합니다",
     reservedBath: "전세 노천탕 3곳(하나가스미, 간게쓰, 만텐)",
     meals: "레스토랑 2곳: 제철 전골과 일식 코스, 또는 와규 샤부샤부와 스시",
     access: "고라역에서 걸어서 1분",
@@ -277,14 +277,14 @@ const inns: Inn[] = [
     access: "오다와라역에서 무료 셔틀버스, 요청 시 고라역 픽업",
     station: "고라, 요청 시 픽업",
     price: null,
-    priceNote: "예약 검색에서만 표시",
+    priceNote: "요금은 예약 검색에서만 확인 가능",
   },
   {
     hotel: hakoneKaiSengokuhara,
     ja: "界 仙石原",
     area: "센고쿠하라",
     type: "모든 객실",
-    roomBath: "16개 전 객실: 테라스에 개인 노천탕",
+    roomBath: "전 객실 16실:테라스에 개인 노천탕",
     reservedBath: "기재 없음",
     meals: "가이세키 석식",
     access: "고라역에서 차로 약 15분. 셔틀버스 없음",
@@ -299,7 +299,7 @@ const inns: Inn[] = [
     type: "모든 객실",
     roomBath: "모든 객실: 노천탕(트윈, 다다미방, 사우나 스위트 타입)",
     reservedBath: "기재 없음",
-    meals: "요네자와 소고기 샤부샤부와 70분 음료 무제한, 일식 조식",
+    meals: "요네자와규 샤부샤부와 70분간 음료 무제한, 일식 조식",
     access: "하코네유모토에서 하코네 등산버스로 약 30분(다이가타케 하차) 후 걸어서 1분",
     station: "하코네유모토, 버스로 약 30분",
     price: null,
@@ -316,7 +316,7 @@ const inns: Inn[] = [
     access: "도겐다이(로프웨이·유람선)에서 도보, 고라에서 무료 셔틀버스로 약 20분",
     station: "도겐다이(로프웨이), 도보 3분",
     price: "¥45,780부터",
-    priceNote: "노천탕 객실, 뷔페 석식·조식 포함, 12월 16일",
+    priceNote: "노천탕이 딸린 객실, 뷔페 석식·조식 포함, 12월 16일",
   },
 ];
 
@@ -373,14 +373,14 @@ const areaRows = [
   {
     area: "하코네유모토",
     inns: "모든 객실: Tsuki no Yado Sara. 일부 객실: Yoshiike",
-    budget: "조식 포함 ¥50,200(Sara). Yoshiike는 예약 캘린더에서만 표시",
+    budget: "조식 포함 ¥50,200(Sara). Yoshiike는 예약 캘린더에서만 요금 확인 가능",
     fromYumoto: "역에서 걸어서 7~10분",
     bestFor: "늦게 도착하거나 일찍 떠나는 일정. 로망스카의 도착역",
   },
   {
     area: "센고쿠하라",
     inns: "모든 객실: KAI Sengokuhara, Susukinohara Ichinoyu",
-    budget: "예약 캘린더에서만 표시",
+    budget: "요금은 예약 캘린더에서만 확인 가능",
     fromYumoto: "하코네 등산버스로 약 30분",
     bestFor: "조용한 숙박. 버스나 차로만 갈 수 있음",
   },
@@ -396,7 +396,7 @@ const areaRows = [
 const bathTypeRows = [
   {
     kind: "모든 객실에 노천탕",
-    what: "객실 테라스나 발코니에 있고, 밤새 혼자 쓸 수 있습니다",
+    what: "객실 테라스나 발코니에 있고, 숙박하는 동안 언제든 단독으로 이용할 수 있습니다",
     cost: "객실 요금에 포함: 2인 ¥45,200~¥137,500",
     stays: "Sara, Hakone Ginyu, Kyuan, Ten-yu, Karaku, Setsugetsuka, Suiun, KAI Sengokuhara, Susukinohara Ichinoyu(9곳)",
   },
@@ -408,7 +408,7 @@ const bathTypeRows = [
   },
   {
     kind: "료칸에서 예약하는 전세탕(가시키리)",
-    what: "객실과 별도의 욕탕을 한 번 이용하는 동안 잠그고 쓰며, 투숙객 전용",
+    what: "객실과 별도로 마련된 욕탕을 정해진 시간 동안 문을 잠그고 단독으로 이용하며, 투숙객 전용",
     cost: "Hanaori 40분 ¥3,000, Kyuan 40분 유료, Yoshiike 유료",
     stays: "Hanaori(2곳), Karaku(3곳), Setsugetsuka(3곳), Sara(2곳), Yoshiike(2곳, 실내), Kyuan(1곳), Ginyu 스파 21:00~23:00",
   },
@@ -420,19 +420,19 @@ const bathTypeRows = [
   },
   {
     kind: "숙박 없이 이용하는 당일 개인 온천",
-    what: "휴게 공간이 딸린 개인 노천탕 객실, 120분",
-    cost: "객실당 ¥10,400~¥15,400(평일 2인까지 ¥10,400)",
+    what: "휴게 공간과 개인 노천탕이 딸린 객실, 120분",
+    cost: "객실 1실당 ¥10,400~¥15,400(평일 2인까지 ¥10,400)",
     stays: "하코네유모토의 Hakone Yuryo(箱根湯寮, 19실. 료칸이 아닌 당일 온천 시설)",
   },
 ];
 
 const bookingRows: string[][] = [
   ["2026년 12월 16일(수)(비교용)", "¥45,780", "¥137,500", "¥92,400", "¥73,920"],
-  ["2026년 12월 31일(목)", "¥120,920, 남은 객실 3실", "매진", "¥125,400", "노천탕 객실 매진(노천탕 없는 객실과 별관 스위트만 남음)"],
+  ["2026년 12월 31일(목)", "¥120,920, 남은 객실 3실", "매진", "¥125,400", "노천탕이 딸린 객실 매진(노천탕 없는 객실과 별관 스위트만 남음)"],
   ["2027년 1월 2일(토)", "¥95,260", "¥138,500, 해당 타입 남은 객실 1실", "2박 패키지 외 매진", "매진"],
-  ["2027년 1월 13일(수)", "판매 중인 플랜 없음", "판매 중인 플랜 없음", "¥90,200", "노천탕 객실 판매 중"],
-  ["2027년 2월 6일(토)(음력 설날)", "노천탕 객실 매진(노천탕 없는 객실 ¥53,100)", "¥122,000부터", "석식 포함 스탠더드 노천탕 객실 매진", "노천탕 객실 판매 중"],
-  ["2027년 2월 10일(수)", "¥42,720", "¥128,000", "¥91,960(30일 전 예약)", "노천탕 객실 판매 중"],
+  ["2027년 1월 13일(수)", "판매 중인 플랜 없음", "판매 중인 플랜 없음", "¥90,200", "노천탕이 딸린 객실 판매 중"],
+  ["2027년 2월 6일(토)(음력 설날)", "노천탕이 딸린 객실 매진(노천탕 없는 객실 ¥53,100)", "¥122,000부터", "석식 포함 스탠더드 노천탕이 딸린 객실 매진", "노천탕이 딸린 객실 판매 중"],
+  ["2027년 2월 10일(수)", "¥42,720", "¥128,000", "¥91,960(30일 전 예약)", "노천탕이 딸린 객실 판매 중"],
 ];
 
 const faqItems: FaqItem[] = [
@@ -442,19 +442,19 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "하코네 개인 온천 료칸은 1박에 얼마인가요?",
-    a: "2026년 12월 16일(수) 요금을 공식 예약 페이지에 게재한 15곳 중 8곳 기준으로 2인 석식·조식 포함 1박 ¥45,780~¥137,500입니다. 아시노코 호수의 Hanaori ¥45,780, 고라의 Setsugetsuka ¥66,200, 고라의 Suiun ¥87,000, 고라의 Karaku ¥137,500입니다. Hakone Ginyu의 요금표는 시즌에 따라 2인 ¥85,000~¥133,400입니다. 주말, 11월, 연말연시는 더 비쌉니다.",
+    a: "2026년 12월 16일(수) 요금을 공식 예약 페이지에 게재한 15곳 중 8곳 기준으로 2인 석식·조식 포함 1박 ¥45,780~¥137,500입니다. 아시노코 호수의 Hanaori ¥45,780, 고라의 Setsugetsuka ¥66,200, 고라의 Suiun ¥87,000, 고라의 Karaku ¥137,500입니다. Hakone Ginyu의 요금표는 시즌에 따라 2인 ¥85,000~¥133,400입니다. 주말, 11월, 연말연시에는 요금이 더 비쌉니다.",
   },
   {
     q: "개인 온천 료칸에 묵으려면 하코네 어느 지역이 좋나요?",
-    a: "처음 간다면 고라입니다. 15곳 중 6곳이 고라에 있고, 로프웨이로 가는 케이블카가 고라역에서 출발하며, 하코네유모토에서 하코네 등산전차로 40~45분 걸립니다. 객실 노천탕이 있는 가장 저렴한 료칸은 아시노코 호수에 있습니다(Hanaori, 2인 석식 포함 ¥45,780). 이동 시간이 가장 짧은 곳은 하코네유모토로, 신주쿠에서 로망스카로 75분~약 90분이고 Sara는 역에서 걸어서 10분입니다. 조용한 곳을 원하면 센고쿠하라이며, 버스나 차로만 갈 수 있습니다.",
+    a: "처음 간다면 고라입니다. 15곳 중 6곳이 고라에 있고, 로프웨이로 가는 케이블카가 고라역에서 출발하며, 하코네유모토에서 하코네 등산전차로 40~45분 걸립니다. 객실 노천탕이 있는 가장 저렴한 료칸은 아시노코 호수에 있습니다(Hanaori, 2인 석식 포함 ¥45,780). 이동 시간이 가장 짧은 곳은 하코네유모토로, 신주쿠에서 로망스카로 75분에서 약 90분이 걸리고 Sara는 역에서 걸어서 10분입니다. 조용한 곳을 원하면 센고쿠하라이며, 버스나 차로만 갈 수 있습니다.",
   },
   {
     q: "숙박하지 않고 하코네에서 개인 온천을 이용할 수 있나요?",
-    a: `네. 하코네유모토역에서 무료 셔틀버스로 3분 거리인 당일 온천 Hakone Yuryo(箱根湯寮)에서 이용할 수 있습니다. 개인 노천탕 객실이 19실 있고, 2인까지 이용하는 객실은 120분에 평일 ¥10,400, 주말 ¥11,400, 4인까지 이용하는 객실은 ¥12,400~¥15,400입니다. 1개월 전부터 온라인으로 예약하세요. 료칸의 전세탕(가시키리)은 투숙객 전용입니다. ${R03}에 확인했습니다.`,
+    a: `네. 하코네유모토역에서 무료 셔틀버스로 3분 거리인 당일 온천 Hakone Yuryo(箱根湯寮)에서 이용할 수 있습니다. 개인 노천탕이 딸린 객실이 19실 있고, 2인까지 이용하는 객실은 120분에 평일 ¥10,400, 주말 ¥11,400, 4인까지 이용하는 객실은 ¥12,400~¥15,400입니다. 1개월 전부터 온라인으로 예약하세요. 료칸의 전세탕(가시키리)은 투숙객 전용입니다. ${R03}에 확인했습니다.`,
   },
   {
     q: "2027년 1~2월 하코네 료칸은 얼마나 미리 예약해야 하나요?",
-    a: "12월 31일~1월 3일과 음력 설 연휴 주말인 2월 6일이라면 지금 예약하세요. 12월 19일 기준으로 Karaku는 12월 31일이 매진이었고, Hanaori는 2월 6일 노천탕 객실이 매진이었습니다. 1월 중순과 2월 평일은 아직 12월 평일과 비슷한 요금으로 예약할 수 있었습니다. 예를 들어 2월 10일 2인 요금은 Hanaori ¥42,720, Ten-yu ¥91,960이었습니다.",
+    a: "12월 31일~1월 3일과 음력 설 연휴 주말인 2월 6일이라면 지금 예약하세요. 12월 19일 기준으로 Karaku는 12월 31일이 매진이었고, Hanaori는 2월 6일 노천탕이 딸린 객실이 매진이었습니다. 1월 중순과 2월 평일은 아직 12월 평일과 비슷한 요금으로 예약할 수 있었습니다. 예를 들어 2월 10일 2인 요금은 Hanaori ¥42,720, Ten-yu ¥91,960이었습니다.",
   },
 ];
 
@@ -601,10 +601,10 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>객실 노천탕이 있는 하코네 개인 온천 료칸은 고라에 가장 많습니다.</strong> 이 가이드의 15곳 중 6곳이 고라에 있고, 바로 옆 고와쿠다니와 니노타이라에 3곳이 더 있습니다. 2인 석식·조식 포함 1박 요금은 12월 수요일 기준 각 료칸 공식 예약 페이지에서 <strong>¥45,780~¥137,500</strong>입니다(아시노코 호수의 Hanaori ¥45,780, 고라의 Setsugetsuka ¥66,200, 고라의 Karaku ¥137,500). 연말연시는 더 비싸고 가장 먼저 매진됩니다(Hanaori는 12월 31일 ¥120,920, Karaku는 그날 이미 만실). 신주쿠에서 로망스카로 하코네유모토까지 <strong>75분~약 90분</strong>이고, 고라는 하코네 등산전차로 40~45분 더 갑니다.
+            <strong>객실 노천탕이 있는 하코네 개인 온천 료칸은 고라에 가장 많습니다.</strong> 이 가이드의 15곳 중 6곳이 고라에 있고, 바로 옆 고와쿠다니와 니노타이라에 3곳이 더 있습니다. 2인 석식·조식 포함 1박 요금은 12월 수요일 기준 각 료칸 공식 예약 페이지에서 <strong>¥45,780~¥137,500</strong>입니다(아시노코 호수의 Hanaori ¥45,780, 고라의 Setsugetsuka ¥66,200, 고라의 Karaku ¥137,500). 연말연시에는 요금이 더 비싸고 객실도 가장 먼저 매진됩니다(Hanaori는 12월 31일 ¥120,920, Karaku는 그날 이미 만실). 신주쿠에서 로망스카로 하코네유모토까지 <strong>75분에서 약 90분</strong>이 걸리고, 고라는 하코네 등산전차로 40~45분 더 갑니다.
           </p>
           <p className={styles.bodyText}>
-            15곳 중 9곳은 모든 객실에 노천탕이 있습니다. 개인 온천을 한 번만 이용해도 된다면 고와쿠다니 Mikawaya의 가족탕은 투숙객 무료, Hanaori의 반노천 전세탕 2곳은 40분 ¥3,000이고, 숙박 없이 이용하려면 하코네유모토의 Hakone Yuryo가 개인 노천탕 객실 19실을 120분 ¥10,400부터 운영합니다. 모든 욕탕 정보는 각 료칸 공식 사이트에서 {OWN}, {NEW_OWN}, {R03}에 확인했고, 요금은 {PRICE_OWN}, {NEW_OWN}, {R03}에 확인했습니다.
+            15곳 중 9곳은 모든 객실에 노천탕이 있습니다. 개인 온천을 한 번만 이용해도 된다면 고와쿠다니 Mikawaya의 가족탕은 투숙객이 무료로 이용할 수 있고, Hanaori의 반노천 전세탕 2곳은 40분 ¥3,000이고, 숙박 없이 이용하려면 하코네유모토의 Hakone Yuryo가 개인 노천탕이 딸린 객실 19실을 120분 ¥10,400부터 운영합니다. 모든 욕탕 정보는 각 료칸 공식 사이트에서 {OWN}, {NEW_OWN}, {R03}에 확인했고, 요금은 {PRICE_OWN}, {NEW_OWN}, {R03}에 확인했습니다.
           </p>
         </section>
 
@@ -612,7 +612,7 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
           <span className={styles.sectionLabel}>료칸 목록</span>
           <h2 className={styles.sectionTitle}>예산별 하코네 개인 온천 료칸 추천은?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            2인 석식 포함 ¥50,000 미만이면 아시노코 호수의 Hanaori(¥45,780), ¥70,000 미만이면 고라역에서 걸어서 1분인 Setsugetsuka(¥66,200), ¥100,000 미만이면 객실 노천탕이 온천수인 고라의 Suiun(¥87,000) 또는 미야노시타의 Hakone Ginyu(¥85,000부터), 그 이상이면 고라의 Karaku(¥137,500)입니다. 모든 요금은 2026년 12월 16일 각 료칸 공식 예약 페이지 기준입니다.
+            2인 석식 포함 ¥50,000 미만이면 아시노코 호수의 Hanaori(¥45,780), ¥70,000 미만이면 고라역에서 걸어서 1분인 Setsugetsuka(¥66,200), ¥100,000 미만이면 온천수를 쓰는 객실 노천탕이 있는 고라의 Suiun(¥87,000) 또는 미야노시타의 Hakone Ginyu(¥85,000부터), 그 이상이면 고라의 Karaku(¥137,500)입니다. 모든 요금은 2026년 12월 16일 각 료칸 공식 예약 페이지 기준입니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -686,7 +686,7 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
           locale={LOCALE}
           footnote={
             <>
-              로망스카로 신주쿠에서 하코네유모토까지 75분~약 90분입니다. 일주 코스의 시간은{" "}
+              로망스카로 신주쿠에서 하코네유모토까지 75분에서 약 90분이 걸립니다. 일주 코스의 시간은{" "}
               <Link href="/guides/attractions/hakone-day-trip-from-tokyo" hrefLang="en">도쿄에서 하코네 당일치기(영어)</Link>에, 료칸 1박을 끼운 일정은{" "}
               <Link href="/guides/attractions/hakone-2-day-itinerary" hrefLang="en">하코네 1박 2일 일정(영어)</Link>에 정리했습니다.
             </>
@@ -770,7 +770,7 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
             </div>
           </div>
           <p className={styles.bodyText} style={muted}>
-            최종 확인: {R03_CHECKED}. 요금은 2026년 12월 16일(수) 각 료칸 공식 요금입니다({PRICE_OWN}과 {NEW_OWN}에 확인). 소요 시간은 각 료칸 교통 안내 페이지와 하코네 나비 기준입니다. 고라를 거쳐 아시노코 호수로 가는 경우 전차 시간에 Hanaori의 무료 셔틀버스 약 20분이 더해집니다(
+            최종 확인: {R03_CHECKED}. 요금은 2026년 12월 16일(수) 각 료칸 공식 요금입니다({PRICE_OWN}과 {NEW_OWN}에 확인). 소요 시간은 각 료칸 교통 안내 페이지와 하코네 내비(Hakone Navi) 기준입니다. 고라를 거쳐 아시노코 호수로 가는 경우 전차 이동 시간에 Hanaori 무료 셔틀버스 약 20분을 더해야 합니다(
             <a href={HANAORI_ACCESS_URL} target="_blank" rel="noopener noreferrer">ashinoko-hanaori.orixhotelsandresorts.com/access/</a>
             ). 신주쿠에서는 하코네유모토까지 로망스카 시간을 더하세요. 가장 빠른 열차는 75분, 다른 열차는 약 90분입니다. 하코네 등산전차, 케이블카, 로프웨이, 하코네 등산버스는 2일권{" "}
             <Link href="/ko/guides/attractions/hakone-free-pass" style={linkStyle}>하코네 프리패스</Link>로 탈 수 있고, 이즈하코네 버스는 탈 수 없습니다.
@@ -792,7 +792,7 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
         <section className={styles.bodySection} data-placement="hotel-compare" data-product-type="hotel">
           <h2 className={styles.sectionTitle}>같은 날짜로 Trip.com과 아고다에서 비교하기</h2>
           <p className={styles.bodyText}>
-            날짜를 넣고 하코네 숙소 목록을 연 다음, 객실 타입 설명에 노천탕(open-air bath)이나 개인 온천(private onsen)이 적혀 있는지 확인하세요. 요금은 각 사이트의 요금이며 날짜에 따라 달라집니다.
+            날짜를 입력하고 하코네 숙소 목록을 연 다음, 객실 타입 설명에 노천탕(open-air bath)이나 개인 온천(private onsen)이 적혀 있는지 확인하세요. 요금은 각 사이트의 요금이며 날짜에 따라 달라집니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <a href={TRIPCOM} target="_blank" rel={pRel} data-partner="tripcom" className={styles.verdictBtn}>
@@ -810,7 +810,7 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
           <span className={styles.sectionLabel}>료칸 비교</span>
           <h2 className={styles.sectionTitle}>객실 노천탕이 있는 하코네 료칸은 어디인가요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            15곳 중 9곳은 모든 객실에 노천탕이 있습니다: Tsuki no Yado Sara, Hakone Ginyu, Kyuan, Ten-yu, Karaku, Setsugetsuka, Suiun, KAI Sengokuhara, Susukinohara Ichinoyu. Yoshiike, Mikawaya, Gora Kadan, Hanaori, Tensui Saryo는 일부 객실 타입에만 노천탕이 있으므로 료칸만 고르지 말고 객실 타입을 고르세요. Hotel Indigo는 객실 온천탕이 있다고 안내하지만 어느 객실이 노천인지는 밝히지 않습니다. Sara와 Setsugetsuka의 객실 노천탕은 온천이 아닌 데운 물이며, 온천은 대욕장과 전세탕에서 이용합니다.
+            15곳 중 9곳은 모든 객실에 노천탕이 있습니다: Tsuki no Yado Sara, Hakone Ginyu, Kyuan, Ten-yu, Karaku, Setsugetsuka, Suiun, KAI Sengokuhara, Susukinohara Ichinoyu. Yoshiike, Mikawaya, Gora Kadan, Hanaori, Tensui Saryo는 일부 객실 타입에만 노천탕이 있으므로 료칸뿐 아니라 객실 유형까지 확인하세요. Hotel Indigo는 객실 온천탕이 있다고 안내하지만 어느 객실이 노천인지는 밝히지 않습니다. Sara와 Setsugetsuka의 객실 노천탕은 온천수가 아닌 데운 물을 사용하며, 온천은 대욕장과 전세탕에서 이용합니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -887,7 +887,7 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
           <span className={styles.sectionLabel}>욕탕 종류</span>
           <h2 className={styles.sectionTitle}>객실 노천탕과 전세탕(가시키리)은 무엇이 다른가요?</h2>
           <p className={styles.bodyText}>
-            객실 노천탕은 객실에 딸려 있어 밤새 혼자 쓸 수 있고, 전세탕(가시키리)은 객실과 별도의 욕탕을 40~60분 한 번 잠그고 쓰는 방식이며 보통 투숙객 전용입니다. 15곳 중 9곳은 모든 객실에 노천탕이 있고, 9곳은 전세탕, 가족탕 또는 예약제 스파를 운영합니다. 숙박 없이 개인 온천을 이용하려면 Hakone Yuryo입니다.
+            객실 노천탕은 객실에 딸려 있어 숙박하는 동안 언제든 단독으로 이용할 수 있고, 전세탕(가시키리)은 객실과 별도로 마련된 욕탕을 정해진 시간(40~60분) 동안 문을 잠그고 단독으로 이용하는 방식이며 보통 투숙객 전용입니다. 15곳 중 9곳은 모든 객실에 노천탕이 있고, 9곳은 전세탕, 가족탕 또는 예약제 스파를 운영합니다. 숙박 없이 개인 온천을 이용하려면 Hakone Yuryo입니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -929,13 +929,13 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
             숙박하지 않고 하코네에서 개인 온천을 이용할 수 있나요?
           </h3>
           <p className={styles.bodyText}>
-            네. 하코네유모토역에서 무료 셔틀버스로 3분 거리인 당일 온천 Hakone Yuryo(箱根湯寮, 숙박 객실 없음)에서 이용할 수 있습니다. 가덴(Kaden) 동에 휴게실이 딸린 개인 노천탕 객실이 19실 있습니다. 2인까지 이용하는 7실은 평일 ¥10,400, 주말·공휴일 ¥11,400, 4인까지 이용하는 8실은 ¥12,400 / ¥13,400, 더 큰 4실은 ¥14,400 / ¥15,400이며, 모두 객실당 120분 요금이고 타월이 포함됩니다. 연장은 30분 단위입니다. 2026년 12월 26일부터 2027년 1월 3일까지는 매일 주말 요금이 적용됩니다. 1개월 전부터 전날 15:00까지 온라인으로 예약하고, 마지막 입장은 평일 18:00, 주말 19:00입니다. 위 료칸들의 전세탕은 투숙객 전용입니다.
+            네. 하코네유모토역에서 무료 셔틀버스로 3분 거리인 당일 온천 Hakone Yuryo(箱根湯寮, 숙박 객실 없음)에서 이용할 수 있습니다. 가덴관(Kaden)에 휴게실과 개인 노천탕이 딸린 객실이 19실 있습니다. 2인까지 이용하는 7실은 평일 ¥10,400, 주말·공휴일 ¥11,400, 4인까지 이용하는 8실은 ¥12,400 / ¥13,400, 더 큰 4실은 ¥14,400 / ¥15,400이며, 모두 객실 1실당 120분 이용 요금이고 수건이 포함됩니다. 연장은 30분 단위입니다. 2026년 12월 26일부터 2027년 1월 3일까지는 매일 주말 요금이 적용됩니다. 1개월 전부터 전날 15:00까지 온라인으로 예약하고, 마지막 입장은 평일 18:00, 주말 19:00입니다. 위 료칸들의 전세탕은 투숙객 전용입니다.
           </p>
           <p className={styles.bodyText}>
-            개인 온천이 있는 객실은 객실 테라스나 발코니에 노천탕이 있어 숙박하는 동안 언제든 혼자 쓸 수 있습니다. 전세탕(가시키리, 예약제 개인 욕탕)은 객실과 별도의 욕탕을 한 번 잠그고 쓰는 방식입니다. Hanaori는 40분 ¥3,000, Kyuan은 40분이고, Mikawaya는 약 60분 무료이며 예약이 아닌 선착순입니다. 반노천은 지붕이 있고 한쪽이 바깥으로 트인 욕탕입니다. Yoshiike의 예약제 전세탕 2곳은 실내이고, Karaku와 Setsugetsuka는 각각 3곳, Sara는 2곳입니다. Hakone Ginyu는 21:00~23:00에 스파 건물 전체를 예약할 수 있습니다.
+            개인 온천이 있는 객실은 객실 테라스나 발코니에 노천탕이 있어 숙박하는 동안 언제든 단독으로 이용할 수 있습니다. 전세탕(가시키리, 예약제 개인 욕탕)은 객실과 별도로 마련된 욕탕을 정해진 시간 동안 문을 잠그고 단독으로 이용하는 방식입니다. Hanaori는 40분 ¥3,000, Kyuan은 40분이고, Mikawaya는 약 60분 무료이며 예약이 아닌 선착순입니다. 반노천은 지붕이 있고 한쪽이 바깥으로 트인 욕탕입니다. Yoshiike의 예약제 전세탕 2곳은 실내이고, Karaku와 Setsugetsuka는 각각 3곳, Sara는 2곳입니다. Hakone Ginyu는 21:00~23:00에 스파 건물 전체를 예약할 수 있습니다.
           </p>
           <p className={styles.bodyText}>
-            문신이 있거나, 커플·가족 여행이거나, 밤늦게와 새벽에 다시 온천을 즐기고 싶다면 객실 노천탕을 고르세요. 개인 온천을 한 번만 이용해도 된다면 전세탕을 고르면 노천탕 객실 요금을 내지 않아도 됩니다. 하코네의 산 대신 창밖으로 후지산을 보고 싶다면{" "}
+            문신이 있거나, 커플·가족 여행이거나, 밤늦게와 새벽에 다시 온천을 즐기고 싶다면 객실 노천탕을 고르세요. 개인 온천을 한 번만 이용해도 된다면 전세탕을 고르면 노천탕이 딸린 객실 요금을 내지 않아도 됩니다. 하코네의 산 풍경 대신 창밖으로 후지산을 보고 싶다면{" "}
             <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view" hrefLang="en" style={linkStyle}>후지산이 보이는 가와구치코 개인 온천 료칸(영어)</Link>
             에서 가와구치코 호수의 료칸 6곳을 같은 방식으로 비교했습니다.
           </p>
@@ -961,7 +961,7 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
             <li><strong>Setsugetsuka(고라):</strong> 장어·와규 스키야키 석식 플랜(조식 포함) ¥66,200, 조식만 ¥50,600. 이날은 스탠더드 석식 플랜이 판매되지 않았습니다.</li>
             <li><strong>Suiun(고라):</strong> 스탠더드 플랜 석식·조식 포함 ¥87,000, 조식만 ¥79,600, 객실만 ¥70,000.</li>
             <li><strong>Mikawaya(고와쿠다니):</strong> 노천탕이 있는 리뉴얼 객실, 겨울 조기 예약 플랜 석식·조식 포함 ¥73,920. 노천탕 없는 별관 객실은 ¥42,240이었습니다.</li>
-            <li><strong>Hakone Ginyu(미야노시타):</strong> 2인 1실 1인당 ¥42,500~¥66,700, 즉 2인 ¥85,000~¥133,400이며 시즌과 층에 따라 다르고 가이세키 석식, 조식, 서비스료, 세금이 포함됩니다. 12월 31일~1월 3일은 C 요금에 ¥14,300이 추가됩니다.</li>
+            <li><strong>Hakone Ginyu(미야노시타):</strong> 2인 1실 기준 1인당 ¥42,500~¥66,700, 즉 2인 ¥85,000~¥133,400이며 시즌과 층에 따라 다르고 가이세키 석식, 조식, 서비스료, 세금이 포함됩니다. 12월 31일~1월 3일은 C 요금에 ¥14,300이 추가됩니다.</li>
             <li><strong>Kyuan(니노타이라):</strong> 본관 객실 평일 기본 요금 1인 ¥45,000~¥53,000, 2인 ¥90,000~¥106,000.</li>
             <li><strong>Ten-yu(니노타이라):</strong> 12월 16일 뷔페 석식·조식 포함 ¥92,400, 조식만 ¥77,000.</li>
             <li><strong>Karaku(고라):</strong> 12월 16일 동관 디럭스 객실, 무쓰키 석식·조식 포함 ¥137,500.</li>
@@ -980,10 +980,10 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
           <span className={styles.sectionLabel}>문신</span>
           <h2 className={styles.sectionTitle}>개인 온천은 문신이 있어도 되나요?</h2>
           <p className={styles.bodyText}>
-            객실 노천탕이라면 가능합니다. 혼자 쓰는 욕탕이라는 점이 객실 노천탕을 예약하는 가장 큰 이유입니다. 일본정부관광국(JNTO)은 많은 온천이 공용 욕탕에서 문신이 있는 손님을 거절한다고 안내하므로, 대욕장을 이용하기 전에 료칸의 규정을 확인하세요. 규정을 밝힌 료칸은 4곳입니다.
+            객실 노천탕이라면 가능합니다. 단독으로 이용하는 욕탕이라는 점이 객실 노천탕을 예약하는 가장 큰 이유입니다. 일본정부관광국(JNTO)은 많은 온천이 공용 욕탕에서 문신이 있는 손님을 거절한다고 안내하므로, 대욕장을 이용하기 전에 료칸의 규정을 확인하세요. 규정을 밝힌 료칸은 4곳입니다.
           </p>
           <ul className={styles.bodyText}>
-            <li><strong>Yoshiike:</strong> 대욕장에서는 원칙적으로 문신이 있으면 이용할 수 없지만, 10 × 14cm 커버 실 2장으로 가릴 수 있는 문신은 허용합니다. 커버 실은 프런트에서 판매합니다.</li>
+            <li><strong>Yoshiike:</strong> 대욕장에서는 원칙적으로 문신이 있으면 이용할 수 없지만, 10 × 14cm 타투 커버 스티커 2장으로 가릴 수 있는 문신은 허용합니다. 타투 커버 스티커는 프런트에서 판매합니다.</li>
             <li><strong>Mikawaya:</strong> 대욕장은 이용할 수 없습니다. 객실 노천탕이나 가족탕을 이용하세요.</li>
             <li><strong>Gora Kadan:</strong> A4 크기 정도까지의 작은 패션 문신은 허용합니다. 그보다 크면 전세탕을 이용하세요.</li>
             <li><strong>Kyuan:</strong> 대욕장이 없고 FAQ에 문신 규정이 없습니다. 공용 예약제 전세탕을 이용할 예정이라면 문의하세요.</li>
@@ -997,7 +997,7 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
           <span className={styles.sectionLabel}>프리패스</span>
           <h2 className={styles.sectionTitle}>하코네 프리패스로 료칸을 예약할 수 있나요?</h2>
           <p className={styles.bodyText}>
-            아니요. 하코네 프리패스는 교통 패스이며 신주쿠 출발 2일권 ¥7,100입니다({PASS_DATE} 확인). 객실은 별도로 예약합니다. 패스로 이용할 수 있는 것은 대부분의 료칸까지 가는 교통편입니다. 하코네유모토, 미야노시타, 고라까지 하코네 등산전차, Hanaori가 있는 도겐다이까지 케이블카와 로프웨이, 센고쿠하라까지 하코네 등산버스입니다. 이즈하코네 버스는 포함되지 않으며, 고라와 오다와라에서 출발하는 료칸 셔틀버스는 원래 무료입니다. 가격, 이용 범위, 로망스카 추가 요금은{" "}
+            아니요. 하코네 프리패스는 교통 패스이며 신주쿠 출발 2일권 ¥7,100입니다({PASS_DATE} 확인). 객실은 별도로 예약합니다. 프리패스로 대부분의 료칸까지 가는 교통수단을 이용할 수 있습니다. 하코네유모토, 미야노시타, 고라까지 하코네 등산전차, Hanaori가 있는 도겐다이까지 케이블카와 로프웨이, 센고쿠하라까지 하코네 등산버스입니다. 이즈하코네 버스는 포함되지 않으며, 고라와 오다와라에서 출발하는 료칸 셔틀버스는 원래 무료입니다. 가격, 이용 범위, 로망스카 추가 요금은{" "}
             <Link href="/ko/guides/attractions/hakone-free-pass" style={linkStyle}>하코네 프리패스 가격</Link> 가이드에 정리했습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -1011,7 +1011,7 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
           <span className={styles.sectionLabel}>예약 시기</span>
           <h2 className={styles.sectionTitle}>2027년 1~2월은 얼마나 미리 예약해야 하나요?</h2>
           <p className={styles.bodyText}>
-            12월 31일~1월 3일 또는 2월 6일 주말에 묵는다면 지금 예약하세요. 12월 19일 각 료칸 공식 예약 페이지에서 Karaku는 12월 31일 매진, 1월 2일은 Mikawaya 매진, Ten-yu는 2박 패키지만 남았고, Hanaori는 2월 6일(토) 노천탕 객실이 매진이었습니다. 2월 6일은 2027년 음력 설날입니다(홍콩은 2월 6~9일 공휴일). 1월 중순과 2월 평일은 아직 12월 평일과 비슷한 요금으로 예약할 수 있었습니다.
+            12월 31일~1월 3일 또는 2월 6일 주말에 묵는다면 지금 예약하세요. 12월 19일 각 료칸 공식 예약 페이지에서 Karaku는 12월 31일 매진, 1월 2일은 Mikawaya 매진, Ten-yu는 2박 패키지만 남았고, Hanaori는 2월 6일(토) 노천탕이 딸린 객실이 매진이었습니다. 2월 6일은 2027년 음력 설날입니다(홍콩은 2월 6~9일 공휴일). 1월 중순과 2월 평일은 아직 12월 평일과 비슷한 요금으로 예약할 수 있었습니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1067,7 +1067,7 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
           <span className={styles.sectionLabel}>가족 여행</span>
           <h2 className={styles.sectionTitle}>아이와 함께 하코네 료칸에 묵을 수 있나요?</h2>
           <p className={styles.bodyText}>
-            대부분 가능하며, 객실 노천탕이 있으면 가족이 함께 온천을 즐길 수 있습니다. Gora Kadan은 나이 제한이 없고 아기 침대, 전기 포트 등 유아용품을 빌려줍니다. Mikawaya는 어린이 메뉴가 있지만 유아용품은 없습니다. Yoshiike는 예약할 때 아이의 나이를 묻고, 어린이 식사는 성인 메뉴에 맞춥니다. Kyuan은 아이도 환영하지만 엘리베이터가 없습니다. Susukinohara Ichinoyu는 어린이 식사가 있고, KAI Sengokuhara는 6세까지 침대를 함께 쓸 수 있습니다. 새로 추가한 2곳은 성인용입니다. Suiun은 중학생 이상만 숙박할 수 있고, Tensui Saryo 별관은 초등학생 이하 어린이가 숙박할 수 없습니다. {FIRST_READ}, {OWN}, {NEW_OWN}에 확인했습니다.
+            대부분 가능하며, 객실 노천탕이 있으면 가족이 함께 온천을 즐길 수 있습니다. Gora Kadan은 나이 제한이 없고 아기 침대, 전기 포트 등 유아용품을 빌려줍니다. Mikawaya는 어린이 메뉴가 있지만 유아용품은 없습니다. Yoshiike는 예약할 때 아이의 나이를 묻고, 어린이 식사는 성인 메뉴에 맞춥니다. Kyuan은 아이도 환영하지만 엘리베이터가 없습니다. Susukinohara Ichinoyu는 어린이 식사가 있고, KAI Sengokuhara는 6세까지 침대를 함께 쓸 수 있습니다. 새로 추가한 2곳은 어린이 숙박에 제한이 있습니다. Suiun은 중학생 이상만 숙박할 수 있고, Tensui Saryo 별관은 초등학생 이하 어린이가 숙박할 수 없습니다. {FIRST_READ}, {OWN}, {NEW_OWN}에 확인했습니다.
           </p>
         </section>
 
@@ -1075,7 +1075,7 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
           <span className={styles.sectionLabel}>시간</span>
           <h2 className={styles.sectionTitle}>하코네 료칸 체크인은 몇 시인가요?</h2>
           <p className={styles.bodyText}>
-            체크인은 Yoshiike와 Hakone Ginyu가 14:00, KAI Sengokuhara가 14:30, Mikawaya·Kyuan·Gora Kadan·Sara·Setsugetsuka·Hotel Indigo가 15:00입니다. 체크아웃은 Yoshiike와 Mikawaya가 10:00, Hakone Ginyu·KAI Sengokuhara·Kyuan·Gora Kadan·Sara·Setsugetsuka·Hotel Indigo가 11:00입니다. 석식 시간에 맞춰 도착하세요. Yoshiike의 석식 포함 마지막 체크인은 17:00, Kyuan의 체크인 마감은 18:00, Gora Kadan의 석식 시작은 늦어도 19:00입니다.
+            체크인 시간은 Yoshiike와 Hakone Ginyu가 14:00, KAI Sengokuhara가 14:30, Mikawaya·Kyuan·Gora Kadan·Sara·Setsugetsuka·Hotel Indigo가 15:00입니다. 체크아웃 시간은 Yoshiike와 Mikawaya가 10:00, Hakone Ginyu·KAI Sengokuhara·Kyuan·Gora Kadan·Sara·Setsugetsuka·Hotel Indigo가 11:00입니다. 석식 시간에 맞춰 도착하세요. Yoshiike의 석식 포함 마지막 체크인은 17:00, Kyuan의 체크인 마감은 18:00, Gora Kadan의 석식 시작은 늦어도 19:00입니다.
           </p>
         </section>
 
@@ -1088,7 +1088,7 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
             <Link href="/guides/attractions/hakone-day-trip-from-tokyo" hrefLang="en" style={linkStyle}>하코네 당일치기 가이드(영어)</Link>, 1박 전후의 시간대별 일정은{" "}
             <Link href="/guides/attractions/hakone-2-day-itinerary" hrefLang="en" style={linkStyle}>하코네 1박 2일 일정(영어)</Link>을 참고하세요. 더 긴 여행의 한 곳으로 하코네에 들른다면{" "}
             <Link href="/guides/attractions/tokyo-7-day-itinerary" hrefLang="en" style={linkStyle}>도쿄 7일 일정(영어)</Link>은 하코네 1박을 도쿄 근교 여행으로 넣었고,{" "}
-            <Link href="/ko/guides/attractions/japan-winter-itinerary" style={linkStyle}>일본 겨울 여행 일정</Link>은 눈 구경 일정과 함께 묶었습니다. 간사이에서는 고베 근처 아리마 온천에 오후에 개인 온천을 이용하는 료칸 당일 플랜이 있습니다.{" "}
+            <Link href="/ko/guides/attractions/japan-winter-itinerary" style={linkStyle}>일본 겨울 여행 일정</Link>은 눈 구경 일정과 함께 묶었습니다. 간사이에서는 고베 근처 아리마 온천에 오후에 개인 온천을 이용할 수 있는 료칸 당일치기 플랜이 있습니다.{" "}
             <Link href="/guides/attractions/arima-onsen-day-trip" hrefLang="en" style={linkStyle}>아리마 온천 당일치기(영어)</Link> 가이드를 참고하세요.
           </p>
         </section>
@@ -1103,7 +1103,7 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            도쿄에 묵는다면? <Link href="/guides/attractions/spa-laqua-tokyo-tickets" hrefLang="en" style={linkStyle}>스파 라쿠아(Spa LaQua, 영어)</Link>(¥3,500부터)와 <Link href="/guides/attractions/manyo-club-toyosu-tickets" hrefLang="en" style={linkStyle}>만요 클럽 도요스(Manyo Club Toyosu, 영어)</Link>(¥3,850)는 도심의 온천 시설이며, 두 곳 모두 가리지 않은 문신은 입장할 수 없습니다.
+            도쿄에 묵는다면? <Link href="/guides/attractions/spa-laqua-tokyo-tickets" hrefLang="en" style={linkStyle}>스파 라쿠아(Spa LaQua, 영어)</Link>(¥3,500부터)와 <Link href="/guides/attractions/manyo-club-toyosu-tickets" hrefLang="en" style={linkStyle}>만요 클럽 도요스(Manyo Club Toyosu, 영어)</Link>(¥3,850)는 도심의 온천 시설이며, 두 곳 모두 문신을 가리지 않으면 입장할 수 없습니다.
           </p>
         </section>
 
@@ -1133,7 +1133,7 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
 
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
-            <h2 className={styles.ctaBannerTitle}>료칸만이 아니라 객실 타입을 고르세요</h2>
+            <h2 className={styles.ctaBannerTitle}>료칸뿐 아니라 객실 유형까지 확인하세요</h2>
             <p className={styles.ctaBannerDesc}>
               15곳 중 5곳은 일부 객실에만 개인 노천탕이 있습니다. 먼저 객실 타입과 날짜를 확인하세요.
             </p>

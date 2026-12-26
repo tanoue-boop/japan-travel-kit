@@ -196,13 +196,22 @@ const simbyeCheaperRows = compareRows.filter(
   (r) => r.cells.airalo && r.cells.simbye && r.cells.simbye.usd < r.cells.airalo.usd
 ).length;
 
-/** "Simbye(4개 행 모두)" or "Simbye 3개 행, 에어알로 1개 행". */
+/** 4 -> "네 가지" (native Korean counter for 1-4, digits above). */
+const koCount = (n: number): string => (n >= 1 && n <= 4 ? `${["한", "두", "세", "네"][n - 1]} 가지` : `${n}가지`);
+
+/** "네 가지 여행 조건 모두" or "네 가지 여행 조건 중 세 가지 조건에서": where Simbye's list price is lower. */
+const simbyeScope =
+  simbyeCheaperRows === compareRows.length
+    ? `${koCount(compareRows.length)} 여행 조건 모두`
+    : `${koCount(compareRows.length)} 여행 조건 중 ${koCount(simbyeCheaperRows)} 조건에서`;
+
+/** "Simbye(네 가지 조건 모두)" or "Simbye 세 가지 조건, 에어알로 한 가지 조건". */
 function winnerSummary(): string {
   const counts = new Map<string, number>();
   for (const r of compareRows) if (r.winner) counts.set(COL_NAME[r.winner], (counts.get(COL_NAME[r.winner]) ?? 0) + 1);
   const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
-  if (sorted.length === 1) return `${sorted[0][0]}(${compareRows.length}개 행 모두)`;
-  return sorted.map(([n, c]) => `${n} ${c}개 행`).join(", ");
+  if (sorted.length === 1) return `${sorted[0][0]}(${koCount(compareRows.length)} 조건 모두)`;
+  return sorted.map(([n, c]) => `${n} ${koCount(c)} 조건`).join(", ");
 }
 
 const usd = (c: Cell): string => (c ? formatUsd(c.usd) : "—");
@@ -272,7 +281,7 @@ const pros = [
 const cons = [
   "데이터 전용(음성 통화와 SMS 없음)",
   "eSIM을 지원하는 휴대폰 필요",
-  `위 표의 같은 여행 조건 ${compareRows.length}개 행 중 ${simbyeCheaperRows}개 행에서 Simbye보다 비쌈`,
+  `위 가격 비교표의 ${simbyeScope} Simbye보다 비쌈`,
 ];
 
 const whoFor = [
@@ -298,7 +307,7 @@ const whoFor = [
   },
   {
     title: "짧고 데이터를 적게 쓰는 여행",
-    desc: `에어알로의 소용량 요금제는 ${FROM}부터이며 며칠 동안 지도와 메신저를 쓰기에 맞습니다. 더 많은 데이터가 필요하다면 위쪽 표를 비교하세요.`,
+    desc: `에어알로의 소용량 요금제는 ${FROM}부터이며 며칠간 지도와 메신저를 사용하기에 적합합니다. 더 많은 데이터가 필요하다면 위쪽 표를 비교하세요.`,
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="10" />
@@ -323,13 +332,13 @@ const setupSteps = [
   },
   {
     title: "일본에 도착하면 연결",
-    desc: "에어알로 회선을 켜고 모바일 데이터 회선으로 선택한 뒤, 이 회선의 데이터 로밍을 켜세요. 이용 기간은 설치한 때가 아니라 eSIM이 일본에서 처음 통신망에 연결될 때 시작됩니다.",
+    desc: "에어알로 회선을 켜고 모바일 데이터용 회선으로 설정한 뒤, 이 회선의 데이터 로밍을 켜세요. 이용 기간은 설치한 때가 아니라 eSIM이 일본에서 처음 통신망에 연결될 때 시작됩니다.",
   },
 ];
 
 const FAQ_GOOD: FaqItem = {
   q: "에어알로는 일본에서 쓰기 좋은가요?",
-  a: `네, 하루 1~3 GB 정도를 쓰는 일본 여행이라면 좋습니다. 에어알로의 일본 eSIM(Moshi Moshi)은 SoftBank 5G를 쓰는 데이터 전용 eSIM이고 KDDI와 Rakuten도 이용 가능한 통신망이며, 요금은 ${planPrice(A_FROM)}부터 7일 무제한(하루 3 GB까지 고속) ${mmUsd(null, 7)}까지입니다(에어알로 일본 페이지, ${AIRALO_READ_ON} 확인). 전화번호가 없으므로 통화는 WhatsApp이나 LINE으로 해야 하고, 가장 저렴하지도 않습니다. 이 페이지의 같은 여행 조건 ${compareRows.length}개 행 중 ${simbyeCheaperRows}개 행에서 Simbye의 정가가 더 낮습니다.`,
+  a: `네, 하루 1~3 GB 정도를 쓰는 일본 여행이라면 좋습니다. 에어알로의 일본 eSIM(Moshi Moshi)은 데이터 전용 eSIM으로, SoftBank 5G를 주 통신망으로 사용하며 KDDI와 Rakuten 통신망도 이용할 수 있습니다. 요금은 ${planPrice(A_FROM)}부터 7일 무제한(하루 3 GB까지 고속) ${mmUsd(null, 7)}까지입니다(에어알로 일본 페이지, ${AIRALO_READ_ON} 확인). 전화번호가 없으므로 통화는 WhatsApp이나 LINE으로 해야 하고, 가장 저렴하지도 않습니다. 가격 비교표의 ${simbyeScope} Simbye의 정가가 더 낮습니다.`,
 };
 const FAQ_WHICH: FaqItem = {
   q: "일본에서는 에어알로 eSIM 중 무엇을 사야 하나요? Moshi Moshi와 Asialink 비교",
@@ -337,7 +346,7 @@ const FAQ_WHICH: FaqItem = {
 };
 const FAQ_CHEAPER: FaqItem = {
   q: "에어알로는 일본에서 Simbye나 클룩 eSIM보다 저렴한가요?",
-  a: `아니요, 정가 기준으로는 아닙니다. 7일 7 GB는 에어알로 ${usd(R7.cells.airalo)}, Simbye ${usd(R7.cells.simbye)}, Japan Wireless eSIM ${usd(R7.cells.jw)}이고, 14일 무제한은 에어알로 ${usd(U14.cells.airalo)}, Simbye ${usd(U14.cells.simbye)}, Japan Wireless eSIM ${usd(U14.cells.jw)}입니다. 행별 최저가는 ${winnerSummary()}이며, Simbye는 코드 ${SIMBYE_DISCOUNT_CODE}를 입력하면 ${SIMBYE_DISCOUNT_PERCENT}% 더 할인됩니다. 클룩 eSIM 가격은 날짜에 따라 달라지므로 여행별 가격은 클룩 상품 페이지에서 확인하세요(가격 ${pricesCheckedAt} 확인).`,
+  a: `아니요, 정가 기준으로는 아닙니다. 7일 7 GB는 에어알로 ${usd(R7.cells.airalo)}, Simbye ${usd(R7.cells.simbye)}, Japan Wireless eSIM ${usd(R7.cells.jw)}이고, 14일 무제한은 에어알로 ${usd(U14.cells.airalo)}, Simbye ${usd(U14.cells.simbye)}, Japan Wireless eSIM ${usd(U14.cells.jw)}입니다. 각 조건의 최저가는 ${winnerSummary()}이며, Simbye는 코드 ${SIMBYE_DISCOUNT_CODE}를 입력하면 ${SIMBYE_DISCOUNT_PERCENT}% 더 할인됩니다. 클룩 eSIM 가격은 날짜에 따라 달라지므로 여행별 가격은 클룩 상품 페이지에서 확인하세요(가격 ${pricesCheckedAt} 확인).`,
 };
 const FAQ_PRICE: FaqItem = {
   q: "에어알로 일본 요금은 얼마인가요?",
@@ -345,40 +354,40 @@ const FAQ_PRICE: FaqItem = {
 };
 const FAQ_INSTALL: FaqItem = {
   q: "도착 전에 에어알로를 어떻게 설치하나요?",
-  a: "에어알로 앱이나 airalo.com에서 요금제를 산 뒤, 출국 전에 와이파이에 연결한 상태에서 설치가 중간에 끊기지 않도록 eSIM을 설치하세요. 에어알로는 eSIM이 이용 지역의 모바일 통신망에 연결될 때 이용 기간이 시작된다고 안내하므로, 비행 전에 설치해도 이용 일수가 줄지 않습니다. 일본에 도착하면 회선을 켜고 데이터 로밍을 켜세요.",
+  a: "에어알로 앱이나 airalo.com에서 요금제를 산 뒤, 출국 전에 Wi-Fi에 연결한 상태에서 eSIM 설치를 끝까지 완료하세요. 에어알로는 eSIM이 이용 지역의 모바일 통신망에 연결될 때 이용 기간이 시작된다고 안내하므로, 비행 전에 설치해도 이용 일수가 줄지 않습니다. 일본에 도착하면 회선을 켜고 데이터 로밍을 켜세요.",
 };
 const answerFaq: FaqItem[] = [FAQ_GOOD, FAQ_WHICH, FAQ_CHEAPER, FAQ_PRICE, FAQ_INSTALL];
 
 const faqItems: FaqItem[] = [
   {
     q: "에어알로는 믿을 만한가요?",
-    a: "네. 에어알로는 앱과 웹사이트에서 200곳 이상의 국가와 지역용 데이터 요금제를 제공하는 eSIM 스토어이며, 자사 사이트에서 3,000만 명 이상이 선택했다고 밝힙니다. 일본에서는 SoftBank 망을 쓰고, KDDI와 Rakuten도 이용 가능한 통신망입니다.",
+    a: "네. 에어알로는 앱과 웹사이트에서 200곳 이상의 국가와 지역용 데이터 요금제를 제공하는 eSIM 스토어이며, 자사 사이트에서 3,000만 명 이상이 이용했다고 밝힙니다. 일본에서는 SoftBank를 주 통신망으로 사용하며, KDDI와 Rakuten 통신망도 이용할 수 있습니다.",
   },
   {
     q: "일본에서 에어알로 eSIM을 충전할 수 있나요?",
-    a: "네, 충전 패키지가 제공되는 경우 가능합니다. 에어알로 앱에서 사면 휴대폰에 이미 설치된 eSIM에 추가되며, 새 QR 코드를 스캔할 필요가 없습니다. 에어알로 일본 페이지는 이 eSIM을 온라인으로 충전할 수 있다고 설명합니다.",
+    a: "네, 충전 패키지가 제공되는 경우 가능합니다. 에어알로 앱에서 사면 휴대폰에 이미 설치된 eSIM에 추가되며, 새 QR 코드를 스캔할 필요가 없습니다. 에어알로 일본 페이지는 이 eSIM의 데이터를 온라인으로 충전할 수 있다고 설명합니다.",
   },
   {
     q: "iPhone에서 에어알로를 쓸 수 있나요?",
-    a: "네, eSIM을 지원하고 SIM 잠금이 해제된 iPhone이라면 쓸 수 있습니다. 설정 → 셀룰러 → eSIM 추가로 가거나 에어알로 앱에서 설치하세요. 에어알로는 SIM 잠금이 해제되지 않은 단말기에서는 eSIM을 쓸 수 없다고 밝히므로, 먼저 한국에서 쓰는 통신사에 잠금 여부를 확인하세요.",
+    a: "네, eSIM을 지원하고 SIM 잠금이 해제된 iPhone이라면 쓸 수 있습니다. 설정 → 셀룰러 → eSIM 추가로 가거나 에어알로 앱에서 설치하세요. 에어알로는 SIM 잠금이 해제되지 않은 단말기에서는 eSIM을 쓸 수 없다고 밝히므로, 먼저 한국에서 이용 중인 통신사에 잠금 여부를 확인하세요.",
   },
 ];
 
 const worksInJapanFaq: FaqItem[] = [
   {
     q: "에어알로는 일본에서 어떤 통신망을 쓰나요?",
-    a: `에어알로 일본 페이지에서는 SoftBank가 주 통신망이고, 전체 통신망 목록에는 KDDI와 Rakuten도 있습니다(${AIRALO_READ_ON} 확인). 에어알로는 eSIM이 이용 가능 여부와 속도에 따라 이 통신망 사이를 전환할 수 있고, 기기 설정에서 바꿀 수 있다고 안내합니다.`,
+    a: `에어알로 일본 페이지에서는 SoftBank가 주 통신망이고, 전체 통신망 목록에는 KDDI와 Rakuten도 있습니다(${AIRALO_READ_ON} 확인). 에어알로는 eSIM은 통신망 이용 가능 여부와 속도에 따라 통신망을 전환하며, 휴대전화 설정에서 직접 바꿀 수도 있다고 안내합니다.`,
   },
   {
     q: "공항에서 SIM을 사는 것보다 에어알로가 나은가요?",
-    a: "대부분의 여행자에게는 그렇습니다. 공항 SIM은 도착한 뒤 카운터나 자판기를 찾아야 하지만, 에어알로는 출국 전에 사서 설치해 두면 도착 후 바로 연결되고 받으러 갈 것이 없습니다.",
+    a: "대부분의 여행자에게는 그렇습니다. 공항에서 파는 SIM 카드는 도착한 뒤 카운터나 자판기를 찾아야 하지만, 에어알로는 출국 전에 사서 설치해 두면 도착 후 바로 연결되고 받으러 갈 것이 없습니다.",
   },
 ];
 
 const commonIssues = [
   {
     problem: "도착 후 eSIM이 연결되지 않음",
-    fix: "비행기 모드를 켰다가 끄세요. 그래도 신호가 없으면 설정 → 셀룰러(모바일 데이터)에서 에어알로 프로필을 직접 선택하세요.",
+    fix: "비행기 모드를 켰다가 끄세요. 그래도 신호가 없으면 설정 → 셀룰러(모바일 데이터)에서 에어알로 eSIM 회선을 직접 선택하세요.",
   },
   {
     problem: "QR 코드가 스캔되지 않음",
@@ -386,11 +395,11 @@ const commonIssues = [
   },
   {
     problem: "모바일 데이터는 되지만 매우 느림",
-    fix: "APN 설정을 확인하세요. 설정 → 셀룰러 → 셀룰러 데이터 옵션 → APN에서 APN이 에어알로 앱의 정보와 같은지 확인하세요. 또는 휴대폰을 다시 시작하세요.",
+    fix: "APN 설정을 확인하세요. 설정 → 셀룰러 → 셀룰러 데이터 옵션 → APN에서 앱에 안내된 APN 값과 일치하는지 확인하세요. 또는 휴대폰을 다시 시작하세요.",
   },
   {
     problem: "eSIM은 활성 상태인데 인터넷이 안 됨",
-    fix: "에어알로 프로필의 '데이터 로밍'이 켜져 있는지 확인하세요. iPhone은 설정 → 셀룰러 → 에어알로 요금제 → 데이터 로밍 켜기, Android는 설정 → 네트워크 → 모바일 데이터 → 로밍입니다.",
+    fix: "에어알로 eSIM 회선의 '데이터 로밍'이 켜져 있는지 확인하세요. iPhone은 설정 → 셀룰러 → 에어알로 요금제 → 데이터 로밍 켜기, Android는 설정 → 네트워크 → 모바일 데이터 → 로밍입니다.",
   },
 ];
 
@@ -399,7 +408,7 @@ const NEXT_STEP = [
   {
     kind: `eSIM · 코드 ${SIMBYE_DISCOUNT_CODE}로 ${SIMBYE_DISCOUNT_PERCENT}% 할인`,
     title: "Simbye 일본 eSIM",
-    why: `이 링크로 가면 Simbye 일본 요금제에 ${SIMBYE_DISCOUNT_PERCENT}% 할인이 적용됩니다. 에어알로와 GB별로 비교한 결과는 아래 표에 있습니다.`,
+    why: `아래 링크로 Simbye 일본 eSIM 페이지에 들어가면 일본 요금제에 ${SIMBYE_DISCOUNT_PERCENT}% 할인이 적용됩니다. 에어알로와 GB별로 비교한 결과는 아래 표에 있습니다.`,
     cta: "Simbye eSIM 보기 →",
     href: simbyeTrackedUrl(NEXT_STEP_PLACEMENT, TAG),
     klook: false,
@@ -407,7 +416,7 @@ const NEXT_STEP = [
   {
     kind: "eSIM",
     title: "클룩 일본 eSIM",
-    why: "SoftBank 5G 또는 IIJ(Docomo) 모바일 데이터를 입장권, 공항 이동과 같은 클룩 결제에서 함께 예약할 수 있습니다.",
+    why: "SoftBank 5G 또는 IIJ(Docomo) 모바일 데이터를 입장권, 공항 이동 상품 등 클룩에서 다른 상품과 함께 결제할 수 있습니다.",
     cta: "클룩 eSIM 요금제 보기 →",
     href: KLOOK_ESIM_URL,
     klook: true,
@@ -545,9 +554,9 @@ export default function KoAiraloJapanReviewPage({ updated }: { updated: PageUpda
         {/* The answer, before anything else */}
         <p className={styles.bodyText}>
           <strong>하루 1~3 GB 정도면 충분하다면 에어알로(Airalo)는 일본에서 쓰기 좋습니다.</strong> 일본 eSIM(Moshi Moshi) 요금은{" "}
-          {planPrice(A_5GB)}, 7일 10 GB {mmUsd(10, 7)}, 7일 무제한 {UNLIMITED}이며, <strong>SoftBank 5G</strong>를 쓰고 KDDI와
-          Rakuten도 이용 가능한 통신망입니다(에어알로 일본 페이지, {AIRALO_READ_ON} 확인). 무제한 요금제는 하루 3 GB까지 고속이고 그
-          뒤에는 느려지며, Moshi Moshi 요금제에는 전화번호가 없습니다. 가장 저렴하지는 않습니다. 7일 7 GB는 Simbye{" "}
+          {planPrice(A_5GB)}, 7일 10 GB {mmUsd(10, 7)}, 7일 무제한 {UNLIMITED}이며, <strong>SoftBank 5G</strong>를 주 통신망으로
+          사용하며, KDDI와 Rakuten 통신망도 이용할 수 있습니다(에어알로 일본 페이지, {AIRALO_READ_ON} 확인). 무제한 요금제는 하루 3
+          GB까지는 고속 데이터를 제공하고, 이를 초과하면 속도가 느려지며, Moshi Moshi 요금제에는 전화번호가 없습니다. 가장 저렴하지는 않습니다. 7일 7 GB는 Simbye{" "}
           {usd(R7.cells.simbye)}, 에어알로 {usd(R7.cells.airalo)}이고, 7일 무제한은 Simbye {usd(U7.cells.simbye)}, 에어알로{" "}
           {usd(U7.cells.airalo)}입니다.
         </p>
@@ -575,8 +584,8 @@ export default function KoAiraloJapanReviewPage({ updated }: { updated: PageUpda
                     </td>
                     <td colSpan={2}>
                       <strong>
-                        일본만 여행하며 하루 1~3 GB를 쓴다면 좋습니다. 가장 저렴하지는 않으며, 전화번호가 필요하거나 하루 3 GB를 넘게
-                        고속으로 써야 한다면 다른 선택지가 맞습니다.
+                        일본만 여행하며 하루 1~3 GB를 쓴다면 좋습니다. 가장 저렴하지는 않으며, 전화번호가 필요하거나 하루 3 GB를 초과해
+                        고속 데이터를 써야 한다면 다른 선택지가 맞습니다.
                       </strong>
                     </td>
                   </tr>
@@ -593,7 +602,7 @@ export default function KoAiraloJapanReviewPage({ updated }: { updated: PageUpda
                     <td>무제한 7일 {mmUsd(null, 7)}. 하루 3 GB까지 고속, 이후 24시간 초기화 때까지 감속</td>
                   </tr>
                   <tr>
-                    <td className={styles.tdProvider}>하루 3 GB를 넘게 고속으로 사용</td>
+                    <td className={styles.tdProvider}>하루 3 GB를 초과해 고속 데이터를 사용</td>
                     <td>더 맞는 선택지가 있음</td>
                     <td>
                       Japan Wireless eSIM 5G 무제한은 휴대폰 자체 사용에 하루 제한이 없습니다(7일 {usd(U7.cells.jw)}, 핫스팟은 하루
@@ -617,11 +626,10 @@ export default function KoAiraloJapanReviewPage({ updated }: { updated: PageUpda
                     </td>
                   </tr>
                   <tr>
-                    <td className={styles.tdProvider}>같은 일수와 데이터에서 최저가</td>
+                    <td className={styles.tdProvider}>이용 기간과 데이터 용량이 같을 때 최저가</td>
                     <td>아니요</td>
                     <td>
-                      <a href="#airalo-vs-klook-vs-simbye">가격 표</a>의 {compareRows.length}개 행 중 {simbyeCheaperRows}개 행에서
-                      Simbye가 더 저렴
+                      <a href="#airalo-vs-klook-vs-simbye">가격 비교표</a>의 {simbyeScope} Simbye가 더 저렴
                     </td>
                   </tr>
                 </tbody>
@@ -671,7 +679,7 @@ export default function KoAiraloJapanReviewPage({ updated }: { updated: PageUpda
                     </td>
                     <td colSpan={COLS.length + 1}>
                       <strong>가장 저렴한 정가: {winnerSummary()}.</strong> 앱과 앱 안 충전을 원하면 에어알로, 휴대폰에서 하루 제한
-                      없는 5G를 원하면 Japan Wireless eSIM, 입장권이나 공항 이동을 이미 클룩에서 예약했다면 클룩 eSIM을 고르세요.
+                      없는 5G를 원하면 Japan Wireless eSIM, 입장권이나 공항 이동 상품을 이미 클룩에서 예약했다면 클룩 eSIM을 고르세요.
                     </td>
                   </tr>
                   {compareRows.map((row) => (
@@ -705,7 +713,7 @@ export default function KoAiraloJapanReviewPage({ updated }: { updated: PageUpda
             </div>
           </div>
           <p style={noteStyle}>
-            마지막 확인: {LAST_CHECKED}. 각 칸은 그 행의 일수 이상, 데이터 이상인 각 업체의 가장 싼 요금제이며 미국 달러 정가입니다.
+            마지막 확인: {LAST_CHECKED}. 각 칸에는 해당 행의 이용 기간과 데이터 용량 이상인 업체별 최저가 요금제를 표시했으며, 가격은 미국 달러 정가입니다.
             에어알로는{" "}
             <a href={AIRALO_OFFICIAL_URL} target="_blank" rel="noopener noreferrer nofollow">
               airalo.com/japan-esim
@@ -783,8 +791,8 @@ export default function KoAiraloJapanReviewPage({ updated }: { updated: PageUpda
                         일본만 여행한다면 Moshi Moshi입니다. 7일 5 GB는 {mmUsd(5, 7)}로 Asialink의 $10.00보다 싸고, 7일 무제한은{" "}
                         {mmUsd(null, 7)}로 Asialink의 $23.00보다 쌉니다.
                       </strong>{" "}
-                      Asialink나 Discover는 일본이 더 긴 여행의 한 곳일 때만 고르세요. 전화번호가 있는 것은 Discover+뿐이고, 그 번호는
-                      미국 +1 번호입니다.
+                      Asialink나 Discover는 일본 외에 다른 아시아 국가도 함께 여행하는 일정일 때만 선택하세요. 전화번호를 제공하는
+                      요금제는 Discover+뿐이며, 미국 국가번호(+1) 번호입니다.
                     </td>
                   </tr>
                   {AIRALO_LINES.map((l) => (
@@ -938,7 +946,7 @@ export default function KoAiraloJapanReviewPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>개요</span>
           <h2 className={styles.sectionTitle}>에어알로는 어떤 서비스인가요?</h2>
           <p className={styles.bodyText}>
-            에어알로는 200곳 이상의 국가와 지역에서 쓸 수 있는 eSIM 스토어이며, 자사 사이트에서 3,000만 명 이상이 선택했다고 밝힙니다.
+            에어알로는 200곳 이상의 국가와 지역에서 쓸 수 있는 eSIM 스토어이며, 자사 사이트에서 3,000만 명 이상이 이용했다고 밝힙니다.
             자체 통신망을 운영하지는 않습니다. 일본 eSIM은 SoftBank를 주 통신망으로 쓰고 전체 통신망 목록에 KDDI와 Rakuten이
             있으며(에어알로 일본 페이지, {AIRALO_READ_ON} 확인), 앱과 웹사이트에서 데이터 전용 요금제를 제공합니다.
           </p>
@@ -948,15 +956,15 @@ export default function KoAiraloJapanReviewPage({ updated }: { updated: PageUpda
             포함되지 않습니다.
           </p>
           <p className={styles.bodyText}>
-            또 다른 대형 무제한 브랜드인 Holafly는 무제한 데이터만 제공하며, KDDI(au)와 SoftBank 망을 쓰고 핫스팟 데이터는 하루
+            또 다른 대형 eSIM 업체인 Holafly는 무제한 요금제만 제공하며, KDDI(au)와 SoftBank 망을 쓰고 핫스팟 데이터는 하루
             1 GB입니다. 하루 가격과 통신망은{" "}
             <Guide en="/guides/esim/holafly-japan-review" style={accent}>Holafly 일본 리뷰</Guide>에 있습니다. 레딧에서 에어알로가 일본에서
             쓸 만한지, 그리고 Saily, Ubigi, Simbye와 7일 가격을 비교한 내용은{" "}
             <Guide en="/guides/esim/best-esim-japan-reddit" style={accent}>레딧 일본 eSIM 추천</Guide> 요약에 있습니다.
           </p>
           <p className={styles.bodyText}>
-            가장 큰 장점은 간단하다는 점입니다. 출국 전에 사서 설치해 두면, eSIM이 일본에서 처음 통신망에 연결될 때 요금제가 시작됩니다.
-            공항에서 받을 것이 없습니다.
+            가장 큰 장점은 사용이 간편하다는 점입니다. 출국 전에 사서 설치해 두면, eSIM이 일본에서 처음 통신망에 연결될 때 요금제가
+            시작됩니다. 공항에서 따로 수령할 필요가 없습니다.
           </p>
         </section>
 
@@ -1044,13 +1052,13 @@ export default function KoAiraloJapanReviewPage({ updated }: { updated: PageUpda
             달까지의 여행에 적합합니다.
           </p>
           <p className={styles.verdictText}>
-            가격만 보면 가장 저렴하지는 않습니다. 이 페이지 위쪽 비교에서 같은 여행 조건 {compareRows.length}개 행 중{" "}
-            {simbyeCheaperRows}개 행에서 Simbye가 더 저렴합니다. 모든 요금제는 데이터 전용이므로 통화는 WhatsApp이나 LINE으로 해야
+            가격만 보면 가장 저렴하지는 않습니다. 이 페이지 위쪽 가격 비교표의 {simbyeScope} Simbye가 더
+            저렴합니다. 모든 요금제는 데이터 전용이므로 통화는 WhatsApp이나 LINE으로 해야
             합니다.
           </p>
           <p className={styles.verdictText}>
-            최저가를 원한다면 Simbye를 비교하세요. 공항 이동이나 입장권을 클룩에서 예약할 계획이라면 클룩 eSIM도 같은 결제에서 함께 살
-            수 있습니다.
+            최저가를 원한다면 Simbye를 비교하세요. 공항 이동이나 입장권을 클룩에서 예약할 계획이라면 클룩 eSIM도 클룩에서 다른 상품과
+            함께 결제할 수 있습니다.
           </p>
           <a href={AIRALO_VERDICT_URL} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
             에어알로 일본 eSIM 보기 →
@@ -1117,7 +1125,7 @@ export default function KoAiraloJapanReviewPage({ updated }: { updated: PageUpda
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>일본 eSIM 선택지 전체 비교</h2>
-            <p className={styles.ctaBannerDesc}>에어알로를 Holafly, eSIM Go, Sakura Mobile과 가격, 사용 지역, 기능으로 비교했습니다.</p>
+            <p className={styles.ctaBannerDesc}>에어알로를 Holafly, eSIM Go, Sakura Mobile과 가격, 사용 가능 지역, 기능별로 비교했습니다.</p>
             <Link href={localGuide("/guides/esim/best-esim-japan", LOCALE).href} className={styles.ctaBannerBtn}>
               eSIM 전체 비교 보기 →
             </Link>
