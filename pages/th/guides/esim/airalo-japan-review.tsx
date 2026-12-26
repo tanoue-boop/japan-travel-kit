@@ -154,7 +154,7 @@ function jwCell(days: number, gb: number | null): Cell {
     ...JW_ESIM_4G_FIXED.map((p) => ({ usd: p.usd, days: p.days, name: `4G LTE ${p.gb} GB / ${p.days} วัน`, cover: p.gb, unl: false, cap: undefined as string | undefined })),
     ...JW_ESIM_5G_FIXED.map((p) => ({ usd: p.usd, days: p.days, name: `5G ${p.gb} GB / ${p.days} วัน`, cover: p.gb, unl: false, cap: undefined as string | undefined })),
     ...JW_ESIM_4G_UNLIMITED.map((p) => ({ usd: p.usd, days: p.days, name: `4G LTE ไม่จำกัด / ${p.days} วัน`, cover: 3 * p.days, unl: true, cap: "ความเร็วสูงวันละ 3 GB หลังจากนั้น 256 kbps" })),
-    ...JW_ESIM_5G_UNLIMITED.map((p) => ({ usd: p.usd, days: p.days, name: `5G ไม่จำกัด / ${p.days} วัน`, cover: Infinity, unl: true, cap: "ไม่มีเพดานรายวัน (มีนโยบายการใช้งานที่เหมาะสม)" })),
+    ...JW_ESIM_5G_UNLIMITED.map((p) => ({ usd: p.usd, days: p.days, name: `5G ไม่จำกัด / ${p.days} วัน`, cover: Infinity, unl: true, cap: "ไม่มีเพดานรายวัน (ภายใต้นโยบายการใช้งานอย่างเป็นธรรม)" })),
   ];
   const best = all
     .filter((p) => p.days >= days && (gb === null ? p.unl : p.cover >= gb))
@@ -196,14 +196,18 @@ const simbyeCheaperRows = compareRows.filter(
   (r) => r.cells.airalo && r.cells.simbye && r.cells.simbye.usd < r.cells.airalo.usd
 ).length;
 
-/** "Simbye ทั้ง 4 แถว" or "Simbye 3 แถว, Airalo 1 แถว". */
+/** "Simbye ครบทั้ง 4 รายการ" or "Simbye 3 รายการ, Airalo 1 รายการ". */
 function winnerSummary(): string {
   const counts = new Map<string, number>();
   for (const r of compareRows) if (r.winner) counts.set(COL_NAME[r.winner], (counts.get(COL_NAME[r.winner]) ?? 0) + 1);
   const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
-  if (sorted.length === 1) return `${sorted[0][0]} ทั้ง ${compareRows.length} แถว`;
-  return sorted.map(([n, c]) => `${n} ${c} แถว`).join(", ");
+  if (sorted.length === 1) return `${sorted[0][0]} ครบทั้ง ${compareRows.length} รายการ`;
+  return sorted.map(([n, c]) => `${n} ${c} รายการ`).join(", ");
 }
+
+/** "ในทั้ง 4 รายการ" when Simbye is cheaper in every row, otherwise "ใน 3 จาก 4 รายการ". */
+const cheaperIn = (): string =>
+  simbyeCheaperRows === compareRows.length ? `ในทั้ง ${compareRows.length} รายการ` : `ใน ${simbyeCheaperRows} จาก ${compareRows.length} รายการ`;
 
 const usd = (c: Cell): string => (c ? formatUsd(c.usd) : "—");
 
@@ -262,23 +266,23 @@ const H1 = "รีวิว Airalo eSIM ญี่ปุ่น 2026: ราคา
 const DESC = `รีวิว Airalo eSIM ญี่ปุ่น: ราคา ${planPrice(A_FROM)} และ ${planPrice(A_5GB)} ใช้เครือข่าย SoftBank, KDDI และ Rakuten พร้อมเทียบราคากับ Klook eSIM, Simbye และ Sakura Mobile และวิธีตั้งค่า`;
 
 const pros = [
-  "Airalo ระบุว่ามีผู้ใช้มากกว่า 30 ล้านคน",
+  "Airalo ระบุว่ามีผู้ใช้งานมากกว่า 30 ล้านคน",
   "เปิดใช้งานได้ทันทีก่อนเดินทาง",
   `ราคาขั้นต่ำ ${FROM} และมีแพ็กเกจแบบไม่จำกัดด้วย`,
-  "5G บน SoftBank โดยมี KDDI และ Rakuten เป็นเครือข่ายสำรอง",
+  "ใช้ SoftBank 5G เป็นเครือข่ายหลัก และรองรับ KDDI กับ Rakuten",
   "เติมอินเทอร์เน็ตได้ในแอป ไม่ต้องสแกน QR code ใหม่",
 ];
 
 const cons = [
-  "ใช้อินเทอร์เน็ตมือถือได้อย่างเดียว (ไม่มีโทรและ SMS)",
+  "ใช้อินเทอร์เน็ตมือถือได้อย่างเดียว (ไม่รองรับการโทรหรือ SMS)",
   "ต้องใช้มือถือที่รองรับ eSIM",
-  `แพงกว่า Simbye ใน ${simbyeCheaperRows} จาก ${compareRows.length} แถวที่เทียบทริปเดียวกันในตารางด้านบน`,
+  `แพงกว่า Simbye ${cheaperIn()}ที่เปรียบเทียบสำหรับทริปเดียวกันในตารางด้านบน`,
 ];
 
 const whoFor = [
   {
     title: "ผู้เดินทางระยะสั้น",
-    desc: "ทริป 1–4 สัปดาห์ที่ต้องการอินเทอร์เน็ตมือถือมากกว่าการโทร แพ็กเกจ 7 วันและ 30 วันของ Airalo ใช้กับแผนเที่ยวส่วนใหญ่ได้",
+    desc: "ผู้ที่เดินทาง 1–4 สัปดาห์และเน้นใช้อินเทอร์เน็ตมือถือมากกว่าการโทร แพ็กเกจ 7 วันและ 30 วันของ Airalo ใช้กับแผนเที่ยวส่วนใหญ่ได้",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="7" width="20" height="14" rx="2" />
@@ -288,7 +292,7 @@ const whoFor = [
   },
   {
     title: "ผู้ที่ใช้ eSIM ครั้งแรก",
-    desc: "แอป Airalo ทำให้การสแกน QR code และเปิดใช้งานทำได้ง่าย แม้จะไม่เคยใช้ eSIM มาก่อนก็ติดตั้งตามขั้นตอนในแอปได้",
+    desc: "แอป Airalo ช่วยให้ติดตั้ง eSIM ด้วย QR code และเปิดใช้งานได้ง่าย แม้จะไม่เคยใช้ eSIM มาก่อนก็ติดตั้งตามขั้นตอนในแอปได้",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <rect x="5" y="2" width="14" height="20" rx="2" />
@@ -323,21 +327,21 @@ const setupSteps = [
   },
   {
     title: "เชื่อมต่อเมื่อเดินทางถึงญี่ปุ่น",
-    desc: "เปิดสายของ Airalo เลือกเป็นสายสำหรับข้อมูลมือถือ แล้วเปิดโรมมิ่งข้อมูลของสายนี้ ระยะเวลาใช้งานเริ่มนับเมื่อ eSIM เชื่อมต่อเครือข่ายในญี่ปุ่นครั้งแรก ไม่ใช่ตอนติดตั้ง",
+    desc: "เปิดใช้งาน eSIM ของ Airalo แล้วตั้งเป็นสายสำหรับอินเทอร์เน็ตมือถือ จากนั้นเปิดโรมมิ่งข้อมูลของสายนี้ ระยะเวลาใช้งานเริ่มนับเมื่อ eSIM เชื่อมต่อเครือข่ายในญี่ปุ่นครั้งแรก ไม่ใช่ตอนติดตั้ง",
   },
 ];
 
 const FAQ_GOOD: FaqItem = {
   q: "Airalo ใช้ในญี่ปุ่นดีไหม",
-  a: `ดี ถ้าทริปญี่ปุ่นของคุณใช้อินเทอร์เน็ตประมาณวันละ 1–3 GB eSIM ญี่ปุ่นของ Airalo (Moshi Moshi) เป็น eSIM 5G สำหรับอินเทอร์เน็ตมือถืออย่างเดียวบน SoftBank โดยมี KDDI และ Rakuten เป็นเครือข่ายอื่น ราคาตั้งแต่ ${planPrice(A_FROM)} ถึง ${mmUsd(null, 7)} สำหรับแบบไม่จำกัด 7 วัน ซึ่งใช้ความเร็วสูงได้วันละ 3 GB (ตรวจสอบข้อมูลจากหน้าญี่ปุ่นของ Airalo เมื่อ ${AIRALO_READ_ON}) ไม่มีเบอร์โทรศัพท์ จึงต้องโทรผ่าน WhatsApp หรือ LINE และไม่ใช่ตัวเลือกที่ถูกที่สุด เพราะ Simbye มีราคาปกติต่ำกว่าใน ${simbyeCheaperRows} จาก ${compareRows.length} แถวที่เทียบทริปเดียวกันในหน้านี้`,
+  a: `ดี ถ้าทริปญี่ปุ่นของคุณใช้อินเทอร์เน็ตประมาณวันละ 1–3 GB eSIM ญี่ปุ่นของ Airalo (Moshi Moshi) เป็น eSIM 5G สำหรับอินเทอร์เน็ตมือถืออย่างเดียวบน SoftBank และรองรับเครือข่าย KDDI กับ Rakuten ด้วย ราคาตั้งแต่ ${planPrice(A_FROM)} ถึง ${mmUsd(null, 7)} สำหรับแบบไม่จำกัด 7 วัน ซึ่งใช้ความเร็วสูงได้วันละ 3 GB (ตรวจสอบข้อมูลจากหน้าญี่ปุ่นของ Airalo เมื่อ ${AIRALO_READ_ON}) ไม่มีเบอร์โทรศัพท์ จึงต้องโทรผ่าน WhatsApp หรือ LINE และไม่ใช่ตัวเลือกที่ถูกที่สุด เพราะ Simbye มีราคาปกติต่ำกว่า${cheaperIn()}ที่เปรียบเทียบสำหรับทริปเดียวกันในหน้านี้`,
 };
 const FAQ_WHICH: FaqItem = {
   q: "ควรซื้อ eSIM ของ Airalo แบบไหนสำหรับญี่ปุ่น: Moshi Moshi หรือ Asialink",
-  a: `ถ้าทริปนี้ไปญี่ปุ่นประเทศเดียว ให้เลือก Moshi Moshi แพ็กเกจ 5 GB 7 วันราคา ${mmUsd(5, 7)} เทียบกับ $10.00 ของ Asialink และแบบไม่จำกัด 7 วันราคา ${mmUsd(null, 7)} เทียบกับ $23.00 Asialink คุ้มค่ากว่าเฉพาะเมื่อทริปเดียวกันไปประเทศอื่นในเอเชียที่ Asialink ใช้ได้ด้วย ทั้งสองแบบใช้อินเทอร์เน็ตมือถือได้อย่างเดียว และแพ็กเกจไม่จำกัดของทั้งคู่จะลดความเร็วหลังใช้ครบวันละ 3 GB (ตรวจสอบข้อมูลจากหน้าญี่ปุ่นและหน้าเอเชียของ Airalo เมื่อ ${AIRALO_READ_ON})`,
+  a: `ถ้าทริปนี้ไปญี่ปุ่นประเทศเดียว ให้เลือก Moshi Moshi แพ็กเกจ 5 GB 7 วันราคา ${mmUsd(5, 7)} เทียบกับ $10.00 ของ Asialink และแบบไม่จำกัด 7 วันราคา ${mmUsd(null, 7)} เทียบกับ $23.00 Asialink คุ้มค่ากว่าเฉพาะเมื่อในทริปเดียวกันคุณเดินทางไปประเทศอื่นในเอเชียที่ Asialink ใช้ได้ด้วย ทั้งสองแบบใช้อินเทอร์เน็ตมือถือได้อย่างเดียว และแพ็กเกจไม่จำกัดของทั้งคู่จะลดความเร็วหลังใช้ครบวันละ 3 GB (ตรวจสอบข้อมูลจากหน้าญี่ปุ่นและหน้าเอเชียของ Airalo เมื่อ ${AIRALO_READ_ON})`,
 };
 const FAQ_CHEAPER: FaqItem = {
   q: "Airalo ถูกกว่า Simbye หรือ Klook eSIM สำหรับญี่ปุ่นไหม",
-  a: `ไม่ถูกกว่าเมื่อเทียบราคาปกติ สำหรับ 7 วัน 7 GB ราคา Airalo ${usd(R7.cells.airalo)} Simbye ${usd(R7.cells.simbye)} และ Japan Wireless eSIM ${usd(R7.cells.jw)} ส่วนแบบไม่จำกัด 14 วัน ราคา Airalo ${usd(U14.cells.airalo)} Simbye ${usd(U14.cells.simbye)} และ Japan Wireless eSIM ${usd(U14.cells.jw)} ถูกที่สุดในแต่ละแถว: ${winnerSummary()} และโค้ด ${SIMBYE_DISCOUNT_CODE} ของ Simbye ลดเพิ่มอีก ${SIMBYE_DISCOUNT_PERCENT}% ราคา Klook eSIM เปลี่ยนตามวันที่ จึงต้องดูราคาของแต่ละทริปในหน้าสินค้า Klook (ตรวจสอบราคาเมื่อ ${pricesCheckedAt})`,
+  a: `ไม่ถูกกว่าเมื่อเทียบราคาปกติ สำหรับ 7 วัน 7 GB ราคา Airalo ${usd(R7.cells.airalo)} Simbye ${usd(R7.cells.simbye)} และ Japan Wireless eSIM ${usd(R7.cells.jw)} ส่วนแบบไม่จำกัด 14 วัน ราคา Airalo ${usd(U14.cells.airalo)} Simbye ${usd(U14.cells.simbye)} และ Japan Wireless eSIM ${usd(U14.cells.jw)} ถูกที่สุดในแต่ละรายการ: ${winnerSummary()} และโค้ด ${SIMBYE_DISCOUNT_CODE} ของ Simbye ลดเพิ่มอีก ${SIMBYE_DISCOUNT_PERCENT}% ราคา Klook eSIM เปลี่ยนตามวันที่ จึงต้องดูราคาของแต่ละทริปในหน้าสินค้า Klook (ตรวจสอบราคาเมื่อ ${pricesCheckedAt})`,
 };
 const FAQ_PRICE: FaqItem = {
   q: "Airalo สำหรับญี่ปุ่นราคาเท่าไร",
@@ -352,15 +356,15 @@ const answerFaq: FaqItem[] = [FAQ_GOOD, FAQ_WHICH, FAQ_CHEAPER, FAQ_PRICE, FAQ_I
 const faqItems: FaqItem[] = [
   {
     q: "Airalo น่าเชื่อถือไหม",
-    a: "น่าเชื่อถือ Airalo เป็นร้าน eSIM ที่ให้บริการแพ็กเกจอินเทอร์เน็ตมือถือสำหรับกว่า 200 ประเทศและพื้นที่ผ่านแอปและเว็บไซต์ และเว็บไซต์ของ Airalo ระบุว่ามีผู้เลือกใช้มากกว่า 30 ล้านคน ในญี่ปุ่น eSIM ของ Airalo ใช้เครือข่าย SoftBank โดยมี KDDI และ Rakuten เป็นเครือข่ายอื่นที่ใช้ได้",
+    a: "น่าเชื่อถือ Airalo เป็นผู้ให้บริการ eSIM ที่มีแพ็กเกจอินเทอร์เน็ตมือถือสำหรับกว่า 200 ประเทศและพื้นที่ผ่านแอปและเว็บไซต์ และเว็บไซต์ของ Airalo ระบุว่ามีผู้ใช้งานมากกว่า 30 ล้านคน ในญี่ปุ่น eSIM ของ Airalo ใช้เครือข่าย SoftBank และรองรับเครือข่าย KDDI กับ Rakuten ด้วย",
   },
   {
-    q: "เติมอินเทอร์เน็ต eSIM ของ Airalo ในญี่ปุ่นได้ไหม",
+    q: "ซื้อแพ็กเกจอินเทอร์เน็ตเพิ่มสำหรับ eSIM ของ Airalo ในญี่ปุ่นได้ไหม",
     a: "ได้ ถ้ามีแพ็กเกจเติมให้เลือก ซื้อในแอป Airalo แล้วระบบจะเพิ่มเข้าไปใน eSIM ที่อยู่ในมือถืออยู่แล้ว ไม่ต้องสแกน QR code ใหม่ หน้าญี่ปุ่นของ Airalo ระบุว่า eSIM นี้เติมเงินออนไลน์ได้",
   },
   {
     q: "ใช้ Airalo กับ iPhone ได้ไหม",
-    a: "ได้ กับ iPhone ทุกรุ่นที่รองรับ eSIM และไม่ติดล็อกเครือข่าย ไปที่ การตั้งค่า → เซลลูลาร์ → เพิ่ม eSIM หรือติดตั้งจากแอป Airalo Airalo ระบุว่ามือถือที่ติดล็อกเครือข่ายใช้ eSIM ของ Airalo ไม่ได้ จึงควรตรวจสอบกับผู้ให้บริการในไทยก่อน",
+    a: "ได้ ใช้ได้กับ iPhone ทุกรุ่นที่รองรับ eSIM และไม่ติดล็อกเครือข่าย ไปที่ การตั้งค่า → เซลลูลาร์ → เพิ่ม eSIM หรือติดตั้งจากแอป Airalo Airalo ระบุว่ามือถือที่ติดล็อกเครือข่ายใช้ eSIM ของ Airalo ไม่ได้ จึงควรตรวจสอบกับผู้ให้บริการในไทยก่อน",
   },
 ];
 
@@ -371,7 +375,7 @@ const worksInJapanFaq: FaqItem[] = [
   },
   {
     q: "Airalo ดีกว่าซื้อซิมที่สนามบินไหม",
-    a: "สำหรับผู้เดินทางส่วนใหญ่ใช่ ซิมสนามบินต้องหาเคาน์เตอร์หรือตู้จำหน่ายหลังเครื่องลง ส่วน Airalo ซื้อและติดตั้งก่อนเดินทาง แล้วเชื่อมต่อได้เมื่อเดินทางถึง โดยไม่ต้องไปรับอะไร",
+    a: "สำหรับผู้เดินทางส่วนใหญ่ใช่ หากซื้อซิมที่สนามบิน ต้องไปหาเคาน์เตอร์หรือตู้จำหน่ายหลังเครื่องลง ส่วน Airalo ซื้อและติดตั้งก่อนเดินทาง แล้วเชื่อมต่อได้เมื่อเดินทางถึง โดยไม่ต้องไปรับอะไร",
   },
 ];
 
@@ -382,7 +386,7 @@ const commonIssues = [
   },
   {
     problem: "สแกน QR code ไม่ได้",
-    fix: "ตรวจสอบว่ายังไม่เคยสแกนไปแล้ว เพราะ QR code ของ eSIM ใช้ได้ครั้งเดียว เปิดแอป Airalo แล้วแตะ 'My eSIMs' เพื่อหาวิธีติดตั้งแบบอื่น (กรอกรายละเอียดเอง)",
+    fix: "ตรวจสอบว่า QR code นี้ยังไม่เคยถูกสแกนมาก่อน เพราะ QR code ของ eSIM ใช้ได้ครั้งเดียว เปิดแอป Airalo แล้วแตะ 'My eSIMs' เพื่อหาวิธีติดตั้งแบบอื่น (กรอกรายละเอียดเอง)",
   },
   {
     problem: "ใช้อินเทอร์เน็ตได้แต่ช้ามาก",
@@ -407,7 +411,7 @@ const NEXT_STEP = [
   {
     kind: "eSIM",
     title: "Klook eSIM ญี่ปุ่น",
-    why: "อินเทอร์เน็ตมือถือบน SoftBank 5G หรือ IIJ (Docomo) จองในการชำระเงินครั้งเดียวกับตั๋วและการเดินทางจากสนามบินใน Klook",
+    why: "อินเทอร์เน็ตมือถือบน SoftBank 5G หรือ IIJ (Docomo) ซื้อพร้อมตั๋วและบริการเดินทางจากสนามบินของ Klook ได้ในการชำระเงินครั้งเดียว",
     cta: "ดูแพ็กเกจ Klook eSIM →",
     href: KLOOK_ESIM_URL,
     klook: true,
@@ -455,7 +459,7 @@ export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } })
 /** The English page's ProviderPlanTable for Airalo, in Thai. */
 function PlanTable() {
   const provider = getProvider("airalo");
-  const note = (n?: string | null) => (n && n.startsWith("Fair-use") ? "มีนโยบายการใช้งานที่เหมาะสม" : null);
+  const note = (n?: string | null) => (n && n.startsWith("Fair-use") ? "(ภายใต้นโยบายการใช้งานอย่างเป็นธรรม)" : null);
   return (
     <div>
       <div className={styles.tableWrap}>
@@ -543,9 +547,9 @@ export default function ThAiraloJapanReviewPage({ updated }: { updated: PageUpda
       <div className={styles.content}>
         {/* The answer, before anything else */}
         <p className={styles.bodyText}>
-          <strong>Airalo เหมาะกับญี่ปุ่นถ้าวันละประมาณ 1–3 GB เพียงพอสำหรับคุณ:</strong>{" "}
+          <strong>Airalo เหมาะกับการใช้งานในญี่ปุ่น หากคุณใช้อินเทอร์เน็ตวันละประมาณ 1–3 GB:</strong>{" "}
           eSIM ญี่ปุ่นของ Airalo (Moshi Moshi) ราคา {planPrice(A_5GB)}, 10 GB 7 วัน {mmUsd(10, 7)} และแบบไม่จำกัด 7 วัน {UNLIMITED} ใช้เครือข่าย{" "}
-          <strong>SoftBank 5G</strong> โดยมี KDDI และ Rakuten เป็นเครือข่ายอื่น (ตรวจสอบข้อมูลจากหน้าญี่ปุ่นของ Airalo เมื่อ {AIRALO_READ_ON}){" "}
+          <strong>SoftBank 5G</strong> และรองรับเครือข่าย KDDI กับ Rakuten ด้วย (ตรวจสอบข้อมูลจากหน้าญี่ปุ่นของ Airalo เมื่อ {AIRALO_READ_ON}){" "}
           แพ็กเกจไม่จำกัดใช้ความเร็วสูงได้วันละ 3 GB หลังจากนั้นความเร็วลดลง และไม่มีแพ็กเกจ Moshi Moshi ใดที่มีเบอร์โทรศัพท์{" "}
           Airalo ไม่ใช่ตัวเลือกที่ถูกที่สุด สำหรับ 7 วัน 7 GB ราคา Simbye {usd(R7.cells.simbye)} ส่วน Airalo {usd(R7.cells.airalo)} และแบบไม่จำกัด 7 วัน Simbye {usd(U7.cells.simbye)} ส่วน Airalo {usd(U7.cells.airalo)}
         </p>
@@ -593,7 +597,7 @@ export default function ThAiraloJapanReviewPage({ updated }: { updated: PageUpda
                     <td className={styles.tdProvider}>ใช้ความเร็วสูงเกินวันละ 3 GB</td>
                     <td>มีตัวเลือกที่เหมาะกว่า</td>
                     <td>
-                      Japan Wireless eSIM 5G ไม่จำกัด ไม่มีเพดานรายวันบนมือถือ ({usd(U7.cells.jw)} สำหรับ 7 วัน ฮอตสปอตวันละ 1 GB) ส่วนแพ็กเกจไม่จำกัดของ Klook eSIM ใช้ความเร็วสูงได้วันละ 10 GB
+                      Japan Wireless eSIM 5G ไม่จำกัด ไม่จำกัดปริมาณรายวันเมื่อใช้งานบนมือถือ ({usd(U7.cells.jw)} สำหรับ 7 วัน ฮอตสปอตวันละ 1 GB) ส่วนแพ็กเกจไม่จำกัดของ Klook eSIM ใช้ความเร็วสูงได้วันละ 10 GB
                     </td>
                   </tr>
                   <tr>
@@ -606,7 +610,7 @@ export default function ThAiraloJapanReviewPage({ updated }: { updated: PageUpda
                   </tr>
                   <tr>
                     <td className={styles.tdProvider}>ญี่ปุ่นและประเทศอื่นในเอเชียในทริปเดียว</td>
-                    <td>เหมาะ ใช้ Asialink</td>
+                    <td>เหมาะ — เลือกใช้ Asialink</td>
                     <td>
                       eSIM เดียวตลอดทริป แบบไม่จำกัด 7 วัน $23.00 เทียบกับ {mmUsd(null, 7)} ของ Moshi Moshi ที่ใช้ได้เฉพาะญี่ปุ่น (
                       <a href="#moshi-moshi-vs-asialink">ตารางด้านล่าง</a>)
@@ -616,7 +620,7 @@ export default function ThAiraloJapanReviewPage({ updated }: { updated: PageUpda
                     <td className={styles.tdProvider}>ราคาต่ำสุดสำหรับจำนวนวันและอินเทอร์เน็ตเท่ากัน</td>
                     <td>ไม่เหมาะ</td>
                     <td>
-                      Simbye ถูกกว่าใน {simbyeCheaperRows} จาก {compareRows.length} แถวของ <a href="#airalo-vs-klook-vs-simbye">ตารางราคา</a>
+                      Simbye ถูกกว่า{cheaperIn()}ที่เปรียบเทียบใน <a href="#airalo-vs-klook-vs-simbye">ตารางราคา</a>
                     </td>
                   </tr>
                 </tbody>
@@ -666,7 +670,7 @@ export default function ThAiraloJapanReviewPage({ updated }: { updated: PageUpda
                     </td>
                     <td colSpan={COLS.length + 1}>
                       <strong>ราคาปกติต่ำสุด: {winnerSummary()}</strong>{" "}
-                      เลือก Airalo ถ้าต้องการแอปและการเติมอินเทอร์เน็ตในแอป เลือก Japan Wireless eSIM ถ้าต้องการ 5G ที่ไม่มีเพดานรายวันบนมือถือ และเลือก Klook eSIM ถ้าจองตั๋วหรือการเดินทางจากสนามบินใน Klook ไว้แล้ว
+                      เลือก Airalo ถ้าต้องการแอปและการเติมอินเทอร์เน็ตในแอป เลือก Japan Wireless eSIM ถ้าต้องการ 5G ที่ไม่จำกัดปริมาณรายวันเมื่อใช้งานบนมือถือ และเลือก Klook eSIM ถ้าจองตั๋วหรือการเดินทางจากสนามบินใน Klook ไว้แล้ว
                     </td>
                   </tr>
                   {compareRows.map((row) => (
@@ -708,7 +712,7 @@ export default function ThAiraloJapanReviewPage({ updated }: { updated: PageUpda
             <a href="https://simbye.com/products/esim-japan" target="_blank" rel="noopener noreferrer nofollow">
               simbye.com/products/esim-japan
             </a>{" "}
-            เมื่อ {AIRALO_READ_ON} ซึ่งตรงกับข้อมูลราคารายวันของ{" "}
+            เมื่อ {AIRALO_READ_ON} ซึ่งตรงกับข้อมูลราคาที่อัปเดตทุกวันใน{" "}
             <Guide en="/guides/esim/japan-esim-price-tracker">ตัวติดตามราคา eSIM ญี่ปุ่น</Guide> ({pricesCheckedAt}) ส่วน Japan Wireless eSIM ตรวจสอบข้อมูลจาก{" "}
             <a href={JW_ESIM_SRC} target="_blank" rel="noopener noreferrer nofollow">
               japan-wireless.com/esim/choosePlan
@@ -726,7 +730,7 @@ export default function ThAiraloJapanReviewPage({ updated }: { updated: PageUpda
             </KlookLink>
           </div>
           <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.5rem" }}>
-            โค้ด <strong>{SIMBYE_DISCOUNT_CODE}</strong> ลด {SIMBYE_DISCOUNT_PERCENT}% สำหรับ eSIM ทุกแพ็กเกจของ Simbye และปุ่ม Simbye ใส่โค้ดให้อัตโนมัติ ลิงก์พันธมิตร
+            โค้ด <strong>{SIMBYE_DISCOUNT_CODE}</strong> ลด {SIMBYE_DISCOUNT_PERCENT}% สำหรับ eSIM ทุกแพ็กเกจของ Simbye และเมื่อกดปุ่ม Simbye ระบบจะใส่โค้ดให้อัตโนมัติ ลิงก์พันธมิตร
           </p>
           <div className={buyStyles.buttons} style={{ marginTop: "0.75rem" }}>
             <a
@@ -773,7 +777,7 @@ export default function ThAiraloJapanReviewPage({ updated }: { updated: PageUpda
                       <strong>
                         ไปญี่ปุ่นประเทศเดียว: Moshi Moshi 5 GB 7 วัน {mmUsd(5, 7)} เทียบกับ $10.00 ของ Asialink และแบบไม่จำกัด 7 วัน {mmUsd(null, 7)} เทียบกับ $23.00
                       </strong>{" "}
-                      เลือก Asialink หรือ Discover เฉพาะเมื่อญี่ปุ่นเป็นหนึ่งในหลายประเทศของทริป Discover+ เป็นแบบเดียวที่มีเบอร์โทรศัพท์ และเป็นเบอร์ +1 ของสหรัฐอเมริกา
+                      เลือก Asialink หรือ Discover เฉพาะเมื่อทริปนั้นไปหลายประเทศรวมถึงญี่ปุ่น Discover+ เป็นแบบเดียวที่มีเบอร์โทรศัพท์ และเป็นเบอร์ +1 ของสหรัฐอเมริกา
                     </td>
                   </tr>
                   {AIRALO_LINES.map((l) => (
@@ -842,7 +846,7 @@ export default function ThAiraloJapanReviewPage({ updated }: { updated: PageUpda
           <KlookTripPrep
             label="ชำระก่อนเดินทาง"
             heading="มีอะไรอีกบ้างที่ชำระเงินได้ก่อนเดินทางถึง"
-            intro="eSIM ไม่ใช่สิ่งเดียวที่จัดการได้ก่อนเดินทาง การเดินทางจากสนามบินและการนั่งรถไฟใต้ดินในโตเกียวช่วงวันแรกก็จองใน Klook ได้ก่อนขึ้นเครื่อง เลือกรายการที่ตรงกับสนามบินที่คุณจะไปถึง"
+            intro="eSIM ไม่ใช่สิ่งเดียวที่จัดการได้ก่อนเดินทาง บริการเดินทางจากสนามบินและตั๋วรถไฟใต้ดินในโตเกียวสำหรับวันแรกก็จองผ่าน Klook ได้ก่อนขึ้นเครื่อง เลือกรายการที่ตรงกับสนามบินที่คุณจะไปถึง"
             items={payBeforeLand}
             locale={LOCALE}
             headingLevel={3}
@@ -925,7 +929,7 @@ export default function ThAiraloJapanReviewPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>ภาพรวม</span>
           <h2 className={styles.sectionTitle}>Airalo คืออะไร</h2>
           <p className={styles.bodyText}>
-            Airalo เป็นร้าน eSIM ที่ใช้ได้กว่า 200 ประเทศและพื้นที่ และเว็บไซต์ของ Airalo ระบุว่ามีผู้เลือกใช้มากกว่า 30 ล้านคน Airalo ไม่มีเครือข่ายของตัวเอง eSIM ญี่ปุ่นใช้ SoftBank เป็นเครือข่ายหลัก และมี KDDI กับ Rakuten ในรายชื่อเครือข่ายทั้งหมด (ตรวจสอบข้อมูลจากหน้าญี่ปุ่นของ Airalo เมื่อ {AIRALO_READ_ON}) โดยขายแพ็กเกจอินเทอร์เน็ตมือถืออย่างเดียวผ่านแอปและเว็บไซต์
+            Airalo เป็นผู้ให้บริการ eSIM ที่ใช้ได้ในกว่า 200 ประเทศและพื้นที่ และเว็บไซต์ของ Airalo ระบุว่ามีผู้ใช้งานมากกว่า 30 ล้านคน Airalo ไม่มีเครือข่ายของตัวเอง eSIM ญี่ปุ่นใช้ SoftBank เป็นเครือข่ายหลัก และมี KDDI กับ Rakuten ในรายชื่อเครือข่ายทั้งหมด (ตรวจสอบข้อมูลจากหน้าญี่ปุ่นของ Airalo เมื่อ {AIRALO_READ_ON}) โดยขายแพ็กเกจอินเทอร์เน็ตมือถืออย่างเดียวผ่านแอปและเว็บไซต์
           </p>
           <p className={styles.bodyText}>
             สำหรับญี่ปุ่น Airalo ขายแพ็กเกจภายใต้ชื่อ &ldquo;Moshi Moshi&rdquo; มีตั้งแต่ {FROM} ไปจนถึง 20 GB และมีแพ็กเกจไม่จำกัด (7 วัน: {UNLIMITED}) ราคาด้านล่างตรวจสอบเมื่อ {pricesCheckedAt} ทุกแพ็กเกจใช้อินเทอร์เน็ตมือถือได้อย่างเดียว ไม่มีการโทรหรือ SMS
@@ -937,7 +941,7 @@ export default function ThAiraloJapanReviewPage({ updated }: { updated: PageUpda
             <Guide en="/guides/esim/best-esim-japan-reddit" style={accent}>eSIM ญี่ปุ่นที่แนะนำใน Reddit</Guide>
           </p>
           <p className={styles.bodyText}>
-            ข้อดีหลักคือความง่าย: ซื้อและติดตั้งก่อนเดินทาง แล้วแพ็กเกจจะเริ่มนับเมื่อ eSIM เชื่อมต่อเครือข่ายในญี่ปุ่นครั้งแรก ไม่ต้องไปรับอะไรที่สนามบิน
+            ข้อดีหลักคือใช้งานง่าย: ซื้อและติดตั้งก่อนเดินทาง แล้วแพ็กเกจจะเริ่มนับเมื่อ eSIM เชื่อมต่อเครือข่ายในญี่ปุ่นครั้งแรก ไม่ต้องไปรับอะไรที่สนามบิน
           </p>
         </section>
 
@@ -1009,7 +1013,7 @@ export default function ThAiraloJapanReviewPage({ updated }: { updated: PageUpda
             ))}
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            ติดตั้งด้วย QR code ของผู้ให้บริการแทนแอป หรือใช้มือถือ Android? คู่มือ{" "}
+            หากติดตั้งด้วย QR code ของผู้ให้บริการแทนการใช้แอป หรือใช้โทรศัพท์ Android คู่มือ{" "}
             <Guide en="/guides/esim/how-to-set-up-esim-japan" style={accent}>
               วิธีตั้งค่า eSIM สำหรับญี่ปุ่นบน iPhone และ Android
             </Guide>{" "}
@@ -1024,7 +1028,7 @@ export default function ThAiraloJapanReviewPage({ updated }: { updated: PageUpda
             Airalo ญี่ปุ่นเหมาะกับผู้เดินทางที่ต้องการแอปที่เป็นที่รู้จัก ใช้ SoftBank เป็นเครือข่ายหลัก และเติมอินเทอร์เน็ตใน eSIM เดิมได้ สำหรับทริปตั้งแต่ไม่กี่วันถึงหนึ่งเดือน
           </p>
           <p className={styles.verdictText}>
-            ถ้าดูที่ราคาอย่างเดียว Airalo ไม่ใช่ตัวเลือกที่ถูกที่สุด Simbye ถูกกว่าใน {simbyeCheaperRows} จาก {compareRows.length} แถวที่เทียบทริปเดียวกันในตารางด้านบนของหน้านี้ ทุกแพ็กเกจใช้อินเทอร์เน็ตมือถือได้อย่างเดียว จึงต้องโทรผ่าน WhatsApp หรือ LINE
+            ถ้าดูที่ราคาอย่างเดียว Airalo ไม่ใช่ตัวเลือกที่ถูกที่สุด Simbye ถูกกว่า{cheaperIn()}ที่เปรียบเทียบสำหรับทริปเดียวกันในตารางด้านบนของหน้านี้ ทุกแพ็กเกจใช้อินเทอร์เน็ตมือถือได้อย่างเดียว จึงต้องโทรผ่าน WhatsApp หรือ LINE
           </p>
           <p className={styles.verdictText}>
             ถ้าต้องการราคาต่ำที่สุด ให้เทียบกับ Simbye ถ้าคุณจองการเดินทางจากสนามบินหรือตั๋วใน Klook อยู่แล้ว Klook eSIM ช่วยให้ชำระเงินได้ในครั้งเดียว
@@ -1077,7 +1081,7 @@ export default function ThAiraloJapanReviewPage({ updated }: { updated: PageUpda
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            เทียบที่ราคาอย่างเดียว?{" "}
+            ถ้าเทียบเฉพาะราคา?{" "}
             <Guide en="/guides/esim/simbye-japan-review" style={accent}>รีวิว Simbye eSIM ญี่ปุ่น</Guide>{" "}
             มีราคาปกติต่ำสุดที่เทียบในหน้านี้ และ{" "}
             <Guide en="/guides/esim/japan-esim-10-days" style={accent}>eSIM ญี่ปุ่น 10 วัน</Guide>{" "}

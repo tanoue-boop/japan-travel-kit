@@ -337,7 +337,7 @@ const LOCAL_COPY: Record<TranslatedLocale, LocalCopy> = {
     label: "สรุป",
     lead: "นักท่องเที่ยวส่วนใหญ่: Simbye",
     leadRest:
-      " (เชื่อมต่อ {networks} อัตโนมัติ เน็ตอย่างเดียว) เริ่ม {from} ({plan}) ถ้าต้องการเน็ตไม่จำกัดเลือก Airalo Unlimited ถ้าอยู่ยาวหรือต้องการเบอร์โทรญี่ปุ่นเลือก Sakura Mobile เริ่มเดือนละ {monthly}",
+      " (รองรับ {networks} โดยเชื่อมต่ออัตโนมัติ เน็ตอย่างเดียว) เริ่ม {from} ({plan}) ถ้าต้องการเน็ตไม่จำกัดเลือก Airalo Unlimited หากพำนักระยะยาวหรือต้องการหมายเลขโทรศัพท์ญี่ปุ่นเลือก Sakura Mobile เริ่มเดือนละ {monthly}",
     topCta: "ดู Simbye eSIM เริ่ม {from} →",
     colTrip: "ลักษณะการเดินทาง",
     colGet: "eSIM ที่แนะนำ",
@@ -355,7 +355,7 @@ const LOCAL_COPY: Record<TranslatedLocale, LocalCopy> = {
     sakuraGet: "Sakura Mobile ซิมหรือ eSIM รายเดือน Voice + Data (docomo เบอร์ 070/080/090)",
     sakuraPrice: "เดือนละ {monthly} (5 GB) + ค่าเปิดใช้ {activation} ค่าโทรคิดแยก",
     sakuraCta: "สมัคร Sakura →",
-    klookTrip: "อยากจ่ายเป็นเงินบาทในบัญชี Klook เดียวกับที่จองอย่างอื่น",
+    klookTrip: "ต้องการชำระเป็นเงินบาทผ่านบัญชี Klook เดียวกับที่ใช้จองบริการอื่น",
     klookGet: "Klook eSIM ญี่ปุ่น — SoftBank 5G หรือ IIJ (docomo) แชร์ฮอตสปอตได้",
     klookPrice: "ราคาเปลี่ยนแปลงตามวันที่ โดย Klook จะแสดงราคาก่อนชำระเงิน",
     klookCta: "ดู Klook eSIM →",
