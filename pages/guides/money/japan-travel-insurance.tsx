@@ -7,6 +7,7 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { japanTravelInsuranceTripPrep } from "../../../lib/klook-links";
 import EsimPriceCtas from "../../../components/EsimPriceCtas";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 // The same SafetyWing ambassador link the other insurance guides use (components/EsimCta.tsx). Kept
 // local: lib/safetywing-links.ts is not in git yet, and the Vercel build fails on untracked imports.
@@ -366,6 +367,7 @@ export default function JapanTravelInsurancePage({ updated }: { updated: PageUpd
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={PAGE_URL} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={PAGE_URL} />

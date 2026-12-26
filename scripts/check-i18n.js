@@ -950,6 +950,15 @@ const SEARCH_TERMS = {
   // Added 2026-12-16 (TR02): each market's phrasing for travel insurance for Japan — 일본 여행자 보험
   // 추천 (Naver / Google Korea), 日本旅遊保險推薦 (Taiwan / Hong Kong), 日本旅游保险推荐 (Singapore /
   // Malaysia) and ประกันเดินทางญี่ปุ่น (Thailand).
+  // Added 2026-12-27 (TR01): the "is it needed" phrasing, checked 26 Dec 2026: 일본 여행자보험 꼭 필요할까 /
+  // 필수 (brunch, kmoney101), 旅平險 需要保嗎 (funliday), 去日本旅游需要买旅游保险吗, ประกันเดินทางญี่ปุ่น
+  // จำเป็นไหม (trip.com th, dailynews).
+  "/guides/money/japan-travel-insurance": {
+    "zh-tw": "日本旅遊旅平險需要保嗎",
+    "zh-cn": "去日本旅游需要买旅游保险吗",
+    ko: "일본 여행자보험 꼭 필요할까",
+    th: "ประกันเดินทางญี่ปุ่น จำเป็นไหม",
+  },
   "/guides/money/best-travel-insurance-japan": {
     "zh-tw": "日本旅遊保險推薦",
     "zh-cn": "日本旅游保险推荐",

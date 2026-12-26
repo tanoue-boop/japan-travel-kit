@@ -327,7 +327,7 @@ const copy: SkiInsuranceCopy = {
         남는 행위이며, 이 제외 조항이 바로 그런 경우를 위해 있습니다. 여행 전체의 보장은{" "}
         <Link href="/ko/guides/money/best-travel-insurance-japan" style={L}>일본 여행자 보험 추천 가이드</Link>를,
         일본이 여행자 보험 가입을 요구하는지는{" "}
-        <Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>일본 여행자 보험 가입 조건(영어)</Link>을 보세요.
+        <Link href="/ko/guides/money/japan-travel-insurance" style={L}>일본 여행자 보험 가입 조건</Link>을 보세요.
         도쿄에서 하루 다녀온다면{" "}
         <Link href="/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={L}>도쿄에서 갈라 유자와 가는 법</Link>을,
         스키가 아니라 눈놀이라면{" "}
@@ -458,7 +458,7 @@ const copy: SkiInsuranceCopy = {
         구급차는 119입니다. JNTO는 수술, 입원, 귀국 항공편을 포함한 여행자 사례로 ¥7.5 million(750만 엔)과 ¥10 million(1,000만
         엔)을 들고 있습니다. 진료소는 대체로 현금만 받으며, 여행자 보험이 없는 여행자는 전액을 청구받을 수 있습니다. 보험 없이 아프면
         어떤 일이 단계별로 일어나는지, 일본이 여행자 보험 가입을 요구하는지는{" "}
-        <Link href="/guides/money/japan-travel-insurance" hrefLang="en">일본 여행에 여행자 보험이 필요할까(영어)</Link>에 정리했습니다.
+        <Link href="/ko/guides/money/japan-travel-insurance">일본 여행에 여행자 보험이 필요할까</Link>에 정리했습니다.
       </>
     ),
     table: {

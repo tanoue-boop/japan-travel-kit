@@ -108,7 +108,7 @@ const copy: TravelInsuranceCopy = {
       </>,
       <>
         哪些签证要求投保（长期观光停留、数字游民）、拖欠医疗费用对入境审查有什么影响、境外医疗保障额度该选多少，请看{" "}
-        <Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>去日本需要旅游保险吗（英文）</Link>。来源：
+        <Link href="/zh-cn/guides/money/japan-travel-insurance" style={L}>去日本需要旅游保险吗</Link>。来源：
         <a href={MOFA_URL} target="_blank" rel={PLAIN_REL}>外务省 免签入境</a>、
         <a href={MHLW_URL} target="_blank" rel={PLAIN_REL}>厚生劳动省</a>、
         <a href={JNTO_URL} target="_blank" rel={PLAIN_REL}>JNTO</a>。
@@ -231,7 +231,7 @@ const copy: TravelInsuranceCopy = {
     intro: (
       <>
         没有固定金额，最高可达 ¥10 million（1,000 万日元）：JNTO 公布了自行车相撞后 ¥7.5 million、心肌梗塞后 ¥10 million 的案例，均含回国航班。游客不在日本公共健康保险的保障范围内，连门诊费用也由医院自行定价；如果保险不含免垫付服务（由保险公司直接与医院结算），就要自己付款。需要买多少境外医疗额度，请看{" "}
-        <Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>去日本需要旅游保险吗（英文）</Link>。
+        <Link href="/zh-cn/guides/money/japan-travel-insurance" style={L}>去日本需要旅游保险吗</Link>。
       </>
     ),
     table: {

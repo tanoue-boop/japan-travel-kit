@@ -582,7 +582,7 @@ const copy: YenCopy = {
         현금으로 감당할 수 없는 비용이 병원비입니다. JNTO는 진료소는 대체로 현금만 받고 카드는 큰 병원에서만 받는다고 안내하며, ¥7.5
         million(750만 엔)과 ¥10 million(1,000만 엔)의 치료 사례를 공개하고 있습니다. 보험이 필요한지, 보험이 없는 여행자의 첫 진료비는
         얼마인지는{" "}
-        <Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>일본 여행자 보험이 필요할까(영어)</Link>에, 보험료와
+        <Link href="/ko/guides/money/japan-travel-insurance" style={L}>일본 여행자 보험이 필요할까</Link>에, 보험료와
         보험 고르기는{" "}
         <Link href="/ko/guides/money/best-travel-insurance-japan" style={L}>일본 여행자 보험 추천</Link>에 있습니다.
       </>,

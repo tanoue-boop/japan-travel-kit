@@ -553,6 +553,7 @@ A trial edition of 36 guides in Taiwanese Traditional Chinese, under /zh-tw/, wi
 - [日本 eSIM 推薦 心得 2026：Reddit 網友評價 8 家價格比較](https://www.japan-travel-kit.com/zh-tw/guides/esim/best-esim-japan-reddit): 繁體中文 version of https://www.japan-travel-kit.com/guides/esim/best-esim-japan-reddit
 - [日本滑雪 旅遊保險推薦 2026：單板、雪道外與北海道親子滑雪](https://www.japan-travel-kit.com/zh-tw/guides/money/japan-ski-travel-insurance): 繁體中文 version of https://www.japan-travel-kit.com/guides/money/japan-ski-travel-insurance
 - [日本旅遊保險推薦 2026：價格與保障比較](https://www.japan-travel-kit.com/zh-tw/guides/money/best-travel-insurance-japan): 繁體中文 version of https://www.japan-travel-kit.com/guides/money/best-travel-insurance-japan
+- [日本旅遊旅平險需要保嗎？2026 規定與醫療費用](https://www.japan-travel-kit.com/zh-tw/guides/money/japan-travel-insurance): 繁體中文 version of https://www.japan-travel-kit.com/guides/money/japan-travel-insurance
 - [日本旅遊信用卡推薦 2026：澳洲、英國、美國怎麼選](https://www.japan-travel-kit.com/zh-tw/guides/money/best-travel-card-japan): 繁體中文 version of https://www.japan-travel-kit.com/guides/money/best-travel-card-japan
 - [日本景點門票價格 2026：70 張以上門票官方票價比較](https://www.japan-travel-kit.com/zh-tw/guides/attractions/japan-attraction-ticket-prices): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/japan-attraction-ticket-prices
 - [近鐵電車周遊券 2026：1、2、5 日券價格與是否划算](https://www.japan-travel-kit.com/zh-tw/guides/transport/kintetsu-rail-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/kintetsu-rail-pass
@@ -666,6 +667,7 @@ The same 36 guides in Simplified Chinese, under /zh-cn/, with its own entry page
 - [日本 eSIM 推荐 评价 2026：Reddit 网友常提的 8 家价格对比](https://www.japan-travel-kit.com/zh-cn/guides/esim/best-esim-japan-reddit): 简体中文 version of https://www.japan-travel-kit.com/guides/esim/best-esim-japan-reddit
 - [日本滑雪 旅游保险推荐 2026：单板、雪道外与北海道亲子滑雪](https://www.japan-travel-kit.com/zh-cn/guides/money/japan-ski-travel-insurance): 简体中文 version of https://www.japan-travel-kit.com/guides/money/japan-ski-travel-insurance
 - [日本旅游保险推荐 2026：价格与保障比较](https://www.japan-travel-kit.com/zh-cn/guides/money/best-travel-insurance-japan): 简体中文 version of https://www.japan-travel-kit.com/guides/money/best-travel-insurance-japan
+- [去日本旅游需要买旅游保险吗？2026 规定与医疗费用](https://www.japan-travel-kit.com/zh-cn/guides/money/japan-travel-insurance): 简体中文 version of https://www.japan-travel-kit.com/guides/money/japan-travel-insurance
 - [日本旅游银行卡推荐 2026：澳大利亚、英国、美国怎么选](https://www.japan-travel-kit.com/zh-cn/guides/money/best-travel-card-japan): 简体中文 version of https://www.japan-travel-kit.com/guides/money/best-travel-card-japan
 - [日本景点门票价格 2026：70 多张门票官方票价汇总](https://www.japan-travel-kit.com/zh-cn/guides/attractions/japan-attraction-ticket-prices): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/japan-attraction-ticket-prices
 - [近铁周游券 2026：1、2、5 日券价格与是否划算](https://www.japan-travel-kit.com/zh-cn/guides/transport/kintetsu-rail-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/kintetsu-rail-pass
@@ -780,6 +782,7 @@ A trial edition of 32 guides in Korean, under /ko/ (hreflang ko-KR), with its ow
 - [일본 eSIM 추천 후기 2026: 레딧(Reddit)에서 꼽는 8곳 가격 비교](https://www.japan-travel-kit.com/ko/guides/esim/best-esim-japan-reddit): 한국어 version of https://www.japan-travel-kit.com/guides/esim/best-esim-japan-reddit
 - [일본 스키 여행자보험 추천 2026: 스노보드, 오프피스트, 가족 여행](https://www.japan-travel-kit.com/ko/guides/money/japan-ski-travel-insurance): 한국어 version of https://www.japan-travel-kit.com/guides/money/japan-ski-travel-insurance
 - [일본 여행자 보험 추천 2026: 가격·보장 비교](https://www.japan-travel-kit.com/ko/guides/money/best-travel-insurance-japan): 한국어 version of https://www.japan-travel-kit.com/guides/money/best-travel-insurance-japan
+- [일본 여행자보험 꼭 필요할까? 2026 필수 여부·병원비](https://www.japan-travel-kit.com/ko/guides/money/japan-travel-insurance): 한국어 version of https://www.japan-travel-kit.com/guides/money/japan-travel-insurance
 - [일본 여행 카드 추천 2026: 호주·영국·미국별 정리](https://www.japan-travel-kit.com/ko/guides/money/best-travel-card-japan): 한국어 version of https://www.japan-travel-kit.com/guides/money/best-travel-card-japan
 - [일본 관광지 입장료 2026: 입장권 70개 이상 가격 비교](https://www.japan-travel-kit.com/ko/guides/attractions/japan-attraction-ticket-prices): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/japan-attraction-ticket-prices
 - [긴테쓰 레일 패스 2026: 1일, 2일, 5일권 가격과 살 만할까](https://www.japan-travel-kit.com/ko/guides/transport/kintetsu-rail-pass): 한국어 version of https://www.japan-travel-kit.com/guides/transport/kintetsu-rail-pass
@@ -890,6 +893,7 @@ The same 32 guides in Thai, under /th/ (hreflang th-TH), with its own entry page
 - [eSIM ญี่ปุ่น ยี่ห้อไหนดี 2026: รีวิวจาก Reddit เปรียบเทียบราคา 8 ราย](https://www.japan-travel-kit.com/th/guides/esim/best-esim-japan-reddit): ไทย version of https://www.japan-travel-kit.com/guides/esim/best-esim-japan-reddit
 - [ประกันเดินทาง เล่นสกี ญี่ปุ่น 2026: สโนว์บอร์ด นอกเส้นทาง และทริปครอบครัวฮอกไกโด](https://www.japan-travel-kit.com/th/guides/money/japan-ski-travel-insurance): ไทย version of https://www.japan-travel-kit.com/guides/money/japan-ski-travel-insurance
 - [ประกันเดินทางญี่ปุ่น 2026: ที่ไหนดี เทียบราคา](https://www.japan-travel-kit.com/th/guides/money/best-travel-insurance-japan): ไทย version of https://www.japan-travel-kit.com/guides/money/best-travel-insurance-japan
+- [ประกันเดินทางญี่ปุ่น จำเป็นไหม 2026: ข้อกำหนดและค่ารักษาพยาบาล](https://www.japan-travel-kit.com/th/guides/money/japan-travel-insurance): ไทย version of https://www.japan-travel-kit.com/guides/money/japan-travel-insurance
 - [บัตรเที่ยวญี่ปุ่น บัตรไหนดี 2026: ออสเตรเลีย อังกฤษ อเมริกา](https://www.japan-travel-kit.com/th/guides/money/best-travel-card-japan): ไทย version of https://www.japan-travel-kit.com/guides/money/best-travel-card-japan
 - [ราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น 2026: เทียบตั๋ว 70+ รายการ](https://www.japan-travel-kit.com/th/guides/attractions/japan-attraction-ticket-prices): ไทย version of https://www.japan-travel-kit.com/guides/attractions/japan-attraction-ticket-prices
 - [Kintetsu Rail Pass 2026: ราคา 1, 2, 5 วัน และคุ้มไหม](https://www.japan-travel-kit.com/th/guides/transport/kintetsu-rail-pass): ไทย version of https://www.japan-travel-kit.com/guides/transport/kintetsu-rail-pass

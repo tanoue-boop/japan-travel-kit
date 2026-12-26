@@ -272,7 +272,7 @@ const copy: SkiInsuranceCopy = {
         有三个容易忽略的条件，而且都写在保险公司自己的措辞里，不是评测者的意见。<strong>正规雪道内</strong>：SafetyWing 的清单写明双板与单板滑雪“在雪道外不予承保”。<strong>佩戴头盔</strong>：条款要求按项目要求佩戴头盔等适当安全装备，未使用适当安全装备的事故不予承保。<strong>遵守当地指引</strong>：承保清单不包括“违反当地滑雪学校或当地主管机构指引”的滑雪；在日本，这指的不是笼统的鲁莽行为，而是巡逻队和闸门制度。
       </>,
       <>
-        第三个条件在实际中最重要，因为日本的雪场会公布规则，并每天开关闸门。在二世谷钻过绳索出去，并不是理赔人员可以酌情认定的模糊情形，而是留下违反雪场公开规则的记录，这条除外条款正是为这种情况而设。整趟旅行的保障，请看<Link href="/zh-cn/guides/money/best-travel-insurance-japan" style={L}>日本旅游保险推荐指南</Link>；日本是否要求购买旅游保险，请看<Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>日本旅游保险投保要求（英文）</Link>。如果从东京当天往返，请看<Link href="/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={L}>东京到 GALA 汤泽怎么去</Link>；如果是玩雪而不是滑雪，请看<Link href="/zh-cn/guides/attractions/tokyo-snow-day-trip" style={L}>东京出发玩雪一日游</Link>指南。如果住在札幌，<Link href="/zh-cn/guides/attractions/sapporo-ski-day-trip" style={L}>札幌滑雪一日游</Link>指南比较了手稻 Teine、喜乐乐 Kiroro 和留寿都。
+        第三个条件在实际中最重要，因为日本的雪场会公布规则，并每天开关闸门。在二世谷钻过绳索出去，并不是理赔人员可以酌情认定的模糊情形，而是留下违反雪场公开规则的记录，这条除外条款正是为这种情况而设。整趟旅行的保障，请看<Link href="/zh-cn/guides/money/best-travel-insurance-japan" style={L}>日本旅游保险推荐指南</Link>；日本是否要求购买旅游保险，请看<Link href="/zh-cn/guides/money/japan-travel-insurance" style={L}>日本旅游保险投保要求</Link>。如果从东京当天往返，请看<Link href="/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={L}>东京到 GALA 汤泽怎么去</Link>；如果是玩雪而不是滑雪，请看<Link href="/zh-cn/guides/attractions/tokyo-snow-day-trip" style={L}>东京出发玩雪一日游</Link>指南。如果住在札幌，<Link href="/zh-cn/guides/attractions/sapporo-ski-day-trip" style={L}>札幌滑雪一日游</Link>指南比较了手稻 Teine、喜乐乐 Kiroro 和留寿都。
       </>,
     ],
   },
@@ -359,7 +359,7 @@ const copy: SkiInsuranceCopy = {
     h2: "在日本看病要多少钱？该打哪个电话？",
     intro: (
       <>
-        叫救护车请拨 119。JNTO 举出的旅客案例（含手术、住院和回国航班）为 ¥7.5 million（750 万日元）和 ¥10 million（1,000 万日元）。诊所一般只收现金，没有旅游保险的旅客可能要支付全额。没有保险时生病会依次发生什么，以及日本是否要求购买旅游保险，整理在<Link href="/guides/money/japan-travel-insurance" hrefLang="en">去日本旅游需要买旅游保险吗（英文）</Link>。
+        叫救护车请拨 119。JNTO 举出的旅客案例（含手术、住院和回国航班）为 ¥7.5 million（750 万日元）和 ¥10 million（1,000 万日元）。诊所一般只收现金，没有旅游保险的旅客可能要支付全额。没有保险时生病会依次发生什么，以及日本是否要求购买旅游保险，整理在<Link href="/zh-cn/guides/money/japan-travel-insurance">去日本旅游需要买旅游保险吗</Link>。
       </>
     ),
     table: {

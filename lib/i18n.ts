@@ -1301,6 +1301,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "เช่า Pocket WiFi ญี่ปุ่น 2026: เริ่มต้นวันละ ¥830 เทียบราคา",
     thLabel: "Pocket WiFi ญี่ปุ่น",
   },
+  // Added 2026-12-27 (task jtk-20261227-TR01): "Do you need travel insurance for Japan?" (English page
+  // 1,210 GSC impressions in 28 days, joint first among untranslated pages with wise-vs-revolut-japan).
+  // Titles carry each market's "is it needed" phrasing (일본 여행자보험 꼭 필요할까 / 필수 / 병원비,
+  // 旅平險 需要保嗎 / 醫療費用, 需要买旅游保险吗 / 医疗费用, จำเป็นไหม / ค่ารักษาพยาบาล) so they do not
+  // compete with best-travel-insurance-japan (추천, 推薦, 推荐, ที่ไหนดี).
+  {
+    en: "/guides/money/japan-travel-insurance",
+    zhTw: "/zh-tw/guides/money/japan-travel-insurance",
+    zhTitle: "日本旅遊旅平險需要保嗎？2026 規定與醫療費用",
+    zhLabel: "日本旅遊旅平險需要保嗎",
+    zhCn: "/zh-cn/guides/money/japan-travel-insurance",
+    zhCnTitle: "去日本旅游需要买旅游保险吗？2026 规定与医疗费用",
+    zhCnLabel: "去日本旅游需要买旅游保险吗",
+    ko: "/ko/guides/money/japan-travel-insurance",
+    koTitle: "일본 여행자보험 꼭 필요할까? 2026 필수 여부·병원비",
+    koLabel: "일본 여행자보험 꼭 필요할까",
+    th: "/th/guides/money/japan-travel-insurance",
+    thTitle: "ประกันเดินทางญี่ปุ่น จำเป็นไหม 2026: ข้อกำหนดและค่ารักษาพยาบาล",
+    thLabel: "ประกันเดินทางญี่ปุ่น จำเป็นไหม",
+  },
   // Added 2026-12-26 (task jtk-20261226-TR01): Airalo Japan eSIM review (English page 1,081 GSC
   // impressions at 9.8 in 28 days). Korean writes the brand 에어알로(Airalo) as airalo.com/ko does;
   // zh-tw / zh-cn / th keep the Latin "Airalo" with 評價 / 测评 / รีวิว (airalo.com/zh-TW, /th).

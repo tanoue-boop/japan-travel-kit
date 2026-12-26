@@ -109,7 +109,7 @@ const copy: TravelInsuranceCopy = {
       </>,
       <>
         哪些簽證要求投保（觀光長期停留、數位遊牧）、積欠醫療費用對入境審查有什麼影響、海外醫療要買多少額度，請看{" "}
-        <Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>去日本需要旅遊保險嗎（英文）</Link>。出處：
+        <Link href="/zh-tw/guides/money/japan-travel-insurance" style={L}>去日本需要旅遊保險嗎</Link>。出處：
         <a href={MOFA_URL} target="_blank" rel={PLAIN_REL}>外務省 免簽入境</a>、
         <a href={MHLW_URL} target="_blank" rel={PLAIN_REL}>厚生勞動省</a>、
         <a href={JNTO_URL} target="_blank" rel={PLAIN_REL}>JNTO</a>。
@@ -232,7 +232,7 @@ const copy: TravelInsuranceCopy = {
     intro: (
       <>
         沒有固定金額，最高可達 ¥10 million（1,000 萬日圓）：JNTO 公布自行車相撞後 ¥7.5 million、心肌梗塞後 ¥10 million 的案例，均含返國班機。旅客不在日本公共健康保險的保障範圍內，連門診費用也由醫院自行訂定；保險不含免墊付醫療費用服務時，須自行付款。需要買多少海外醫療額度，請看{" "}
-        <Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>去日本需要旅遊保險嗎（英文）</Link>。
+        <Link href="/zh-tw/guides/money/japan-travel-insurance" style={L}>去日本需要旅遊保險嗎</Link>。
       </>
     ),
     table: {

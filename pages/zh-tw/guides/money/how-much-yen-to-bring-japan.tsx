@@ -480,7 +480,7 @@ const copy: YenCopy = {
       </>,
       <>
         有一項費用是現金無法應付的：醫院。JNTO 說明診所通常只收現金，只有大型醫院接受刷卡，並列出 ¥7.5 million（750 萬日圓）與 ¥10 million（1,000 萬日圓）的治療案例。是否需要保險、沒有保險的旅客第一次看診要花多少，請見
-        <Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>去日本需要旅遊保險嗎（英文）</Link>；保費與該選哪一家，請見
+        <Link href="/zh-tw/guides/money/japan-travel-insurance" style={L}>去日本需要旅遊保險嗎</Link>；保費與該選哪一家，請見
         <Link href="/zh-tw/guides/money/best-travel-insurance-japan" style={L}>日本旅遊保險推薦</Link>。
       </>,
     ],

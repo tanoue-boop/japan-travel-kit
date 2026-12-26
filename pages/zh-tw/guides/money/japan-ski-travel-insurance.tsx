@@ -269,7 +269,7 @@ const copy: SkiInsuranceCopy = {
         有三個容易忽略的條件，而且三個都寫在保險公司自己的條款中，不是評論者的意見。<strong>正規雪道</strong>：SafetyWing 的清單寫明雙板與單板滑雪「雪道外不保」。<strong>配戴安全帽</strong>：其條款要求依活動需要配戴安全帽等適當的安全裝備，未使用適當安全裝備的事故除外。<strong>不違反當地指示</strong>：承保清單將「違反當地滑雪學校或當地主管機關指示」的滑雪除外，在日本指的就是巡邏隊與閘門制度，而不是模糊的「魯莽」概念。
       </>,
       <>
-        實際上起作用的是第三個條件，因為日本的雪場會公布規則，並每天開關閘門。在二世谷鑽過圍繩，不是理賠人員可以彈性認定的模糊情況，而是有紀錄的違反雪場公布規則的行為，這項除外條款正是為此而寫。整趟旅程的保障，請看<Link href="/zh-tw/guides/money/best-travel-insurance-japan" style={L}>日本旅遊保險推薦指南</Link>；日本是否要求投保旅遊保險，請看<Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>日本旅遊保險規定（英文）</Link>。從東京當天來回的話，請看<Link href="/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={L}>東京到 GALA 湯澤</Link>指南；若是玩雪而不是滑雪，請看<Link href="/zh-tw/guides/attractions/tokyo-snow-day-trip" style={L}>東京出發玩雪一日遊</Link>指南。住在札幌的話，<Link href="/zh-tw/guides/attractions/sapporo-ski-day-trip" style={L}>札幌滑雪一日遊</Link>指南比較了手稻 Teine、喜樂樂 Kiroro 與留壽都 Rusutsu。
+        實際上起作用的是第三個條件，因為日本的雪場會公布規則，並每天開關閘門。在二世谷鑽過圍繩，不是理賠人員可以彈性認定的模糊情況，而是有紀錄的違反雪場公布規則的行為，這項除外條款正是為此而寫。整趟旅程的保障，請看<Link href="/zh-tw/guides/money/best-travel-insurance-japan" style={L}>日本旅遊保險推薦指南</Link>；日本是否要求投保旅遊保險，請看<Link href="/zh-tw/guides/money/japan-travel-insurance" style={L}>日本旅遊保險規定</Link>。從東京當天來回的話，請看<Link href="/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={L}>東京到 GALA 湯澤</Link>指南；若是玩雪而不是滑雪，請看<Link href="/zh-tw/guides/attractions/tokyo-snow-day-trip" style={L}>東京出發玩雪一日遊</Link>指南。住在札幌的話，<Link href="/zh-tw/guides/attractions/sapporo-ski-day-trip" style={L}>札幌滑雪一日遊</Link>指南比較了手稻 Teine、喜樂樂 Kiroro 與留壽都 Rusutsu。
       </>,
     ],
   },
@@ -356,7 +356,7 @@ const copy: SkiInsuranceCopy = {
     h2: "日本的住院治療要多少錢？該打給誰？",
     intro: (
       <>
-        叫救護車請撥 119。JNTO 舉出 ¥7.5 million（750 萬日圓）與 ¥10 million（1,000 萬日圓）兩個旅客案例，含手術、住院與返國班機。診所大多只收現金，沒有旅遊保險的旅客可能被收取全額。沒有保險時生病會依序發生什麼事、日本是否要求投保，請看<Link href="/guides/money/japan-travel-insurance" hrefLang="en">去日本需要旅遊保險嗎（英文）</Link>。
+        叫救護車請撥 119。JNTO 舉出 ¥7.5 million（750 萬日圓）與 ¥10 million（1,000 萬日圓）兩個旅客案例，含手術、住院與返國班機。診所大多只收現金，沒有旅遊保險的旅客可能被收取全額。沒有保險時生病會依序發生什麼事、日本是否要求投保，請看<Link href="/zh-tw/guides/money/japan-travel-insurance">去日本需要旅遊保險嗎</Link>。
       </>
     ),
     table: {

@@ -187,6 +187,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/esim/airalo-japan-review",
       "/zh-cn/guides/money/japan-ski-travel-insurance",
       "/zh-cn/guides/money/best-travel-insurance-japan",
+      "/zh-cn/guides/money/japan-travel-insurance",
       "/zh-cn/guides/money/best-travel-card-japan",
       "/zh-cn/guides/money/how-much-yen-to-bring-japan",
     ],
@@ -373,6 +374,8 @@ const BLURBS: Record<string, string> = {
     "日本滑雪旅游保险推荐：SafetyWing Essential 4 周 US$62.72（10～39 岁），正规雪道内的双板与单板滑雪为基本保障，但不含雪道外与搜救；二世谷野雪区救援最低 ¥100,000 由本人承担。另比较 World Nomads、Heymondo 与北海道亲子滑雪的儿童条件。",
   "/zh-cn/guides/money/best-travel-insurance-japan":
     "日本旅游保险推荐：以游客身份入境不强制投保，但游客不在日本公共健康保险内。SafetyWing Essential 7 天 US$15.68、14 天 US$31.36（10～39 岁），境外医疗 US$250,000、没有免赔额；另比较 Heymondo、World Nomads 和 JNTO 公布的 ¥7.5 million／¥10 million 医疗费案例。",
+  "/zh-cn/guides/money/japan-travel-insurance":
+    "去日本旅游需要买旅游保险吗：以游客身份入境不强制投保，但 JNTO 强烈建议购买；没有保险要自付全部医疗费用，JNTO 案例为 ¥7.5 million 和 ¥10 million。另列初诊费约 ¥2,910、SafetyWing Essential 2 周 US$31.36（10～39 岁），以及到了日本以后能否购买。",
   "/zh-cn/guides/money/best-travel-card-japan":
     "日本旅游银行卡推荐：多数游客选 Wise，按中间汇率换汇，ATM 每月免费取现澳大利亚 400 AUD、英国 250 GBP、美国 250 USD；英国选 Starling（境外消费和取现不收自家手续费），美国再加一张免境外交易手续费的信用卡。另列新加坡、马来西亚账户的额度和日本 ATM 手续费（日本邮政银行每次 ¥220）。",
   "/zh-cn/guides/money/how-much-yen-to-bring-japan":

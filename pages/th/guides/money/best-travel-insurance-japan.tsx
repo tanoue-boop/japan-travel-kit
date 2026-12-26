@@ -115,7 +115,7 @@ const copy: TravelInsuranceCopy = {
       <>
         วีซ่าแบบไหนที่ต้องมีประกัน (Long Stay เพื่อการท่องเที่ยว และ Digital Nomad) การค้างจ่ายค่ารักษามีผลต่อการตรวจคนเข้าเมืองอย่างไร
         และควรเลือกวงเงินค่ารักษาเท่าไร ดูได้ที่คู่มือ{" "}
-        <Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>ไปญี่ปุ่นต้องมีประกันเดินทางไหม (ภาษาอังกฤษ)</Link>{" "}
+        <Link href="/th/guides/money/japan-travel-insurance" style={L}>ไปญี่ปุ่นต้องมีประกันเดินทางไหม</Link>{" "}
         แหล่งข้อมูล: <a href={MOFA_URL} target="_blank" rel={PLAIN_REL}>กระทรวงการต่างประเทศญี่ปุ่น การยกเว้นวีซ่า</a>,{" "}
         <a href={MHLW_URL} target="_blank" rel={PLAIN_REL}>กระทรวงสาธารณสุขญี่ปุ่น (MHLW)</a> และ{" "}
         <a href={JNTO_URL} target="_blank" rel={PLAIN_REL}>JNTO</a>
@@ -246,7 +246,7 @@ const copy: TravelInsuranceCopy = {
         ไม่มีอัตราตายตัว และอาจสูงถึง ¥10 million (10 ล้านเยน) JNTO เผยแพร่กรณีค่าใช้จ่าย ¥7.5 million จากอุบัติเหตุชนกับจักรยาน และ ¥10 million
         จากหัวใจวาย ทั้งสองกรณีรวมเที่ยวบินกลับประเทศ นักท่องเที่ยวไม่อยู่ในระบบประกันสุขภาพของรัฐญี่ปุ่น แม้แต่การตรวจแบบผู้ป่วยนอกก็เป็นราคาที่โรงพยาบาลกำหนดเอง
         และถ้าประกันไม่มีบริการจ่ายตรงให้โรงพยาบาล คุณต้องสำรองจ่ายเอง ควรเลือกวงเงินค่ารักษาเท่าไร ดูได้ที่คู่มือ{" "}
-        <Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>ไปญี่ปุ่นต้องมีประกันเดินทางไหม (ภาษาอังกฤษ)</Link>
+        <Link href="/th/guides/money/japan-travel-insurance" style={L}>ไปญี่ปุ่นต้องมีประกันเดินทางไหม</Link>
       </>
     ),
     table: {

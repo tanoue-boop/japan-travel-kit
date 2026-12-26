@@ -114,7 +114,7 @@ const copy: TravelInsuranceCopy = {
       <>
         보험 가입이 필요한 비자(관광 목적 장기 체류, 디지털 노마드), 병원비 미납이 입국 심사에 어떤 영향을 미치는지, 해외 의료비를 얼마나
         보장받아야 하는지는{" "}
-        <Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>일본 여행에 여행자 보험이 필요할까(영어)</Link>에
+        <Link href="/ko/guides/money/japan-travel-insurance" style={L}>일본 여행에 여행자 보험이 필요할까</Link>에
         정리했습니다. 출처:{" "}
         <a href={MOFA_URL} target="_blank" rel={PLAIN_REL}>외무성 비자 면제</a>,{" "}
         <a href={MHLW_URL} target="_blank" rel={PLAIN_REL}>후생노동성</a>,{" "}
@@ -246,7 +246,7 @@ const copy: TravelInsuranceCopy = {
         정해진 금액이 없고, ¥10 million(1,000만 엔)에 이를 수 있습니다. JNTO는 자전거 충돌 후 ¥7.5 million, 심근경색 후 ¥10
         million 사례를 공개했으며, 둘 다 귀국 항공편을 포함합니다. 여행자는 일본의 공적 건강보험 대상이 아니므로 외래 진료도 병원이
         가격을 정하며, 보험사가 병원에 직접 지급하는(캐시리스) 서비스가 없으면 본인이 냅니다. 해외 의료비를 얼마나 보장받아야 하는지는{" "}
-        <Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>일본 여행에 여행자 보험이 필요할까(영어)</Link>에
+        <Link href="/ko/guides/money/japan-travel-insurance" style={L}>일본 여행에 여행자 보험이 필요할까</Link>에
         정리했습니다.
       </>
     ),
