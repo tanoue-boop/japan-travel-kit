@@ -117,16 +117,16 @@ type Inn = {
   priceNote: string;
 };
 
-const CALENDAR_ONLY = "只在预订日历中显示";
+const CALENDAR_ONLY = "价格仅在预订日历中显示";
 
 const inns: Inn[] = [
   {
     hotel: hakoneYoshiikeRyokan,
     ja: "吉池旅館",
     area: "箱根汤本",
-    type: "部分客房＋预约制包场温泉",
+    type: "部分客房＋预约制私人浴池",
     roomBath: "露天：Shiki no Ma（4 间）和 Hollywood Twin。半露天：Family Suite",
-    reservedBath: "室内包场温泉 2 处，收费，需提前预约",
+    reservedBath: "室内私人浴池 2 处，收费，需提前预约",
     meals: "可选含餐或不含餐方案，在餐厅用餐",
     access: "箱根汤本站步行 7 分钟",
     station: "箱根汤本，步行 7 分钟",
@@ -138,9 +138,9 @@ const inns: Inn[] = [
     ja: "月の宿 紗ら",
     official: true,
     area: "箱根汤本",
-    type: "所有客房＋包场温泉 2 处",
-    roomBath: "全部 56 间：须云川旁的露天浴池（不是温泉水，只有 58㎡ 客房是温泉）",
-    reservedBath: "包场温泉 2 处",
+    type: "所有客房＋私人浴池 2 处",
+    roomBath: "全部 56 间：面向须云川的露天浴池（并非温泉水，仅 58㎡ 客房使用温泉水）",
+    reservedBath: "私人浴池 2 处",
     meals: "含晚餐和早餐方案，或仅住宿",
     access: "箱根汤本站步行 10 分钟，或乘坐 ¥200 接驳巴士",
     station: "箱根汤本，步行 10 分钟",
@@ -181,7 +181,7 @@ const inns: Inn[] = [
     roomBath: "全部 10 间：露天 2 间、半露天 8 间。没有大浴场",
     reservedBath: "Ryujin，40 分钟，收费，需提前预约",
     meals: "怀石晚餐和早餐，部分客房可在房内用餐",
-    access: "可在雕刻之森站等地接送乘客，14:30～17:30，需提前提出",
+    access: "可在雕刻之森站等地接送乘客，14:30～17:30，需提前申请",
     station: "雕刻之森，可预约接送",
     price: "¥90,000～¥106,000",
     priceNote: "平日标准价格，本馆",
@@ -191,9 +191,9 @@ const inns: Inn[] = [
     ja: "箱根小涌園 天悠",
     area: "二之平（小涌谷）",
     type: "所有客房",
-    roomBath: "全部 150 间：信乐烧浴缸的温泉露天浴池",
-    reservedBath: "未列出：客房的露天浴池就是私汤",
-    meals: "Dining Hakone 的日西式自助餐或套餐，6 间特别客房可在房内享用晚餐",
+    roomBath: "全部 150 间：信乐烧陶制浴缸的温泉露天浴池",
+    reservedBath: "未列出：客房内的露天浴池即为私人浴池",
+    meals: "Dining Hakone 的日式和西式自助餐或套餐，6 间特别客房可在房内享用晚餐",
     access: "从箱根汤本乘巴士约 20 分钟到天悠站，或从强罗乘免费接驳巴士约 10 分钟",
     station: "强罗，免费接驳巴士约 10 分钟",
     price: "¥92,400 起",
@@ -203,9 +203,9 @@ const inns: Inn[] = [
     hotel: hakoneGoraKadan,
     ja: "強羅花壇",
     area: "强罗",
-    type: "部分客房＋私汤",
+    type: "部分客房＋私人温泉",
     roomBath: "露天：Aoi、Fuji、Ume 套房，Matsu、Tsubaki、Suzukake 和大石浴池客房",
-    reservedBath: "官方列出私汤，预约方式请咨询",
+    reservedBath: "官方列出私人温泉，预约方式请咨询",
     meals: "晚餐和早餐，原则上在客房内",
     access: "强罗站步行 5 分钟，或打电话叫免费接驳巴士",
     station: "强罗，步行 5 分钟",
@@ -216,9 +216,9 @@ const inns: Inn[] = [
     hotel: hakoneGoraKaraku,
     ja: "箱根強羅 佳ら久",
     area: "强罗",
-    type: "所有客房＋包场温泉 3 处",
+    type: "所有客房＋私人浴池 3 处",
     roomBath: "所有客房：阳台上的温泉露天浴池",
-    reservedBath: "包场温泉 3 处",
+    reservedBath: "私人浴池 3 处",
     meals: "Mutsuki 的日式套餐晚餐 17:00～21:30，或烧烤餐厅",
     access: "JR 小田原站免费接驳巴士，每天 2 班，网上预约，45～50 分钟",
     station: "JR 小田原，免费接驳巴士 45～50 分钟",
@@ -229,9 +229,9 @@ const inns: Inn[] = [
     hotel: hakoneTokinoyuSetsugetsuka,
     ja: "季の湯 雪月花",
     area: "强罗",
-    type: "所有客房＋包场温泉 3 处",
+    type: "所有客房＋私人浴池 3 处",
     roomBath: "全部 158 间：桧木露天浴池。旅馆说明客房浴池不是温泉水",
-    reservedBath: "包场露天温泉 3 处（Hanagasumi、Kangetsu、Manten）",
+    reservedBath: "露天私人浴池 3 处（Hanagasumi、Kangetsu、Manten）",
     meals: "两家餐厅：时令火锅和日式套餐，或和牛涮涮锅和寿司",
     access: "强罗站步行 1 分钟",
     station: "强罗，步行 1 分钟",
@@ -245,7 +245,7 @@ const inns: Inn[] = [
     type: "所有客房",
     roomBath: "所有客房：天然温泉水的桧木露天浴池",
     reservedBath: "未列出",
-    meals: "日式套餐晚餐和早餐。只接待初中及以上年龄的住客",
+    meals: "日式套餐晚餐和早餐。只接待初中生及以上的住客",
     access: "强罗站步行 5 分钟，登山缆车公园下站步行 1 分钟",
     station: "强罗，步行 5 分钟",
     price: "¥87,000 起",
@@ -270,12 +270,12 @@ const inns: Inn[] = [
     area: "强罗（木贺）",
     type: "客房温泉浴池",
     roomBath: "IHG 列出客房温泉浴池，但没有说明各房型是否为露天，请查看房型说明",
-    reservedBath: "公共温泉 Spa，男女混浴，须穿泳衣",
+    reservedBath: "公共温泉 Spa，男女共用区域，须穿泳衣",
     meals: "Riverside Kitchen & Bar，自助早餐",
     access: "小田原站免费接驳巴士，强罗站可预约接送",
     station: "强罗，可预约接送",
     price: null,
-    priceNote: "只在预订搜索中显示",
+    priceNote: "价格仅在预订搜索中显示",
   },
   {
     hotel: hakoneKaiSengokuhara,
@@ -295,7 +295,7 @@ const inns: Inn[] = [
     ja: "すすきの原 一の湯",
     area: "仙石原",
     type: "所有客房",
-    roomBath: "所有客房：露天浴池（双床、和室和桑拿套房房型）",
+    roomBath: "所有客房：露天浴池（双床房、和室和桑拿套房均配有）",
     reservedBath: "未列出",
     meals: "米泽牛涮涮锅和 70 分钟畅饮，日式早餐",
     access: "从箱根汤本乘箱根登山巴士约 30 分钟到台之岳（Daigatake）站，下车步行 1 分钟",
@@ -307,10 +307,10 @@ const inns: Inn[] = [
     hotel: hakoneAshinokoHanaori,
     ja: "箱根・芦ノ湖 はなをり",
     area: "芦之湖（桃源台）",
-    type: "部分客房＋预约制包场温泉",
-    roomBath: "以带露天浴池出售的豪华、标准和休闲双床房型",
-    reservedBath: "半露天包场温泉 2 处，40 分钟 ¥3,000，仅限住客，需提前预约",
-    meals: "日西式自助晚餐和早餐",
+    type: "部分客房＋预约制私人浴池",
+    roomBath: "带露天浴池的豪华双床房、标准双床房和休闲双床房",
+    reservedBath: "半露天私人浴池 2 处，40 分钟 ¥3,000，仅限住客，需提前预约",
+    meals: "日式和西式自助晚餐和早餐",
     access: "桃源台（空中缆车、观光船）步行可到，从强罗乘免费接驳巴士约 20 分钟",
     station: "桃源台（空中缆车），步行 3 分钟",
     price: "¥45,780 起",
@@ -371,14 +371,14 @@ const areaRows = [
   {
     area: "箱根汤本",
     inns: "所有客房：Tsuki no Yado Sara。部分客房：Yoshiike",
-    budget: "含早餐 ¥50,200（Sara）。Yoshiike 只在预订日历中显示",
+    budget: "含早餐 ¥50,200（Sara）。Yoshiike 的价格仅在预订日历中显示",
     fromYumoto: "车站步行 7～10 分钟",
     bestFor: "晚到或早走的行程。浪漫特快的终点站",
   },
   {
     area: "仙石原",
     inns: "所有客房：KAI Sengokuhara、Susukinohara Ichinoyu",
-    budget: "只在预订日历中显示",
+    budget: "价格仅在预订日历中显示",
     fromYumoto: "箱根登山巴士约 30 分钟",
     bestFor: "安静。只能乘巴士或开车前往",
   },
@@ -387,7 +387,7 @@ const areaRows = [
     inns: "部分客房：Hanaori",
     budget: "¥45,780（15 家中最低）",
     fromYumoto: "经强罗约 60～65 分钟（电车，再乘旅馆免费接驳巴士约 20 分钟）",
-    bestFor: "观光船和空中缆车就在门口",
+    bestFor: "观光船码头和空中缆车站就在附近",
   },
 ];
 
@@ -405,8 +405,8 @@ const bathTypeRows = [
     stays: "Yoshiike、Mikawaya、Gora Kadan、Tensui Saryo、Hanaori（5 家）",
   },
   {
-    kind: "在旅馆预约的包场温泉",
-    what: "与客房分开的浴池，每次包场使用并上锁，仅限住客",
+    kind: "在旅馆预约的私人浴池",
+    what: "与客房分开的浴池，每次预约后单独使用，使用期间上锁，仅限住客",
     cost: "Hanaori 40 分钟 ¥3,000；Kyuan 40 分钟，收费；Yoshiike 收费",
     stays: "Hanaori（2 处）、Karaku（3 处）、Setsugetsuka（3 处）、Sara（2 处）、Yoshiike（2 处，室内）、Kyuan（1 处）、Ginyu Spa 21:00～23:00",
   },
@@ -417,17 +417,17 @@ const bathTypeRows = [
     stays: "Mikawaya",
   },
   {
-    kind: "不住宿的当日私汤",
-    what: "带休息区的私人露天温泉包间，120 分钟",
+    kind: "无需住宿的日归私人温泉",
+    what: "附设休息区的私人露天温泉包间，120 分钟",
     cost: "每间 ¥10,400～¥15,400（平日 2 人以内 ¥10,400）",
-    stays: "箱根汤本的 Hakone Yuryo（箱根汤寮，19 间；是当日温泉设施，不是温泉旅馆）",
+    stays: "箱根汤本的 Hakone Yuryo（箱根汤寮，19 间；是日归温泉设施，不是温泉旅馆）",
   },
 ];
 
 const bookingRows: string[][] = [
   ["2026 年 12 月 16 日（周三）（对比用）", "¥45,780", "¥137,500", "¥92,400", "¥73,920"],
   ["2026 年 12 月 31 日（周四）", "¥120,920，剩 3 间", "售罄", "¥125,400", "露天温泉客房已售罄（只剩没有浴池的客房和别馆套房）"],
-  ["2027 年 1 月 2 日（周六）", "¥95,260", "¥138,500，该房型剩 1 间", "除 2 晚套餐外已售罄", "售罄"],
+  ["2027 年 1 月 2 日（周六）", "¥95,260", "¥138,500，该房型剩 1 间", "除需连住 2 晚的套餐外已售罄", "售罄"],
   ["2027 年 1 月 13 日（周三）", "没有在售方案", "没有在售方案", "¥90,200", "露天温泉客房在售"],
   ["2027 年 2 月 6 日（周六）（农历新年）", "露天温泉客房已售罄（没有浴池的客房 ¥53,100）", "¥122,000 起", "含晚餐的标准露天温泉客房已售罄", "露天温泉客房在售"],
   ["2027 年 2 月 10 日（周三）", "¥42,720", "¥128,000", "¥91,960（提前 30 天预订）", "露天温泉客房在售"],
@@ -435,20 +435,20 @@ const bookingRows: string[][] = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "箱根哪些温泉旅馆有客房露天温泉（私汤）？",
-    a: `本攻略的 15 家住宿中，有 9 家所有客房都带露天浴池：箱根汤本的 Tsuki no Yado Sara、宫之下的 Hakone Ginyu、二之平的 Kyuan 和 Ten-yu、强罗的 Karaku、Setsugetsuka 和 Suiun，以及仙石原的 KAI Sengokuhara 和 Susukinohara Ichinoyu。Yoshiike、Mikawaya、Gora Kadan、Hanaori 和 Tensui Saryo 只有部分房型带露天浴池。Sara 和 Setsugetsuka 的客房浴池不是温泉水。以上都是各旅馆官网的说明，于${OWN}和${NEW_OWN}确认。`,
+    q: "箱根哪些温泉旅馆有客房露天温泉（私人温泉）？",
+    a: `本攻略的 15 家住宿中，有 9 家的所有客房都配有露天浴池：箱根汤本的 Tsuki no Yado Sara、宫之下的 Hakone Ginyu、二之平的 Kyuan 和 Ten-yu、强罗的 Karaku、Setsugetsuka 和 Suiun，以及仙石原的 KAI Sengokuhara 和 Susukinohara Ichinoyu。Yoshiike、Mikawaya、Gora Kadan、Hanaori 和 Tensui Saryo 只有部分房型带露天浴池。Sara 和 Setsugetsuka 的客房浴池不是温泉水。以上都是各旅馆官网的说明，于${OWN}和${NEW_OWN}确认。`,
   },
   {
-    q: "箱根带私汤的温泉旅馆一晚多少钱？",
+    q: "箱根带私人温泉的温泉旅馆一晚多少钱？",
     a: "以官方预订页面公布 2026 年 12 月 16 日（周三）价格的 8 家计算，2 人含晚餐和早餐一晚 ¥45,780～¥137,500：芦之湖的 Hanaori ¥45,780、强罗的 Setsugetsuka ¥66,200、强罗的 Suiun ¥87,000、强罗的 Karaku ¥137,500。Hakone Ginyu 的官方价目表按季节为 2 人 ¥85,000～¥133,400。周末、11 月和新年期间价格更高。",
   },
   {
-    q: "想住带私汤的旅馆，箱根住哪个地区比较好？",
-    a: "第一次去选强罗：15 家中有 6 家在强罗，前往空中缆车的登山缆车从强罗站出发，从箱根汤本乘箱根登山电车 40～45 分钟。带客房露天温泉且价格最低的是芦之湖的 Hanaori（2 人含晚餐 ¥45,780）。交通时间最短的是箱根汤本：从新宿乘浪漫特快 75 分钟到约 90 分钟即可到达，Sara 距离车站步行 10 分钟。想要安静可选仙石原，只能乘巴士或开车前往。",
+    q: "想住带私人温泉的旅馆，箱根住哪个地区比较好？",
+    a: "第一次去选强罗：15 家旅馆中有 6 家位于强罗，通往空中缆车的箱根登山缆车从强罗站出发，从箱根汤本乘坐箱根登山电车约 40～45 分钟。带客房露天温泉且价格最低的是芦之湖的 Hanaori（2 人含晚餐 ¥45,780）。交通时间最短的是箱根汤本：从新宿乘坐浪漫特快 75 分钟至约 90 分钟即可到达，Sara 距离车站步行 10 分钟。想要安静可选仙石原，只能乘巴士或开车前往。",
   },
   {
-    q: "不住宿也能在箱根泡私汤吗？",
-    a: `可以。箱根汤本站乘免费接驳巴士 3 分钟的当日温泉 Hakone Yuryo（箱根汤寮）有 19 间私人露天温泉包间：2 人以内的包间 120 分钟平日 ¥10,400、周末 ¥11,400，4 人以内的包间 ¥12,400～¥15,400。可提前 1 个月开始网上预约。温泉旅馆自己的包场温泉仅限住客使用。${R03}确认。`,
+    q: "不住宿也能在箱根泡私人温泉吗？",
+    a: `可以。箱根汤本站乘免费接驳巴士 3 分钟的日归温泉 Hakone Yuryo（箱根汤寮）有 19 间私人露天温泉包间：2 人以内的包间 120 分钟平日 ¥10,400、周末 ¥11,400，4 人以内的包间 ¥12,400～¥15,400。可提前 1 个月开始网上预约。温泉旅馆自己的私人浴池仅限住客使用。${R03}确认。`,
   },
   {
     q: "2027 年 1～2 月的箱根温泉旅馆要提前多久预订？",
@@ -482,7 +482,7 @@ const PREP_ZH: Partial<KlookTripPrepItem>[] = [
   {
     label: "新宿–箱根汤本 浪漫特快",
     ctaLabel: "查看浪漫特快 →",
-    why: "箱根周游券不含浪漫特快的座位。最快的班次从新宿到箱根汤本 75 分钟，本攻略大部分旅馆标注约 90 分钟。",
+    why: "箱根周游券不含浪漫特快的座位费用。最快的班次从新宿到箱根汤本 75 分钟，本攻略大部分旅馆标注约 90 分钟。",
   },
   {
     label: "箱根大涌谷、芦之湖、箱根神社巴士之旅",
@@ -492,7 +492,7 @@ const PREP_ZH: Partial<KlookTripPrepItem>[] = [
   {
     label: "Klook 日本 eSIM",
     ctaLabel: "查看 Klook eSIM →",
-    why: "Gora Kadan 的接驳巴士要在车站打电话叫车，巴士时刻用手机查最方便。",
+    why: "Gora Kadan 的接驳巴士需要在车站打电话预约，巴士时刻用手机查最方便。",
   },
   {
     label: "箱根所有酒店",
@@ -582,10 +582,10 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
           <p className={styles.eyebrow}>{updatedLabel}更新</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            客房专属的露天温泉，或预约 40 分钟的包场温泉。从箱根汤本到芦之湖共 15 家住宿，附上各旅馆官方预订页面的 2 人价格。
+            客房专属的露天温泉，或 40 分钟的预约制私人浴池。从箱根汤本到芦之湖共 15 家住宿，附上各旅馆官方预订页面的 2 人价格。
           </p>
           <div className={styles.heroBadges}>
-            {[`${updatedLabel}更新`, "15 家、6 个地区", "2 人价格", "客房露天温泉或包场温泉"].map((t) => (
+            {[`${updatedLabel}更新`, "15 家、6 个地区", "2 人价格", "客房露天温泉或预约制私人浴池"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -599,10 +599,10 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>带客房露天温泉的箱根私汤温泉旅馆大多在强罗</strong>：本攻略 15 家中有 6 家在强罗，旁边的小涌谷和二之平还有 3 家。以 12 月的周三为例，各旅馆官方预订页面上 2 人含晚餐和早餐一晚 <strong>¥45,780～¥137,500</strong>（芦之湖的 Hanaori ¥45,780、强罗的 Setsugetsuka ¥66,200、强罗的 Karaku ¥137,500）；新年期间价格更高，也最早售罄（Hanaori 12 月 31 日 ¥120,920，Karaku 当晚已客满）。从新宿乘浪漫特快到箱根汤本 <strong>75 分钟到约 90 分钟</strong>，再乘箱根登山电车 40～45 分钟到强罗。
+            <strong>箱根带客房露天温泉的旅馆大多集中在强罗</strong>：本攻略列出的 15 家旅馆中，有 6 家位于强罗，邻近的小涌谷和二之平另有 3 家。以 12 月的周三为例，各旅馆官网预订页面显示，两人入住一晚（含晚餐和早餐）的价格为 <strong>¥45,780～¥137,500</strong>（芦之湖的 Hanaori ¥45,780、强罗的 Setsugetsuka ¥66,200、强罗的 Karaku ¥137,500）；新年期间价格更高，客房也最早售罄（Hanaori 12 月 31 日 ¥120,920，Karaku 当晚已客满）。从新宿乘坐浪漫特快前往箱根汤本需 <strong>75 分钟至约 90 分钟</strong>，再乘箱根登山电车 40～45 分钟到强罗。
           </p>
           <p className={styles.bodyText}>
-            15 家中有 9 家所有客房都带露天浴池。如果只想包场泡一次，小涌谷 Mikawaya 的家庭浴池住客免费，Hanaori 的 2 处半露天包场温泉 40 分钟 ¥3,000；不住宿的话，箱根汤本的 Hakone Yuryo 有 19 间私人露天温泉包间，120 分钟 ¥10,400 起。所有浴池信息都来自各旅馆官网，于{OWN}、{NEW_OWN}和{R03}确认；价格于{PRICE_OWN}、{NEW_OWN}和{R03}确认。
+            15 家旅馆中，有 9 家的所有客房都配有露天浴池。如果只想泡一次私人浴池，小涌谷的 Mikawaya 提供住客免费使用的家庭浴池，Hanaori 的 2 处半露天私人浴池 40 分钟 ¥3,000；不住宿的话，箱根汤本的 Hakone Yuryo 有 19 间私人露天温泉包间，120 分钟 ¥10,400 起。所有浴池信息都来自各旅馆官网，于{OWN}、{NEW_OWN}和{R03}确认；价格于{PRICE_OWN}、{NEW_OWN}和{R03}确认。
           </p>
         </section>
 
@@ -610,7 +610,7 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
           <span className={styles.sectionLabel}>旅馆清单</span>
           <h2 className={styles.sectionTitle}>按预算推荐的箱根私汤温泉旅馆</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            2 人含晚餐 ¥50,000 以下选芦之湖的 Hanaori（¥45,780）；¥70,000 以下选强罗站步行 1 分钟的 Setsugetsuka（¥66,200）；¥100,000 以下选强罗的 Suiun（¥87,000）或宫之下的 Hakone Ginyu（¥85,000 起），两家的客房浴池都是温泉水；预算更高可选强罗的 Karaku（¥137,500）。所有价格都是 2026 年 12 月 16 日各旅馆官方预订页面的价格。
+            两人含晚餐预算 ¥50,000 以下，可选择芦之湖的 Hanaori（¥45,780）；¥70,000 以下选强罗站步行 1 分钟的 Setsugetsuka（¥66,200）；¥100,000 以下选强罗的 Suiun（¥87,000）或宫之下的 Hakone Ginyu（¥85,000 起），两家的客房浴池都是温泉水；预算更高可选强罗的 Karaku（¥137,500）。所有价格都是 2026 年 12 月 16 日各旅馆官方预订页面的价格。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -684,7 +684,7 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
           locale={LOCALE}
           footnote={
             <>
-              从新宿乘浪漫特快到箱根汤本 75 分钟到约 90 分钟。环线的时间安排请看{" "}
+              从新宿乘坐浪漫特快前往箱根汤本需 75 分钟至约 90 分钟。环线的时间安排请看{" "}
               <Link href="/guides/attractions/hakone-day-trip-from-tokyo" hrefLang="en">东京出发箱根一日游（英文）</Link>，把旅馆住宿排进行程请看{" "}
               <Link href="/guides/attractions/hakone-2-day-itinerary" hrefLang="en">箱根两天一夜行程（英文）</Link>。
             </>
@@ -706,7 +706,7 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
                 <p className={styles.verdictStatValue}>Hanaori，2 人 ¥45,780</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>不订露天温泉客房也能包场</p>
+                <p className={styles.verdictStatLabel}>不订露天温泉客房也能用私人浴池</p>
                 <p className={styles.verdictStatValue}>Mikawaya（免费）、Hanaori（¥3,000）</p>
               </div>
               <div className={styles.verdictStat}>
@@ -732,14 +732,14 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
           <span className={styles.sectionLabel}>地区</span>
           <h2 className={styles.sectionTitle}>箱根住哪个地区比较好？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            如果要走箱根环线，选强罗：15 家中有 6 家在强罗，前往空中缆车的登山缆车从强罗站出发，从箱根汤本 40～45 分钟。晚到或早走选箱根汤本，想要安静选仙石原，想找带客房露天温泉的最低价选芦之湖（Hanaori，2 人 ¥45,780）。
+            如果要走箱根环线，选强罗：15 家旅馆中有 6 家位于强罗，通往空中缆车的箱根登山缆车从强罗站出发，从箱根汤本乘坐箱根登山电车约 40～45 分钟。晚到或早走选箱根汤本，想要安静选仙石原，想找带客房露天温泉的最低价选芦之湖（Hanaori，2 人 ¥45,780）。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["地区", "带私汤的住宿", "2 人含晚餐和早餐", "从箱根汤本", "适合"].map((h) => (
+                    {["地区", "带私人温泉的住宿", "2 人含晚餐和早餐", "从箱根汤本", "适合"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -770,8 +770,8 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
           <p className={styles.bodyText} style={muted}>
             最后确认：{R03_CHECKED}。价格为 2026 年 12 月 16 日（周三）各旅馆官方价格（于{PRICE_OWN}和{NEW_OWN}确认）；时间依据各旅馆交通页面和 Hakone Navi。经强罗前往芦之湖时，在电车时间上再加 Hanaori 的免费接驳巴士约 20 分钟（
             <a href={HANAORI_ACCESS_URL} target="_blank" rel="noopener noreferrer">ashinoko-hanaori.orixhotelsandresorts.com/access/</a>
-            ）。从新宿出发请再加上到箱根汤本的浪漫特快时间：最快 75 分钟，其他班次约 90 分钟。箱根登山电车、登山缆车、空中缆车和箱根登山巴士都可以使用 2 日券{" "}
-            <Link href="/zh-cn/guides/attractions/hakone-free-pass" style={linkStyle}>箱根周游券</Link>；伊豆箱根巴士不能使用。
+            ）。从新宿出发请再加上到箱根汤本的浪漫特快时间：最快 75 分钟，其他班次约 90 分钟。箱根登山电车、登山缆车、空中缆车和箱根登山巴士都可以使用{" "}
+            <Link href="/zh-cn/guides/attractions/hakone-free-pass" style={linkStyle}>箱根周游券</Link> 2 日券；伊豆箱根巴士不能使用。
           </p>
           <Stay22Map place="hakoneOnsen" locale={LOCALE} />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -790,7 +790,7 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
         <section className={styles.bodySection} data-placement="hotel-compare" data-product-type="hotel">
           <h2 className={styles.sectionTitle}>用同样日期在 Trip.com 和 Agoda 比较</h2>
           <p className={styles.bodyText}>
-            输入日期打开箱根的住宿列表，确认房型说明中写有露天浴池（open-air bath）或私人温泉（private onsen）。价格为各网站自己的价格，会随日期变动。
+            输入日期后，查看箱根的住宿列表，确认房型介绍中注明配有露天浴池（open-air bath）或私人温泉（private onsen）。价格为各网站自己的价格，会随日期变动。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <a href={TRIPCOM} target="_blank" rel={pRel} data-partner="tripcom" className={styles.verdictBtn}>
@@ -808,14 +808,14 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
           <span className={styles.sectionLabel}>旅馆比较</span>
           <h2 className={styles.sectionTitle}>箱根哪些温泉旅馆有客房露天温泉？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            15 家中有 9 家所有客房都带露天浴池：Tsuki no Yado Sara、Hakone Ginyu、Kyuan、Ten-yu、Karaku、Setsugetsuka、Suiun、KAI Sengokuhara 和 Susukinohara Ichinoyu。Yoshiike、Mikawaya、Gora Kadan、Hanaori 和 Tensui Saryo 只有部分房型带露天浴池，所以不只要选旅馆，也要选房型；Hotel Indigo 列出客房温泉浴池，但没有说明哪些是露天。Sara 和 Setsugetsuka 的客房浴池是加热的普通热水，不是温泉；温泉要到大浴场和包场温泉泡。
+            15 家旅馆中，有 9 家的所有客房都配有露天浴池：Tsuki no Yado Sara、Hakone Ginyu、Kyuan、Ten-yu、Karaku、Setsugetsuka、Suiun、KAI Sengokuhara 和 Susukinohara Ichinoyu。Yoshiike、Mikawaya、Gora Kadan、Hanaori 和 Tensui Saryo 只有部分房型带露天浴池，因此不能只选旅馆，还要确认具体房型；Hotel Indigo 列出客房温泉浴池，但没有说明哪些是露天。Sara 和 Setsugetsuka 的客房浴池使用的是加热的普通热水，并非温泉水；如需泡温泉，要使用大浴场或预约制私人浴池。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["旅馆", "地区", "私汤", "客房浴池", "预约制包场温泉", "晚餐", "交通方式", "预订"].map((h) => (
+                    {["旅馆", "地区", "私人温泉", "客房浴池", "预约制私人浴池", "晚餐", "交通方式", "预订"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -825,7 +825,7 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
                     <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>按地区和预算推荐</td>
                     <td colSpan={7} style={cellStyle}>
                       <strong>所有客房都有露天浴池：</strong>箱根汤本（Sara）、宫之下（Hakone Ginyu）、二之平（Kyuan、Ten-yu）或强罗（Karaku、Setsugetsuka、Suiun）。<strong>更安静：</strong>仙石原（KAI Sengokuhara、Susukinohara Ichinoyu）。{" "}
-                      <strong>湖边：</strong>Hanaori。<strong>交通最方便：</strong>箱根汤本站步行 7 分钟的 Yoshiike。<strong>想省钱：</strong>订普通客房再使用包场温泉，Mikawaya 免费，Hanaori 40 分钟 ¥3,000。
+                      <strong>湖边：</strong>Hanaori。<strong>交通最方便：</strong>箱根汤本站步行 7 分钟的 Yoshiike。<strong>想省钱：</strong>订普通客房再使用私人浴池，Mikawaya 免费，Hanaori 40 分钟 ¥3,000。
                     </td>
                   </tr>
                   {inns.map((row) => (
@@ -849,7 +849,7 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
             </div>
           </div>
           <p className={styles.bodyText} style={muted}>
-            最后确认：Sara、Setsugetsuka、Suiun、Tensui Saryo 和 Hotel Indigo 为 {NEW_CHECKED}，其他为 {CHECKED}。官网：<SourceList items={officialSources} /> Yoshiike、Mikawaya、Kyuan 和 Gora Kadan 于{FIRST_READ}首次完整确认。Kyuan 的客房页面把浴池分为露天 2 间和半露天 8 间。Yoshiike 于 2026 年 12 月 7～10 日休馆。Hanaori 的包场温泉开放时间为 15:00～22:00 和 7:00～9:30。Tensui Saryo 别馆不接待小学生及以下年龄的儿童，Suiun 只接待初中及以上年龄的住客。
+            最后确认：Sara、Setsugetsuka、Suiun、Tensui Saryo 和 Hotel Indigo 为 {NEW_CHECKED}，其他为 {CHECKED}。官网：<SourceList items={officialSources} /> Yoshiike、Mikawaya、Kyuan 和 Gora Kadan 于{FIRST_READ}首次完整确认。Kyuan 的客房页面把浴池分为露天 2 间和半露天 8 间。Yoshiike 于 2026 年 12 月 7～10 日休馆。Hanaori 的私人浴池开放时间为 15:00～22:00 和 7:00～9:30。Tensui Saryo 别馆不接待小学生及以下年龄的儿童，Suiun 只接待初中生及以上的住客。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={k(hakoneGinyu)} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -885,9 +885,9 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>浴池类型</span>
-          <h2 className={styles.sectionTitle}>客房露天温泉和包场温泉有什么不同？</h2>
+          <h2 className={styles.sectionTitle}>客房露天温泉和预约制私人浴池有什么不同？</h2>
           <p className={styles.bodyText}>
-            客房露天温泉在客房里，整晚专用；包场温泉是与客房分开的浴池，每次包场 40～60 分钟并上锁，通常仅限住客使用。15 家中有 9 家所有客房都有浴池，9 家提供包场温泉、家庭浴池或预约制 Spa；不住宿也想泡私汤，可以去 Hakone Yuryo。
+            客房露天温泉在客房里，整晚专用；预约制私人浴池是与客房分开的浴池，每次预约使用 40～60 分钟，使用期间上锁，通常仅限住客使用。15 家中有 9 家所有客房都有浴池，9 家提供私人浴池、家庭浴池或预约制 Spa；不住宿也想泡私人温泉，可以去 Hakone Yuryo。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -903,8 +903,8 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
                   <tr>
                     <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>推荐</td>
                     <td colSpan={3} style={cellStyle}>
-                      <strong>情侣、家庭或有文身：</strong>客房露天温泉（Hanaori 2 人 ¥45,780 起）。{" "}
-                      <strong>包场泡一次就够：</strong>普通客房＋包场温泉。{" "}
+                      <strong>情侣、家庭或有纹身：</strong>客房露天温泉（Hanaori 2 人 ¥45,780 起）。{" "}
+                      <strong>泡一次私人浴池就够：</strong>普通客房＋私人浴池。{" "}
                       <strong>一日游：</strong>Hakone Yuryo，平日 120 分钟 ¥10,400。
                     </td>
                   </tr>
@@ -926,16 +926,16 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
             <a href={YURYO_PRICE_URL} target="_blank" rel="noopener noreferrer">hakoneyuryo.jp/price/</a>）；旅馆与上方表格相同，于{OWN}和{NEW_OWN}在上方列出的各旅馆官网确认。
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
-            不住宿也能在箱根泡私汤吗？
+            不住宿也能在箱根泡私人温泉吗？
           </h3>
           <p className={styles.bodyText}>
-            可以。箱根汤本站乘免费接驳巴士 3 分钟的当日温泉 Hakone Yuryo（箱根汤寮，没有住宿客房）在 Kaden 馆有 19 间带休息室的私人露天温泉包间：2 人以内的 7 间平日 ¥10,400、周末和节假日 ¥11,400，4 人以内的 8 间 ¥12,400／¥13,400，较大的 4 间 ¥14,400／¥15,400，都是每间 120 分钟的价格，含毛巾。可以 30 分钟为单位延长。2026 年 12 月 26 日到 2027 年 1 月 3 日每天适用周末价格。可在 1 个月前到前一天 15:00 之间网上预约；最晚入场时间平日 18:00、周末 19:00。上面各温泉旅馆的包场温泉仅限住客使用。
+            可以。箱根汤本站乘免费接驳巴士 3 分钟的日归温泉 Hakone Yuryo（箱根汤寮，没有住宿客房）在 Kaden 馆有 19 间附设休息室的私人露天温泉包间：2 人以内的 7 间平日 ¥10,400、周末和节假日 ¥11,400，4 人以内的 8 间 ¥12,400／¥13,400，较大的 4 间 ¥14,400／¥15,400，以上均为每间 120 分钟的价格，含毛巾。可按 30 分钟为单位延长。2026 年 12 月 26 日到 2027 年 1 月 3 日每天适用周末价格。可在 1 个月前到前一天 15:00 之间网上预约；最晚入场时间平日 18:00、周末 19:00。上面各温泉旅馆的私人浴池仅限住客使用。
           </p>
           <p className={styles.bodyText}>
-            带私人温泉的客房，露天浴池就在客房的露台或阳台上，住宿期间任何时间都能专用。包场温泉（预约制私人浴池）是与客房分开的浴池，每次包场并上锁：Hanaori 40 分钟 ¥3,000，Kyuan 40 分钟，Mikawaya 约 60 分钟免费，而且是先到先用，不用预约。半露天是指有屋顶、一侧向外敞开的浴池。Yoshiike 的 2 处预约制浴池在室内，Karaku 和 Setsugetsuka 各有 3 处，Sara 有 2 处。Hakone Ginyu 可在 21:00～23:00 包下整栋 Spa。
+            带私人温泉的客房，露天浴池就在客房的露台或阳台上，入住期间可随时单独使用。预约制私人浴池是与客房分开的浴池，每次预约后单独使用，使用期间上锁：Hanaori 40 分钟 ¥3,000，Kyuan 40 分钟，Mikawaya 约 60 分钟免费，而且是先到先用，不用预约。半露天是指有屋顶、一侧向外敞开的浴池。Yoshiike 的 2 处预约制浴池在室内，Karaku 和 Setsugetsuka 各有 3 处，Sara 有 2 处。Hakone Ginyu 可在 21:00～23:00 包下整栋 Spa。
           </p>
           <p className={styles.bodyText}>
-            有文身、情侣或家庭出行，或想在深夜和清晨再泡一次，就选客房露天温泉。如果包场泡一次就够，选包场温泉，不必多付露天温泉房型的价格。如果想从窗外看到富士山而不是箱根的山景，我们的{" "}
+            如果有纹身、与伴侣或家人同行，或者想在深夜和清晨再泡一次，就选客房露天温泉。如果泡一次私人浴池就够，选预约制私人浴池，不必多付露天温泉房型的价格。如果想从窗外看到富士山而不是箱根的山景，我们的{" "}
             <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view" hrefLang="en" style={linkStyle}>河口湖看得到富士山的私汤温泉旅馆（英文）</Link>{" "}
             用同样方式比较了河口湖的 6 家旅馆。
           </p>
@@ -951,7 +951,7 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>价格</span>
-          <h2 className={styles.sectionTitle}>箱根带私汤的温泉旅馆多少钱？</h2>
+          <h2 className={styles.sectionTitle}>箱根带私人温泉的温泉旅馆多少钱？</h2>
           <p className={styles.bodyText}>
             以官网公布价格的 8 家、带私人浴池的最低房型计算，2 人含晚餐和早餐一晚 ¥45,780～¥137,500。以下均为成人 2 名同住 1 间、含税、2026 年 12 月 16 日（周三）的价格，于{PRICE_OWN}和{NEW_OWN}确认：
           </p>
@@ -967,7 +967,7 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
             <li><strong>Karaku（强罗）：</strong>12 月 16 日东馆豪华客房，Mutsuki 晚餐和早餐 ¥137,500。</li>
           </ul>
           <p className={styles.bodyText}>
-            Yoshiike、Gora Kadan、Tensui Saryo、KAI Sengokuhara、Susukinohara Ichinoyu 和 Hotel Indigo 只在预订日历中显示价格，请在 Klook 查看所选日期。价格随日期变动：Hakone Ginyu 的官方价目表分 5 个季节，Klook 的箱根住宿另加每人每晚 ¥150 的入汤税。
+            Yoshiike、Gora Kadan、Tensui Saryo、KAI Sengokuhara、Susukinohara Ichinoyu 和 Hotel Indigo 的价格仅在预订日历中显示，请在 Klook 查看所选日期。价格随日期变动：Hakone Ginyu 的官方价目表分 5 个季节，Klook 的箱根住宿另加每人每晚 ¥150 的入汤税。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={HOTELS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -977,19 +977,19 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
         </section>
 
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>文身</span>
-          <h2 className={styles.sectionTitle}>有文身可以泡私汤吗？</h2>
+          <span className={styles.sectionLabel}>纹身</span>
+          <h2 className={styles.sectionTitle}>有纹身可以泡私人温泉吗？</h2>
           <p className={styles.bodyText}>
-            客房里的浴池可以，这也是预订客房露天温泉最好的理由：浴池只有你使用。日本国家旅游局（JNTO）说明许多温泉的公共浴池会拒绝有文身的客人，所以使用大浴场前请先确认旅馆的规定。以下 4 家公布了规定：
+            客房里的浴池可以，这也是预订客房露天温泉最好的理由：浴池只有你使用。日本政府观光局（JNTO）说明许多温泉设施的公共浴池不接待有纹身的客人，所以使用大浴场前请先确认旅馆的规定。以下 4 家公布了规定：
           </p>
           <ul className={styles.bodyText}>
-            <li><strong>Yoshiike：</strong>大浴场原则上谢绝文身，但能用 2 张 10 × 14 cm 遮盖贴遮住的可以使用。遮盖贴在前台出售。</li>
+            <li><strong>Yoshiike：</strong>大浴场原则上谢绝纹身，但能用 2 张 10 × 14 cm 纹身遮盖贴遮住的纹身可以使用公共浴池。遮盖贴在前台出售。</li>
             <li><strong>Mikawaya：</strong>不能使用大浴场。请使用客房的露天浴池或家庭浴池。</li>
-            <li><strong>Gora Kadan：</strong>大约 A4 大小以内的小型时尚文身可以。更大的请使用私汤。</li>
-            <li><strong>Kyuan：</strong>没有大浴场，常见问题中也没有写文身规定。如果要使用公共的预约制浴池，请先咨询。</li>
+            <li><strong>Gora Kadan：</strong>大约 A4 纸大小以内的小型装饰性纹身可以。更大的纹身请使用私人浴池。</li>
+            <li><strong>Kyuan：</strong>没有大浴场，常见问题中也没有写纹身规定。如果想使用共用的预约制浴池，请先咨询旅馆。</li>
           </ul>
           <p className={styles.bodyText}>
-            于{FIRST_READ}在各旅馆网站确认。住在所有客房都有浴池的 9 家，客房浴池就能避开这个问题。Hotel Indigo 的温泉 Spa 男女共用、须穿泳衣，于{NEW_OWN}确认。
+            于{FIRST_READ}在各旅馆网站确认。入住所有客房都设有浴池的 9 家旅馆之一，就能用客房浴池避开这个问题。Hotel Indigo 的温泉 Spa 为男女共用区域，须穿泳衣，于{NEW_OWN}确认。
           </p>
         </section>
 
@@ -997,7 +997,7 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
           <span className={styles.sectionLabel}>周游券</span>
           <h2 className={styles.sectionTitle}>可以用箱根周游券预订温泉旅馆吗？</h2>
           <p className={styles.bodyText}>
-            不可以。箱根周游券是交通票，新宿出发 2 日券 ¥7,100（{PASS_DATE}确认），客房要另外预订。周游券可以乘坐前往大部分旅馆的交通工具：到箱根汤本、宫之下和强罗的箱根登山电车，到 Hanaori 所在桃源台的登山缆车和空中缆车，以及到仙石原的箱根登山巴士。伊豆箱根巴士不包含在内，而旅馆从强罗和小田原出发的接驳巴士本来就免费。价格、适用范围和浪漫特快附加费用请看{" "}
+            不可以。箱根周游券是交通票，新宿出发 2 日券 ¥7,100（{PASS_DATE}确认），客房要另外预订。持周游券可以搭乘前往大部分旅馆的交通工具：到箱根汤本、宫之下和强罗的箱根登山电车，到 Hanaori 所在桃源台的登山缆车和空中缆车，以及到仙石原的箱根登山巴士。伊豆箱根巴士不包含在内，而旅馆从强罗和小田原出发的接驳巴士本身就是免费的。价格、适用范围和浪漫特快附加费用请看{" "}
             <Link href="/zh-cn/guides/attractions/hakone-free-pass" style={linkStyle}>箱根周游券价格</Link>攻略。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -1011,7 +1011,7 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
           <span className={styles.sectionLabel}>预订时机</span>
           <h2 className={styles.sectionTitle}>2027 年 1～2 月要提前多久预订？</h2>
           <p className={styles.bodyText}>
-            如果入住日是 12 月 31 日到 1 月 3 日，或 2 月 6 日的周末，建议现在就预订。12 月 19 日时各旅馆官方预订页面已显示：Karaku 12 月 31 日售罄；1 月 2 日 Mikawaya 售罄、Ten-yu 只剩 2 晚套餐；Hanaori 2 月 6 日（周六）的露天温泉客房售罄，这天是 2027 年农历新年（香港 2 月 6 日到 9 日为公众假期）。1 月中旬和 2 月的平日仍有空房，价格与 12 月平日差不多。
+            如果入住日期为 12 月 31 日至 1 月 3 日，或 2 月 6 日所在的周末，建议现在就预订。12 月 19 日时各旅馆官方预订页面已显示：Karaku 12 月 31 日售罄；1 月 2 日 Mikawaya 售罄、Ten-yu 仅剩需连住 2 晚的套餐；Hanaori 2 月 6 日（周六）的露天温泉客房售罄，这天是 2027 年农历新年（香港 2 月 6 日到 9 日为公众假期）。1 月中旬和 2 月的平日仍有空房，价格与 12 月平日差不多。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1027,8 +1027,8 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
                   <tr>
                     <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>结论</td>
                     <td colSpan={4} style={cellStyle}>
-                      <strong>12 月 31 日到 1 月 3 日和 2 月 6 日：</strong>现在就预订；有些旅馆已经客满，新年期间价格最高是 12 月平日的 2.6 倍。<strong>1～2 月平日：</strong>{" "}
-                      仍有空房，价格与 12 月平日差不多，Ten-yu 提前 30 天预订享 5% 折扣。
+                      <strong>12 月 31 日到 1 月 3 日和 2 月 6 日：</strong>现在就预订；有些旅馆已经客满，新年期间的最高价格是 12 月平日的 2.6 倍。<strong>1～2 月平日：</strong>{" "}
+                      仍有空房，价格与 12 月平日差不多，提前 30 天预订 Ten-yu 可享 5% 折扣。
                     </td>
                   </tr>
                   {bookingRows.map((row) => (
@@ -1044,14 +1044,14 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
             </div>
           </div>
           <p className={styles.bodyText} style={muted}>
-            最后确认：{R03_CHECKED}。各旅馆官方预订页面上带私人露天浴池的最低房型，成人 2 名，含税，非会员价格：Hanaori 和 Karaku 为 go-ohr.reservation.jp，Ten-yu（fkg026）和 Mikawaya（fkg027）为 go-fujita-kanko.reservation.jp（链接在第一个表格下方）。“没有在售方案”表示页面上当晚没有任何方案，也没有说明原因。2027 年农历新年：{" "}
+            最后确认：{R03_CHECKED}。各旅馆官方预订页面上带私人露天浴池的最低房型，两位成人，含税，按非会员价格计算：Hanaori 和 Karaku 为 go-ohr.reservation.jp，Ten-yu（fkg026）和 Mikawaya（fkg027）为 go-fujita-kanko.reservation.jp（链接在第一个表格下方）。“没有在售方案”表示页面上当晚没有任何方案，也没有说明原因。2027 年农历新年：{" "}
             <a href={HK_HOLIDAYS_URL} target="_blank" rel="noopener noreferrer">gov.hk/en/about/abouthk/holiday/2027.htm</a>。空房情况随时变动，此表是确认当时的记录，不是预测。
           </p>
           <p className={styles.bodyText}>
-            另外两项官方信息：Hakone Ginyu 在 12 月 31 日到 1 月 3 日以 C 价格每人加收 ¥14,300；Hakone Yuryo 的私汤在 12 月 26 日到 1 月 3 日每天适用周末价格。有些旅馆带浴池的客房只占一部分：Mikawaya 25 间中 10 间，Kyuan 全馆只有 10 间，KAI Sengokuhara 16 间。Gora Kadan 每月 1 日 12:30（日本时间）开放 6 个月后那一个月的预订。
+            另外两项官方信息：Hakone Ginyu 在 12 月 31 日到 1 月 3 日以 C 价格每人加收 ¥14,300；Hakone Yuryo 的私人温泉在 12 月 26 日到 1 月 3 日每天适用周末价格。有些旅馆带浴池的客房只占一部分：Mikawaya 25 间中 10 间，Kyuan 全馆只有 10 间，KAI Sengokuhara 16 间。Gora Kadan 每月 1 日 12:30（日本时间）开放 6 个月后那一个月的预订。
           </p>
           <p className={styles.bodyText}>
-            付款前请先看取消规定，因为规定会因预订渠道而不同。Gora Kadan 直接预订在 8 天以前取消免费，旅行社的订单则从 31 天前起收 70%、14 天前起收 100%。在 Klook 付款前，请确认所选客房显示的取消规定。Klook 的箱根住宿也会显示每人每晚 ¥150 的入汤税。
+            付款前请先看取消规定，因为规定会因预订渠道而不同。直接向 Gora Kadan 预订，入住 8 天前取消免费；通过旅行社预订的订单，则从入住前 31 天起收取 70%、入住前 14 天起收取 100% 的取消费。在 Klook 付款前，请确认所选客房显示的取消规定。Klook 的箱根住宿也会显示每人每晚 ¥150 的入汤税。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={k(hakoneRyokanKyuan)} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -1067,7 +1067,7 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
           <span className={styles.sectionLabel}>亲子</span>
           <h2 className={styles.sectionTitle}>可以带孩子住箱根的温泉旅馆吗？</h2>
           <p className={styles.bodyText}>
-            大部分可以，而且有客房浴池的话，全家可以一起泡。Gora Kadan 没有年龄限制，并出借婴儿床、热水壶等婴儿用品。Mikawaya 有儿童餐，但没有婴儿用品。Yoshiike 预订时会询问每个孩子的年龄，儿童餐按大人的菜单准备。Kyuan 欢迎儿童，但没有电梯。Susukinohara Ichinoyu 有儿童餐，KAI Sengokuhara 6 岁以下儿童可与大人同床。新加入的其中 2 家以成人为主：Suiun 只接待初中及以上年龄的住客，Tensui Saryo 别馆不接待小学生及以下年龄的儿童。于{FIRST_READ}、{OWN}和{NEW_OWN}确认。
+            大部分可以，而且有客房浴池的话，全家可以一起泡。Gora Kadan 没有年龄限制，并出借婴儿床、热水壶等婴儿用品。Mikawaya 有儿童餐，但没有婴儿用品。Yoshiike 预订时会询问每个孩子的年龄，儿童餐以成人菜单为基础准备。Kyuan 欢迎儿童，但没有电梯。Susukinohara Ichinoyu 有儿童餐，KAI Sengokuhara 6 岁以下儿童可与成人同床。新加入的其中 2 家以成人为主：Suiun 只接待初中生及以上的住客，Tensui Saryo 别馆不接待小学生及以下年龄的儿童。于{FIRST_READ}、{OWN}和{NEW_OWN}确认。
           </p>
         </section>
 
@@ -1075,7 +1075,7 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
           <span className={styles.sectionLabel}>时间</span>
           <h2 className={styles.sectionTitle}>箱根温泉旅馆几点可以入住？</h2>
           <p className={styles.bodyText}>
-            入住时间：Yoshiike 和 Hakone Ginyu 14:00，KAI Sengokuhara 14:30，Mikawaya、Kyuan、Gora Kadan、Sara、Setsugetsuka 和 Hotel Indigo 15:00。退房时间：Yoshiike 和 Mikawaya 10:00，Hakone Ginyu、KAI Sengokuhara、Kyuan、Gora Kadan、Sara、Setsugetsuka 和 Hotel Indigo 11:00。请配合晚餐时间到达：Yoshiike 含晚餐的最晚入住时间为 17:00，Kyuan 的入住截止时间为 18:00，Gora Kadan 的晚餐最晚 19:00 开始。
+            入住时间：Yoshiike 和 Hakone Ginyu 14:00，KAI Sengokuhara 14:30，Mikawaya、Kyuan、Gora Kadan、Sara、Setsugetsuka 和 Hotel Indigo 15:00。退房时间：Yoshiike 和 Mikawaya 10:00，Hakone Ginyu、KAI Sengokuhara、Kyuan、Gora Kadan、Sara、Setsugetsuka 和 Hotel Indigo 11:00。请根据晚餐时间安排抵达：Yoshiike 含晚餐的最晚入住时间为 17:00，Kyuan 的入住截止时间为 18:00，Gora Kadan 的晚餐最晚 19:00 开始。
           </p>
         </section>
 
@@ -1083,12 +1083,12 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
           <span className={styles.sectionLabel}>住一晚或一日游</span>
           <h2 className={styles.sectionTitle}>箱根要住一晚还是一日游？</h2>
           <p className={styles.bodyText}>
-            如果泡温泉是主要目的，就住一晚。住一晚可以在旅馆待 19～20 小时，含晚餐和早餐；一日游通常是泡公共浴场再乘车回去。交通也更简单：{" "}
+            如果泡温泉是主要目的，就住一晚。住一晚可以在旅馆停留 19～20 小时，含晚餐和早餐；日归行程通常是在公共浴场泡温泉后再乘车返回。交通也更简单：{" "}
             <Link href="/zh-cn/guides/attractions/hakone-free-pass" style={linkStyle}>箱根周游券</Link>没有 1 日券，新宿出发 2 日券 ¥7,100，浪漫特快另加 ¥1,200（{PASS_DATE}确认）。一日游请看{" "}
             <Link href="/guides/attractions/hakone-day-trip-from-tokyo" hrefLang="en" style={linkStyle}>箱根一日游攻略（英文）</Link>；住宿前后每小时的安排请看{" "}
             <Link href="/guides/attractions/hakone-2-day-itinerary" hrefLang="en" style={linkStyle}>箱根两天一夜行程（英文）</Link>。如果箱根只是较长旅程中的一站，{" "}
             <Link href="/guides/attractions/tokyo-7-day-itinerary" hrefLang="en" style={linkStyle}>东京 7 天行程（英文）</Link>把箱根一晚排成从东京出发的短程旅行，{" "}
-            <Link href="/zh-cn/guides/attractions/japan-winter-itinerary" style={linkStyle}>日本冬季行程</Link>则把它与赏雪行程排在一起。关西方面，神户附近的有马温泉有下午使用私人浴池的旅馆不住宿方案，请看{" "}
+            <Link href="/zh-cn/guides/attractions/japan-winter-itinerary" style={linkStyle}>日本冬季行程</Link>则把它与赏雪行程排在一起。关西方面，神户附近的有马温泉也有无需住宿、下午使用私人浴池的旅馆方案，请看{" "}
             <Link href="/guides/attractions/arima-onsen-day-trip" hrefLang="en" style={linkStyle}>有马温泉一日游（英文）</Link>。
           </p>
         </section>
@@ -1096,14 +1096,14 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
         <KlookTripPrep
           label="同一趟旅行一起预订"
           heading="在箱根住一晚，还要预订什么？"
-          intro="客房确定后，旅程的其他部分可以在这里安排。打开商品页面查看所选日期的价格。"
+          intro="确定客房后，也可以在这里预订行程中的其他项目。打开商品页面查看所选日期的价格。"
           items={prepItems}
           locale={LOCALE}
         />
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            住在东京？<Link href="/guides/attractions/spa-laqua-tokyo-tickets" hrefLang="en" style={linkStyle}>Spa LaQua（英文）</Link>（¥3,500 起）和 <Link href="/guides/attractions/manyo-club-toyosu-tickets" hrefLang="en" style={linkStyle}>万叶俱乐部丰洲（Manyo Club Toyosu，英文）</Link>（¥3,850）是市区的温泉设施，两家都不接受未遮盖的文身。
+            住在东京？<Link href="/guides/attractions/spa-laqua-tokyo-tickets" hrefLang="en" style={linkStyle}>Spa LaQua（英文）</Link>（¥3,500 起）和 <Link href="/guides/attractions/manyo-club-toyosu-tickets" hrefLang="en" style={linkStyle}>万叶俱乐部丰洲（Manyo Club Toyosu，英文）</Link>（¥3,850）是市区的温泉设施，两家都不接待有未遮盖纹身的客人。
           </p>
         </section>
 
@@ -1113,7 +1113,7 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
 
         <KlookTourPicks
           heading="Klook 上的箱根温泉旅馆"
-          intro="表格中可在 Klook 预订的 14 家旅馆。打开页面查看所选日期目前的价格和房型。"
+          intro="表格中可通过 Klook 预订的 14 家旅馆。打开页面查看所选日期目前的价格和房型。"
           tours={tourPicks}
           locale={LOCALE}
         />
@@ -1135,7 +1135,7 @@ export default function ZhCnHakoneRyokanPrivateOnsenPage({ updated }: { updated:
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>不只选旅馆，也要选房型</h2>
             <p className={styles.ctaBannerDesc}>
-              15 家中有 5 家只有部分客房带私人浴池，请先确认房型和日期。
+              15 家旅馆中，有 5 家仅部分客房设有私人浴池，请先确认房型和日期。
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
               <KlookLink href={k(hakoneGinyu)} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
