@@ -226,7 +226,7 @@ const AIRALO_LINES: { name: string; where: string; fixed: string; unlimited: str
     unlimited: `7 天 ${mmUsd(null, 7)}、15 天 ${mmUsd(null, 15)}、30 天 ${mmUsd(null, 30)}；每天 3 GB 內高速`,
     networks: "SoftBank（主要網路）、KDDI、Rakuten",
     fiveG: "是，三家網路皆支援 5G",
-    phone: "否，只提供數據服務",
+    phone: "否，僅提供上網服務",
   },
   {
     name: "Asialink",
@@ -235,7 +235,7 @@ const AIRALO_LINES: { name: string; where: string; fixed: string; unlimited: str
     unlimited: "7 天 $23.00、15 天 $42.00、30 天 $65.00；每天 3 GB 內高速",
     networks: "Airalo 亞洲頁面未列出",
     fiveG: "未標示",
-    phone: "否，只提供數據服務",
+    phone: "否，僅提供上網服務",
   },
   {
     name: "Discover",
@@ -244,16 +244,16 @@ const AIRALO_LINES: { name: string; where: string; fixed: string; unlimited: str
     unlimited: "7 天 $30.00、15 天 $50.00、30 天 $80.00；每天 3 GB 內高速",
     networks: "未列出",
     fiveG: "未標示",
-    phone: "否，只提供數據服務",
+    phone: "否，僅提供上網服務",
   },
   {
     name: "Discover+",
-    where: "附通話分鐘數與簡訊的全球 eSIM，包含日本",
+    where: "附通話分鐘數與簡訊額度的全球 eSIM，包含日本",
     fixed: "1 GB + 通話 10 分鐘 + 簡訊 10 則 / 7 天 $9.00、2 GB + 通話 20 分鐘 + 簡訊 20 則 / 15 天 $17.00、3 GB + 通話 30 分鐘 + 簡訊 30 則 / 30 天 $36.00",
     unlimited: "無",
     networks: "未列出",
     fiveG: "未標示",
-    phone: "有，+1（美國）號碼；來電也會扣通話分鐘數。沒有日本門號",
+    phone: "有，+1（美國）號碼；接聽來電也會扣除通話分鐘數。沒有日本手機門號",
   },
 ];
 
@@ -265,12 +265,12 @@ const pros = [
   "Airalo 表示已有超過 3,000 萬人使用",
   "抵達前即可立即開通",
   `方案 ${FROM} 起，也有吃到飽方案`,
-  "使用 SoftBank 5G 網路，KDDI 與 Rakuten 為備用網路",
+  "使用 SoftBank 5G 網路，KDDI 與 Rakuten 為其他可用網路",
   "可在 App 內加值，不需要新的 QR Code",
 ];
 
 const cons = [
-  "只提供數據服務（不含語音通話與簡訊）",
+  "僅提供上網服務（不含語音通話與簡訊）",
   "需要支援 eSIM 的手機",
   `上方表格相同行程條件的 ${compareRows.length} 列中，有 ${simbyeCheaperRows} 列比 Simbye 貴`,
 ];
@@ -278,7 +278,7 @@ const cons = [
 const whoFor = [
   {
     title: "短期旅客",
-    desc: "需要行動數據、不需要通話的 1～4 週旅程。Airalo 的 7 天與 30 天方案適合大多數觀光行程。",
+    desc: "需要行動上網、不需要語音通話的 1～4 週旅程。Airalo 的 7 天與 30 天方案適合大多數觀光行程。",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="7" width="20" height="14" rx="2" />
@@ -288,7 +288,7 @@ const whoFor = [
   },
   {
     title: "第一次使用 eSIM 的人",
-    desc: "在 Airalo App 中掃描 QR Code 並開通的步驟很簡單，即使您從未使用過 eSIM，也能依照 App 的說明完成安裝。",
+    desc: "在 Airalo App 中掃描 QR Code 並完成啟用的步驟很簡單，即使您從未使用過 eSIM，也能依照 App 的說明完成安裝。",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <rect x="5" y="2" width="14" height="20" rx="2" />
@@ -297,7 +297,7 @@ const whoFor = [
     ),
   },
   {
-    title: "短天數、用量少的旅程",
+    title: "短期、低用量的旅程",
     desc: `Airalo 的小容量方案 ${FROM} 起，適合幾天內使用地圖與通訊軟體；需要更多流量時，請比較頁面上方的表格。`,
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -323,21 +323,21 @@ const setupSteps = [
   },
   {
     title: "抵達日本後連線",
-    desc: "開啟 Airalo 線路，將它設為行動數據線路，並開啟這條線路的「數據漫遊」。使用期限從 eSIM 第一次在日本連上網路時開始計算，而不是從安裝時開始。",
+    desc: "開啟 Airalo 線路，將它設為行動數據使用的線路，並開啟這條線路的「數據漫遊」。使用期限從 eSIM 第一次在日本連上網路時開始計算，而不是從安裝時開始。",
   },
 ];
 
 const FAQ_GOOD: FaqItem = {
   q: "Airalo 在日本好用嗎？",
-  a: `好用，適合每天使用約 1～3 GB 的日本旅程。Airalo 的日本 eSIM（Moshi Moshi）是使用 SoftBank 5G 網路、只提供數據服務的 eSIM，KDDI 與 Rakuten 為其他可用網路；費用從 ${planPrice(A_FROM)} 到 7 天吃到飽（每天 3 GB 內高速）${mmUsd(null, 7)}（Airalo 日本頁面，${AIRALO_READ_ON}確認）。它沒有電話號碼，通話需使用 WhatsApp 或 LINE，而且也不是最便宜的：本頁相同行程條件的 ${compareRows.length} 列中，有 ${simbyeCheaperRows} 列 Simbye 的定價較低。`,
+  a: `好用，適合每天使用約 1～3 GB 的日本旅程。Airalo 的日本 eSIM（Moshi Moshi）是使用 SoftBank 5G 網路、僅提供上網服務的 eSIM，KDDI 與 Rakuten 為其他可用網路；費用從 ${planPrice(A_FROM)} 到 7 天吃到飽（每天 3 GB 內高速）${mmUsd(null, 7)}（Airalo 日本頁面，${AIRALO_READ_ON}確認）。它沒有電話號碼，語音通話需透過 WhatsApp 或 LINE，而且也不是最便宜的：本頁相同行程條件的 ${compareRows.length} 列中，有 ${simbyeCheaperRows} 列 Simbye 的定價較低。`,
 };
 const FAQ_WHICH: FaqItem = {
   q: "在日本該買哪一種 Airalo eSIM：Moshi Moshi 還是 Asialink？",
-  a: `如果只去日本，請選 Moshi Moshi：7 天 5 GB 為 ${mmUsd(5, 7)}，Asialink 為 $10.00；7 天吃到飽為 ${mmUsd(null, 7)}，Asialink 為 $23.00。只有同一趟旅程也會前往 Asialink 適用的其他亞洲國家時，Asialink 才比較划算。兩者都只提供數據服務，吃到飽方案也都在每天超過 3 GB 後降速（Airalo 日本與亞洲頁面，${AIRALO_READ_ON}確認）。`,
+  a: `如果只去日本，請選 Moshi Moshi：7 天 5 GB 為 ${mmUsd(5, 7)}，Asialink 為 $10.00；7 天吃到飽為 ${mmUsd(null, 7)}，Asialink 為 $23.00。只有在同一趟旅程也會前往 Asialink 適用的其他亞洲國家時，Asialink 才比較划算。兩者都僅提供上網服務，吃到飽方案也都在每天超過 3 GB 後降速（Airalo 日本與亞洲頁面，${AIRALO_READ_ON}確認）。`,
 };
 const FAQ_CHEAPER: FaqItem = {
   q: "在日本，Airalo 比 Simbye 或 Klook eSIM 便宜嗎？",
-  a: `以定價來看並沒有。7 天 7 GB 的價格為 Airalo ${usd(R7.cells.airalo)}、Simbye ${usd(R7.cells.simbye)}、Japan Wireless eSIM ${usd(R7.cells.jw)}；14 天吃到飽為 Airalo ${usd(U14.cells.airalo)}、Simbye ${usd(U14.cells.simbye)}、Japan Wireless eSIM ${usd(U14.cells.jw)}。各列最低價：${winnerSummary()}；Simbye 輸入優惠碼 ${SIMBYE_DISCOUNT_CODE} 可再折 ${SIMBYE_DISCOUNT_PERCENT}%。Klook eSIM 的價格依日期而異，各行程的價格請在 Klook 商品頁查看（價格於 ${pricesCheckedAt}確認）。`,
+  a: `以定價來看並沒有。7 天 7 GB 的價格為 Airalo ${usd(R7.cells.airalo)}、Simbye ${usd(R7.cells.simbye)}、Japan Wireless eSIM ${usd(R7.cells.jw)}；14 天吃到飽為 Airalo ${usd(U14.cells.airalo)}、Simbye ${usd(U14.cells.simbye)}、Japan Wireless eSIM ${usd(U14.cells.jw)}。各列最低價：${winnerSummary()}；Simbye 輸入折扣碼 ${SIMBYE_DISCOUNT_CODE} 可再折 ${SIMBYE_DISCOUNT_PERCENT}%。Klook eSIM 的價格依日期而異，各行程的價格請在 Klook 商品頁查看（價格於 ${pricesCheckedAt}確認）。`,
 };
 const FAQ_PRICE: FaqItem = {
   q: "Airalo 日本方案費用多少？",
@@ -345,7 +345,7 @@ const FAQ_PRICE: FaqItem = {
 };
 const FAQ_INSTALL: FaqItem = {
   q: "抵達前如何安裝 Airalo？",
-  a: "在 Airalo App 或 airalo.com 購買方案後，出發前在 Wi-Fi 環境下安裝 eSIM，安裝過程中不要中斷。Airalo 表示使用期限從 eSIM 連上適用地區的行動網路時開始計算，因此在搭機前安裝不會消耗天數；抵達後請開啟線路並開啟「數據漫遊」。",
+  a: "在 Airalo App 或 airalo.com 購買方案後，出發前在 Wi-Fi 環境下安裝 eSIM，安裝過程中不要中斷。Airalo 表示使用期限從 eSIM 連上適用地區的行動網路時開始計算，因此在搭機前安裝不會消耗天數；抵達後請啟用 Airalo eSIM，並開啟「數據漫遊」。",
 };
 const answerFaq: FaqItem[] = [FAQ_GOOD, FAQ_WHICH, FAQ_CHEAPER, FAQ_PRICE, FAQ_INSTALL];
 
@@ -356,11 +356,11 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "在日本可以為 Airalo eSIM 加值嗎？",
-    a: "可以，前提是該方案有提供加值方案：在 Airalo App 中購買後，會加到手機上已安裝的 eSIM，不需要掃描新的 QR Code。Airalo 日本頁面說明這張 eSIM 可以線上加值。",
+    a: "可以，前提是該方案有提供加值方案：在 Airalo App 中購買後，會直接加到手機已安裝的 eSIM 上，不需要掃描新的 QR Code。Airalo 日本頁面說明這張 eSIM 可以線上加值。",
   },
   {
     q: "iPhone 可以使用 Airalo 嗎？",
-    a: "可以，只要是支援 eSIM 且未被電信商鎖定的 iPhone 即可。請前往「設定」→「行動服務」→「加入 eSIM」，或從 Airalo App 安裝。Airalo 表示被電信商或網路鎖定的手機無法使用其 eSIM，因此請先向您在台灣使用的電信商確認手機是否被鎖定。",
+    a: "可以，只要是支援 eSIM 且未被電信業者鎖定的 iPhone 即可。請前往「設定」→「行動服務」→「加入 eSIM」，或從 Airalo App 安裝。Airalo 表示被電信業者或網路鎖定的手機無法使用其 eSIM，因此請先向您在台灣使用的電信業者確認手機是否被鎖定。",
   },
 ];
 
@@ -378,28 +378,28 @@ const worksInJapanFaq: FaqItem[] = [
 const commonIssues = [
   {
     problem: "抵達後 eSIM 無法連線",
-    fix: "先開啟再關閉飛航模式。如果仍然沒有訊號，請到「設定」→「行動服務」（行動數據），手動選擇 Airalo 的設定檔。",
+    fix: "先開啟再關閉飛航模式。如果仍然沒有訊號，請到「設定」→「行動服務」（行動數據），手動選取 Airalo eSIM。",
   },
   {
     problem: "QR Code 無法掃描",
-    fix: "請確認您沒有掃描過這個 QR Code，eSIM 的 QR Code 只能使用一次。請開啟 Airalo App，點選「My eSIMs」找其他安裝方式（手動輸入資訊）。",
+    fix: "請確認這組 QR Code 尚未使用過，eSIM 的 QR Code 只能使用一次。請開啟 Airalo App，點選「My eSIMs」找其他安裝方式（手動輸入資訊）。",
   },
   {
     problem: "可以上網但速度非常慢",
-    fix: "請檢查 APN 設定。前往「設定」→「行動服務」→「行動數據選項」→「APN」，確認 APN 與 Airalo App 中的資訊相同。或者重新開機。",
+    fix: "請檢查 APN 設定。前往「設定」→「行動服務」→「行動數據選項」→「APN」，確認 APN 與 Airalo App 中的資訊相同。也可以重新啟動手機。",
   },
   {
     problem: "eSIM 顯示已啟用，但無法上網",
-    fix: "請確認 Airalo 設定檔的「數據漫遊」已開啟。iPhone：「設定」→「行動服務」→ Airalo 方案 → 開啟「數據漫遊」。Android：「設定」→「網路」→「行動數據」→「漫遊」。",
+    fix: "請確認 Airalo eSIM 的「數據漫遊」已開啟。iPhone：「設定」→「行動服務」→ Airalo 方案 → 開啟「數據漫遊」。Android：「設定」→「網路」→「行動數據」→「漫遊」。",
   },
 ];
 
 /** The English page's NextStepCards set for this route (lib/next-step.ts), in Traditional Chinese. */
 const NEXT_STEP = [
   {
-    kind: `eSIM · 輸入優惠碼 ${SIMBYE_DISCOUNT_CODE} 折 ${SIMBYE_DISCOUNT_PERCENT}%`,
+    kind: `eSIM · 輸入折扣碼 ${SIMBYE_DISCOUNT_CODE} 折 ${SIMBYE_DISCOUNT_PERCENT}%`,
     title: "Simbye 日本 eSIM",
-    why: `透過此連結，Simbye 日本方案可享 ${SIMBYE_DISCOUNT_PERCENT}% 折扣；與 Airalo 依 GB 數比較的結果，請看下方表格。`,
+    why: `透過此連結，Simbye 日本方案可享 ${SIMBYE_DISCOUNT_PERCENT}% 折扣；與 Airalo 按流量比較的結果，請看下方表格。`,
     cta: "查看 Simbye eSIM →",
     href: simbyeTrackedUrl(NEXT_STEP_PLACEMENT, TAG),
     klook: false,
@@ -428,12 +428,12 @@ const PAY_BEFORE_LAND_ZH: Partial<KlookTripPrepItem>[] = [
   {
     label: "JR HARUKA 關空特急車票",
     ctaLabel: "查看 HARUKA 車票 →",
-    why: "抵達關西機場時：前往京都或大阪的機場電車，可在出發前付款。",
+    why: "抵達關西機場時：前往京都或大阪的機場列車，可在出發前付款。",
   },
   {
     label: "東京地下鐵票（24／48／72 小時）",
     ctaLabel: "查看地下鐵票 →",
-    why: "24、48 或 72 小時內無限次搭乘東京 Metro 與都營地下鐵，前幾天不必為 IC 卡加值。",
+    why: "24、48 或 72 小時內無限次搭乘東京 Metro 與都營地下鐵，前幾天不必替 IC 卡儲值。",
   },
 ];
 const payBeforeLand: KlookTripPrepItem[] = airaloReviewPayBeforeLand.map((item, i) => withKlookLocale(item, LOCALE, PAY_BEFORE_LAND_ZH[i] ?? {}));
@@ -455,7 +455,7 @@ export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } })
 /** The English page's ProviderPlanTable for Airalo, in Traditional Chinese. */
 function PlanTable() {
   const provider = getProvider("airalo");
-  const note = (n?: string | null) => (n && n.startsWith("Fair-use") ? "適用合理使用政策" : null);
+  const note = (n?: string | null) => (n && n.startsWith("Fair-use") ? "吃到飽方案適用合理使用政策" : null);
   return (
     <div>
       <div className={styles.tableWrap}>
@@ -508,7 +508,7 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: esimProductJsonLd("airalo", ROUTE, "Airalo Japan eSIM", "從 Airalo App 安裝、只提供數據服務的日本 eSIM，有固定流量與吃到飽方案。"),
+            __html: esimProductJsonLd("airalo", ROUTE, "Airalo Japan eSIM", "從 Airalo App 安裝、僅提供上網服務的日本 eSIM，有固定流量與吃到飽方案。"),
           }}
         />
         <script
@@ -531,7 +531,7 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
             Airalo 的日本方案與價格、使用的電信網路、與 Klook eSIM、Simbye、Sakura Mobile 的比較，以及出發前的安裝方式。
           </p>
           <div className={styles.heroBadges}>
-            {["每天查核價格", "獨立評測", "只提供數據服務的 eSIM"].map((t) => (
+            {["每天查核價格", "獨立評測", "僅提供上網服務的 eSIM"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -543,9 +543,9 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
       <div className={styles.content}>
         {/* The answer, before anything else */}
         <p className={styles.bodyText}>
-          <strong>如果每天約 1～3 GB 就夠用，Airalo 在日本很好用：</strong>日本 eSIM（Moshi Moshi）的費用為 {planPrice(A_5GB)}、7 天
-          10 GB {mmUsd(10, 7)}、7 天吃到飽 {UNLIMITED}，使用 <strong>SoftBank 5G</strong> 網路，KDDI 與 Rakuten 為其他可用網路（Airalo
-          日本頁面，{AIRALO_READ_ON}確認）。吃到飽方案每天 3 GB 內高速，之後降速；Moshi Moshi 的方案都沒有電話號碼。它不是最便宜的：7 天
+          <strong>如果每天使用約 1～3 GB 就足夠，Airalo 在日本很好用：</strong>日本 eSIM（Moshi Moshi）的費用為 {planPrice(A_5GB)}、7 天
+          10 GB {mmUsd(10, 7)}、7 天吃到飽 {UNLIMITED}，使用 <strong>SoftBank 5G</strong> 網路，也可使用 KDDI 與 Rakuten 網路（Airalo
+          日本頁面，{AIRALO_READ_ON}確認）。吃到飽方案每天 3 GB 內高速，之後降速；Moshi Moshi 的所有方案都不附日本手機門號。它不是最便宜的：7 天
           7 GB 為 Simbye {usd(R7.cells.simbye)}、Airalo {usd(R7.cells.airalo)}，7 天吃到飽為 Simbye {usd(U7.cells.simbye)}、Airalo{" "}
           {usd(U7.cells.airalo)}。
         </p>
@@ -573,7 +573,7 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
                     </td>
                     <td colSpan={2}>
                       <strong>
-                        適合只去日本、每天使用 1～3 GB 的行程；它不是最便宜的，需要電話號碼或每天需要超過 3 GB 高速流量時，請選擇其他業者。
+                        適合只去日本、每天使用約 1～3 GB 的旅客；它不是最便宜的，需要電話號碼或每天需要超過 3 GB 高速流量時，請選擇其他業者。
                       </strong>
                     </td>
                   </tr>
@@ -585,23 +585,23 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
                     </td>
                   </tr>
                   <tr>
-                    <td className={styles.tdProvider}>每天最多 3 GB：視訊通話、上傳照片</td>
+                    <td className={styles.tdProvider}>每天用量不超過 3 GB：視訊通話、上傳照片</td>
                     <td>適合</td>
-                    <td>吃到飽 7 天 {mmUsd(null, 7)}，每天 3 GB 內高速，之後降速直到 24 小時重置</td>
+                    <td>吃到飽 7 天 {mmUsd(null, 7)}，每天 3 GB 內高速，之後會降速，直到 24 小時後重置</td>
                   </tr>
                   <tr>
                     <td className={styles.tdProvider}>每天超過 3 GB 仍需高速</td>
                     <td>有更適合的選擇</td>
                     <td>
-                      Japan Wireless eSIM 5G 吃到飽在手機上沒有每日上限（7 天 {usd(U7.cells.jw)}，分享網路每天 1 GB）；Klook eSIM 的吃到飽方案每天
+                      Japan Wireless eSIM 5G 吃到飽方案在手機使用時沒有每日流量上限（7 天 {usd(U7.cells.jw)}，熱點分享每天 1 GB）；Klook eSIM 的吃到飽方案每天
                       10 GB 內高速
                     </td>
                   </tr>
                   <tr>
-                    <td className={styles.tdProvider}>需要日本門號</td>
+                    <td className={styles.tdProvider}>需要日本手機門號</td>
                     <td>不適合</td>
                     <td>
-                      Moshi Moshi 只提供數據服務；Airalo 的 Discover+ 提供的是美國 +1 號碼，不是日本門號（有日本門號的選擇請看{" "}
+                      Moshi Moshi 僅提供上網服務；Airalo 的 Discover+ 提供的是美國 +1 號碼，不是日本手機門號（有日本手機門號的選擇請看{" "}
                       <Guide en="/guides/esim/sakura-mobile-review">Sakura Mobile 評價</Guide>）
                     </td>
                   </tr>
@@ -614,7 +614,7 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
                     </td>
                   </tr>
                   <tr>
-                    <td className={styles.tdProvider}>相同天數與流量的最低價</td>
+                    <td className={styles.tdProvider}>相同天數與流量條件下的最低價</td>
                     <td>不適合</td>
                     <td>
                       <a href="#airalo-vs-klook-vs-simbye">價格表</a>的 {compareRows.length} 列中，有 {simbyeCheaperRows} 列 Simbye 較便宜
@@ -666,7 +666,7 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
                       <strong>結論</strong>
                     </td>
                     <td colSpan={COLS.length + 1}>
-                      <strong>最低定價：{winnerSummary()}。</strong>重視 App 與 App 內加值請選 Airalo；需要手機上沒有每日上限的 5G，請選
+                      <strong>最低定價：{winnerSummary()}。</strong>如果重視 App 操作與 App 內加值，可選擇 Airalo；需要手機使用時沒有每日流量上限的 5G 方案，請選
                       Japan Wireless eSIM；門票或機場交通已在 Klook 預訂時，請選 Klook eSIM。
                     </td>
                   </tr>
@@ -680,7 +680,7 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
                             {cell ? (
                               <>
                                 {row.winner === c.key ? <strong>{formatUsd(cell.usd)}</strong> : formatUsd(cell.usd)}
-                                {cell.codeUsd ? `（使用優惠碼 ${formatUsd(cell.codeUsd)}）` : ""}
+                                {cell.codeUsd ? `（使用折扣碼 ${formatUsd(cell.codeUsd)}）` : ""}
                                 <br />
                                 <span style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>
                                   {cell.name}
@@ -709,26 +709,26 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
             <a href="https://simbye.com/products/esim-japan" target="_blank" rel="noopener noreferrer nofollow">
               simbye.com/products/esim-japan
             </a>
-            ，於 {AIRALO_READ_ON}確認，兩者皆與{" "}
-            <Guide en="/guides/esim/japan-esim-price-tracker">日本 eSIM 價格追蹤</Guide>的每日價格資料（{pricesCheckedAt}）相同；Japan
+            ，於 {AIRALO_READ_ON}確認，兩者也與{" "}
+            <Guide en="/guides/esim/japan-esim-price-tracker">日本 eSIM 價格追蹤</Guide>的每日價格資料（{pricesCheckedAt}）一致；Japan
             Wireless eSIM 依{" "}
             <a href={JW_ESIM_SRC} target="_blank" rel="noopener noreferrer nofollow">
               japan-wireless.com/esim/choosePlan
             </a>
-            （{JW_CHECKED}）。Klook eSIM 的價格依日期而異，請以您的旅行日期在商品頁查看。Sakura Mobile 的方案、網路與日本門號選擇，請看{" "}
+            （{JW_CHECKED}）。Klook eSIM 的價格依日期而異，請以您的旅行日期在商品頁查看。Sakura Mobile 的方案、網路與日本手機門號選擇，請看{" "}
             <Guide en="/guides/esim/sakura-mobile-review">Sakura Mobile 評價</Guide>；Reddit 上旅客常討論的 eSIM 價格比較，請看{" "}
             <Guide en="/guides/esim/best-esim-japan-reddit">Reddit 日本 eSIM 推薦</Guide>。
           </p>
           <div className={buyStyles.buttons}>
             <a href={simbyeTrackedUrl(PLACEMENT, TAG)} className={buyStyles.buy} target="_blank" rel="sponsored nofollow noopener">
-              查看 Simbye（輸入優惠碼折 {SIMBYE_DISCOUNT_PERCENT}%）→
+              查看 Simbye（輸入折扣碼折 {SIMBYE_DISCOUNT_PERCENT}%）→
             </a>
             <KlookLink href={KLOOK_ESIM_URL} adPlacement={PLACEMENT} className={buyStyles.buy} target="_blank" rel={KLOOK_REL}>
               查看 Klook eSIM →
             </KlookLink>
           </div>
           <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.5rem" }}>
-            輸入優惠碼 <strong>{SIMBYE_DISCOUNT_CODE}</strong>，所有 Simbye eSIM 方案可折 {SIMBYE_DISCOUNT_PERCENT}%；點擊 Simbye
+            輸入折扣碼 <strong>{SIMBYE_DISCOUNT_CODE}</strong>，所有 Simbye eSIM 方案可折 {SIMBYE_DISCOUNT_PERCENT}%；點擊 Simbye
             按鈕會自動套用。以上為聯盟連結。
           </p>
           <div className={buyStyles.buttons} style={{ marginTop: "0.75rem" }}>
@@ -763,7 +763,7 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
                     <th>吃到飽（USD）</th>
                     <th>日本的網路</th>
                     <th>5G</th>
-                    <th>分享網路</th>
+                    <th>熱點分享</th>
                     <th>電話號碼</th>
                   </tr>
                 </thead>
@@ -777,7 +777,7 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
                         只去日本請選 Moshi Moshi：7 天 5 GB 為 {mmUsd(5, 7)}，Asialink 為 $10.00；7 天吃到飽為 {mmUsd(null, 7)}，Asialink
                         為 $23.00。
                       </strong>{" "}
-                      只有日本是較長旅程中的一站時，才選 Asialink 或 Discover；只有 Discover+ 附電話號碼，而且是美國 +1 號碼。
+                      如果日本只是較長旅程中的其中一站，才適合選擇 Asialink 或 Discover；只有 Discover+ 附電話號碼，而且是美國 +1 號碼。
                     </td>
                   </tr>
                   {AIRALO_LINES.map((l) => (
@@ -788,7 +788,7 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
                       <td>{l.unlimited}</td>
                       <td>{l.networks}</td>
                       <td>{l.fiveG}</td>
-                      <td>可以，需手機與網路支援</td>
+                      <td>可以，但需視手機與網路是否支援</td>
                       <td>{l.phone}</td>
                     </tr>
                   ))}
@@ -809,7 +809,7 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
             <a href={AIRALO_GLOBAL_URL} target="_blank" rel="noopener noreferrer nofollow">
               airalo.com/global-esim
             </a>
-            （Discover、Discover+）上的標示；分享網路依 Airalo{" "}
+            （Discover、Discover+）上的標示；熱點分享依 Airalo{" "}
             <a href={AIRALO_HOTSPOT_URL} target="_blank" rel="noopener noreferrer nofollow">
               說明中心
             </a>
@@ -845,9 +845,9 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
 
         <div id="pay-before-you-land" data-placement="pay-before-you-land">
           <KlookTripPrep
-            label="抵達前付款"
-            heading="抵達前還有什麼可以先付款？"
-            intro="出發前可以先處理的不只有 eSIM。機場到市區的交通，以及前幾天的東京地下鐵票，也都能在出發前於 Klook 預訂；請依您抵達的機場選擇："
+            label="出發前付款"
+            heading="出發前還有什麼可以先付款？"
+            intro="出發前可以先處理的不只有 eSIM。機場到市區的交通，以及前幾天的東京地鐵乘車券，也都能在出發前於 Klook 預訂；請依您抵達的機場選擇："
             items={payBeforeLand}
             locale={LOCALE}
             headingLevel={3}
@@ -863,7 +863,7 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
             <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
               如果您重視 App 與客服，Airalo 值得選擇：7 天 5 GB 為 {A_5GB ? formatUsd(A_5GB.priceUsd) : "—"}。只看價格的話，
               {S5
-                ? `Simbye 的 ${planName(S5.name)} 方案為 ${formatUsd(S5.priceUsd)}，輸入優惠碼 ${SIMBYE_DISCOUNT_CODE} 後為 ${formatUsd(S5.discountedUsd ?? S5.priceUsd)}。`
+                ? `Simbye 的 ${planName(S5.name)} 方案為 ${formatUsd(S5.priceUsd)}，輸入折扣碼 ${SIMBYE_DISCOUNT_CODE} 後為 ${formatUsd(S5.discountedUsd ?? S5.priceUsd)}。`
                 : "本頁比較的業者中，Simbye 的定價最低。"}
             </p>
             <a href={SIMBYE_JAPAN_DISCOUNT_URL} className={styles.verdictBtn} target="_blank" rel="sponsored nofollow noopener">
@@ -930,21 +930,21 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>概覽</span>
           <h2 className={styles.sectionTitle}>Airalo 是什麼？</h2>
           <p className={styles.bodyText}>
-            Airalo 是適用 200 多個國家與地區的 eSIM 商店，官網表示已有超過 3,000 萬人選擇它。它沒有自己的電信網路：日本 eSIM 以 SoftBank
-            為主要網路，完整網路清單另有 KDDI 與 Rakuten（Airalo 日本頁面，{AIRALO_READ_ON}確認），並透過 App 與網站提供只限上網的方案。
+            Airalo 是提供 200 多個國家與地區 eSIM 方案的商店，官網表示已有超過 3,000 萬人選擇它。它沒有自己的電信網路：日本 eSIM 以 SoftBank
+            為主要網路，完整網路清單另有 KDDI 與 Rakuten（Airalo 日本頁面，{AIRALO_READ_ON}確認），並透過 App 與網站提供僅限上網服務的方案。
           </p>
           <p className={styles.bodyText}>
             Airalo 的日本方案以「Moshi Moshi」為名。方案從 {FROM} 起，最多到 20 GB，另有吃到飽方案（7 天：{UNLIMITED}）；以下價格於{" "}
-            {pricesCheckedAt}確認。所有方案都只提供數據服務，不含語音通話與簡訊。
+            {pricesCheckedAt}確認。所有方案都僅提供上網服務，不含語音通話與簡訊。
           </p>
           <p className={styles.bodyText}>
-            另一個大型吃到飽品牌 Holafly 只提供吃到飽方案，使用 KDDI（au）與 SoftBank 網路，分享網路每天 1 GB；每日價格與網路請看{" "}
+            另一家主打吃到飽方案的業者 Holafly 只提供吃到飽方案，使用 KDDI（au）與 SoftBank 網路，熱點分享每天 1 GB；每日價格與網路請看{" "}
             <Guide en="/guides/esim/holafly-japan-review" style={accent}>Holafly 日本評價</Guide>。Reddit 上對 Airalo 在日本好不好用的看法，以及與
             Saily、Ubigi、Simbye 的 7 天價格比較，請看{" "}
             <Guide en="/guides/esim/best-esim-japan-reddit" style={accent}>Reddit 日本 eSIM 推薦</Guide>的整理。
           </p>
           <p className={styles.bodyText}>
-            最大的優點是簡單：出發前購買並安裝，方案會在 eSIM 第一次於日本連上網路時開始計算，不需要在機場領取任何東西。
+            最大的優點是簡單：出發前購買並安裝，方案效期會從 eSIM 首次在日本連上網路時開始計算，不需要在機場領取任何東西。
           </p>
         </section>
 
@@ -1016,7 +1016,7 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
             ))}
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            不使用 App，而是用業者提供的 QR Code 安裝，或是使用 Android 手機嗎？{" "}
+            如果不透過 App，而是用業者提供的 QR Code 安裝，或使用 Android 手機？{" "}
             <Guide en="/guides/esim/how-to-set-up-esim-japan" style={accent}>
               iPhone 與 Android 的日本 eSIM 設定方式
             </Guide>
@@ -1032,7 +1032,7 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
           </p>
           <p className={styles.verdictText}>
             只看價格的話，它不是最便宜的：在本頁上方的比較中，相同行程條件的 {compareRows.length} 列裡有 {simbyeCheaperRows} 列 Simbye
-            較便宜。所有方案都只提供數據服務，通話需使用 WhatsApp 或 LINE。
+            較便宜。所有方案都僅提供上網服務，語音通話需透過 WhatsApp 或 LINE。
           </p>
           <p className={styles.verdictText}>
             想要最低價格，請比較 Simbye；如果機場交通或門票本來就要在 Klook 預訂，Klook eSIM 可以在同一筆訂單中一起結帳。
@@ -1088,7 +1088,7 @@ export default function ZhTwAiraloJapanReviewPage({ updated }: { updated: PageUp
             只比較價格嗎？{" "}
             <Guide en="/guides/esim/simbye-japan-review" style={accent}>Simbye 日本 eSIM 評價</Guide>整理了本頁比較中的最低定價，{" "}
             <Guide en="/guides/esim/japan-esim-10-days" style={accent}>日本 eSIM 10 天方案</Guide>則說明哪個 Airalo 方案適合 10
-            天行程，以及需要多少 GB。Airalo 每天的價格，以及其他所有業者的價格與各價格的確認日期，請看{" "}
+            天行程，以及需要多少 GB。Airalo 的每日價格，以及其他所有業者的價格與各價格的確認日期，請看{" "}
             <Guide en="/guides/esim/japan-esim-price-tracker" style={accent}>今日日本 eSIM 價格追蹤</Guide>。
           </p>
         </section>
