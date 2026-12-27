@@ -60,7 +60,7 @@ const COPY: Record<Locale, Copy> = {
   },
   th: {
     lead: "อินเทอร์เน็ตมือถือในญี่ปุ่น:",
-    line: "Simbye eSIM {plan} ราคาเริ่มต้น {price} (ใส่โค้ด {code} ลด {percent}% เหลือ {discounted})",
+    line: "Simbye eSIM {plan} ราคาเริ่มต้นที่ {price} (กรอกรหัส {code} เพื่อรับส่วนลด {percent}% เหลือ {discounted})",
     get: "ดู Simbye →",
     or: "หรือ",
     note: "(ลิงก์พันธมิตร)",
