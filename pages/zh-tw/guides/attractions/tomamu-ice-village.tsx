@@ -49,17 +49,17 @@ export default function ZhTwTomamuIceVillagePage({ updated }: { updated: PageUpd
       title="星野 TOMAMU 冰之村 2026-27：開放時間、日期與交通攻略"
       description="星野 TOMAMU 冰之村 2026-27 於 12 月 20 日至 3 月 10 日開放，17:00 至 22:00，當日來訪 ¥600，度假村飯店住客免費。從札幌搭 JR 約 100 分鐘。"
       h1={<>星野 TOMAMU 冰之村 2026-27：<br />開放時間、日期與交通攻略</>}
-      subtitle="星野 TOMAMU 度假村冬季夜晚才開放的冰屋村落攻略：開放期間、非住客的入場費、村內設施，以及從札幌、新千歲機場出發的火車與巴士交通。"
+      subtitle="星野 TOMAMU 度假村的冰之村僅於冬季夜間開放，本篇整理相關旅遊資訊：開放期間、非住宿旅客的入場費、村內設施，以及從札幌及新千歲機場出發的鐵路與巴士交通方式。"
       badges={[`${CHECKED} 確認`, "12 月 20 日至 3 月 10 日", "¥600 · 17:00 至 22:00"]}
       updated={updated}
       quickEsim
       answer={
         <>
           <p className={styles.bodyText}>
-            星野 TOMAMU 度假村的<strong>冰之村（Ice Village）</strong>開放期間為 <strong>2026 年 12 月 20 日至 2027 年 3 月 10 日</strong>（預定），每天晚上 <strong>17:00 至 22:00</strong>，最晚入場 21:30。當日來訪的旅客也可以入場，入場費 <strong>¥600</strong>（7 歲以上）；Tomamu The Tower 與 RISONARE Tomamu 的住客免費入場（部分方案除外）。
+            星野 TOMAMU 度假村的<strong>冰之村（Ice Village）</strong>開放期間為 <strong>2026 年 12 月 20 日至 2027 年 3 月 10 日</strong>（預定），每日 <strong>17:00 至 22:00</strong>，最晚入場 21:30。非住宿旅客也可以入場，入場費 <strong>¥600</strong>（7 歲以上）；Tomamu The Tower 與 RISONARE Tomamu 的住客免費入場（部分方案除外）。
           </p>
           <p className={styles.bodyText}>
-            從札幌搭特急十勝號或大空號到 Tomamu 站<strong>約 100 分鐘</strong>（¥5,880，全車指定席）；從新千歲機場在南千歲站轉車，約 90 分鐘（¥4,230）。每班列車抵達時都有免費接駁巴士，到飯店約 5 分鐘。以上為星野集團與 JR 北海道的資訊，{CHECKED}確認。
+            從札幌搭特急十勝號或大空號到 Tomamu 站<strong>約 100 分鐘</strong>（¥5,880，全車指定席）；從新千歲機場在南千歲站轉車，約 90 分鐘（¥4,230）。每班列車抵達後，皆有免費接駁巴士接送至飯店，車程約 5 分鐘。以上為星野集團與 JR 北海道的資訊，{CHECKED}確認。
           </p>
         </>
       }
@@ -72,7 +72,7 @@ export default function ZhTwTomamuIceVillagePage({ updated }: { updated: PageUpd
       ]}
       verdict={
         <>
-          <strong>結論：</strong>能住一晚就住一晚。飯店住客免費入場，而從 Tomamu 開往札幌的末班巴士 15:50 就發車，比冰之村開放時間還早。如果只從札幌來玩一個晚上，請來回都搭火車，並在出發前買好回程車票（Tomamu 站沒有售票櫃檯）；也可以預約行程最後一站是冰之村的一日遊。
+          <strong>結論：</strong>建議至少入住一晚。飯店住客免費入場，而從 Tomamu 開往札幌的末班巴士 15:50 就發車，比冰之村開始營業的時間還早。如果只安排從札幌出發、當天往返的夜間行程，請往返都搭乘火車，並在出發前買好回程車票（Tomamu 站沒有售票櫃檯）；也可以預訂以冰之村為最後一站的一日遊行程。
         </>
       }
       sections={[
@@ -81,13 +81,13 @@ export default function ZhTwTomamuIceVillagePage({ updated }: { updated: PageUpd
           title: "星野 TOMAMU 冰之村什麼時候開放？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              <strong>2026 年 12 月 20 日至 2027 年 3 月 10 日，每天晚上 17:00 至 22:00。</strong>日期為預定，冰屋會隨著冰塊結凍依序開放，因此冰之飯店（Ice Hotel）與冰之教堂（Ice Chapel）要到 1 月 20 日才開始。星野集團請旅客向飯店櫃檯或 Tomamu 禮賓服務確認當天是否開放。
+              <strong>2026 年 12 月 20 日至 2027 年 3 月 10 日，每日 17:00 至 22:00。</strong>開放日期目前為預定，冰屋會隨著結冰進度陸續開放，因此冰之飯店（Ice Hotel）與冰之教堂（Ice Chapel）要到 1 月 20 日才開始開放。星野集團建議旅客向飯店櫃檯或 Tomamu 禮賓服務人員確認當天的開放情況。
             </p>
           ),
           table: {
             head: ["項目", "2026-27"],
             rows: [
-              ["結論", "2026 年 12 月 20 日至 2027 年 3 月 10 日，17:00 至 22:00，¥600（度假村飯店住客免費）"],
+              ["結論", "2026 年 12 月 20 日至 2027 年 3 月 10 日，17:00 至 22:00，¥600（度假村內飯店的住客可免費入場）"],
               ["開放期間", "2026 年 12 月 20 日至 2027 年 3 月 10 日（預定）"],
               ["開放時間", "17:00 至 22:00，最晚入場 21:30"],
               ["入場費", "¥600，7 歲以上，含稅"],
@@ -111,7 +111,7 @@ export default function ZhTwTomamuIceVillagePage({ updated }: { updated: PageUpd
           body: (
             <>
               <p className={styles.bodyText}>
-                <strong>可以，入場費 ¥600。星野集團表示冰之村開放給住宿旅客與當日來訪的旅客。</strong>未滿 7 歲兒童免費。Tomamu The Tower 與 RISONARE Tomamu 的住客不必付費（部分方案除外），所以在度假村住一晚是最簡單的方式：冰之村 17:00 開放，而開往札幌的 Resort Liner 末班巴士 15:50 就發車。住一晚的話，隔天早上走路就能去滑雪，請看{" "}
+                <strong>可以，入場費 ¥600。星野集團表示冰之村開放給住宿旅客與當日入場的遊客。</strong>未滿 7 歲的兒童可免費入場。Tomamu The Tower 與 RISONARE Tomamu 的住客不必付費（部分方案除外），因此，入住度假村一晚是最方便的方式：冰之村 17:00 開始營業，而開往札幌的 Resort Liner 末班巴士 15:50 就發車。入住一晚後，隔天早上步行即可前往滑雪場，請看{" "}
                 <Link href="/guides/attractions/tomamu-lift-ticket" hrefLang="en" style={linkStyle}>Tomamu 纜車票價格（英文）</Link>，飯店住客便宜 ¥500。
               </p>
             </>
@@ -126,18 +126,18 @@ export default function ZhTwTomamuIceVillagePage({ updated }: { updated: PageUpd
           title: "從札幌或新千歲機場怎麼去 Tomamu？交通攻略",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              <strong>搭特急十勝號或大空號：從札幌約 100 分鐘，從機場約 90 分鐘。</strong>全車指定席，Tomamu 站也沒有售票櫃檯，請在出發前買好回程車票（JR-EAST Train Reservation、有站務員的車站，或 Tomamu The Tower 內的無現金售票機）。Resort Liner 巴士不必轉車，帶行李和雪具也方便，但必須在前一天 18:00 前預約，出發 9 天前仍無人預約的班次會停駛。
+              <strong>搭特急十勝號或大空號：從札幌約 100 分鐘，從機場約 90 分鐘。</strong>全車指定席，Tomamu 站也沒有售票櫃檯，請在出發前買好回程車票（JR-EAST Train Reservation、設有人工售票櫃檯的車站，或 Tomamu The Tower 內僅支援無現金支付的售票機）。Resort Liner 巴士無須轉車，攜帶行李及滑雪裝備也很方便，但須於前一天 18:00 前完成預約；如果某班次在出發前 9 天仍無人預約，該班次就會停駛。
             </p>
           ),
           table: {
             head: ["出發地", "交通方式", "所需時間", "票價（成人單程）"],
             rows: [
-              ["結論：札幌", "JR 十勝號／大空號，直達", "約 100 分鐘", "¥5,880（指定席）"],
-              ["新千歲機場", "JR，在南千歲站轉車", "約 90 分鐘", "¥4,230（指定席）"],
+              ["結論：札幌", "JR 特急十勝號／大空號，直達", "約 100 分鐘", "¥5,880（指定席）"],
+              ["新千歲機場", "搭乘 JR，並於南千歲站轉車", "約 90 分鐘", "¥4,230（指定席）"],
               ["札幌（New Otani Inn）", "Resort Liner 巴士，需預約", "7:50 → 10:50／10:55", "¥7,000"],
               ["新千歲機場", "Resort Liner 巴士，需預約", "10:00 → 12:05", "¥6,000"],
               ["富良野", "Powder Belt Liner 巴士，需預約", "每天，12 月 2 日至 3 月 30 日", "¥5,500"],
-              ["Tomamu 站 → 飯店", "免費接駁巴士，配合每班列車", "約 5 分鐘", "免費"],
+              ["Tomamu 站 → 飯店", "免費接駁巴士，配合每班列車的抵達時間發車", "約 5 分鐘", "免費"],
             ],
             note: (
               <>
@@ -158,7 +158,7 @@ export default function ZhTwTomamuIceVillagePage({ updated }: { updated: PageUpd
           title: "冰之村裡有什麼（冰之飯店、冰酒吧）？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              <strong>約十幾座冰屋與體驗設施：冰酒吧（Ice Bar）、可以住宿的冰之飯店、冰之教堂、溜冰場與冰滑梯。</strong>入場費包含在村內散步、玩冰滑梯，以及在指定時段參觀冰之飯店與冰之教堂；飲料、餐點、溜冰鞋租借與住宿需另外付費。
+              <strong>約有十多座冰屋及各種體驗設施：冰酒吧（Ice Bar）、可供住宿的冰之飯店、冰之教堂、溜冰場與冰滑梯。</strong>入場費已包含村內散步、冰滑梯體驗，以及在指定時段參觀冰之飯店與冰之教堂；飲品、餐點、溜冰鞋租借及住宿均須另外付費。
             </p>
           ),
           table: {
@@ -171,7 +171,7 @@ export default function ZhTwTomamuIceVillagePage({ updated }: { updated: PageUpd
               ["冰之教堂", "2027 年 1 月 20 日至 2 月 14 日", "參觀 20:30 至 21:55；免費音樂會 20:00 至 20:15"],
               ["冰之餐廳", "2026 年 12 月 20 日起", "冰山馬賽魚湯、冰之起司鍋 ¥1,500"],
               ["溜冰場", "開放期間", "溜冰鞋租借 ¥1,000"],
-              ["冰滑梯、冰之兒童圓頂屋、冰之博物館、冰之郵局", "2026 年 12 月 20 日起", "含在入場費內／明信片 ¥250 起"],
+              ["冰滑梯、冰之兒童圓頂屋、冰之博物館、冰之郵局", "2026 年 12 月 20 日起", "已包含在入場費中／明信片 ¥250 起"],
             ],
             note: (
               <>
@@ -186,32 +186,32 @@ export default function ZhTwTomamuIceVillagePage({ updated }: { updated: PageUpd
         },
       ]}
       sameDay={{
-        heading: "與冰之村夜晚一起預約",
-        intro: "最後一站是冰之村的一日遊、可以帶雪具的巴士，以及可搭乘火車的周遊券。",
+        heading: "搭配冰之村夜間行程一併預訂",
+        intro: "包含以冰之村為最後一站的一日遊、可攜帶滑雪裝備的巴士，以及可搭乘火車的周遊券。",
         tours: [
           withKlookLocale(lakeShikotsuTomamuIceVillageDayTour, LOCALE, {
             title: "支笏湖冰濤祭＆星野 TOMAMU 冰之村一日遊",
-            desc: "從札幌出發 10 小時，一次走訪冰濤祭與星野 TOMAMU 度假村的冰之村。費用不含冰濤祭門票",
+            desc: "全程 10 小時，從札幌出發，一次走訪冰濤祭與星野 TOMAMU 度假村的冰之村。費用不含冰濤祭門票",
           }),
           withKlookLocale(tomamuSkiBusLiftTicket, LOCALE, {
             title: "札幌–Tomamu 滑雪巴士含纜車票",
-            desc: "札幌往返星野 TOMAMU 度假村的滑雪巴士，一日纜車票在車上發放",
+            desc: "札幌往返星野 TOMAMU 度假村的滑雪巴士，一日纜車票會在車上發放",
           }),
           withKlookLocale(jrHokkaidoRailPass, LOCALE, {
             title: "JR 北海道鐵路周遊券",
-            desc: "JR 北海道鐵路周遊券，有連續使用與自選日期兩種。從新千歲入境、只在北海道內移動而不南下本州的行程，可比較這張周遊券的價格",
+            desc: "JR 北海道鐵路周遊券分為連續使用型與自選日期型兩種。如果從新千歲機場入境，且行程只在北海道境內移動、不前往本州，可以比較這張周遊券的價格",
           }),
         ],
       }}
       links={
         <p className={styles.bodyText}>
-          同一趟旅程也要滑雪嗎？請看<Link href="/guides/attractions/tomamu-lift-ticket" hrefLang="en" style={linkStyle}>Tomamu 纜車票價格（英文）</Link>（線上 ¥9,200）。其他冬季夜晚與一日行程，<Link href="/zh-tw/guides/attractions/hokkaido-winter-tours" style={linkStyle}>北海道冬季一日遊</Link>比較了札幌出發的巴士一日遊，<Link href="/guides/attractions/hokkaido-5-day-winter-itinerary" hrefLang="en" style={linkStyle}>北海道冬季 5 天行程（英文）</Link>說明度假村住宿適合排在哪一晚，<Link href="/zh-tw/guides/attractions/japan-winter-itinerary" style={linkStyle}>日本冬季自由行</Link>則涵蓋整趟旅程。從富良野過來的話，請看<Link href="/zh-tw/guides/transport/sapporo-to-furano" style={linkStyle}>札幌到富良野交通</Link>與上方的 Powder Belt Liner。
+          同一趟旅程也要滑雪嗎？請看<Link href="/guides/attractions/tomamu-lift-ticket" hrefLang="en" style={linkStyle}>Tomamu 纜車票價格（英文）</Link>（線上 ¥9,200）。其他冬季夜間活動與一日遊行程，<Link href="/zh-tw/guides/attractions/hokkaido-winter-tours" style={linkStyle}>北海道冬季一日遊</Link>比較了札幌出發的巴士一日遊，<Link href="/guides/attractions/hokkaido-5-day-winter-itinerary" hrefLang="en" style={linkStyle}>北海道冬季 5 天行程（英文）</Link>說明適合在哪一晚安排度假村住宿，<Link href="/zh-tw/guides/attractions/japan-winter-itinerary" style={linkStyle}>日本冬季自由行</Link>則涵蓋整趟旅程。如果從富良野出發，請看<Link href="/zh-tw/guides/transport/sapporo-to-furano" style={linkStyle}>札幌到富良野交通</Link>與上方的 Powder Belt Liner。
         </p>
       }
       faq={[
         {
           q: "星野 TOMAMU 冰之村什麼時候開放？",
-          a: `2026 年 12 月 20 日至 2027 年 3 月 10 日（預定），每天晚上 17:00 至 22:00，最晚入場 21:30。冰之飯店與冰之教堂 2027 年 1 月 20 日起開放。${CHECKED}確認。`,
+          a: `2026 年 12 月 20 日至 2027 年 3 月 10 日（預定），每日 17:00 至 22:00，最晚入場 21:30。冰之飯店與冰之教堂 2027 年 1 月 20 日起開放。${CHECKED}確認。`,
         },
         {
           q: "不是飯店住客也能去星野 TOMAMU 冰之村嗎？",
@@ -226,8 +226,8 @@ export default function ZhTwTomamuIceVillagePage({ updated }: { updated: PageUpd
           a: "可以，2027 年 1 月 20 日至 2 月 20 日，每人每晚 ¥28,000（21:40 至 8:00，提供防寒睡袋）。指定時段可免費參觀冰之飯店。",
         },
         {
-          q: "可以從札幌當天來回去冰之村嗎？",
-          a: "可以，來回搭火車或參加一日遊。從 Tomamu 開往札幌的 Resort Liner 末班巴士 15:50 發車，比冰之村 17:00 開放還早，所以晚上去不能搭這班巴士。Klook 有札幌出發、結合支笏湖與冰之村的一日遊。",
+          q: "可以從札幌當天往返冰之村嗎？",
+          a: "可以，往返搭乘火車或參加一日遊。從 Tomamu 開往札幌的 Resort Liner 末班巴士 15:50 發車，比冰之村開始營業的 17:00 還早，因此，如果要晚上參觀冰之村，就不能搭乘這班巴士。Klook 有從札幌出發、包含支笏湖及冰之村的一日遊行程。",
         },
       ]}
       related={[
