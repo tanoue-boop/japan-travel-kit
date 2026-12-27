@@ -616,7 +616,7 @@ const copy: SkiInsuranceCopy = {
         다섯 행 중 두 행에 정가가 없는 것은 누락이 아닙니다. World Nomads와 Heymondo는 둘 다 나이와 날짜로 여행마다 견적을 내므로, 정확한 보험료는 본인이 받은 견적에서만 확인할 수 있습니다. 공개된 두 수치는 10~39세 기준 SafetyWing Essential의{" "}
         <strong>4주 US$62.72</strong>와 18~39세 기준 Complete의 <strong>월 US$177.50</strong>입니다. Complete는 12개월 약정이므로
         스키장 구조·수색 조항을 한 번의 여행만을 위해 따로 가입할 수는 없습니다. 가격 {SW} 확인. 겨울 여행 전체 비용에서 보험료가 차지하는 비중는{" "}
-        <Link href="/guides/money/japan-travel-budget" hrefLang="en" style={L}>일본 여행 경비 가이드(영어)</Link>를 보세요.
+        <Link href="/ko/guides/money/japan-travel-budget" style={L}>일본 여행 경비 가이드</Link>를 보세요.
       </>
     ),
     cta: "SafetyWing 견적 보기 →",
@@ -669,7 +669,7 @@ const copy: SkiInsuranceCopy = {
     { href: "/ko/guides/attractions/japan-winter-itinerary", title: "일본 겨울 여행 12일 일정" },
     { href: "/ko/guides/money/best-travel-insurance-japan", title: "일본 여행자 보험 추천 2026: 가격·보장 비교" },
     { href: "/guides/money/safetywing-vs-heymondo-japan", title: "일본 여행 SafetyWing vs Heymondo(영어)" },
-    { href: "/guides/money/japan-travel-budget", title: "일본 여행 경비 2026(영어)" },
+    { href: "/ko/guides/money/japan-travel-budget", title: "일본 여행 경비 하루 얼마? 2026 하루 예산·교통비 정리" },
     { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "도쿄 출발 가루이자와 당일치기(영어)" },
     { href: "/ko/guides/money/best-travel-card-japan", title: "일본 여행 카드 추천 2026: 호주·영국·미국별 정리" },
     { href: "/guides/money", title: "일본 돈·결제 가이드 전체(영어)" },

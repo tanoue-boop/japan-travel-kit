@@ -482,7 +482,7 @@ const copy: SkiInsuranceCopy = {
     note: null,
     para: (
       <>
-        表中五項方案有兩項沒有定價，這不是遺漏：World Nomads 與 Heymondo 都依您的年齡與日期逐次報價，唯一可信的數字是您自己的報價結果。公布的兩個數字是 10～39 歲 SafetyWing Essential 的<strong>4 週 US$62.72</strong>，以及 18～39 歲 Complete 的<strong>每月 US$177.50</strong>。Complete 須簽 12 個月約，因此雪場搜索與救援條款無法只為單次旅行購買。價格 {SW} 確認；保險在整趟冬季旅行花費中的位置，請看<Link href="/guides/money/japan-travel-budget" hrefLang="en" style={L}>日本旅遊預算指南（英文）</Link>。
+        表中五項方案有兩項沒有定價，這不是遺漏：World Nomads 與 Heymondo 都依您的年齡與日期逐次報價，唯一可信的數字是您自己的報價結果。公布的兩個數字是 10～39 歲 SafetyWing Essential 的<strong>4 週 US$62.72</strong>，以及 18～39 歲 Complete 的<strong>每月 US$177.50</strong>。Complete 須簽 12 個月約，因此雪場搜索與救援條款無法只為單次旅行購買。價格 {SW} 確認；保險在整趟冬季旅行花費中的位置，請看<Link href="/zh-tw/guides/money/japan-travel-budget" style={L}>日本旅遊預算指南</Link>。
       </>
     ),
     cta: "查看 SafetyWing 報價 →",
@@ -519,7 +519,7 @@ const copy: SkiInsuranceCopy = {
     { href: "/zh-tw/guides/attractions/japan-winter-itinerary", title: "日本冬季 12 天行程" },
     { href: "/zh-tw/guides/money/best-travel-insurance-japan", title: "日本旅遊保險推薦 2026：價格與保障比較" },
     { href: "/guides/money/safetywing-vs-heymondo-japan", title: "日本旅遊 SafetyWing vs Heymondo（英文）" },
-    { href: "/guides/money/japan-travel-budget", title: "日本旅遊預算 2026（英文）" },
+    { href: "/zh-tw/guides/money/japan-travel-budget", title: "日本自由行預算一天多少？2026 日本旅遊費用・交通費整理" },
     { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "東京出發輕井澤一日遊（英文）" },
     { href: "/zh-tw/guides/money/best-travel-card-japan", title: "日本旅遊信用卡推薦 2026：澳洲、英國、美國怎麼選" },
     { href: "/guides/money", title: "日本金錢與付款指南總覽（英文）" },

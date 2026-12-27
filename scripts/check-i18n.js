@@ -950,6 +950,16 @@ const SEARCH_TERMS = {
   // Added 2026-12-16 (TR02): each market's phrasing for travel insurance for Japan — 일본 여행자 보험
   // 추천 (Naver / Google Korea), 日本旅遊保險推薦 (Taiwan / Hong Kong), 日本旅游保险推荐 (Singapore /
   // Malaysia) and ประกันเดินทางญี่ปุ่น (Thailand).
+  // Added 2026-12-28 (TR01): the trip-cost / budget-per-day phrasing, checked 27 Dec 2026: 일본 여행 경비 /
+  // 하루 예산 (japannook, tripstore, japantripcost ko), 日本自由行預算一天多少 / 日本旅遊費用 (money101,
+  // livejapan, funliday), 去日本旅游要多少钱 / 日本旅游预算 (japantripcost zh, JAL 简体), เที่ยวญี่ปุ่น งบเท่าไหร่
+  // (roafly th, haniseoul th).
+  "/guides/money/japan-travel-budget": {
+    "zh-tw": "日本自由行預算一天多少",
+    "zh-cn": "去日本旅游要多少钱",
+    ko: "일본 여행 경비 하루 얼마",
+    th: "เที่ยวญี่ปุ่น งบเท่าไหร่",
+  },
   // Added 2026-12-27 (TR01): the "is it needed" phrasing, checked 26 Dec 2026: 일본 여행자보험 꼭 필요할까 /
   // 필수 (brunch, kmoney101), 旅平險 需要保嗎 (funliday), 去日本旅游需要买旅游保险吗, ประกันเดินทางญี่ปุ่น
   // จำเป็นไหม (trip.com th, dailynews).

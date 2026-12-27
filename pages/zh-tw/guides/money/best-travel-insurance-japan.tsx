@@ -402,7 +402,7 @@ const copy: TravelInsuranceCopy = {
     { href: "/zh-tw/guides/money/japan-ski-travel-insurance", title: "日本滑雪 旅遊保險推薦 2026：單板、雪道外與北海道親子滑雪" },
     { href: "/guides/money/safetywing-vs-heymondo-japan", title: "日本旅遊 SafetyWing vs Heymondo（英文）" },
     { href: "/zh-tw/guides/money/best-travel-card-japan", title: "日本旅遊信用卡推薦 2026：澳洲、英國、美國怎麼選" },
-    { href: "/guides/money/japan-travel-budget", title: "日本旅遊預算 2026（英文）" },
+    { href: "/zh-tw/guides/money/japan-travel-budget", title: "日本自由行預算一天多少？2026 日本旅遊費用・交通費整理" },
     { href: "/guides/money", title: "日本金錢與付款指南一覽（英文）" },
   ],
 };

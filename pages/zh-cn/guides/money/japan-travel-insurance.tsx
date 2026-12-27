@@ -363,7 +363,7 @@ const copy: JapanTravelInsuranceCopy = {
     { href: "/zh-cn/guides/money/best-travel-insurance-japan", title: "日本旅游保险推荐 2026：价格与保障比较" },
     { href: "/guides/money/safetywing-vs-heymondo-japan", title: "日本旅游 SafetyWing vs Heymondo（英文）" },
     { href: "/zh-cn/guides/money/japan-ski-travel-insurance", title: "日本滑雪保险推荐 2026：雪道外保不保，US$62.72 起" },
-    { href: "/guides/money/japan-travel-budget", title: "日本旅游预算 2026（英文）" },
+    { href: "/zh-cn/guides/money/japan-travel-budget", title: "去日本旅游要多少钱？2026 日本旅游预算与每天费用" },
     { href: "/guides/money", title: "日本货币与支付指南一览（英文）" },
   ],
 };

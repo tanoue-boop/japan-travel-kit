@@ -185,7 +185,7 @@ const copy: YenCopy = {
     note: (
       <>
         마지막 확인: {D.today}. 하루 총비용은{" "}
-        <Link href="/guides/money/japan-travel-budget" hrefLang="en" style={L}>일본 여행 하루 예산(영어)</Link>의 단계이며(운영사
+        <Link href="/ko/guides/money/japan-travel-budget" style={L}>일본 여행 하루 예산</Link>의 단계이며(운영사
         가격은 {D.budgetPage} 확인), 같은 숙소·식비·교통비 기준으로 2025년 도쿄 방문객 평균 1박 약 ¥17,960을 정리한{" "}
         <Link href="/guides/money/tokyo-trip-cost" hrefLang="en" style={L}>도쿄 여행 경비(영어)</Link>의 수치는 보통 수준 범위 안에
         있습니다. 카드 비율 = (하루 총비용 − 소지 현금) ÷ 하루 총비용, 5% 단위 반올림. 카드 사용: JNTO(일본정부관광국),{" "}
@@ -522,7 +522,7 @@ const copy: YenCopy = {
         이 금액은 하루 비용과 같지 않습니다. 공개 가격 기준 도쿄의 절약형 하루는 숙소를 빼고 약 ¥1,570~¥1,850입니다. 편의점과 체인 라멘
         가게에서 세 끼, ¥178의 지하철 2~3회, 무료인 도쿄도청 전망대이며, 대부분 카드로 낼 수 있습니다. 여행에 실제로 드는 비용을 항목별,
         단계별로 정리한 내용은{" "}
-        <Link href="/guides/money/japan-travel-budget" hrefLang="en" style={L}>일본 여행 하루 예산(영어)</Link>에 있으며, 이 페이지는 그중
+        <Link href="/ko/guides/money/japan-travel-budget" style={L}>일본 여행 하루 예산</Link>에 있으며, 이 페이지는 그중
         지폐와 동전으로 내야 하는 부분만 다룹니다. 가격은 {D.prices} 확인.
       </>,
     ],
@@ -608,7 +608,7 @@ const copy: YenCopy = {
     { href: "/guides/money/currency-exchange-japan", title: "일본 환전 2026: 가장 좋은 방법(영어)" },
     { href: "/guides/money/cash-vs-card-japan", title: "일본 현금 vs 카드 2026(영어)" },
     { href: "/guides/money/atms-in-japan", title: "일본 ATM: 해외 발급 카드와 수수료 2026(영어)" },
-    { href: "/guides/money/japan-travel-budget", title: "일본 여행 예산 2026: 도쿄 여행 경비와 물가(영어)" },
+    { href: "/ko/guides/money/japan-travel-budget", title: "일본 여행 경비 하루 얼마? 2026 하루 예산·교통비 정리" },
     { href: "/guides/money/wise-card-japan", title: "일본에서 Wise 카드 2026: ATM 수수료와 무료 한도(영어)" },
     { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 추천 2026: 스이카·파스모·이코카" },
     { href: "/guides/money/tax-free-shopping-japan", title: "일본 면세 쇼핑 2026: ¥5,000 규칙과 새 공항 환급(영어)" },

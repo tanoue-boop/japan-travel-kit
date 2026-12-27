@@ -378,7 +378,7 @@ const copy: JapanTravelInsuranceCopy = {
     { href: "/th/guides/money/best-travel-insurance-japan", title: "ประกันเดินทางญี่ปุ่น 2026: ที่ไหนดี เทียบราคา" },
     { href: "/guides/money/safetywing-vs-heymondo-japan", title: "SafetyWing vs Heymondo สำหรับญี่ปุ่น (ภาษาอังกฤษ)" },
     { href: "/th/guides/money/japan-ski-travel-insurance", title: "ประกันเดินทาง เล่นสกี ญี่ปุ่น 2026: สโนว์บอร์ด นอกเส้นทาง และทริปครอบครัวฮอกไกโด" },
-    { href: "/guides/money/japan-travel-budget", title: "งบเที่ยวญี่ปุ่น 2026 (ภาษาอังกฤษ)" },
+    { href: "/th/guides/money/japan-travel-budget", title: "เที่ยวญี่ปุ่น งบเท่าไหร่ 2026: ค่าใช้จ่ายต่อวันและค่าเดินทาง" },
     { href: "/guides/money", title: "คู่มือเงินและการชำระเงินในญี่ปุ่นทั้งหมด (ภาษาอังกฤษ)" },
   ],
 };

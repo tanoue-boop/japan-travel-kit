@@ -1301,6 +1301,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "เช่า Pocket WiFi ญี่ปุ่น 2026: เริ่มต้นวันละ ¥830 เทียบราคา",
     thLabel: "Pocket WiFi ญี่ปุ่น",
   },
+  // Added 2026-12-28 (task jtk-20261228-TR01): Japan travel budget per day (English page 963 GSC
+  // impressions at 6.7 in 28 days, the top untranslated page after the two Wise pages). Titles carry
+  // each market's "trip cost / budget per day" phrasing (일본 여행 경비 하루, 日本自由行預算一天多少,
+  // 去日本旅游要多少钱, เที่ยวญี่ปุ่น งบเท่าไหร่) so they do not compete with how-much-yen-to-bring-japan (cash).
+  {
+    en: "/guides/money/japan-travel-budget",
+    zhTw: "/zh-tw/guides/money/japan-travel-budget",
+    zhTitle: "日本自由行預算一天多少？2026 日本旅遊費用・交通費整理",
+    zhLabel: "日本自由行預算一天多少",
+    zhCn: "/zh-cn/guides/money/japan-travel-budget",
+    zhCnTitle: "去日本旅游要多少钱？2026 日本旅游预算与每天费用",
+    zhCnLabel: "去日本旅游要多少钱",
+    ko: "/ko/guides/money/japan-travel-budget",
+    koTitle: "일본 여행 경비 하루 얼마? 2026 하루 예산·교통비 정리",
+    koLabel: "일본 여행 경비 하루 얼마",
+    th: "/th/guides/money/japan-travel-budget",
+    thTitle: "เที่ยวญี่ปุ่น งบเท่าไหร่ 2026: ค่าใช้จ่ายต่อวันและค่าเดินทาง",
+    thLabel: "เที่ยวญี่ปุ่น งบเท่าไหร่",
+  },
   // Added 2026-12-27 (task jtk-20261227-TR01): "Do you need travel insurance for Japan?" (English page
   // 1,210 GSC impressions in 28 days, joint first among untranslated pages with wise-vs-revolut-japan).
   // Titles carry each market's "is it needed" phrasing (일본 여행자보험 꼭 필요할까 / 필수 / 병원비,

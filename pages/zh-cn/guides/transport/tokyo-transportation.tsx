@@ -371,7 +371,7 @@ const copy: TokyoTransportationCopy = {
     { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "东京出发箱根一日游（2026）：时间表、费用与行程（英文）" },
     { href: "/zh-cn/guides/transport/ic-cards-japan", title: "ICOCA 退卡手续费 ¥220？关西机场怎么退｜日本交通卡 2026" },
     { href: "/zh-cn/guides/transport/tokyo-airport-transfer", title: "成田机场到东京市区交通（2026）：Skyliner、N'EX 与利木津巴士比较" },
-    { href: "/guides/money/japan-travel-budget", title: "日本旅行预算 2026：东京旅费与物价（英文）" },
+    { href: "/zh-cn/guides/money/japan-travel-budget", title: "去日本旅游要多少钱？2026 日本旅游预算与每天费用" },
   ],
   banner: {
     title: "提前购买 Suica 交通卡",

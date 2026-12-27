@@ -407,7 +407,7 @@ const copy: TokyoTransportationCopy = {
     { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "도쿄 출발 하코네 당일치기(2026): 시간별 일정, 비용, 투어(영어)" },
     { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 추천 2026: 스이카·파스모·이코카" },
     { href: "/ko/guides/transport/tokyo-airport-transfer", title: "나리타 공항에서 도쿄 시내 가는 법 2026: 스카이라이너·리무진 버스·하네다 공항" },
-    { href: "/guides/money/japan-travel-budget", title: "일본 여행 예산 2026: 도쿄 여행 경비와 물가(영어)" },
+    { href: "/ko/guides/money/japan-travel-budget", title: "일본 여행 경비 하루 얼마? 2026 하루 예산·교통비 정리" },
     { href: "/ko", title: "한국어 가이드 전체 보기 →" },
   ],
   banner: {

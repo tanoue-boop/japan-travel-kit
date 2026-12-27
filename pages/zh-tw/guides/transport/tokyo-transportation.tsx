@@ -380,7 +380,7 @@ const copy: TokyoTransportationCopy = {
     { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "東京出發箱根一日遊（2026）：時間表、費用與行程（英文）" },
     { href: "/zh-tw/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 差別與推薦" },
     { href: "/zh-tw/guides/transport/tokyo-airport-transfer", title: "東京機場交通2026：成田機場到東京、羽田機場到東京車資與時間" },
-    { href: "/guides/money/japan-travel-budget", title: "日本旅遊預算 2026：東京旅費與物價（英文）" },
+    { href: "/zh-tw/guides/money/japan-travel-budget", title: "日本自由行預算一天多少？2026 日本旅遊費用・交通費整理" },
   ],
   banner: {
     title: "預先購買 Suica 交通卡",

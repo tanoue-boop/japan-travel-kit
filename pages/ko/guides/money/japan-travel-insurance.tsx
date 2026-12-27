@@ -377,7 +377,7 @@ const copy: JapanTravelInsuranceCopy = {
     { href: "/ko/guides/money/best-travel-insurance-japan", title: "일본 여행자 보험 추천 2026: 가격·보장 비교" },
     { href: "/guides/money/safetywing-vs-heymondo-japan", title: "일본 여행 SafetyWing vs Heymondo(영어)" },
     { href: "/ko/guides/money/japan-ski-travel-insurance", title: "일본 스키 여행자보험 추천 2026: 스노보드, 오프피스트, 가족 여행" },
-    { href: "/guides/money/japan-travel-budget", title: "일본 여행 경비 2026(영어)" },
+    { href: "/ko/guides/money/japan-travel-budget", title: "일본 여행 경비 하루 얼마? 2026 하루 예산·교통비 정리" },
     { href: "/guides/money", title: "일본 돈·결제 가이드 전체(영어)" },
   ],
 };

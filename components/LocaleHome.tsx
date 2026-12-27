@@ -263,6 +263,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/money/japan-ski-travel-insurance",
           "/zh-tw/guides/money/best-travel-insurance-japan",
           "/zh-tw/guides/money/japan-travel-insurance",
+          "/zh-tw/guides/money/japan-travel-budget",
           "/zh-tw/guides/money/best-travel-card-japan",
           "/zh-tw/guides/money/how-much-yen-to-bring-japan",
         ],
@@ -467,6 +468,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "日本旅遊保險推薦：觀光入境不強制投保，但旅客不在日本公共健康保險內。SafetyWing Essential 7 天 US$15.68、14 天 US$31.36（10～39 歲），海外醫療 US$250,000、沒有自負額；另比較 Heymondo、World Nomads 與 JNTO 公布的 ¥7.5 million／¥10 million 醫療費案例。",
       "/zh-tw/guides/money/japan-travel-insurance":
         "日本旅遊旅平險需要保嗎：以觀光身分入境不強制投保，但 JNTO 強烈建議投保；沒有保險須自付全額醫療費用，JNTO 案例為 ¥7.5 million 與 ¥10 million。另列初診費約 ¥2,910、SafetyWing Essential 2 週 US$31.36（10～39 歲），以及抵達日本後能否投保。",
+      "/zh-tw/guides/money/japan-travel-budget":
+        "日本自由行預算一天多少：含住宿每人每天省錢型約 ¥11,850 以內、標準型 ¥14,030–¥20,540、舒適型約 ¥30,110 起；7 晚標準型約 ¥98,200–¥143,800。另列東京、京都、大阪、札幌的住宿稅與一日券，以及 JR Pass 7 日券 ¥50,000 何時划算。",
       "/zh-tw/guides/money/best-travel-card-japan":
         "日本旅遊信用卡推薦：多數旅客選 Wise，以中間匯率換匯，ATM 每月免費提領澳洲 400 AUD、英國 250 GBP、美國 250 USD；英國選 Starling（海外刷卡與提領不收自家手續費），美國再加一張免國外交易服務費的信用卡。另列日本 ATM 手續費（日本郵政銀行每次 ¥220）與以日圓結帳的理由。",
       "/zh-tw/guides/money/how-much-yen-to-bring-japan":
@@ -659,6 +662,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/money/japan-ski-travel-insurance",
           "/zh-cn/guides/money/best-travel-insurance-japan",
           "/zh-cn/guides/money/japan-travel-insurance",
+          "/zh-cn/guides/money/japan-travel-budget",
           "/zh-cn/guides/money/best-travel-card-japan",
           "/zh-cn/guides/money/how-much-yen-to-bring-japan",
         ],
@@ -863,6 +867,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "日本旅游保险推荐：以游客身份入境不强制投保，但游客不在日本公共健康保险内。SafetyWing Essential 7 天 US$15.68、14 天 US$31.36（10～39 岁），境外医疗 US$250,000、没有免赔额；另比较 Heymondo、World Nomads 和 JNTO 公布的 ¥7.5 million／¥10 million 医疗费案例。",
       "/zh-cn/guides/money/japan-travel-insurance":
         "去日本旅游需要买旅游保险吗：以游客身份入境不强制投保，但 JNTO 强烈建议购买；没有保险要自付全部医疗费用，JNTO 案例为 ¥7.5 million 和 ¥10 million。另列初诊费约 ¥2,910、SafetyWing Essential 2 周 US$31.36（10～39 岁），以及到了日本以后能否购买。",
+      "/zh-cn/guides/money/japan-travel-budget":
+        "去日本旅游要多少钱：含住宿每人每天省钱型约 ¥11,850 以内，标准型 ¥14,030–¥20,540，舒适型约 ¥30,110 起；7 晚标准型约 ¥98,200–¥143,800。另列东京、京都、大阪、札幌的住宿税和一日票，以及 JR Pass 7 日券 ¥50,000 什么时候划算。",
       "/zh-cn/guides/money/best-travel-card-japan":
         "日本旅游银行卡推荐：多数游客选 Wise，按中间汇率换汇，ATM 每月免费取现澳大利亚 400 AUD、英国 250 GBP、美国 250 USD；英国选 Starling（境外消费和取现不收自家手续费），美国再加一张免境外交易手续费的信用卡。另列新加坡、马来西亚账户的额度和日本 ATM 手续费（日本邮政银行每次 ¥220）。",
       "/zh-cn/guides/money/how-much-yen-to-bring-japan":
@@ -1023,6 +1029,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/money/japan-ski-travel-insurance",
           "/ko/guides/money/best-travel-insurance-japan",
           "/ko/guides/money/japan-travel-insurance",
+          "/ko/guides/money/japan-travel-budget",
           "/ko/guides/money/best-travel-card-japan",
           "/ko/guides/money/how-much-yen-to-bring-japan",
           "/ko/guides/transport/new-chitose-airport-to-sapporo",
@@ -1259,6 +1266,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "일본 여행자 보험 추천: 관광 입국에 필수는 아니지만 여행자는 일본 공적 건강보험 대상이 아닙니다. SafetyWing Essential은 7일 US$15.68, 14일 US$31.36(10~39세)이며 해외 의료비 US$250,000에 자기부담금이 없습니다. Heymondo, World Nomads와 JNTO가 공개한 ¥7.5 million·¥10 million 병원비 사례도 비교합니다.",
       "/ko/guides/money/japan-travel-insurance":
         "일본 여행자보험 꼭 필요할까: 관광 입국에는 필수가 아니지만 JNTO는 가입을 적극 권장합니다. 보험이 없으면 병원비 전액을 본인이 내며, JNTO 사례는 ¥7.5 million과 ¥10 million입니다. 초진료 약 ¥2,910, SafetyWing Essential 2주 US$31.36(10~39세), 일본 도착 후 가입 가능 여부도 정리했습니다.",
+      "/ko/guides/money/japan-travel-budget":
+        "일본 여행 경비 하루 얼마: 숙박 포함 1인 하루 절약형 약 ¥11,850 이하, 표준형 ¥14,030–¥20,540, 여유형 약 ¥30,110부터이며 7박 표준형은 약 ¥98,200–¥143,800입니다. 도쿄, 교토, 오사카, 삿포로의 숙박세와 1일권, JR 패스 7일권 ¥50,000이 언제 더 저렴한지도 정리했습니다.",
       "/ko/guides/money/best-travel-card-japan":
         "일본 여행 카드 추천: 대부분은 Wise로, 중간 환율에 ATM 현금 인출이 호주 월 400 AUD, 영국 250 GBP, 미국 250 USD까지 무료입니다. 영국은 Starling(해외 결제·인출 자체 수수료 없음), 미국은 해외 결제 수수료 없는 신용카드를 더합니다. 일본 ATM 수수료(유초은행 1회 ¥220)와 엔화로 결제해야 하는 이유도 정리했습니다.",
       "/ko/guides/money/how-much-yen-to-bring-japan":
@@ -1409,6 +1418,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/money/japan-ski-travel-insurance",
           "/th/guides/money/best-travel-insurance-japan",
           "/th/guides/money/japan-travel-insurance",
+          "/th/guides/money/japan-travel-budget",
           "/th/guides/money/best-travel-card-japan",
           "/th/guides/money/how-much-yen-to-bring-japan",
           "/th/guides/transport/new-chitose-airport-to-sapporo",
@@ -1641,6 +1651,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "ประกันเดินทางญี่ปุ่นที่ไหนดี: ไม่บังคับสำหรับนักท่องเที่ยว แต่นักท่องเที่ยวไม่อยู่ในระบบประกันสุขภาพของรัฐญี่ปุ่น SafetyWing Essential 7 วัน US$15.68 และ 14 วัน US$31.36 (อายุ 10–39 ปี) ค่ารักษาพยาบาล US$250,000 ไม่มีค่าเสียหายส่วนแรก พร้อมเทียบ Heymondo, World Nomads และกรณีค่ารักษา ¥7.5 million / ¥10 million ที่ JNTO เผยแพร่",
       "/th/guides/money/japan-travel-insurance":
         "ประกันเดินทางญี่ปุ่น จำเป็นไหม: เข้าญี่ปุ่นแบบนักท่องเที่ยวไม่บังคับ แต่ JNTO แนะนำอย่างยิ่งให้ทำ ถ้าไม่มีประกันต้องจ่ายค่ารักษาเต็มจำนวน กรณีของ JNTO อยู่ที่ ¥7.5 million และ ¥10 million พร้อมค่าตรวจครั้งแรกประมาณ ¥2,910 ราคา SafetyWing Essential 2 สัปดาห์ US$31.36 (อายุ 10–39 ปี) และซื้อหลังถึงญี่ปุ่นได้ไหม",
+      "/th/guides/money/japan-travel-budget":
+        "เที่ยวญี่ปุ่น งบเท่าไหร่: ต่อคนต่อวันรวมที่พัก แบบประหยัดไม่เกินประมาณ ¥11,850 แบบมาตรฐาน ¥14,030–¥20,540 แบบสบายประมาณ ¥30,110 ขึ้นไป 7 คืนแบบมาตรฐานประมาณ ¥98,200–¥143,800 พร้อมภาษีที่พักและบัตร 1 วันของโตเกียว เกียวโต โอซาก้า ซัปโปโร และ JR Pass 7 วัน ¥50,000 คุ้มค่าเมื่อไร",
       "/th/guides/money/best-travel-card-japan":
         "บัตรเที่ยวญี่ปุ่น บัตรไหนดี: ส่วนใหญ่ใช้ Wise ซึ่งแลกเงินที่อัตรากลางและกด ATM ฟรีเดือนละ 400 AUD (ออสเตรเลีย) 250 GBP (อังกฤษ) หรือ 250 USD (อเมริกา) จากอังกฤษใช้ Starling จากอเมริกาเพิ่มบัตรเครดิตที่ไม่มีค่าธรรมเนียมธุรกรรมต่างประเทศ พร้อมค่าธรรมเนียม ATM ญี่ปุ่น (Japan Post Bank ¥220 ต่อครั้ง) และเหตุผลที่ควรจ่ายเป็นเงินเยน",
       "/th/guides/money/how-much-yen-to-bring-japan":

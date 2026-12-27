@@ -171,7 +171,7 @@ const copy: YenCopy = {
     note: (
       <>
         最後確認：{D.today}。一天總花費依據
-        <Link href="/guides/money/japan-travel-budget" hrefLang="en" style={L}>日本旅遊每日預算（英文）</Link>
+        <Link href="/zh-tw/guides/money/japan-travel-budget" style={L}>日本旅遊每日預算</Link>
         的分級（營運商價格於{D.budgetPage}確認）；
         <Link href="/guides/money/tokyo-trip-cost" hrefLang="en" style={L}>東京旅遊花費（英文）</Link>
         中 2025 年東京旅客住宿、餐飲與交通每晚平均約 ¥17,960，落在中等預算的範圍內。可刷卡比例＝（一天總花費－隨身現金）÷ 一天總花費，四捨五入至 5%。信用卡使用：JNTO（日本國家旅遊局），
@@ -439,7 +439,7 @@ const copy: YenCopy = {
       <>精簡預算 ¥2,000～¥3,000，中等預算 ¥3,000～¥5,000，常上餐廳 ¥5,000～¥8,000。值得列出計算過程的是最低一級：¥420～¥490 的吧檯餐廳一餐、一處 ¥200～¥800 的門票、一兩趟 ¥230 的公車與 ¥300～¥600 的置物櫃，合計 ¥1,250～¥2,130，所以 ¥2,000～¥3,000 足以應付一天，還有餘裕。</>,
       <>
         這和一天的花費不是同一個數字。依公開價格，東京精簡預算的一天不含住宿約 ¥1,570～¥1,850：便利商店與連鎖麵店的三餐、兩三趟 ¥178 的地鐵，以及免費的東京都廳展望室，而且大部分可以刷卡。整趟旅行實際花費的逐項、分級整理，請見
-        <Link href="/guides/money/japan-travel-budget" hrefLang="en" style={L}>日本旅遊每日預算（英文）</Link>
+        <Link href="/zh-tw/guides/money/japan-travel-budget" style={L}>日本旅遊每日預算</Link>
         ；本頁只談其中必須用紙鈔與硬幣支付的部分。價格於{D.prices}確認。
       </>,
     ],
@@ -505,7 +505,7 @@ const copy: YenCopy = {
     { href: "/guides/money/currency-exchange-japan", title: "日本換匯 2026：最划算的方式（英文）" },
     { href: "/guides/money/cash-vs-card-japan", title: "日本現金與信用卡 2026（英文）" },
     { href: "/guides/money/atms-in-japan", title: "日本 ATM：海外發行卡與手續費 2026（英文）" },
-    { href: "/guides/money/japan-travel-budget", title: "日本旅遊預算 2026：東京旅遊花費與物價（英文）" },
+    { href: "/zh-tw/guides/money/japan-travel-budget", title: "日本自由行預算一天多少？2026 日本旅遊費用・交通費整理" },
     { href: "/guides/money/wise-card-japan", title: "日本使用 Wise 卡 2026：ATM 手續費與免費額度（英文）" },
     { href: "/zh-tw/guides/transport/ic-cards-japan", title: "日本交通 IC 卡 2026：Suica、PASMO 與 ICOCA" },
     { href: "/guides/money/tax-free-shopping-japan", title: "日本免稅購物 2026：¥5,000 門檻與新的機場退稅（英文）" },

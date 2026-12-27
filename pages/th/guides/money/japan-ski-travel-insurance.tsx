@@ -491,7 +491,7 @@ const copy: SkiInsuranceCopy = {
     note: null,
     para: (
       <>
-        2 ใน 5 แถวไม่มีราคามาตรฐาน และไม่ใช่เพราะตกหล่น World Nomads และ Heymondo เสนอราคาเป็นรายทริปจากอายุและวันเดินทาง ตัวเลขเดียวที่เชื่อถือได้จึงเป็นตัวเลขจากใบเสนอราคาของคุณเอง ตัวเลขที่เผยแพร่มี 2 ตัว คือ <strong>US$62.72 ต่อ 4 สัปดาห์</strong> ของ SafetyWing Essential ที่อายุ 10–39 ปี และ <strong>US$177.50 ต่อเดือน</strong> ของ Complete ที่อายุ 18–39 ปี Complete ต้องผูกสัญญา 12 เดือน จึงซื้อความคุ้มครองการค้นหาและกู้ภัยที่ลานสกีสำหรับทริปเดียวไม่ได้ ราคาตรวจสอบเมื่อ {SW} ดูเพิ่มเติมว่าประกันอยู่ตรงไหนเมื่อเทียบกับค่าใช้จ่ายอื่นของทริปฤดูหนาวได้ใน <Link href="/guides/money/japan-travel-budget" hrefLang="en" style={L}>คู่มืองบเที่ยวญี่ปุ่น (ภาษาอังกฤษ)</Link>
+        2 ใน 5 แถวไม่มีราคามาตรฐาน และไม่ใช่เพราะตกหล่น World Nomads และ Heymondo เสนอราคาเป็นรายทริปจากอายุและวันเดินทาง ตัวเลขเดียวที่เชื่อถือได้จึงเป็นตัวเลขจากใบเสนอราคาของคุณเอง ตัวเลขที่เผยแพร่มี 2 ตัว คือ <strong>US$62.72 ต่อ 4 สัปดาห์</strong> ของ SafetyWing Essential ที่อายุ 10–39 ปี และ <strong>US$177.50 ต่อเดือน</strong> ของ Complete ที่อายุ 18–39 ปี Complete ต้องผูกสัญญา 12 เดือน จึงซื้อความคุ้มครองการค้นหาและกู้ภัยที่ลานสกีสำหรับทริปเดียวไม่ได้ ราคาตรวจสอบเมื่อ {SW} ดูเพิ่มเติมว่าประกันอยู่ตรงไหนเมื่อเทียบกับค่าใช้จ่ายอื่นของทริปฤดูหนาวได้ใน <Link href="/th/guides/money/japan-travel-budget" style={L}>คู่มืองบเที่ยวญี่ปุ่น</Link>
       </>
     ),
     cta: "ขอใบเสนอราคา SafetyWing →",
@@ -528,7 +528,7 @@ const copy: SkiInsuranceCopy = {
     { href: "/th/guides/attractions/japan-winter-itinerary", title: "เที่ยวญี่ปุ่นหน้าหนาว 2026-27: 7 และ 10 วัน หิมะ ออนเซ็น" },
     { href: "/th/guides/money/best-travel-insurance-japan", title: "ประกันเดินทางญี่ปุ่น 2026: ที่ไหนดี เทียบราคา" },
     { href: "/guides/money/safetywing-vs-heymondo-japan", title: "SafetyWing vs Heymondo สำหรับญี่ปุ่น (ภาษาอังกฤษ)" },
-    { href: "/guides/money/japan-travel-budget", title: "งบเที่ยวญี่ปุ่น 2026 (ภาษาอังกฤษ)" },
+    { href: "/th/guides/money/japan-travel-budget", title: "เที่ยวญี่ปุ่น งบเท่าไหร่ 2026: ค่าใช้จ่ายต่อวันและค่าเดินทาง" },
     { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "เที่ยวคารุอิซาวะ 1 วันจากโตเกียว (ภาษาอังกฤษ)" },
     { href: "/th/guides/money/best-travel-card-japan", title: "บัตรเที่ยวญี่ปุ่น บัตรไหนดี 2026: ออสเตรเลีย อังกฤษ อเมริกา" },
     { href: "/guides/money", title: "คู่มือเงินและการชำระเงินในญี่ปุ่นทั้งหมด (ภาษาอังกฤษ)" },

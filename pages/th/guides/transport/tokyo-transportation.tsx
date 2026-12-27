@@ -305,7 +305,7 @@ const copy: TokyoTransportationCopy = {
     { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "เที่ยวฮาโกเนะแบบไปเช้าเย็นกลับจากโตเกียว (2026): ตารางเที่ยว ค่าใช้จ่าย และทัวร์ (ภาษาอังกฤษ)" },
     { href: "/th/guides/transport/ic-cards-japan", title: "บัตร Suica PASMO ICOCA TOICA ต่างกันยังไง: บัตร IC ญี่ปุ่น 2026" },
     { href: "/th/guides/transport/tokyo-airport-transfer", title: "สนามบินนาริตะ ไป โตเกียว 2026: Skyliner ¥2,580 และสนามบินฮาเนดะ ¥330" },
-    { href: "/guides/money/japan-travel-budget", title: "งบเที่ยวญี่ปุ่น 2026: ค่าใช้จ่ายเที่ยวโตเกียวและค่าครองชีพ (ภาษาอังกฤษ)" },
+    { href: "/th/guides/money/japan-travel-budget", title: "เที่ยวญี่ปุ่น งบเท่าไหร่ 2026: ค่าใช้จ่ายต่อวันและค่าเดินทาง" },
     { href: "/th", title: "ดูคู่มือภาษาไทยทั้งหมด →" },
   ],
   banner: {

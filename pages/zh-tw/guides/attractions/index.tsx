@@ -189,6 +189,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/money/japan-ski-travel-insurance",
       "/zh-tw/guides/money/best-travel-insurance-japan",
       "/zh-tw/guides/money/japan-travel-insurance",
+      "/zh-tw/guides/money/japan-travel-budget",
       "/zh-tw/guides/money/best-travel-card-japan",
       "/zh-tw/guides/money/how-much-yen-to-bring-japan",
     ],
@@ -379,6 +380,8 @@ const BLURBS: Record<string, string> = {
     "日本旅遊保險推薦：觀光入境不強制投保，但旅客不在日本公共健康保險內。SafetyWing Essential 7 天 US$15.68、14 天 US$31.36（10～39 歲），海外醫療 US$250,000、沒有自負額；另比較 Heymondo、World Nomads 與 JNTO 公布的 ¥7.5 million／¥10 million 醫療費案例。",
   "/zh-tw/guides/money/japan-travel-insurance":
     "日本旅遊旅平險需要保嗎：以觀光身分入境不強制投保，但 JNTO 強烈建議投保；沒有保險須自付全額醫療費用，JNTO 案例為 ¥7.5 million 與 ¥10 million。另列初診費約 ¥2,910、SafetyWing Essential 2 週 US$31.36（10～39 歲），以及抵達日本後能否投保。",
+  "/zh-tw/guides/money/japan-travel-budget":
+    "日本自由行預算一天多少：含住宿每人每天省錢型約 ¥11,850 以內、標準型 ¥14,030–¥20,540、舒適型約 ¥30,110 起；7 晚標準型約 ¥98,200–¥143,800。另列東京、京都、大阪、札幌的住宿稅與一日券，以及 JR Pass 7 日券 ¥50,000 何時划算。",
   "/zh-tw/guides/money/best-travel-card-japan":
     "日本旅遊信用卡推薦：多數旅客選 Wise，以中間匯率換匯，ATM 每月免費提領澳洲 400 AUD、英國 250 GBP、美國 250 USD；英國選 Starling（海外刷卡與提領不收自家手續費），美國再加一張免國外交易服務費的信用卡。另列日本 ATM 手續費（日本郵政銀行每次 ¥220）與以日圓結帳的理由。",
   "/zh-tw/guides/money/how-much-yen-to-bring-japan":

@@ -21,6 +21,7 @@ import {
   klookEsim,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Japan travel budget. Rewritten 27 October 2026 to answer "trip to Tokyo Japan
@@ -653,6 +654,7 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
         <title>{TITLE}</title>
         <meta name="description" content={META} />
         <link rel="canonical" href={`https://www.japan-travel-kit.com${ROUTE}`} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={`https://www.japan-travel-kit.com${ROUTE}`} />
