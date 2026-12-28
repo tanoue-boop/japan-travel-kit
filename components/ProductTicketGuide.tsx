@@ -143,7 +143,7 @@ const LABELS: Record<TranslatedLocale, Labels> = {
   th: {
     updated: (m) => `อัปเดต ${m}`,
     quickAnswer: "คำตอบโดยสรุป",
-    sameDayLabel: "เที่ยวต่อในวันเดียวกัน",
+    sameDayLabel: "สิ่งที่ควรจองพร้อมการเดินทาง",
     sameDayArrow: (d) => `${d} · ดูรายละเอียดบน Klook →`,
     faqHeading: "คำถามที่พบบ่อย",
     relatedLabel: "อ่านเพิ่มเติม",
