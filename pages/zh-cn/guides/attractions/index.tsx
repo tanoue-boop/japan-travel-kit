@@ -189,6 +189,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/money/best-travel-insurance-japan",
       "/zh-cn/guides/money/japan-travel-insurance",
       "/zh-cn/guides/money/japan-travel-budget",
+      "/zh-cn/guides/money/currency-exchange-japan",
       "/zh-cn/guides/money/best-travel-card-japan",
       "/zh-cn/guides/money/how-much-yen-to-bring-japan",
     ],
@@ -379,6 +380,8 @@ const BLURBS: Record<string, string> = {
     "去日本旅游需要买旅游保险吗：以游客身份入境不强制投保，但 JNTO 强烈建议购买；没有保险要自付全部医疗费用，JNTO 案例为 ¥7.5 million 和 ¥10 million。另列初诊费约 ¥2,910、SafetyWing Essential 2 周 US$31.36（10～39 岁），以及到了日本以后能否购买。",
   "/zh-cn/guides/money/japan-travel-budget":
     "去日本旅游要多少钱：含住宿每人每天省钱型约 ¥11,850 以内，标准型 ¥14,030–¥20,540，舒适型约 ¥30,110 起；7 晚标准型约 ¥98,200–¥143,800。另列东京、京都、大阪、札幌的住宿税和一日票，以及 JR Pass 7 日券 ¥50,000 什么时候划算。",
+  "/zh-cn/guides/money/currency-exchange-japan":
+    "日元兑换哪里划算：2026年12月9日 $1 在成田机场 GPA 换 ¥156.49，东京 World Currency Shop 换 ¥156.98，中间汇率 ¥161.3（低 3.0%／2.7%）。用 Wise 卡在 7-Eleven 或日本邮政银行 ATM 取现，只付卡的手续费和每次最多 ¥220；另列机场 24 小时兑换和 ATM 限额。",
   "/zh-cn/guides/money/best-travel-card-japan":
     "日本旅游银行卡推荐：多数游客选 Wise，按中间汇率换汇，ATM 每月免费取现澳大利亚 400 AUD、英国 250 GBP、美国 250 USD；英国选 Starling（境外消费和取现不收自家手续费），美国再加一张免境外交易手续费的信用卡。另列新加坡、马来西亚账户的额度和日本 ATM 手续费（日本邮政银行每次 ¥220）。",
   "/zh-cn/guides/money/how-much-yen-to-bring-japan":

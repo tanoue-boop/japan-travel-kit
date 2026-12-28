@@ -1301,6 +1301,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "เช่า Pocket WiFi ญี่ปุ่น 2026: เริ่มต้นวันละ ¥830 เทียบราคา",
     thLabel: "Pocket WiFi ญี่ปุ่น",
   },
+  // Added 2026-12-29 (task jtk-20261229-TR01): currency exchange in Japan (English page 2,862 GSC
+  // impressions and 31 clicks at 7.3 in 28 days, the most-shown untranslated page). Titles carry each
+  // market's "where to change money" phrasing (일본 환전 / 공항 환전소 / ATM 수수료, 換日幣哪裡划算 / 機場換匯,
+  // 日元兑换 / 机场兑换 / ATM 取现, แลกเงินเยน / เรทดี / ตู้ ATM) so they do not compete with
+  // how-much-yen-to-bring-japan (how much cash).
+  {
+    en: "/guides/money/currency-exchange-japan",
+    zhTw: "/zh-tw/guides/money/currency-exchange-japan",
+    zhTitle: "在日本換日幣哪裡划算？機場換匯、ATM 領日幣比較 2026",
+    zhLabel: "在日本換日幣哪裡划算",
+    zhCn: "/zh-cn/guides/money/currency-exchange-japan",
+    zhCnTitle: "日元兑换哪里划算？日本机场兑换 vs ATM 取现 2026",
+    zhCnLabel: "日元兑换哪里划算",
+    ko: "/ko/guides/money/currency-exchange-japan",
+    koTitle: "일본 환전 어디서? 공항 환전소 vs ATM 수수료 2026",
+    koLabel: "일본 환전 어디서",
+    th: "/th/guides/money/currency-exchange-japan",
+    thTitle: "แลกเงินเยนที่ไหนเรทดี? แลกเงินที่ญี่ปุ่น vs ตู้ ATM 2026",
+    thLabel: "แลกเงินเยนที่ไหนเรทดี",
+  },
   // Added 2026-12-28 (task jtk-20261228-TR01): Japan travel budget per day (English page 963 GSC
   // impressions at 6.7 in 28 days, the top untranslated page after the two Wise pages). Titles carry
   // each market's "trip cost / budget per day" phrasing (일본 여행 경비 하루, 日本自由行預算一天多少,

@@ -447,7 +447,7 @@ const copy: TravelCardCopy = {
       <>
         sevenbank.co.jp 與 jp-bank.japanpost.jp 的海外發行卡頁面，於{CHK}確認。AEON 購物中心內的永旺銀行（AEON Bank）ATM 是第三個網路，未列入本表。機台位置請看{" "}
         <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>日本 ATM 指南（英文）</Link>；ATM 提領與機場、市區兌換處的比較請看{" "}
-        <Link href="/guides/money/currency-exchange-japan" hrefLang="en" style={L}>日本換匯（英文）</Link>。
+        <Link href="/zh-tw/guides/money/currency-exchange-japan" style={L}>日本換匯</Link>。
       </>
     ),
   },

@@ -329,7 +329,7 @@ const copy: JapanTravelBudgetCopy = {
     h2: "去日本要带多少日元？",
     paras: [
       <>比你想的少，取现次数也比你想的少。本页的费用可以清楚地分开：交通通票、门票、手机上网和酒店，都可以在出发前用自己的货币在网上购买；现金留给连锁店、小餐馆、寺庙和自动售货机，也就是 {B.foodSaveLowToMidHigh} 的餐费再加一点余量。按旅行类型的每天现金以及 3、7、14 天合计，请看<Link href="/zh-cn/guides/money/how-much-yen-to-bring-japan" style={L}>去日本旅游带多少日元</Link>。</>,
-      <>现金之所以要少次、大额提取，是因为日本 ATM 的手续费按次收取：日本邮政银行公布每次含税 ¥220，Seven 银行没有公布金额。在哪里换钱、汇率如何，请看<Link href="/guides/money/currency-exchange-japan" hrefLang="en" style={L}>日本换钱指南{EN}</Link>；哪些 ATM 接受境外银行卡以及手续费，请看<Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>日本 ATM 指南{EN}</Link>；哪些地方仍然不能刷卡，请看<Link href="/guides/money/cash-vs-card-japan" hrefLang="en" style={L}>现金与银行卡对比{EN}</Link>。</>,
+      <>现金之所以要少次、大额提取，是因为日本 ATM 的手续费按次收取：日本邮政银行公布每次含税 ¥220，Seven 银行没有公布金额。在哪里换钱、汇率如何，请看<Link href="/zh-cn/guides/money/currency-exchange-japan" style={L}>日本换钱指南</Link>；哪些 ATM 接受境外银行卡以及手续费，请看<Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>日本 ATM 指南{EN}</Link>；哪些地方仍然不能刷卡，请看<Link href="/guides/money/cash-vs-card-japan" hrefLang="en" style={L}>现金与银行卡对比{EN}</Link>。</>,
     ],
   },
   save: {
@@ -388,7 +388,7 @@ const copy: JapanTravelBudgetCopy = {
     { href: "/guides/attractions/japan-first-time-itinerary", title: "第一次去日本 9 天行程（英文）" },
     { href: "/zh-cn/guides/money/how-much-yen-to-bring-japan", title: "去日本旅游带多少日元" },
     { href: "/zh-cn/guides/money/best-travel-insurance-japan", title: "日本旅游保险推荐 2026：价格与保障比较" },
-    { href: "/guides/money/currency-exchange-japan", title: "日本换钱指南 2026（英文）" },
+    { href: "/zh-cn/guides/money/currency-exchange-japan", title: "日元兑换哪里划算？日本机场兑换 vs ATM 取现 2026" },
     { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 指南" },
     { href: "/guides/attractions/where-to-stay-in-tokyo", title: "东京住宿区域对比（英文）" },
     { href: "/guides/attractions/tokyo-5-day-itinerary", title: "东京 5 天行程（英文）" },

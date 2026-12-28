@@ -480,7 +480,7 @@ const copy: TravelCardCopy = {
         표에는 넣지 않았습니다. ATM 위치는{" "}
         <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>일본 ATM 가이드(영어)</Link>를, ATM 인출과 공항·시내 환전소의
         비교는{" "}
-        <Link href="/guides/money/currency-exchange-japan" hrefLang="en" style={L}>일본 환전 가이드(영어)</Link>를 보세요.
+        <Link href="/ko/guides/money/currency-exchange-japan" style={L}>일본 환전 가이드</Link>를 보세요.
       </>
     ),
   },

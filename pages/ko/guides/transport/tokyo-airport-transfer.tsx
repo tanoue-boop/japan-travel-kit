@@ -1359,7 +1359,7 @@ export default function KoTokyoAirportTransferPage({ updated }: { updated: PageU
             <Link href="/ko/guides/attractions/tokyo-subway-ticket">도쿄 서브웨이 티켓</Link>은 2026년 3월 14일부터 24·48·72시간
             ¥1,000·¥1,500·¥2,000이며, 공항 열차 자체에는 쓸 수 없습니다. 카드로 결제하면 도착 로비의 환전 카운터를 이용하지 않아도
             됩니다. 2026년 11월 27일 GPA 나리타 매장의 환율은 1달러당 ¥154.86, 중간 환율은 ¥159.5였습니다. 공항, 시내, ATM 환전은{" "}
-            <Link href="/guides/money/currency-exchange-japan">일본 환전 가이드(영어)</Link>에서 비교했습니다.
+            <Link href="/ko/guides/money/currency-exchange-japan">일본 환전 가이드</Link>에서 비교했습니다.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             <strong>결제 전에 세 가지를 확인하세요.</strong> 첫째, e티켓인지 교환권인지입니다. 스카이라이너와 버스는 스캔하는 QR 코드일

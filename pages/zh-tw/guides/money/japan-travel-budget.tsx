@@ -330,7 +330,7 @@ const copy: JapanTravelBudgetCopy = {
     h2: "去日本要帶多少日圓？",
     paras: [
       <>比您想的少，提領次數也比您想的少。本頁的費用可以清楚分開：交通票券、門票、行動數據與飯店，都能在出發前以自己的貨幣在網路上購買；現金留給連鎖店、小餐廳、寺廟與自動販賣機，也就是 {B.foodSaveLowToMidHigh} 的餐費再加一點餘裕。依旅行類型的每日現金與 3、7、14 天合計，請看<Link href="/zh-tw/guides/money/how-much-yen-to-bring-japan" style={L}>日本旅遊要帶多少日圓</Link>。</>,
-      <>現金之所以要少次、大額提領，是因為日本 ATM 的手續費按次收取：日本郵政銀行公布每次含稅 ¥220，Seven 銀行則沒有公布金額。在哪裡換匯、匯率如何，請看<Link href="/guides/money/currency-exchange-japan" hrefLang="en" style={L}>日本換匯指南{EN}</Link>；哪些 ATM 接受海外信用卡與手續費，請看<Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>日本 ATM 指南{EN}</Link>；哪些地方仍不能刷卡，請看<Link href="/guides/money/cash-vs-card-japan" hrefLang="en" style={L}>現金與信用卡比較{EN}</Link>。</>,
+      <>現金之所以要少次、大額提領，是因為日本 ATM 的手續費按次收取：日本郵政銀行公布每次含稅 ¥220，Seven 銀行則沒有公布金額。在哪裡換匯、匯率如何，請看<Link href="/zh-tw/guides/money/currency-exchange-japan" style={L}>日本換匯指南</Link>；哪些 ATM 接受海外信用卡與手續費，請看<Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>日本 ATM 指南{EN}</Link>；哪些地方仍不能刷卡，請看<Link href="/guides/money/cash-vs-card-japan" hrefLang="en" style={L}>現金與信用卡比較{EN}</Link>。</>,
     ],
   },
   save: {
@@ -389,7 +389,7 @@ const copy: JapanTravelBudgetCopy = {
     { href: "/guides/attractions/japan-first-time-itinerary", title: "第一次去日本 9 天行程（英文）" },
     { href: "/zh-tw/guides/money/how-much-yen-to-bring-japan", title: "日本旅遊要帶多少日圓" },
     { href: "/zh-tw/guides/money/best-travel-insurance-japan", title: "日本旅遊保險推薦 2026：價格與保障比較" },
-    { href: "/guides/money/currency-exchange-japan", title: "日本換匯指南 2026（英文）" },
+    { href: "/zh-tw/guides/money/currency-exchange-japan", title: "在日本換日幣哪裡划算？機場換匯、ATM 領日幣比較 2026" },
     { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 指南" },
     { href: "/guides/attractions/where-to-stay-in-tokyo", title: "東京住宿區域比較（英文）" },
     { href: "/guides/attractions/tokyo-5-day-itinerary", title: "東京 5 天行程（英文）" },

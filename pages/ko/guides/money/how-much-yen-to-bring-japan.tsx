@@ -212,7 +212,7 @@ const copy: YenCopy = {
           <>
             도착 시 쓸 현금만 가져가세요. ¥10,000~¥20,000이면 비행, 시내로 가는 열차, 카드나 ATM에 문제가 생겼을 때의 첫날까지 충분합니다.
             그 이후의 현금은 한국의 환전소보다 일본 ATM에서 인출하는 편이 저렴하며, 환전소별 비교는{" "}
-            <Link href="/guides/money/currency-exchange-japan" hrefLang="en" style={L}>일본 환전 가이드(영어)</Link>에 있습니다.
+            <Link href="/ko/guides/money/currency-exchange-japan" style={L}>일본 환전 가이드</Link>에 있습니다.
           </>
         ),
       },
@@ -439,7 +439,7 @@ const copy: YenCopy = {
       <>
         일본에서 인출하세요. 첫날에 쓸 ¥10,000~¥20,000을 가져가고, 그 뒤에는 세븐일레븐이나 우체국 ATM에서 체크카드로 인출합니다.
         환전소의 비용은 환율 안에 숨어 있지만, Wise와 Revolut은 월 무료 ATM 한도를 공개합니다. 그래도 현금으로 환전하고 싶다면{" "}
-        <Link href="/guides/money/currency-exchange-japan" hrefLang="en" style={L}>일본 환전 가이드(영어)</Link>에서 공항과 시내 환전소의
+        <Link href="/ko/guides/money/currency-exchange-japan" style={L}>일본 환전 가이드</Link>에서 공항과 시내 환전소의
         게시 환율을 비교했습니다. 엔화를 준비하는 방법과 각 운영사가 공개한 비용입니다.
       </>
     ),
@@ -573,7 +573,7 @@ const copy: YenCopy = {
       </>,
       <>
         환율이 가장 불리한 곳, 공항 환전소와 시내 환전소의 실제 비용, 인출과의 비교는{" "}
-        <Link href="/guides/money/currency-exchange-japan" hrefLang="en" style={L}>일본 환전 가이드(영어)</Link>에 있습니다. 돈을 어떤
+        <Link href="/ko/guides/money/currency-exchange-japan" style={L}>일본 환전 가이드</Link>에 있습니다. 돈을 어떤
         카드에 넣어 갈지 아직 정하지 않았다면,{" "}
         <Link href="/ko/guides/money/best-travel-card-japan" style={L}>일본 여행 카드 추천</Link>에서 위 표의 인출 비용을 정하는 수수료
         구조를 비교했습니다.
@@ -605,7 +605,7 @@ const copy: YenCopy = {
     { href: "/guides/money/tokyo-trip-cost", title: "도쿄 여행 경비 2026: 하루, 5일, 7일 합계(영어)" },
     { href: "/guides/money/wise-vs-revolut-japan", title: "일본 여행 Wise vs Revolut 2026(영어)" },
     { href: "/guides/money/revolut-card-japan", title: "일본에서 Revolut 카드: 수수료와 ATM 2026(영어)" },
-    { href: "/guides/money/currency-exchange-japan", title: "일본 환전 2026: 가장 좋은 방법(영어)" },
+    { href: "/ko/guides/money/currency-exchange-japan", title: "일본 환전 어디서? 공항 환전소 vs ATM 수수료 2026" },
     { href: "/guides/money/cash-vs-card-japan", title: "일본 현금 vs 카드 2026(영어)" },
     { href: "/guides/money/atms-in-japan", title: "일본 ATM: 해외 발급 카드와 수수료 2026(영어)" },
     { href: "/ko/guides/money/japan-travel-budget", title: "일본 여행 경비 하루 얼마? 2026 하루 예산·교통비 정리" },

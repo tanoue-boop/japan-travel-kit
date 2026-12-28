@@ -490,7 +490,7 @@ const copy: TravelCardCopy = {
         หน้าข้อมูลสำหรับบัตรที่ออกในต่างประเทศของ sevenbank.co.jp และ jp-bank.japanpost.jp ตรวจสอบเมื่อ {CHK} ATM ของ AEON Bank ในห้าง AEON เป็นเครือข่ายที่สาม
         ไม่ได้อยู่ในตารางนี้ ตำแหน่งของเครื่องดูได้ที่คู่มือ{" "}
         <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>ATM ในญี่ปุ่น (ภาษาอังกฤษ)</Link> ส่วนการเทียบการถอนเงินจาก ATM กับเคาน์เตอร์แลกเงินที่สนามบินและในเมือง ดูที่{" "}
-        <Link href="/guides/money/currency-exchange-japan" hrefLang="en" style={L}>แลกเงินในญี่ปุ่น (ภาษาอังกฤษ)</Link>
+        <Link href="/th/guides/money/currency-exchange-japan" style={L}>แลกเงินในญี่ปุ่น</Link>
       </>
     ),
   },

@@ -193,7 +193,7 @@ const copy: YenCopy = {
         para: (
           <>
             只帶抵達時用的現金：¥10,000～¥20,000 足以支付航程、進市區的列車，以及信用卡或 ATM 出問題時的第一天。之後的現金在日本 ATM 提領，比在台灣的外幣兌換處換更划算，各兌換處的比較請見
-            <Link href="/guides/money/currency-exchange-japan" hrefLang="en" style={L}>日本換匯攻略（英文）</Link>。
+            <Link href="/zh-tw/guides/money/currency-exchange-japan" style={L}>日本換匯攻略</Link>。
           </>
         ),
       },
@@ -377,7 +377,7 @@ const copy: YenCopy = {
     para: (
       <>
         到日本再提領。帶 ¥10,000～¥20,000 支付第一天，之後用簽帳金融卡在 7-Eleven 或郵局的 ATM 提領：外幣兌換處的成本藏在匯率裡，Wise 與 Revolut 則公布每月免費的 ATM 額度。如果仍想換現鈔，
-        <Link href="/guides/money/currency-exchange-japan" hrefLang="en" style={L}>日本換匯攻略（英文）</Link>
+        <Link href="/zh-tw/guides/money/currency-exchange-japan" style={L}>日本換匯攻略</Link>
         比較了機場與市區兌換處公告的匯率。取得日幣的方式與各營運商公布的費用如下：
       </>
     ),
@@ -474,7 +474,7 @@ const copy: YenCopy = {
       <>在台灣只換 ¥10,000～¥20,000。這足以支付航程、進市區的列車，以及信用卡或 ATM 出問題時的第一天；超過的部分，等於為日本 ATM 能以更接近市場匯率提供的錢，付出兌換處的價差。JNTO 說明「所有主要機場的入境大廳都設有兌換處」，所以就算沒帶日幣抵達，也還有辦法處理。{D.official}確認。</>,
       <>
         哪裡的匯率最差、機場與市區兌換處實際收多少、與提領相比如何，請見
-        <Link href="/guides/money/currency-exchange-japan" hrefLang="en" style={L}>日本換匯攻略（英文）</Link>。若還在選擇用哪張卡帶錢，
+        <Link href="/zh-tw/guides/money/currency-exchange-japan" style={L}>日本換匯攻略</Link>。若還在選擇用哪張卡帶錢，
         <Link href="/zh-tw/guides/money/best-travel-card-japan" style={L}>日本旅遊信用卡推薦</Link>
         比較了決定上表每次提領成本的費用結構。
       </>,
@@ -502,7 +502,7 @@ const copy: YenCopy = {
     { href: "/guides/money/tokyo-trip-cost", title: "東京旅遊花費 2026：每天、5 天與 7 天合計（英文）" },
     { href: "/guides/money/wise-vs-revolut-japan", title: "日本旅遊 Wise 與 Revolut 比較 2026（英文）" },
     { href: "/guides/money/revolut-card-japan", title: "在日本使用 Revolut：手續費與 ATM 2026（英文）" },
-    { href: "/guides/money/currency-exchange-japan", title: "日本換匯 2026：最划算的方式（英文）" },
+    { href: "/zh-tw/guides/money/currency-exchange-japan", title: "在日本換日幣哪裡划算？機場換匯、ATM 領日幣比較 2026" },
     { href: "/guides/money/cash-vs-card-japan", title: "日本現金與信用卡 2026（英文）" },
     { href: "/guides/money/atms-in-japan", title: "日本 ATM：海外發行卡與手續費 2026（英文）" },
     { href: "/zh-tw/guides/money/japan-travel-budget", title: "日本自由行預算一天多少？2026 日本旅遊費用・交通費整理" },

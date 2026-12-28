@@ -10,6 +10,7 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { wiseLink, WISE_REL, WISE_PRICING_URL, WISE_CARD_URL, WISE_VERIFIED } from "../../../lib/wise-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 const WISE_URL = wiseLink("currency-exchange-japan", WISE_CARD_URL);
 const WISE_FEES_URL = wiseLink("currency-exchange-japan", WISE_PRICING_URL);
@@ -171,6 +172,7 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/money/currency-exchange-japan" />
+        {hreflangLinks("/guides/money/currency-exchange-japan")}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/money/currency-exchange-japan" />

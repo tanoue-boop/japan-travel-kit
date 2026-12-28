@@ -610,7 +610,7 @@ const copy: JapanTravelBudgetCopy = {
       <>
         현금을 드물게, 한 번에 많이 인출해야 하는 이유는 일본 ATM 수수료가 건당 부과되기 때문입니다. 유초은행은 1회 세금 포함 ¥220을
         공개하고, 세븐은행은 금액을 공개하지 않습니다. 어디서 얼마에 환전할지는{" "}
-        <Link href="/guides/money/currency-exchange-japan" hrefLang="en" style={L}>일본 환전 가이드{EN}</Link>에, 해외 발급 카드를 받는
+        <Link href="/ko/guides/money/currency-exchange-japan" style={L}>일본 환전 가이드</Link>에, 해외 발급 카드를 받는
         ATM과 수수료는{" "}
         <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>일본 ATM 가이드{EN}</Link>에, 아직 카드를 받지 않는 곳은{" "}
         <Link href="/guides/money/cash-vs-card-japan" hrefLang="en" style={L}>현금과 카드 비교{EN}</Link>에 있습니다.
@@ -692,7 +692,7 @@ const copy: JapanTravelBudgetCopy = {
     { href: "/guides/attractions/japan-first-time-itinerary", title: "첫 일본 여행 9일 일정(영어)" },
     { href: "/ko/guides/money/how-much-yen-to-bring-japan", title: "일본 여행 엔화 얼마나 가져갈까" },
     { href: "/ko/guides/money/best-travel-insurance-japan", title: "일본 여행자 보험 추천 2026: 가격·보장 비교" },
-    { href: "/guides/money/currency-exchange-japan", title: "일본 환전 가이드 2026(영어)" },
+    { href: "/ko/guides/money/currency-exchange-japan", title: "일본 환전 어디서? 공항 환전소 vs ATM 수수료 2026" },
     { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드" },
     { href: "/guides/attractions/where-to-stay-in-tokyo", title: "도쿄 숙소 지역 비교(영어)" },
     { href: "/guides/attractions/tokyo-5-day-itinerary", title: "도쿄 5일 여행 일정(영어)" },

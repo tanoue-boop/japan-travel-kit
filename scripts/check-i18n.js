@@ -950,6 +950,17 @@ const SEARCH_TERMS = {
   // Added 2026-12-16 (TR02): each market's phrasing for travel insurance for Japan — 일본 여행자 보험
   // 추천 (Naver / Google Korea), 日本旅遊保險推薦 (Taiwan / Hong Kong), 日本旅游保险推荐 (Singapore /
   // Malaysia) and ประกันเดินทางญี่ปุ่น (Thailand).
+  // Added 2026-12-29 (TR01): the "where to change money" phrasing, checked 28 Dec 2026: 일본 환전 / 엔화
+  // 환전 / 공항 환전소 / ATM 수수료 (japan.travel ko, tsunagujapan ko, JAL ko, tripstore), 換日幣哪裡划算 /
+  // 日幣換匯 / 外幣 ATM (supertaste, uptogo, funliday, cashbackisl), 日元兑换 / 日本换钱 / 机场兑换 / ATM 取现
+  // (tsunagujapan 简体, extrabux), แลกเงินเยน / แลกเงินที่ญี่ปุ่น / ตู้ ATM / เรทดี (haniseoul th, tsunagujapan th,
+  // japan.travel th).
+  "/guides/money/currency-exchange-japan": {
+    "zh-tw": "換日幣哪裡划算",
+    "zh-cn": "日元兑换",
+    ko: "일본 환전",
+    th: "แลกเงินเยน",
+  },
   // Added 2026-12-28 (TR01): the trip-cost / budget-per-day phrasing, checked 27 Dec 2026: 일본 여행 경비 /
   // 하루 예산 (japannook, tripstore, japantripcost ko), 日本自由行預算一天多少 / 日本旅遊費用 (money101,
   // livejapan, funliday), 去日本旅游要多少钱 / 日本旅游预算 (japantripcost zh, JAL 简体), เที่ยวญี่ปุ่น งบเท่าไหร่
