@@ -46,7 +46,7 @@ const priceRows = [
     ticket: "Adult (18+)",
     price: "¥3,600–¥5,800",
     varies: "Yes — by date and admission time",
-    note: "Range on the store's calendar for Dec 2026–Jan 2027 (checked 30 Nov 2026); teamLab's headline is ¥3,800~",
+    note: "Range on the store's calendar for 29 Dec 2026–28 Feb 2027 (checked 28 Dec 2026); teamLab's headline is ¥3,800~",
   },
   { ticket: "Junior & senior high school", price: "¥2,800", varies: "No — flat", note: "Bring student ID" },
   { ticket: "Children (4–12)", price: P.child, varies: "No — flat", note: "Under-4s do not need a ticket" },
@@ -143,13 +143,16 @@ const prepRows = [
 // ¥4,600–¥5,800, 3 Jan ¥4,200–¥5,400, other January dates ¥3,800–¥5,200, 25 Jan–14 Feb ¥3,600–¥4,800,
 // 15–22 Feb ¥3,800–¥5,000; nearly every date to 19 Jan "few left"); teamlab.art hours and closed days unchanged
 // apart from 3 Dec having passed. (RECHECKED_ISO is declared next to CHECKED above.)
+// jtk-20261228-21 (28 Dec 2026): store calendar and slot data re-read for 29 Dec – 28 Feb (see
+// components/PlanetsDatePrices.tsx). 11 Feb (holiday) is ¥3,800–¥5,000 inside the ¥3,600 weeks, and
+// the ¥3,800–¥5,000 band runs to 23 Feb; 24–28 Feb ¥3,600–¥4,800. Only dates were corrected here.
 const OFFICIAL_URL = "https://www.teamlab.art/e/planets/";
 const STORE_URL = "https://teamlabplanets.dmm.com/en/ticket";
 
 const faqItems = [
   {
     q: "How much are teamLab Planets tickets in 2026?",
-    a: "On the official ticket store's calendar, checked on 25 Dec 2026, an adult pays ¥3,600–¥5,800 between 26 December 2026 and 28 February 2027 depending on the date and admission time: ¥4,600–¥5,800 from 26 December to 2 January, ¥3,800–¥5,200 on most other January dates, ¥3,600–¥4,800 from 25 January to 14 February, and ¥3,800–¥5,000 from 15 to 22 February. Children aged 4–12 pay ¥1,500 and junior and senior high school students ¥2,800 on every date; children 3 and under are free, and the Premium Pass is ¥12,000.",
+    a: "On the official ticket store's calendar, checked on 28 Dec 2026, an adult pays ¥3,600–¥5,800 between 29 December 2026 and 28 February 2027 depending on the date and admission time: ¥4,600–¥5,800 from 29 December to 2 January, ¥3,800–¥5,200 on most other January dates, ¥3,600–¥4,800 from 25 January to 14 February except 11 February, and ¥3,800–¥5,000 from 15 to 23 February. Children aged 4–12 pay ¥1,500 and junior and senior high school students ¥2,800 on every date; children 3 and under are free, and the Premium Pass is ¥12,000.",
   },
   {
     q: "Can you buy teamLab Planets tickets at the door?",
@@ -166,7 +169,7 @@ const faqItems = [
   {
     // C01 (30 Nov 2026): replaces "How long do you need" (still answered in the hours table).
     q: "Is Klook cheaper than the official teamLab ticket store?",
-    a: "Not as a rule. The official teamLab Planets TOKYO ticket store (teamlabplanets.dmm.com) charges an adult ¥3,600–¥5,800 by date and admission time for late December 2026 to February 2027 (checked 25 Dec 2026), and Klook's teamLab Planets ticket starts from US$22.59 and also prices by date. Compare the same date and slot on both; Klook is one of the sellers the official store names. Checked 30 Nov 2026.",
+    a: "Not as a rule. The official teamLab Planets TOKYO ticket store (teamlabplanets.dmm.com) charges an adult ¥3,600–¥5,800 by date and admission time for late December 2026 to February 2027 (checked 25 Dec 2026), and Klook's teamLab Planets ticket starts from US$22.59 and also prices by date. Compare the same date and slot on both; Klook is one of the sellers the official store names. Klook price checked 30 Nov 2026.",
   },
 ];
 
@@ -309,9 +312,9 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>teamLab Planets tickets</strong> cost an adult <strong>¥3,600–¥5,800</strong> by date and
-            admission time on the official ticket store&apos;s calendar checked on 25 Dec 2026:{" "}
-            <strong>¥4,600–¥5,800</strong> from 26 December to 2 January, <strong>¥3,800–¥5,200</strong> on most
-            other January dates and <strong>¥3,600–¥4,800</strong> from 25 January to 14 February. Ages 4–12 pay a
+            admission time on the official ticket store&apos;s calendar checked on 28 Dec 2026:{" "}
+            <strong>¥4,600–¥5,800</strong> from 29 December to 2 January, <strong>¥3,800–¥5,200</strong> on most
+            other January dates and <strong>¥3,600–¥4,800</strong> from 25 January to 14 February except 11 February. Ages 4–12 pay a
             flat <strong>¥1,500</strong>, junior and senior high school students ¥2,800, and children 3 and under are
             free. On 25 Dec the store marked nearly every date to 19 January as &ldquo;few left&rdquo;, so book once
             your date is fixed: nothing is sold at the museum. The official teamLab Planets TOKYO ticket store is <strong>{STORE_URL}</strong>, and Klook
@@ -329,8 +332,8 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             An adult pays between <strong>¥3,600 and ¥5,800</strong> from late December 2026 to February 2027,
             depending on the date and the admission time; children aged 4–12 pay ¥1,500 on every date. The
-            cheapest dates run from 25 January to 14 February and the dearest from 26 December to 2 January
-            (official store calendar, 25 Dec 2026).
+            cheapest dates run from 25 January to 14 February (except 11 February) and 24 to 28 February, and the
+            dearest from 29 December to 2 January (official store calendar, 28 Dec 2026).
           </p>
           <PlanetsDatePrices />
           <p className={styles.bodyText} style={{ marginTop: "1.25rem", marginBottom: "1rem" }}>
@@ -368,9 +371,9 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
             disability certificate. Tickets are issued as a QR code on your phone.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>teamLab still prints ¥3,800~ as its headline.</strong> The calendar is what you pay: on 30
-            Nov 2026 it ran from ¥3,600 (late January, 20:30) to ¥5,800 (New Year, mid-morning), and dates after
-            January were not in the table above. Moving the visit by a day or the slot into the evening is the
+            <strong>teamLab still prints ¥3,800~ as its headline.</strong> The calendar is what you pay: on 28
+            Dec 2026 it ran from ¥3,600 (late January to February, 20:30) to ¥5,800 (New Year, mid-morning), and dates after
+            February were not in the table above. Moving the visit by a day or the slot into the evening is the
             lever; changing seller is not, because the date and time set the price.
           </p>
         </section>
@@ -513,9 +516,9 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
           </ul>
           <p className={styles.bodyText}>
             The practical consequence: pick the date, then the admission time, then the seller. Two of those
-            three decide whether you get in at all. On 30 Nov 2026 the official calendar already showed at least
-            one sold-out slot on most December dates — 10:00 and 10:30 on 1 and 31 December, and every slot from
-            09:00 to 11:30 on 4 December.
+            three decide whether you get in at all. On 28 Dec 2026 the official calendar already showed every slot
+            from 08:00 to 14:30 sold out on 29, 30 and 31 December, and the 10:00 slot sold out on most dates to
+            18 January.
           </p>
         </section>
 
@@ -627,7 +630,7 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
                   </tr>
                   <tr>
                     <td className={styles.tdProvider}>Official store (teamlabplanets.dmm.com)</td>
-                    <td>¥3,600–¥5,800 (Dec 2026–Jan 2027)</td>
+                    <td>¥3,600–¥5,800 (29 Dec 2026–28 Feb 2027)</td>
                     <td>Entrance Pass changeable up to 2 hours before, three times</td>
                     <td>Credit card, PayPay, UnionPay</td>
                   </tr>
@@ -642,7 +645,7 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-30 · {STORE_URL} · {OFFICIAL_URL} · https://www.klook.com/activity/25300-teamlab-planets-toyosu-tokyo-ticket/
+            Last checked: official store 2026-12-28, Klook 2026-11-30 · {STORE_URL} · {OFFICIAL_URL} · https://www.klook.com/activity/25300-teamlab-planets-toyosu-tokyo-ticket/
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PLANETS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

@@ -6,36 +6,41 @@ import { klookFor } from "../lib/klook-locale";
 import styles from "../styles/BestEsimJapan.module.css";
 
 /**
- * teamLab Planets adult prices by date band, December 2026 – January 2027, and the
+ * teamLab Planets adult prices by date band, late December 2026 – February 2027, and the
  * numbered booking steps (official store / Klook) — one copy for every edition of
  * /guides/attractions/teamlab-planets-tickets (task jtk-20261130-21).
  *
- * Read on 30 Nov 2026 from the official ticket store's own calendar and its
- * admission_time_list data (teamlabplanets.dmm.com/en/ticket): every admission slot of
- * every open date from 1 Dec 2026 to 31 Jan 2027. Each band below is the lowest and the
- * highest adult slot price on those dates. Inside a day the 09:00–11:30 slots are the
- * dearest and the 20:30 slot is ¥1,200 below them. Junior/senior high school ¥2,800 and
- * ages 4–12 ¥1,500 on every date; Premium Pass ¥12,000 on every date. Weekends are not
- * priced apart from weekdays in this window (e.g. Sat 5 Dec = Tue 1 Dec).
+ * Read on 28 Dec 2026 (task jtk-20261228-21) from the official ticket store's own calendar
+ * and its admission_time_list data (teamlabplanets.dmm.com/en/ticket): every admission slot
+ * of every open date from 29 Dec 2026 to 28 Feb 2027 (28 Dec itself only had slots from
+ * 16:00 left, so the table starts on 29 Dec). Each band below is the lowest and the highest
+ * adult slot price on those dates. Inside a day the 09:00–11:30 slots are the dearest and
+ * the 20:30 slot is ¥1,200 below them. Junior/senior high school ¥2,800 and ages 4–12 ¥1,500
+ * (store calendar page); Premium Pass ¥12,000 on every date. Weekends are not priced apart
+ * from weekdays in this window (e.g. Sat 6 Feb = Mon 8 Feb); the holidays 11 Feb and 23 Feb
+ * are ¥3,800–¥5,000. Closed 14 Jan and 4 Feb (store page: "Closed Thursday, January 14;
+ * Thursday, February 4; Thursday, March 11"; both dates return no slots).
  *
  * Klook steps: the listing (activity 25300) answers 403 to a script, so they are taken
  * from its indexed booking rules only — date and time fixed at booking, one booking per
  * group, mobile voucher at the entrance. No Klook price is shown.
  */
-export const PLANETS_DATES_CHECKED = "2026-11-30";
+export const PLANETS_DATES_CHECKED = "2026-12-28";
 export const PLANETS_STORE_URL = "https://teamlabplanets.dmm.com/en/ticket";
 
-type Band = { from: string; to: string | null; low: number; high: number; note?: "closed3" | "newYear" | "closed14" };
+type Band = { from: string; to: string | null; low: number; high: number; note?: "newYear" | "closed14" | "closed4Feb" };
 const BANDS: Band[] = [
-  { from: "2026-12-01", to: "2026-12-18", low: 3800, high: 5000, note: "closed3" },
-  { from: "2026-12-19", to: "2026-12-25", low: 4200, high: 5400 },
-  { from: "2026-12-26", to: "2026-12-30", low: 4600, high: 5800 },
+  { from: "2026-12-29", to: "2026-12-30", low: 4600, high: 5800 },
   { from: "2026-12-31", to: "2027-01-02", low: 4800, high: 5800, note: "newYear" },
   { from: "2027-01-03", to: null, low: 4200, high: 5400 },
   { from: "2027-01-04", to: "2027-01-08", low: 3800, high: 5000 },
   { from: "2027-01-09", to: "2027-01-16", low: 4000, high: 5200, note: "closed14" },
   { from: "2027-01-17", to: "2027-01-24", low: 3800, high: 5000 },
-  { from: "2027-01-25", to: "2027-01-31", low: 3600, high: 4800 },
+  { from: "2027-01-25", to: "2027-02-10", low: 3600, high: 4800, note: "closed4Feb" },
+  { from: "2027-02-11", to: null, low: 3800, high: 5000 },
+  { from: "2027-02-12", to: "2027-02-14", low: 3600, high: 4800 },
+  { from: "2027-02-15", to: "2027-02-23", low: 3800, high: 5000 },
+  { from: "2027-02-24", to: "2027-02-28", low: 3600, high: 4800 },
 ];
 
 const yen = (n: number) => "¥" + n.toLocaleString("en-US");
@@ -71,12 +76,12 @@ const COPY: Record<Locale, Copy> = {
   en: {
     head: ["Dates", "Adult price (by admission time)", "Note"],
     verdictLabel: "Cheapest and dearest",
-    verdict: "Cheapest: 25–31 Jan, from ¥3,600 (20:30 slot). Dearest: 26 Dec–2 Jan, up to ¥5,800 (09:00–11:30 slots).",
+    verdict: "Cheapest: 25 Jan–10 Feb, 12–14 Feb and 24–28 Feb, from ¥3,600 (20:30 slot). Dearest: 29 Dec–2 Jan, up to ¥5,800 (09:00–11:30 slots).",
     date: (b) => range(b, (iso) => md(iso, EN_M, "dm")),
     notes: {
-      closed3: "Closed Thu 3 Dec",
       newYear: "Open 08:00–20:30; last slot 19:00",
       closed14: "Closed Thu 14 Jan",
+      closed4Feb: "Closed Thu 4 Feb",
     },
     after:
       "Inside any one day the 09:00–11:30 slots cost the most and the 20:30 slot is ¥1,200 less. Junior and senior high school tickets stay ¥2,800, ages 4–12 ¥1,500 and the Premium Pass ¥12,000 on every date; weekends are priced the same as weekdays in this window.",
@@ -102,9 +107,9 @@ const COPY: Record<Locale, Copy> = {
   "zh-tw": {
     head: ["日期", "成人票價（依入場時段）", "備註"],
     verdictLabel: "最便宜與最貴",
-    verdict: "最便宜：1/25–1/31，¥3,600 起（20:30 時段）。最貴：12/26–1/2，最高 ¥5,800（09:00–11:30 時段）。",
+    verdict: "最便宜：1/25–2/10、2/12–2/14 與 2/24–2/28，¥3,600 起（20:30 時段）。最貴：12/29–1/2，最高 ¥5,800（09:00–11:30 時段）。",
     date: (b) => range(b, (iso) => md(iso, [], "md")),
-    notes: { closed3: "12/3（四）休館", newYear: "營業 08:00–20:30，最後時段 19:00", closed14: "1/14（四）休館" },
+    notes: { newYear: "營業 08:00–20:30，最後時段 19:00", closed14: "1/14（四）休館", closed4Feb: "2/4（四）休館" },
     after: "同一天內 09:00–11:30 時段最貴，20:30 時段便宜 ¥1,200。國高中生 ¥2,800、4–12 歲 ¥1,500、Premium Pass ¥12,000 在每個日期都不變；這段期間週末與平日同價。",
     checked: "最後查核：{date}",
     storeLink: "官方售票網站日曆",
@@ -128,9 +133,9 @@ const COPY: Record<Locale, Copy> = {
   "zh-cn": {
     head: ["日期", "成人票价（按入场时段）", "备注"],
     verdictLabel: "最便宜与最贵",
-    verdict: "最便宜：1/25–1/31，¥3,600 起（20:30 时段）。最贵：12/26–1/2，最高 ¥5,800（09:00–11:30 时段）。",
+    verdict: "最便宜：1/25–2/10、2/12–2/14 和 2/24–2/28，¥3,600 起（20:30 时段）。最贵：12/29–1/2，最高 ¥5,800（09:00–11:30 时段）。",
     date: (b) => range(b, (iso) => md(iso, [], "md")),
-    notes: { closed3: "12/3（周四）闭馆", newYear: "开放 08:00–20:30，最后时段 19:00", closed14: "1/14（周四）闭馆" },
+    notes: { newYear: "开放 08:00–20:30，最后时段 19:00", closed14: "1/14（周四）闭馆", closed4Feb: "2/4（周四）闭馆" },
     after: "同一天内 09:00–11:30 时段最贵，20:30 时段便宜 ¥1,200。初高中生 ¥2,800、4–12 岁 ¥1,500、Premium Pass ¥12,000 每天都不变；这段时间周末与工作日同价。",
     checked: "最后确认：{date}",
     storeLink: "官方售票网站日历",
@@ -154,9 +159,9 @@ const COPY: Record<Locale, Copy> = {
   ko: {
     head: ["날짜", "성인 요금(입장 시간별)", "비고"],
     verdictLabel: "가장 싼 날과 비싼 날",
-    verdict: "가장 싼 날: 1월 25~31일, ¥3,600부터(20:30 회차). 가장 비싼 날: 12월 26일~1월 2일, 최고 ¥5,800(09:00~11:30 회차).",
+    verdict: "가장 싼 날: 1월 25일~2월 10일, 2월 12~14일, 2월 24~28일, ¥3,600부터(20:30 회차). 가장 비싼 날: 12월 29일~1월 2일, 최고 ¥5,800(09:00~11:30 회차).",
     date: (b) => range(b, (iso) => md(iso, [], "ymd"), "~"),
-    notes: { closed3: "12월 3일(목) 휴관", newYear: "08:00–20:30 운영, 마지막 회차 19:00", closed14: "1월 14일(목) 휴관" },
+    notes: { newYear: "08:00–20:30 운영, 마지막 회차 19:00", closed14: "1월 14일(목) 휴관", closed4Feb: "2월 4일(목) 휴관" },
     after: "하루 안에서는 09:00~11:30 회차가 가장 비싸고 20:30 회차는 ¥1,200 쌉니다. 중・고등학생 ¥2,800, 만 4~12세 ¥1,500, Premium Pass ¥12,000은 모든 날짜에 같습니다. 이 기간에는 주말과 평일 요금이 같습니다.",
     checked: "최종 확인: {date}",
     storeLink: "공식 티켓 스토어 달력",
@@ -180,9 +185,9 @@ const COPY: Record<Locale, Copy> = {
   th: {
     head: ["วันที่", "ราคาผู้ใหญ่ (ตามรอบเวลาเข้า)", "หมายเหตุ"],
     verdictLabel: "วันที่ถูกที่สุดและแพงที่สุด",
-    verdict: "ถูกที่สุด: 25–31 ม.ค. เริ่มต้น ¥3,600 (รอบ 20:30) แพงที่สุด: 26 ธ.ค.–2 ม.ค. สูงสุด ¥5,800 (รอบ 09:00–11:30)",
+    verdict: "ถูกที่สุด: 25 ม.ค.–10 ก.พ., 12–14 ก.พ. และ 24–28 ก.พ. เริ่มต้น ¥3,600 (รอบ 20:30) แพงที่สุด: 29 ธ.ค.–2 ม.ค. สูงสุด ¥5,800 (รอบ 09:00–11:30)",
     date: (b) => range(b, (iso) => md(iso, TH_M, "th")),
-    notes: { closed3: "ปิดวันพฤหัสบดี 3 ธ.ค.", newYear: "เปิด 08:00–20:30 รอบสุดท้าย 19:00", closed14: "ปิดวันพฤหัสบดี 14 ม.ค." },
+    notes: { newYear: "เปิด 08:00–20:30 รอบสุดท้าย 19:00", closed14: "ปิดวันพฤหัสบดี 14 ม.ค.", closed4Feb: "ปิดวันพฤหัสบดี 4 ก.พ." },
     after: "ภายในวันเดียวกัน รอบ 09:00–11:30 แพงที่สุด และรอบ 20:30 ถูกกว่า ¥1,200 นักเรียน ม.ต้น–ม.ปลาย ¥2,800 อายุ 4–12 ปี ¥1,500 และ Premium Pass ¥12,000 เท่ากันทุกวัน ช่วงนี้วันหยุดสุดสัปดาห์ราคาเท่ากับวันธรรมดา",
     checked: "ตรวจสอบล่าสุด: {date}",
     storeLink: "ปฏิทินของเว็บไซต์จำหน่ายบัตรอย่างเป็นทางการ",
@@ -205,7 +210,7 @@ const COPY: Record<Locale, Copy> = {
   },
 };
 
-/** The date-band table: conclusion row first, then Dec 2026 – Jan 2027, then the source line. */
+/** The date-band table: conclusion row first, then late Dec 2026 – Feb 2027, then the source line. */
 export function PlanetsDatePrices() {
   const locale = useComponentLocale();
   const c = COPY[locale];

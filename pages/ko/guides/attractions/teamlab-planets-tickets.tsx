@@ -74,7 +74,7 @@ const priceRows = [
     ticket: "성인(만 18세 이상)",
     price: "¥3,600–¥5,800",
     varies: "예 — 날짜와 입장 시간에 따라",
-    note: "2026년 12월~2027년 1월 공식 스토어 달력 기준(2026-11-30 확인). 팀랩의 대표 표기는 ¥3,800~입니다",
+    note: "2026년 12월 29일~2027년 2월 28일 공식 스토어 달력 기준(2026-12-28 확인). 팀랩의 대표 표기는 ¥3,800~입니다",
   },
   { ticket: "중・고등학생", price: "¥2,800", varies: "아니요 — 고정", note: "학생증을 지참하세요" },
   { ticket: "어린이(만 4~12세)", price: CHILD, varies: "아니요 — 고정", note: "만 4세 미만은 티켓이 필요 없습니다" },
@@ -101,7 +101,7 @@ const priceRows = [
 const hoursRows = [
   { item: "운영 시간", detail: "08:00–22:00, 12월 31일(목)~1월 2일(토)은 08:00–20:30", source: `teamlab.art, ${CHECKED}` },
   { item: "마지막 입장", detail: "폐관 1시간 전", source: `teamlab.art, ${CHECKED}` },
-  { item: "휴관일", detail: "2026년 12월 3일(목), 2027년 1월 14일(목)", source: `teamlab.art, ${CHECKED}` },
+  { item: "휴관일", detail: "2027년 1월 14일(목), 2월 4일(목)", source: `teamlab.art, ${CHECKED}` },
   { item: "운영 기간", detail: "2018년 7월 7일~2027년 말", source: `teamlab.art, ${CHECKED}` },
   {
     item: "입장 시간",
@@ -149,7 +149,7 @@ const ticketChoice = [
 const faqItems: FaqItem[] = [
   {
     q: "2026년 팀랩 플래닛 티켓 가격은 얼마인가요?",
-    a: `팀랩 플래닛 공식 티켓 스토어 달력 기준(확인일 2026-12-08), 성인은 2026년 12월 10일~2027년 1월 31일에 날짜·입장 시간별 ¥3,600~¥5,800(12월 26일~1월 2일 ¥4,600~¥5,800, 1월 25일부터 ¥3,600~¥4,800)이고, 중・고등학생 ¥2,800, 만 4~12세 어린이 ${CHILD}, 만 3세 이하는 무료입니다. 장애인 관람객은 ¥1,900부터이고, 만 4세 이상 대상 Premium Pass가 ¥12,000에 판매됩니다. 성인 가격은 날짜와 입장 시간대에 따라 달라지므로 결제 전에 본인 회차의 금액을 확인하세요. 할인 티켓은 자격 증빙이 필요합니다. 학생증, 여권, 장애인 증명서를 챙기세요.`,
+    a: `팀랩 플래닛 공식 티켓 스토어 달력 기준(확인일 2026-12-28), 성인은 2026년 12월 29일~2027년 2월 28일에 날짜·입장 시간별 ¥3,600~¥5,800(12월 29일~1월 2일 ¥4,600~¥5,800, 1월 25일~2월 14일(2월 11일 제외) ¥3,600~¥4,800)이고, 중・고등학생 ¥2,800, 만 4~12세 어린이 ${CHILD}, 만 3세 이하는 무료입니다. 장애인 관람객은 ¥1,900부터이고, 만 4세 이상 대상 Premium Pass가 ¥12,000에 판매됩니다. 성인 가격은 날짜와 입장 시간대에 따라 달라지므로 결제 전에 본인 회차의 금액을 확인하세요. 할인 티켓은 자격 증빙이 필요합니다. 학생증, 여권, 장애인 증명서를 챙기세요.`,
   },
   {
     q: "팀랩 플래닛 공식 홈페이지(티켓 스토어)는 어디인가요?",
@@ -266,11 +266,11 @@ export default function KoTeamLabPlanetsPage({ updated }: { updated: PageUpdated
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>팀랩 플래닛 티켓</strong>은 2026년 12월 8일에 확인한 공식 티켓 스토어 달력 기준 성인{" "}
-            <strong>¥3,600~¥5,800</strong>(날짜·입장 시간별)입니다. 12월·1월의 보통 날짜는 ¥3,800~¥5,000, 12월
-            19~25일 ¥4,200~¥5,400, 12월 26일~1월 2일 ¥4,600~¥5,800, 1월 25일부터 ¥3,600~¥4,800이며, 중・고등학생
-            ¥2,800, 만 4~12세 <strong>¥1,500</strong>, 만 3세 이하는 무료입니다. 같은 날 확인한 달력에서 12월 10일~1월
-            13일은 거의 모든 날짜가 &lsquo;잔여 적음&rsquo;이었습니다. 공식 티켓 스토어는 <strong>{STORE_URL}</strong>
+            <strong>팀랩 플래닛 티켓</strong>은 2026년 12월 28일에 확인한 공식 티켓 스토어 달력 기준 성인{" "}
+            <strong>¥3,600~¥5,800</strong>(날짜·입장 시간별)입니다. 12월 29일~1월 2일 ¥4,600~¥5,800, 1월의 보통
+            날짜는 ¥3,800~¥5,200, 1월 25일~2월 14일(2월 11일 제외) ¥3,600~¥4,800이며, 중・고등학생
+            ¥2,800, 만 4~12세 <strong>¥1,500</strong>, 만 3세 이하는 무료입니다. 같은 날 확인한 달력에서 1월
+            19일까지는 거의 모든 날짜가 &lsquo;잔여 적음&rsquo;이었습니다. 공식 티켓 스토어는 <strong>{STORE_URL}</strong>
             이고, 클룩은 공식 스토어가 안내하는 판매처 중 하나입니다. 모든 티켓은 날짜와 입장 시간을
             지정해 구매해야 하며, 미술관 현장에서는 판매하지 않으며, 팀랩은 소요 시간을 공개하지 않으므로 관내 관람 시간{" "}
             <strong>1.5~2시간</strong>에 공식 스토어가 안내하는 입장 대기 30~60분을 더해 잡으세요. 맨발로 관람하고 물
@@ -299,7 +299,7 @@ export default function KoTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             US$22.59부터이며 역시 날짜별로 가격이 바뀌므로, 같은 날짜·같은 입장 시간으로 두 곳을 비교하세요.
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-30 · {STORE_URL} · {OFFICIAL_URL} · https://www.klook.com/activity/25300-teamlab-planets-toyosu-tokyo-ticket/
+            Last checked: official store 2026-12-28, Klook 2026-11-30 · {STORE_URL} · {OFFICIAL_URL} · https://www.klook.com/activity/25300-teamlab-planets-toyosu-tokyo-ticket/
           </p>
         </section>
 
