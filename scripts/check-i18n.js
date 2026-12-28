@@ -845,6 +845,16 @@ const SEARCH_TERMS = {
     ko: "유후인노모리 예약",
     th: "รถไฟยูฟุอินโนะโมริ",
   },
+  // Added 2026-12-29 (TR03): the SUNQ Pass terms, checked 28 Dec 2026 — 산큐패스 / SUNQ 패스 / 북큐슈·전큐슈
+  // / 가격 (waug, trvlogue, interpark), SUNQ PASS / 九州巴士周遊券 / 全九州 / 北部九州 (funtime, Rakuten zh-tw,
+  // trazy), SUNQ PASS / 九州巴士周游券 / 全九州 (Rakuten zh-cn), SUNQ Pass / บัตรรถบัสคิวชู / ราคา (few Thai
+  // articles, so the English name plus a description).
+  "/guides/transport/sunq-pass": {
+    "zh-tw": "九州巴士周遊券",
+    "zh-cn": "九州巴士周游券",
+    ko: "산큐패스",
+    th: "บัตรรถบัสคิวชู",
+  },
   // Added 2026-12-06 (TR01): airport SIM wording as each market's guides write it — 나리타 공항 유심
   // (esim.holafly.com/ko narita-airport-sim-card, tripstore.kr), 成田機場 SIM 卡 (fun-japan.jp/tw and
   // /hk 13632, haniseoul zh-TW), 成田机场 SIM 卡 (roafly.com/zh, haniseoul zh-CN; 电话卡 in the title

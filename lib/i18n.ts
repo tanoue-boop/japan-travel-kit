@@ -1747,6 +1747,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "รถไฟยูฟุอินโนะโมริ 2026: ตารางเวลา ราคา",
     thLabel: "รถไฟยูฟุอินโนะโมริ",
   },
+  // Added 2026-12-29 (task jtk-20261229-TR03): SUNQ Pass, the Kyushu bus pass (English page 375 GSC
+  // impressions at 8.4 in 28 days; a Yufuin→Hakata Klook booking on 27 Dec), next to each language's JR
+  // Kyushu Rail Pass and Yufuin no Mori. Titles carry each market's terms, checked 28 Dec 2026: 산큐패스 /
+  // 전큐슈·북큐슈 / 가격, SUNQ PASS 九州巴士周遊券 / 全九州 / 北部九州, SUNQ PASS 九州巴士周游券 / 全九州,
+  // SUNQ Pass / บัตรรถบัสคิวชู / ราคา.
+  {
+    en: "/guides/transport/sunq-pass",
+    zhTw: "/zh-tw/guides/transport/sunq-pass",
+    zhTitle: "SUNQ PASS 九州巴士周遊券 2026：全九州、北部九州票價與使用範圍",
+    zhLabel: "SUNQ PASS 九州巴士周遊券",
+    zhCn: "/zh-cn/guides/transport/sunq-pass",
+    zhCnTitle: "SUNQ PASS 九州巴士周游券 2026：全九州、北部九州票价与使用范围",
+    zhCnLabel: "SUNQ PASS 九州巴士周游券",
+    ko: "/ko/guides/transport/sunq-pass",
+    koTitle: "산큐패스(SUNQ Pass) 2026 가격: 전큐슈·북큐슈·남큐슈 비교",
+    koLabel: "산큐패스(SUNQ Pass)",
+    th: "/th/guides/transport/sunq-pass",
+    thTitle: "SUNQ Pass 2026: ราคาบัตรรถบัสคิวชู และเส้นทางที่ใช้ได้",
+    thLabel: "SUNQ Pass บัตรรถบัสคิวชู",
+  },
   // Added 2026-12-05 (task jtk-20261205-TR02): Tsugaike Kogen (Hakuba) lift ticket 2026-27 (English
   // page 275 GSC impressions and 18 clicks in 28 days, the most of the lift-ticket pages). Titles lead
   // with 츠가이케 리프트권 (haveagood-holiday.com/ko "츠가이케 마운틴 리조트", matcha-jp.com/ko),

@@ -968,7 +968,7 @@ export default function ThJrKyushuRailPassPage({ updated }: { updated: PageUpdat
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            จะเดินทางด้วยรถบัสแทนหรือ <Link href="/guides/transport/sunq-pass" hrefLang="en" style={linkStyle}>SUNQ Pass (ภาษาอังกฤษ)</Link> ใช้โดยสารรถบัสระหว่างเมืองและรถบัสท้องถิ่นทั่วคิวชูได้ เริ่มต้น ¥8,500 สำหรับ 3 วัน
+            จะเดินทางด้วยรถบัสแทนหรือ <Link href="/th/guides/transport/sunq-pass" style={linkStyle}>SUNQ Pass</Link> ใช้โดยสารรถบัสระหว่างเมืองและรถบัสท้องถิ่นทั่วคิวชูได้ เริ่มต้น ¥8,500 สำหรับ 3 วัน
           </p>
         </section>
         <section className={styles.bodySection}>

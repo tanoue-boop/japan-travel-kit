@@ -967,7 +967,7 @@ export default function KoJrKyushuRailPassPage({ updated }: { updated: PageUpdat
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            버스로 이동한다면 <Link href="/guides/transport/sunq-pass" hrefLang="en" style={linkStyle}>SUNQ 패스(영어)</Link>로 큐슈 전역의 고속버스와 노선버스를 3일 ¥8,500부터 이용할 수 있습니다.
+            버스로 이동한다면 <Link href="/ko/guides/transport/sunq-pass" style={linkStyle}>산큐패스(SUNQ Pass)</Link>로 큐슈 전역의 고속버스와 노선버스를 3일 ¥8,500부터 이용할 수 있습니다.
           </p>
         </section>
         <section className={styles.bodySection}>

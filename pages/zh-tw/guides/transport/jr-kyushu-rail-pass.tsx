@@ -968,7 +968,7 @@ export default function ZhTwJrKyushuRailPassPage({ updated }: { updated: PageUpd
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            改搭巴士嗎？<Link href="/guides/transport/sunq-pass" hrefLang="en" style={linkStyle}>SUNQ Pass（英文）</Link>可搭九州各地的高速巴士與路線巴士，3 天 ¥8,500 起。
+            改搭巴士嗎？<Link href="/zh-tw/guides/transport/sunq-pass" style={linkStyle}>SUNQ PASS（九州巴士周遊券）</Link>可搭九州各地的高速巴士與路線巴士，3 天 ¥8,500 起。
           </p>
         </section>
         <section className={styles.bodySection}>

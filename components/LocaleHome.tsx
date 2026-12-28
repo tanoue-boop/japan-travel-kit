@@ -246,6 +246,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/kintetsu-rail-pass",
           "/zh-tw/guides/transport/jr-kyushu-rail-pass",
           "/zh-tw/guides/transport/yufuin-no-mori-train",
+          "/zh-tw/guides/transport/sunq-pass",
           "/zh-tw/guides/transport/hokkaido-rail-pass",
           "/zh-tw/guides/transport/sapporo-furano-area-pass",
           "/zh-tw/guides/transport/sapporo-to-furano",
@@ -448,6 +449,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR九州鐵路周遊券北部九州版 3 天 ¥15,000、全九州版 3 天 ¥22,000、南部九州版 ¥12,000，2026 年 10 月 1 日後價格不變。從博多來回長崎與由布院單獨購票 ¥25,240，兩趟長程就划算。",
       "/zh-tw/guides/transport/yufuin-no-mori-train":
         "由布院之森全車指定席，博多 9:17、10:11、14:38 發車，到由布院約 2 小時 10～20 分。持 JR Pass 或北部九州、全九州版周遊券可在九州的車站免費訂位；沒有周遊券單程 ¥6,130。",
+      "/zh-tw/guides/transport/sunq-pass":
+        "SUNQ PASS 九州巴士周遊券數位票全九州 3 天 ¥12,000、4 天 ¥15,000，北部九州 ¥10,000，南部九州 ¥8,500，紙本票貴 ¥1,500–¥2,000。約 2,400 條高速巴士、路線巴士與部分渡輪路線，數位 3 天券可在 5 天內任選 3 天使用；不能搭 JR 列車。",
       "/zh-tw/guides/transport/sapporo-furano-area-pass":
         "JR 札幌-富良野區域鐵路周遊券入境前購買連續 4 天成人 ¥11,000、兒童 ¥5,500（車站購買 ¥12,000），全年販售。可搭新千歲機場、札幌、小樽、旭川、美瑛、富良野之間的 JR 北海道列車，不含 TOMAMU。經由旭川的札幌–富良野來回一般票價 ¥13,520，冬天也比較划算。",
       "/zh-tw/guides/transport/sapporo-to-furano":
@@ -651,6 +654,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/kintetsu-rail-pass",
           "/zh-cn/guides/transport/jr-kyushu-rail-pass",
           "/zh-cn/guides/transport/yufuin-no-mori-train",
+          "/zh-cn/guides/transport/sunq-pass",
           "/zh-cn/guides/transport/hokkaido-rail-pass",
           "/zh-cn/guides/transport/sapporo-furano-area-pass",
           "/zh-cn/guides/transport/sapporo-to-furano",
@@ -853,6 +857,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR九州铁路周游券北部九州版 3 天 ¥15,000、全九州版 3 天 ¥22,000、南部九州版 ¥12,000，2026 年 10 月 1 日后价格不变。从博多往返长崎与由布院单独购票 ¥25,240，两趟长途就划算。",
       "/zh-cn/guides/transport/yufuin-no-mori-train":
         "由布院之森全车指定席，博多 9:17、10:11、14:38 发车，到由布院约 2 小时 10～20 分钟。持 JR Pass 或北部九州、全九州版周游券可以在九州的车站免费订座；没有周游券单程 ¥6,130。",
+      "/zh-cn/guides/transport/sunq-pass":
+        "SUNQ PASS 九州巴士周游券电子票全九州 3 天 ¥12,000、4 天 ¥15,000，北部九州 ¥10,000，南部九州 ¥8,500，纸质票贵 ¥1,500–¥2,000。约 2,400 条高速巴士、常规巴士和部分渡轮线路，电子 3 天券可在 5 天内任选 3 天使用；不能乘坐 JR 列车。",
       "/zh-cn/guides/transport/sapporo-furano-area-pass":
         "JR 札幌-富良野区域铁路周游券入境前购买连续 4 天成人 ¥11,000、儿童 ¥5,500（车站购买 ¥12,000），全年发售。可乘新千岁机场、札幌、小樽、旭川、美瑛、富良野之间的 JR 北海道列车，不含 TOMAMU。经由旭川的札幌–富良野往返普通票价 ¥13,520，冬季也更划算。",
       "/zh-cn/guides/transport/sapporo-to-furano":
@@ -1072,6 +1078,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/kintetsu-rail-pass",
           "/ko/guides/transport/jr-kyushu-rail-pass",
           "/ko/guides/transport/yufuin-no-mori-train",
+          "/ko/guides/transport/sunq-pass",
           "/ko/guides/transport/hokkaido-rail-pass",
           "/ko/guides/transport/sapporo-furano-area-pass",
           "/ko/guides/transport/sapporo-to-furano",
@@ -1160,6 +1167,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR 큐슈 레일패스는 북큐슈 3일 ¥15,000, 전큐슈 3일 ¥22,000, 남큐슈 ¥12,000으로 2026년 10월 1일 이후에도 가격이 같습니다. 하카타에서 나가사키와 유후인을 왕복하면 개별 승차권이 ¥25,240이므로 장거리 왕복 2회부터 패스가 더 저렴합니다.",
       "/ko/guides/transport/yufuin-no-mori-train":
         "유후인노모리는 전석 지정석이며 하카타에서 9:17, 10:11, 14:38에 출발해 유후인까지 약 2시간 10~20분 걸립니다. JR패스나 북큐슈·전큐슈 패스가 있으면 큐슈의 역에서 무료로 좌석을 예약하고, 패스 없이는 편도 ¥6,130입니다.",
+      "/ko/guides/transport/sunq-pass":
+        "산큐패스(SUNQ Pass) 디지털 티켓은 전큐슈 3일 ¥12,000, 4일 ¥15,000, 북큐슈 ¥10,000, 남큐슈 ¥8,500이며 종이 티켓은 ¥1,500~¥2,000 더 비쌉니다. 고속버스, 노선버스, 일부 페리 약 2,400개 노선에 사용할 수 있고, 디지털 3일권은 5일 중 원하는 3일에 사용합니다. JR 열차에는 사용할 수 없습니다.",
       "/ko/guides/transport/sapporo-furano-area-pass":
         "JR 삿포로-후라노 지역 패스는 사전 구매 시 연속 4일 성인 ¥11,000, 어린이 ¥5,500(역 구매 ¥12,000)이며 연중 판매됩니다. 신치토세 공항, 삿포로, 오타루, 아사히카와, 비에이, 후라노 사이의 JR 홋카이도 열차에 적용되고 도마무는 제외됩니다. 아사히카와 경유 삿포로–후라노 왕복이 정규 요금 ¥13,520이라 겨울에도 패스가 더 저렴합니다.",
       "/ko/guides/transport/sapporo-to-furano":
@@ -1467,6 +1476,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/kintetsu-rail-pass",
           "/th/guides/transport/jr-kyushu-rail-pass",
           "/th/guides/transport/yufuin-no-mori-train",
+          "/th/guides/transport/sunq-pass",
           "/th/guides/transport/hokkaido-rail-pass",
           "/th/guides/transport/sapporo-furano-area-pass",
           "/th/guides/transport/sapporo-to-furano",
@@ -1555,6 +1565,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR Kyushu Rail Pass คิวชูเหนือ 3 วัน ¥15,000 คิวชูทั้งหมด 3 วัน ¥22,000 คิวชูใต้ ¥12,000 ราคาเดิมหลัง 1 ตุลาคม 2026 นางาซากิและยูฟุอินไปกลับจากฮากาตะ ซื้อตั๋วแยก ¥25,240 จึงเริ่มคุ้มเมื่อเดินทางไกล 2 ทริป",
       "/th/guides/transport/yufuin-no-mori-train":
         "รถไฟยูฟุอินโนะโมริเป็นแบบระบุที่นั่งทั้งหมด ออกจากฮากาตะ 9:17, 10:11 และ 14:38 ถึงยูฟุอินราว 2 ชม. 10–20 นาที ผู้ถือ JR Pass หรือพาส Northern / All Kyushu จองที่นั่งฟรีที่สถานีในคิวชู ถ้าไม่มีพาสเที่ยวเดียว ¥6,130",
+      "/th/guides/transport/sunq-pass":
+        "SUNQ Pass บัตรรถบัสคิวชูแบบดิจิทัล คิวชูทั้งหมด 3 วัน ¥12,000, 4 วัน ¥15,000 คิวชูตอนเหนือ ¥10,000 คิวชูตอนใต้ ¥8,500 แบบกระดาษแพงกว่า ¥1,500–¥2,000 ใช้กับรถบัสทางด่วน รถบัสประจำทาง และเรือเฟอร์รี่บางเส้นทางราว 2,400 เส้นทาง บัตรดิจิทัล 3 วันใช้ได้ 3 วันใดก็ได้ภายใน 5 วัน ใช้กับรถไฟ JR ไม่ได้",
       "/th/guides/transport/sapporo-furano-area-pass":
         "Sapporo-Furano Area Pass ซื้อล่วงหน้า 4 วันติดต่อกัน ผู้ใหญ่ ¥11,000 เด็ก ¥5,500 (ซื้อที่สถานี ¥12,000) ขายตลอดปี ใช้กับรถไฟ JR Hokkaido ระหว่างสนามบินนิวชิโตเสะ ซัปโปโร โอตารุ อาซาฮิกาวะ บิเอ และฟูราโนะได้ แต่ใช้กับโทมามุไม่ได้ ไปกลับซัปโปโร–ฟูราโนะผ่านอาซาฮิกาวะค่าโดยสารปกติ ¥13,520 หน้าหนาวก็ยังคุ้ม",
       "/th/guides/transport/sapporo-to-furano":

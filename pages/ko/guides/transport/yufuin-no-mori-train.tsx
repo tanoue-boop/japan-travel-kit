@@ -450,7 +450,7 @@ export default function KoYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
             { href: "/guides/attractions/beppu-hells-tickets", title: "벳푸 지옥온천 순례 입장권 2026: 요금, 운영 시간, 7곳 통합 입장권(영어)" },
             { href: "/guides/attractions/kyushu-5-day-itinerary", title: "큐슈 5일 일정 2026: 후쿠오카, 벳푸, 구마모토, 다카치호(영어)" },
             { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "후쿠오카 2일 일정 2026: 다자이후, 야나가와, 유후인(영어)" },
-            { href: "/guides/transport/sunq-pass", title: "SUNQ 패스 2026: 큐슈 버스 패스 가격과 이용 범위(영어)" },
+            { href: "/ko/guides/transport/sunq-pass", title: "산큐패스(SUNQ Pass) 2026 가격: 전큐슈·북큐슈·남큐슈 비교" },
             { href: "/guides/attractions/harmonyland-tickets", title: "하모니랜드 입장권 2026: 요금, 운영 시간, 휴원일(영어)" },
           ]}
         />

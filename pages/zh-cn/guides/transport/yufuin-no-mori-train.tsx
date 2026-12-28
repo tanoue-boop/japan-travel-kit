@@ -450,7 +450,7 @@ export default function ZhCnYufuinNoMoriTrainPage({ updated }: { updated: PageUp
             { href: "/guides/attractions/beppu-hells-tickets", title: "别府地狱巡游门票 2026：票价、开放时间与 7 大地狱景点通票（英文）" },
             { href: "/guides/attractions/kyushu-5-day-itinerary", title: "九州 5 天行程 2026：福冈、别府、熊本、高千穗（英文）" },
             { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "福冈 2 天行程 2026：太宰府、柳川或由布院（英文）" },
-            { href: "/guides/transport/sunq-pass", title: "SUNQ PASS 2026：九州巴士周游券价格与适用范围（英文）" },
+            { href: "/zh-cn/guides/transport/sunq-pass", title: "SUNQ PASS 九州巴士周游券 2026：全九州、北部九州票价与使用范围" },
             { href: "/guides/attractions/harmonyland-tickets", title: "Harmonyland 门票 2026：票价、开放时间与闭园日（英文）" },
           ]}
         />

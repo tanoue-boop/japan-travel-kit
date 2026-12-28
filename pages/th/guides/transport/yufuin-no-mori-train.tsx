@@ -448,7 +448,7 @@ export default function ThYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
             { href: "/guides/attractions/beppu-hells-tickets", title: "บัตรเข้าชมบ่อนรกเบปปุ 2026: ราคา เวลาเปิด และบัตรรวม 7 บ่อ (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/kyushu-5-day-itinerary", title: "แผนเที่ยวคิวชู 5 วัน 2026: ฟุกุโอกะ เบปปุ คุมาโมโตะ ทาคาจิโฮะ (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "แผนเที่ยวฟุกุโอกะ 2 วัน 2026: ดาไซฟุ ยานางาวะ หรือยูฟุอิน (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/sunq-pass", title: "SUNQ Pass 2026: ราคาและเส้นทางพาสรถบัสคิวชู (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/sunq-pass", title: "SUNQ Pass 2026: ราคาบัตรรถบัสคิวชู และเส้นทางที่ใช้ได้" },
             { href: "/guides/attractions/harmonyland-tickets", title: "บัตรเข้า Harmonyland 2026: ราคา เวลาเปิด และวันปิดทำการ (ภาษาอังกฤษ)" },
           ]}
         />
