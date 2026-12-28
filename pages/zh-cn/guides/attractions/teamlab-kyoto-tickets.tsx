@@ -494,8 +494,8 @@ export default function ZhCnTeamlabKyotoTicketsPage({ updated }: { updated: Page
           </p>
           <p className={styles.bodyText}>
             便利的交通让游客很容易把这家美术馆安排进京都行程。京都的大多数景点都要乘公交车或换乘地铁才能到，这里则可以在抵达当天入住前的下午，或离开当天早上把行李寄存在车站储物柜后步行前往。因此对这个景点来说，<strong>住在京都站周边</strong>比平时更有优势：预约 19:00 入场的游客参观结束后，也不用赶交通工具。其他景点的公交车和两条地铁线路，请看{" "}
-            <Link href="/guides/transport/kyoto-transportation" hrefLang="en" style={linkStyle}>
-              京都交通攻略（英文）
+            <Link href="/zh-cn/guides/transport/kyoto-transportation" style={linkStyle}>
+              京都交通攻略
             </Link>
             ；按同样的标准比较住宿区域，请看{" "}
             <Link href="/guides/attractions/where-to-stay-in-kyoto" hrefLang="en" style={linkStyle}>
@@ -697,7 +697,7 @@ export default function ZhCnTeamlabKyotoTicketsPage({ updated }: { updated: Page
             { href: "/guides/attractions/things-to-do-kyoto", title: "京都必去景点（2026）：哪些景点需要提前预约，哪些可以到达后直接游览（英文）" },
             { href: "/guides/attractions/where-to-stay-in-kyoto", title: "京都住宿（2026）：按线路和公交车比较住宿区域（英文）" },
             { href: "/guides/attractions/kyoto-kimono-rental", title: "京都和服租赁（2026）：价格、店铺与包含项目（英文）" },
-            { href: "/guides/transport/kyoto-transportation", title: "京都交通攻略（2026）：各景点路线与票价（英文）" },
+            { href: "/zh-cn/guides/transport/kyoto-transportation", title: "京都交通攻略 2026：公交、地铁票价与一日券整理" },
             { href: "/zh-cn/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格 2026：官方票价与购票规则" },
             { href: "/zh-cn/guides/attractions", title: "更多日本景点 →" },
           ]}

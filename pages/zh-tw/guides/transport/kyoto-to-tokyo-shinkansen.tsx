@@ -1014,8 +1014,8 @@ export default function ZhTwKyotoToTokyoShinkansenPage({ updated }: { updated: P
           </p>
           <p className={styles.bodyText}>
             那天早上在京都市內要搭哪班巴士、哪條地鐵，以及只使用半天是否值得購買一日券，請見{" "}
-            <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>
-              京都交通攻略（英文）
+            <Link href="/zh-tw/guides/transport/kyoto-transportation" style={linkStyle}>
+              京都交通攻略
             </Link>
             與
             <Link href="/guides/transport/kyoto-subway-bus-pass" style={linkStyle}>
@@ -1182,7 +1182,7 @@ export default function ZhTwKyotoToTokyoShinkansenPage({ updated }: { updated: P
             { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：價格、值不值得與購買方式" },
             { href: "/zh-tw/guides/transport/tokyo-to-nagoya-shinkansen", title: "東京到名古屋新幹線 2026：票價、車程時間與購票方式" },
             { href: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "東京到廣島新幹線：車程、票價與 JR Pass（英文）" },
-            { href: "/guides/transport/kyoto-transportation", title: "京都交通攻略（2026）：巴士、電車與計程車（英文）" },
+            { href: "/zh-tw/guides/transport/kyoto-transportation", title: "京都交通攻略 2026：公車、地鐵票價與一日券整理" },
             { href: "/guides/attractions/where-to-stay-in-tokyo", title: "東京住宿區域指南（2026）：依路線與機場比較（英文）" },
             { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "東京、京都、大阪 7 天行程（2026）（英文）" },
             { href: "/zh-tw/guides/transport/tokyo-airport-transfer", title: "東京機場交通 2026：成田、羽田到東京車資與時間" },

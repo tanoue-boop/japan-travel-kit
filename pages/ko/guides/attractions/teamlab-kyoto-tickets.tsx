@@ -496,8 +496,8 @@ export default function KoTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
           </p>
           <p className={styles.bodyText}>
             그래서 이 미술관은 교토 여행 일정에 넣기가 쉽습니다. 교토의 주요 관광지는 대부분 버스를 타거나 지하철을 갈아타야 하지만, 이곳은 도착하는 날 체크인 전 오후나 떠나는 날 아침에 짐을 역 코인 로커에 맡기고 걸어서 다녀올 수 있습니다. 이 미술관에 갈 때는 <strong>교토역 주변 숙소</strong>가 평소보다 더 편리합니다. 19:00에 입장해도 폐관 후 교통편 때문에 서두를 필요가 없습니다. 그 밖의 관광지로 가는 버스와 지하철 두 노선의 이용 방법은{" "}
-            <Link href="/guides/transport/kyoto-transportation" hrefLang="en" style={linkStyle}>
-              교토 교통 가이드(영어)
+            <Link href="/ko/guides/transport/kyoto-transportation" style={linkStyle}>
+              교토 교통 가이드
             </Link>
             에서 정리했고,{" "}
             <Link href="/guides/attractions/where-to-stay-in-kyoto" hrefLang="en" style={linkStyle}>
@@ -699,7 +699,7 @@ export default function KoTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
             { href: "/guides/attractions/things-to-do-kyoto", title: "교토에서 즐길 거리(2026): 사전 예약이 필요한 곳과 예약 없이 방문할 수 있는 곳(영어)" },
             { href: "/guides/attractions/where-to-stay-in-kyoto", title: "교토 숙소(2026): 철도와 버스 접근성으로 비교한 숙박 지역(영어)" },
             { href: "/guides/attractions/kyoto-kimono-rental", title: "교토 기모노 대여(2026): 요금, 매장, 포함 사항(영어)" },
-            { href: "/guides/transport/kyoto-transportation", title: "교토 교통(2026): 관광지별 이동 방법과 요금(영어)" },
+            { href: "/ko/guides/transport/kyoto-transportation", title: "교토 교통 완벽 정리 2026: 버스·지하철 요금과 교통패스" },
             { href: "/ko/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규정" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어) →" },
           ]}

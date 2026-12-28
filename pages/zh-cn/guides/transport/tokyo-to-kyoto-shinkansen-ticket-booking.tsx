@@ -71,7 +71,7 @@ const related: RelatedItem[] = [
   { href: "/zh-cn/guides/transport/how-to-book-shinkansen-tickets-online", title: "新干线订票 2026：网上订票 6 种方式、票价与车票怎么买" },
   { href: "/guides/transport/shinkansen-seat-reservation-luggage", title: "新干线大件行李座位预约：座位与 ¥1,000 规定（英文）" },
   { href: "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen", title: "东京到大阪新干线要多久？2 小时 27 分钟，票价 14,720 日元" },
-  { href: "/guides/transport/kyoto-transportation", title: "京都公交与地铁票价 2026：公交 ¥230、地铁 ¥220–¥360（英文）" },
+  { href: "/zh-cn/guides/transport/kyoto-transportation", title: "京都交通攻略 2026：公交、地铁票价与一日券整理" },
 ];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });

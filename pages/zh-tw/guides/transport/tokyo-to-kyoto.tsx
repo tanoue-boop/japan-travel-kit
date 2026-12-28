@@ -538,8 +538,8 @@ export default function ZhTwTokyoToKyotoPage({ updated }: { updated: PageUpdated
               京都 3 日行程（英文）
             </Link>
             提供景點遊覽順序建議，{" "}
-            <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>
-              京都交通指南（英文）
+            <Link href="/zh-tw/guides/transport/kyoto-transportation" style={linkStyle}>
+              京都交通指南
             </Link>
             介紹巴士與電車。只有一天？本頁比較交通方式，{" "}
             <Link href="/guides/attractions/kyoto-day-trip-from-tokyo" style={linkStyle}>
@@ -621,7 +621,7 @@ export default function ZhTwTokyoToKyotoPage({ updated }: { updated: PageUpdated
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "大阪出發京都與奈良一日遊（2026，英文）" },
             { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：是否划算" },
             { href: "/guides/transport/shinkansen-guide", title: "新幹線指南 2026：車票、鐵路周遊券與搭乘須知（英文）" },
-            { href: "/guides/transport/kyoto-transportation", title: "京都交通（2026）：前往各景點的交通路線與車資（英文）" },
+            { href: "/zh-tw/guides/transport/kyoto-transportation", title: "京都交通攻略 2026：公車、地鐵票價與一日券整理" },
             { href: "/guides/transport", title: "日本交通方式比較（英文）" },
             { href: "/guides/transport/kyoto-subway-bus-pass", title: "京都地鐵、巴士一日券是否划算？（2026，英文）" },
           ]}

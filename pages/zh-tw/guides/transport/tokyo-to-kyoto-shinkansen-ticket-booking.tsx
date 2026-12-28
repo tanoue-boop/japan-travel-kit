@@ -71,7 +71,7 @@ const related: RelatedItem[] = [
   { href: "/zh-tw/guides/transport/how-to-book-shinkansen-tickets-online", title: "新幹線訂票購票教學 2026：6 種線上訂票方式與票價" },
   { href: "/guides/transport/shinkansen-seat-reservation-luggage", title: "新幹線大型行李座位預約：座位與 ¥1,000 規定（英文）" },
   { href: "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen", title: "東京到大阪新幹線票價、時間 2026：¥14,720、約 2 小時 27 分" },
-  { href: "/guides/transport/kyoto-transportation", title: "京都公車與地鐵票價 2026：公車 ¥230、地鐵 ¥220–¥360（英文）" },
+  { href: "/zh-tw/guides/transport/kyoto-transportation", title: "京都交通攻略 2026：公車、地鐵票價與一日券整理" },
 ];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });

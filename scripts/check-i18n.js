@@ -950,6 +950,16 @@ const SEARCH_TERMS = {
   // Added 2026-12-16 (TR02): each market's phrasing for travel insurance for Japan — 일본 여행자 보험
   // 추천 (Naver / Google Korea), 日本旅遊保險推薦 (Taiwan / Hong Kong), 日本旅游保险推荐 (Singapore /
   // Malaysia) and ประกันเดินทางญี่ปุ่น (Thailand).
+  // Added 2026-12-29 (TR02): the Kyoto transport phrasing, checked 28 Dec 2026: 교토 교통 / 교토 버스 /
+  // 교토 지하철 / 교통패스 (kyoto.travel ko, tsunagujapan ko, gltjp ko), 京都交通攻略 / 京都公車 / 京都地鐵 /
+  // 地鐵巴士一日券 (bring-you, watabi), 京都交通攻略 / 京都公交 / 京都地铁 / 地铁巴士一日券 (bring-you 简体,
+  // kyoto.travel cn), การเดินทางในเกียวโต / รถบัสเกียวโต / รถไฟใต้ดิน (gltjp th, tsunagujapan th, nomadotravel th).
+  "/guides/transport/kyoto-transportation": {
+    "zh-tw": "京都交通攻略",
+    "zh-cn": "京都交通攻略",
+    ko: "교토 교통",
+    th: "การเดินทางในเกียวโต",
+  },
   // Added 2026-12-29 (TR01): the "where to change money" phrasing, checked 28 Dec 2026: 일본 환전 / 엔화
   // 환전 / 공항 환전소 / ATM 수수료 (japan.travel ko, tsunagujapan ko, JAL ko, tripstore), 換日幣哪裡划算 /
   // 日幣換匯 / 外幣 ATM (supertaste, uptogo, funliday, cashbackisl), 日元兑换 / 日本换钱 / 机场兑换 / ATM 取现

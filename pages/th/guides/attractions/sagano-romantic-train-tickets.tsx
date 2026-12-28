@@ -654,7 +654,7 @@ export default function ThSaganoRomanticTrainTicketsPage({ updated }: { updated:
             <strong>สถานีโทร็อกโกะซากะ</strong>อยู่ติดกับ<strong>สถานีซากะอาราชิยามะ</strong>ของ JR สายซากาโนะ เดินประมาณ 5 นาที ผู้ให้บริการยังระบุว่าเดินประมาณ 5 นาทีจาก<strong>สถานีรันเดนซากะ</strong>ของสาย Keifuku Arashiyama และประมาณ 20 นาทีจาก<strong>สถานีฮันคิวอาราชิยามะ</strong> ถ้าออกจากสถานีเกียวโต JR สายซากาโนะเป็นเส้นทางที่ตรงที่สุดและมีรถถี่
           </p>
           <p className={styles.bodyText}>
-            <strong>สถานีปลายทางโทร็อกโกะคาเมโอกะ</strong>อยู่ห่างจาก<strong>สถานีอุมะโฮริ</strong>ของ JR สายซันอิน (ซากาโนะ) <strong>เดินประมาณ 10 นาที</strong> ด้วยเหตุนี้จึงเดินทางแบบประหยัดที่สุดได้ คือนั่งรถไฟโทร็อกโกะเที่ยวเดียว เดินไปอุมะโฮริ แล้วนั่งรถไฟ JR ปกติกลับ และเป็นจุดที่ผู้จองล่องเรือแม่น้ำโฮซุมักเข้าใจผิด ท่าเรืออยู่ที่คาเมโอกะ ไม่ได้อยู่ที่สถานีโทร็อกโกะคาเมโอกะ และเดินจากสถานีไปท่าเรือไม่ได้ <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>คู่มือการเดินทางในเกียวโต (ภาษาอังกฤษ)</Link> อธิบาย JR รถไฟใต้ดิน รันเดน และรถบัส ส่วน <Link href="/guides/attractions/kansai-area-pass" style={linkStyle}>Kansai Area Pass (ภาษาอังกฤษ)</Link> ใช้กับการเดินทางช่วงที่เป็นรถไฟ JR ได้ถ้าคุณเดินทางระหว่างเมืองในคันไซในสัปดาห์เดียวกัน แต่ใช้กับรถไฟโทร็อกโกะซึ่งเป็นรถไฟเอกชนไม่ได้
+            <strong>สถานีปลายทางโทร็อกโกะคาเมโอกะ</strong>อยู่ห่างจาก<strong>สถานีอุมะโฮริ</strong>ของ JR สายซันอิน (ซากาโนะ) <strong>เดินประมาณ 10 นาที</strong> ด้วยเหตุนี้จึงเดินทางแบบประหยัดที่สุดได้ คือนั่งรถไฟโทร็อกโกะเที่ยวเดียว เดินไปอุมะโฮริ แล้วนั่งรถไฟ JR ปกติกลับ และเป็นจุดที่ผู้จองล่องเรือแม่น้ำโฮซุมักเข้าใจผิด ท่าเรืออยู่ที่คาเมโอกะ ไม่ได้อยู่ที่สถานีโทร็อกโกะคาเมโอกะ และเดินจากสถานีไปท่าเรือไม่ได้ <Link href="/th/guides/transport/kyoto-transportation" style={linkStyle}>คู่มือการเดินทางในเกียวโต</Link> อธิบาย JR รถไฟใต้ดิน รันเดน และรถบัส ส่วน <Link href="/guides/attractions/kansai-area-pass" style={linkStyle}>Kansai Area Pass (ภาษาอังกฤษ)</Link> ใช้กับการเดินทางช่วงที่เป็นรถไฟ JR ได้ถ้าคุณเดินทางระหว่างเมืองในคันไซในสัปดาห์เดียวกัน แต่ใช้กับรถไฟโทร็อกโกะซึ่งเป็นรถไฟเอกชนไม่ได้
           </p>
         </section>
 
@@ -726,7 +726,7 @@ export default function ThSaganoRomanticTrainTicketsPage({ updated }: { updated:
             { href: "/guides/attractions/kyoto-kimono-rental", title: "เช่าชุดกิโมโนในเกียวโต (2026): เช่าย่านไหนดี แพ็กเกจรวมอะไร และต้องคืนชุดเมื่อไร (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "ทัวร์เกียวโตและนาราจากโอซาก้า (2026): ควรเลือกทัวร์แบบไหน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/arima-onsen-day-trip", title: "เที่ยวอาริมะออนเซ็น 1 วัน (2026): จากโอซาก้าหรือโกเบ และค่าบริการแช่ออนเซ็น (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต (2026): รถบัส รถไฟ และแท็กซี่ (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต 2026: รถบัส รถไฟใต้ดิน" },
             { href: "/guides/attractions/kansai-area-pass", title: "Kansai Area Pass (2026): ราคา ใช้เดินทางกับอะไรได้บ้าง และคุ้มไหม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/nara-day-trip", title: "เที่ยวนารา 1 วัน (2026): จากโอซาก้าหรือเกียวโต และค่าเข้าวัดโทไดจิ (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "แผนเที่ยวโตเกียว เกียวโต โอซาก้า 7 วัน (2026): โปรแกรมเที่ยวรายวัน (ภาษาอังกฤษ)" },

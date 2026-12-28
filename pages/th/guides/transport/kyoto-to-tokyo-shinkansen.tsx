@@ -788,7 +788,7 @@ export default function ThKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
           </p>
           <p className={styles.bodyText}>
             เรื่องการเดินทางในเกียวโตเช้าวันนั้น ทั้งรถเมล์สายไหน รถไฟใต้ดินสายไหน และควรซื้อบัตรรายวันสำหรับครึ่งวันหรือไม่ ดู{" "}
-            <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>การเดินทางในเกียวโต (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/transport/kyoto-transportation" style={linkStyle}>การเดินทางในเกียวโต</Link>{" "}
             และ{" "}
             <Link href="/guides/transport/kyoto-subway-bus-pass" style={linkStyle}>คู่มือบัตรรถไฟใต้ดินและรถเมล์เกียวโต (ภาษาอังกฤษ)</Link>{" "}
             และหากคุณนั่งรถไฟขบวนนี้หลังจบทริปสั้น ๆ ในเกียวโต{" "}
@@ -936,7 +936,7 @@ export default function ThKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             { href: "/th/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ" },
             { href: "/th/guides/transport/tokyo-to-nagoya-shinkansen", title: "ชินคันเซ็น โตเกียว นาโกย่า 2026: ราคา" },
             { href: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "ชินคันเซ็นโตเกียว–ฮิโรชิมะ: เวลา ค่าโดยสาร JR Pass (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต 2026: รถเมล์ รถไฟ แท็กซี่ (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต 2026: รถบัส รถไฟใต้ดิน" },
             { href: "/guides/attractions/where-to-stay-in-tokyo", title: "พักย่านไหนในโตเกียว 2026: เทียบตามสายรถไฟและสนามบิน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "แผนเที่ยว 7 วัน โตเกียว เกียวโต โอซาก้า 2026 (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/tokyo-airport-transfer", title: "สนามบินนาริตะ ไป โตเกียว 2026: Skyliner ¥2,580 และสนามบินฮาเนดะ ¥330" },

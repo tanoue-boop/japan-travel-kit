@@ -559,8 +559,8 @@ export default function ThTokyoToKyotoPage({ updated }: { updated: PageUpdated }
               แผนเที่ยวเกียวโต 3 วัน (ภาษาอังกฤษ)
             </Link>{" "}
             เรียงลำดับสถานที่เที่ยว และ{" "}
-            <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>
-              คู่มือการเดินทางในเกียวโต (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/kyoto-transportation" style={linkStyle}>
+              คู่มือการเดินทางในเกียวโต
             </Link>{" "}
             อธิบายรถบัสและรถไฟ มีแค่วันเดียว? หน้านี้เปรียบเทียบวิธีเดินทาง ส่วน{" "}
             <Link href="/guides/attractions/kyoto-day-trip-from-tokyo" style={linkStyle}>
@@ -640,7 +640,7 @@ export default function ThTokyoToKyotoPage({ updated }: { updated: PageUpdated }
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "ทัวร์เกียวโตและนารา 1 วันจากโอซาก้า (2026, ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: คุ้มไหม" },
             { href: "/guides/transport/shinkansen-guide", title: "คู่มือชินคันเซ็น 2026: ตั๋ว พาส และเคล็ดลับ (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต (2026): เส้นทางไปแต่ละที่และค่าโดยสาร (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต 2026: รถบัส รถไฟใต้ดิน" },
             { href: "/guides/transport", title: "เปรียบเทียบการเดินทางในญี่ปุ่น (ภาษาอังกฤษ)" },
             { href: "/guides/transport/kyoto-subway-bus-pass", title: "พาสรถไฟใต้ดินและรถบัสเกียวโต 1 วัน คุ้มไหม? (2026, ภาษาอังกฤษ)" },
           ]}

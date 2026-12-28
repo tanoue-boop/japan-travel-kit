@@ -1301,6 +1301,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "เช่า Pocket WiFi ญี่ปุ่น 2026: เริ่มต้นวันละ ¥830 เทียบราคา",
     thLabel: "Pocket WiFi ญี่ปุ่น",
   },
+  // Added 2026-12-29 (task jtk-20261229-TR02): Kyoto transportation (English page 943 GSC impressions
+  // at 10.4 in 28 days, the most-shown untranslated transport page). Titles carry each market's
+  // phrasing, checked 28 Dec 2026: 교토 교통 / 버스·지하철 / 교통패스, 京都交通攻略 / 公車 / 地鐵 / 一日券,
+  // 京都交通攻略 / 公交 / 地铁 / 一日券, การเดินทางในเกียวโต / รถบัส / รถไฟใต้ดิน.
+  {
+    en: "/guides/transport/kyoto-transportation",
+    zhTw: "/zh-tw/guides/transport/kyoto-transportation",
+    zhTitle: "京都交通攻略 2026：公車、地鐵票價與一日券整理",
+    zhLabel: "京都交通攻略",
+    zhCn: "/zh-cn/guides/transport/kyoto-transportation",
+    zhCnTitle: "京都交通攻略 2026：公交、地铁票价与一日券整理",
+    zhCnLabel: "京都交通攻略",
+    ko: "/ko/guides/transport/kyoto-transportation",
+    koTitle: "교토 교통 완벽 정리 2026: 버스·지하철 요금과 교통패스",
+    koLabel: "교토 교통 완벽 정리",
+    th: "/th/guides/transport/kyoto-transportation",
+    thTitle: "การเดินทางในเกียวโต 2026: รถบัส รถไฟใต้ดิน",
+    thLabel: "การเดินทางในเกียวโต",
+  },
   // Added 2026-12-29 (task jtk-20261229-TR01): currency exchange in Japan (English page 2,862 GSC
   // impressions and 31 clicks at 7.3 in 28 days, the most-shown untranslated page). Titles carry each
   // market's "where to change money" phrasing (일본 환전 / 공항 환전소 / ATM 수수료, 換日幣哪裡划算 / 機場換匯,

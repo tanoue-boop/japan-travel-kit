@@ -691,8 +691,8 @@ export default function ZhTwSaganoRomanticTrainTicketsPage({ updated }: { update
           </p>
           <p className={styles.bodyText}>
             另一端的<strong>小火車龜岡站</strong>，從 JR 山陰（嵯峨野）線<strong>馬堀站</strong><strong>步行約十分鐘</strong>。因此可以採用最省錢的安排：搭乘單程小火車，步行到馬堀站，再搭一般 JR 列車回來。如果您已訂了保津川遊船，也要注意這一點：保津川遊船的搭船地點位於龜岡，不在小火車龜岡站，兩地無法步行往來。
-            <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>
-              京都交通指南（英文）
+            <Link href="/zh-tw/guides/transport/kyoto-transportation" style={linkStyle}>
+              京都交通指南
             </Link>
             整理了 JR、地鐵、嵐電與公車；如果同一週要在關西各城市之間移動，
             <Link href="/zh-tw/guides/attractions/kansai-area-pass" style={linkStyle}>
@@ -770,7 +770,7 @@ export default function ZhTwSaganoRomanticTrainTicketsPage({ updated }: { update
             { href: "/guides/attractions/kyoto-kimono-rental", title: "京都和服租借（2026）：推薦地區、方案內容與歸還時間（英文）" },
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "大阪出發京都奈良一日遊（2026）：該訂哪一種行程（英文）" },
             { href: "/guides/attractions/arima-onsen-day-trip", title: "有馬溫泉一日遊（2026）：從大阪或神戶出發與泡湯費用（英文）" },
-            { href: "/guides/transport/kyoto-transportation", title: "京都交通指南（2026）：公車、電車與計程車（英文）" },
+            { href: "/zh-tw/guides/transport/kyoto-transportation", title: "京都交通攻略 2026：公車、地鐵票價與一日券整理" },
             { href: "/zh-tw/guides/attractions/kansai-area-pass", title: "JR關西地區鐵路周遊券 2026：1–4日價格、地圖與是否划算" },
             { href: "/guides/attractions/nara-day-trip", title: "奈良一日遊（2026）：從大阪或京都出發與東大寺門票（英文）" },
             { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "東京京都大阪 7 天行程（2026）：逐日安排（英文）" },

@@ -71,7 +71,7 @@ const related: RelatedItem[] = [
   { href: "/th/guides/transport/how-to-book-shinkansen-tickets-online", title: "วิธีจองตั๋วชินคันเซ็นออนไลน์ 2026: 6 ช่องทาง ราคา และกฎสัมภาระ" },
   { href: "/guides/transport/shinkansen-seat-reservation-luggage", title: "จองที่นั่งพร้อมพื้นที่วางสัมภาระขนาดใหญ่บนชินคันเซ็น: ประเภทที่นั่งและข้อกำหนดค่าธรรมเนียม ¥1,000 (ภาษาอังกฤษ)" },
   { href: "/th/guides/transport/tokyo-to-osaka-shinkansen", title: "ชินคันเซ็นจากโตเกียวไปโอซาก้า 2026: ราคา" },
-  { href: "/guides/transport/kyoto-transportation", title: "ค่ารถบัสและรถไฟใต้ดินเกียวโต 2026: บัส ¥230 รถไฟใต้ดิน ¥220–¥360 (ภาษาอังกฤษ)" },
+  { href: "/th/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต 2026: รถบัส รถไฟใต้ดิน" },
 ];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });

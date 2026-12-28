@@ -571,8 +571,8 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
               교토 3일 일정(영어)
             </Link>
             에서 명소를 둘러보는 순서를,{" "}
-            <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>
-              교토 교통 가이드(영어)
+            <Link href="/ko/guides/transport/kyoto-transportation" style={linkStyle}>
+              교토 교통 가이드
             </Link>
             에서 버스와 열차를 다룹니다. 교토에서 하루만 보낼 예정인가요? 이 페이지는 이동 수단을 비교하고,{" "}
             <Link href="/guides/attractions/kyoto-day-trip-from-tokyo" style={linkStyle}>
@@ -655,7 +655,7 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "오사카 출발 교토·나라 당일 투어(2026)(영어)" },
             { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 이득인 경우, 구매 방법" },
             { href: "/guides/transport/shinkansen-guide", title: "신칸센 가이드 2026: 티켓, 패스, 팁(영어)" },
-            { href: "/guides/transport/kyoto-transportation", title: "교토 교통 가이드(2026): 명소별 이동 방법과 요금(영어)" },
+            { href: "/ko/guides/transport/kyoto-transportation", title: "교토 교통 완벽 정리 2026: 버스·지하철 요금과 교통패스" },
             { href: "/guides/transport", title: "일본 교통수단 비교(영어)" },
             { href: "/guides/transport/kyoto-subway-bus-pass", title: "교토 지하철·버스 1일권, 살 만할까?(2026, 영어)" },
           ]}

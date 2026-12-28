@@ -355,7 +355,7 @@ export default function ZhTwHarukaVsNankaiRapitPage({ updated }: { updated: Page
             )}
             {s.id === "kyoto" && (
               <p className={styles.bodyText}>
-                HARUKA 的終點站是京都站，所以<Link href="/guides/attractions/where-to-stay-in-kyoto" style={linkStyle}>京都住宿區域攻略（英文）</Link>建議停留天數較短的旅客優先考慮京都站周邊。要分住兩座城市的話，<Link href="/guides/attractions/osaka-kyoto-3-day-itinerary" style={linkStyle}>大阪與京都 3 天行程（英文）</Link>提供大阪與京都兩地的每日行程安排。抵達當天就去京都的話，1 日版<Link href="/zh-tw/guides/attractions/kansai-area-pass" style={linkStyle}>JR 關西地區鐵路周遊券</Link>與 HARUKA 到京都的單程票同為 ¥2,700，而且可搭 HARUKA。從京都站前往各主要景點的列車或巴士，以及 ¥230 的巴士車資，請見<Link href="/guides/transport/kyoto-transportation" style={linkStyle}>京都交通攻略（英文）</Link>。
+                HARUKA 的終點站是京都站，所以<Link href="/guides/attractions/where-to-stay-in-kyoto" style={linkStyle}>京都住宿區域攻略（英文）</Link>建議停留天數較短的旅客優先考慮京都站周邊。要分住兩座城市的話，<Link href="/guides/attractions/osaka-kyoto-3-day-itinerary" style={linkStyle}>大阪與京都 3 天行程（英文）</Link>提供大阪與京都兩地的每日行程安排。抵達當天就去京都的話，1 日版<Link href="/zh-tw/guides/attractions/kansai-area-pass" style={linkStyle}>JR 關西地區鐵路周遊券</Link>與 HARUKA 到京都的單程票同為 ¥2,700，而且可搭 HARUKA。從京都站前往各主要景點的列車或巴士，以及 ¥230 的巴士車資，請見<Link href="/zh-tw/guides/transport/kyoto-transportation" style={linkStyle}>京都交通攻略</Link>。
               </p>
             )}
             {s.id === "faster" && (

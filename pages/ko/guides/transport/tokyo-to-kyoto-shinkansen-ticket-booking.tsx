@@ -71,7 +71,7 @@ const related: RelatedItem[] = [
   { href: "/ko/guides/transport/how-to-book-shinkansen-tickets-online", title: "신칸센 예약 방법 2026: 온라인 예약 6가지·스마트EX·요금" },
   { href: "/guides/transport/shinkansen-seat-reservation-luggage", title: "신칸센 대형 수하물 보관 공간이 있는 좌석 예매: 좌석과 ¥1,000 규정(영어)" },
   { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", title: "도쿄 오사카 신칸센 요금·가격 2026: 14,720엔·2시간 27분" },
-  { href: "/guides/transport/kyoto-transportation", title: "교토 버스·지하철 요금 2026: 버스 ¥230, 지하철 ¥220~¥360(영어)" },
+  { href: "/ko/guides/transport/kyoto-transportation", title: "교토 교통 완벽 정리 2026: 버스·지하철 요금과 교통패스" },
 ];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });

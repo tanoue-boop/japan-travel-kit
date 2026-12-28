@@ -367,7 +367,7 @@ export default function KoHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
                 <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>JR 간사이 패스</Link>가 교토까지의 하루카 편도와
                 같은 ¥2,700이며 하루카도 탈 수 있습니다. 5일 중 기노사키 온천이나 오카야마까지 간다면 하루카 지정석도 포함된{" "}
                 <Link href="/ko/guides/transport/kansai-wide-area-pass" style={linkStyle}>간사이 와이드 패스</Link>(5일 ¥12,000)를 보세요. 교토역에서 주요 관광지까지 가는 열차나 버스, ¥230 버스 요금은{" "}
-                <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>교토 교통 가이드(영어)</Link>에 있습니다.
+                <Link href="/ko/guides/transport/kyoto-transportation" style={linkStyle}>교토 교통 가이드</Link>에 있습니다.
               </p>
             )}
             {s.id === "faster" && (

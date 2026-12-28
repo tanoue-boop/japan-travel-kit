@@ -875,8 +875,8 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
           </p>
           <p className={styles.bodyText}>
             그날 아침 교토 안에서 어떤 버스와 지하철을 탈지, 반나절을 위해 1일권을 살 가치가 있는지는{" "}
-            <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>
-              교토 교통 가이드(영어)
+            <Link href="/ko/guides/transport/kyoto-transportation" style={linkStyle}>
+              교토 교통 가이드
             </Link>
             와{" "}
             <Link href="/guides/transport/kyoto-subway-bus-pass" style={linkStyle}>
@@ -1065,7 +1065,7 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 이득인 경우, 구매 방법" },
             { href: "/ko/guides/transport/tokyo-to-nagoya-shinkansen", title: "도쿄 나고야 신칸센 가격 2026: 11,100엔·1시간 33분" },
             { href: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "도쿄–히로시마 신칸센: 소요 시간, 요금, JR 패스(영어)" },
-            { href: "/guides/transport/kyoto-transportation", title: "교토 교통 가이드(2026): 버스, 열차, 택시(영어)" },
+            { href: "/ko/guides/transport/kyoto-transportation", title: "교토 교통 완벽 정리 2026: 버스·지하철 요금과 교통패스" },
             { href: "/guides/attractions/where-to-stay-in-tokyo", title: "도쿄 숙소 지역 가이드(2026): 노선과 공항별 비교(영어)" },
             { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "도쿄·교토·오사카 7일 일정(2026)(영어)" },
             { href: "/ko/guides/transport/tokyo-airport-transfer", title: "나리타 공항에서 도쿄 시내 가는 법 2026: 스카이라이너·리무진 버스·하네다 공항" },

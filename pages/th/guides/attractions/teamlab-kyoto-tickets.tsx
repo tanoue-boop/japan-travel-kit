@@ -492,8 +492,8 @@ export default function ThTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
           </p>
           <p className={styles.bodyText}>
             นี่คือเหตุผลที่พิพิธภัณฑ์นี้ใส่ในแผนการเดินทางที่เกียวโตได้ง่ายเป็นพิเศษ สถานที่ส่วนใหญ่ในเกียวโตต้องนั่งรถบัสหรือเปลี่ยนรถไฟใต้ดิน แต่ที่นี่เดินไปได้ในบ่ายวันที่เดินทางถึงก่อนเช็กอิน หรือเช้าวันเดินทางกลับโดยฝากกระเป๋าไว้ในล็อกเกอร์ที่สถานี และทำให้<strong>การพักย่านสถานีเกียวโต</strong>คุ้มกว่าปกติสำหรับที่นี่ ถ้าเข้าชม 19:00 พอปิดก็ไม่ต้องรีบไปขึ้นรถ เส้นทางรถบัสและรถไฟใต้ดินสองสายสำหรับที่อื่นดูได้ใน{" "}
-            <Link href="/guides/transport/kyoto-transportation" hrefLang="en" style={linkStyle}>
-              คู่มือการเดินทางในเกียวโต (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/kyoto-transportation" style={linkStyle}>
+              คู่มือการเดินทางในเกียวโต
             </Link>{" "}
             และ{" "}
             <Link href="/guides/attractions/where-to-stay-in-kyoto" hrefLang="en" style={linkStyle}>
@@ -694,7 +694,7 @@ export default function ThTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
             { href: "/guides/attractions/things-to-do-kyoto", title: "เที่ยวเกียวโต (2026): ที่ไหนควรจองก่อน ที่ไหนไปได้เลย (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/where-to-stay-in-kyoto", title: "ที่พักเกียวโต (2026): เทียบย่านตามสายรถไฟและรถบัส (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/kyoto-kimono-rental", title: "เช่ากิโมโนเกียวโต (2026): ราคา ร้าน และสิ่งที่รวมอยู่ (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต (2026): เส้นทางไปแต่ละที่และค่าโดยสาร (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต 2026: รถบัส รถไฟใต้ดิน" },
             { href: "/th/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาอย่างเป็นทางการและเงื่อนไขการจอง" },
             { href: "/guides/attractions", title: "ดูสถานที่เที่ยวอื่นในญี่ปุ่น → (ภาษาอังกฤษ)" },
           ]}

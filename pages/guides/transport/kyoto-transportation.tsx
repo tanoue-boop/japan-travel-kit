@@ -11,6 +11,7 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Sources for this page, read on 5 November 2026 unless a date is given. Every
@@ -275,6 +276,7 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/transport/kyoto-transportation" />
+        {hreflangLinks("/guides/transport/kyoto-transportation")}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/transport/kyoto-transportation" />

@@ -748,8 +748,8 @@ export default function KoSaganoRomanticTrainTicketsPage({ updated }: { updated:
             <strong>걸어서 약 10분</strong>입니다. 그래서 교통비가 가장 적게 드는 일정을 짤 수 있습니다. 토롯코 열차를
             편도로 타고 우마호리역까지 걸어가 일반 JR 열차로 돌아오면 됩니다. 호즈강 뱃놀이를 예약했다면 선착장 위치에
             주의해야 합니다. 선착장은 토롯코 가메오카역이 아니라 가메오카에 있고, 두 곳은 걸어서 갈 수 있는 거리가 아닙니다.{" "}
-            <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>
-              교토 교통 가이드(영어)
+            <Link href="/ko/guides/transport/kyoto-transportation" style={linkStyle}>
+              교토 교통 가이드
             </Link>
             에서 JR, 지하철, 란덴, 버스를 정리했고, 같은 주에 간사이 지역의 여러 도시를 오간다면{" "}
             <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>
@@ -829,7 +829,7 @@ export default function KoSaganoRomanticTrainTicketsPage({ updated }: { updated:
             { href: "/guides/attractions/kyoto-kimono-rental", title: "교토 기모노 대여(2026): 지역, 포함 사항, 반납 시간(영어)" },
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "오사카 출발 교토·나라 당일 투어(2026): 어떤 일정을 예약할까(영어)" },
             { href: "/guides/attractions/arima-onsen-day-trip", title: "아리마 온천 당일치기(2026): 오사카·고베 출발과 온천 요금(영어)" },
-            { href: "/guides/transport/kyoto-transportation", title: "교토 교통 가이드(2026): 버스, 열차, 택시(영어)" },
+            { href: "/ko/guides/transport/kyoto-transportation", title: "교토 교통 완벽 정리 2026: 버스·지하철 요금과 교통패스" },
             { href: "/ko/guides/attractions/kansai-area-pass", title: "JR 간사이 패스 2026: 1~4일 가격·지도·살 만할까" },
             { href: "/guides/attractions/nara-day-trip", title: "나라 당일치기(2026): 오사카·교토 출발과 도다이지 요금(영어)" },
             { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "도쿄·교토·오사카 7일 일정(2026): 날짜별 코스(영어)" },

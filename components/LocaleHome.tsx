@@ -232,6 +232,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/tokyo-to-nagoya-shinkansen",
           "/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen",
           "/zh-tw/guides/transport/tokyo-to-kyoto",
+          "/zh-tw/guides/transport/kyoto-transportation",
           "/zh-tw/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
           "/zh-tw/guides/transport/smartex-guide",
           "/zh-tw/guides/transport/how-to-book-shinkansen-tickets-online",
@@ -419,6 +420,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "希望號 2 小時 12 分、每小時 8–12 班。smartEX 指定席 ¥13,970、自由席 ¥13,320，JR Pass 搭希望號另付 ¥4,960。京都車站 11、12 號月台，以及在東京、品川、新橫濱哪一站下車。",
       "/zh-tw/guides/transport/tokyo-to-kyoto":
         "希望號約 2 小時 15 分、smartEX 指定席 ¥13,970，夜行巴士 ¥2,500 起。JR Pass 只走一趟來回不划算，看富士山坐右側 E 座，以及抵達京都前該預訂什麼。",
+      "/zh-tw/guides/transport/kyoto-transportation":
+        "京都交通攻略：市公車均一票價 ¥230、地鐵 ¥220–¥360，地鐵巴士一日券 ¥1,100 搭到第 5 趟起划算。從京都車站到伏見稻荷搭 JR 5 分鐘，清水寺週末與國定假日搭 EX 巴士 12 分鐘，金閣寺搭地鐵再轉公車；可付現金或 ICOCA。",
       "/zh-tw/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking":
         "東京到京都新幹線購票：smartEX 希望號指定席 ¥13,970，Japan Bullet Train 英文購票 ¥16,550 起。乘車日 1 個月前 10:00 開賣，每天 154 班，用 QR 碼通過東京與京都的驗票閘門。",
       "/zh-tw/guides/transport/smartex-guide":
@@ -634,6 +637,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/tokyo-to-nagoya-shinkansen",
           "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen",
           "/zh-cn/guides/transport/tokyo-to-kyoto",
+          "/zh-cn/guides/transport/kyoto-transportation",
           "/zh-cn/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
           "/zh-cn/guides/transport/smartex-guide",
           "/zh-cn/guides/transport/how-to-book-shinkansen-tickets-online",
@@ -821,6 +825,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "希望号 2 小时 12 分、每小时 8–12 班。smartEX 指定席 ¥13,970、自由席 ¥13,320，JR Pass 乘希望号另付 ¥4,960。京都站 11、12 号站台，以及在东京、品川、新横滨哪一站下车。",
       "/zh-cn/guides/transport/tokyo-to-kyoto":
         "希望号约 2 小时 15 分、smartEX 指定席 ¥13,970，夜行巴士 ¥2,500 起。JR Pass 只走一次往返不划算，看富士山坐右侧 E 座，以及到达京都前该预订什么。",
+      "/zh-cn/guides/transport/kyoto-transportation":
+        "京都交通攻略：市营公交车统一票价 ¥230，地铁 ¥220–¥360，地铁巴士一日券 ¥1,100 坐到第 5 次起划算。从京都站到伏见稻荷坐 JR 5 分钟，清水寺周末和节假日坐 EX 巴士 12 分钟，金阁寺坐地铁再换公交车；可付现金或 ICOCA。",
       "/zh-cn/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking":
         "东京到京都新干线订票：smartEX 希望号指定席 ¥13,970，Japan Bullet Train 英文订票 ¥16,550 起。乘车日 1 个月前 10:00 开售，每天 154 班，用二维码通过东京和京都的检票口。",
       "/zh-cn/guides/transport/smartex-guide":
@@ -1052,6 +1058,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/tokyo-to-nagoya-shinkansen",
           "/ko/guides/transport/kyoto-to-tokyo-shinkansen",
           "/ko/guides/transport/tokyo-to-kyoto",
+          "/ko/guides/transport/kyoto-transportation",
           "/ko/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
           "/ko/guides/transport/smartex-guide",
           "/ko/guides/transport/how-to-book-shinkansen-tickets-online",
@@ -1125,6 +1132,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "노조미 2시간 12분, 1시간에 8~12편. smartEX 지정석 ¥13,970, 자유석 ¥13,320, JR 패스는 노조미 ¥4,960 추가. 교토역 11, 12번 선과 도쿄, 시나가와, 신요코하마 중 내릴 역.",
       "/ko/guides/transport/tokyo-to-kyoto":
         "노조미 약 2시간 15분, smartEX 지정석 ¥13,970, 야간버스는 ¥2,500부터입니다. JR 패스는 왕복만으로는 이득이 아니며, 후지산은 오른쪽 E석에서 보입니다.",
+      "/ko/guides/transport/kyoto-transportation":
+        "교토 교통 정리: 시버스 ¥230 균일, 지하철 ¥220~¥360, 지하철·버스 1일권 ¥1,100은 5번째 승차부터 더 저렴합니다. 교토역에서 후시미이나리는 JR 5분, 기요미즈데라는 주말·공휴일 EX 버스 12분, 금각사는 지하철과 버스로 갑니다. 현금·ICOCA 결제 방법도 정리했습니다.",
       "/ko/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking":
         "도쿄 교토 신칸센 예매: smartEX 노조미 지정석 ¥13,970, Japan Bullet Train 영어 예매 ¥16,550부터. 승차일 1개월 전 10:00에 판매가 시작되고 하루 154편이며, QR 코드로 도쿄역과 교토역 개찰구를 통과합니다.",
       "/ko/guides/transport/smartex-guide":
@@ -1444,6 +1453,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/tokyo-to-nagoya-shinkansen",
           "/th/guides/transport/kyoto-to-tokyo-shinkansen",
           "/th/guides/transport/tokyo-to-kyoto",
+          "/th/guides/transport/kyoto-transportation",
           "/th/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
           "/th/guides/transport/smartex-guide",
           "/th/guides/transport/how-to-book-shinkansen-tickets-online",
@@ -1517,6 +1527,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "โนโซมิ 2 ชม. 12 นาที ชั่วโมงละ 8–12 ขบวน smartEX ที่นั่งจอง ¥13,970 ที่นั่งไม่จอง ¥13,320 JR Pass ขึ้นโนโซมิจ่ายเพิ่ม ¥4,960 ชานชาลา 11 และ 12 ที่สถานีเกียวโต และควรลงที่โตเกียว ชินางาวะ หรือชินโยโกฮาม่า",
       "/th/guides/transport/tokyo-to-kyoto":
         "โนโซมิราว 2 ชม. 15 นาที smartEX แบบระบุที่นั่ง ¥13,970 รถบัสกลางคืนเริ่ม ¥2,500 JR Pass ไม่คุ้มค่าถ้าใช้แค่ไปกลับ และนั่งที่นั่ง E ฝั่งขวาเพื่อชมภูเขาไฟฟูจิ",
+      "/th/guides/transport/kyoto-transportation":
+        "การเดินทางในเกียวโต: รถบัสประจำทางเมืองราคาเดียว ¥230 รถไฟใต้ดิน ¥220–¥360 บัตรรถไฟใต้ดินและรถบัส 1 วัน ¥1,100 คุ้มตั้งแต่เที่ยวที่ห้า จากสถานีเกียวโตไปฟุชิมิอินาริ 5 นาทีด้วย JR วัดคิโยมิสึ 12 นาทีด้วยรถบัส EX (เสาร์ อาทิตย์ และวันหยุด) และคินคะคุจิด้วยรถไฟใต้ดินต่อรถบัส พร้อมวิธีจ่ายเงินสดหรือ ICOCA",
       "/th/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking":
         "จองตั๋วชินคันเซ็น โตเกียว เกียวโต: โนโซมิแบบระบุที่นั่งบน smartEX ¥13,970, Japan Bullet Train ภาษาอังกฤษเริ่ม ¥16,550 เปิดขาย 1 เดือนก่อนเวลา 10:00 น. วันละ 154 เที่ยว และสแกน QR ที่ประตูตรวจตั๋วโตเกียวและเกียวโต",
       "/th/guides/transport/smartex-guide":

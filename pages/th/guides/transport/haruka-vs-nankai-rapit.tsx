@@ -361,7 +361,7 @@ export default function ThHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
                 จัดวันระหว่างสองเมืองไว้แล้ว ถ้าเดินทางถึงแล้วไปเกียวโตเลย{" "}
                 <Link href="/th/guides/attractions/kansai-area-pass" style={linkStyle}>JR Kansai Area Pass</Link>{" "}
                 แบบ 1 วันราคา ¥2,700 เท่ากับตั๋ว HARUKA เที่ยวเดียวไปเกียวโต และใช้กับ HARUKA ได้ จากสถานีเกียวโตไปจุดท่องเที่ยวหลัก ดูรถไฟหรือรถบัสและค่ารถบัส ¥230 ได้ที่{" "}
-                <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>คู่มือการเดินทางในเกียวโต (ภาษาอังกฤษ)</Link>
+                <Link href="/th/guides/transport/kyoto-transportation" style={linkStyle}>คู่มือการเดินทางในเกียวโต</Link>
               </p>
             )}
             {s.id === "faster" && (

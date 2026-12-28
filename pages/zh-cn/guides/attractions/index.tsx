@@ -161,6 +161,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/transport/tokyo-to-nagoya-shinkansen",
       "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen",
       "/zh-cn/guides/transport/tokyo-to-kyoto",
+      "/zh-cn/guides/transport/kyoto-transportation",
       "/zh-cn/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
       "/zh-cn/guides/transport/smartex-guide",
       "/zh-cn/guides/transport/how-to-book-shinkansen-tickets-online",
@@ -328,6 +329,8 @@ const BLURBS: Record<string, string> = {
     "京都到东京新干线：希望号约 2 小时 12 分、每小时 8–12 班，smartEX 指定席 ¥13,970、自由席 ¥13,320，车站购票 ¥14,170。JR Pass 乘希望号另付 ¥4,960，京都站 11、12 号站台，以及在东京、品川、新横滨哪一站下车。",
   "/zh-cn/guides/transport/tokyo-to-kyoto":
     "东京到京都新干线：希望号约 2 小时 15 分、smartEX 指定席 ¥13,970，夜行巴士 ¥2,500 起。JR Pass 只走一次往返不划算，看富士山坐右侧 E 座，以及到达京都前该预订什么。",
+  "/zh-cn/guides/transport/kyoto-transportation":
+    "京都交通攻略：市营公交车统一票价 ¥230，地铁 ¥220–¥360，地铁巴士一日券 ¥1,100 坐到第 5 次起划算。从京都站到伏见稻荷坐 JR 5 分钟，清水寺周末和节假日坐 EX 巴士 12 分钟，金阁寺坐地铁再换公交车；可付现金或 ICOCA。",
   "/zh-cn/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking":
     "东京到京都新干线订票：smartEX 希望号指定席 ¥13,970，Japan Bullet Train 英文订票 ¥16,550 起。乘车日 1 个月前 10:00 开售，每天 154 班，用二维码通过东京和京都的检票口。",
   "/zh-cn/guides/transport/smartex-guide":
