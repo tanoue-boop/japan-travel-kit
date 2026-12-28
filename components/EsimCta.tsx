@@ -117,7 +117,7 @@ const COPY: Record<Locale, Copy> = {
     topLabel: "일본 여행용 모바일 데이터",
     topLine: "가장 먼저 추천하는 상품은 Simbye입니다. {plan} {price}부터, 코드 {code}을 입력하면 {percent}% 할인된 {discounted}입니다.",
     topLowest: "저희가 확인한 요금제 중 가장 저렴한 상품입니다.",
-    networks: "Simbye가 안내하는 일본 현지 지원 통신망: {networks}.",
+    networks: "Simbye가 안내하는 일본 현지에서 이용할 수 있는 통신망: {networks}.",
     others: "그 밖의 추천 상품:",
     bottomHeading: "출발 전 준비 사항: 모바일 데이터",
     bottomIntro:
