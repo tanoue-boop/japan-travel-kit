@@ -54,8 +54,8 @@ const ZAO_ALL_URL = klookFor(mountZaoDestinationUrl, LOCALE);
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 
 const ropewayRows = [
-  { leg: "藏王山麓站 → 地藏山頂站（1,661 m），來回", adult: "¥4,400", child: "¥2,200", note: "樹冰所在的山頂站。單程 ¥2,200／¥1,100" },
-  { leg: "藏王山麓站 → 樹冰高原站（1,331 m），來回", adult: "¥2,200", child: "¥1,100", note: "只到中間站。單程 ¥1,200／¥600" },
+  { leg: "藏王山麓站 → 地藏山頂站（1,661 m），來回", adult: "¥4,400", child: "¥2,200", note: "可觀賞樹冰的山頂站。單程 ¥2,200／¥1,100" },
+  { leg: "藏王山麓站 → 樹冰高原站（1,331 m），來回", adult: "¥2,200", child: "¥1,100", note: "僅搭乘至中途轉乘站。單程 ¥1,200／¥600" },
   { leg: "山麓線（下段）", adult: "8:30–17:00", child: "7 分鐘", note: "營運時間可能變動" },
   { leg: "山頂線（上段）", adult: "8:45–16:45", child: "10 分鐘", note: "營運時間可能變動" },
   { leg: "來回山頂的最後一班上行", adult: "藏王山麓站 16:00", child: "—", note: "天候不佳時纜車可能停駛" },
@@ -64,27 +64,27 @@ const ropewayRows = [
 const accessRows = [
   {
     from: "東京",
-    route: "搭山形新幹線到山形站，再轉往藏王溫泉的巴士",
-    time: "列車約 2.5 小時，再搭巴士約 40–45 分鐘並步行 10 分鐘",
+    route: "搭乘山形新幹線至山形車站，再轉乘前往藏王溫泉的巴士",
+    time: "列車約 2.5 小時，巴士約 40–45 分鐘，另需步行 10 分鐘",
     fare: "巴士成人 ¥1,200、兒童 ¥600。本頁未列新幹線票價",
     source: "japan.travel；yamagatakotsu.jp；yamagatakanko.com",
   },
   {
-    from: "山形站",
-    route: "山形交通巴士到藏王溫泉巴士總站",
+    from: "山形車站",
+    route: "山形交通巴士到藏王溫泉巴士轉運站",
     time: "時刻表各班約 36–40 分鐘（STAY YAMAGATA 標示 45 分鐘）；每天 13 班，6:50–18:55",
-    fare: "成人 ¥1,200、兒童 ¥600，無來回優惠",
+    fare: "成人 ¥1,200、兒童 ¥600，無來回票價優惠",
     source: "travel.yamagatakotsu.jp；yamagatakanko.com",
   },
   {
     from: "仙台",
-    route: "冬季高速巴士，仙台站東口 → 藏王溫泉（座位預約制）",
+    route: "冬季高速巴士，仙台車站東口 → 藏王溫泉（座位預約制）",
     time: "1 小時 25 分鐘（2025-26 時刻表 8:00 → 9:25）",
-    fare: "2025-26 成人 ¥2,500。2026-27 時刻表尚未刊登在業者網頁上",
+    fare: "2025-26 成人 ¥2,500。業者官網尚未公布 2026-27 雪季時刻表",
     source: "yamagatakotsu.jp",
   },
   {
-    from: "藏王溫泉巴士總站",
+    from: "藏王溫泉巴士轉運站",
     route: "步行到藏王山麓站（藏王纜車）",
     time: "約 10 分鐘",
     fare: "—",
@@ -103,9 +103,9 @@ const tourRows = [
   },
   {
     tour: "樹冰夜間點燈之旅",
-    from: "仙台站",
+    from: "仙台車站",
     days: "傍晚出發，商品頁標示 6 小時",
-    includes: "來回接送，以及搭有暖氣的雪上車 Nightcruiser 穿行點燈後的樹冰；無英語導遊",
+    includes: "來回接送，以及搭乘設有暖氣的雪地車 Nightcruiser，穿梭於夜間點燈的樹冰群之間；不提供英語導遊",
     night: "是",
     url: NIGHT_TOUR_URL,
   },
@@ -130,7 +130,7 @@ const tourRows = [
 const faqItems = [
   {
     q: "藏王樹冰什麼時候可以看到？",
-    a: `12 月到 3 月初，2 月最大。藏王纜車官網說明，樹冰在 11、12 月開始結冰，1 月逐漸長大，2 月達到最盛，3 月融化；山形縣官方觀光網站則標示 12 月到 2 月，2 月最盛。${CHECKED}確認。`,
+    a: `12 月到 3 月初，2 月時樹冰規模最大。藏王纜車官網說明，樹冰在 11、12 月開始結冰，1 月逐漸增厚成形，2 月達到最壯觀，3 月融化；山形縣官方觀光網站則標示 12 月到 2 月，2 月最壯觀。${CHECKED}確認。`,
   },
   {
     q: "藏王樹冰在哪裡看？",
@@ -138,15 +138,15 @@ const faqItems = [
   },
   {
     q: "從東京到藏王樹冰怎麼去？",
-    a: "搭山形新幹線到山形站（約 2.5 小時），再搭山形交通巴士到藏王溫泉巴士總站（¥1,200，約 40–45 分鐘），然後步行約 10 分鐘到纜車站。當天來回在山頂能待的時間很短，因此從東京出發的旅客大多住一晚，或參加二日遊。",
+    a: "搭山形新幹線到山形車站（約 2.5 小時），再搭山形交通巴士到藏王溫泉巴士轉運站（¥1,200，約 40–45 分鐘），然後步行約 10 分鐘到纜車站。若當天往返，能在山頂停留的時間很短，因此從東京出發的旅客大多住一晚，或參加二日遊。",
   },
   {
-    q: "藏王和銀山溫泉可以一天走完嗎？",
+    q: "藏王與銀山溫泉可以安排在同一天遊覽嗎？",
     a: "從仙台出發可以：銀山溫泉＆藏王樹冰一日遊在一天內走完兩地。從東京出發的話，Klook 上結合兩地的行程都是二日遊。",
   },
   {
     q: "纜車因強風停駛怎麼辦？",
-    a: "纜車官方說明天候不佳時可能停駛。仙台出發一日遊的商品頁寫明，屆時行程改為藏王溫泉足湯，並退還 ¥3,000 纜車費用；若無法預約藏王纜車，則改搭藏王中央纜車。各行程條件不同，請查看所選日期的商品頁。",
+    a: "纜車官方說明天候不佳時可能停駛。仙台出發一日遊的商品頁寫明，屆時行程改為藏王溫泉足湯，並退還 ¥3,000 的纜車票費用；若無法預約藏王纜車，則改搭藏王中央纜車。各行程條件不同，請查看所選日期的商品頁。",
   },
   {
     q: "看樹冰要穿什麼？",
@@ -154,7 +154,7 @@ const faqItems = [
   },
   {
     q: "夜間點燈值得去嗎？",
-    a: "與其說比白天更好，不如說是另一種景色：天黑後樹冰點燈，雪上車 Nightcruiser 會開進樹冰之間。仙台出發的夜間點燈之旅含來回接送。目前查到的官方資料尚未公布 2026-27 的點燈日期，請查看所選日期的商品頁。",
+    a: "與其說比白天更好，不如說是另一種景色：天黑後樹冰點燈，雪地車 Nightcruiser 會開進樹冰之間。仙台出發的夜間點燈之旅含來回接送。目前查到的官方資料尚未公布 2026-27 的點燈日期，請查看所選日期的商品頁。",
   },
   {
     q: "藏王樹冰之旅適合帶小孩嗎？",
@@ -185,7 +185,7 @@ const sameTripItems: KlookTripPrepItem[] = [
     label: "Klook 日本 eSIM",
     ctaLabel: "在 Klook 查看 eSIM →",
     url: klookFor(klookEsim.url, LOCALE),
-    why: "纜車是否運行取決於當天的風勢，行程業者的通知、纜車運行狀況頁面和巴士時刻都要用手機查看。",
+    why: "纜車是否正常營運取決於當天的風勢，行程業者的通知、纜車營運狀況頁面和巴士時刻都要用手機查看。",
   },
 ];
 
@@ -222,7 +222,7 @@ export default function ZhTwZaoSnowMonstersTourPage({ updated }: { updated: Page
             藏王樹冰 一日遊 2026-27：<br />最佳季節、纜車與推薦行程
           </h1>
           <p className={styles.heroSubtitle}>
-            山形縣藏王的樹冰（Snow Monster）位於兩段式纜車的山頂。本頁整理季節、票價、從東京和仙台出發的交通，以及四種行程。
+            山形縣藏王的樹冰（Snow Monster）可搭乘兩段纜車至山頂觀賞。本頁整理季節、票價、從東京和仙台出發的交通，以及四種行程。
           </p>
           <div className={styles.heroBadges}>
             {[`${month}更新`, "官方票價與時間，註明確認日期", "東京與仙台出發交通", "行程比較"].map((t) => (
@@ -245,7 +245,7 @@ export default function ZhTwZaoSnowMonstersTourPage({ updated }: { updated: Page
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>季節</p>
-                <p className={styles.verdictStatValue}>12 月至 3 月初，2 月最盛</p>
+                <p className={styles.verdictStatValue}>12 月至 3 月初，2 月最壯觀</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>地點</p>
@@ -261,7 +261,7 @@ export default function ZhTwZaoSnowMonstersTourPage({ updated }: { updated: Page
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>藏王樹冰之旅</strong>的目的地是山形縣的藏王溫泉，這裡結冰的樹木（樹冰，<em>juhyo</em>）在<strong>12 月至 3 月初可以看到，2 月最大</strong>。樹冰要搭<strong>藏王纜車</strong>到山頂看：下段 7 分鐘、上段 10 分鐘，抵達海拔 1,661 m 的地藏山頂站，成人來回 <strong>¥4,400</strong>（zaoropeway.co.jp，{CHECKED}確認）。從東京搭新幹線約 2.5 小時，再搭巴士 40–45 分鐘，當天來回在山頂能待的時間很短，因此一般會選<strong>仙台出發一日遊</strong>或<strong>東京出發二日遊</strong>，兩者都會順遊銀山溫泉。
+              <strong>藏王樹冰之旅</strong>的目的地是山形縣的藏王溫泉，這裡結冰的樹木（樹冰，<em>juhyo</em>）在<strong>12 月至 3 月初可以看到，2 月時樹冰規模最大</strong>。觀賞樹冰須搭乘<strong>藏王纜車</strong>前往山頂：第一段 7 分鐘，第二段 10 分鐘，抵達海拔 1,661 m 的地藏山頂站，成人來回 <strong>¥4,400</strong>（zaoropeway.co.jp，{CHECKED}確認）。從東京搭新幹線約 2.5 小時，再搭巴士 40–45 分鐘，若當天往返，能在山頂停留的時間很短，因此一般會選<strong>仙台出發一日遊</strong>或<strong>東京出發二日遊</strong>，兩種行程皆包含銀山溫泉。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={DAY_TOUR_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -280,18 +280,18 @@ export default function ZhTwZaoSnowMonstersTourPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>季節</span>
           <h2 className={styles.sectionTitle}>藏王樹冰什麼時候可以看到？</h2>
           <p className={styles.bodyText}>
-            <strong>12 月到 3 月初，2 月最佳。</strong>藏王纜車官網說明了樹冰的形成過程：雪雲中的過冷水滴在 11、12 月凍結在冷杉枝上，積雪填滿縫隙，樹冰在 1 月逐漸長大，2 月達到最盛，3 月開始融化崩落。山形縣官方觀光網站 STAY YAMAGATA 標示 12 月到 2 月，2 月最盛。某一週的樹冰有多大取決於之前的天氣，因此 1 月下旬或 2 月最保險。{CHECKED}確認。
+            <strong>12 月到 3 月初，2 月最佳。</strong>藏王纜車官網說明了樹冰的形成過程：雪雲中的過冷卻水滴在 11、12 月凍結在冷杉的枝條上，積雪填滿縫隙，樹冰在 1 月逐漸增厚成形，2 月達到最壯觀，3 月開始融化崩落。山形縣官方觀光網站 STAY YAMAGATA 標示 12 月到 2 月，2 月最壯觀。每週的樹冰規模取決於此前的天氣狀況，因此 1 月下旬或 2 月前往最為穩妥。{CHECKED}確認。
           </p>
           <p className={styles.bodyText}>
-            纜車在冬季營運前，於 2026 年 11 月 4 日至 13 日進行秋季檢修並停駛。
+            纜車於 2026 年 11 月 4 日至 13 日停駛，進行冬季營運前的秋季檢修。
           </p>
         </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>纜車</span>
-          <h2 className={styles.sectionTitle}>藏王纜車票價多少？營運時間是？</h2>
+          <h2 className={styles.sectionTitle}>藏王纜車票價多少？營運時間為何？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            到山頂地藏山頂站<strong>成人來回 ¥4,400</strong>，兒童 ¥2,200（兒童為小學生，成人為國中以上）。全程分兩條線，在樹冰高原站轉乘。來回山頂的最後一班上行為 <strong>16:00</strong>。
+            搭乘纜車往返地藏山頂站，<strong>成人票價為 ¥4,400</strong>，兒童 ¥2,200（兒童票適用於小學生，成人票適用於國中生以上）。全程分為兩段路線，在樹冰高原站轉乘。若要往返山頂，最晚須搭乘 <strong>16:00</strong> 的上行纜車。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -325,7 +325,7 @@ export default function ZhTwZaoSnowMonstersTourPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>交通</span>
           <h2 className={styles.sectionTitle}>從東京到藏王樹冰怎麼去？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            搭<strong>山形新幹線到山形站</strong>（約 2.5 小時），再搭<strong>山形交通巴士到藏王溫泉</strong>（¥1,200，約 40–45 分鐘），然後步行約 10 分鐘到纜車站。從仙台出發，有座位預約制的冬季高速巴士直達藏王溫泉。
+            搭<strong>山形新幹線到山形車站</strong>（約 2.5 小時），再搭<strong>山形交通巴士到藏王溫泉</strong>（¥1,200，約 40–45 分鐘），然後步行約 10 分鐘到纜車站。從仙台出發，有座位預約制的冬季高速巴士直達藏王溫泉。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -352,7 +352,7 @@ export default function ZhTwZaoSnowMonstersTourPage({ updated }: { updated: Page
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            皆為{CHECKED}確認。業者未標示巴士所需時間，本頁依時刻表各班次推算；STAY YAMAGATA 標示 45 分鐘。仙台高速巴士僅冬季行駛，確認時頁面仍顯示 2025-26 季（2025 年 12 月 20 日至 2026 年 3 月 15 日），搭乘前請先確認 2026-27 的行駛日期。
+            皆為{CHECKED}確認。業者未標示巴士所需時間，本頁依時刻表各班次推算；STAY YAMAGATA 標示 45 分鐘。仙台高速巴士僅冬季行駛，查詢時官網仍顯示 2025-26 雪季資訊（2025 年 12 月 20 日至 2026 年 3 月 15 日），搭乘前請先確認 2026-27 的行駛日期。
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>買周遊券是否划算？</strong>山形新幹線和前往仙台的東北新幹線都是 JR 東日本的路線，如果行程還要去仙台、銀山溫泉或日光，JR EAST PASS 可能比較適合。詳細計算請見<Link href="/zh-tw/guides/transport/jr-east-pass">JR 東日本鐵路周遊券攻略</Link>。
@@ -369,7 +369,7 @@ export default function ZhTwZaoSnowMonstersTourPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>推薦行程</span>
           <h2 className={styles.sectionTitle}>藏王樹冰之旅該訂哪一個行程？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>依出發地選擇。</strong>人已在仙台：選結合銀山溫泉的一日遊，或傍晚出發的夜間點燈之旅。從東京出發：選二日遊，不必再多一趟長途移動，就能加上溫泉住宿一晚和銀山溫泉。
+            <strong>依出發地選擇。</strong>若已在仙台：選結合銀山溫泉的一日遊，或傍晚出發的夜間點燈之旅。從東京出發：選二日遊，無須額外一趟長途移動，即可在溫泉飯店住宿一晚並順遊銀山溫泉。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -412,10 +412,10 @@ export default function ZhTwZaoSnowMonstersTourPage({ updated }: { updated: Page
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>藏王＋銀山溫泉</span>
-          <h2 className={styles.sectionTitle}>藏王和銀山溫泉可以一天走完嗎？</h2>
+          <h2 className={styles.sectionTitle}>藏王與銀山溫泉可以安排在同一天遊覽嗎？</h2>
           <p className={styles.bodyText}>
-            <strong>從仙台出發，參加行程就可以</strong>：銀山溫泉＆藏王樹冰一日遊在一天內走完纜車和古老的溫泉街。自由行比較困難，因為銀山溫泉和藏王溫泉相距很遠，要各自搭不同的巴士。<strong>從東京出發</strong>的話，Klook 上結合兩地的行程都是二日遊，中間住一晚溫泉飯店。溫泉街本身、冬季接駁巴士和住宿，請見
-            <Link href="/guides/attractions/ginzan-onsen-tour" hrefLang="en">銀山溫泉之旅攻略（英文）</Link>。想自由行走完兩地，<Link href="/guides/attractions/tohoku-winter-itinerary" hrefLang="en">東北冬季行程（英文）</Link>排好了從東京出發的 4 天行程，在藏王溫泉和銀山各住一晚。想把藏王或銀山排進包含滑雪和金澤的較長旅程，
+            <strong>從仙台出發，參加行程就可以</strong>：銀山溫泉＆藏王樹冰一日遊一天內即可搭纜車欣賞樹冰，並遊覽歷史悠久的溫泉街。自由行比較困難，因為銀山溫泉和藏王溫泉相距很遠，要各自搭不同的巴士。<strong>從東京出發</strong>的話，Klook 上結合兩地的行程都是二日遊，行程中安排於溫泉飯店住宿一晚。溫泉街本身、冬季接駁巴士和住宿，請見
+            <Link href="/guides/attractions/ginzan-onsen-tour" hrefLang="en">銀山溫泉之旅攻略（英文）</Link>。想自由行走完兩地，<Link href="/guides/attractions/tohoku-winter-itinerary" hrefLang="en">東北冬季行程（英文）</Link>排好了從東京出發的 4 天行程，在藏王溫泉與銀山溫泉各住宿一晚。想把藏王或銀山排進包含滑雪和金澤的較長旅程，
             <Link href="/zh-tw/guides/attractions/japan-winter-itinerary">日本冬季自由行</Link>整理了 7 天和 10 天的路線，以及哪一張周遊券划算。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -423,7 +423,7 @@ export default function ZhTwZaoSnowMonstersTourPage({ updated }: { updated: Page
               銀山＆藏王一日遊（仙台出發）→
             </KlookLink>
             <KlookLink href={TWO_DAY_ONSEN_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              溫泉飯店二日遊 →
+              含溫泉飯店住宿的二日遊 →
             </KlookLink>
           </div>
         </section>
@@ -432,7 +432,7 @@ export default function ZhTwZaoSnowMonstersTourPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>天氣</span>
           <h2 className={styles.sectionTitle}>纜車因強風停駛怎麼辦？</h2>
           <p className={styles.bodyText}>
-            纜車官方明確說明天候不佳時可能停駛，隆冬時節大多是因為強風。接下來怎麼安排取決於行程。仙台出發一日遊的商品頁寫明，屆時行程改為藏王溫泉足湯，並<strong>退還 ¥3,000 纜車費用</strong>；若無法預約藏王纜車，則改搭同一溫泉村出發的另一條路線藏王中央纜車。同一商品頁也寫明，天氣不佳時可能看不到樹冰，行程仍照常出發。其他行程各有規定，請查看所選日期的商品頁。自由行的話，可在纜車官網查看當天各路線的運行狀況。
+            藏王纜車官網明確說明天候不佳時可能停駛，寒冬期間，停駛原因大多為強風。停駛後的替代安排依各行程而異。仙台出發一日遊的商品頁寫明，屆時行程改為藏王溫泉足湯，並<strong>退還 ¥3,000 的纜車票費用</strong>；若無法預約藏王纜車，則改搭同樣位於藏王溫泉的另一條纜車路線藏王中央纜車。同一商品頁也寫明，天氣不佳時可能看不到樹冰，行程仍照常出發。其他行程各有規定，請查看所選日期的商品頁。自由行的話，可在纜車官網查看當天各路線的營運狀況。
           </p>
         </section>
 
@@ -440,7 +440,7 @@ export default function ZhTwZaoSnowMonstersTourPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>穿著</span>
           <h2 className={styles.sectionTitle}>看樹冰要穿什麼？</h2>
           <p className={styles.bodyText}>
-            <strong>完整的冬季裝備。</strong>藏王纜車標示 1、2 月山頂平均氣溫為 <strong>-10 至 -15 °C</strong>，並說明可能更低，請遊客做好完整防寒準備。也就是保暖、防風又防水的外套、能蓋住耳朵的帽子、手套，以及在山頂站雪地上不易滑倒的靴子。不能帶滑雪板或單板上山，從樹冰區滑下來。
+            <strong>完整的冬季裝備。</strong>藏王纜車標示 1、2 月山頂平均氣溫為 <strong>-10 至 -15 °C</strong>，並說明可能更低，請遊客做好完整防寒準備。也就是保暖、防風又防水的外套、能蓋住耳朵的帽子、手套，以及在山頂站雪地上不易滑倒的靴子。不能帶雙板或單板滑雪板上山，從樹冰區滑下來。
           </p>
         </section>
 
@@ -448,7 +448,7 @@ export default function ZhTwZaoSnowMonstersTourPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>夜間點燈</span>
           <h2 className={styles.sectionTitle}>夜間點燈值得去嗎？</h2>
           <p className={styles.bodyText}>
-            與其說比白天更好，不如說是另一種景色。天黑後樹冰點燈，雪上車 Nightcruiser 會開進樹冰之間，這是白天搭纜車看不到的。商品頁標示 6 小時的仙台出發夜間點燈之旅含來回接送，這點很重要，因為從藏王溫泉回程的末班巴士傍晚就開走了。纜車官網在 2026 年 10 月 4 日發布了點燈公告，但目前查到的官方資料尚未公布 2026-27 的日期和時間。售罄時間沒有固定，會隨星期幾和積雪狀況而變，請查看所選日期的商品頁。
+            與其說比白天更好，不如說是另一種景色。天黑後樹冰點燈，雪地車 Nightcruiser 會開進樹冰之間，這是白天搭纜車看不到的。商品頁標示 6 小時的仙台出發夜間點燈之旅含來回接送，這點很重要，因為從藏王溫泉回程的末班巴士傍晚就開走了。纜車官網在 2026 年 10 月 4 日發布了點燈公告，但目前查到的官方資料尚未公布 2026-27 的日期和時間。售罄時間沒有固定，會隨星期幾和積雪狀況而變，請查看所選日期的商品頁。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={NIGHT_TOUR_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -495,8 +495,8 @@ export default function ZhTwZaoSnowMonstersTourPage({ updated }: { updated: Page
               desc: "從仙台出發的一日巴士行程：搭藏王纜車看樹冰，再逛古老的銀山溫泉街，行程名稱中含午餐",
             }),
             withKlookLocale(zaoSnowMonsterIlluminationTour, LOCALE, {
-              title: "仙台站出發 藏王樹冰夜間點燈之旅",
-              desc: "從仙台站出發的傍晚行程，含來回接送，搭有暖氣的雪上車 Nightcruiser 穿行點燈後的樹冰。商品頁標示 6 小時",
+              title: "仙台車站出發 藏王樹冰夜間點燈之旅",
+              desc: "從仙台車站出發的傍晚行程，含來回接送，搭乘設有暖氣的雪地車 Nightcruiser，穿梭於夜間點燈的樹冰群之間。商品頁標示 6 小時",
             }),
             withKlookLocale(zaoGinzanTwoDayOnsenTour, LOCALE, {
               title: "銀山溫泉、藏王樹冰、狐狸村二日遊（溫泉飯店）",
@@ -511,7 +511,7 @@ export default function ZhTwZaoSnowMonstersTourPage({ updated }: { updated: Page
 
         <Related
           items={[
-            { href: "/guides/attractions/ginzan-onsen-tour", title: "銀山溫泉之旅（2026-27）：一日遊、冬季與煤氣燈（英文）" },
+            { href: "/guides/attractions/ginzan-onsen-tour", title: "銀山溫泉之旅（2026-27）：一日遊、冬季與瓦斯燈（英文）" },
             { href: "/zh-tw/guides/attractions/japan-winter-itinerary", title: "日本冬季自由行 2026-27：12月、1月 7天/10天行程＋雪季" },
             { href: "/zh-tw/guides/attractions/jigokudani-snow-monkey-tour", title: "地獄谷野猿公苑一日遊 2026｜冬季交通、門票 ¥1,000" },
             { href: "/zh-tw/guides/transport/jr-east-pass", title: "JR東日本鐵路周遊券 2026：5 天 ¥35,000，東北與長野新潟地區是否划算" },

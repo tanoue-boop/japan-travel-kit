@@ -146,11 +146,11 @@ const COPY: Record<Locale, Copy> = {
   "zh-tw": {
     topLabel: "日本行動上網",
     topLine: "首選 Simbye：{plan} {price} 起，輸入折扣碼 {code} 可享 {percent}% 折扣，折扣後價格為 {discounted}。",
-    topLowest: "這是我們查詢過的方案中價格最低的一款。",
+    topLowest: "這是我們查詢過的方案中價格最低的方案。",
     networks: "Simbye 公布的日本電信網路：{networks}。",
     others: "其他選擇：",
     bottomHeading: "出發前的準備：日本行動上網",
-    bottomIntro: "出發前掃描 QR Code 設定 eSIM，抵達後馬上就能上網。以下依推薦順序介紹四種方案及其特色。",
+    bottomIntro: "出發前掃描 QR Code 設定 eSIM，抵達後馬上就能上網。以下依推薦順序介紹四家 eSIM 業者及其特色。",
     simbyeFrom: "{price} 起（{plan}）。",
     simbyeCode: "輸入折扣碼 {code} 可享 {percent}% 折扣，折扣後價格為 {discounted}。",
     lowest: "在我們查詢過的方案中，價格最低。",
