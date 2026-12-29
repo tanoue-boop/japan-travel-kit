@@ -1,6 +1,6 @@
 import Link from "next/link";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
-import SkiInsuranceIntl, { SAFETYWING_URL, SPONSORED_REL, type SkiInsuranceCopy } from "../../../../components/SkiInsuranceIntl";
+import SkiInsuranceIntl, { type SkiInsuranceCopy } from "../../../../components/SkiInsuranceIntl";
 import { TRAIL_BASE } from "../../../../components/IntlChrome";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { dateLabel, monthLabel } from "../../../../lib/i18n";
@@ -25,11 +25,14 @@ import {
  *
  * Title: "日本滑雪 旅遊保險" with "旅遊保險推薦" in the title, description and first FAQ question.
  * Insurance terms: 海外醫療、緊急醫療轉送、搜索與救援、附加保障、自付額.
+ * R06 (29 Dec 2026): three-sentence quick answer, snowboarding by-plan table, new "buy after departure" section (table,
+ * steps, what to carry), FAQ 1/2 updated and the cost FAQ replaced by buying after arrival; the "book the same trip" CTAs moved into next.ctas.
  */
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/money/japan-ski-travel-insurance";
 
+const R06 = dateLabel("2026-12-29", LOCALE);
 const SW = dateLabel("2026-12-13", LOCALE);
 const R02 = dateLabel("2026-12-06", LOCALE);
 const R05 = dateLabel("2026-12-13", LOCALE);
@@ -49,11 +52,11 @@ const DESC =
 const faq = [
   {
     q: "日本滑雪旅行的旅遊保險推薦哪一種？",
-    a: `適合日本滑雪的旅遊保險，應將正規雪道上的雙板與單板滑雪列為基本保障，或在投保時選擇冬季運動附加保障，並提供至少 US$100,000 的緊急醫療轉送。日本政府觀光局（JNTO）公布的治療加返國班機案例，費用為 ¥7.5 million（750 萬日圓）與 ¥10 million（1,000 萬日圓）。SafetyWing Nomad Insurance Essential（4 週 US$62.72，10～39 歲）將正規雪道上的雙板與單板滑雪列為基本保障，並含終身上限 US$100,000 的緊急醫療轉送，但不保雪道外、直升機滑雪與搜索與救援。雪場邊界內的雪道外，World Nomads 美國居民用的 Standard 方案有明文列出；野雪區的閘門則由 Explorer 方案列出。${SW} 確認。`,
+    a: `適合日本滑雪的旅遊保險，會明列標示雪道上的雙板與單板滑雪，並提供至少 US$100,000 的緊急醫療轉送；日本政府觀光局（JNTO）公布的治療加返國班機案例，費用為 ¥7.5 million（750 萬日圓）與 ¥10 million（1,000 萬日圓）。SafetyWing Nomad Insurance Essential（4 週 US$62.72，10～39 歲）將正規雪道上的雙板與單板滑雪列為基本保障，並含終身上限 US$100,000 的緊急醫療轉送，但不保雪道外、直升機滑雪與搜索與救援。雪場邊界內的雪道外，World Nomads 美國居民用的 Standard 方案有明文列出；野雪區的閘門則由 Explorer 方案列出。${R06} 確認。`,
   },
   {
     q: "在日本滑單板受傷，旅遊保險會理賠嗎？",
-    a: `在標示雪道上通常會，但保單必須明文列出單板滑雪，而且不一定是基本保障。SafetyWing Nomad Insurance 以與雙板滑雪相同的條件（不在雪道外、不違反當地指示、依運動需要配戴安全帽等安全裝備）將單板滑雪列為承保活動；跳躍與特技動作需要 28 天 US$10 的 Adventure Sports Add-On，且僅限訂閱制方案。澳洲、新加坡與英國販售的許多保單，把雙板與單板滑雪放在另外的冬季運動附加保障中，投保前請先確認承保活動清單。World Nomads 美國居民用的所有方案，都承保雪場邊界內正規雪道與雪道外的單板滑雪。${SW} 確認。`,
+    a: `在標示雪道上，只要方案有列出就會：SafetyWing Essential 與 World Nomads 都以與雙板滑雪相同的條件列出單板滑雪，並須依運動需要配戴安全帽。公園滑行則因方案而異：SafetyWing 的單板跳躍與特技需要每 28 天 US$10 的 Adventure Sports Add-On（僅限訂閱制方案），World Nomads 則把地形公園放在 Explorer 方案。雪場邊界內的雪道外，只有 World Nomads Standard 與 Explorer 有列出，野雪區則只有 Explorer。Heymondo 海外旅遊方案頁面沒有列出單板滑雪。澳洲、新加坡與英國販售的許多保單，把它當作投保時選擇的冬季運動附加保障販售。${R06} 確認。`,
   },
   {
     q: "在日本滑雪道外或野雪區有保障嗎？",
@@ -64,8 +67,8 @@ const faq = [
     a: `在標示雪道上滑雪的家庭，適合 SafetyWing Nomad Insurance Essential：每名成人可免費加保 1 名出生 14 天～9 歲的兒童（每組最多 2 名），因此 2 名成人加 2 名幼童只需支付 2 名成人的費用，10～39 歲每人 4 週 US$62.72 起。它承保正規雪道上的雙板與單板滑雪，但不保搜索與救援與雪道外，且團體成員只能在投保時加入。若有青少年要從野雪區閘門出去滑，World Nomads 美國居民用的家庭方案承保 1～2 名 69 歲以下成人與最多 7 名未滿 25 歲的受扶養子女，野雪區需選 Explorer 方案。保險公司 ${SW} 確認。`,
   },
   {
-    q: "日本滑雪保險要多少錢？",
-    a: `SafetyWing Nomad Insurance Essential 在 10～39 歲為 4 週 US$62.72，承保正規雪道上的雙板與單板滑雪；跳躍與特技用的 Adventure Sports Add-On 為 28 天 US$10，Complete 方案在 18～39 歲為每月 US$177.50，須簽 12 個月約。World Nomads 與 Heymondo 不公布定價，依年齡、日期與居住國家逐次報價。${SW} 確認。`,
+    q: "已經到日本了，還能買滑雪保險嗎？",
+    a: `可以，本頁比較的三家都可以，但保障不一定立即生效。SafetyWing 表示無論您是否已在國外，隨時都能投保，Essential 的保障在您離開居住國家後開始。World Nomads 美國居民用的方案在投保隔天當地時間凌晨 12:01 生效，因此請至少在第一個滑雪日的前一天投保。Heymondo 須勾選「Already abroad」，並從投保起適用 72 小時的等待期。附加保障與所有家庭成員都請在投保時一起加入：SafetyWing 無法為已生效的保單增加附加保障。${R06} 確認。`,
   },
 ];
 
@@ -85,14 +88,14 @@ const copy: SkiInsuranceCopy = {
   badges: [],
   notAdvice: (
     <>
-      <strong>本頁並非保險建議。</strong>本文依據各保險公司於{CHECKED}自行公布的保單與保障說明頁面整理，屬一般資訊。保障內容與價格依年齡、居住國家、旅行天數與方案而異，條款文字也會變更。投保前請閱讀您報價所附的保單條款，有疑義之處請取得書面確認。本頁部分連結，包括<a href={SAFETYWING_URL} target="_blank" rel={SPONSORED_REL} style={{ color: "var(--text)", fontWeight: 600 }}>SafetyWing</a>與 Klook 連結，為聯盟行銷連結；我們可能獲得少許分潤，您支付的價格不會因此增加。<Link href="/disclaimer" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>完整聲明（英文）→</Link>
+      <strong>本頁並非保險建議。</strong>本文依據各保險公司於{CHECKED}自行公布的保單與保障說明頁面整理，屬一般資訊。保障內容與價格依年齡、居住國家、旅行天數與方案而異，條款文字也會變更。投保前請閱讀您報價所附的保單條款，有疑義之處請取得書面確認。本頁部分連結，包括SafetyWing與 Klook 連結，為聯盟行銷連結；我們可能獲得少許分潤，您支付的價格不會因此增加。<Link href="/disclaimer" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>完整聲明（英文）→</Link>
     </>
   ),
   quick: {
     label: "快速解答",
     answer: (
       <>
-        <strong>日本滑雪的旅遊保險</strong>，請選擇將正規雪道上的雙板與單板滑雪列為基本保障，或可在投保時選擇冬季運動附加保障，並提供<strong>至少 US$100,000 緊急醫療轉送</strong>的保單。日本政府觀光局（JNTO）公布的治療加返國班機案例，費用為<strong>¥7.5 million（750 萬日圓）與 ¥10 million（1,000 萬日圓）</strong>。<strong>SafetyWing Nomad Insurance Essential</strong>（<strong>4 週 US$62.72</strong>，10～39 歲）將正規雪道上的雙板與單板滑雪列為基本保障，並含終身上限 US$100,000 的緊急醫療轉送；加購<strong>28 天 US$10 的 Adventure Sports Add-On</strong>可增加跳躍與特技，但此方案仍不保雪道外（off-piste）、直升機滑雪與搜索與救援（{SW}確認）。雪場邊界內的雪道外，<strong>World Nomads</strong>美國居民用的 Standard 方案有明文列出，並附<strong>US$400,000</strong>的緊急轉送；野雪區（backcountry）閘門只有 Explorer 方案列出。在二世谷的野雪區獲救，費用<strong>至少 ¥100,000</strong>。
+        <strong>日本滑雪的旅遊保險</strong>，請選擇明列標示雪道上的雙板與單板滑雪、並提供<strong>至少 US$100,000 緊急醫療轉送</strong>的保單；日本政府觀光局（JNTO）公布的治療加返國班機案例，費用為<strong>¥7.5 million（750 萬日圓）與 ¥10 million（1,000 萬日圓）</strong>。<strong>SafetyWing Nomad Insurance Essential</strong>（<strong>4 週 US$62.72</strong>，10～39 歲）將正規雪道上的雙板與單板滑雪列為基本保障，離開居住國家後也能投保，但不保雪道外（off-piste）、直升機滑雪與搜索與救援（{R06}確認）。雪場邊界內的雪道外，<strong>World Nomads</strong>美國居民用的 Standard 方案有明文列出，並附<strong>US$400,000</strong>的緊急轉送；野雪區（backcountry）閘門只有 Explorer 方案列出，而在二世谷的野雪區獲救，費用<strong>至少 ¥100,000</strong>。
       </>
     ),
     stats: [
@@ -102,8 +105,6 @@ const copy: SkiInsuranceCopy = {
       ["明文列出滑雪的最便宜保險", "4 週 US$62.72"],
     ],
     swCta: "查看 SafetyWing 報價 →",
-    bookIntro: "也要一起預訂滑雪行程嗎？請在各商品頁確認纜車券、裝備租借與接送是否包含在套票內，以及可取消的期限。",
-    klookCtas: ["二世谷纜車券＋巴士 →", "預訂滑雪裝備租借 →", "東京出發滑雪一日遊 →"],
   },
   compare: {
     label: "保險公司比較",
@@ -297,9 +298,26 @@ const copy: SkiInsuranceCopy = {
   snowboard: {
     label: "單板滑雪",
     h2: "旅遊保險有保日本單板滑雪嗎？",
-    para: (
+    intro: (
       <>
-        只要保單有列出，在標示雪道上就有保障，單板滑雪與雙板滑雪適用相同的保障條件。SafetyWing 以相同的雪道外與安全裝備條件列出兩者，World Nomads 則在所有方案中一併列出。差別在於公園滑行：在 SafetyWing，單板跳躍與特技需要 US$10 的 Adventure Sports Add-On，而固定日期方案無法加購，因此在公園滑的人需要訂閱制方案。SafetyWing 條款於 {SW} 重新確認。
+        有，只要保單有列出，在標示雪道上就有保障：單板滑雪與雙板滑雪適用相同條件，SafetyWing Essential 在 10～39 歲為 4 週 US$62.72 起。各方案的差別在於單板玩家在日本實際會做的三件事：公園（跳台與滑桿）、雪場內樹林間的粉雪，以及野雪區閘門。表中每一格都是保險公司自己的文字，{R06} 確認。
+      </>
+    ),
+    table: {
+      headers: ["方案", "標示雪道上的單板滑雪", "公園：跳躍、特技、地形公園", "雪場邊界內的雪道外", "野雪區閘門、直升機或壓雪車"],
+      rows: [
+        ["結論", "下列有明列單板滑雪的方案都有保障。", "SafetyWing 須加購 US$10 附加保障；World Nomads 只有 Explorer。", "只有 World Nomads Standard 與 Explorer 有列出，限雪場邊界內。", "只有 World Nomads Explorer 列出野雪區，含直升機或壓雪車接駁。"],
+        ["SafetyWing Essential", "有保障：單板滑雪在承保活動清單中，須依運動需要配戴安全帽。", "基本方案不含。", "除外：「雪道外不保」；只承保經認證的正規路線。", "除外，且包括直升機在內的搜索與救援也除外。"],
+        ["SafetyWing Essential＋Adventure Sports Add-On", "有保障。", "明列雙板／單板跳躍與雙板／單板特技。每 28 天 US$10，僅限訂閱制方案。", "仍除外：雪道外在附加保障自己的除外清單中。", "仍除外，直升機滑雪也一樣。"],
+        ["World Nomads Standard（美國居民）", "有保障：「dry slope、heli 與正規雪道（on piste）」。", "Standard 不含；地形公園、跳躍與自由式屬於 Explorer 的活動。", "承保「雪場邊界內的雪道外」。", "Standard 不含。"],
+        ["World Nomads Explorer（美國居民）", "有保障。", "有保障：特技、自由式、跳躍，以及在雪場內的地形公園滑行。", "有保障。", "有保障：野雪區、雪場邊界外，以及以直升機或壓雪車接駁。"],
+        ["Heymondo 海外旅遊", "未列出：基本清單只列出滑雪場內的雪橇。請以書面確認單板滑雪保障。", "未列出。", "方案頁面未提及。", "未提及；旅途中迷途時的搜索與救援最高 US$10,000。"],
+        ["Heymondo 年度方案（美國居民，Gallagher）", "有保障：單板滑雪列於承保活動中。", "方案頁面未列出。", "方案頁面未提及。", "未提及；在自身能力範圍內的活動中，搜索與救援 1 次最高 US$5,000。"],
+      ],
+    },
+    note: (
+      <>
+        最後確認：{R06}。來源：https://safetywing.com/nomad-insurance/faq 與 https://safetywing.com/nomad-insurance/policy；https://www.worldnomads.com/usa/travel-insurance/activities/ski-snowboard-travel-insurance；https://heymondo.com/travel-insurance-international/ 與 https://heymondo.com/usa/gallagher/annual-travel-insurance/。World Nomads 與 Heymondo 年度方案的內容以美國居民為準。
       </>
     ),
   },
@@ -351,6 +369,62 @@ const copy: SkiInsuranceCopy = {
     ),
     cta: "確認 SafetyWing 家庭旅行保險 →",
   },
+  buy: {
+    label: "投保方式",
+    h2: "已經出發前往日本，還能買滑雪保險嗎？",
+    intro: (
+      <>
+        可以。SafetyWing、World Nomads 與 Heymondo 都賣給已經在國外的旅客，但保障開始的時間不同：SafetyWing Essential 在您離開居住國家後開始，World Nomads 美國居民用的方案在投保隔天凌晨 12:01 開始，Heymondo 則在 72 小時的等待期之後。{R06} 確認。
+      </>
+    ),
+    table: {
+      headers: ["保險公司", "人在國外能投保嗎？", "保障何時開始", "之後無法更改的項目"],
+      rows: [
+        ["結論", "三家都賣給已經離開本國的旅客。", "SafetyWing 在離開本國時；World Nomads 在隔天；Heymondo 在投保 72 小時後。", "附加保障、家庭成員與方案等級，請在投保時選定。"],
+        ["SafetyWing Nomad Insurance", "可以：「無論您是否已在國外，隨時都能投保」（Essential 與 Complete）。", "Essential 的保障在您離開居住國家後才開始。", "已生效的保單無法增加或移除附加保障，須終止後重新投保。團體成員只能在投保時加入。"],
+        ["World Nomads（美國居民）", "可以：「隨時、從世界任何地方」線上投保，旅程開始後也可以。", "投保隔天當地時間凌晨 12:01，因此請至少在第一個滑雪日的前一天投保。", "滑雪頁面未說明；若打算從野雪區閘門出去滑，請在投保時選 Explorer。"],
+        ["Heymondo", "可以：在日期欄勾選「Already abroad」。", "從投保起有 72 小時的等待期，之後保障才生效。", "投保後無法更改旅行日期。"],
+      ],
+    },
+    note: (
+      <>
+        最後確認：{R06}。來源：https://safetywing.com/nomad-insurance/faq；https://www.worldnomads.com/usa/travel-insurance/activities/ski-snowboard-travel-insurance；Heymondo 客服中心「Extending your policy and other FAQs」（helpdesk.heymondo.com）。在保單開始前就已發生的狀況屬於既有疾病，不在保障內。
+      </>
+    ),
+    stepsH3: "日本滑雪保險的投保步驟",
+    steps: [
+      <>
+        <strong>決定要在哪裡滑。</strong>只在標示雪道、公園，還是野雪區閘門：上方的單板滑雪表列出各自需要哪一種方案。
+      </>,
+      <>
+        <strong>在第一個滑雪日之前投保。</strong>搭機前投保最簡單；若在日本投保，World Nomads 至少要提前 1 天，Heymondo 要提前 3 天。
+      </>,
+      <>
+        <strong>投保時一次加齊。</strong>家庭成員、Adventure Sports Add-On 或 Explorer 方案：SafetyWing 無法為已生效的保單增加附加保障。
+      </>,
+      <>
+        <strong>閱讀報價所附的保障說明</strong>，確認雪道外的界線與搜索與救援保障。
+      </>,
+    ],
+    carryH3: "上山要帶的東西",
+    carry: [
+      <>
+        <strong>保單號碼與保險公司的救援服務電話</strong>，存在手機裡，也寫在紙上。
+      </>,
+      <>
+        <strong>安全帽。</strong>SafetyWing 要求依運動需要配戴安全帽等安全裝備，未使用適當安全裝備而受傷時除外。
+      </>,
+      <>
+        <strong>119 與 JNTO 的 Japan Visitor Hotline（050-3816-2787）</strong>，24 小時，提供英語、中文、韓語服務。
+      </>,
+      <>
+        <strong>看診用的現金。</strong>JNTO 指出診所大多只收現金，除非您的保險公司安排免現金服務。
+      </>,
+      <>
+        <strong>有行動數據的手機</strong>，用來接收纜車停駛通知、使用雪場 App，以及在雪道上打電話給保險公司。
+      </>,
+    ],
+  },
   medical: {
     label: "受傷時",
     h2: "日本的住院治療要多少錢？該打給誰？",
@@ -389,16 +463,6 @@ const copy: SkiInsuranceCopy = {
         旺季最先額滿的是課程、接送與纜車券；四大區域與接送方式請看<Link href="/zh-tw/guides/attractions/niseko-ski-tours">二世谷滑雪指南</Link>。長野也一樣，請參考<Link href="/guides/attractions/hakuba-ski-tours" hrefLang="en">白馬滑雪行程（英文）</Link>（白馬山谷的各雪場與長野站出發的巴士）與<Link href="/guides/attractions/nozawa-onsen-ski" hrefLang="en">野澤溫泉滑雪（英文）</Link>（溫泉村上方的一座山）指南，<Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en">日本滑雪旅行行程（英文）</Link>則說明 7 天或 10 天的滑雪旅行在各地住幾晚。
       </>,
     ],
-  },
-  bookSame: {
-    label: "同一趟旅行要訂的",
-    h2: "和滑雪保險一起預訂的項目",
-    para: (
-      <>
-        保險保障的是您本人，滑雪日仍需另外預訂。付款前請在各商品頁確認纜車券與裝備租借是否包含在套票內，以及可取消的期限。
-      </>
-    ),
-    ctas: ["札幌出發 二世谷纜車券＋巴士 →", "手稻全包滑雪一日遊 →", "東京出發滑雪一日遊 →", "二世谷滑雪裝備租借 →"],
   },
   resorts: {
     label: "雪場規則",
@@ -498,7 +562,7 @@ const copy: SkiInsuranceCopy = {
         一日遊有三項細節值得在商品頁確認而非猜測，而且都不是價格：<strong>日期是否在營運季節內</strong>（湯澤與白馬一日遊只在冬季營運，各雪場的開放與結束日期也相差數週）、<strong>纜車券與裝備租借是包含在套票內還是另計</strong>，以及<strong>可取消的期限</strong>。取消期限對雪上行程的重要性，高於您在日本預訂的任何其他項目：一月遇到溫暖的一週，雪道確實會關閉。
       </>,
     ],
-    ctas: ["東京出發白馬一日遊 →", "二世谷滑雪裝備租借 →"],
+    ctas: ["東京出發白馬一日遊 →", "札幌出發 二世谷纜車券＋巴士 →", "手稻全包滑雪一日遊 →", "東京出發滑雪一日遊 →", "二世谷滑雪裝備租借 →"],
   },
   liftLinks: [
     <>

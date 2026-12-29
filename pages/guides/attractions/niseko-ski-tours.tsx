@@ -955,7 +955,11 @@ export default function NisekoSkiToursPage({ updated }: { updated: PageUpdated }
             against the alternatives, and our{" "}
             <Link href="/guides/money/japan-ski-travel-insurance">ski travel insurance for Japan</Link>{" "}
             guide covers the other thing to sort before a lift ticket: whether your policy covers snowsports,
-            and on what conditions.
+            and on what conditions.{" "}
+            For riders, the{" "}
+            <Link href="/guides/money/japan-ski-travel-insurance">best travel insurance for snowboarding in Japan</Link>{" "}
+            table shows which plans cover the park, the trees inside the resort and Niseko&apos;s backcountry gates,
+            where a rescue is billed from ¥100,000.
           </p>
         </section>
 

@@ -731,7 +731,10 @@ export default function BestSkiResortsJapanPage({ updated }: { updated: PageUpda
             <strong>Yes — check that your policy covers skiing: many standard travel policies exclude it or
             off-piste terrain unless winter-sports cover is added.</strong> SafetyWing sells an adventure add-on;
             what each insurer covers on and off the piste is compared in{" "}
-            <Link href="/guides/money/japan-ski-travel-insurance">travel insurance for skiing in Japan</Link>.
+            <Link href="/guides/money/japan-ski-travel-insurance">travel insurance for skiing in Japan</Link>.{" "}
+            Snowboarders should check the park and off-piste columns in the{" "}
+            <Link href="/guides/money/japan-ski-travel-insurance">travel insurance for snowboarding in Japan</Link>{" "}
+            table: jumps and terrain parks are an add-on or a higher plan, not standard cover.
           </p>
           <CtaRow>
             <a href={SAFETYWING_URL} target="_blank" rel="sponsored nofollow noopener noreferrer" className={styles.pickCta}>

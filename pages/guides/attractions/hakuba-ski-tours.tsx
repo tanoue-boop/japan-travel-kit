@@ -464,7 +464,10 @@ export default function HakubaSkiToursPage({ updated }: { updated: PageUpdated }
           </a>{" "}
           is one option; our{" "}
           <Link href="/guides/money/japan-ski-travel-insurance">ski travel insurance for Japan</Link> guide{" "}
-          sets out what each policy covers on and off the marked runs.
+          sets out what each policy covers on and off the marked runs.{" "}
+          Already in Japan? Our{" "}
+          <Link href="/guides/money/japan-ski-travel-insurance">travel insurance for skiing in Japan</Link> guide also
+          shows which insurers sell to travellers who have left home, and when their cover starts.
         </p>
 
         <EsimCtaTop />

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
-import SkiInsuranceIntl, { SAFETYWING_URL, SPONSORED_REL, type SkiInsuranceCopy } from "../../../../components/SkiInsuranceIntl";
+import SkiInsuranceIntl, { type SkiInsuranceCopy } from "../../../../components/SkiInsuranceIntl";
 import { TRAIL_BASE } from "../../../../components/IntlChrome";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { dateLabel, monthLabel } from "../../../../lib/i18n";
@@ -25,12 +25,17 @@ import {
  * Title: "일본 스키 여행자보험" is the Naver / Google Korea phrasing for this search, with "여행자 보험
  * 추천" in the body and FAQ (checked when the task was written, 14 Dec 2026). Insurance terms are the
  * usual Korean ones: 해외 의료비, 구조·수색 비용, 긴급 의료 이송, 특약.
+ *
+ * R06 (29 Dec 2026): as on the English page — a three-sentence quick answer, a snowboarding section with a by-plan
+ * table, a new "buy after departure" section (table, steps, what to carry), the Klook buttons moved into "다음에
+ * 예약할 것", and FAQs 1, 2 and 5 rewritten (the cost question gave way to buying after arriving in Japan).
  */
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/money/japan-ski-travel-insurance";
 
 const SW = dateLabel("2026-12-13", LOCALE);
+const R06 = dateLabel("2026-12-29", LOCALE);
 const R02 = dateLabel("2026-12-06", LOCALE);
 const R05 = dateLabel("2026-12-13", LOCALE);
 const LAST = dateLabel("2026-11-28", LOCALE);
@@ -49,11 +54,11 @@ const DESC =
 const faq = [
   {
     q: "일본 스키 여행에 맞는 여행자 보험 추천은 무엇인가요?",
-    a: `일본 스키 여행에 맞는 여행자 보험은 정규 코스(온피스트) 스키와 스노보드를 기본 보장으로, 또는 가입할 때 고르는 겨울 스포츠 특약으로 보장하고, 긴급 의료 이송을 US$100,000 이상 보장하는 보험입니다. JNTO가 공개한 치료와 귀국 항공편 사례는 ¥7.5 million(750만 엔)과 ¥10 million(1,000만 엔)이었습니다. SafetyWing Nomad Insurance Essential(4주 US$62.72, 10~39세)은 정규 코스 스키와 스노보드를 기본 보장하고 평생 한도 US$100,000의 긴급 의료 이송을 포함하지만, 오프피스트, 헬리스키, 구조·수색은 보장하지 않습니다. 스키장 경계 안의 오프피스트는 World Nomads의 미국 거주자용 Standard 플랜이, 백컨트리 게이트는 Explorer 플랜이 명시합니다. ${SW} 확인.`,
+    a: `일본 스키 여행에 맞는 여행자 보험은 정규 코스(온피스트) 스키와 스노보드를 보장 활동으로 명시하고, 긴급 의료 이송을 US$100,000 이상 보장하는 보험입니다. JNTO가 공개한 치료와 귀국 항공편 사례는 ¥7.5 million(750만 엔)과 ¥10 million(1,000만 엔)이었습니다. SafetyWing Nomad Insurance Essential(4주 US$62.72, 10~39세)은 정규 코스 스키와 스노보드를 기본 보장하고 평생 한도 US$100,000의 긴급 의료 이송을 포함하지만, 오프피스트, 헬리스키, 구조·수색은 보장하지 않습니다. 스키장 경계 안의 오프피스트는 World Nomads의 미국 거주자용 Standard 플랜이, 백컨트리 게이트는 Explorer 플랜이 명시합니다. ${R06} 확인.`,
   },
   {
     q: "일본에서 스노보드를 타다 다치면 여행자 보험이 적용되나요?",
-    a: `정규 코스라면 보통 적용되지만, 보험에 스노보드가 명시되어 있어야 하고 항상 기본 보장인 것은 아닙니다. SafetyWing Nomad Insurance는 스노보드를 스키와 같은 조건(오프피스트 제외, 현지 안내에 어긋나지 않을 것, 종목에 필요한 헬멧 등 안전 장비 착용)으로 보장 활동 목록에 넣고 있으며, 점프와 트릭는 구독형 플랜에서만 가입할 수 있는 28일당 US$10의 Adventure Sports Add-On이 필요합니다. 호주, 싱가포르, 영국에서 파는 보험은 스키와 스노보드를 별도의 겨울 스포츠 특약으로 파는 경우가 많으므로 가입 전에 보장 활동 목록을 확인하세요. World Nomads의 미국 거주자용 플랜은 모든 플랜에서 스키장 경계 안의 정규 코스와 오프피스트 스노보드를 보장합니다. ${SW} 확인.`,
+    a: `표시된 코스라면, 스노보드를 명시한 모든 플랜에서 적용됩니다. SafetyWing Essential과 World Nomads는 스노보드를 스키와 같은 조건으로 넣고 있으며, 종목에 필요한 헬멧을 착용해야 합니다. 파크 라이딩에서 둘이 갈립니다. SafetyWing은 스노보드 점프와 트릭에 28일당 US$10의 Adventure Sports Add-On(구독형 플랜만)이 필요하고, World Nomads는 터레인 파크를 Explorer 플랜에 넣고 있습니다. 스키장 경계 안의 오프피스트는 World Nomads Standard와 Explorer만, 백컨트리는 Explorer만 명시합니다. Heymondo의 해외여행 플랜 페이지에는 스노보드가 명시되어 있지 않습니다. 호주, 싱가포르, 영국에서 파는 많은 보험은 스노보드를 가입할 때 고르는 겨울 스포츠 특약으로 팝니다. ${R06} 확인.`,
   },
   {
     q: "일본에서 오프피스트나 백컨트리 스키도 보장되나요?",
@@ -64,8 +69,8 @@ const faq = [
     a: `정규 코스에서 타는 가족이라면 SafetyWing Nomad Insurance Essential입니다. 성인 1명당 생후 14일~9세 어린이 1명(그룹당 최대 2명)이 추가 비용 없이 포함되므로, 성인 2명과 어린 자녀 2명이면 성인 2명분만 내며 10~39세는 1인 4주 US$62.72부터입니다. 정규 코스 스키와 스노보드는 보장되지만 구조·수색과 오프피스트는 보장되지 않고, 그룹 구성원은 가입 시점에만 추가할 수 있습니다. 백컨트리 게이트로 나갈 10대 자녀가 있다면 World Nomads의 미국 거주자용 가족 플랜이 69세 이하 성인 1~2명과 25세 미만 피부양 자녀 최대 7명을 보장하며, 백컨트리는 Explorer 플랜입니다. 보험사 ${SW} 확인.`,
   },
   {
-    q: "일본 스키 보험료는 얼마인가요?",
-    a: `SafetyWing Nomad Insurance Essential은 10~39세 기준 4주 US$62.72이며 정규 코스 스키와 스노보드를 보장합니다. 점프와 트릭를 위한 Adventure Sports Add-On은 28일당 US$10, Complete 플랜은 18~39세 기준 월 US$177.50이며 12개월 약정입니다. World Nomads와 Heymondo는 정가를 공개하지 않고 나이, 날짜, 거주 국가에 따라 여행마다 견적을 냅니다. ${SW} 확인.`,
+    q: "일본에 도착한 뒤에도 스키 보험에 가입할 수 있나요?",
+    a: `네, 여기서 비교한 세 보험사 모두 가능하지만, 보장이 항상 바로 시작되지는 않습니다. SafetyWing은 이미 해외에 있든 없든 언제든 가입할 수 있다고 밝히고 있으며, Essential의 보장은 본국을 떠난 시점부터 시작됩니다. World Nomads의 미국 거주자용 플랜은 가입 다음 날 현지 시각 오전 12시 1분부터 적용되므로, 첫 스키 날 최소 하루 전에 가입하세요. Heymondo는 "Already abroad"에 체크하게 하며, 가입 시점부터 72시간의 대기 기간이 적용됩니다. 특약과 가족 구성원은 모두 가입할 때 추가하세요. SafetyWing은 이미 시작된 보험에 특약을 추가할 수 없습니다. ${R06} 확인.`,
   },
 ];
 
@@ -89,7 +94,7 @@ const copy: SkiInsuranceCopy = {
       <strong>보험 상담이 아닙니다.</strong> 이 글은 {CHECKED}에 각 보험사가 직접 공개한 약관과 보장 안내 페이지를 바탕으로
       정리한 일반 정보입니다. 보장 내용과 가격은 나이, 거주 국가, 여행 기간, 플랜에 따라 다르고 약관 문구도 바뀝니다. 가입 전에
       본인 견적에 첨부된 약관을 읽고, 애매한 부분은 서면으로 확인하세요. 이 페이지의{" "}
-      <a href={SAFETYWING_URL} target="_blank" rel={SPONSORED_REL} style={{ color: "var(--text)", fontWeight: 600 }}>SafetyWing</a> 링크와
+      SafetyWing 링크와
       클룩 링크를 포함한 일부 링크는 제휴 링크이며, 저희가 소액의 수수료를 받을 수 있지만 이용자가 내는 금액은 달라지지 않습니다.{" "}
       <Link href="/disclaimer" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>전체 고지 사항(영어) →</Link>
     </>
@@ -98,15 +103,14 @@ const copy: SkiInsuranceCopy = {
     label: "핵심 요약",
     answer: (
       <>
-        <strong>일본 스키 여행자보험</strong>은 정규 코스 스키와 스노보드를 기본 보장으로, 또는 가입할 때 고르는 겨울 스포츠
-        특약으로 보장하고, <strong>긴급 의료 이송을 US$100,000 이상</strong> 보장하는 것을 고르세요. JNTO가 공개한 치료와 귀국
-        항공편 사례는 <strong>¥7.5 million(750만 엔)과 ¥10 million(1,000만 엔)</strong>이었습니다.{" "}
+        <strong>일본 스키 여행자보험</strong>은 정규 코스 스키와 스노보드를 명시하고 <strong>긴급 의료 이송을 US$100,000
+        이상</strong> 보장하는 것을 고르세요. JNTO가 공개한 치료와 귀국 항공편 사례는 <strong>¥7.5 million(750만 엔)과 ¥10
+        million(1,000만 엔)</strong>이었습니다.{" "}
         <strong>SafetyWing Nomad Insurance Essential</strong>(<strong>4주 US$62.72</strong>, 10~39세)은 정규 코스 스키와
-        스노보드를 기본 보장하고 평생 한도 US$100,000의 긴급 의료 이송을 포함합니다.{" "}
-        <strong>28일당 US$10의 Adventure Sports Add-On</strong>을 더하면 점프와 트릭도 보장되지만, 이 플랜에서 오프피스트, 헬리스키,
-        구조·수색은 계속 제외됩니다({SW} 확인). 스키장 경계 안의 오프피스트는 <strong>World Nomads</strong>의 미국 거주자용
-        Standard 플랜이 <strong>US$400,000</strong>의 긴급 이송과 함께 명시하고, 백컨트리 게이트는 Explorer 플랜만 명시합니다.
-        니세코에서 백컨트리 구조를 받으면 <strong>최소 ¥100,000</strong>이 청구됩니다.
+        스노보드를 기본 보장하고, 본국을 떠난 뒤에도 가입할 수 있으며, 오프피스트, 헬리스키, 구조·수색은 제외합니다({R06} 확인).{" "}
+        스키장 경계 안의 오프피스트는 <strong>World Nomads</strong>의 미국 거주자용 Standard 플랜이 <strong>US$400,000</strong>의
+        긴급 이송과 함께 명시하고, 백컨트리 게이트는 Explorer 플랜만 명시하며, 니세코에서 그곳의 구조를 받으면{" "}
+        <strong>최소 ¥100,000</strong>이 청구됩니다.
       </>
     ),
     stats: [
@@ -116,8 +120,6 @@ const copy: SkiInsuranceCopy = {
       ["스키를 명시한 가장 싼 보험", "4주 US$62.72"],
     ],
     swCta: "SafetyWing 견적 보기 →",
-    bookIntro: "리프트권도 같이 예약하나요? 각 상품 페이지에서 리프트권, 장비 대여, 이동편이 패키지에 포함되는지와 취소 가능 기한을 확인하세요.",
-    klookCtas: ["니세코 리프트권＋버스 →", "스키 장비 대여 예약 →", "도쿄 출발 스키 당일치기 →"],
   },
   compare: {
     label: "보험사 비교",
@@ -377,12 +379,33 @@ const copy: SkiInsuranceCopy = {
   snowboard: {
     label: "스노보더",
     h2: "여행자 보험으로 일본 스노보드도 보장될까?",
-    para: (
+    intro: (
       <>
-        보험에 명시되어 있다면 표시된 코스에서는 보장되며, 스노보드에는 스키와 같은 보장 조건이 적용됩니다. SafetyWing은 둘 다 같은 오프피스트·안전
-        장비 조건으로 목록에 넣고 있고, World Nomads는 모든 플랜에 함께 넣고 있습니다. 차이가 나는 것은 파크 라이딩입니다.
-        SafetyWing에서 스노보드 점프와 트릭는 US$10의 Adventure Sports Add-On이 필요하고, 날짜 지정 플랜에는 이 특약을 넣을 수 없으므로
-        파크에서 타는 사람은 구독형 플랜이 필요합니다. SafetyWing 문구는 {SW}에 다시 확인했습니다.
+        보험에 명시되어 있다면 표시된 코스에서는 보장됩니다. 스노보드는 스키와 같은 조건으로 다뤄지며, SafetyWing Essential은
+        10~39세 기준 4주 US$62.72부터입니다. 일본에서 스노보더가 실제로 하는 세 가지, 즉 파크(점프와 레일), 스키장 안의 나무 사이
+        파우더, 백컨트리 게이트에서 플랜이 갈립니다. 표의 모든 칸은 보험사의 문구이며, {R06}에 확인했습니다.
+      </>
+    ),
+    table: {
+      headers: ["플랜", "표시된 코스에서의 스노보드", "파크: 점프, 트릭, 터레인 파크", "스키장 경계 안의 오프피스트", "백컨트리 게이트, 헬리콥터·설상차"],
+      rows: [
+        ["결론", "아래 플랜 중 스노보드를 명시한 모든 플랜에서 보장됩니다.", "SafetyWing은 US$10 특약이 있을 때만, World Nomads는 Explorer에서만.", "World Nomads Standard와 Explorer만 스키장 경계 안에서 명시합니다.", "World Nomads Explorer만 백컨트리를 명시하며, 헬리콥터나 설상차 이동도 포함합니다."],
+        ["SafetyWing Essential", "보장됨: 스노보드가 보장 활동 목록에 있으며, 종목에 필요한 헬멧을 착용해야 합니다.", "기본 플랜에는 없습니다.", "제외: \"오프피스트에서는 보장되지 않음\". 공인된 공식 코스에서만 보장됩니다.", "제외되며, 헬리콥터를 포함한 구조·수색도 제외됩니다."],
+        ["SafetyWing Essential＋Adventure Sports Add-On", "보장됨.", "스키·스노보드 점프와 스키·스노보드 트릭이 명시되어 있습니다. 28일당 US$10, 구독형 플랜만.", "계속 제외: 오프피스트는 이 특약의 자체 제외 목록에 있습니다.", "계속 제외되며, 헬리스키도 마찬가지입니다."],
+        ["World Nomads Standard(미국 거주자)", "보장됨: \"드라이 슬로프, 헬리, 정규 코스\".", "Standard에는 없습니다. 터레인 파크, 점프, 프리스타일은 Explorer 활동입니다.", "\"스키장 경계 안의 오프피스트\" 보장.", "Standard에는 없습니다."],
+        ["World Nomads Explorer(미국 거주자)", "보장됨.", "보장됨: 스키장 안의 트릭, 프리스타일, 점프, 터레인 파크 라이딩.", "보장됨.", "보장됨: 백컨트리, 스키장 경계 밖, 헬리콥터나 설상차 이동."],
+        ["Heymondo 해외여행", "명시되어 있지 않음: 기본 목록에는 스키장 안의 썰매만 있습니다. 스노보드 보장은 서면으로 확인받으세요.", "명시되어 있지 않습니다.", "플랜 페이지에 언급이 없습니다.", "언급이 없습니다. 여행 중 조난 시 구조·수색 최대 US$10,000."],
+        ["Heymondo 연간(미국 거주자, Gallagher)", "보장됨: 스노보드가 포함 활동에 명시되어 있습니다.", "플랜 페이지에 명시되어 있지 않습니다.", "플랜 페이지에 언급이 없습니다.", "언급이 없습니다. 본인 실력 범위 안의 활동 중 구조·수색 1회 최대 US$5,000."],
+      ],
+    },
+    note: (
+      <>
+        최종 확인: {R06}. 출처: https://safetywing.com/nomad-insurance/faq,
+        https://safetywing.com/nomad-insurance/policy,
+        https://www.worldnomads.com/usa/travel-insurance/activities/ski-snowboard-travel-insurance,
+        https://heymondo.com/travel-insurance-international/,
+        https://heymondo.com/usa/gallagher/annual-travel-insurance/. World Nomads와 Heymondo 연간 플랜 수치는 미국 거주자
+        기준입니다.
       </>
     ),
   },
@@ -450,6 +473,72 @@ const copy: SkiInsuranceCopy = {
     ),
     cta: "SafetyWing 가족 여행 보험 확인하기 →",
   },
+  buy: {
+    label: "가입 방법",
+    h2: "일본으로 출발한 뒤에도 스키 보험에 가입할 수 있을까?",
+    intro: (
+      <>
+        네, SafetyWing, World Nomads, Heymondo 모두 이미 해외에 있는 여행자에게도 판매하지만, 보장이 시작되는 시점이 다릅니다.
+        SafetyWing Essential은 본국을 떠난 시점부터, World Nomads의 미국 거주자용 플랜은 가입 다음 날 오전 12시 1분부터,
+        Heymondo는 72시간의 대기 기간 뒤부터입니다. {R06} 확인.
+      </>
+    ),
+    table: {
+      headers: ["보험사", "해외에서 가입할 수 있나?", "보장 시작 시점", "나중에 바꿀 수 없는 것"],
+      rows: [
+        ["결론", "세 곳 모두 이미 본국을 떠난 여행자에게 판매합니다.", "SafetyWing은 본국을 떠날 때, World Nomads는 다음 날, Heymondo는 가입 72시간 뒤.", "특약, 가족 구성원, 플랜 등급은 가입할 때 고르세요."],
+        ["SafetyWing Nomad Insurance", "예: \"이미 해외에 있든 없든 언제든 가입할 수 있다\"(Essential과 Complete).", "Essential의 보장은 본국을 떠난 뒤에만 시작됩니다.", "이미 시작된 보험에는 특약을 추가하거나 뺄 수 없으므로, 해지하고 새로 가입해야 합니다. 그룹 구성원은 가입 시점에만 추가할 수 있습니다."],
+        ["World Nomads(미국 거주자)", "예: 여행이 시작된 뒤를 포함해 \"전 세계 어디서든 언제든\" 온라인으로 가입.", "가입 다음 날 현지 시각 오전 12시 1분. 따라서 첫 스키 날 최소 하루 전에 가입하세요.", "스키 페이지에 언급이 없습니다. 백컨트리 게이트로 나갈 계획이라면 가입할 때 Explorer를 고르세요."],
+        ["Heymondo", "예: 날짜 입력란에서 \"Already abroad\"에 체크합니다.", "가입 시점부터 72시간의 대기 기간이 지나야 보장이 시작됩니다.", "가입 후에는 여행 날짜를 바꿀 수 없습니다."],
+      ],
+    },
+    note: (
+      <>
+        최종 확인: {R06}. 출처: https://safetywing.com/nomad-insurance/faq,
+        https://www.worldnomads.com/usa/travel-insurance/activities/ski-snowboard-travel-insurance, Heymondo 헬프데스크
+        &quot;Extending your policy and other FAQs&quot;(helpdesk.heymondo.com). 보험이 시작되기 전에 시작된 증상은 기왕증으로
+        보아 보장되지 않습니다.
+      </>
+    ),
+    stepsH3: "일본 스키 보험 가입 방법: 단계별 정리",
+    steps: [
+      <>
+        <strong>어디서 탈지 정하세요.</strong> 정규 코스만인지, 파크인지, 백컨트리 게이트인지. 각각 어떤 플랜이 필요한지는 위의
+        스노보드 표에 있습니다.
+      </>,
+      <>
+        <strong>첫 스키 날 전에 가입하세요.</strong> 출국 전에 가입하는 것이 가장 간단하며, 일본에서 가입한다면 World Nomads는
+        최소 하루 전, Heymondo는 3일 전입니다.
+      </>,
+      <>
+        <strong>가입할 때 모두 추가하세요.</strong> 가족 구성원, Adventure Sports Add-On, Explorer 플랜까지. SafetyWing은 이미
+        시작된 보험에 특약을 추가할 수 없습니다.
+      </>,
+      <>
+        <strong>견적에 첨부된 보장 안내를 읽고</strong> 오프피스트 문구와 구조·수색 보장을 확인하세요.
+      </>,
+    ],
+    carryH3: "스키장에 가져갈 것",
+    carry: [
+      <>
+        <strong>보험 증권 번호와 보험사 긴급 지원 번호</strong>: 휴대폰과 종이에 모두 저장해 두세요.
+      </>,
+      <>
+        <strong>헬멧.</strong> SafetyWing은 종목에 필요한 헬멧 등 안전 장비를 요구하며, 적절한 안전 장비를 쓰지 않아 생긴 부상은
+        제외합니다.
+      </>,
+      <>
+        <strong>119와 JNTO Japan Visitor Hotline(050-3816-2787)</strong>: 24시간, 영어, 중국어, 한국어.
+      </>,
+      <>
+        <strong>진료소에서 낼 현금.</strong> JNTO는 보험사가 캐시리스 결제를 마련해 주지 않는 한 대부분의 진료소가 현금만 받는다고
+        안내합니다.
+      </>,
+      <>
+        <strong>모바일 데이터가 되는 휴대폰</strong>: 리프트 운행 중지 공지, 스키장 앱, 슬로프에서 보험사에 전화하기 위해 필요합니다.
+      </>,
+    ],
+  },
   medical: {
     label: "다쳤을 때",
     h2: "일본 병원 치료비는 얼마이고, 어디에 전화해야 할까?",
@@ -502,17 +591,6 @@ const copy: SkiInsuranceCopy = {
         스키 여행에 곳곳에서 몇 박씩 묵는지 볼 수 있습니다.
       </>,
     ],
-  },
-  bookSame: {
-    label: "같은 여행에 예약할 것",
-    h2: "스키 보험과 함께 예약할 것",
-    para: (
-      <>
-        보험은 여행자를 보장할 뿐, 스키 일정은 따로 예약해야 합니다. 결제 전에 각 상품 페이지에서 리프트권과 장비 대여가 패키지에
-        포함되는지, 취소 가능 기한은 언제인지 확인하세요.
-      </>
-    ),
-    ctas: ["삿포로 출발 니세코 리프트권＋버스 →", "테이네 올인클루시브 스키 당일치기 →", "도쿄 출발 스키 당일치기 →", "니세코 스키 장비 대여 →"],
   },
   resorts: {
     label: "스키장 규칙",
@@ -639,7 +717,13 @@ const copy: SkiInsuranceCopy = {
         기한은 일본에서 예약하는 어떤 것보다 눈 관련 상품에서 중요합니다. 1월에도 기온이 높은 주에는 실제로 슬로프가 폐쇄됩니다.
       </>,
     ],
-    ctas: ["도쿄 출발 하쿠바 당일치기 →", "니세코 스키 장비 대여 →"],
+    ctas: [
+      "도쿄 출발 하쿠바 당일치기 →",
+      "삿포로 출발 니세코 리프트권＋버스 →",
+      "테이네 올인클루시브 스키 당일치기 →",
+      "도쿄 출발 스키 당일치기 →",
+      "니세코 스키 장비 대여 →",
+    ],
   },
   liftLinks: [
     <>

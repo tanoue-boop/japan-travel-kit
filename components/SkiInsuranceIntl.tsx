@@ -4,8 +4,7 @@ import styles from "../styles/BestEsimJapan.module.css";
 import KlookLink from "./KlookLink";
 import KlookSameDayCards from "./KlookSameDayCards";
 import Stay22Map from "./Stay22Map";
-import EsimQuickLine from "./EsimQuickLine";
-import { EsimCtaBottom, EsimCtaTop } from "./EsimCta";
+import { EsimCtaTop } from "./EsimCta";
 import { seoTags } from "./IntlSeo";
 import {
   Breadcrumb,
@@ -71,9 +70,6 @@ export type SkiInsuranceCopy = {
     answer: ReactNode;
     stats: [string, string][];
     swCta: string;
-    bookIntro: string;
-    /** Niseko lift pass + bus, ski rental, ski day trip from Tokyo. */
-    klookCtas: [string, string, string];
   };
   compare: TableSection & {
     swCta: string;
@@ -88,7 +84,8 @@ export type SkiInsuranceCopy = {
   country: TableSection;
   core: { label: string; h2: string; paras: ReactNode[] };
   offPiste: { label: string; h2: string; paras: ReactNode[] };
-  snowboard: { label: string; h2: string; para: ReactNode };
+  /** R06 (29 Dec 2026): its own section with the by-plan snowboarding table. */
+  snowboard: TableSection;
   family: {
     label: string;
     h2: string;
@@ -101,13 +98,15 @@ export type SkiInsuranceCopy = {
     plan: ReactNode;
     cta: string;
   };
+  /** R06 (29 Dec 2026): buying before or after departure, the steps, and what to carry; eSIM follows it. */
+  buy: TableSection & { stepsH3: string; steps: ReactNode[]; carryH3: string; carry: ReactNode[] };
   medical: TableSection;
   niseko: { label: string; h2: string; paras: ReactNode[] };
-  bookSame: { label: string; h2: string; para: ReactNode; ctas: [string, string, string, string] };
   resorts: TableSection & { after: ReactNode };
   rescue: { label: string; h2: string; intro: ReactNode; table: Table; para: ReactNode; note: ReactNode; cta: string };
   cost: TableSection & { para: ReactNode; cta: string };
-  next: { label: string; h2: string; paras: ReactNode[]; ctas: [string, string] };
+  /** Hakuba day trip from Tokyo, Niseko lift pass + bus from Sapporo, Teine all-inclusive day, ski day trip from Tokyo, Niseko rental — the English page's five buttons. */
+  next: { label: string; h2: string; paras: ReactNode[]; ctas: [string, string, string, string, string] };
   liftLinks: ReactNode[];
   faq: FaqItem[];
   related: RelatedItem[];
@@ -238,23 +237,11 @@ export default function SkiInsuranceIntl({
                 </div>
               ))}
             </div>
+            {/* R06 (29 Dec 2026): one CTA before the first H2, as on the English page — the three Klook
+                buttons moved to "What to book next" and the eSIM line to after the "what to carry" list. */}
             <SwButton label={c.quick.swCta} />
-            <p className={styles.verdictText} style={{ marginTop: "1rem", marginBottom: "0.5rem" }}>{c.quick.bookIntro}</p>
-            <div className={styles.pickCtaRow}>
-              <KlookLink href={k(nisekoHirafuLiftPassBusTour.url)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-                {c.quick.klookCtas[0]}
-              </KlookLink>
-              <KlookLink href={RENTAL_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-                {c.quick.klookCtas[1]}
-              </KlookLink>
-              <KlookLink href={k(galaNaebaSkiDayTripTokyo.url)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-                {c.quick.klookCtas[2]}
-              </KlookLink>
-            </div>
           </div>
         </div>
-
-        <EsimQuickLine />
 
         {/* Insurer comparison */}
         <TableBlock s={c.compare}>
@@ -277,8 +264,6 @@ export default function SkiInsuranceIntl({
           <SwButton label={c.buyChecks.cta} />
         </TableBlock>
 
-        <EsimCtaTop />
-
         <TableBlock s={c.country} />
 
         <section className={styles.bodySection}>
@@ -297,11 +282,10 @@ export default function SkiInsuranceIntl({
           ))}
         </section>
 
+        <TableBlock s={c.snowboard} />
+
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>{c.snowboard.label}</span>
-          <h2 className={styles.sectionTitle}>{c.snowboard.h2}</h2>
-          <p className={styles.bodyText}>{c.snowboard.para}</p>
-          <span className={styles.sectionLabel} style={{ marginTop: "1.5rem" }}>{c.family.label}</span>
+          <span className={styles.sectionLabel}>{c.family.label}</span>
           <h2 className={styles.sectionTitle}>{c.family.h2}</h2>
           <p className={styles.bodyText}>{c.family.para}</p>
           <div style={{ marginTop: "1rem" }}>
@@ -319,6 +303,24 @@ export default function SkiInsuranceIntl({
           <SwButton label={c.family.cta} />
         </section>
 
+        <TableBlock s={c.buy}>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.25rem" }}>{c.buy.stepsH3}</h3>
+          <ol className={styles.bodyText} style={{ paddingLeft: "1.25rem" }}>
+            {c.buy.steps.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
+          </ol>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.25rem" }}>{c.buy.carryH3}</h3>
+          <ul className={styles.bodyText} style={{ paddingLeft: "1.25rem" }}>
+            {c.buy.carry.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
+          </ul>
+        </TableBlock>
+
+        {/* eSIM only after the "what to carry" list (R06, 29 Dec 2026). */}
+        <EsimCtaTop />
+
         <TableBlock s={c.medical} priceCol={1} />
 
         <section className={styles.bodySection}>
@@ -329,26 +331,6 @@ export default function SkiInsuranceIntl({
           ))}
           {/* Stay22 map of Hirafu, as on the English page (task jtk-20261218-A49). */}
           <Stay22Map place="hirafu" />
-        </section>
-
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>{c.bookSame.label}</span>
-          <h2 className={styles.sectionTitle}>{c.bookSame.h2}</h2>
-          <p className={styles.bodyText}>{c.bookSame.para}</p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={k(nisekoHirafuLiftPassBusTour.url)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              {c.bookSame.ctas[0]}
-            </KlookLink>
-            <KlookLink href={k(teineAllInclusiveSkiDayTrip.url)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              {c.bookSame.ctas[1]}
-            </KlookLink>
-            <KlookLink href={k(galaNaebaSkiDayTripTokyo.url)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              {c.bookSame.ctas[2]}
-            </KlookLink>
-            <KlookLink href={RENTAL_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              {c.bookSame.ctas[3]}
-            </KlookLink>
-          </div>
         </section>
 
         <TableBlock s={c.resorts}>
@@ -385,8 +367,17 @@ export default function SkiInsuranceIntl({
             <KlookLink href={k(hakubaSkiResortDayTourTokyo.url)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               {c.next.ctas[0]}
             </KlookLink>
-            <KlookLink href={RENTAL_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+            <KlookLink href={k(nisekoHirafuLiftPassBusTour.url)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               {c.next.ctas[1]}
+            </KlookLink>
+            <KlookLink href={k(teineAllInclusiveSkiDayTrip.url)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              {c.next.ctas[2]}
+            </KlookLink>
+            <KlookLink href={k(galaNaebaSkiDayTripTokyo.url)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              {c.next.ctas[3]}
+            </KlookLink>
+            <KlookLink href={RENTAL_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              {c.next.ctas[4]}
             </KlookLink>
           </div>
         </section>
@@ -396,8 +387,6 @@ export default function SkiInsuranceIntl({
             <p className={styles.bodyText}>{p}</p>
           </section>
         ))}
-
-        <EsimCtaBottom />
 
         <FaqList items={c.faq} />
 
