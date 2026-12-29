@@ -324,7 +324,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
           마지막 확인: {f.dates.prices}(요금제 용량). 한도, 핫스팟, 통신망 조건은 {s.src("holafly")}, {s.src("sakura")},{" "}
           {s.src("esimgo")}, {s.src("simbye")}, {s.src("airalo")}({f.dates.spec}~{f.dates.simbyeSpec})와 클룩 상품 페이지(
           {f.dates.klook}) 기준입니다. 설정 방법:{" "}
-          {inlineLink("/guides/esim/how-to-set-up-esim-japan", `일본 eSIM 설정 방법${EN}`)}.
+          {inlineLink("/ko/guides/esim/how-to-set-up-esim-japan", "일본 eSIM 설정 방법")}.
         </>
       ),
     },
@@ -505,7 +505,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
         </>,
         <>
           공항에서 사지 말고 출국 전에 구매하세요. 집의 와이파이로 프로필을 설치해 두고 꺼 두었다가 일본에 도착하면 켜면 됩니다. 설치 방법은{" "}
-          {inlineLink("/guides/esim/how-to-set-up-esim-japan", `eSIM 설정 단계별 가이드${EN}`)}에, 14일 계산은{" "}
+          {inlineLink("/ko/guides/esim/how-to-set-up-esim-japan", "eSIM 설정 단계별 가이드")}에, 14일 계산은{" "}
           {inlineLink("/guides/esim/japan-esim-2-weeks", `2주 가이드${EN}`)}에 더 자세히 있습니다.
         </>,
       ],
@@ -774,7 +774,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       { href: "/guides/esim/cheapest-esim-japan", title: `일본에서 가장 싼 eSIM 2026: 저예산 추천${EN}` },
       { href: "/guides/esim/airalo-vs-holafly-japan", title: `일본에서 Airalo vs Holafly: 어느 eSIM이 더 나을까?${EN}` },
       { href: "/guides/esim/japan-esim-2-weeks", title: `일본 eSIM 2주: 데이터는 얼마나 필요할까?${EN}` },
-      { href: "/guides/esim/how-to-set-up-esim-japan", title: `일본에서 eSIM 사는 법·설치·개통(2026)${EN}` },
+      { href: "/ko/guides/esim/how-to-set-up-esim-japan", title: "일본 eSIM 설정 방법 2026: 구매, 설치, 개통 5단계" },
     ],
     banner: {
       title: "설치가 쉬운 기본 선택을 원한다면",

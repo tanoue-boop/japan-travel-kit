@@ -309,8 +309,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
         <>
           最後確認：{f.dates.prices}（方案流量）；上限、熱點分享與網路條件取自 {s.src("holafly")}、{s.src("sakura")}、{s.src("esimgo")}、{s.src("simbye")}{" "}
           與 {s.src("airalo")}（{f.dates.spec}～{f.dates.simbyeSpec}）及 Klook 商品頁（{f.dates.klook}）。設定步驟：
-          {inlineLink("/guides/esim/how-to-set-up-esim-japan", "日本 eSIM 設定方法")}
-          {EN}。
+          {inlineLink("/zh-tw/guides/esim/how-to-set-up-esim-japan", "日本 eSIM 設定方法")}。
         </>
       ),
     },
@@ -468,8 +467,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
         </>,
         <>
           請在出發前購買，不要到機場才買。在家用自己的 Wi-Fi 安裝 eSIM，先保持關閉，抵達後再開啟。安裝方法請參考
-          {inlineLink("/guides/esim/how-to-set-up-esim-japan", "eSIM 設定步驟")}
-          {EN}，14 天的計算請參考{inlineLink("/guides/esim/japan-esim-2-weeks", "兩週指南")}
+          {inlineLink("/zh-tw/guides/esim/how-to-set-up-esim-japan", "eSIM 設定步驟")}，14 天的計算請參考{inlineLink("/guides/esim/japan-esim-2-weeks", "兩週指南")}
           {EN}。
         </>,
       ],
@@ -697,7 +695,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       { href: "/guides/esim/cheapest-esim-japan", title: `日本最便宜 eSIM 2026：省錢推薦${EN}` },
       { href: "/guides/esim/airalo-vs-holafly-japan", title: `日本 Airalo 與 Holafly 比較：哪個比較好？${EN}` },
       { href: "/guides/esim/japan-esim-2-weeks", title: `日本 eSIM 兩週：需要多少流量${EN}` },
-      { href: "/guides/esim/how-to-set-up-esim-japan", title: `日本 eSIM 怎麼買、安裝與啟用（2026）${EN}` },
+      { href: "/zh-tw/guides/esim/how-to-set-up-esim-japan", title: "日本 eSIM 設定教學 2026：購買、安裝、開通 5 步驟" },
       { href: `${P}/japan-esim-unlimited`, title: "日本 eSIM 吃到飽推薦 2026：每天價格與實際降速門檻" },
       { href: `${P}/japan-esim-price-tracker`, title: "日本 eSIM 網卡價格 2026：每 GB 與每天比較" },
     ],

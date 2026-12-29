@@ -934,8 +934,8 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             단계와 APN 값은 {OFFICIAL_CHECKED}에 Sakura Mobile 여행용 eSIM 설정 안내에서 확인했습니다.{" "}
-            <Link href="/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>
-              일본 eSIM 설정 방법 전체 안내(영어) →
+            <Link href="/ko/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>
+              일본 eSIM 설정 방법 전체 안내 →
             </Link>
           </p>
         </section>

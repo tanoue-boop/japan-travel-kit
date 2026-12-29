@@ -323,7 +323,7 @@ const zhTw = (v: Values): DataPlansCopy => ({
     headers: ["業者", "效期何時開始計算", "因此安裝時機", "確認日期"],
     note: (
       <>
-        每一列都是業者自己的說明，於 {v.specs} 確認；Klook 一列來自其 {v.klookDate} 的商品頁資訊。在 iPhone 上，從「設定」→「行動服務」→「加入 eSIM」安裝約需兩分鐘，請看 <EnLink href="/guides/esim/japan-esim-iphone">iPhone 支援機型與設定教學{EN} →</EnLink> Android 的選單請看 <EnLink href="/guides/esim/how-to-set-up-esim-japan">日本 eSIM 設定步驟{EN}</EnLink>。
+        每一列都是業者自己的說明，於 {v.specs} 確認；Klook 一列來自其 {v.klookDate} 的商品頁資訊。在 iPhone 上，從「設定」→「行動服務」→「加入 eSIM」安裝約需兩分鐘，請看 <EnLink href="/guides/esim/japan-esim-iphone">iPhone 支援機型與設定教學{EN} →</EnLink> Android 的選單請看 <Link href="/zh-tw/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>日本 eSIM 設定步驟</Link>。
       </>
     ),
   },
@@ -388,7 +388,7 @@ const zhTw = (v: Values): DataPlansCopy => ({
     { href: "/guides/esim/cheapest-esim-japan", title: "最便宜的日本 eSIM 2026：平價推薦（英文）" },
     { href: "/zh-tw/guides/esim/japan-esim-unlimited", title: "日本 eSIM 吃到飽推薦 2026：每天價格與實際降速門檻" },
     { href: "/guides/esim/japan-esim-iphone", title: "iPhone 用日本 eSIM：支援機型與設定方式（英文）" },
-    { href: "/guides/esim/how-to-set-up-esim-japan", title: "日本 eSIM 購買、安裝與開通方法 2026（英文）" },
+    { href: "/zh-tw/guides/esim/how-to-set-up-esim-japan", title: "日本 eSIM 設定教學 2026：購買、安裝、開通 5 步驟" },
   ],
 });
 

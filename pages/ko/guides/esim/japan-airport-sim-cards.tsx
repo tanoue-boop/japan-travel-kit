@@ -436,7 +436,7 @@ export default function KoJapanAirportSimCardsPage({ updated }: { updated: PageU
             eSIM을 온라인으로 살 수도 있습니다. 두 방법 모두 출국 전 집에서 와이파이로 QR 코드를 스캔해 설치하는 것보다 시간이 더
             걸립니다. 어떤 eSIM을 고를지는 6개 업체를 비교한{" "}
             <Link href="/ko/guides/esim/best-esim-japan" style={linkStyle}>일본 이심 추천</Link>을 참고하세요.{" "}
-            <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>eSIM 설정 가이드(영어)</Link>에서 설치 순서를,{" "}
+            <Link href="/ko/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>eSIM 설정 가이드</Link>에서 설치 순서를,{" "}
             <Link href="/guides/esim/does-esim-work-in-japan" style={linkStyle}>일본에서 eSIM을 쓸 수 있을까?(영어)</Link>에서
             지원 기종을 확인할 수 있습니다.
           </p>

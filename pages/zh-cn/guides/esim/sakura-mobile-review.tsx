@@ -901,8 +901,8 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             步骤与 APN 值于 {OFFICIAL_CHECKED}在 Sakura Mobile 旅行 eSIM 设置说明中查阅。{" "}
-            <Link href="/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>
-              日本 eSIM 设置完整教程（英文）→
+            <Link href="/zh-cn/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>
+              日本 eSIM 设置完整教程 →
             </Link>
           </p>
         </section>

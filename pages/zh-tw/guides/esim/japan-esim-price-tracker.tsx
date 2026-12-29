@@ -216,7 +216,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
           價格留空。若想比較價格以外的條件再決定買哪一家，{" "}
           <Link href="/zh-tw/guides/esim/best-esim-japan" className={linkCls}>日本網卡推薦</Link>把電信網路、電話號碼與熱點分享和 7 天、15
           天價格並列比較。第一次購買嗎？從購買到啟用的 4 個步驟整理在{" "}
-          <Link href="/guides/esim/how-to-set-up-esim-japan" className={linkCls}>日本 eSIM 設定教學{EN}</Link>。
+          <Link href="/zh-tw/guides/esim/how-to-set-up-esim-japan" className={linkCls}>日本 eSIM 設定教學</Link>。
         </>
       ),
       table: {

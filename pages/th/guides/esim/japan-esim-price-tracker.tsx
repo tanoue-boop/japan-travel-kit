@@ -216,7 +216,7 @@ const th = (f: TrackerFigures): TrackerCopy => {
           แพ็กเกจไม่จำกัดและแพ็กเกจโควตารายวันเว้นราคาต่อ GB ไว้ เพราะเทียบจากปริมาณรวมไม่ได้ หากต้องการตัดสินใจว่าจะซื้อแบบไหนนอกจากดูราคา คู่มือ{" "}
           <Link href="/th/guides/esim/best-esim-japan" className={linkCls}>eSIM ญี่ปุ่น</Link> เทียบเครือข่าย เบอร์โทร และการแชร์เน็ตควบคู่กับราคา 7 และ 15
           วัน ถ้าซื้อครั้งแรก 4 ขั้นตอนตั้งแต่ซื้อจนเปิดใช้งานอยู่ในคู่มือ{" "}
-          <Link href="/guides/esim/how-to-set-up-esim-japan" className={linkCls}>วิธีใช้ eSIM ในญี่ปุ่น{EN}</Link>
+          <Link href="/th/guides/esim/how-to-set-up-esim-japan" className={linkCls}>วิธีใช้ eSIM ในญี่ปุ่น</Link>
         </>
       ),
       table: {

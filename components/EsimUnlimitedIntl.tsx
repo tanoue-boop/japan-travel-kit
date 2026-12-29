@@ -166,6 +166,8 @@ export function figures(locale: TranslatedLocale) {
   const jw15 = jwEsim5g(15)!;
   return {
     days,
+    /** "Unlimited 7 days" -> the edition's words (also used by EsimDaysTable and EsimSetupIntl). */
+    planName,
     network,
     unlimitedAt,
     perDayAt,

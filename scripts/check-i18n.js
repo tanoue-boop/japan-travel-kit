@@ -979,6 +979,15 @@ const SEARCH_TERMS = {
   // 트래블카드 (card-gorilla, tilnote — the two names in Hangul), Wise vs Revolut 日本旅遊 / 多幣卡 (Taiwan,
   // names in Latin letters), Wise 和 Revolut 哪个好 / 多币种卡 (Singapore / Malaysia question form),
   // Wise กับ Revolut (Thailand, names in Latin letters).
+  // Added 2026-12-30 (TR02): the eSIM set-up phrasing, checked 29 Dec 2026: 일본 eSIM 설정 방법 (kr.trip.com,
+  // japan-wireless kr, holafly ko), 日本 eSIM 設定教學 (Taiwan guides: japan-wireless zt, supertaste, navitime),
+  // 日本 eSIM 怎么设置 (question form; japan-wireless zh, ubigi zh), วิธีตั้งค่า eSIM ญี่ปุ่น (Thailand).
+  "/guides/esim/how-to-set-up-esim-japan": {
+    "zh-tw": "日本 eSIM 設定教學",
+    "zh-cn": "日本 eSIM 怎么设置",
+    ko: "일본 eSIM 설정 방법",
+    th: "วิธีตั้งค่า eSIM ญี่ปุ่น",
+  },
   "/guides/money/wise-vs-revolut-japan": {
     "zh-tw": "Wise vs Revolut 日本旅遊",
     "zh-cn": "Wise 和 Revolut 哪个好",

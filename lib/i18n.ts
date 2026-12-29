@@ -1301,6 +1301,24 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "เช่า Pocket WiFi ญี่ปุ่น 2026: เริ่มต้นวันละ ¥830 เทียบราคา",
     thLabel: "Pocket WiFi ญี่ปุ่น",
   },
+  // Added 2026-12-30 (task jtk-20261230-TR02): how to get an eSIM in Japan (English page 764 GSC
+  // impressions in 28 days). Titles carry each market's phrasing, checked 29 Dec 2026: 일본 eSIM 설정 방법 /
+  // 개통, 日本 eSIM 設定教學 / 安裝, 日本 eSIM 怎么设置 / 安装教程, วิธีตั้งค่า eSIM ญี่ปุ่น.
+  {
+    en: "/guides/esim/how-to-set-up-esim-japan",
+    zhTw: "/zh-tw/guides/esim/how-to-set-up-esim-japan",
+    zhTitle: "日本 eSIM 設定教學 2026：購買、安裝、開通 5 步驟",
+    zhLabel: "日本 eSIM 設定教學",
+    zhCn: "/zh-cn/guides/esim/how-to-set-up-esim-japan",
+    zhCnTitle: "日本 eSIM 怎么设置？购买、安装、开通 5 步教程 2026",
+    zhCnLabel: "日本 eSIM 怎么设置",
+    ko: "/ko/guides/esim/how-to-set-up-esim-japan",
+    koTitle: "일본 eSIM 설정 방법 2026: 구매, 설치, 개통 5단계",
+    koLabel: "일본 eSIM 설정 방법",
+    th: "/th/guides/esim/how-to-set-up-esim-japan",
+    thTitle: "วิธีตั้งค่า eSIM ญี่ปุ่น 2026: ซื้อ ติดตั้ง เปิดใช้งาน 5 ขั้นตอน",
+    thLabel: "วิธีตั้งค่า eSIM ญี่ปุ่น",
+  },
   // Added 2026-12-30 (task jtk-20261230-TR01): Wise vs Revolut in Japan (English page 1,200 GSC
   // impressions and 45 clicks in 28 days, the most-clicked untranslated page). Titles carry each
   // market's phrasing, checked 29 Dec 2026: 와이즈 레볼루트 비교 / 트래블카드, Wise vs Revolut 日本旅遊 /

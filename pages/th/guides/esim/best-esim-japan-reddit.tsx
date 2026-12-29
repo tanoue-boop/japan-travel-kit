@@ -320,7 +320,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
         <>
           ตรวจสอบเมื่อ {f.dates.prices} (ขนาดแพ็กเกจ) เพดาน การแชร์เน็ต และเครือข่ายจาก {s.src("holafly")}, {s.src("sakura")}, {s.src("esimgo")},{" "}
           {s.src("simbye")} และ {s.src("airalo")} ({f.dates.spec}–{f.dates.simbyeSpec}) และหน้าสินค้า Klook ({f.dates.klook}) ขั้นตอนการตั้งค่า:{" "}
-          {inlineLink(`${G}/how-to-set-up-esim-japan`, `วิธีตั้งค่า eSIM สำหรับญี่ปุ่น${EN}`)}
+          {inlineLink("/th/guides/esim/how-to-set-up-esim-japan", "วิธีตั้งค่า eSIM สำหรับญี่ปุ่น")}
         </>
       ),
     },
@@ -481,7 +481,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
         "ข้อควรสังเกต 2 ข้อเมื่ออ่านตาราง แพ็กเกจที่มีอายุยาวกว่าทริปมักถูกกว่าแพ็กเกจที่พอดีกับทริป แพ็กเกจ 30 วันมักถูกกว่าแพ็กเกจ 7 วันที่มีปริมาณเท่ากัน จึงควรซื้อตามราคา ไม่ใช่ตามความพอดี และแบบไม่จำกัดจะคุ้มค่าก็ต่อเมื่อคุณใช้จริงมากกว่าปริมาณในคอลัมน์ที่ควรเผื่อมาก สำหรับทริป 7 วัน ส่วนต่างระหว่างแพ็กเกจปริมาณคงที่กับแบบไม่จำกัดเท่ากับค่าตั๋วรถไฟสองสามเที่ยว ซึ่งควรจ่ายเฉพาะเมื่อคุณแชร์เน็ตหรือดูสตรีมมิง",
         <>
           ซื้อก่อนเดินทาง ไม่ใช่ที่สนามบิน ติดตั้งโปรไฟล์ที่บ้านผ่าน Wi-Fi ของคุณเอง ปิดใช้งาน eSIM ไว้ก่อน แล้วเปิดใช้งานเมื่อเดินทางถึง{" "}
-          {inlineLink(`${G}/how-to-set-up-esim-japan`, `คู่มือตั้งค่า eSIM ทีละขั้นตอน${EN}`)} อธิบายการติดตั้ง และ{" "}
+          {inlineLink("/th/guides/esim/how-to-set-up-esim-japan", "คู่มือตั้งค่า eSIM ทีละขั้นตอน")} อธิบายการติดตั้ง และ{" "}
           {inlineLink(`${G}/japan-esim-2-weeks`, `คู่มือ 2 สัปดาห์${EN}`)} คำนวณเรื่อง 14 วันละเอียดกว่า
         </>,
       ],
@@ -747,7 +747,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       { href: `${G}/cheapest-esim-japan`, title: `eSIM ญี่ปุ่นที่ถูกที่สุด 2026: ตัวเลือกประหยัด${EN}` },
       { href: `${G}/airalo-vs-holafly-japan`, title: `Airalo กับ Holafly สำหรับญี่ปุ่น: อันไหนดีกว่า${EN}` },
       { href: `${G}/japan-esim-2-weeks`, title: `eSIM ญี่ปุ่น 2 สัปดาห์: ต้องใช้อินเทอร์เน็ตเท่าไร${EN}` },
-      { href: `${G}/how-to-set-up-esim-japan`, title: `วิธีซื้อ ติดตั้ง และเปิดใช้งาน eSIM ในญี่ปุ่น (2026)${EN}` },
+      { href: "/th/guides/esim/how-to-set-up-esim-japan", title: "วิธีตั้งค่า eSIM ญี่ปุ่น 2026: ซื้อ ติดตั้ง เปิดใช้งาน 5 ขั้นตอน" },
     ],
     banner: {
       title: "อยากได้ตัวเลือกที่ติดตั้งง่ายไหม",

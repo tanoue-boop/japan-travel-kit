@@ -312,8 +312,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
         <>
           最后核对：{d.prices}（套餐容量）；上限、热点和网络条款来自 {s.src("holafly")}、{s.src("sakura")}、{s.src("esimgo")}、{s.src("simbye")}
           和 {s.src("airalo")}（{d.spec}～{d.simbyeSpec}）以及 Klook 商品页（{d.klook}）。安装步骤：
-          {inlineLink("/guides/esim/how-to-set-up-esim-japan", "日本 eSIM 设置方法")}
-          {EN}。
+          {inlineLink("/zh-cn/guides/esim/how-to-set-up-esim-japan", "日本 eSIM 设置方法")}。
         </>
       ),
     },
@@ -468,8 +467,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
         "看这张表时注意两点。有效期比行程长的套餐往往比正好对应行程天数的套餐便宜，30 天的流量套餐经常比同样流量的 7 天版本便宜，所以按价格选购，不必拘泥于有效期与行程天数刚好一致。另外，只有实际用量明显超过预估流量时，选择无限流量套餐才划算：7 天行程中，流量套餐和无限流量的差价大约是两张电车票的钱，只有开热点或看视频直播时才值得多花。",
         <>
           在出发前买，不要在机场买。在家里用自己的 Wi-Fi 安装配置文件，先保持关闭，抵达后再打开。我们的{" "}
-          {inlineLink("/guides/esim/how-to-set-up-esim-japan", "eSIM 设置分步指南")}
-          {EN}介绍安装方法，{inlineLink("/guides/esim/japan-esim-2-weeks", "两周指南")}
+          {inlineLink("/zh-cn/guides/esim/how-to-set-up-esim-japan", "eSIM 设置分步指南")}介绍安装方法，{inlineLink("/guides/esim/japan-esim-2-weeks", "两周指南")}
           {EN}更详细地计算 14 天的用量。
         </>,
       ],
@@ -696,7 +694,7 @@ const make = (f: RedditFigures, s: SourceLinks): RedditCopy => {
       { href: "/guides/esim/cheapest-esim-japan", title: `日本最便宜的 eSIM 2026：经济之选${EN}` },
       { href: "/guides/esim/airalo-vs-holafly-japan", title: `日本 eSIM：Airalo 与 Holafly 哪个更好？${EN}` },
       { href: "/guides/esim/japan-esim-2-weeks", title: `日本 eSIM 两周：需要多少流量${EN}` },
-      { href: "/guides/esim/how-to-set-up-esim-japan", title: `日本 eSIM 怎么买、安装和启用（2026）${EN}` },
+      { href: "/zh-cn/guides/esim/how-to-set-up-esim-japan", title: "日本 eSIM 怎么设置？购买、安装、开通 5 步教程 2026" },
       { href: `${P}/japan-esim-unlimited`, title: "日本 eSIM 无限流量推荐 2026：每天价格与实际降速门槛" },
       { href: `${P}/japan-esim-price-tracker`, title: "日本 eSIM 网卡价格 2026：每 GB 和每天比较" },
     ],

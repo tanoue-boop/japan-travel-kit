@@ -188,6 +188,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/esim/best-pocket-wifi-japan",
       "/zh-tw/guides/esim/sakura-mobile-review",
       "/zh-tw/guides/esim/airalo-japan-review",
+      "/zh-tw/guides/esim/how-to-set-up-esim-japan",
       "/zh-tw/guides/money/japan-ski-travel-insurance",
       "/zh-tw/guides/money/best-travel-insurance-japan",
       "/zh-tw/guides/money/japan-travel-insurance",
@@ -382,6 +383,8 @@ const BLURBS: Record<string, string> = {
     "Sakura Mobile 評價：旅遊 eSIM ¥1,375 起，7 天 ¥4,620（每天 3 GB）或吃到飽 ¥5,775，SIM 卡 ¥3,850 起，可在成田、羽田、關西、福岡機場櫃檯領取。附日本門號的月租方案每月 ¥3,278 起，Trustpilot 4.8 分。",
   "/zh-tw/guides/esim/airalo-japan-review":
     "Airalo 日本 eSIM（Moshi Moshi）評價：使用 SoftBank 5G 網路，KDDI、Rakuten 為其他可用網路，僅提供數據服務。方案費用與 Simbye、Japan Wireless、Klook eSIM 比較，以及出發前的設定方式。",
+  "/zh-tw/guides/esim/how-to-set-up-esim-japan":
+    "日本 eSIM 設定教學：出發前線上購買，在家連上 Wi-Fi 掃描 QR Code 安裝（約 2 分鐘），抵達後開啟號碼與數據漫遊（約 30 秒）。另列 iPhone 與 Android 的 5 個步驟、機場與電器行購買比較，以及有訊號卻無法上網、APN 與電信業者鎖定的解決方式。",
   "/zh-tw/guides/money/japan-ski-travel-insurance":
     "日本滑雪旅遊保險推薦：SafetyWing Essential 4 週 US$62.72（10～39 歲），壓雪道內的滑雪與單板為基本保障，但不含雪道外與搜索救援；二世谷野雪區救援最低 ¥100,000 由本人負擔。另比較 World Nomads、Heymondo 與北海道親子滑雪的兒童條件。",
   "/zh-tw/guides/money/best-travel-insurance-japan":

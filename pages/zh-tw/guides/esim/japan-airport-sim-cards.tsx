@@ -430,7 +430,7 @@ export default function ZhTwJapanAirportSimCardsPage({ updated }: { updated: Pag
           <p className={styles.bodyText}>
             部分機場買得到，但價格比線上高：成田與關西的官網只列出實體 SIM 卡與分享器租借，羽田（第3航廈 eSIM GATE 販賣機，24 小時）、新千歲與福岡則列出 eSIM 販售，全部是自動販賣機（見下方五座機場比較表）。AnyFone JAPAN 官方公布的成田、羽田門市與販賣機價目表中也有 eSIM 方案，¥5,610 起（{CHECKED}確認）。另外還有兩種方式：Sakura Mobile 若事先訂購，可在機場領取櫃檯拿到 eSIM QR Code（領取前 3 天仍可修改訂單）；也可以在入境大廳連上羽田與關西列出的免費 WiFi，線上購買旅遊 eSIM。這兩種方式都比出發前在家安裝更費時，在家只需 QR Code 和家裡的 Wi-Fi。該裝哪一家，請見比較 7 款 eSIM 的 docomo、SoftBank 線路與天數價格的{" "}
             <Link href="/zh-tw/guides/esim/best-esim-japan" style={linkStyle}>日本 eSIM 推薦</Link>；{" "}
-            <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>eSIM 設定教學（英文）</Link>說明安裝步驟，{" "}
+            <Link href="/zh-tw/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>eSIM 設定教學</Link>說明安裝步驟，{" "}
             <Link href="/guides/esim/does-esim-work-in-japan" style={linkStyle}>eSIM 在日本能用嗎？（英文）</Link>說明哪些手機支援。
           </p>
         </section>

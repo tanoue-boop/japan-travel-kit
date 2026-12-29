@@ -1963,7 +1963,7 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
             { href: "/zh-tw/guides/esim/sakura-mobile-review", title: "Sakura Mobile 評價 2026：日本 eSIM 與 SIM 卡價格、可靠嗎？" },
             { href: "/zh-tw/guides/esim/japan-esim-unlimited", title: "日本 eSIM 吃到飽推薦 2026：每天價格與實際降速門檻" },
             { href: "/zh-tw/guides/esim/japan-esim-price-tracker", title: "日本 eSIM 網卡價格 2026：每 GB 與每天比較" },
-            { href: "/guides/esim/how-to-set-up-esim-japan", title: "在日本設定 eSIM 的方法（逐步教學）（英文）" },
+            { href: "/zh-tw/guides/esim/how-to-set-up-esim-japan", title: "日本 eSIM 設定教學 2026：購買、安裝、開通 5 步驟" },
             { href: "/guides/esim/japan-esim-iphone", title: "iPhone 用日本 eSIM 推薦（2026）：設定與推薦（英文）" },
             { href: "/guides/esim/airalo-vs-holafly-japan", title: "日本用 Airalo 還是 Holafly：哪個 eSIM 勝出？（英文）" },
           ]}

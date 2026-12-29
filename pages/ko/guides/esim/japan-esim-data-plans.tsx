@@ -374,7 +374,7 @@ const ko = (v: Values): DataPlansCopy => ({
         각 행은 업체 자체 안내를 {v.specs}에 확인한 것이고, 클룩 행은 {v.klookDate} 기준 상품 페이지 정보입니다. 아이폰에서는 설정 →
         셀룰러 → eSIM 추가에서 설치까지 약 2분이 걸립니다.{" "}
         <EnLink href="/guides/esim/japan-esim-iphone">아이폰 호환 기종과 설정 가이드{EN} →</EnLink> 안드로이드 메뉴는{" "}
-        <EnLink href="/guides/esim/how-to-set-up-esim-japan">일본 eSIM 설정 방법(단계별){EN}</EnLink>을 보세요.
+        <Link href="/ko/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>일본 eSIM 설정 방법(단계별)</Link>을 보세요.
       </>
     ),
   },
@@ -454,7 +454,7 @@ const ko = (v: Values): DataPlansCopy => ({
     { href: "/guides/esim/cheapest-esim-japan", title: "가장 싼 일본 eSIM 2026: 저가 추천(영어)" },
     { href: "/ko/guides/esim/japan-esim-unlimited", title: "일본 eSIM 무제한 추천 2026: 하루 가격과 실제 속도 제한" },
     { href: "/guides/esim/japan-esim-iphone", title: "아이폰용 일본 eSIM: 호환 기종과 설정 방법(영어)" },
-    { href: "/guides/esim/how-to-set-up-esim-japan", title: "일본 eSIM 구매, 설치, 개통 방법 2026(영어)" },
+    { href: "/ko/guides/esim/how-to-set-up-esim-japan", title: "일본 eSIM 설정 방법 2026: 구매, 설치, 개통 5단계" },
   ],
 });
 

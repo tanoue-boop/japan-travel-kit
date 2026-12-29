@@ -219,7 +219,7 @@ const ko = (f: TrackerFigures): TrackerCopy => {
           요금제는 총용량으로 비교할 수 없어 1 GB당 가격을 비워 두었습니다. 가격 외의 조건까지 보고 고르려면{" "}
           <Link href="/ko/guides/esim/best-esim-japan" className={linkCls}>일본 이심 추천</Link>에서 7일, 15일 가격과 함께 통신망,
           전화번호, 테더링을 비교하세요. eSIM을 처음 산다면 구매부터 개통까지 4단계를{" "}
-          <Link href="/guides/esim/how-to-set-up-esim-japan" className={linkCls}>일본 eSIM 설정 방법{EN}</Link>에 정리했습니다.
+          <Link href="/ko/guides/esim/how-to-set-up-esim-japan" className={linkCls}>일본 eSIM 설정 방법</Link>에 정리했습니다.
         </>
       ),
       table: {

@@ -931,8 +931,8 @@ export default function ThSakuraMobileReviewPage({ updated }: { updated: PageUpd
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             ขั้นตอนและค่า APN ตรวจสอบจากคู่มือตั้งค่า eSIM สำหรับนักท่องเที่ยวของ Sakura Mobile เมื่อ {OFFICIAL_CHECKED}{" "}
-            <Link href="/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>
-              คู่มือตั้งค่า eSIM ญี่ปุ่นแบบทั่วไป (ภาษาอังกฤษ) →
+            <Link href="/th/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>
+              คู่มือตั้งค่า eSIM ญี่ปุ่นแบบทั่วไป →
             </Link>
           </p>
         </section>

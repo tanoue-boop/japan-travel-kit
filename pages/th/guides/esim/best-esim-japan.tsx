@@ -1247,7 +1247,7 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
             { href: "/th/guides/esim/sakura-mobile-review", title: "รีวิว Sakura Mobile 2026: ราคา eSIM และซิมการ์ดญี่ปุ่น เชื่อถือได้ไหม" },
             { href: "/th/guides/esim/japan-esim-unlimited", title: "eSIM ญี่ปุ่น ไม่จำกัด 2026: ราคาต่อวันและเกณฑ์ลดความเร็วจริง" },
             { href: "/th/guides/esim/japan-esim-price-tracker", title: "eSIM ญี่ปุ่น เปรียบเทียบราคา 2026: ราคาต่อ GB และต่อวัน" },
-            { href: "/guides/esim/how-to-set-up-esim-japan", title: "วิธีตั้งค่า eSIM ในญี่ปุ่น (ทีละขั้นตอน) (ภาษาอังกฤษ)" },
+            { href: "/th/guides/esim/how-to-set-up-esim-japan", title: "วิธีตั้งค่า eSIM ญี่ปุ่น 2026: ซื้อ ติดตั้ง เปิดใช้งาน 5 ขั้นตอน" },
             { href: "/guides/esim/japan-esim-iphone", title: "eSIM ญี่ปุ่นที่ดีที่สุดบน iPhone (2026): ตั้งค่าและตัวเลือก (ภาษาอังกฤษ)" },
             { href: "/guides/esim/airalo-vs-holafly-japan", title: "Airalo vs Holafly สำหรับญี่ปุ่น: eSIM ไหนชนะ? (ภาษาอังกฤษ)" },
           ]}

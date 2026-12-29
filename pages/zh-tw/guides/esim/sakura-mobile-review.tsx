@@ -900,8 +900,8 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             步驟與 APN 設定值於 {OFFICIAL_CHECKED}從 Sakura Mobile 旅遊 eSIM 設定說明確認。{" "}
-            <Link href="/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>
-              日本 eSIM 設定完整教學（英文）→
+            <Link href="/zh-tw/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>
+              日本 eSIM 設定完整教學 →
             </Link>
           </p>
         </section>

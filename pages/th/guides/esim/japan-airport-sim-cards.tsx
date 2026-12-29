@@ -431,7 +431,7 @@ export default function ThJapanAirportSimCardsPage({ updated }: { updated: PageU
             ซื้อได้ที่สนามบินบางแห่ง แต่มีราคาแพงกว่าการซื้อออนไลน์ หน้าข้อมูลของนาริตะและคันไซมีแต่ซิมการ์ดและการเช่าเราเตอร์ ส่วนฮาเนดะ (ตู้ eSIM GATE ที่อาคาร 3 เปิด 24 ชั่วโมง) นิวชิโตเสะ และฟุกุโอกะระบุการขาย eSIM ทั้งหมดผ่านตู้ (ดูตาราง 5 สนามบินด้านล่าง) ตารางราคาร้านและตู้ที่นาริตะและฮาเนดะของ AnyFone JAPAN เองมีแพ็กเกจ eSIM เริ่มที่ ¥5,610 (ตรวจสอบเมื่อ {CHECKED}) ยังมีอีก 2 วิธี คือ Sakura Mobile จะมอบ QR code ของ eSIM ที่เคาน์เตอร์รับในสนามบินหากสั่งไว้ล่วงหน้า (แก้ไขคำสั่งซื้อได้จนถึง 3 วันก่อนรับ) และซื้อ eSIM ท่องเที่ยวออนไลน์ในห้องผู้โดยสารขาเข้าผ่าน WiFi ฟรีที่ฮาเนดะและคันไซระบุไว้ ทั้ง 2 วิธีใช้เวลามากกว่าการติดตั้ง eSIM ที่บ้าน ซึ่งใช้เพียง QR Code และ WiFi ที่บ้าน หากต้องการเลือกว่าจะใช้ eSIM ของผู้ให้บริการรายใด ดูข้อมูลเปรียบเทียบผู้ให้บริการทั้ง 6 รายได้ที่{" "}
             <Link href="/th/guides/esim/best-esim-japan" style={linkStyle}>eSIM ญี่ปุ่น</Link>{" "}
             ขั้นตอนติดตั้งอยู่ใน{" "}
-            <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>คู่มือตั้งค่า eSIM (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>คู่มือตั้งค่า eSIM</Link>{" "}
             และรุ่นโทรศัพท์ที่รองรับอยู่ใน{" "}
             <Link href="/guides/esim/does-esim-work-in-japan" style={linkStyle}>eSIM ใช้ในญี่ปุ่นได้ไหม? (ภาษาอังกฤษ)</Link>
           </p>

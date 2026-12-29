@@ -1437,7 +1437,7 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
             { href: "/ko/guides/esim/sakura-mobile-review", title: "사쿠라 모바일 후기 2026: Sakura Mobile eSIM·SIM 카드 가격, 믿을 만할까?" },
             { href: "/ko/guides/esim/japan-esim-unlimited", title: "일본 eSIM 무제한 추천 2026: 하루 가격과 실제 속도 제한" },
             { href: "/ko/guides/esim/japan-esim-price-tracker", title: "일본 eSIM 가격 비교 2026: 1 GB당 가격과 하루 가격" },
-            { href: "/guides/esim/how-to-set-up-esim-japan", title: "일본에서 eSIM 설정하는 법(단계별)(영어)" },
+            { href: "/ko/guides/esim/how-to-set-up-esim-japan", title: "일본 eSIM 설정 방법 2026: 구매, 설치, 개통 5단계" },
             { href: "/guides/esim/japan-esim-iphone", title: "아이폰용 일본 eSIM 추천(2026): 설정과 추천(영어)" },
             { href: "/guides/esim/airalo-vs-holafly-japan", title: "일본에서 Airalo vs Holafly: 어느 eSIM이 더 나을까?(영어)" },
           ]}

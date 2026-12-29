@@ -216,7 +216,7 @@ const zhCn = (f: TrackerFigures): TrackerCopy => {
           价格留空。如果想比较价格以外的条件再决定买哪一家，{" "}
           <Link href="/zh-cn/guides/esim/best-esim-japan" className={linkCls}>日本eSIM推荐</Link>把运营商网络、电话号码和热点共享与 7 天、15
           天价格并列比较。第一次购买吗？从购买到开通的 4 个步骤整理在{" "}
-          <Link href="/guides/esim/how-to-set-up-esim-japan" className={linkCls}>日本 eSIM 设置教程{EN}</Link>。
+          <Link href="/zh-cn/guides/esim/how-to-set-up-esim-japan" className={linkCls}>日本 eSIM 设置教程</Link>。
         </>
       ),
       table: {

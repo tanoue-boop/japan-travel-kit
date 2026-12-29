@@ -260,6 +260,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/esim/japan-esim-price-tracker",
           "/zh-tw/guides/esim/best-esim-japan-reddit",
           "/zh-tw/guides/esim/japan-esim-data-plans",
+          "/zh-tw/guides/esim/how-to-set-up-esim-japan",
           "/zh-tw/guides/esim/sakura-mobile-review",
           "/zh-tw/guides/esim/airalo-japan-review",
           "/zh-tw/guides/money/japan-ski-travel-insurance",
@@ -498,6 +499,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Reddit 網友評價常提到的 Airalo、Holafly、eSIM Go 等 8 家日本 eSIM，以官網 7 天價格比較推薦理由、網路、吃到飽每日高速流量與注意事項，並列出 docomo、SoftBank、KDDI 網路的差別。",
       "/zh-tw/guides/esim/japan-esim-data-plans":
         "日本 eSIM 方案比較：每天約 1 GB（3 天 3 GB、1 週 7 GB、2 週 14 GB），看影片、熱點分享或遠距工作才需要吃到飽。依使用方式選方案，並比較僅限上網、附日本門號與月租方案。",
+      "/zh-tw/guides/esim/how-to-set-up-esim-japan":
+        "日本 eSIM 設定教學：出發前線上購買，在家連上 Wi-Fi 掃描 QR Code 安裝（約 2 分鐘），抵達後開啟號碼與數據漫遊（約 30 秒）。另列 iPhone 與 Android 的 5 個步驟、機場與電器行購買比較，以及有訊號卻無法上網、APN 與電信業者鎖定的解決方式。",
     },
     englishTitle: "還沒翻譯的部分",
     englishIntro:
@@ -671,6 +674,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/esim/japan-esim-price-tracker",
           "/zh-cn/guides/esim/best-esim-japan-reddit",
           "/zh-cn/guides/esim/japan-esim-data-plans",
+          "/zh-cn/guides/esim/how-to-set-up-esim-japan",
           "/zh-cn/guides/esim/sakura-mobile-review",
           "/zh-cn/guides/esim/airalo-japan-review",
           "/zh-cn/guides/money/japan-ski-travel-insurance",
@@ -909,6 +913,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Reddit 网友常提的 Airalo、Holafly、eSIM Go 等 8 家日本 eSIM 上网卡，按官网 7 天价格对比推荐理由、网络、无限流量每天的高速流量和注意事项，并说明 docomo、SoftBank、KDDI 网络的区别。",
       "/zh-cn/guides/esim/japan-esim-data-plans":
         "日本 eSIM 流量套餐对比：每天约 1 GB（3 天 3 GB、1 周 7 GB、2 周 14 GB），看视频、共享网络或远程办公才需要无限流量。按使用方式选择套餐，并对比仅限上网、带日本手机号码与月租套餐。",
+      "/zh-cn/guides/esim/how-to-set-up-esim-japan":
+        "日本 eSIM 怎么设置：出发前在线购买，在家连上 Wi-Fi 扫描二维码安装（约 2 分钟），到达后启用线路并打开数据漫游（约 30 秒）。另列 iPhone 和 Android 的 5 个步骤、机场和电器店购买对比，以及有信号却不能上网、APN 和运营商锁的解决方法。",
     },
     englishTitle: "尚未推出中文版的内容",
     englishIntro:
@@ -1048,6 +1054,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/esim/japan-esim-price-tracker",
           "/ko/guides/esim/best-esim-japan-reddit",
           "/ko/guides/esim/japan-esim-data-plans",
+          "/ko/guides/esim/how-to-set-up-esim-japan",
           "/ko/guides/esim/sakura-mobile-review",
           "/ko/guides/esim/airalo-japan-review",
           "/ko/guides/money/japan-ski-travel-insurance",
@@ -1320,6 +1327,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "레딧(Reddit)에서 자주 거론되는 Airalo·Holafly·eSIM Go 등 일본 eSIM 8곳을 공식 7일 가격으로 비교했습니다. 추천 이유, 통신망, 무제한의 하루 고속 데이터, 주의할 점과 docomo·SoftBank·KDDI의 차이를 정리했습니다.",
       "/ko/guides/esim/japan-esim-data-plans":
         "일본 eSIM 데이터 요금제 비교: 하루 약 1 GB(3일 3 GB, 1주일 7 GB, 2주 14 GB)이며, 동영상, 테더링, 원격 근무를 할 때만 무제한이 필요합니다. 사용 방식별 요금제와 데이터 전용, 일본 전화번호, 월 요금제를 비교했습니다.",
+      "/ko/guides/esim/how-to-set-up-esim-japan":
+        "일본 eSIM 설정 방법: 출국 전에 온라인으로 구매하고 집에서 Wi-Fi로 QR 코드를 스캔해 설치(약 2분)한 뒤, 도착하면 회선과 데이터 로밍을 켭니다(약 30초). 아이폰과 안드로이드 5단계, 공항과 전자제품 매장 구매 비교, 신호는 잡히는데 인터넷이 안 될 때와 APN, 이동통신사 잠금 해결 방법도 정리했습니다.",
     },
     englishTitle: "아직 번역되지 않은 부분",
     englishIntro:
@@ -1449,6 +1458,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/esim/japan-esim-price-tracker",
           "/th/guides/esim/best-esim-japan-reddit",
           "/th/guides/esim/japan-esim-data-plans",
+          "/th/guides/esim/how-to-set-up-esim-japan",
           "/th/guides/esim/sakura-mobile-review",
           "/th/guides/esim/airalo-japan-review",
           "/th/guides/money/japan-ski-travel-insurance",
@@ -1717,6 +1727,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "รีวิวจาก Reddit: eSIM ญี่ปุ่น 8 ราย เช่น Airalo, Holafly, eSIM Go เปรียบเทียบด้วยราคา 7 วันจากเว็บไซต์ทางการ พร้อมเหตุผลที่ถูกแนะนำ เครือข่าย ความเร็วสูงต่อวันของแพ็กเกจไม่จำกัด ข้อควรระวัง และความต่างของ docomo, SoftBank, KDDI",
       "/th/guides/esim/japan-esim-data-plans":
         "เปรียบเทียบแพ็กเกจ eSIM ญี่ปุ่น: ใช้วันละประมาณ 1 GB (3 วัน 3 GB, 1 สัปดาห์ 7 GB, 2 สัปดาห์ 14 GB) ต้องใช้แบบไม่จำกัดเฉพาะเมื่อดูวิดีโอ แชร์อินเทอร์เน็ต หรือทำงานทางไกล พร้อมเปรียบเทียบแบบอินเทอร์เน็ตอย่างเดียว แบบมีเบอร์ญี่ปุ่น และแบบรายเดือน",
+      "/th/guides/esim/how-to-set-up-esim-japan":
+        "วิธีตั้งค่า eSIM ญี่ปุ่น: ซื้อออนไลน์ก่อนเดินทาง ติดตั้งด้วยคิวอาร์โค้ดผ่าน Wi-Fi ที่บ้าน (ประมาณ 2 นาที) แล้วเปิดใช้สายและดาต้าโรมมิ่งเมื่อเดินทางถึง (ประมาณ 30 วินาที) พร้อม 5 ขั้นตอนบน iPhone และ Android การซื้อที่สนามบินเทียบกับร้านเครื่องใช้ไฟฟ้า และวิธีแก้เมื่อมีสัญญาณแต่ใช้อินเทอร์เน็ตไม่ได้ APN และการติดล็อกเครือข่าย",
     },
     englishTitle: "ส่วนที่ยังไม่ได้แปล",
     englishIntro:

@@ -327,7 +327,7 @@ const th = (v: Values): DataPlansCopy => ({
     headers: ["ผู้ให้บริการ", "อายุการใช้งานเริ่มนับเมื่อ", "จึงควรติดตั้ง…", "ตรวจสอบเมื่อ"],
     note: (
       <>
-        แต่ละแถวเป็นข้อความของผู้ให้บริการเอง ตรวจสอบเมื่อ {v.specs} แถว Klook มาจากข้อมูลหน้าสินค้าเมื่อ {v.klookDate} บน iPhone การติดตั้งใช้เวลาประมาณ 2 นาทีที่ การตั้งค่า → เซลลูลาร์ → เพิ่ม eSIM ดู <EnLink href="/guides/esim/japan-esim-iphone">คู่มือรุ่นที่รองรับและการตั้งค่าบน iPhone{EN} →</EnLink> เมนูของ Android ดูได้ที่ <EnLink href="/guides/esim/how-to-set-up-esim-japan">วิธีตั้งค่า eSIM ญี่ปุ่นทีละขั้นตอน{EN}</EnLink>
+        แต่ละแถวเป็นข้อความของผู้ให้บริการเอง ตรวจสอบเมื่อ {v.specs} แถว Klook มาจากข้อมูลหน้าสินค้าเมื่อ {v.klookDate} บน iPhone การติดตั้งใช้เวลาประมาณ 2 นาทีที่ การตั้งค่า → เซลลูลาร์ → เพิ่ม eSIM ดู <EnLink href="/guides/esim/japan-esim-iphone">คู่มือรุ่นที่รองรับและการตั้งค่าบน iPhone{EN} →</EnLink> เมนูของ Android ดูได้ที่ <Link href="/th/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>วิธีตั้งค่า eSIM ญี่ปุ่นทีละขั้นตอน</Link>
       </>
     ),
   },
@@ -392,7 +392,7 @@ const th = (v: Values): DataPlansCopy => ({
     { href: "/guides/esim/cheapest-esim-japan", title: "eSIM ญี่ปุ่นราคาถูกที่สุด 2026 (ภาษาอังกฤษ)" },
     { href: "/th/guides/esim/japan-esim-unlimited", title: "eSIM ญี่ปุ่น ไม่จำกัด 2026: ราคาต่อวันและเกณฑ์ลดความเร็วจริง" },
     { href: "/guides/esim/japan-esim-iphone", title: "eSIM ญี่ปุ่นสำหรับ iPhone: รุ่นที่รองรับและวิธีตั้งค่า (ภาษาอังกฤษ)" },
-    { href: "/guides/esim/how-to-set-up-esim-japan", title: "วิธีซื้อ ติดตั้ง และเปิดใช้งาน eSIM ญี่ปุ่น 2026 (ภาษาอังกฤษ)" },
+    { href: "/th/guides/esim/how-to-set-up-esim-japan", title: "วิธีตั้งค่า eSIM ญี่ปุ่น 2026: ซื้อ ติดตั้ง เปิดใช้งาน 5 ขั้นตอน" },
   ],
 });
 
