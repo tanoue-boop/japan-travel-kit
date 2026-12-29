@@ -19,7 +19,7 @@ import {
 } from "../lib/hotel-stay";
 import { tripcomHotelListUrl, tripcomSub1 } from "../lib/tripcom-links";
 import { agodaCityUrl } from "../lib/agoda-links";
-import type { Locale } from "../lib/i18n";
+import { pairFor, routeOf, type Locale } from "../lib/i18n";
 
 /**
  * "Where to stay in {city}" — 2 to 4 areas, each with its station, one line on why,
@@ -58,6 +58,8 @@ type Copy = {
   tripcom: string;
   station: string;
   guide: (city: string) => string;
+  /** The same link when the edition has its own where-to-stay page (no English mark). */
+  guideLocal?: (city: string) => string;
   note: string;
   /** Translated pages (A45): the two equal buttons, Agoda first. */
   agodaBtn?: string;
@@ -83,6 +85,7 @@ const COPY: Record<Locale, Copy> = {
     tripcom: "在 Trip.com 比較價格 →",
     station: "車站",
     guide: (c) => `${c}住宿區域完整指南（英文）`,
+    guideLocal: (c) => `${c}住宿區域完整指南`,
     note: "飯店連結將導向 Klook 該區域的搜尋結果或 Trip.com 該城市的飯店清單，若透過連結預訂，我們會獲得分潤，您無須因此支付額外費用。房價與空房狀況以各網站顯示為準。",
     agodaBtn: "Agoda 飯店 →",
     klookBtn: "Klook 飯店 →",
@@ -95,6 +98,7 @@ const COPY: Record<Locale, Copy> = {
     tripcom: "在 Trip.com 比较价格 →",
     station: "车站",
     guide: (c) => `${c}住宿区域选择指南（英文）`,
+    guideLocal: (c) => `${c}住宿区域选择指南`,
     note: "酒店链接前往 Klook 该区域的搜索结果或 Trip.com 该城市的酒店列表，为推广联盟链接。如果你通过这些链接预订，我们可能获得佣金，你无需支付额外费用。房价及空房情况以各网站公布的信息为准。",
     agodaBtn: "Agoda 酒店 →",
     klookBtn: "Klook 酒店 →",
@@ -107,6 +111,7 @@ const COPY: Record<Locale, Copy> = {
     tripcom: "Trip.com에서 가격 비교 →",
     station: "역",
     guide: (c) => `${c} 숙소 위치 선택 가이드 자세히 보기(영어)`,
+    guideLocal: (c) => `${c} 숙소 위치 선택 가이드 자세히 보기`,
     note: "호텔 링크는 해당 지역의 클룩 검색 결과 또는 해당 도시의 Trip.com 호텔 목록으로 연결되며, 추가 비용 없이 저희가 수수료를 받습니다. 숙박 요금과 예약 가능한 객실 정보는 각 사이트의 정보를 기준으로 합니다.",
     agodaBtn: "아고다 호텔 →",
     klookBtn: "클룩 호텔 →",
@@ -119,6 +124,7 @@ const COPY: Record<Locale, Copy> = {
     tripcom: "เปรียบเทียบราคาบน Trip.com →",
     station: "สถานี",
     guide: (c) => `วิธีเลือกย่านที่พักใน${c}แบบละเอียด (ภาษาอังกฤษ)`,
+    guideLocal: (c) => `วิธีเลือกย่านที่พักใน${c}แบบละเอียด`,
     note: "ลิงก์โรงแรมไปที่หน้าค้นหาของ Klook สำหรับย่านนั้น หรือรายการโรงแรมของ Trip.com ในเมืองนั้น ซึ่งจ่ายค่าคอมมิชชันให้เราโดยคุณไม่ต้องจ่ายเพิ่ม ราคาและจำนวนห้องพักที่ว่างเป็นไปตามข้อมูลที่แสดงบนแต่ละเว็บไซต์",
     agodaBtn: "ดูโรงแรมบน Agoda →",
     klookBtn: "ดูโรงแรมบน Klook →",
@@ -164,6 +170,12 @@ export default function HotelStayBlock({ city, areas, heading, intro, locale, as
   // Translated pages get Agoda and Klook as two equal buttons (task jtk-20261209-A45);
   // English pages keep the Klook card with Trip.com under it, unchanged.
   const withAgoda = loc !== "en" && keys.some((k) => HOTEL_AREA_AGODA[k]);
+  // The where-to-stay guide in the reader's edition when it has one (task jtk-20261230-TR03, Hakuba
+  // first); otherwise the English page, labelled as English.
+  const guidePair = def.guide && loc !== "en" ? pairFor(def.guide) : null;
+  const guideLocal = guidePair ? routeOf(guidePair, loc) : null;
+  const guideHref = guideLocal ?? def.guide;
+  const guideLabel = guideLocal && copy.guideLocal ? copy.guideLocal(cityName) : copy.guide(cityName);
   return (
     <section className={styles.bodySection} data-placement="hotel-stay" data-product-type="hotel">
       <span className={styles.sectionLabel}>{copy.label}</span>
@@ -251,9 +263,13 @@ export default function HotelStayBlock({ city, areas, heading, intro, locale, as
       {mapKey && <Stay22Map address={HOTEL_AREA_MAP[mapKey]} label={pickText(HOTEL_AREAS[mapKey].name, loc)} locale={loc} />}
       {(def.guide || def.extra) && (
         <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.9rem" }}>
-          {def.guide && (
-            <Link href={def.guide} style={{ color: "var(--accent)", fontWeight: 600 }}>
-              {copy.guide(cityName)} →
+          {guideHref && (
+            <Link
+              href={guideHref}
+              hrefLang={loc !== "en" && !guideLocal ? "en" : undefined}
+              style={{ color: "var(--accent)", fontWeight: 600 }}
+            >
+              {guideLabel} →
             </Link>
           )}
           {def.guide && def.extra && <br />}

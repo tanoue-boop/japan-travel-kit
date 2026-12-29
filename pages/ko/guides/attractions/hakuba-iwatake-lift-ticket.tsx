@@ -167,7 +167,7 @@ export default function KoHakubaIwatakeLiftTicketPage({ updated }: { updated: Pa
             <>
               <p className={styles.bodyText}>
                 이와타케 신덴의 료칸은 슬로프 기슭에 있고, 핫포와 하쿠바역 주변은 셔틀버스로 이동해야 하지만 식당이 더 많습니다. 지역별 숙소 정보는{" "}
-                <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>하쿠바 숙박 지역 가이드(영어)</Link>를 참고하세요.
+                <Link href="/ko/guides/attractions/where-to-stay-in-hakuba" style={linkStyle}>하쿠바 숙박 지역 가이드</Link>를 참고하세요.
               </p>
               <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
                 <KlookLink href={klookFor(hakubaHotelsUrl, LOCALE)} {...kBtn} className={styles.verdictBtn}>
@@ -232,7 +232,7 @@ export default function KoHakubaIwatakeLiftTicketPage({ updated }: { updated: Pa
       related={[
         { href: "/ko/guides/attractions/hakuba-happo-one-lift-ticket", title: "하쿠바 핫포오네 리프트권 2026-27" },
         { href: "/ko/guides/attractions/tsugaike-kogen-lift-ticket", title: "쓰가이케 리프트권 요금" },
-        { href: "/guides/attractions/where-to-stay-in-hakuba", title: "하쿠바 숙소 지역(영어)" },
+        { href: "/ko/guides/attractions/where-to-stay-in-hakuba", title: "하쿠바 숙소 추천 2026-27: 스키 지역별 위치와 가격" },
         { href: "/guides/attractions/hakuba-ski-tours", title: "하쿠바 스키 투어(영어)" },
       ]}
       banner={{

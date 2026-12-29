@@ -1881,6 +1881,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Hakuba Goryu บัตรลิฟต์สกี ราคา 2026-27 วันละ ¥10,000",
     thLabel: "บัตรลิฟต์สกี Hakuba Goryu",
   },
+  // Added 2026-12-30 (task jtk-20261230-TR03): Where to stay in Hakuba (English page 561 GSC impressions in
+  // 28 days, ski season). Titles lead with each market's phrasing, checked 29 Dec 2026: 하쿠바 숙소 추천
+  // (livejapan.com/ko, yeogi.com), 白馬住宿推薦 (livejapan.com/zh-tw), 白马住宿推荐 (snowmonkeyresorts.com/zh-hans,
+  // japanican zh-cn), ที่พักฮาคุบะ (todolist-japan.com/th, booking.com th).
+  {
+    en: "/guides/attractions/where-to-stay-in-hakuba",
+    zhTw: "/zh-tw/guides/attractions/where-to-stay-in-hakuba",
+    zhTitle: "白馬住宿推薦 2026-27：滑雪住哪區、價格與接駁巴士",
+    zhLabel: "白馬住宿推薦",
+    zhCn: "/zh-cn/guides/attractions/where-to-stay-in-hakuba",
+    zhCnTitle: "白马住宿推荐 2026-27：滑雪住哪个区域、价格与接驳巴士",
+    zhCnLabel: "白马住宿推荐",
+    ko: "/ko/guides/attractions/where-to-stay-in-hakuba",
+    koTitle: "하쿠바 숙소 추천 2026-27: 스키 지역별 위치와 가격",
+    koLabel: "하쿠바 숙소 추천",
+    th: "/th/guides/attractions/where-to-stay-in-hakuba",
+    thTitle: "ที่พักฮาคุบะ 2026-27: เลือกย่านพักสกี ราคา และรถรับส่ง",
+    thLabel: "ที่พักฮาคุบะ",
+  },
   // Added 2026-12-13 (task jtk-20261213-TR01): JR Sapporo-Furano Area Pass (English page 447 GSC impressions
   // in 28 days, winter in Furano and Asahikawa). Titles lead with 삿포로-후라노 지역 패스 (the task's Korean search
   // term; JR Hokkaido's Korean page writes 에리어 패스, named in the answer), 札幌-富良野區域鐵路周遊券 and

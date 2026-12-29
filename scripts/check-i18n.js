@@ -808,6 +808,15 @@ const SEARCH_TERMS = {
   },
   // Added 2026-12-13 (TR03): the task's market terms — 하쿠바 고류 리프트권 (Naver / Google Korea), 白馬五龍纜車票
   // (Taiwan / Hong Kong), 白马五龙缆车票 (Singapore / Malaysia), Hakuba Goryu บัตรลิฟต์สกี (Thailand).
+  // Added 2026-12-30 (TR03): where to stay in Hakuba, checked 29 Dec 2026 — 하쿠바 숙소 추천 (livejapan.com/ko,
+  // yeogi.com), 白馬住宿推薦 (livejapan.com/zh-tw), 白马住宿推荐 (snowmonkeyresorts.com/zh-hans, japanican),
+  // ที่พักฮาคุบะ (todolist-japan.com/th, booking.com th).
+  "/guides/attractions/where-to-stay-in-hakuba": {
+    "zh-tw": "白馬住宿推薦",
+    "zh-cn": "白马住宿推荐",
+    ko: "하쿠바 숙소 추천",
+    th: "ที่พักฮาคุบะ",
+  },
   "/guides/attractions/hakuba-goryu-47-lift-ticket": {
     "zh-tw": "白馬五龍纜車票",
     "zh-cn": "白马五龙缆车票",

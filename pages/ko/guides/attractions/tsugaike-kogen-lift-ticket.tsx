@@ -128,7 +128,7 @@ export default function KoTsugaikeKogenLiftTicketPage({ updated }: { updated: Pa
         <p className={styles.bodyText}>
           도쿄와 다른 스키장에서 츠가이케까지 가는 방법은 <Link href="/guides/attractions/hakuba-ski-tours" hrefLang="en" style={linkStyle}>하쿠바 스키 투어(영어)</Link>와{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>일본 스키 여행 일정(영어)</Link>을 보세요. 츠가이케나 다른 스키장 근처 숙소는{" "}
-          <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>하쿠바 숙소 지역(영어)</Link>을 참고하세요. 나가노현의 다른 스키장은{" "}
+          <Link href="/ko/guides/attractions/where-to-stay-in-hakuba" style={linkStyle}>하쿠바 숙소 지역</Link>을 참고하세요. 나가노현의 다른 스키장은{" "}
           <Link href="/guides/attractions/nozawa-onsen-ski" hrefLang="en" style={linkStyle}>노자와 온천 스키장 가이드(영어)</Link>, 바로 남쪽 스키장은{" "}
           <Link href="/ko/guides/attractions/hakuba-iwatake-lift-ticket" style={linkStyle}>하쿠바 이와타케 리프트권 요금</Link>을 보세요. 출발 전에는{" "}
           <Link href="/ko/guides/money/japan-ski-travel-insurance" style={linkStyle}>일본 스키 여행자 보험</Link>도 확인하세요.

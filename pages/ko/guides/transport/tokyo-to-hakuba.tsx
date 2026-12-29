@@ -253,7 +253,7 @@ export default function KoTokyoToHakubaPage({ updated }: { updated: PageUpdated 
               <p className={styles.bodyText}>
                 <strong>네. 바스타 신주쿠에서 5시간 13분 걸립니다.</strong> 알피코·게이오 고속버스는 겨울(2026년 12월 5일~2027년 3월 31일)에 하루 최대 6편 운행하며 하쿠바 고류, 하쿠바초, 스노피크 랜드 스테이션, 핫포 버스터미널에 정차합니다. 7:35 버스는 12:48에 핫포에 도착합니다. 겨울 정액 요금은 월~목요일 ¥6,400, 금요일과 공휴일 전날 ¥6,800, 주말 ¥7,200, 성수기(12월 25일~1월 3일, 2월 11~14일, 2월 20~23일) ¥7,800이고, 웹으로 예약하면 ¥6,600부터 날짜에 따라 요금이 달라집니다. 23:05 야간버스(핫포 5:50 도착)는 ¥2,000 더 비싸며 <strong>스키와 스노보드를 실을 수 없습니다</strong>. 알피코는 미리 택배로 보내라고 안내합니다. 좌석은 1개월 전부터, 웹에서는 4:00부터 예약할 수 있습니다. 겨울에는 하쿠바 이와타케와 츠가이케까지 가지 않습니다(이 정류장은 봄~가을 시간표에만 있음). 겨울에{" "}
                 <Link href="/ko/guides/attractions/hakuba-iwatake-lift-ticket" style={linkStyle}>하쿠바 이와타케</Link>로 간다면 나가노 버스가 하쿠바 이와타케 마운틴 리조트에 정차합니다. 핫포에서 다른 스키장으로 가는 셔틀버스는{" "}
-                <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>하쿠바 숙소 지역(영어)</Link>에 정리했습니다.
+                <Link href="/ko/guides/attractions/where-to-stay-in-hakuba" style={linkStyle}>하쿠바 숙소 지역</Link>에 정리했습니다.
               </p>
               <p className={styles.bodyText} style={note}>
                 최종 확인: {CHECKED}. {src(ALPICO_SHINJUKU_URL, "알피코, 신주쿠~하쿠바 고속버스")}, {src(ALPICO_BAGS_URL, "알피코, 스키와 스노보드")}.
@@ -330,7 +330,7 @@ export default function KoTokyoToHakubaPage({ updated }: { updated: PageUpdated 
             <>
               <p className={styles.bodyText}>
                 <strong>겨울에는 예약해야 합니다.</strong> 2026년 12월 12일부터 2027년 3월 26일까지 나가노와 하쿠바 사이의 알피코 버스는 모두 예약제이며, 알피코는 예약이 없으면 탑승하지 못할 수 있다고 안내합니다. 예약은 2개월 전 4:00부터 시작해 첫 정류장 출발 30분 전에 마감됩니다. 직행버스는 70분, 다른 버스는 최대 2시간 5분이 걸리고 버스에 화장실은 없습니다. 요금은 하쿠바 고류, 하쿠바역, 핫포 버스터미널, 하쿠바 이와타케 마운틴 리조트까지 ¥3,500, 츠가이케까지 ¥3,800입니다. 어느 정류장을 예약할지는 숙소에 따라 다릅니다.{" "}
-                <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>하쿠바 숙소 지역(영어)</Link>을 보세요. 리프트권과 패키지는{" "}
+                <Link href="/ko/guides/attractions/where-to-stay-in-hakuba" style={linkStyle}>하쿠바 숙소 지역</Link>을 보세요. 리프트권과 패키지는{" "}
                 <Link href="/guides/attractions/hakuba-ski-tours" hrefLang="en" style={linkStyle}>하쿠바 스키 투어(영어)</Link>에, 도착 후 날짜별 일정은 5일짜리{" "}
                 <Link href="/guides/attractions/hakuba-5-day-ski-itinerary" hrefLang="en" style={linkStyle}>하쿠바 스키 일정(영어)</Link>에 있습니다. 갈라유자와, 나에바처럼 하쿠바보다 도쿄에서 가까운 스키장은{" "}
                 <Link href="/guides/attractions/best-ski-resorts-japan" hrefLang="en" style={linkStyle}>일본 스키장 추천(영어)</Link> 비교표에 정리했습니다.
@@ -406,7 +406,7 @@ export default function KoTokyoToHakubaPage({ updated }: { updated: PageUpdated 
         },
       ]}
       related={[
-        { href: "/guides/attractions/where-to-stay-in-hakuba", title: "하쿠바 숙소 지역(영어)" },
+        { href: "/ko/guides/attractions/where-to-stay-in-hakuba", title: "하쿠바 숙소 추천 2026-27: 스키 지역별 위치와 가격" },
         { href: "/guides/attractions/hakuba-ski-tours", title: "하쿠바 스키 투어(영어)" },
         { href: "/ko/guides/attractions/hakuba-happo-one-lift-ticket", title: "하쿠바 핫포오네 리프트권 2026-27: 1일 ¥9,800" },
         { href: "/ko/guides/attractions/hakuba-goryu-47-lift-ticket", title: "하쿠바 고류·47 리프트권 2026-27" },

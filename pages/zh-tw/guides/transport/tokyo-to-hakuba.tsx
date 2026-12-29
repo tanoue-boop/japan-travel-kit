@@ -249,7 +249,7 @@ export default function ZhTwTokyoToHakubaPage({ updated }: { updated: PageUpdate
               <p className={styles.bodyText}>
                 <strong>有，從新宿高速巴士總站（Busta Shinjuku）出發，5 小時 13 分。</strong>Alpico 與京王的高速巴士冬季（2026 年 12 月 5 日至 2027 年 3 月 31 日）每天最多 6 班，停靠白馬五龍、白馬町、Snow Peak Land Station 與八方巴士總站；7:35 的班次 12:48 抵達八方。冬季固定票價為週一至週四 ¥6,400、週五與假日前一天 ¥6,800、週末 ¥7,200、旺季（12 月 25 日～1 月 3 日、2 月 11～14 日、2 月 20～23 日）¥7,800；在網路上購票則是 ¥6,600 起的浮動票價。23:05 的夜間巴士（八方 5:50 抵達）貴 ¥2,000，且<strong>不能託運雙板與單板</strong>，Alpico 建議先寄送。座位於一個月前開放，網路從 4:00 開始。冬季巴士不開到白馬岩岳與栂池（這兩站只在春季至秋季的時刻表上）；冬季要去{" "}
                 <Link href="/zh-tw/guides/attractions/hakuba-iwatake-lift-ticket" style={linkStyle}>白馬岩岳</Link>，長野巴士會停靠白馬岩岳山地度假村；從八方出發的山谷接駁巴士請見{" "}
-                <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>白馬住宿區域（英文）</Link>。
+                <Link href="/zh-tw/guides/attractions/where-to-stay-in-hakuba" style={linkStyle}>白馬住宿區域</Link>。
               </p>
               <p className={styles.bodyText} style={note}>
                 確認日：{CHECKED}。{src(ALPICO_SHINJUKU_URL, "Alpico，新宿～白馬高速巴士")}、{src(ALPICO_BAGS_URL, "Alpico，雙板與單板")}。
@@ -328,7 +328,7 @@ export default function ZhTwTokyoToHakubaPage({ updated }: { updated: PageUpdate
             <>
               <p className={styles.bodyText}>
                 <strong>冬季需要。</strong>2026 年 12 月 12 日至 2027 年 3 月 26 日，長野與白馬之間的 Alpico 巴士全部採預約制，Alpico 提醒沒有預約可能無法上車。預約於兩個月前 4:00 開放，在第一站發車前 30 分鐘截止；直達巴士 70 分鐘，其他班次最長 2 小時 5 分，車上沒有廁所。票價到白馬五龍、白馬站、八方巴士總站或白馬岩岳山地度假村為 ¥3,500，到栂池為 ¥3,800。要訂哪一站取決於住宿，請見{" "}
-                <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>白馬住宿區域（英文）</Link>；纜車票與套票請見{" "}
+                <Link href="/zh-tw/guides/attractions/where-to-stay-in-hakuba" style={linkStyle}>白馬住宿區域</Link>；纜車票與套票請見{" "}
                 <Link href="/guides/attractions/hakuba-ski-tours" hrefLang="en" style={linkStyle}>白馬滑雪行程（英文）</Link>；抵達後每天怎麼安排，請見 5 天的{" "}
                 <Link href="/guides/attractions/hakuba-5-day-ski-itinerary" hrefLang="en" style={linkStyle}>白馬滑雪行程規劃（英文）</Link>。GALA 湯澤、苗場等比白馬離東京更近的雪場，整理在{" "}
                 <Link href="/guides/attractions/best-ski-resorts-japan" hrefLang="en" style={linkStyle}>日本滑雪場推薦（英文）</Link>比較表中。
@@ -404,7 +404,7 @@ export default function ZhTwTokyoToHakubaPage({ updated }: { updated: PageUpdate
         },
       ]}
       related={[
-        { href: "/guides/attractions/where-to-stay-in-hakuba", title: "白馬住宿區域（英文）" },
+        { href: "/zh-tw/guides/attractions/where-to-stay-in-hakuba", title: "白馬住宿推薦 2026-27：滑雪住哪區、價格與接駁巴士" },
         { href: "/guides/attractions/hakuba-ski-tours", title: "白馬滑雪行程（英文）" },
         { href: "/zh-tw/guides/attractions/hakuba-happo-one-lift-ticket", title: "白馬八方尾根纜車票 2026-27：一日 ¥9,800" },
         { href: "/zh-tw/guides/attractions/hakuba-goryu-47-lift-ticket", title: "白馬五龍與 47 纜車票 2026-27" },

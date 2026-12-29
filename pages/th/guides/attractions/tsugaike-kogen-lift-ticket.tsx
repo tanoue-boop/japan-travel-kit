@@ -128,7 +128,7 @@ export default function ThTsugaikeKogenLiftTicketPage({ updated }: { updated: Pa
         <p className={styles.bodyText}>
           การเดินทางจากโตเกียวและรีสอร์ตอื่น ดู <Link href="/guides/attractions/hakuba-ski-tours" hrefLang="en" style={linkStyle}>ทัวร์สกีฮาคุบะ (ภาษาอังกฤษ)</Link> และ{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>แผนการเดินทางเล่นสกีญี่ปุ่น (ภาษาอังกฤษ)</Link> ที่พักใกล้ Tsugaike และรีสอร์ตอื่น ดู{" "}
-          <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>ย่านที่พักในฮาคุบะ (ภาษาอังกฤษ)</Link> รีสอร์ตอื่นในจังหวัดนากาโนะ ดู{" "}
+          <Link href="/th/guides/attractions/where-to-stay-in-hakuba" style={linkStyle}>ย่านที่พักในฮาคุบะ</Link> รีสอร์ตอื่นในจังหวัดนากาโนะ ดู{" "}
           <Link href="/guides/attractions/nozawa-onsen-ski" hrefLang="en" style={linkStyle}>เล่นสกีที่โนซาวะออนเซ็น (ภาษาอังกฤษ)</Link> รีสอร์ตถัดไปทางใต้ ดู{" "}
           <Link href="/th/guides/attractions/hakuba-iwatake-lift-ticket" style={linkStyle}>ราคาบัตรลิฟต์สกี Hakuba Iwatake</Link> ก่อนเดินทาง ดู{" "}
           <Link href="/th/guides/money/japan-ski-travel-insurance" style={linkStyle}>ประกันการเดินทางสำหรับเล่นสกีในญี่ปุ่น</Link>

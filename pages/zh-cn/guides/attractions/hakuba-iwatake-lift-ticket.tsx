@@ -169,7 +169,7 @@ export default function ZhCnHakubaIwatakeLiftTicketPage({ updated }: { updated: 
             <>
               <p className={styles.bodyText}>
                 岩岳新田的旅馆位于滑雪场山脚下；如果住在八方或白马站周边，需要搭乘接驳巴士前往滑雪场，但餐厅更多。各区域介绍请见{" "}
-                <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>白马住宿区域（英文）</Link>。
+                <Link href="/zh-cn/guides/attractions/where-to-stay-in-hakuba" style={linkStyle}>白马住宿区域</Link>。
               </p>
               <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
                 <KlookLink href={klookFor(hakubaHotelsUrl, LOCALE)} {...kBtn} className={styles.verdictBtn}>
@@ -234,7 +234,7 @@ export default function ZhCnHakubaIwatakeLiftTicketPage({ updated }: { updated: 
       related={[
         { href: "/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket", title: "白马八方尾根缆车票 2026-27" },
         { href: "/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket", title: "栂池缆车票价格" },
-        { href: "/guides/attractions/where-to-stay-in-hakuba", title: "白马住宿区域（英文）" },
+        { href: "/zh-cn/guides/attractions/where-to-stay-in-hakuba", title: "白马住宿推荐 2026-27：滑雪住哪个区域、价格与接驳巴士" },
         { href: "/guides/attractions/hakuba-ski-tours", title: "白马滑雪行程（英文）" },
       ]}
       banner={{

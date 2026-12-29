@@ -166,7 +166,7 @@ export default function ZhTwHakubaHappoOneLiftTicketPage({ updated }: { updated:
           從東京與其他雪場前往的方式，請見 <Link href="/guides/attractions/hakuba-ski-tours" hrefLang="en" style={linkStyle}>白馬滑雪行程（英文）</Link>與{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>日本滑雪行程（英文）</Link>；把八方尾根排進五天行程中的一天，請見{" "}
           <Link href="/guides/attractions/hakuba-5-day-ski-itinerary" hrefLang="en" style={linkStyle}>白馬滑雪五日行程（英文）</Link>。靠近纜車的住宿地點請見{" "}
-          <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>白馬住宿區域（英文）</Link>（八方、和田野、Echoland 或五龍）；從東京出發的鐵路與巴士請見{" "}
+          <Link href="/zh-tw/guides/attractions/where-to-stay-in-hakuba" style={linkStyle}>白馬住宿區域</Link>（八方、和田野、Echoland 或五龍）；從東京出發的鐵路與巴士請見{" "}
           <Link href="/zh-tw/guides/transport/tokyo-to-hakuba" style={linkStyle}>東京到白馬交通</Link>。附近景點請見{" "}
           <Link href="/guides/attractions/nozawa-onsen-ski" hrefLang="en" style={linkStyle}>野澤溫泉滑雪（英文）</Link>與{" "}
           <Link href="/zh-tw/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>地獄谷野猿公苑一日遊</Link>。北邊的下一個雪場請見{" "}

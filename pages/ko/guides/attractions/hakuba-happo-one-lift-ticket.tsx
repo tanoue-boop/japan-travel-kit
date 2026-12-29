@@ -165,7 +165,7 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
           도쿄와 다른 스키장에서 가는 방법은 <Link href="/guides/attractions/hakuba-ski-tours" hrefLang="en" style={linkStyle}>하쿠바 스키 투어(영어)</Link>와{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>일본 스키 여행 일정(영어)</Link>을 보세요. 5일 일정 중 하루를 핫포오네에서 보내는 방법은{" "}
           <Link href="/guides/attractions/hakuba-5-day-ski-itinerary" hrefLang="en" style={linkStyle}>하쿠바 스키 일정(영어)</Link>에 있습니다. 리프트와 가까운 숙소는{" "}
-          <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>하쿠바 숙소 지역(영어)</Link>(핫포, 와다노, 에코랜드, 고류)을, 도쿄에서 가는 열차와 버스는{" "}
+          <Link href="/ko/guides/attractions/where-to-stay-in-hakuba" style={linkStyle}>하쿠바 숙소 지역</Link>(핫포, 와다노, 에코랜드, 고류)을, 도쿄에서 가는 열차와 버스는{" "}
           <Link href="/ko/guides/transport/tokyo-to-hakuba" style={linkStyle}>도쿄에서 하쿠바 가는 법</Link>을 참고하세요. 주변 여행지는{" "}
           <Link href="/guides/attractions/nozawa-onsen-ski" hrefLang="en" style={linkStyle}>노자와 온천 스키장 가이드(영어)</Link>와{" "}
           <Link href="/ko/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>지고쿠다니 원숭이 공원 투어</Link>를 보세요. 북쪽에 있는 하쿠바 이와타케 스키장의 리프트권 가격은{" "}

@@ -167,7 +167,7 @@ export default function ThHakubaIwatakeLiftTicketPage({ updated }: { updated: Pa
             <>
               <p className={styles.bodyText}>
                 เรียวกังในย่าน Iwatake Shinden อยู่ที่เชิงลานสกี หากพักในย่าน Happo หรือบริเวณสถานีฮาคุบะ ต้องนั่งรถรับส่งไปยังสกีรีสอร์ต แต่มีร้านอาหารมากกว่า ข้อมูลแต่ละย่านดูได้ที่{" "}
-                <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>ย่านที่พักในฮาคุบะ (ภาษาอังกฤษ)</Link>
+                <Link href="/th/guides/attractions/where-to-stay-in-hakuba" style={linkStyle}>ย่านที่พักในฮาคุบะ</Link>
               </p>
               <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
                 <KlookLink href={klookFor(hakubaHotelsUrl, LOCALE)} {...kBtn} className={styles.verdictBtn}>
@@ -232,7 +232,7 @@ export default function ThHakubaIwatakeLiftTicketPage({ updated }: { updated: Pa
       related={[
         { href: "/th/guides/attractions/hakuba-happo-one-lift-ticket", title: "บัตรลิฟต์สกี Happo-one 2026-27" },
         { href: "/th/guides/attractions/tsugaike-kogen-lift-ticket", title: "ราคาบัตรลิฟต์สกี Tsugaike" },
-        { href: "/guides/attractions/where-to-stay-in-hakuba", title: "ย่านที่พักในฮาคุบะ (ภาษาอังกฤษ)" },
+        { href: "/th/guides/attractions/where-to-stay-in-hakuba", title: "ที่พักฮาคุบะ 2026-27: เลือกย่านพักสกี ราคา และรถรับส่ง" },
         { href: "/guides/attractions/hakuba-ski-tours", title: "ทัวร์สกีฮาคุบะ (ภาษาอังกฤษ)" },
       ]}
       banner={{

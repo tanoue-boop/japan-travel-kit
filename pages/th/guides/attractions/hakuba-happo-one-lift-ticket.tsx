@@ -165,7 +165,7 @@ export default function ThHakubaHappoOneLiftTicketPage({ updated }: { updated: P
           การเดินทางจากโตเกียวและรีสอร์ตอื่น ดู <Link href="/guides/attractions/hakuba-ski-tours" hrefLang="en" style={linkStyle}>ทัวร์สกีฮาคุบะ (ภาษาอังกฤษ)</Link> และ{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>แผนการเดินทางเล่นสกีญี่ปุ่น (ภาษาอังกฤษ)</Link> สำหรับแผนเที่ยว 5 วันที่เล่นสกีที่ Happo-one 1 วัน ดูได้ใน{" "}
           <Link href="/guides/attractions/hakuba-5-day-ski-itinerary" hrefLang="en" style={linkStyle}>แผนเที่ยวสกีฮาคุบะ (ภาษาอังกฤษ)</Link> ที่พักใกล้ลิฟต์ ดู{" "}
-          <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>ย่านที่พักในฮาคุบะ (ภาษาอังกฤษ)</Link> (Happo, Wadano, Echoland หรือ Goryu) และรถไฟกับรถบัสจากโตเกียว ดู{" "}
+          <Link href="/th/guides/attractions/where-to-stay-in-hakuba" style={linkStyle}>ย่านที่พักในฮาคุบะ</Link> (Happo, Wadano, Echoland หรือ Goryu) และรถไฟกับรถบัสจากโตเกียว ดู{" "}
           <Link href="/th/guides/transport/tokyo-to-hakuba" style={linkStyle}>โตเกียวไปฮาคุบะ</Link> ที่เที่ยวใกล้เคียง ดู{" "}
           <Link href="/guides/attractions/nozawa-onsen-ski" hrefLang="en" style={linkStyle}>เล่นสกีที่โนซาวะออนเซ็น (ภาษาอังกฤษ)</Link> และ{" "}
           <Link href="/th/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>สวนลิงจิโกกุดานิ ที่ลิงแช่ออนเซ็น</Link> รีสอร์ตถัดไปทางเหนือ ดู{" "}

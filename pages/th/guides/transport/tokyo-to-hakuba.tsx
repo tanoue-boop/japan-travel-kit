@@ -249,7 +249,7 @@ export default function ThTokyoToHakubaPage({ updated }: { updated: PageUpdated 
               <p className={styles.bodyText}>
                 <strong>มี ออกจาก Busta Shinjuku ใช้เวลา 5 ชม. 13 นาที</strong> รถบัสทางไกลของ Alpico / Keio ในหน้าหนาว (5 ธันวาคม 2026 – 31 มีนาคม 2027) มีวันละไม่เกิน 6 เที่ยว จอดที่ Hakuba Goryu, Hakuba-cho, Snow Peak Land Station และ Happo Bus Terminal เที่ยว 7:35 ถึง Happo เวลา 12:48 ค่าโดยสารคงที่ฤดูหนาวคือ จันทร์–พฤหัสบดี ¥6,400 ศุกร์และวันก่อนวันหยุด ¥6,800 เสาร์อาทิตย์และวันหยุด ¥7,200 และช่วงไฮซีซัน (25 ธันวาคม – 3 มกราคม, 11–14 กุมภาพันธ์, 20–23 กุมภาพันธ์) ¥7,800 ถ้าจองผ่านเว็บ ราคาจะเปลี่ยนตามวัน เริ่มต้น ¥6,600 รถบัสกลางคืนเที่ยว 23:05 (ถึง Happo 5:50) แพงกว่า ¥2,000 และ<strong>ฝากสกีและสโนว์บอร์ดไม่ได้</strong> Alpico แนะนำให้ส่งล่วงหน้า เปิดจองที่นั่งล่วงหน้า 1 เดือน บนเว็บเปิดตั้งแต่ 4:00 ในหน้าหนาวรถบัสไม่วิ่งต่อไป Hakuba Iwatake และ Tsugaike (สองจุดนี้มีเฉพาะตารางเวลาฤดูใบไม้ผลิถึงฤดูใบไม้ร่วง) ถ้าจะไป{" "}
                 <Link href="/th/guides/attractions/hakuba-iwatake-lift-ticket" style={linkStyle}>Hakuba Iwatake</Link> ในหน้าหนาว รถบัสจากนากาโนะจอดที่ Hakuba Iwatake Mountain Resort ส่วนรถรับส่งในหุบเขาจาก Happo ดูได้ใน{" "}
-                <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>คู่มือที่พักในฮาคุบะ (ภาษาอังกฤษ)</Link>
+                <Link href="/th/guides/attractions/where-to-stay-in-hakuba" style={linkStyle}>คู่มือที่พักในฮาคุบะ</Link>
               </p>
               <p className={styles.bodyText} style={note}>
                 ตรวจสอบข้อมูลเมื่อ {CHECKED} จาก {src(ALPICO_SHINJUKU_URL, "Alpico รถบัสทางไกลชินจูกุ–ฮาคุบะ")} และ {src(ALPICO_BAGS_URL, "Alpico สกีและสโนว์บอร์ด")}
@@ -326,7 +326,7 @@ export default function ThTokyoToHakubaPage({ updated }: { updated: PageUpdated 
             <>
               <p className={styles.bodyText}>
                 <strong>ในหน้าหนาวต้องจอง</strong> ตั้งแต่ 12 ธันวาคม 2026 ถึง 26 มีนาคม 2027 รถบัส Alpico ระหว่างนากาโนะกับฮาคุบะต้องจองทุกเที่ยว และ Alpico เตือนว่าถ้าไม่ได้จองอาจขึ้นรถไม่ได้ เปิดจองล่วงหน้า 2 เดือนตั้งแต่ 4:00 และปิดจอง 30 นาทีก่อนรถออกจากจุดแรก รถบัสตรงใช้เวลา 70 นาที เที่ยวอื่นนานสุด 2 ชม. 5 นาที บนรถไม่มีห้องน้ำ ค่าโดยสารไป Hakuba Goryu, สถานีฮาคุบะ, Happo Bus Terminal หรือ Hakuba Iwatake Mountain Resort ¥3,500 และไป Tsugaike ¥3,800 จะจองลงจุดไหนขึ้นอยู่กับที่พัก ดู{" "}
-                <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>คู่มือที่พักในฮาคุบะ (ภาษาอังกฤษ)</Link> บัตรลิฟต์สกีและแพ็กเกจอยู่ใน{" "}
+                <Link href="/th/guides/attractions/where-to-stay-in-hakuba" style={linkStyle}>คู่มือที่พักในฮาคุบะ</Link> บัตรลิฟต์สกีและแพ็กเกจอยู่ใน{" "}
                 <Link href="/guides/attractions/hakuba-ski-tours" hrefLang="en" style={linkStyle}>ทัวร์สกีฮาคุบะ (ภาษาอังกฤษ)</Link> แผนเที่ยวรายวันหลังถึงฮาคุบะอยู่ใน{" "}
                 <Link href="/guides/attractions/hakuba-5-day-ski-itinerary" hrefLang="en" style={linkStyle}>แผนเที่ยวสกีฮาคุบะ 5 วัน (ภาษาอังกฤษ)</Link> ส่วนสกีรีสอร์ตที่อยู่ใกล้โตเกียวกว่าฮาคุบะ เช่น GALA Yuzawa และ Naeba เปรียบเทียบไว้ในตาราง{" "}
                 <Link href="/guides/attractions/best-ski-resorts-japan" hrefLang="en" style={linkStyle}>สกีรีสอร์ตที่ดีที่สุดในญี่ปุ่น (ภาษาอังกฤษ)</Link>
@@ -402,7 +402,7 @@ export default function ThTokyoToHakubaPage({ updated }: { updated: PageUpdated 
         },
       ]}
       related={[
-        { href: "/guides/attractions/where-to-stay-in-hakuba", title: "ที่พักในฮาคุบะ (ภาษาอังกฤษ)" },
+        { href: "/th/guides/attractions/where-to-stay-in-hakuba", title: "ที่พักฮาคุบะ 2026-27: เลือกย่านพักสกี ราคา และรถรับส่ง" },
         { href: "/guides/attractions/hakuba-ski-tours", title: "ทัวร์สกีฮาคุบะ (ภาษาอังกฤษ)" },
         { href: "/th/guides/attractions/hakuba-happo-one-lift-ticket", title: "บัตรลิฟต์สกี Hakuba Happo-one 2026-27" },
         { href: "/th/guides/attractions/hakuba-goryu-47-lift-ticket", title: "บัตรลิฟต์สกี Hakuba Goryu และ 47 2026-27" },

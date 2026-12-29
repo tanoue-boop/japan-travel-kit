@@ -96,6 +96,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket",
       "/zh-cn/guides/attractions/hakuba-goryu-47-lift-ticket",
       "/zh-cn/guides/attractions/hakuba-iwatake-lift-ticket",
+      "/zh-cn/guides/attractions/where-to-stay-in-hakuba",
       "/zh-cn/guides/attractions/shiga-kogen-lift-ticket",
     ],
   },
@@ -240,6 +241,8 @@ const BLURBS: Record<string, string> = {
     "白马八方尾根滑雪场缆车票 2026-27：旺季（12 月 19 日至 3 月 22 日）成人一日票 ¥9,800、6～17 岁 ¥4,900、65 岁以上 ¥9,500，12 月 25 日前与春季 ¥6,400（初滑价延长），两日票 ¥19,600，半日票 ¥8,100。早鸟网上票已于 11 月 30 日结束；白马山谷通用票一天 ¥11,100，可用于 10 个雪场。",
   "/zh-cn/guides/attractions/hakuba-iwatake-lift-ticket":
     "白马岩岳滑雪场缆车票 2026-27：成人一日票 12 月 25 日前 ¥5,500，之后提前网上购票 ¥6,800、售票处 ¥7,500，儿童（小学生）¥4,300、60 岁以上 ¥7,100，两日票 ¥13,200。早鸟一日票已于 12 月 13 日结束；雪季至 3 月 28 日，每张票押金 ¥1,000。",
+  "/zh-cn/guides/attractions/where-to-stay-in-hakuba":
+    "白马住宿推荐：第一次去又不开车选八方（长野巴士 70 分钟 ¥3,500 到八方巴士总站，免费 H 线接驳巴士 11 分钟到缆车站），家庭选五龙／白马47，晚上外出和多个雪场选 Echoland。Trip.com 2027 年 2 月 2～5 日酒店每晚 ¥21,151 起、日式旅馆和民宿 ¥17,474 起；另列各区接驳巴士、住宿地图和预订时机。",
   "/zh-cn/guides/attractions/shiga-kogen-lift-ticket":
     "志贺高原滑雪场缆车票 2026-27：全区通用一日票成人售票处 ¥9,500、网上 ¥8,500，13～18 岁学生 ¥6,500（网上 ¥6,000）、儿童 ¥4,000（¥3,500）、60 岁以上 ¥8,000（¥7,500）；5 日票网上 ¥40,500，2～10 日票不必连续使用。雪季初期（12 月 5～18 日）与春季（4 月 1 日至 5 月 5 日）一日票 ¥7,500。一张票可乘坐 18 个滑雪场共 45 条吊椅与缆车，长野站东口长电急行巴士约 1 小时 18 分钟、¥3,000。",
   "/zh-cn/guides/attractions/tokyo-joypolis-tickets":
