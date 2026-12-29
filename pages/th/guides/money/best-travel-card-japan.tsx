@@ -99,7 +99,7 @@ const copy: TravelCardCopy = {
         <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>บัตร Wise ในญี่ปุ่น (ภาษาอังกฤษ)</Link> และ{" "}
         <Link href="/guides/money/revolut-card-japan" hrefLang="en" style={L}>Revolut ในญี่ปุ่น (ภาษาอังกฤษ)</Link> (คู่มือ Revolut สรุปวงเงินถอนเงินจาก ATM โดยไม่มีค่าธรรมเนียมของแต่ละแพ็กเกจ)
         หรือดูการเทียบสองใบที่{" "}
-        <Link href="/guides/money/wise-vs-revolut-japan" hrefLang="en" style={L}>Wise vs Revolut ในญี่ปุ่น (ภาษาอังกฤษ)</Link> ส่วนบัตร IC สำหรับจ่ายค่ารถไฟและรถบัส
+        <Link href="/th/guides/money/wise-vs-revolut-japan" style={L}>Wise vs Revolut ในญี่ปุ่น</Link> ส่วนบัตร IC สำหรับจ่ายค่ารถไฟและรถบัส
         (Suica, PASMO, ICOCA) ดูที่คู่มือ{" "}
         <Link href="/th/guides/transport/ic-cards-japan" style={L}>บัตร IC ญี่ปุ่น</Link> และความสัมพันธ์ระหว่างบัตรกับเงินสด ATM และการช้อปปิ้งปลอดภาษีอยู่ในคู่มือ{" "}
         <Link href="/guides/money" hrefLang="en" style={L}>เงินและการชำระเงินในญี่ปุ่น (ภาษาอังกฤษ)</Link>
@@ -573,7 +573,7 @@ const copy: TravelCardCopy = {
   },
   faq,
   related: [
-    { href: "/guides/money/wise-vs-revolut-japan", title: "Wise vs Revolut ในญี่ปุ่น 2026 (ภาษาอังกฤษ)" },
+    { href: "/th/guides/money/wise-vs-revolut-japan", title: "Wise กับ Revolut ญี่ปุ่น 2026 ใบไหนคุ้มกว่า" },
     { href: "/th/guides/money/best-travel-insurance-japan", title: "ประกันเดินทางญี่ปุ่น 2026: ที่ไหนดี เทียบราคา" },
     { href: "/guides/money/wise-card-japan", title: "บัตร Wise ในญี่ปุ่น 2026: ค่าธรรมเนียม ATM และวงเงินถอนเงินโดยไม่มีค่าธรรมเนียม (ภาษาอังกฤษ)" },
     { href: "/guides/money/cash-vs-card-japan", title: "เงินสดหรือบัตรในญี่ปุ่น 2026 (ภาษาอังกฤษ)" },

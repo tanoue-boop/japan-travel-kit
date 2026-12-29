@@ -11,6 +11,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { wiseLink, WISE_REL, WISE_PRICING_URL } from "../../../lib/wise-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 // Wise is tracked (see lib/wise-links.ts). The Revolut programme is still
 // unapproved, so that one stays a plain link.
@@ -164,6 +165,7 @@ export default function WiseVsRevolutJapanPage({ updated }: { updated: PageUpdat
         <meta name="description" content={DESCRIPTION} />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/money/wise-vs-revolut-japan" />
+        {hreflangLinks("/guides/money/wise-vs-revolut-japan")}
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/money/wise-vs-revolut-japan" />
         <meta property="og:description" content={DESCRIPTION} />

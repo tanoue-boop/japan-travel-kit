@@ -464,7 +464,7 @@ const copy: YenCopy = {
         <a href={WISE_FEES_UK_URL} target="_blank" rel={EXT}>Wise 카드 수수료(영국)</a>,{" "}
         <a href={REVOLUT_FEES_URL} target="_blank" rel={EXT}>Revolut Standard 수수료</a>. 한도는 계좌를 등록한 국가에 따라 다르며, 다른
         국가는{" "}
-        <Link href="/guides/money/wise-vs-revolut-japan" hrefLang="en" style={L}>일본 여행 Wise vs Revolut(영어)</Link>에 있습니다.
+        <Link href="/ko/guides/money/wise-vs-revolut-japan" style={L}>일본 여행 Wise vs Revolut</Link>에 있습니다.
       </>
     ),
     whichAtm: (
@@ -606,7 +606,7 @@ const copy: YenCopy = {
   faq,
   related: [
     { href: "/guides/money/tokyo-trip-cost", title: "도쿄 여행 경비 2026: 하루, 5일, 7일 합계(영어)" },
-    { href: "/guides/money/wise-vs-revolut-japan", title: "일본 여행 Wise vs Revolut 2026(영어)" },
+    { href: "/ko/guides/money/wise-vs-revolut-japan", title: "와이즈 레볼루트 비교 2026: 일본 여행 트래블카드" },
     { href: "/guides/money/revolut-card-japan", title: "일본에서 Revolut 카드: 수수료와 ATM 2026(영어)" },
     { href: "/ko/guides/money/currency-exchange-japan", title: "일본 환전 어디서? 공항 환전소 vs ATM 수수료 2026" },
     { href: "/guides/money/cash-vs-card-japan", title: "일본 현금 vs 카드 2026(영어)" },

@@ -975,6 +975,16 @@ const SEARCH_TERMS = {
   // 日幣換匯 / 外幣 ATM (supertaste, uptogo, funliday, cashbackisl), 日元兑换 / 日本换钱 / 机场兑换 / ATM 取现
   // (tsunagujapan 简体, extrabux), แลกเงินเยน / แลกเงินที่ญี่ปุ่น / ตู้ ATM / เรทดี (haniseoul th, tsunagujapan th,
   // japan.travel th).
+  // Added 2026-12-30 (TR01): the Wise-vs-Revolut phrasing, checked 29 Dec 2026: 와이즈 레볼루트 비교 /
+  // 트래블카드 (card-gorilla, tilnote — the two names in Hangul), Wise vs Revolut 日本旅遊 / 多幣卡 (Taiwan,
+  // names in Latin letters), Wise 和 Revolut 哪个好 / 多币种卡 (Singapore / Malaysia question form),
+  // Wise กับ Revolut (Thailand, names in Latin letters).
+  "/guides/money/wise-vs-revolut-japan": {
+    "zh-tw": "Wise vs Revolut 日本旅遊",
+    "zh-cn": "Wise 和 Revolut 哪个好",
+    ko: "와이즈 레볼루트 비교",
+    th: "Wise กับ Revolut",
+  },
   "/guides/money/currency-exchange-japan": {
     "zh-tw": "換日幣哪裡划算",
     "zh-cn": "日元兑换",

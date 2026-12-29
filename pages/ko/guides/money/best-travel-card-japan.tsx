@@ -96,7 +96,7 @@ const copy: TravelCardCopy = {
         <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>일본에서 Wise 카드(영어)</Link>와{" "}
         <Link href="/guides/money/revolut-card-japan" hrefLang="en" style={L}>일본에서 Revolut(영어)</Link> 가이드(Revolut 가이드는
         플랜별 무료 ATM 한도를 정리)를, 두 카드의 비교 정보는{" "}
-        <Link href="/guides/money/wise-vs-revolut-japan" hrefLang="en" style={L}>일본 여행 Wise vs Revolut(영어)</Link>를 보세요. 열차와 버스 요금을 결제할 수 있는 교통카드(Suica, PASMO, ICOCA)는{" "}
+        <Link href="/ko/guides/money/wise-vs-revolut-japan" style={L}>일본 여행 Wise vs Revolut</Link>를 보세요. 열차와 버스 요금을 결제할 수 있는 교통카드(Suica, PASMO, ICOCA)는{" "}
         <Link href="/ko/guides/transport/ic-cards-japan" style={L}>일본 교통카드</Link> 가이드에 정리했습니다. 카드 결제, 현금 사용, ATM 이용, 면세 쇼핑에 관한 정보는{" "}
         <Link href="/guides/money" hrefLang="en" style={L}>일본의 돈과 결제(영어)</Link> 가이드에서 볼 수 있습니다.
       </>
@@ -558,7 +558,7 @@ const copy: TravelCardCopy = {
   },
   faq,
   related: [
-    { href: "/guides/money/wise-vs-revolut-japan", title: "일본 여행 Wise vs Revolut 2026(영어)" },
+    { href: "/ko/guides/money/wise-vs-revolut-japan", title: "와이즈 레볼루트 비교 2026: 일본 여행 트래블카드" },
     { href: "/ko/guides/money/best-travel-insurance-japan", title: "일본 여행자 보험 추천 2026: 가격·보장 비교" },
     { href: "/guides/money/wise-card-japan", title: "일본에서 Wise 카드 2026: ATM 수수료와 무료 한도(영어)" },
     { href: "/guides/money/cash-vs-card-japan", title: "일본 현금 vs 카드 2026(영어)" },

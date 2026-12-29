@@ -397,7 +397,7 @@ const copy: YenCopy = {
         <a href={JNTO_CURRENCY_URL} target="_blank" rel={EXT}>JNTO 货币</a>、
         <a href={WISE_FEES_UK_URL} target="_blank" rel={EXT}>Wise 卡费用（英国）</a>、
         <a href={REVOLUT_FEES_URL} target="_blank" rel={EXT}>Revolut Standard 收费</a>。额度因账户注册国家而不同，其他国家见
-        <Link href="/guides/money/wise-vs-revolut-japan" hrefLang="en" style={L}>日本旅游 Wise 与 Revolut 比较（英文）</Link>。
+        <Link href="/zh-cn/guides/money/wise-vs-revolut-japan" style={L}>日本旅游 Wise 与 Revolut 比较</Link>。
       </>
     ),
     whichAtm: (
@@ -498,7 +498,7 @@ const copy: YenCopy = {
   faq,
   related: [
     { href: "/guides/money/tokyo-trip-cost", title: "东京旅游花费 2026：每天、5 天与 7 天合计（英文）" },
-    { href: "/guides/money/wise-vs-revolut-japan", title: "日本旅游 Wise 与 Revolut 比较 2026（英文）" },
+    { href: "/zh-cn/guides/money/wise-vs-revolut-japan", title: "Wise 和 Revolut 哪个好？日本旅游多币种卡比较 2026" },
     { href: "/guides/money/revolut-card-japan", title: "在日本使用 Revolut：手续费与 ATM 2026（英文）" },
     { href: "/zh-cn/guides/money/currency-exchange-japan", title: "日元兑换哪里划算？日本机场兑换 vs ATM 取现 2026" },
     { href: "/guides/money/cash-vs-card-japan", title: "日本现金与银行卡 2026（英文）" },

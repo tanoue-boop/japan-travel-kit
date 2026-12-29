@@ -92,7 +92,7 @@ const copy: TravelCardCopy = {
         刷卡消費或使用 ATM 提領現金時，一律選擇以日圓（JPY）交易：日本 ATM 業者收取的手續費（日本郵政銀行對部分海外發行卡每次 ¥220）與發卡機構收取的手續費分開計算。Wise、Starling 與日本郵政銀行的數字於2026年12月7日重新確認。單張卡的詳情請看{" "}
         <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>Wise 卡在日本（英文）</Link>與{" "}
         <Link href="/guides/money/revolut-card-japan" hrefLang="en" style={L}>Revolut 在日本（英文）</Link>（Revolut 那篇整理了各方案的 ATM 免費額度），若想比較兩張卡片的差異，請參考{" "}
-        <Link href="/guides/money/wise-vs-revolut-japan" hrefLang="en" style={L}>日本旅遊 Wise vs Revolut（英文）</Link>。支付電車與公車車資的交通 IC 卡（Suica、PASMO、ICOCA）請看{" "}
+        <Link href="/zh-tw/guides/money/wise-vs-revolut-japan" style={L}>日本旅遊 Wise vs Revolut</Link>。支付電車與公車車資的交通 IC 卡（Suica、PASMO、ICOCA）請看{" "}
         <Link href="/zh-tw/guides/transport/ic-cards-japan" style={L}>日本交通卡</Link>。卡片與現金、ATM、退稅購物之間的關係，整理在{" "}
         <Link href="/guides/money" hrefLang="en" style={L}>日本的金錢與付款（英文）</Link>。
       </>
@@ -522,7 +522,7 @@ const copy: TravelCardCopy = {
   },
   faq,
   related: [
-    { href: "/guides/money/wise-vs-revolut-japan", title: "日本旅遊 Wise vs Revolut 2026（英文）" },
+    { href: "/zh-tw/guides/money/wise-vs-revolut-japan", title: "Wise vs Revolut 日本旅遊比較 2026：多幣卡怎麼選" },
     { href: "/zh-tw/guides/money/best-travel-insurance-japan", title: "日本旅遊保險推薦 2026：價格與保障比較" },
     { href: "/guides/money/wise-card-japan", title: "Wise 卡在日本 2026：ATM 手續費與免費額度（英文）" },
     { href: "/guides/money/cash-vs-card-japan", title: "日本現金與刷卡 2026（英文）" },

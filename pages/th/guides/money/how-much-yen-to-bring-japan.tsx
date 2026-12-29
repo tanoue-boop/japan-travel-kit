@@ -400,7 +400,7 @@ const copy: YenCopy = {
         <a href={WISE_FEES_UK_URL} target="_blank" rel={EXT}>ค่าธรรมเนียมบัตร Wise (อังกฤษ)</a>,{" "}
         <a href={REVOLUT_FEES_URL} target="_blank" rel={EXT}>ค่าธรรมเนียม Revolut Standard</a>{" "}
         วงเงินต่างกันตามประเทศที่ลงทะเบียนบัญชี ประเทศอื่นดูใน{" "}
-        <Link href="/guides/money/wise-vs-revolut-japan" hrefLang="en" style={L}>Wise vs Revolut ในญี่ปุ่น (ภาษาอังกฤษ)</Link>
+        <Link href="/th/guides/money/wise-vs-revolut-japan" style={L}>Wise vs Revolut ในญี่ปุ่น</Link>
       </>
     ),
     whichAtm: (
@@ -504,7 +504,7 @@ const copy: YenCopy = {
   faq,
   related: [
     { href: "/guides/money/tokyo-trip-cost", title: "ค่าใช้จ่ายเที่ยวโตเกียว 2026: ต่อวัน 5 วัน และ 7 วัน (ภาษาอังกฤษ)" },
-    { href: "/guides/money/wise-vs-revolut-japan", title: "Wise vs Revolut ในญี่ปุ่น 2026 (ภาษาอังกฤษ)" },
+    { href: "/th/guides/money/wise-vs-revolut-japan", title: "Wise กับ Revolut ญี่ปุ่น 2026 ใบไหนคุ้มกว่า" },
     { href: "/guides/money/revolut-card-japan", title: "บัตร Revolut ในญี่ปุ่น: ค่าธรรมเนียมและ ATM 2026 (ภาษาอังกฤษ)" },
     { href: "/th/guides/money/currency-exchange-japan", title: "แลกเงินเยนที่ไหนเรทดี? แลกเงินที่ญี่ปุ่น vs ตู้ ATM 2026" },
     { href: "/guides/money/cash-vs-card-japan", title: "เงินสดหรือบัตรในญี่ปุ่น 2026 (ภาษาอังกฤษ)" },

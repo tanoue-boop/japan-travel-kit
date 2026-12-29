@@ -1301,6 +1301,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "เช่า Pocket WiFi ญี่ปุ่น 2026: เริ่มต้นวันละ ¥830 เทียบราคา",
     thLabel: "Pocket WiFi ญี่ปุ่น",
   },
+  // Added 2026-12-30 (task jtk-20261230-TR01): Wise vs Revolut in Japan (English page 1,200 GSC
+  // impressions and 45 clicks in 28 days, the most-clicked untranslated page). Titles carry each
+  // market's phrasing, checked 29 Dec 2026: 와이즈 레볼루트 비교 / 트래블카드, Wise vs Revolut 日本旅遊 /
+  // 多幣卡, Wise 和 Revolut 哪个好 / 多币种卡, Wise กับ Revolut ญี่ปุ่น.
+  {
+    en: "/guides/money/wise-vs-revolut-japan",
+    zhTw: "/zh-tw/guides/money/wise-vs-revolut-japan",
+    zhTitle: "Wise vs Revolut 日本旅遊比較 2026：多幣卡怎麼選",
+    zhLabel: "Wise vs Revolut 日本旅遊比較",
+    zhCn: "/zh-cn/guides/money/wise-vs-revolut-japan",
+    zhCnTitle: "Wise 和 Revolut 哪个好？日本旅游多币种卡比较 2026",
+    zhCnLabel: "Wise 和 Revolut 哪个好",
+    ko: "/ko/guides/money/wise-vs-revolut-japan",
+    koTitle: "와이즈 레볼루트 비교 2026: 일본 여행 트래블카드",
+    koLabel: "와이즈 레볼루트 비교",
+    th: "/th/guides/money/wise-vs-revolut-japan",
+    thTitle: "Wise กับ Revolut ญี่ปุ่น 2026 ใบไหนคุ้มกว่า",
+    thLabel: "Wise กับ Revolut ญี่ปุ่น",
+  },
   // Added 2026-12-29 (task jtk-20261229-TR02): Kyoto transportation (English page 943 GSC impressions
   // at 10.4 in 28 days, the most-shown untranslated transport page). Titles carry each market's
   // phrasing, checked 28 Dec 2026: 교토 교통 / 버스·지하철 / 교통패스, 京都交通攻略 / 公車 / 地鐵 / 一日券,
