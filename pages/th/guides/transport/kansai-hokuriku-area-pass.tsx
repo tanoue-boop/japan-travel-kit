@@ -14,6 +14,7 @@ import {
   shirakawagoGokayamaKanazawaBusTour,
   shirakawagoKanazawaDayTour,
   amanohashidateIneFullDayTour,
+  jrHarukaUrl,
 } from "../../../../lib/klook-links";
 import { JRWEST_PASS_BASE } from "../../../../lib/jrwest-pass-facts";
 
@@ -31,9 +32,12 @@ import { JRWEST_PASS_BASE } from "../../../../lib/jrwest-pass-facts";
 // the ?aid=119070 fallback.
 // R01 17 Dec 2026 sync (task jtk-20261217-R01): same nine sections, tables, hotel blocks, CTAs and four FAQ
 // as the English page; JR West pages re-read 17 Dec 2026 (trains, area map, seat reservations, refunds).
+// R04 29 Dec 2026 (jtk-20261229-R04): synced with the English page — one price for every purchase route,
+// regular Osaka → Kanazawa ¥9,410 break-even rows, official area-map link, the "vs JR Pass" heading, the
+// pick-up / exchange section (JR West receive search, railpass=5) and the HARUKA button after it.
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/transport/kansai-hokuriku-area-pass";
-const CHECKED_ISO = "2026-12-17";
+const CHECKED_ISO = "2026-12-29";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const OFFICIAL = `${JRWEST_PASS_BASE}kansai_hokuriku/`;
 const HARUKA_OW = "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/";
@@ -45,6 +49,13 @@ const KANSAI_AREA_OFFICIAL = "https://www.westjr.co.jp/global/en/ticket/westqr/k
 const TAKAYAMA_OFFICIAL = "https://touristpass.jp/en/takayama_hokuriku/";
 const JRP_PRICE = "https://japanrailpass.net/en/purchase/price/";
 const NOHI_SHIRAKAWAGO = "https://www.nouhibus.co.jp/route_bus/shirakawago_en/";
+const AREA_MAP = "https://www.westjr.co.jp/travel-information/en/assets/img/tickets-passes/jrwest-rail-pass/kansai_hokuriku_map.jpg";
+const RECEIVE_MCO = "https://www.westjr.co.jp/global/en/ticket/receive/?railpass=5&mco=1&area=0";
+const RECEIVE_ONLINE = "https://www.westjr.co.jp/global/en/ticket/receive/?railpass=5&online=1&area=0";
+const RECEIVE_COUNTER = "https://www.westjr.co.jp/global/en/ticket/receive/?railpass=5&counter=1&area=0";
+const PRESS_FARES = "https://www.westjr.co.jp/press/article/items/240123_00_press_hokurikukippu_1.pdf";
+const PRESS_TIMES = "https://www.westjr.co.jp/press/article/items/231215_00_press_daiyakaisei_hokuriku.pdf";
+const TICKETLESS = "https://www.jr-odekake.net/goyoyaku/campaign/hokurikukansai-ticketless/";
 
 const PASS_URL = klookFor(jrKansaiHokurikuAreaPass.url, LOCALE);
 const ARCH_URL = klookFor(hokurikuArchPass.url, LOCALE);
@@ -53,6 +64,7 @@ const SHIRAKAWAGO_TOUR_URL = klookFor(shirakawagoKanazawaDayTour.url, LOCALE);
 const GOKAYAMA_TOUR_URL = klookFor(shirakawagoGokayamaKanazawaBusTour.url, LOCALE);
 const KANAZAWA_TOUR_URL = klookFor(kanazawaKenrokuenHigashiChayaDayTour.url, LOCALE);
 const ESIM_URL = klookFor(klookEsim.url, LOCALE);
+const HARUKA_URL = klookFor(jrHarukaUrl, LOCALE);
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -77,7 +89,7 @@ export default function ThKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
       answer={
         <>
           <p className={styles.bodyText}>
-            Kansai-Hokuriku Area Pass ราคา <strong>¥19,000 สำหรับผู้ใหญ่ และ ¥9,500 สำหรับเด็ก (6–11 ปี)</strong> ใช้รถไฟ JR West ได้ <strong>7 วันติดต่อกัน</strong> จากสนามบินคันไซ โอซาก้า และเกียวโต ไปถึงฟุกุอิ คานาซาวะ และโทยามะ รวมที่นั่งแบบระบุที่นั่งของ Thunderbird และ<strong>ชินคันเซ็นโฮคุริคุช่วงสึรุกะถึงโจเอ็ตสึเมียวโค</strong> และ<strong>ชินคันเซ็นซันโยช่วงชินโอซาก้าถึงโอกายามะ</strong> ถ้าแค่ไปกลับโอซาก้า ⇄ คานาซาวะ ใช้ HOKURIKU One-way Ticket ของ JR West รวม ¥16,000 พาสจะเริ่มคุ้มเมื่อเพิ่ม HARUKA ไปกลับสนามบิน (ตั๋วแยกรวม ¥19,800) หรือแวะโทยามะ (สนามบินคันไซ → เกียวโต → คานาซาวะ → โทยามะ → โอซาก้า รวม ¥21,090)
+            Kansai-Hokuriku Area Pass ราคา <strong>¥19,000 สำหรับผู้ใหญ่ และ ¥9,500 สำหรับเด็ก (6–11 ปี)</strong> ใช้ได้ <strong>7 วันติดต่อกัน</strong> และ JR West ระบุราคาเดียว ไม่ว่าจะซื้อใบแลกพาสจากต่างประเทศ จองผ่าน JR-WEST ONLINE TRAIN RESERVATION หรือซื้อที่บริษัทท่องเที่ยวในญี่ปุ่น ใช้รถไฟ JR West จากสนามบินคันไซ โอซาก้า และเกียวโต ไปถึงฟุกุอิ คานาซาวะ และโทยามะ รวมที่นั่งแบบระบุที่นั่งของ HARUKA, Thunderbird, <strong>ชินคันเซ็นโฮคุริคุช่วงสึรุกะถึงโจเอ็ตสึเมียวโค</strong> และ<strong>ชินคันเซ็นซันโยช่วงชินโอซาก้าถึงโอกายามะ</strong> โอซาก้า → คานาซาวะ <strong>ค่าโดยสารปกติเที่ยวละ ¥9,410</strong> (Thunderbird + ชินคันเซ็นโฮคุริคุ เปลี่ยนขบวนที่สึรุกะ) ไปกลับจึงเป็น ¥18,820 และถ้านั่งเพิ่มอีกเที่ยวที่ราคา ¥180 ขึ้นไป เช่น HARUKA จากสนามบินคันไซ พาสจะถูกกว่า
           </p>
           <p className={styles.bodyText}>
             พาสนี้ไปโตเกียวไม่ได้ (ใช้กับชินคันเซ็นโฮคุริคุทางตะวันออกของโจเอ็ตสึเมียวโค และชินคันเซ็นโทไกโด รวมถึงช่วงเกียวโต ⇄ ชินโอซาก้า ไม่ได้) และใช้กับรถบัสไปชิราคาวาโกะไม่ได้ จองที่นั่งได้ฟรี: ที่เครื่องขายตั๋วได้ 6 ครั้ง หลังจากนั้นต้องจองที่เคาน์เตอร์จำหน่ายตั๋วของ JR เฉพาะผู้ถือหนังสือเดินทางต่างประเทศที่เข้าญี่ปุ่นด้วยสถานะ Temporary Visitor เท่านั้น ข้อมูลจากหน้าพาสของ JR West ตรวจสอบเมื่อ {CHECKED} (ท้ายหน้ายังระบุว่าข้อมูลเป็นของวันที่ 1 สิงหาคม 2024)
@@ -88,7 +100,7 @@ export default function ThKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
       stats={[
         { label: "ผู้ใหญ่ / เด็ก (6–11 ปี)", value: "¥19,000 / ¥9,500" },
         { label: "ระยะเวลา", value: "7 วันติดต่อกัน" },
-        { label: "โอซาก้า ⇄ คานาซาวะ ไปกลับ", value: "ตั๋วเที่ยวเดียว 2 ใบ ¥16,000 / รวม HARUKA ไป-กลับ ¥19,800" },
+        { label: "โอซาก้า ⇄ คานาซาวะ ไปกลับ", value: "ค่าโดยสารปกติ ¥18,820 / HOKURIKU One-way Ticket ¥16,000" },
         { label: "ใช้ไม่ได้", value: "ชินคันเซ็นโฮคุริคุฝั่งโตเกียว ชินคันเซ็นโทไกโด รถบัสไปชิราคาวาโกะ" },
       ]}
       verdict={
@@ -106,7 +118,7 @@ export default function ThKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
           title: "Kansai-Hokuriku Area Pass ราคาเท่าไร?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              ผู้ใหญ่ ¥19,000 และเด็ก ¥9,500 สำหรับ 7 วันติดต่อกัน ราคาเท่ากันทั้งบนเว็บไซต์ของ JR West และเมื่อซื้อผ่านบริษัทท่องเที่ยว JR West ยังมีชุดพาสที่รวมพาสท่องเที่ยวของแต่ละจังหวัดอีก 3 แบบ
+              ผู้ใหญ่ ¥19,000 และเด็ก ¥9,500 สำหรับ 7 วันติดต่อกัน JR West ไม่ได้แยกราคาซื้อนอกญี่ปุ่นกับในญี่ปุ่น มีราคาเดียว เท่ากันทั้งบนเว็บไซต์ของ JR West บริษัทท่องเที่ยวต่างประเทศ และบริษัทท่องเที่ยวในญี่ปุ่น JR West ยังมีชุดพาสที่รวมพาสท่องเที่ยวของแต่ละจังหวัดอีก 3 แบบ
             </p>
           ),
           table: {
@@ -131,8 +143,9 @@ export default function ThKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
           body: (
             <>
               <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-                ใช้ได้กับที่นั่งแบบระบุที่นั่งของชินคันเซ็นโฮคุริคุระหว่างสึรุกะและโจเอ็ตสึเมียวโค (ฟุกุอิ คานาซาวะ ชินทากาโอกะ โทยามะ) ชินคันเซ็นซันโยระหว่างชินโอซาก้าและโอกายามะ และ HARUKA, Thunderbird และ KONOTORI แต่ใช้กับชินคันเซ็นโทไกโดหรือขบวนที่เข้าโตเกียวไม่ได้ จากโอซาก้าหรือเกียวโตให้นั่ง Thunderbird ไปสึรุกะแล้วเปลี่ยนเป็นชินคันเซ็นที่นั่น ใช้พาสได้ทั้งสองช่วง ดูแผนที่ได้ที่{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>หน้าพาสของ JR West</a>
+                ใช้ได้กับที่นั่งแบบระบุที่นั่งของชินคันเซ็นโฮคุริคุระหว่างสึรุกะและโจเอ็ตสึเมียวโค (ฟุกุอิ คานาซาวะ ชินทากาโอกะ โทยามะ) ชินคันเซ็นซันโยระหว่างชินโอซาก้าและโอกายามะ และ HARUKA, Thunderbird และ KONOTORI แต่ใช้กับชินคันเซ็นโทไกโดหรือขบวนที่เข้าโตเกียวไม่ได้ จากโอซาก้าหรือเกียวโตให้นั่ง Thunderbird ไปสึรุกะแล้วเปลี่ยนเป็นชินคันเซ็นที่นั่น ใช้พาสได้ทั้งสองช่วง ดูแผนที่เส้นทางได้ที่{" "}
+                <a href={AREA_MAP} target="_blank" rel="noopener" style={linkStyle}>แผนที่พื้นที่ Kansai-Hokuriku ของ JR West</a> (ภาพทางการบน westjr.co.jp) หรือ{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>หน้าพาสของ JR West</a> ที่มีภาพนี้อยู่
               </p>
               <ThunderbirdLine locale={LOCALE} />
             </>
@@ -188,13 +201,16 @@ export default function ThKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
           title: "Kansai-Hokuriku Area Pass คุ้มไหมสำหรับโอซาก้าไปคานาซาวะ?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              ถ้าแค่ไปกลับโอซาก้า ⇄ คานาซาวะ ไม่คุ้ม เพราะ HOKURIKU One-way Ticket ของ JR West รวมแค่ ¥16,000 พาสจะคุ้มเมื่อในสัปดาห์นั้นเพิ่มรถไฟ HARUKA ไป-กลับสนามบินคันไซ หรือเพิ่มการเดินทางไปโทยามะหรือโอกายามะ ราคาแต่ละช่วงด้านล่างคิดตามตั๋วเที่ยวเดียวสำหรับนักท่องเที่ยวของ JR West ถ้ามีตั๋วแบบนั้น ซึ่งถูกกว่าค่าโดยสารปกติ การเปรียบเทียบนี้จึงใช้เงื่อนไขที่ทำให้พาสเสียเปรียบที่สุด ทริปเกียวโต ⇄ อามาโนะฮาชิดาเตะ 1 วันก็ใส่ในสัปดาห์เดียวกันได้ เพราะแผนที่พื้นที่ของ JR West วาด Kyoto Tango Railway ไปอามาโนะฮาชิดาเตะไว้ในพื้นที่ของพาส
+              ด้วยค่าโดยสารปกติ โอซาก้า → คานาซาวะ เที่ยวละ ¥9,410 (Thunderbird ไปสึรุกะ แล้วต่อชินคันเซ็นโฮคุริคุ เร็วสุด 2 ชั่วโมง 9 นาที) พาส ¥19,000 จึงเท่ากับ 2.02 เที่ยว: ไปกลับอย่างเดียว (¥18,820) ยังขาด ¥180 และถ้านั่งเพิ่มอีกเที่ยวที่ราคา ¥180 ขึ้นไป พาสจะถูกกว่า ถ้าใช้ HOKURIKU One-way Ticket สำหรับนักท่องเที่ยวของ JR West ไปกลับเหลือ ¥16,000 เมื่อเทียบกับตั๋วนี้ พาสจะคุ้มเมื่อเพิ่ม HARUKA ไป-กลับสนามบินคันไซ หรือเพิ่มโทยามะหรือโอกายามะ ทริปเกียวโต ⇄ อามาโนะฮาชิดาเตะ 1 วันก็ใส่ในสัปดาห์เดียวกันได้ เพราะแผนที่พื้นที่ของ JR West วาด Kyoto Tango Railway ไปอามาโนะฮาชิดาเตะไว้ในพื้นที่ของพาส
             </p>
           ),
           table: {
             head: ["แผนการเดินทาง (ผู้ใหญ่)", "ซื้อตั๋วแยก", "พาส", "ผล"],
             rows: [
-              ["คำตอบ: โอซาก้า → คานาซาวะ → โอซาก้า (HOKURIKU One-way Ticket ×2)", "¥16,000", "¥19,000", "ซื้อตั๋วแยกถูกกว่า ¥3,000"],
+              ["คำตอบ: โอซาก้า → คานาซาวะ เที่ยวเดียว ค่าโดยสารปกติ + ค่าธรรมเนียมรถด่วนพิเศษแบบระบุที่นั่ง (Thunderbird + ชินคันเซ็นโฮคุริคุ เปลี่ยนที่สึรุกะ ช่วงปกติ)", "¥9,410", "¥19,000", "พาส = 2.02 เที่ยว"],
+              ["โอซาก้า → คานาซาวะ → โอซาก้า ค่าโดยสารปกติ (¥9,410 ×2)", "¥18,820", "¥19,000", "ซื้อตั๋วแยกถูกกว่า ¥180"],
+              ["สนามบินคันไซ → โอซาก้า (HARUKA One-way ¥1,900) + โอซาก้า ⇄ คานาซาวะ ค่าโดยสารปกติ", "¥20,720", "¥19,000", "ใช้พาสถูกกว่า ¥1,720"],
+              ["โอซาก้า → คานาซาวะ → โอซาก้า (HOKURIKU One-way Ticket ×2 เฉพาะนักท่องเที่ยว)", "¥16,000", "¥19,000", "ซื้อตั๋วแยกถูกกว่า ¥3,000"],
               ["สนามบินคันไซ → โอซาก้า → คานาซาวะ → โอซาก้า → สนามบินคันไซ (+ HARUKA ¥1,900 ×2)", "¥19,800", "¥19,000", "ใช้พาสถูกกว่า ¥800"],
               ["สนามบินคันไซ → เกียวโต → คานาซาวะ → โทยามะ → โอซาก้า", "¥21,090", "¥19,000", "ใช้พาสถูกกว่า ¥2,090"],
               ["สนามบินคันไซ → เกียวโต, HARUKA One-way Ticket", "¥2,700", "รวมในพาส", "—"],
@@ -206,7 +222,8 @@ export default function ThKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
             ],
             note: (
               <>
-                ตรวจสอบข้อมูลล่าสุดเมื่อ {CHECKED_ISO} แหล่งข้อมูล: {ext(HARUKA_OW, "JR West, HARUKA One-way Ticket")},{" "}
+                ตรวจสอบข้อมูลล่าสุดเมื่อ {CHECKED_ISO} ค่าโดยสารปกติ: {ext(PRESS_FARES, "ข่าวประชาสัมพันธ์ JR West 23 ม.ค. 2024 (“通常のおねだん” เขตเมืองโอซาก้า–คานาซาวะ ผู้ใหญ่ เที่ยวเดียว ช่วงปกติ ระบุที่นั่ง)")} ค่าโดยสารโอซาก้า–สึรุกะในเอกสารนี้ (¥2,310) ยังเท่ากับใน{" "}
+                {ext(TICKETLESS, "หน้า 北陸・関西チケットレス ของ JR West")} เวลาเดินทาง: {ext(PRESS_TIMES, "ข่าวประชาสัมพันธ์ตารางเดินรถ JR West 15 ธ.ค. 2023")} แหล่งข้อมูลอื่น: {ext(HARUKA_OW, "JR West, HARUKA One-way Ticket")},{" "}
                 {ext(HOKURIKU_OW, "JR West, HOKURIKU One-way Ticket")},{" "}
                 {ext(KIPPU_RULES_P6, "JR West “きっぷのルール” (ธ.ค. 2026) ค่าโดยสารชินคันเซ็นโฮคุริคุ")} (อ่านเมื่อ 2026-12-09) ตั๋วเที่ยวเดียวเหล่านี้แวะลงระหว่างทางไม่ได้ จึงใช้ตั๋วโทยามะ–โอซาก้าแวะคานาซาวะไม่ได้
               </>
@@ -235,11 +252,11 @@ export default function ThKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
           ],
         },
         {
-          label: "เลือกพาส",
-          title: "Kansai-Hokuriku Area Pass เทียบ Hokuriku Arch Pass และ JR Pass เลือกแบบไหนดี?",
+          label: "เทียบ JR Pass",
+          title: "Kansai-Hokuriku Area Pass ต่างจาก JR Pass อย่างไร?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              เลือก Kansai-Hokuriku ถ้าทริปเริ่มและจบที่คันไซ เลือก Hokuriku Arch Pass (¥35,000) เฉพาะเมื่อโตเกียวเป็นต้นทางหรือปลายทาง เพราะพาสนี้ใช้กับชินคันเซ็นโฮคุริคุไปโตเกียวได้ด้วย และเลือก JAPAN RAIL PASS (¥50,000) เมื่อสัปดาห์นั้นต้องใช้ชินคันเซ็นโทไกโดด้วย ถ้าอยากเทียบพาสโฮคุริคุทั้งหมด ดู{" "}
+              JAPAN RAIL PASS (ออนไลน์ ¥50,000 ตัวแทน ¥53,000 สำหรับ 7 วัน) ใช้กับ JR ทั่วญี่ปุ่น รวมชินคันเซ็นโทไกโดและชินคันเซ็นโฮคุริคุไปโตเกียว Kansai-Hokuriku Area Pass ถูกกว่า ¥31,000 สำหรับ 7 วันเท่ากัน แต่ใช้ได้เฉพาะ JR West: สิ้นสุดที่โจเอ็ตสึเมียวโค โอกายามะ และชินโอซาก้า จึงใช้กับชินคันเซ็นเกียวโต ⇄ ชินโอซาก้าและขบวนไปโตเกียวไม่ได้ ทั้งสองพาสใช้กับ HARUKA, Thunderbird และชินคันเซ็นโฮคุริคุช่วงสึรุกะ–คานาซาวะได้ ถ้าโตเกียวเป็นต้นทางหรือปลายทาง ตัวเลือกของ JR West คือ Hokuriku Arch Pass (¥35,000) ถ้าอยากเทียบพาสโฮคุริคุทั้งหมด ดู{" "}
               <Link href="/guides/transport/hokuriku-area-pass" hrefLang="en" style={linkStyle}>คู่มือเทียบพาสโฮคุริคุ (ภาษาอังกฤษ)</Link> ส่วนเส้นทางผ่านทาคายามะ ดู{" "}
               <Link href="/guides/transport/takayama-hokuriku-area-pass" hrefLang="en" style={linkStyle}>Takayama-Hokuriku เทียบกับ Kansai-Hokuriku Area Pass (ภาษาอังกฤษ)</Link>
             </p>
@@ -256,7 +273,7 @@ export default function ThKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
             ],
             note: (
               <>
-                ตรวจสอบข้อมูลล่าสุดเมื่อ {CHECKED_ISO} (Kansai-Hokuriku, Arch Pass, JAPAN RAIL PASS) และ 2026-12-09 (พาสอื่น) แหล่งข้อมูล: {ext(OFFICIAL, "JR West, Kansai-Hokuriku Area Pass")},{" "}
+                ตรวจสอบข้อมูลล่าสุดเมื่อ {CHECKED_ISO} (Kansai-Hokuriku, Arch Pass, JAPAN RAIL PASS, Takayama-Hokuriku) และ 2026-12-09 (Hokuriku Area Pass, Kansai Area Pass) แหล่งข้อมูล: {ext(OFFICIAL, "JR West, Kansai-Hokuriku Area Pass")},{" "}
                 {ext(ARCH_OFFICIAL, "JR West, Hokuriku Arch Pass")}, {ext(JRP_PRICE, "ราคา JAPAN RAIL PASS")},{" "}
                 {ext(HOKURIKU_OFFICIAL, "JR West, Hokuriku Area Pass")}, {ext(TAKAYAMA_OFFICIAL, "Takayama-Hokuriku Area Tourist Pass")},{" "}
                 {ext(KANSAI_AREA_OFFICIAL, "JR West, Kansai Area Pass")}
@@ -326,23 +343,32 @@ export default function ThKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
           ],
         },
         {
-          label: "วิธีซื้อ",
-          title: "ซื้อ Kansai-Hokuriku Area Pass ได้อย่างไร?",
+          label: "รับพาส",
+          title: "รับหรือแลก Kansai-Hokuriku Area Pass ได้ที่ไหน?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              ซื้อจาก Klook จะได้รับใบแลกพาส แล้วนำไปแลกเป็นพาสในญี่ปุ่นพร้อมหนังสือเดินทาง ภายใน 3 เดือนนับจากวันที่ออกใบแลก
+              รับได้ที่เคาน์เตอร์จำหน่ายตั๋วของสถานี JR West ตามเส้นทาง: ถ้าลงที่สนามบินคันไซคือสถานี Kansai-airport (5:30–23:00) หรือที่ชินโอซาก้า โอซาก้า เกียวโต คานาซาวะ ใบแลกพาสจาก Klook หรือบริษัทท่องเที่ยวอื่นนอกญี่ปุ่นต้องแลกภายใน 3 เดือนนับจากวันที่ออก พร้อมหนังสือเดินทาง พาสที่จองผ่าน JR-WEST ONLINE TRAIN RESERVATION รับได้ที่เครื่องขายตั๋ว (หนังสือเดินทางแบบมีชิป IC) หรือเคาน์เตอร์จำหน่ายตั๋ว โดยใช้หมายเลขการจอง รหัส 4 หลักที่ตั้งไว้ และบัตรเครดิตที่ใช้ชำระ ถ้าซื้อที่เคาน์เตอร์ในญี่ปุ่น JR West ระบุเคาน์เตอร์บริษัทท่องเที่ยว (JTB, NTA) ไม่ใช่เคาน์เตอร์สถานี และขายล่วงหน้าได้ไม่เกิน 1 เดือนก่อนวันแรกที่ใช้
             </p>
           ),
           table: {
-            head: ["ช่องทางซื้อ", "สิ่งที่ได้รับ", "ขั้นต่อไป"],
+            head: ["ซื้อแบบไหน", "จุดรับพาสที่ JR West ระบุ", "สิ่งที่ต้องเตรียม"],
             rows: [
-              ["Klook หรือบริษัทท่องเที่ยวอื่นนอกญี่ปุ่น", "ใบแลกพาส (MCO หรือ E-TICKET)", "แลกภายใน 3 เดือนนับจากวันที่ออก ที่จุดแลกพาสของ JR West ในญี่ปุ่น พร้อมหนังสือเดินทาง"],
-              ["JR-WEST ONLINE TRAIN RESERVATION", "การจองบนเว็บไซต์ของ JR West ชำระด้วยบัตรเครดิต", "เปิดจอง 1 เดือนก่อนวันแรกที่ใช้ ตั้งแต่ 10:00 น. ตามเวลาญี่ปุ่น รับพาสที่เครื่องขายตั๋ว (หนังสือเดินทางแบบมีชิป IC) หรือที่เคาน์เตอร์จำหน่ายตั๋ว"],
-              ["บริษัทท่องเที่ยวในญี่ปุ่น", "พาส", "ขายจนถึง 1 เดือนก่อนวันแรกที่ใช้"],
+              ["คำตอบ: ใบแลกพาส (Klook หรือบริษัทท่องเที่ยวนอกญี่ปุ่น)", "สถานี Kansai-airport (5:30–23:00) และ Kansai Airport Terminal 1 Ticket Exchange Counter (8:00–20:00) สถานีชินโอซาก้า โอซาก้า เกียวโต ซันโนมิยะ นารา วากายามะ โอกายามะ ฟุกุจิยามะ สึรุกะ ฟุกุอิ โคมัตสึ คานาซาวะ ชินทากาโอกะ และโทยามะ Travel Service Center SHIN-OSAKA และ NTA TiS สาขาโอซาก้า เกียวโต ซันโนมิยะ คานาซาวะ", "ใบแลกพาส + หนังสือเดินทาง ภายใน 3 เดือนนับจากวันที่ออก"],
+              ["JR-WEST ONLINE TRAIN RESERVATION", "สถานี JR เดียวกัน (ไม่รวมสาขา NTA) และเพิ่มสถานีอุจิ เคียวบาชิ เทนโนจิ ชินอิมามิยะ JR นัมบะ นิชิคุโจ โกเบ ชินโกเบ ฮิเมจิ", "หมายเลขการจอง รหัส 4 หลัก บัตรเครดิตที่ใช้ชำระ หนังสือเดินทาง"],
+              ["ซื้อในญี่ปุ่น (ไม่มีใบแลกพาส)", "JTB Kansai Tourist Information Center ที่สนามบินนานาชาติคันไซ (9:00–19:00) และเกียวโต NTA TiS สาขาชินโอซาก้า โอซาก้า เกียวโต และ NTA West Japan International Travel Branch", "หนังสือเดินทาง ขายล่วงหน้าได้ไม่เกิน 1 เดือน"],
+              ["เริ่มที่คานาซาวะหรือโทยามะ", "สถานีคานาซาวะและโทยามะ 7:00–20:00 (ใบแลกพาสหรือการจองออนไลน์)", "เหมือนด้านบน"],
             ],
-            note: <>ตรวจสอบข้อมูลล่าสุดเมื่อ {CHECKED_ISO} แหล่งข้อมูล: {ext(OFFICIAL, "หน้าพาสของ JR West หัวข้อ “Purchasing a Rail Pass”")}</>,
+            note: (
+              <>
+                ตรวจสอบข้อมูลล่าสุดเมื่อ {CHECKED_ISO} แหล่งข้อมูล: หน้าค้นหาจุดรับพาสนี้ของ JR West {ext(RECEIVE_MCO, "ใบแลกพาส")}, {ext(RECEIVE_ONLINE, "จองออนไลน์")},{" "}
+                {ext(RECEIVE_COUNTER, "ซื้อในญี่ปุ่น")} (รายการระบุว่าเป็นข้อมูล ณ 1 กุมภาพันธ์ 2025), {ext(OFFICIAL, "หน้าพาส หัวข้อ “Purchasing a Rail Pass”")}
+              </>
+            ),
           },
-          ctas: [{ href: PASS_URL, label: "จองใบแลกพาสใน Klook →" }],
+          ctas: [
+            { href: PASS_URL, label: "จองใบแลกพาสใน Klook →" },
+            { href: HARUKA_URL, label: "ไม่ซื้อพาส? ดู HARUKA จากสนามบินคันไซใน Klook →" },
+          ],
         },
         {
           label: "เงื่อนไข",
@@ -398,7 +424,7 @@ export default function ThKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
       faq={[
         {
           q: "Kansai-Hokuriku Area Pass ราคาเท่าไร?",
-          a: `ผู้ใหญ่ ¥19,000 และเด็กอายุ 6–11 ปี ¥9,500 สำหรับ 7 วันติดต่อกัน ข้อมูลจากหน้าพาสของ JR West ตรวจสอบเมื่อ ${CHECKED}`,
+          a: `ผู้ใหญ่ ¥19,000 และเด็กอายุ 6–11 ปี ¥9,500 สำหรับ 7 วันติดต่อกัน JR West ระบุราคาเดียว ไม่ว่าจะซื้อใบแลกพาสจากต่างประเทศ จองผ่าน JR-WEST ONLINE TRAIN RESERVATION หรือซื้อที่บริษัทท่องเที่ยวในญี่ปุ่น ข้อมูลจากหน้าพาสของ JR West ตรวจสอบเมื่อ ${CHECKED}`,
         },
         {
           q: "Kansai-Hokuriku Area Pass ใช้กับรถไฟขบวนไหนได้บ้าง?",
@@ -406,11 +432,11 @@ export default function ThKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
         },
         {
           q: "Kansai-Hokuriku Area Pass คุ้มไหมสำหรับโอซาก้าไปคานาซาวะ?",
-          a: "ถ้าแค่ไปกลับไม่คุ้ม HOKURIKU One-way Ticket 2 ใบ (โอซาก้า ⇄ คานาซาวะ) รวม ¥16,000 ส่วนพาส ¥19,000 ถ้าเพิ่ม HARUKA จากสนามบินคันไซไปกลับ (ตั๋วแยกรวม ¥19,800) หรือแวะโทยามะ (สนามบินคันไซ → เกียวโต → คานาซาวะ → โทยามะ → โอซาก้า รวม ¥21,090) พาสจะถูกกว่า",
+          a: "โอซาก้า → คานาซาวะ ค่าโดยสารปกติเที่ยวละ ¥9,410 (Thunderbird + ชินคันเซ็นโฮคุริคุ เปลี่ยนที่สึรุกะ ระบุที่นั่ง ช่วงปกติ) ไปกลับ ¥18,820 ถูกกว่าพาส ¥180 ถ้านั่งเพิ่มอีกเที่ยวที่ราคา ¥180 ขึ้นไป เช่น HARUKA จากสนามบินคันไซ พาสจะถูกกว่า ถ้าใช้ HOKURIKU One-way Ticket สำหรับนักท่องเที่ยว ไปกลับ ¥16,000 พาสจะคุ้มเมื่อเพิ่ม HARUKA ไปกลับ (ตั๋วแยกรวม ¥19,800) หรือแวะโทยามะ",
         },
         {
-          q: "Kansai-Hokuriku Area Pass จองที่นั่งได้กี่ครั้ง?",
-          a: "จองได้ไม่จำกัดและไม่เสียเงิน แต่ที่เครื่องขายตั๋วจองได้แค่ 6 ครั้ง ตั้งแต่ครั้งที่ 7 ต้องจองที่เคาน์เตอร์จำหน่ายตั๋วของ JR และใช้เครื่องขายตั๋วไม่ได้กับพาสที่แลกหรือซื้อที่บริษัทท่องเที่ยว",
+          q: "แลก Kansai-Hokuriku Area Pass ได้ที่ไหน?",
+          a: "ที่เคาน์เตอร์จำหน่ายตั๋วของสถานี JR West เช่น Kansai-airport (5:30–23:00) ชินโอซาก้า โอซาก้า เกียวโต คานาซาวะ และโทยามะ พร้อมหนังสือเดินทาง ภายใน 3 เดือนนับจากวันที่ออกใบแลกพาส พาสที่จองผ่าน JR-WEST ONLINE TRAIN RESERVATION รับที่เครื่องขายตั๋วได้ด้วยถ้ามีหนังสือเดินทางแบบมีชิป IC",
         },
         {
           q: "Kansai-Hokuriku Area Pass หรือ Hokuriku Arch Pass?",

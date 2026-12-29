@@ -347,6 +347,9 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
               <Link href="/guides/transport/sanyo-sanin-area-pass" style={linkStyle}>Sanyo-San&apos;in Area Pass</Link>.
               Kanazawa but no Hiroshima: the{" "}
               <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>Kansai-Hokuriku Area Pass</Link>.
+              At ¥19,000 the{" "}
+              <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>JR West Kansai Hokuriku Area Pass</Link>{" "}
+              pays once an Osaka ⇄ Kanazawa return (¥18,820 at regular fares) gets one more ride of ¥180 or more.
               Days around Kanazawa and Toyama only: the ¥7,000{" "}
               <Link href="/guides/transport/hokuriku-area-pass" style={linkStyle}>Hokuriku Area Pass</Link>, one of the
               four JR Hokuriku passes compared there. Kanazawa with Shirakawa-go and Takayama: JR Central&apos;s{" "}

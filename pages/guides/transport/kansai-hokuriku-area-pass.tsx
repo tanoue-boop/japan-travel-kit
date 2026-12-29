@@ -13,8 +13,9 @@ import {
   shirakawagoGokayamaKanazawaBusTour,
   shirakawagoKanazawaDayTour,
   amanohashidateIneFullDayTour,
+  jrHarukaUrl,
 } from "../../../lib/klook-links";
-import { JRWEST_PASS_BASE, jrWestBuyRows, jrWestRuleRows } from "../../../lib/jrwest-pass-facts";
+import { JRWEST_PASS_BASE, jrWestRuleRows } from "../../../lib/jrwest-pass-facts";
 
 // Task jtk-20261127-A35 built this page from JR West's pass page.
 // Rank R06, 9 Dec 2026 (task jtk-20261209-R06). Re-read by node fetch that day:
@@ -48,8 +49,20 @@ import { JRWEST_PASS_BASE, jrWestBuyRows, jrWestRuleRows } from "../../../lib/jr
 //   the same day. Kyoto Tango Railway, Wakayama Electric Railway and Noto Railway are not in the page
 //   text but are drawn in the legend of the area map (en/assets/img/.../kansai_hokuriku_map.jpg, read
 //   17 Dec 2026), which also marks the Sanyo Shinkansen "including NOZOMI and MIZUHO".
+// Rank R04, 29 Dec 2026 (task jtk-20261229-R04). Re-read by node fetch that day: the pass page
+//   (one price, ¥19,000 / ¥9,500, for every purchase route: exchange order abroad, JR-WEST ONLINE TRAIN
+//   RESERVATION, travel agency in Japan; footer still "current as of August 1, 2024"); the pick-up
+//   search global/en/ticket/receive/?railpass=5 with mco=1 / online=1 / counter=1 (list "current as of
+//   February 1, 2025"); HOKURIKU One-way (Osaka City ⇔ Kanazawa ¥8,000), HARUKA One-way (Osaka ¥1,900,
+//   Kyoto ¥2,700), Arch Pass ¥35,000, touristpass.jp ¥19,800, JAPAN RAIL PASS ¥50,000 / ¥53,000.
+//   Regular Osaka (City) → Kanazawa ¥9,410 (adult, one way, regular season, ordinary reserved, THUNDERBIRD
+//   + Hokuriku Shinkansen) is JR West's 23 Jan 2024 news release (240123_00_press_hokurikukippu_1.pdf,
+//   "通常のおねだん", read with pdfjs). JR West's current 北陸・関西チケットレス page (read the same day)
+//   still charges the Osaka–Tsuruga fare at ¥2,310, the figure used in that release. Fastest Osaka →
+//   Kanazawa 2:09 is JR West's 15 Dec 2023 timetable release (231215_00_press_daiyakaisei_hokuriku.pdf).
+//   The area map image (kansai_hokuriku_map.jpg) returned 200; it is linked, not embedded.
 const ROUTE = "/guides/transport/kansai-hokuriku-area-pass";
-const CHECKED_ISO = "2026-12-17";
+const CHECKED_ISO = "2026-12-29";
 const CHECKED = checkedLabel(CHECKED_ISO);
 const OFFICIAL = `${JRWEST_PASS_BASE}kansai_hokuriku/`;
 const HARUKA_OW = "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/";
@@ -61,6 +74,13 @@ const KANSAI_AREA_OFFICIAL = "https://www.westjr.co.jp/global/en/ticket/westqr/k
 const TAKAYAMA_OFFICIAL = "https://touristpass.jp/en/takayama_hokuriku/";
 const JRP_PRICE = "https://japanrailpass.net/en/purchase/price/";
 const NOHI_SHIRAKAWAGO = "https://www.nouhibus.co.jp/route_bus/shirakawago_en/";
+const AREA_MAP = "https://www.westjr.co.jp/travel-information/en/assets/img/tickets-passes/jrwest-rail-pass/kansai_hokuriku_map.jpg";
+const RECEIVE_MCO = "https://www.westjr.co.jp/global/en/ticket/receive/?railpass=5&mco=1&area=0";
+const RECEIVE_ONLINE = "https://www.westjr.co.jp/global/en/ticket/receive/?railpass=5&online=1&area=0";
+const RECEIVE_COUNTER = "https://www.westjr.co.jp/global/en/ticket/receive/?railpass=5&counter=1&area=0";
+const PRESS_FARES = "https://www.westjr.co.jp/press/article/items/240123_00_press_hokurikukippu_1.pdf";
+const PRESS_TIMES = "https://www.westjr.co.jp/press/article/items/231215_00_press_daiyakaisei_hokuriku.pdf";
+const TICKETLESS = "https://www.jr-odekake.net/goyoyaku/campaign/hokurikukansai-ticketless/";
 
 /** One string for <title>, H1, og:title, the JSON-LD headline and the breadcrumb. */
 const TITLE = "Kansai Hokuriku Area Pass 2026: ¥19,000, Trains & Worth It";
@@ -96,12 +116,14 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
         <>
           <p className={styles.bodyText}>
             The Kansai Hokuriku Area Pass costs <strong>¥19,000 for adults (¥9,500 for children 6–11)</strong> for{" "}
-            <strong>7 consecutive days</strong> of JR West from Kansai Airport, Osaka and Kyoto up to Fukui, Kanazawa
-            and Toyama, with reserved seats on the THUNDERBIRD and on the <strong>Hokuriku Shinkansen from Tsuruga
-            to Joetsu-Myoko</strong>, plus the <strong>Sanyo Shinkansen from Shin-Osaka to Okayama</strong>. An Osaka
-            ⇄ Kanazawa return alone is ¥16,000 on JR West&apos;s HOKURIKU One-way Tickets, so the pass pays once you
-            add the HARUKA both ways (¥19,800 in tickets) or Toyama (¥21,090 for Kansai Airport → Kyoto → Kanazawa →
-            Toyama → Osaka).
+            <strong>7 consecutive days</strong>, and JR West lists that one price whether you buy an exchange order
+            abroad, book on JR-WEST ONLINE TRAIN RESERVATION or buy the pass at a travel agency in Japan. It covers
+            JR West from Kansai Airport, Osaka and Kyoto to Fukui, Kanazawa and Toyama, with reserved seats on the
+            HARUKA, the THUNDERBIRD, the <strong>Hokuriku Shinkansen from Tsuruga to Joetsu-Myoko</strong> and the{" "}
+            <strong>Sanyo Shinkansen from Shin-Osaka to Okayama</strong>. Osaka → Kanazawa is{" "}
+            <strong>¥9,410 one way at the regular fare</strong> (THUNDERBIRD + Hokuriku Shinkansen, change at
+            Tsuruga), so a return is ¥18,820 and one more ride of ¥180 or more, such as the HARUKA from Kansai
+            Airport, makes the pass cheaper.
           </p>
           <p className={styles.bodyText}>
             It does not reach Tokyo (the Hokuriku Shinkansen east of Joetsu-Myoko and the Tokaido Shinkansen,
@@ -116,7 +138,7 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
       stats={[
         { label: "Adult / child (6–11)", value: "¥19,000 / ¥9,500" },
         { label: "Validity", value: "7 consecutive days" },
-        { label: "Osaka ⇄ Kanazawa return", value: "¥16,000 on one-way tickets; ¥19,800 with the HARUKA both ways" },
+        { label: "Osaka ⇄ Kanazawa return", value: "¥18,820 at regular fares; ¥16,000 on HOKURIKU One-way Tickets" },
         { label: "Not covered", value: "Tokyo side of the Hokuriku Shinkansen, Tokaido Shinkansen, Shirakawa-go bus" },
       ]}
       verdict={
@@ -136,8 +158,9 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
           title: "How much is the Kansai-Hokuriku Area Pass?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              ¥19,000 for adults and ¥9,500 for children, 7 consecutive days, the same on JR West&apos;s own site and
-              through an agency. JR West also lists three bundles with prefecture sightseeing passes.
+              ¥19,000 for adults and ¥9,500 for children, 7 consecutive days. JR West prints one price, not a
+              separate one for buying outside or inside Japan: the same on its own site, through an agency abroad and
+              at a travel agency in Japan. It also lists three bundles with prefecture sightseeing passes.
             </p>
           ),
           table: {
@@ -166,9 +189,11 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
               Reserved seats on the Hokuriku Shinkansen between Tsuruga and Joetsu-Myoko (Fukui, Kanazawa,
               Shin-Takaoka, Toyama), the Sanyo Shinkansen between Shin-Osaka and Okayama, and the HARUKA, THUNDERBIRD
               and KONOTORI; not the Tokaido Shinkansen or anything into Tokyo. From Osaka or Kyoto you ride the
-              THUNDERBIRD to Tsuruga and change to the shinkansen there; both legs are on the pass.{" "}
-              <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>JR West&apos;s pass page</a> shows
-              the area map.
+              THUNDERBIRD to Tsuruga and change to the shinkansen there; both legs are on the pass. For the route
+              map, open{" "}
+              <a href={AREA_MAP} target="_blank" rel="noopener" style={linkStyle}>JR West&apos;s Kansai-Hokuriku area map</a>{" "}
+              (the official image on westjr.co.jp) or the{" "}
+              <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>pass page</a> it sits on.
             </p>
             {/* 11 Dec 2026 (jtk-20261211-04): for one Osaka/Kyoto–Kanazawa trip without the pass. GA4 placement act-1211-thunderbird. */}
             <ThunderbirdLine />
@@ -227,17 +252,23 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
           title: "Is the Kansai-Hokuriku Area Pass worth it for Osaka to Kanazawa?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              Not for a bare Osaka ⇄ Kanazawa return: JR West&apos;s HOKURIKU One-way Tickets make it ¥16,000. It pays
-              once the week adds the HARUKA from Kansai Airport both ways, Toyama, or Okayama. Each leg below is
-              priced on JR West&apos;s visitor one-way tickets where one exists; they are cheaper than ordinary fares,
-              so the comparison is the hardest one for the pass. A Kyoto ⇄ Amanohashidate day fits in the same week:
-              JR West&apos;s area map draws the Kyoto Tango Railway to Amanohashidate inside the pass area.
+              At the regular fare, Osaka → Kanazawa is ¥9,410 one way (THUNDERBIRD to Tsuruga, then the Hokuriku
+              Shinkansen; fastest 2 h 09 min), so the ¥19,000 pass equals 2.02 one-way trips: a plain return
+              (¥18,820) is ¥180 short, and the pass wins once the return is joined by one more ride of ¥180 or more.
+              JR West&apos;s HOKURIKU
+              One-way Tickets for visitors cut the return to ¥16,000; against them the pass pays only once the week
+              adds the HARUKA from Kansai Airport both ways, Toyama, or Okayama. A Kyoto ⇄ Amanohashidate day fits in
+              the same week: JR West&apos;s area map draws the Kyoto Tango Railway to Amanohashidate inside the pass
+              area.
             </p>
           ),
           table: {
             head: ["Trip (adult)", "Single tickets", "Pass", "Result"],
             rows: [
-              ["The answer: Osaka → Kanazawa → Osaka (HOKURIKU One-way Ticket ×2)", "¥16,000", "¥19,000", "Singles ¥3,000 cheaper"],
+              ["The answer: Osaka → Kanazawa one way, regular fare + reserved charges (THUNDERBIRD + Hokuriku Shinkansen, change at Tsuruga, regular season)", "¥9,410", "¥19,000", "Pass = 2.02 one-way trips"],
+              ["Osaka → Kanazawa → Osaka, regular fares (¥9,410 ×2)", "¥18,820", "¥19,000", "Singles ¥180 cheaper"],
+              ["Kansai Airport → Osaka (HARUKA One-way ¥1,900) + Osaka ⇄ Kanazawa at regular fares", "¥20,720", "¥19,000", "Pass ¥1,720 cheaper"],
+              ["Osaka → Kanazawa → Osaka (HOKURIKU One-way Ticket ×2, visitors only)", "¥16,000", "¥19,000", "Singles ¥3,000 cheaper"],
               ["Kansai Airport → Osaka → Kanazawa → Osaka → Kansai Airport (+ HARUKA ¥1,900 ×2)", "¥19,800", "¥19,000", "Pass ¥800 cheaper"],
               ["Kansai Airport → Kyoto → Kanazawa → Toyama → Osaka", "¥21,090", "¥19,000", "Pass ¥2,090 cheaper"],
               ["Kansai Airport → Kyoto, HARUKA One-way Ticket", "¥2,700", "Included", "—"],
@@ -249,7 +280,12 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
             ],
             note: (
               <>
-                Last checked: {CHECKED_ISO}. <Src href={HARUKA_OW}>JR West, HARUKA One-way Ticket</Src>;{" "}
+                Last checked: {CHECKED_ISO}. Regular fare: <Src href={PRESS_FARES}>JR West news release, 23 Jan 2024
+                (&ldquo;通常のおねだん&rdquo; Osaka City–Kanazawa, adult, one way, regular season, reserved)</Src>; the
+                Osaka–Tsuruga fare in it (¥2,310) is the one{" "}
+                <Src href={TICKETLESS}>JR West&apos;s Hokuriku-Kansai Ticketless page</Src> still charges. Time:{" "}
+                <Src href={PRESS_TIMES}>JR West timetable release, 15 Dec 2023</Src>.{" "}
+                <Src href={HARUKA_OW}>JR West, HARUKA One-way Ticket</Src>;{" "}
                 <Src href={HOKURIKU_OW}>JR West, HOKURIKU One-way Ticket</Src>;{" "}
                 <Src href={KIPPU_RULES_P6}>JR West, きっぷのルール (Dec 2026), Hokuriku Shinkansen fares</Src> (read
                 2026-12-09). The one-way tickets do not allow getting off at intermediate stations, so a Kanazawa stop
@@ -280,13 +316,16 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
           ],
         },
         {
-          label: "Which pass",
-          title: "Kansai-Hokuriku Area Pass vs Hokuriku Arch Pass vs JR Pass: which one?",
+          label: "vs JR Pass",
+          title: "How is the Kansai-Hokuriku Area Pass different from the JR Pass?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              Kansai-Hokuriku if the trip starts and ends in Kansai; the Hokuriku Arch Pass (¥35,000) only if Tokyo is
-              one end, because it adds the Hokuriku Shinkansen to Tokyo; the JAPAN RAIL PASS (¥50,000) when the week
-              also needs the Tokaido Shinkansen. With all four passes side by side,{" "}
+              The JAPAN RAIL PASS (¥50,000 online, ¥53,000 through an agency, 7 days) covers JR across Japan,
+              including the Tokaido Shinkansen and the Hokuriku Shinkansen into Tokyo. The Kansai-Hokuriku Area Pass
+              is ¥31,000 cheaper for the same 7 days but is JR West only: it stops at Joetsu-Myoko, Okayama and
+              Shin-Osaka, so Kyoto ⇄ Shin-Osaka by shinkansen and anything to Tokyo are off the pass. Both cover the
+              HARUKA, the THUNDERBIRD and the Hokuriku Shinkansen between Tsuruga and Kanazawa. If Tokyo is one end of
+              the trip, the Hokuriku Arch Pass (¥35,000) is the JR West option. With all four passes side by side,{" "}
               see which <Link href="/guides/transport/hokuriku-area-pass" style={linkStyle}>JR Hokuriku pass</Link> fits; for the route
               through Takayama, see{" "}
               <Link href="/guides/transport/takayama-hokuriku-area-pass" style={linkStyle}>Takayama-Hokuriku vs Kansai-Hokuriku Area Pass</Link>.
@@ -304,7 +343,7 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
             ],
             note: (
               <>
-                Last checked: {CHECKED_ISO} (Kansai-Hokuriku, Arch Pass, JAPAN RAIL PASS) and 2026-12-09 (the others).{" "}
+                Last checked: {CHECKED_ISO} (Kansai-Hokuriku, Arch Pass, JAPAN RAIL PASS, Takayama-Hokuriku) and 2026-12-09 (Hokuriku Area Pass, Kansai Area Pass).{" "}
                 <Src href={OFFICIAL}>JR West, Kansai-Hokuriku Area Pass</Src>;{" "}
                 <Src href={ARCH_OFFICIAL}>JR West, Hokuriku Arch Pass</Src>;{" "}
                 <Src href={JRP_PRICE}>JAPAN RAIL PASS prices</Src>;{" "}
@@ -380,24 +419,40 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
           ],
         },
         {
-          label: "Buying",
-          title: "How do I buy the Kansai-Hokuriku Area Pass?",
+          label: "Pick-up",
+          title: "Where do you pick up or exchange the Kansai-Hokuriku Area Pass?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              From Klook you receive an exchange order; the pass is printed when you exchange it in Japan with your
-              passport, within 3 months of issue.
+              At a JR West station ticket office on the way in: Kansai-airport Station (5:30–23:00) if you land at
+              KIX, or Shin-Osaka, Osaka, Kyoto or Kanazawa. An exchange order from Klook or another agency abroad has to
+              be exchanged within 3 months of issue, with your passport. A pass booked on JR-WEST ONLINE TRAIN
+              RESERVATION is collected at a ticket machine (passport with an IC chip) or a ticket office, with the
+              reservation number, your 4-digit ID number and the credit card you paid with. Over the counter in Japan,
+              JR West lists travel agency counters (JTB, NTA) rather than station ticket offices, selling up to one
+              month before the first day.
             </p>
           ),
           table: {
-            head: ["Where", "What you get", "Then"],
-            rows: jrWestBuyRows,
+            head: ["How you bought it", "Where JR West lists pick-up", "Bring"],
+            rows: [
+              ["The answer: exchange order (Klook or an agency outside Japan)", "Kansai-airport Stn. (5:30–23:00) and Kansai Airport Terminal 1 Ticket Exchange Counter (8:00–20:00); Shin-Osaka, Osaka, Kyoto, Sannomiya, Nara, Wakayama, Okayama, Fukuchiyama, Tsuruga, Fukui, Komatsu, Kanazawa, Shin-Takaoka and Toyama stations; Travel Service Center SHIN-OSAKA; NTA TiS Osaka, Kyoto, Sannomiya and Kanazawa branches", "Exchange order + passport, within 3 months of issue"],
+              ["JR-WEST ONLINE TRAIN RESERVATION", "The same JR stations (not the NTA branches) plus Uji, Kyobashi, Tennoji, Shin-Imamiya, JR-Namba, Nishikujo, Kobe, Shin-Kobe and Himeji", "Reservation number, 4-digit ID number, the credit card used, passport"],
+              ["Buy in Japan (no exchange order)", "JTB Kansai Tourist Information Center at Kansai International Airport (9:00–19:00) and in Kyoto; NTA TiS Shin-Osaka, Osaka and Kyoto branches; NTA West Japan International Travel Branch", "Passport; sold up to one month before the first day"],
+              ["Kanazawa or Toyama first", "Kanazawa and Toyama stations, 7:00–20:00 (exchange order or online)", "As above"],
+            ],
             note: (
               <>
-                Last checked: {CHECKED_ISO}. <Src href={OFFICIAL}>JR West, pass page &ldquo;Purchasing a Rail Pass&rdquo;</Src>.
+                Last checked: {CHECKED_ISO}. JR West&apos;s pick-up search for this pass:{" "}
+                <Src href={RECEIVE_MCO}>exchange orders</Src>, <Src href={RECEIVE_ONLINE}>online reservations</Src>,{" "}
+                <Src href={RECEIVE_COUNTER}>purchase in Japan</Src> (the list says it is current as of 1 February 2025);{" "}
+                <Src href={OFFICIAL}>pass page &ldquo;Purchasing a Rail Pass&rdquo;</Src>.
               </>
             ),
           },
-          ctas: [{ href: jrKansaiHokurikuAreaPass.url, label: "Book the exchange order on Klook →" }],
+          ctas: [
+            { href: jrKansaiHokurikuAreaPass.url, label: "Book the exchange order on Klook →" },
+            { href: jrHarukaUrl, label: "Not taking the pass? HARUKA from Kansai Airport on Klook →" },
+          ],
         },
         {
           label: "Rules",
@@ -444,7 +499,7 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
       faq={[
         {
           q: "How much is the Kansai-Hokuriku Area Pass?",
-          a: `¥19,000 for adults and ¥9,500 for children aged 6 to 11, for 7 consecutive days. JR West's pass page, checked ${CHECKED}.`,
+          a: `¥19,000 for adults and ¥9,500 for children aged 6 to 11, for 7 consecutive days. JR West lists one price whether you buy an exchange order abroad, book on JR-WEST ONLINE TRAIN RESERVATION or buy at a travel agency in Japan. JR West's pass page, checked ${CHECKED}.`,
         },
         {
           q: "Which trains does the Kansai-Hokuriku Area Pass cover?",
@@ -452,11 +507,11 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
         },
         {
           q: "Is the Kansai-Hokuriku Area Pass worth it for Osaka to Kanazawa?",
-          a: "Not for a plain return: two HOKURIKU One-way Tickets (Osaka ⇄ Kanazawa) cost ¥16,000 against ¥19,000. Add the HARUKA from Kansai Airport both ways (¥19,800 in tickets) or a Toyama leg (¥21,090 for Kansai Airport → Kyoto → Kanazawa → Toyama → Osaka) and the pass is cheaper.",
+          a: "Osaka → Kanazawa is ¥9,410 one way at the regular fare (THUNDERBIRD + Hokuriku Shinkansen, change at Tsuruga, reserved, regular season), so a return is ¥18,820, ¥180 less than the pass; one more ride of ¥180 or more, such as the HARUKA from Kansai Airport, makes the pass cheaper. On JR West's HOKURIKU One-way Tickets for visitors the return is ¥16,000, and the pass only wins once the HARUKA both ways (¥19,800 in tickets) or a Toyama leg is added.",
         },
         {
-          q: "How many seat reservations can you make with the Kansai-Hokuriku Area Pass?",
-          a: "There is no limit and they are free, but a ticket machine takes only six; from the 7th reservation you book at a JR ticket office. Ticket machines cannot be used for passes exchanged or bought at a travel agency.",
+          q: "Where do you exchange the Kansai-Hokuriku Area Pass?",
+          a: "At JR West station ticket offices including Kansai-airport (5:30–23:00), Shin-Osaka, Osaka, Kyoto, Kanazawa and Toyama, with your passport and within 3 months of the exchange order's issue. Passes booked on JR-WEST ONLINE TRAIN RESERVATION can also be collected at a ticket machine with an IC-chip passport.",
         },
         {
           q: "Kansai-Hokuriku Area Pass or Hokuriku Arch Pass?",

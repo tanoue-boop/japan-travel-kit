@@ -1392,7 +1392,12 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             <Link href="/guides/transport/osaka-to-hiroshima-shinkansen" style={{ color: "var(--text)", fontWeight: 600 }}>
               Osaka to Hiroshima Shinkansen guide
             </Link>{" "}
-            compares the JR West Kansai-Hiroshima Area Pass with single tickets. ICOCA &amp; HARUKA is left out: JR West&apos;s current English pages did not show a price for it
+            compares the JR West Kansai-Hiroshima Area Pass with single tickets. The{" "}
+            <Link href="/guides/transport/kansai-hokuriku-area-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Kansai Hokuriku Area Pass price
+            </Link>{" "}
+            is the same ¥19,000 whether you buy the exchange order abroad or the pass in Japan, and Kansai-airport Station is one
+            of the places to collect it. ICOCA &amp; HARUKA is left out: JR West&apos;s current English pages did not show a price for it
             on the check date.
           </p>
         </section>

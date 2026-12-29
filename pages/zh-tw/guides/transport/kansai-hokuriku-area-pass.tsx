@@ -14,6 +14,7 @@ import {
   shirakawagoGokayamaKanazawaBusTour,
   shirakawagoKanazawaDayTour,
   amanohashidateIneFullDayTour,
+  jrHarukaUrl,
 } from "../../../../lib/klook-links";
 import { JRWEST_PASS_BASE } from "../../../../lib/jrwest-pass-facts";
 
@@ -35,9 +36,12 @@ import { JRWEST_PASS_BASE } from "../../../../lib/jrwest-pass-facts";
 // "關西北陸周遊券", so the title, H1, og and JSON-LD lead with JR West's own name 關西&北陸地區鐵路周遊券
 // prefixed JR, then ¥19,000 and 7天. JR West's tc pass page re-read by node fetch on 23 Dec: 19,000 / 9,500
 // yen, 7 days — unchanged. Only the title, description, H1 and first sentence changed; structure unchanged.
+// R04 29 Dec 2026 (jtk-20261229-R04): synced with the English page — one price for every purchase route,
+// regular Osaka → Kanazawa ¥9,410 break-even rows, official area-map link, the "vs JR Pass" heading, the
+// pick-up / exchange section (JR West receive search, railpass=5) and the HARUKA button after it.
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/transport/kansai-hokuriku-area-pass";
-const CHECKED_ISO = "2026-12-17";
+const CHECKED_ISO = "2026-12-29";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const OFFICIAL = `${JRWEST_PASS_BASE}kansai_hokuriku/`;
 const HARUKA_OW = "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/";
@@ -49,6 +53,13 @@ const KANSAI_AREA_OFFICIAL = "https://www.westjr.co.jp/global/en/ticket/westqr/k
 const TAKAYAMA_OFFICIAL = "https://touristpass.jp/en/takayama_hokuriku/";
 const JRP_PRICE = "https://japanrailpass.net/en/purchase/price/";
 const NOHI_SHIRAKAWAGO = "https://www.nouhibus.co.jp/route_bus/shirakawago_en/";
+const AREA_MAP = "https://www.westjr.co.jp/travel-information/en/assets/img/tickets-passes/jrwest-rail-pass/kansai_hokuriku_map.jpg";
+const RECEIVE_MCO = "https://www.westjr.co.jp/global/en/ticket/receive/?railpass=5&mco=1&area=0";
+const RECEIVE_ONLINE = "https://www.westjr.co.jp/global/en/ticket/receive/?railpass=5&online=1&area=0";
+const RECEIVE_COUNTER = "https://www.westjr.co.jp/global/en/ticket/receive/?railpass=5&counter=1&area=0";
+const PRESS_FARES = "https://www.westjr.co.jp/press/article/items/240123_00_press_hokurikukippu_1.pdf";
+const PRESS_TIMES = "https://www.westjr.co.jp/press/article/items/231215_00_press_daiyakaisei_hokuriku.pdf";
+const TICKETLESS = "https://www.jr-odekake.net/goyoyaku/campaign/hokurikukansai-ticketless/";
 
 const PASS_URL = klookFor(jrKansaiHokurikuAreaPass.url, LOCALE);
 const ARCH_URL = klookFor(hokurikuArchPass.url, LOCALE);
@@ -57,6 +68,7 @@ const SHIRAKAWAGO_TOUR_URL = klookFor(shirakawagoKanazawaDayTour.url, LOCALE);
 const GOKAYAMA_TOUR_URL = klookFor(shirakawagoGokayamaKanazawaBusTour.url, LOCALE);
 const KANAZAWA_TOUR_URL = klookFor(kanazawaKenrokuenHigashiChayaDayTour.url, LOCALE);
 const ESIM_URL = klookFor(klookEsim.url, LOCALE);
+const HARUKA_URL = klookFor(jrHarukaUrl, LOCALE);
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -81,7 +93,7 @@ export default function ZhTwKansaiHokurikuAreaPassPage({ updated }: { updated: P
       answer={
         <>
           <p className={styles.bodyText}>
-            JR關西&amp;北陸地區鐵路周遊券<strong>成人 ¥19,000、兒童（6～11 歲）¥9,500</strong>，可<strong>連續使用 7 天</strong>（JR 西日本繁體中文官網，{dateLabel("2026-12-23", LOCALE)}再次確認），搭乘從關西機場、大阪、京都到福井、金澤、富山的 JR 西日本，包含雷鳥號（THUNDERBIRD）與<strong>敦賀–上越妙高北陸新幹線</strong>的指定席，以及<strong>新大阪–岡山的山陽新幹線</strong>。大阪 ⇄ 金澤單純來回，用 JR 西日本的 HOKURIKU One-way Ticket 只要 ¥16,000；加上來回都搭 HARUKA（單獨購票共 ¥19,800），或加上富山（關西機場 → 京都 → 金澤 → 富山 → 大阪共 ¥21,090），周遊券就比較划算。
+            JR關西&amp;北陸地區鐵路周遊券<strong>成人 ¥19,000、兒童（6～11 歲）¥9,500</strong>，可<strong>連續使用 7 天</strong>（JR 西日本繁體中文官網，{dateLabel("2026-12-23", LOCALE)}再次確認），搭乘從關西機場、大阪、京都到福井、金澤、富山的 JR 西日本，包含雷鳥號（THUNDERBIRD）與<strong>敦賀–上越妙高北陸新幹線</strong>的指定席，以及<strong>新大阪–岡山的山陽新幹線</strong>；不論在海外買兌換券、在 JR-WEST ONLINE TRAIN RESERVATION 預訂，或在日本國內旅行社購買，JR 西日本只列出這一個價格。大阪 → 金澤<strong>一般票價單程 ¥9,410</strong>（雷鳥號 + 北陸新幹線，敦賀轉乘），來回 ¥18,820，只要再多搭一趟 ¥180 以上的車（例如從關西機場搭 HARUKA），周遊券就比較划算。
           </p>
           <p className={styles.bodyText}>
             這張周遊券無法搭乘到東京（上越妙高以東的北陸新幹線，以及含京都 ⇄ 新大阪在內的東海道新幹線都不在範圍內），也不含前往白川鄉的巴士。劃位免費：可在售票機劃位 6 次，之後到 JR 售票櫃檯劃位。僅限以「短期停留」身分入境的外國護照持有人使用。依 JR 西日本周遊券頁面，{CHECKED} 確認（頁尾仍標示資訊為 2024 年 8 月 1 日當時）。
@@ -92,7 +104,7 @@ export default function ZhTwKansaiHokurikuAreaPassPage({ updated }: { updated: P
       stats={[
         { label: "成人／兒童（6～11 歲）", value: "¥19,000／¥9,500" },
         { label: "有效期間", value: "連續 7 天" },
-        { label: "大阪 ⇄ 金澤來回", value: "單程票共 ¥16,000；來回加搭 HARUKA 共 ¥19,800" },
+        { label: "大阪 ⇄ 金澤來回", value: "一般票價 ¥18,820；HOKURIKU One-way Ticket 共 ¥16,000" },
         { label: "不適用", value: "往東京方向的北陸新幹線、東海道新幹線、白川鄉巴士" },
       ]}
       verdict={
@@ -109,7 +121,7 @@ export default function ZhTwKansaiHokurikuAreaPassPage({ updated }: { updated: P
           title: "關西&北陸地區鐵路周遊券多少錢？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              成人 ¥19,000、兒童 ¥9,500，連續 7 天；在 JR 西日本官網購買與透過旅行社購買價格相同。JR 西日本另有 3 種搭配各縣觀光周遊券的套票。
+              成人 ¥19,000、兒童 ¥9,500，連續 7 天。JR 西日本沒有分成日本境外購買與境內購買兩種價格，只列出一個價格：官網、境外旅行社、日本國內旅行社都相同。JR 西日本另有 3 種搭配各縣觀光周遊券的套票。
             </p>
           ),
           table: {
@@ -134,8 +146,9 @@ export default function ZhTwKansaiHokurikuAreaPassPage({ updated }: { updated: P
           body: (
             <>
               <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-                可以搭敦賀與上越妙高之間（福井、金澤、新高岡、富山）的北陸新幹線、新大阪與岡山之間的山陽新幹線，以及 HARUKA、雷鳥號、KONOTORI（東方白鸛號）的指定席；東海道新幹線與往東京的列車都不行。從大阪或京都先搭雷鳥號到敦賀，再在敦賀轉乘新幹線，兩段都在周遊券範圍內。路線圖請看{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>JR 西日本的周遊券頁面</a>。
+                可以搭敦賀與上越妙高之間（福井、金澤、新高岡、富山）的北陸新幹線、新大阪與岡山之間的山陽新幹線，以及 HARUKA、雷鳥號、KONOTORI（東方白鸛號）的指定席；東海道新幹線與往東京的列車都不行。從大阪或京都先搭雷鳥號到敦賀，再在敦賀轉乘新幹線，兩段都在周遊券範圍內。路線圖請開啟{" "}
+                <a href={AREA_MAP} target="_blank" rel="noopener" style={linkStyle}>JR 西日本的關西&amp;北陸範圍路線圖</a>（westjr.co.jp 的官方圖片），或刊載該圖的{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>周遊券頁面</a>。
               </p>
               <ThunderbirdLine locale={LOCALE} />
             </>
@@ -191,13 +204,16 @@ export default function ZhTwKansaiHokurikuAreaPassPage({ updated }: { updated: P
           title: "大阪到金澤用關西&北陸地區鐵路周遊券划算嗎？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              若只往返大阪與金澤，購買周遊券並不划算：用 JR 西日本的 HOKURIKU One-way Ticket 共 ¥16,000。一週內再加上來回關西機場的 HARUKA、富山或岡山，周遊券就划算。下表各區間若有 JR 西日本給外國旅客的單程票，就用該票價計算；這種單程票比一般車票便宜，所以是對周遊券最不利的比較。京都 ⇄ 天橋立一日遊也能排進同一週：JR 西日本的範圍路線圖把到天橋立的京都丹後鐵道畫在周遊券範圍內。
+              以一般票價計算，大阪 → 金澤單程 ¥9,410（先搭雷鳥號到敦賀，再轉北陸新幹線，最快 2 小時 9 分），所以 ¥19,000 的周遊券等於 2.02 趟單程：單純來回（¥18,820）還差 ¥180，來回再加一趟 ¥180 以上的車，周遊券就比較便宜。若用 JR 西日本給外國旅客的 HOKURIKU One-way Ticket，來回只要 ¥16,000；和它比的話，要再加上來回關西機場的 HARUKA、富山或岡山，周遊券才划算。京都 ⇄ 天橋立一日遊也能排進同一週：JR 西日本的範圍路線圖把到天橋立的京都丹後鐵道畫在周遊券範圍內。
             </p>
           ),
           table: {
             head: ["行程（成人）", "按區間單獨購票", "周遊券", "結果"],
             rows: [
-              ["建議：大阪 → 金澤 → 大阪（HOKURIKU One-way Ticket ×2）", "¥16,000", "¥19,000", "單獨購票便宜 ¥3,000"],
+              ["建議：大阪 → 金澤單程，一般票價 + 指定席特急費（雷鳥號 + 北陸新幹線，敦賀轉乘，一般時期）", "¥9,410", "¥19,000", "周遊券 = 2.02 趟單程"],
+              ["大阪 → 金澤 → 大阪，一般票價（¥9,410 ×2）", "¥18,820", "¥19,000", "單獨購票便宜 ¥180"],
+              ["關西機場 → 大阪（HARUKA One-way ¥1,900）+ 大阪 ⇄ 金澤一般票價", "¥20,720", "¥19,000", "周遊券便宜 ¥1,720"],
+              ["大阪 → 金澤 → 大阪（HOKURIKU One-way Ticket ×2，限外國旅客）", "¥16,000", "¥19,000", "單獨購票便宜 ¥3,000"],
               ["關西機場 → 大阪 → 金澤 → 大阪 → 關西機場（+ HARUKA ¥1,900 ×2）", "¥19,800", "¥19,000", "周遊券便宜 ¥800"],
               ["關西機場 → 京都 → 金澤 → 富山 → 大阪", "¥21,090", "¥19,000", "周遊券便宜 ¥2,090"],
               ["關西機場 → 京都，HARUKA One-way Ticket", "¥2,700", "已包含", "—"],
@@ -209,7 +225,8 @@ export default function ZhTwKansaiHokurikuAreaPassPage({ updated }: { updated: P
             ],
             note: (
               <>
-                最近確認：{CHECKED_ISO}。資料來源：{ext(HARUKA_OW, "JR 西日本，HARUKA One-way Ticket")}、
+                最近確認：{CHECKED_ISO}。一般票價：{ext(PRESS_FARES, "JR 西日本新聞稿 2024-01-23（「通常のおねだん」大阪市內–金澤，成人、單程、一般時期、指定席）")}；其中的大阪–敦賀票價（¥2,310）與{" "}
+                {ext(TICKETLESS, "JR 西日本「北陸・関西チケットレス」頁面")}目前的金額相同。所需時間：{ext(PRESS_TIMES, "JR 西日本時刻表調整新聞稿 2023-12-15")}。資料來源：{ext(HARUKA_OW, "JR 西日本，HARUKA One-way Ticket")}、
                 {ext(HOKURIKU_OW, "JR 西日本，HOKURIKU One-way Ticket")}、
                 {ext(KIPPU_RULES_P6, "JR 西日本《きっぷのルール》（2026 年 12 月號）北陸新幹線票價")}（2026-12-09 查閱）。單程票不能在途中車站出站後繼續使用，所以無法持富山–大阪的車票在金澤出站停留後再繼續搭乘。
               </>
@@ -238,11 +255,11 @@ export default function ZhTwKansaiHokurikuAreaPassPage({ updated }: { updated: P
           ],
         },
         {
-          label: "選哪一張",
-          title: "關西&北陸地區鐵路周遊券、北陸拱型鐵路周遊券與 JR Pass，選哪一張？",
+          label: "與 JR Pass 比較",
+          title: "關西&北陸地區鐵路周遊券和 JR Pass 有什麼不同？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              行程從關西出發、回到關西，就買關西&amp;北陸地區鐵路周遊券；只有在東京是起點或終點時，才買北陸拱型鐵路周遊券（¥35,000），因為它多了到東京的北陸新幹線；同一週還要搭東海道新幹線的話，選 JAPAN RAIL PASS（¥50,000）。北陸各周遊券並列比較請看{" "}
+              JAPAN RAIL PASS（線上 ¥50,000、旅行社 ¥53,000，7 天）可搭全日本的 JR，包括東海道新幹線與到東京的北陸新幹線。關西&amp;北陸地區鐵路周遊券同樣 7 天便宜 ¥31,000，但只限 JR 西日本：範圍到上越妙高、岡山與新大阪為止，所以京都 ⇄ 新大阪的新幹線與往東京的列車都不能搭。HARUKA、雷鳥號與敦賀–金澤的北陸新幹線兩張都包含。東京是行程起點或終點的話，JR 西日本的選項是北陸拱型鐵路周遊券（¥35,000）。北陸各周遊券並列比較請看{" "}
               <Link href="/guides/transport/hokuriku-area-pass" hrefLang="en" style={linkStyle}>北陸周遊券比較（英文）</Link>；經高山的路線請看{" "}
               <Link href="/guides/transport/takayama-hokuriku-area-pass" hrefLang="en" style={linkStyle}>高山北陸地區周遊券與關西&amp;北陸地區鐵路周遊券比較（英文）</Link>。
             </p>
@@ -259,7 +276,7 @@ export default function ZhTwKansaiHokurikuAreaPassPage({ updated }: { updated: P
             ],
             note: (
               <>
-                最近確認：{CHECKED_ISO}（關西&amp;北陸、拱型、JAPAN RAIL PASS）與 2026-12-09（其他）。資料來源：{ext(OFFICIAL, "JR 西日本，關西&北陸地區鐵路周遊券")}、
+                最近確認：{CHECKED_ISO}（關西&amp;北陸、拱型、JAPAN RAIL PASS、高山北陸）與 2026-12-09（北陸地區、關西地區）。資料來源：{ext(OFFICIAL, "JR 西日本，關西&北陸地區鐵路周遊券")}、
                 {ext(ARCH_OFFICIAL, "JR 西日本，北陸拱型鐵路周遊券")}、{ext(JRP_PRICE, "JAPAN RAIL PASS 價格")}、
                 {ext(HOKURIKU_OFFICIAL, "JR 西日本，北陸地區鐵路周遊券")}、{ext(TAKAYAMA_OFFICIAL, "高山北陸地區周遊券")}、
                 {ext(KANSAI_AREA_OFFICIAL, "JR 西日本，關西地區鐵路周遊券")}。
@@ -329,23 +346,32 @@ export default function ZhTwKansaiHokurikuAreaPassPage({ updated }: { updated: P
           ],
         },
         {
-          label: "購買方式",
-          title: "關西&北陸地區鐵路周遊券怎麼買？",
+          label: "領取與兌換",
+          title: "關西&北陸地區鐵路周遊券在哪裡領取或兌換？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              在 Klook 購買會取得兌換券；請在開立後 3 個月內於日本持護照兌換，兌換時才會發給周遊券。
+              在行程途中的 JR 西日本車站售票處領取：從關西機場入境就在關西機場站（5:30～23:00），其他還有新大阪、大阪、京都、金澤等站。在 Klook 或其他境外旅行社買的兌換券，須在開立後 3 個月內持護照兌換。在 JR-WEST ONLINE TRAIN RESERVATION 預訂的周遊券，可在售票機（IC 晶片護照）或售票櫃檯，以預約編號、自設的 4 位數識別碼與付款用的信用卡領取。在日本國內臨櫃購買時，JR 西日本列出的是旅行社櫃檯（JTB、NTA），不是車站售票處，最早於使用首日 1 個月前開始販售。
             </p>
           ),
           table: {
-            head: ["購票管道", "取得的票券", "之後"],
+            head: ["購買方式", "JR 西日本列出的領取地點", "需攜帶"],
             rows: [
-              ["Klook 或其他日本境外的旅行社", "兌換券（MCO 或 E-TICKET）", "開立後 3 個月內，在日本的 JR 西日本兌換地點出示護照兌換"],
-              ["JR-WEST ONLINE TRAIN RESERVATION", "在 JR 西日本官網以信用卡付款的預訂", "使用首日 1 個月前日本時間 10：00 開放購票。在售票機（IC 晶片護照）或售票櫃檯領取"],
-              ["日本國內的旅行社", "周遊券", "最晚於使用首日 1 個月前販售"],
+              ["建議：兌換券（Klook 或日本境外旅行社）", "關西機場站（5:30～23:00）與關西機場第 1 航廈 Ticket Exchange Counter（8:00～20:00）；新大阪、大阪、京都、三之宮、奈良、和歌山、岡山、福知山、敦賀、福井、小松、金澤、新高岡、富山各站；Travel Service Center SHIN-OSAKA；NTA TiS 大阪、京都、三之宮、金澤分店", "兌換券 + 護照，開立後 3 個月內"],
+              ["JR-WEST ONLINE TRAIN RESERVATION", "上述 JR 車站（不含 NTA 分店），另加宇治、京橋、天王寺、新今宮、JR難波、西九條、神戶、新神戶、姬路各站", "預約編號、4 位數識別碼、付款用信用卡、護照"],
+              ["在日本購買（無兌換券）", "JTB 關西旅遊服務中心（關西國際機場 9:00～19:00、京都）、NTA TiS 新大阪、大阪、京都分店、NTA West Japan International Travel Branch", "護照；最早於使用首日 1 個月前販售"],
+              ["從金澤或富山開始", "金澤站、富山站，7:00～20:00（兌換券或線上預訂）", "同上"],
             ],
-            note: <>最近確認：{CHECKED_ISO}。資料來源：{ext(OFFICIAL, "JR 西日本周遊券頁面「Purchasing a Rail Pass」")}。</>,
+            note: (
+              <>
+                最近確認：{CHECKED_ISO}。資料來源：JR 西日本這張周遊券的領取地點搜尋 {ext(RECEIVE_MCO, "兌換券")}、{ext(RECEIVE_ONLINE, "線上預訂")}、
+                {ext(RECEIVE_COUNTER, "日本國內購買")}（清單標示為 2025 年 2 月 1 日當時）；{ext(OFFICIAL, "周遊券頁面「Purchasing a Rail Pass」")}。
+              </>
+            ),
           },
-          ctas: [{ href: PASS_URL, label: "在 Klook 購買兌換券 →" }],
+          ctas: [
+            { href: PASS_URL, label: "在 Klook 購買兌換券 →" },
+            { href: HARUKA_URL, label: "不買周遊券？在 Klook 查看關西機場 HARUKA →" },
+          ],
         },
         {
           label: "使用規定",
@@ -401,7 +427,7 @@ export default function ZhTwKansaiHokurikuAreaPassPage({ updated }: { updated: P
       faq={[
         {
           q: "關西&北陸地區鐵路周遊券多少錢？",
-          a: `成人 ¥19,000、6～11 歲兒童 ¥9,500，連續 7 天。依 JR 西日本周遊券頁面，${CHECKED} 確認。`,
+          a: `成人 ¥19,000、6～11 歲兒童 ¥9,500，連續 7 天。不論在海外買兌換券、在 JR-WEST ONLINE TRAIN RESERVATION 預訂，或在日本國內旅行社購買，JR 西日本只列出這一個價格。依 JR 西日本周遊券頁面，${CHECKED} 確認。`,
         },
         {
           q: "關西&北陸地區鐵路周遊券可以搭哪些列車？",
@@ -409,11 +435,11 @@ export default function ZhTwKansaiHokurikuAreaPassPage({ updated }: { updated: P
         },
         {
           q: "大阪到金澤用關西&北陸地區鐵路周遊券划算嗎？",
-          a: "單純來回不划算：大阪 ⇄ 金澤的 HOKURIKU One-way Ticket 兩張共 ¥16,000，周遊券是 ¥19,000。再加上來回關西機場的 HARUKA（單獨購票共 ¥19,800），或加上富山（關西機場 → 京都 → 金澤 → 富山 → 大阪共 ¥21,090），周遊券就比較便宜。",
+          a: "大阪 → 金澤一般票價單程 ¥9,410（雷鳥號 + 北陸新幹線，敦賀轉乘，指定席，一般時期），來回 ¥18,820，比周遊券便宜 ¥180；再多搭一趟 ¥180 以上的車（例如關西機場的 HARUKA），周遊券就比較便宜。若用給外國旅客的 HOKURIKU One-way Ticket，來回 ¥16,000，要再加上來回 HARUKA（單獨購票共 ¥19,800）或富山，周遊券才划算。",
         },
         {
-          q: "關西&北陸地區鐵路周遊券可以劃位幾次？",
-          a: "次數不限且免費，但售票機只能劃 6 次；第 7 次起要到 JR 售票櫃檯劃位。在旅行社兌換或購買的周遊券不能使用售票機劃位。",
+          q: "關西&北陸地區鐵路周遊券在哪裡兌換？",
+          a: "在關西機場站（5:30～23:00）、新大阪、大阪、京都、金澤、富山等 JR 西日本車站售票處，持護照於兌換券開立後 3 個月內兌換。在 JR-WEST ONLINE TRAIN RESERVATION 預訂的周遊券，持 IC 晶片護照也可在售票機領取。",
         },
         {
           q: "關西&北陸地區鐵路周遊券還是北陸拱型鐵路周遊券？",
