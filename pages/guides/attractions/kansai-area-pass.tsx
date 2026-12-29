@@ -1688,7 +1688,7 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Kintetsu Rail Pass 2026: 1, 2, 5-Day Prices & Is It Worth It</p>
+                <p className={styles.relatedTitle}>Kintetsu Railway Pass 2026: 1 Day ¥1,900</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

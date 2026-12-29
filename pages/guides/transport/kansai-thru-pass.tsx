@@ -640,7 +640,7 @@ export default function KansaiThruPassPage({ updated }: { updated: PageUpdated }
               { href: "/guides/attractions/kansai-area-pass", title: "JR Kansai Area Pass 2026: Price (1-4 Days), Map & Worth It" },
               { href: "/guides/transport/kansai-wide-area-pass", title: "Kansai WIDE Area Pass" },
               { href: "/guides/attractions/osaka-attractions-pass", title: "Osaka Amazing Pass" },
-              { href: "/guides/transport/kintetsu-rail-pass", title: "Kintetsu Rail Pass 2026: 1, 2, 5-Day Prices & Is It Worth It" },
+              { href: "/guides/transport/kintetsu-rail-pass", title: "Kintetsu Railway Pass 2026: 1 Day ¥1,900" },
               { href: "/guides/transport/osaka-metro-pass", title: "Osaka Metro Pass 2026" },
               { href: "/guides/attractions/kansai-5-day-itinerary", title: "Kansai 5-Day Itinerary" },
               { href: "/guides/transport", title: "More Transport Guides →" },

@@ -82,23 +82,29 @@ const CHECKED_C01 = "2026-12-18";
 const SX_JRPASS_FAQ = `${SX}/faq/category/detail/?id=462`;
 const JRP_RESERVATION = "https://www.japanrailpass-reservation.net/";
 
-const TITLE_TEXT = "SmartEX in English (2026): Foreign Cards";
+// 29 Dec 2026 (jtk-20261229-C01, CTR, type A "steps + number"): second title change. N = 5, the
+// rows of the "How Do You Register and Book on smartEX?" table. Re-read by node fetch today:
+// /beginner/ ("No annual membership fee!"), FAQ 459 (10:00 am one month prior), FAQ 449 (Visa,
+// Mastercard, JCB, American Express, Diners Club, Discover), FAQ 462 (cannot be combined with
+// the Japan Rail Pass; a smartEX seat cannot be used as a JR Pass reserved seat).
+const CHECKED_C01_1229 = "2026-12-29";
+const TITLE_TEXT = "smartEX in English 2026: Book in 5 Steps";
 const TITLE = `${TITLE_TEXT} | Japan Travel Kit`;
 const DESCRIPTION =
-  "smartEX (JR Central's official site) in English: book Tokaido, Sanyo and Kyushu shinkansen with a foreign card. ¥0 annual fee; 10:00 JST, 1 month ahead.";
+  "smartEX is JR Central's official shinkansen booking site: book in English with a foreign card from 10:00 JST, one month before travel. Annual fee ¥0.";
 
 const faq: Faq[] = [
   {
     q: "Is smartEX available in English?",
-    a: "Yes. smartEX (smart-ex.jp/en) and the smartEX app run in English, and you can register and book from outside Japan with a foreign credit card. It sells the Tokaido, Sanyo and Kyushu Shinkansen only, from 10:00 JST one month before the travel date.",
+    a: "Yes. smartEX (smart-ex.jp/en) and the smartEX app run in English, and you can register and book from outside Japan with a foreign credit card in 5 steps: sign up, add a card, add an IC card (optional), book the train and seat, then board. It sells the Tokaido, Sanyo and Kyushu Shinkansen only, from 10:00 JST one month before the travel date.",
   },
   {
-    q: "Can I use a foreign credit card on smartEX?",
+    q: "Can I use smartEX with a foreign credit card?",
     a: "Yes. smartEX accepts Visa, Mastercard, JCB, American Express, Diners Club and Discover, including cards issued outside Japan, as long as the card supports 3-D Secure and the issuer allows the overseas charge. The card-face name must be entered in Roman letters without hyphens or periods. Debit and prepaid cards may be refused by the issuer.",
   },
   {
-    q: "Can you use smartEX with a JR Pass?",
-    a: "No. smartEX cannot be combined with the Japan Rail Pass, and a seat booked on smartEX cannot be used as a JR Pass seat reservation. Pass holders reserve seats on JAPAN RAIL PASS Reservation or at a JR ticket office or reserved-seat machine.",
+    q: "smartEX vs Japan Rail Pass: which should I use?",
+    a: `They cannot be combined, so pick one per trip. smartEX sells single Tokaido, Sanyo and Kyushu Shinkansen tickets (a reserved Nozomi seat from Tokyo to Kyoto is ¥13,970); with a Japan Rail Pass the pass itself is your ticket, and a seat booked on smartEX cannot be used as a JR Pass seat reservation. Pass holders reserve seats on JAPAN RAIL PASS Reservation or at a JR ticket office or reserved-seat machine. Checked ${CHECKED_C01_1229} on smart-ex.jp.`,
   },
   {
     q: "Is smartEX free to join?",
@@ -128,9 +134,9 @@ export default function SmartexGuidePage({ updated }: { updated: PageUpdated }) 
       title={TITLE}
       description={DESCRIPTION}
       crumb={TITLE_TEXT}
-      h1={<>SmartEX in English (2026): <br />Foreign Cards</>}
+      h1={<>smartEX in English 2026: <br />Book in 5 Steps</>}
       subtitle="How tourists sign up for JR's own shinkansen booking service in English, which overseas cards work, which lines it sells, and how to get through the gate with a QR code or an IC card."
-      badges={[`Checked ${CHECKED_C01}`, "Rules from smart-ex.jp", "Fares from the smartEX price list"]}
+      badges={[`Checked ${CHECKED_C01_1229}`, "Rules from smart-ex.jp", "Fares from the smartEX price list"]}
       updated={updated}
       faq={faq}
       related={related}
@@ -157,7 +163,9 @@ export default function SmartexGuidePage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
           <p className={styles.verdictText}>
-            <strong>SmartEX in English</strong> (smart-ex.jp/en and the smartEX app) is the official online booking
+            <strong>You book smartEX in English in 5 steps: sign up with an email, add a credit card, add an IC card
+            (optional), pick the train and seat, then board with the QR code or IC card.</strong>{" "}
+            smartEX (smart-ex.jp/en and the smartEX app) is the official online booking
             service of JR Central, JR West and JR Kyushu: membership costs ¥0 a year, and anyone 18 or over can register
             from abroad with a Visa, Mastercard, JCB, American Express, Diners Club or Discover card that passes 3-D
             Secure. Seats on the Tokaido, Sanyo and Kyushu Shinkansen (Tokyo to Kagoshima-Chuo) go on sale at 10:00 JST

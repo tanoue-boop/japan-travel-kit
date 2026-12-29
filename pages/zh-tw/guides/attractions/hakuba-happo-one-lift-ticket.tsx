@@ -18,9 +18,11 @@ import { hakubaGoryu47LiftRental } from "../../../../lib/klook-links-a35";
 // happo-one.jp/gelande/lift (8 Dec 2026). Nothing is added. Title term: 白馬八方尾根纜車票 — as Traditional Chinese
 // results write it (snowmonkeyresorts.com/zh-hant "白馬八方尾根滑雪場"). 21 Dec 2026: "・早鳥票" removed from the
 // title and H1 (the early bird has ended).
+// Task jtk-20261229-C01 (29 Dec 2026): description, badges, answer, stats[0], first price row, FAQ 1–3 mirror the
+// English page (peak ¥9,800 from 28 Dec; FAQ 2 now the January 2027 day-pass question).
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/attractions/hakuba-happo-one-lift-ticket";
-const CHECKED = dateLabel("2026-12-21", LOCALE);
+const CHECKED = dateLabel("2026-12-29", LOCALE);
 const OFFICIAL = "https://www.happo-one.jp/en/ticket/";
 const HOURS = "https://www.happo-one.jp/en/ticket/";
 const LIFTS = "https://www.happo-one.jp/gelande/lift";
@@ -42,25 +44,25 @@ export default function ZhTwHakubaHappoOneLiftTicketPage({ updated }: { updated:
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="八方尾根纜車票"
       title="白馬八方尾根纜車票 2026-27：一日 ¥9,800"
-      description="白馬八方尾根纜車票 2026-27：12 月 25 日前一日 ¥6,400（季初價格延長），之後旺季 ¥9,800，線上加值 ¥9,500。早鳥票已於 11 月 30 日結束。"
+      description="八方尾根纜車票現在及 1 月：成人一日 ¥9,800、兒童 ¥4,900、65 歲以上 ¥9,500，線上加值 ¥9,500。旺季至 3/22，12/29 確認"
       h1="白馬八方尾根纜車票 2026-27：一日 ¥9,800"
       subtitle="現在與 2026-27 各時期在八方尾根滑一天要多少錢，兒童與 65 歲以上票價、目前開放的範圍，以及什麼情況下白馬山谷共通票比較划算。"
-      badges={[`${CHECKED} 確認`, "12 月 25 日前 ¥6,400", "旺季 ¥9,800"]}
+      badges={[`${CHECKED} 確認`, "現在及 1 月 ¥9,800", "線上加值 ¥9,500"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>八方尾根一日票成人（18～64 歲）在 2026 年 12 月 25 日前為 ¥6,400</strong>（因為只有部分山域開放，八方尾根延長了季初價格），之後<strong>旺季為 ¥9,800</strong>，適用至 2027 年 3 月 22 日；春季（3 月 23 日～5 月 5 日）再回到 ¥6,400。為現有 IC 卡線上加值，旺季一天 ¥9,500。6～17 歲兒童半價（現在 ¥3,200、旺季 ¥4,900），65 歲以上 ¥6,000／¥9,500，5 歲以下兒童免費。早鳥線上票已於 2026 年 11 月 30 日結束。
+            <strong>八方尾根一日票成人（18～64 歲）現在到 1 月都是 ¥9,800</strong>，這是適用至 2027 年 3 月 22 日的旺季價格。<strong>6～17 歲兒童 ¥4,900</strong>，65 歲以上 ¥9,500（僅限售票櫃檯，須出示附照片的證件），5 歲以下兒童免費。<strong>線上新購一日票為 ¥9,800，為現有的 IC 卡加值則為 ¥9,500</strong>（兒童 ¥4,750）。春季價格 ¥6,400 從 2027 年 3 月 23 日開始。以上於 {CHECKED} 依八方尾根官方票價頁面與 12 月 28 日的營業公告確認。
           </p>
           <p className={styles.bodyText}>
-            <strong>積雪狀況：</strong>2026 年 12 月 21 日起，兔平、黑菱雪道與初學者用的兔平 Bunny Area 開放，搭廂型纜車上山；下方雪道還不能滑（
+            <strong>積雪狀況：</strong>2026 年 12 月 28 日起，兔平、黑菱、Panorama、Skyline 雪道與初學者用的兔平 Bunny Area 開放；下方雪道還不能滑，下山請搭廂型纜車（
             <a href={NEWS} target="_blank" rel="noopener" style={linkStyle}>官方公告</a>）。八方尾根 2026-27 雪季沒有夜間滑雪。如果也想滑白馬山谷的其他雪場，白馬山谷共通票成人一天 ¥11,100，可用於 10 個雪場，並可搭乘白馬山谷接駁巴士。Klook 販售包含東京來回巴士、纜車票與雪具租借的八方尾根套票。最後確認：{CHECKED}（白馬八方尾根官方票價頁面與公告）。
           </p>
         </>
       }
       main={{ href: TICKET_URL, label: "在 Klook 查看八方尾根套票 →" }}
       stats={[
-        { label: "一日票，12 月 25 日前", value: "¥6,400" },
+        { label: "一日票，線上加值", value: "¥9,500" },
         { label: "一日票，旺季", value: "¥9,800" },
         { label: "兒童 6～17 歲，旺季", value: "¥4,900" },
         { label: "白馬山谷共通票", value: "¥11,100" },
@@ -82,7 +84,7 @@ export default function ZhTwHakubaHappoOneLiftTicketPage({ updated }: { updated:
           table: {
             head: ["票種", "成人 18～64 歲", "兒童 6～17 歲", "65 歲以上"],
             rows: [
-              ["現在的一日票：季初價格（延長至 12 月 25 日）", "¥6,400", "¥3,200", "¥6,000"],
+              ["一日票，季初價格（12 月 25 日已結束）","¥6,400", "¥3,200", "¥6,000"],
               ["一日票，旺季（至 3 月 22 日）", "¥9,800", "¥4,900", "¥9,500"],
               ["兩日票，旺季", "¥19,600", "¥9,800", "¥19,000"],
               ["半日票，旺季", "¥8,100", "¥4,050", "—"],
@@ -92,7 +94,7 @@ export default function ZhTwHakubaHappoOneLiftTicketPage({ updated }: { updated:
             ],
             note: (
               <>
-                最後確認：2026-12-21。{" "}
+                最後確認：{CHECKED}。{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>happo-one.jp/en/ticket/</a>。{" "}
                 白馬山谷共通票的年齡區分不同：13 歲以上一天 ¥11,100，6～12 歲 ¥6,400。Klook 的套票採平台自訂價格。
               </>
@@ -175,15 +177,15 @@ export default function ZhTwHakubaHappoOneLiftTicketPage({ updated }: { updated:
       faq={[
         {
           q: "八方尾根纜車票多少錢？",
-          a: `成人一日票在 2026 年 12 月 25 日前為 ¥6,400（延長的季初價格），旺季至 2027 年 3 月 22 日為 ¥9,800，2027 年 3 月 23 日起再回到 ¥6,400。確認日：${CHECKED}。`,
+          a: `成人一日票在旺季（現在至 2027 年 3 月 22 日）為 ¥9,800，春季（2027 年 3 月 23 日～5 月 5 日）為 ¥6,400。6～17 歲兒童 ¥4,900／¥3,200，65 歲以上 ¥9,500／¥6,000。旺季兩日票 ¥19,600，半日票 ¥8,100。確認日：${CHECKED}。`,
         },
         {
-          q: "現在還有八方尾根的早鳥票嗎？",
-          a: `沒有，八方尾根的早鳥線上票已於 2026 年 11 月 30 日結束。早鳥票大多限個人編號卡（My Number Card）持有者（日本居民）購買；開放所有人購買的早鳥兩日票為 ¥16,600。現在最便宜的是 12 月 25 日前 ¥6,400 的季初價格；旺季新購一日票線上與售票櫃檯同為 ¥9,800，為現有 IC 卡加值則為 ¥9,500。確認日：${CHECKED}。`,
+          q: "2027 年 1 月八方尾根一日票多少錢？",
+          a: `成人（18～64 歲）¥9,800、6～17 歲兒童 ¥4,900、65 歲以上 ¥9,500（僅限售票櫃檯，須出示附照片的證件），5 歲以下兒童免費。1 月屬於旺季（2026 年 12 月 19 日～2027 年 3 月 22 日）。線上新購一日票同樣為 ¥9,800，為現有的 IC 卡加值則為 ¥9,500（兒童 ¥4,750）。確認日：${CHECKED}（happo-one.jp）。`,
         },
         {
           q: "八方尾根滑雪場現在開放了嗎？",
-          a: "部分開放。2026 年 12 月 21 日起，兔平、黑菱雪道與初學者用的 Bunny Area 開放，搭廂型纜車上山，下山也要搭廂型纜車；下方雪道還不能滑。一日票在 12 月 25 日前為 ¥6,400，之後旺季至 2027 年 3 月 22 日為 ¥9,800，春季（至 2027 年 5 月 5 日）為 ¥6,400。",
+          a: "部分開放。2026 年 12 月 28 日起，兔平、黑菱、Panorama、Skyline 雪道與初學者用的 Bunny Area 開放；下方雪道還不能滑，下山要搭廂型纜車。一日票旺季至 2027 年 3 月 22 日為 ¥9,800，之後春季（至 2027 年 5 月 5 日）為 ¥6,400。",
         },
         {
           q: "八方尾根可以夜間滑雪嗎？",

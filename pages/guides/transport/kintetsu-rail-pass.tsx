@@ -91,13 +91,20 @@ const OFFICIAL_FARES_URL = "https://www.kintetsu.co.jp/gyoumu/kippu/pdf/kirotei_
 const ROUTE = "/guides/transport/kintetsu-rail-pass";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
-const TITLE = "Kintetsu Rail Pass 2026: 1, 2, 5-Day Prices & Is It Worth It";
+// 29 Dec 2026 (jtk-20261229-C01, CTR, type C "landing query + lowest price"): "kintetsu railway"
+// (671 impressions, position 6.1, 0 clicks) goes into the title, H1 and the first sentence. This
+// supersedes the F03 note below (the 28 Dec review replaced the 25 Dec–8 Jan freeze). Re-read by
+// node fetch today: kintetsu.co.jp/foreign/english/ticket/ and krp_1day.html — 1day adult 1,900 yen,
+// child 950 yen; 2day 3,700; 5day 4,900; 5day plus 6,700. "from ¥1,900/Day" was not used because
+// the 5day works out at ¥980 a day; the title names the 1-day price instead.
+const PASS_CHECKED_1229 = checkedLabel("2026-12-29");
+const TITLE = "Kintetsu Railway Pass 2026: 1 Day ¥1,900";
 // Dec 19 C01: "kintetsu railway" (639 impressions, position 6) is the landing query, so the meta and
 // the first paragraph now open with Kintetsu Railway itself. Title kept (changed twice already).
 // Fare bands ¥680 (31–35 km) and ¥760 (36–40 km) re-read in kirotei_20260314.pdf on 19 Dec 2026.
 // F03 (25 Dec 2026): meta restored to the 4 Dec version; do not change before 8 Jan 2027.
 const DESCRIPTION =
-  "Kintetsu Rail Pass price 2026: ¥1,900 1 day, ¥3,700 2 days, ¥4,900 5 days, ¥6,700 5day Plus. Limited express extra; JR Pass not valid; when it pays.";
+  "Kintetsu Railway's unlimited-ride pass (KINTETSU RAIL PASS): ¥1,900 for 1 day, ¥3,700 for 2, ¥4,900 for 5, ¥6,700 for 5day Plus. JR Pass not valid.";
 
 const smallNote = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
 
@@ -337,14 +344,14 @@ const buySteps = [
 const faqItems = [
   {
     q: "How much is the Kintetsu Rail Pass?",
-    a: `The Kintetsu Rail Pass costs ¥1,900 for the 1day, ¥3,700 for the 2day, ¥4,900 for the 5day and ¥6,700 for the 5day Plus, for an adult aged 12 or over. Children aged 6 to 11 pay ¥950, ¥1,850, ¥2,450 and ¥3,350, and under-6s ride free. Limited express tickets are extra on all four. Read off kintetsu.co.jp on ${CHECKED}.`,
+    a: `The Kintetsu Rail Pass costs ¥1,900 for the 1day, ¥3,700 for the 2day, ¥4,900 for the 5day and ¥6,700 for the 5day Plus, for an adult aged 12 or over. Children aged 6 to 11 pay ¥950, ¥1,850, ¥2,450 and ¥3,350, and under-6s ride free. Limited express tickets are extra on all four. Read off kintetsu.co.jp on ${PASS_CHECKED_1229}.`,
   },
   {
     q: "Which Kintetsu pass is best for Nara and Kyoto?",
     a: `The 1day (¥1,900) for Osaka, Nara and Kyoto in one day, the 2day (¥3,700) if a second day adds Asuka, Yoshino or the Nara Kotsu buses, and no pass for a single return. An Osaka-Namba to Nara return is ¥1,360 and a Kyoto to Nara return ¥1,520, both below the ¥1,900 1day. It pays when you do Osaka, Nara and Kyoto as a triangle in one day (¥2,580 in basic fares, ¥680 saved). These sums use basic fares, because the pass never covers the limited express charge.`,
   },
   {
-    q: "Can you use the JR Pass on the Kintetsu Railway?",
+    q: "Is Kintetsu Railway covered by the JR Pass?",
     a: "No. The JR Pass covers no Kintetsu train, limited express or not: Kintetsu is a separate private railway and is not among the few non-JR sections the pass names, and the JR Kansai Area Pass does not cover it either. JR Pass holders can ride JR instead: Kyoto to JR Nara on the JR Nara Line Rapid in about 41 minutes, or Nagoya to Ise-shi on the JR Rapid Mie in about 1 hour 20 minutes, paying only the Ise Railway section between Kawarada and Tsu.",
   },
   {
@@ -437,7 +444,7 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Kintetsu Rail Pass 2026: <br />1, 2, 5-Day Prices &amp; Is It Worth It
+            Kintetsu Railway Pass 2026: <br />1, 2 &amp; 5-Day Prices
           </h1>
           <p className={styles.heroSubtitle}>
             Four digital passes for Kintetsu trains around Osaka, Nara, Kyoto, Nagoya and Ise-Shima. Here is what each
@@ -489,13 +496,13 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
             </div>
             {/* Answer-first: this is the article's first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              The <strong>Kintetsu Railway</strong> runs from Osaka-Namba to Kintetsu-Nara for{" "}
-              <strong>¥680</strong> (about 34 minutes by limited express, which adds ¥520) and from Kyoto to
-              Kintetsu-Nara for <strong>¥760</strong>, and the <strong>JR Pass is not valid on it</strong>. Its{" "}
-              <strong>Kintetsu Rail Pass</strong> costs <strong>¥1,900 for 1 day</strong>,{" "}
-              <strong>¥3,700 for 2 days</strong>, <strong>¥4,900 for 5 days</strong> and <strong>¥6,700 for the 5day
-              Plus</strong> per adult (children ¥950 to ¥3,350), read off kintetsu.co.jp on {CHECKED}; the limited
-              express ticket is always extra.
+              The <strong>Kintetsu Railway</strong>&apos;s unlimited-ride pass is the <strong>KINTETSU RAIL PASS</strong>:{" "}
+              <strong>¥1,900 for 1 day</strong>, <strong>¥3,700 for 2 days</strong>, <strong>¥4,900 for 5
+              days</strong> and <strong>¥6,700 for the 5day Plus</strong> per adult (children ¥950 to ¥3,350), read
+              off kintetsu.co.jp on {PASS_CHECKED_1229}; the limited express ticket is always extra. The{" "}
+              <strong>JR Pass is not valid on Kintetsu</strong>, so without this pass you pay the fare:{" "}
+              <strong>¥680</strong> from Osaka-Namba to Kintetsu-Nara (about 34 minutes by limited express, which
+              adds ¥520) and <strong>¥760</strong> from Kyoto to Kintetsu-Nara.
             </p>
             <p className={styles.verdictText}>
               The pass pays on two connected journeys, such as Osaka, Nara and Kyoto in one day (¥2,580 in fares),

@@ -397,13 +397,16 @@ const faqItems = [
     q: "How much yen should I bring to Japan for 2 weeks?",
     a: `About ¥42,000–¥70,000 in cash for a mid-range fortnight (¥28,000–¥42,000 on a budget, ¥70,000–¥112,000 eating out), of which only ¥10,000–¥20,000 needs to come from home — taken out a week at a time from a 7-Eleven ATM, which allows ¥100,000 per withdrawal (Seven Bank, checked ${TODAY}). Carrying the whole fortnight in notes from day one is not necessary.`,
   },
+  // 29 Dec 2026 (jtk-20261229-C01, CTR type G): the two "is … yen a lot in Japan" landing queries
+  // replace "Is it better to bring yen or withdraw in Japan?" (its H2 answers it in the body) and
+  // "Can I use Wise to withdraw money in Japan?" (wise-card-japan owns it), keeping five questions.
   {
-    q: "Is it better to bring yen or withdraw in Japan?",
-    a: `Withdraw in Japan, and bring only ¥10,000–¥20,000 for arrival. An exchange counter's cost is built into its rate, while an ATM withdrawal on a debit card with a free allowance costs nothing on the card side — Wise is free up to 250 GBP a month then 2.69% (UK account), Revolut Standard up to £200 then 2%. On the ATM side Japan Post Bank publishes ¥220 per use on certain overseas cards; Seven Bank publishes no amount and shows any fee on screen. All checked ${TODAY}.`,
+    q: "Is 5,000 yen a lot in Japan?",
+    a: `As cash for one day, yes: ¥5,000 is the top of the mid-range daily float (${DAILY.mid}), because the room, convenience stores, chain restaurants and shinkansen fares go on a card. It pays for a ¥420–¥490 counter meal, a ¥200–¥800 temple gate, a ¥230 bus ride and a ¥300–¥600 coin locker with money left over. As a whole day's budget it is not: a mid-range Tokyo day with the room comes to ${yen(ALLIN.midLow)}–${yen(ALLIN.midHigh)} (prices read ${BUDGET_PAGE_CHECKED}).`,
   },
   {
-    q: "Can I use Wise to withdraw money in Japan?",
-    a: `Yes. A Wise card withdraws yen at Seven Bank ATMs in 7-Eleven and at Japan Post Bank ATMs. On a UK account Wise charges nothing up to 250 GBP a month and 2.69% on the excess (checked ${TODAY}); other countries have their own allowance — 250 USD or EUR, or 400 AUD (checked ${WISE_CHECKED}). The Japanese operator's own fee applies on top: ¥220 at Japan Post Bank on certain overseas cards.`,
+    q: "Is 3,000 yen a lot in Japan?",
+    a: `It is enough cash for a budget day (${DAILY.budget}) and the low end of a mid-range one: a ¥420–¥490 counter meal, a ¥200–¥800 temple gate, a ¥230 bus ride and a ¥300–¥600 coin locker add up to ¥1,150–¥2,120. It is not a day's whole budget — a budget Tokyo day with the room is up to ${yen(ALLIN.budget)} (prices read ${BUDGET_PAGE_CHECKED}) — so ¥3,000 works as the cash beside a card, not on its own.`,
   },
 ];
 
@@ -429,8 +432,11 @@ export const getStaticProps = () => ({
 // 22 Dec 2026 (task jtk-20261222-C01): the title has changed five times, so it stays; the H1,
 // description, opening and FAQ carry the 7-day and 2-week totals the queries ask for.
 const TITLE = "How Much Yen to Bring to Japan: ¥3,000–¥5,000 per Day";
+// 29 Dec 2026 (jtk-20261229-C01): title and H1 unchanged; the description opens with the question
+// the landing queries ask and answers it with the body's figures. The Article headline now uses
+// TITLE, as og:title does.
 const DESCRIPTION =
-  "How much yen to bring to Japan: ¥3,000–¥5,000 cash a day, ¥21,000–¥35,000 for 7 days, ¥42,000–¥70,000 for 2 weeks, plus ¥10,000–¥20,000 on arrival.";
+  "How much yen to bring to Japan? ¥3,000–¥5,000 in cash a day: ¥21,000–¥35,000 for a week, ¥42,000–¥70,000 for 2 weeks, plus ¥10,000–¥20,000 on arrival.";
 const CANONICAL = "https://www.japan-travel-kit.com/guides/money/how-much-yen-to-bring-japan";
 const H1 = "How Much Yen to Bring to Japan: ¥3,000–¥5,000 per Day, ¥21,000–¥35,000 for 7 Days";
 
@@ -485,7 +491,7 @@ export default function HowMuchYenToBringJapanPage({ updated }: { updated: PageU
           dangerouslySetInnerHTML={{
             __html: articleJsonLd({
               route: "/guides/money/how-much-yen-to-bring-japan",
-              headline: H1,
+              headline: TITLE,
               description: DESCRIPTION,
               updated,
             }),
@@ -570,6 +576,8 @@ export default function HowMuchYenToBringJapanPage({ updated }: { updated: PageU
               day, then withdraw the rest from a 7-Eleven ATM, which allows ¥100,000 per withdrawal
               (Seven Bank, checked {RECHECK}).
             </strong>{" "}
+            Is ¥5,000 a lot in Japan? As one day&apos;s cash, yes — it is the top of the mid-range float — and ¥3,000
+            covers a budget day ({DAILY.budget}).{" "}
             How the cash fits with the card, tax-free shopping and insurance is laid out in our{" "}
             <Link href="/guides/money" style={{ color: "var(--text)", fontWeight: 600 }}>money in Japan</Link> guide.
           </p>

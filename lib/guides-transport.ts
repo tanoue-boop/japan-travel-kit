@@ -235,7 +235,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/kintetsu-rail-pass",
     badge: "Pass",
-    title: "Kintetsu Rail Pass 2026: 1, 2, 5-Day Prices & Is It Worth It",
+    title: "Kintetsu Railway Pass 2026: 1 Day ¥1,900",
     desc: "¥1,900 for 1 day, ¥3,700 for 2, ¥4,900 for 5 and ¥6,700 for the 5day Plus. Limited express seats are always extra, a plain Nara return is cheaper on singles, and Kashikojima is where the 5day starts to pay.",
     group: "passes",
     city: "osaka",
@@ -303,7 +303,7 @@ export const transportArticles: GuideArticle[] = [
     // Added 12 Dec 2026 (task jtk-20261212-01).
     href: "/guides/transport/smartex-guide",
     badge: "Guide",
-    title: "SmartEX in English (2026): Foreign Cards",
+    title: "smartEX in English 2026: Book in 5 Steps",
     desc: "JR's own booking service for the Tokaido, Sanyo and Kyushu Shinkansen: free sign-up with an overseas Visa, Mastercard, AmEx or JCB, seats from 10:00 JST one month ahead (Tokyo–Kyoto ¥13,970), QR or IC card boarding, paper pickup ending 31 Mar 2027.",
     group: "passes",
     city: "other",
