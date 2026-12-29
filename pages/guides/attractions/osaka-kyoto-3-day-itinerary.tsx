@@ -1270,7 +1270,9 @@ export default function OsakaKyotoThreeDayItineraryPage({ updated }: { updated: 
             Station</strong> on the Osaka Convention &amp; Tourism Bureau&apos;s figure, read{" "}
             {USJ_ACCESS_CHECKED} — and no Osaka Metro pass covers that run. Our{" "}
             <Link href="/guides/attractions/usj-tickets-express-pass">USJ Express Pass guide</Link> sets out
-            which variants exist and the dates a Studio Pass alone is enough.
+            which variants exist and the dates a Studio Pass alone is enough. To be at the gates for opening, the{" "}
+            <Link href="/guides/attractions/usj-hotels">USJ hotel</Link> guide lists the seven Official Hotels, 1 to 4
+            minutes on foot, with room prices for two.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={usjStudioPassUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

@@ -559,7 +559,11 @@ export default function OsakaTransportationPage({ updated }: { updated: PageUpda
             <Link href="/guides/transport/osaka-airport-transfer#by-destination" style={{ color: "var(--text)", fontWeight: 600 }}>
               KIX to Osaka
             </Link>{" "}
-            row for Universal Studios Japan is the ¥1,800 direct bus.
+            row for Universal Studios Japan is the ¥1,800 direct bus. For a room by the park, the{" "}
+            <Link href="/guides/attractions/usj-hotels" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Universal Studios Japan hotel
+            </Link>{" "}
+            guide has all seven Official Hotels, 1 to 4 minutes on foot from the gates.
           </p>
           <div style={{ margin: "1.5rem 0" }}>
             <KlookLink

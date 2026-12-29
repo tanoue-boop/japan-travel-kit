@@ -493,7 +493,9 @@ export default function Kansai5DayItineraryPage({ updated }: { updated: PageUpda
             <Link href="/guides/attractions/umeda-sky-building-tickets">Umeda Sky Building tickets</Link> guide) — a day the{" "}
             <Link href="/guides/attractions/osaka-attractions-pass">Osaka Amazing Pass</Link> ({AMAZING.adult})
             covers, subway included. Times and tickets for the park are in the{" "}
-            <Link href="/guides/attractions/usj-tickets-express-pass">USJ tickets guide</Link>.
+            <Link href="/guides/attractions/usj-tickets-express-pass">USJ tickets guide</Link>. If you would rather
+            sleep by the park the night before, our <Link href="/guides/attractions/usj-hotels">USJ hotels</Link>{" "}
+            guide compares the seven Official Hotels by walking time to the gate and price for two.
           </p>
           <p className={styles.bodyText}>
             Drivers with a 1949 Geneva International Driving Permit can swap the cruise for an hour on the road:
