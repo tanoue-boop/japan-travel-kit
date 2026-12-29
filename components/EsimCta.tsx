@@ -153,7 +153,7 @@ const COPY: Record<Locale, Copy> = {
     bottomIntro: "出發前掃描 QR Code 設定 eSIM，抵達後馬上就能上網。以下依推薦順序介紹四家 eSIM 業者及其特色。",
     simbyeFrom: "{price} 起（{plan}）。",
     simbyeCode: "輸入折扣碼 {code} 可享 {percent}% 折扣，折扣後價格為 {discounted}。",
-    lowest: "在我們查詢過的方案中，價格最低。",
+    lowest: "在我們查詢的所有方案中，價格最低。",
     hotspot: "所有日本上網方案皆支援個人熱點分享。",
     from: "{price} 起（{plan}）。",
     orderNote:
@@ -165,13 +165,13 @@ const COPY: Record<Locale, Copy> = {
     insuranceSki: "在正式開放的雪道上佩戴安全帽進行雙板或單板滑雪，屬於保障範圍；在雪道範圍外滑雪（off-piste）不在保障範圍內。",
     insuranceCta: "查看 SafetyWing 報價 →",
     insuranceMore: { href: "/zh-tw/guides/money/best-travel-insurance-japan", label: "比較保險公司" },
-    note: "以上為聯盟行銷連結，您無須因此支付額外費用，我們可能獲得分潤。購買前請至各業者的網站確認方案內容及相關條款。",
+    note: "以上為聯盟行銷連結，我們可能因此獲得佣金，但您不需支付任何額外費用。購買前請至各業者的網站確認方案內容及相關條款。",
     swNote: "SafetyWing 條款確認日：{swdate}。",
     days: "{n} 天",
     sep: "：",
     iphoneSep: "，",
     numberLead: "如果需要日本門號，",
-    numberWhy: "只有語音通話＋上網（Voice + Data）方案才有提供，且須在日本當地完成身分驗證。",
+    numberWhy: "只有語音通話＋上網（Voice + Data）方案提供日本門號，且須在日本當地完成身分驗證。",
   },
   "zh-cn": {
     topLabel: "日本手机上网",
@@ -245,9 +245,13 @@ function useCtx() {
   return { locale, route, copy, dateOf, planName, tag: pageTag(route) };
 }
 
-/** zh-cn lists the networks with the ideographic comma (review #43). */
+/** zh-cn lists the networks with the ideographic comma (review #43); zh-tw also with ／ and 及 (Dec 30 T02). */
 const networkList = (locale: Locale) => {
   const n = getProvider("simbye").network;
+  if (locale === "zh-tw") {
+    const parts = n.split(", ").map((s) => s.replace(/\//g, "／"));
+    return parts.length > 1 ? `${parts.slice(0, -1).join("、")} 及 ${parts[parts.length - 1]}` : parts[0];
+  }
   return locale === "zh-cn" ? n.replace(/, /g, "、") : n;
 };
 

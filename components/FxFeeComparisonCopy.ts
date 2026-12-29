@@ -98,25 +98,25 @@ export const FX_COPY: Record<TranslatedLocale, FxCopy> = {
     title: "實際能換到多少日幣？",
     asOf: (month) => `手續費資料：${month}`,
     amount: "換匯金額",
-    currency: "您的貨幣",
+    currency: "原持有幣別",
     weekend: "在週末換匯（Revolut 加收約 1%）",
     rate: "中間匯率（可修改）",
-    hint: "僅供參考，當天匯率請以 Google 查詢。此數值只影響日幣金額，不影響排名。",
+    hint: "僅供參考，當天匯率請透過 Google 查詢。此數值只影響日幣金額，不影響排名。",
     headline: (best, yen, home) => `換到最多的是 ${best}：${home} 可換 ${yen}`,
     sub: (worst, spread, spreadHome, worstPct, bestPct) =>
-      `同樣的金額，比 ${worst} 多 ${spread}（${spreadHome}）；損失約 ${worstPct}% 對 ${bestPct}%。`,
+      `同樣的金額，比 ${worst} 多 ${spread}（${spreadHome}）；兩者的換匯損失分別約為 ${worstPct}% 與 ${bestPct}%。`,
     bestTag: "最划算",
     worstTag: "最不划算",
     lose: (yen, pct) => `損失 ${yen}（${pct}%）`,
     links: ["Wise 卡評測（英文）→", "Revolut 卡評測（英文）→", "日本旅遊信用卡推薦 →"],
     note:
-      "以 2026 年 9 月一般公開的手續費為準。卡片手續費依方案與帳戶註冊國家而異；外幣兌換處的匯差依地點與日期而異。參考中間匯率可在工具中修改，只影響日幣金額，不影響百分比比較。",
-    loseNote: "「損失」是實際換到的金額，與以中間匯率、零手續費換匯時金額的差距。",
+      "以 2026 年 9 月公開的一般手續費資料為準。卡片手續費依方案與帳戶註冊國家而異；外幣兌換處的匯差依地點與日期而異。參考中間匯率可在工具中修改，只影響日幣金額，不影響百分比比較。",
+    loseNote: "「損失」是指實際兌換金額與按中間匯率、零手續費換匯時可取得金額之間的差額。",
     notAdvice: "本工具不構成財務建議。",
     methods: {
       wise: {
         name: "Wise 卡",
-        desc: "中間匯率，加上透明的少額換匯手續費（依貨幣而異）。",
+        desc: "中間匯率，另收金額明確的小額換匯手續費（依貨幣而異）。",
         guideLabel: "在日本使用 Wise 卡（英文）",
       },
       revolut: {
@@ -126,7 +126,7 @@ export const FX_COPY: Record<TranslatedLocale, FxCopy> = {
       },
       "credit-card": {
         name: "一般銀行信用卡／簽帳金融卡",
-        desc: "Visa／Mastercard 國際組織匯率（接近中間匯率），加上約 3% 的國外交易服務費。",
+        desc: "Visa／Mastercard 國際發卡組織匯率（接近中間匯率），加上約 3% 的國外交易服務費。",
         guideLabel: "日本旅遊信用卡推薦",
       },
       "atm-home-bank": {
@@ -136,13 +136,13 @@ export const FX_COPY: Record<TranslatedLocale, FxCopy> = {
       },
       "city-exchange": {
         name: "市區外幣兌換處（東京／大阪）",
-        desc: "新宿、銀座、難波一帶互相競爭的市區兌換處，匯率內含約 2～3% 的匯差。",
+        desc: "新宿、銀座、難波等兌換處競爭激烈的市區，匯率內含約 2～3% 的匯差。",
         guideLabel: "日本現金與信用卡比較（英文）",
       },
       "airport-exchange": {
         name: "機場外幣兌換櫃檯",
         desc: "成田／羽田／關西機場櫃檯：方便的代價是匯率內含 5～7% 的匯差。",
-        guideLabel: "不建議換匯的地方",
+        guideLabel: "應避免的換匯地點",
       },
     },
   },
