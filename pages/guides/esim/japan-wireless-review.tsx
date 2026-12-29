@@ -15,8 +15,12 @@ import {
   jwOrderUrl,
   jwPocketWifiUrl,
   jwPrice,
-  JW_ESIM_CHECKED,
   JW_ESIM_PLANS_URL,
+  JW_ESIM_SRC,
+  JW_ESIM_5G_UNLIMITED,
+  JW_ESIM_4G_UNLIMITED,
+  JW_ESIM_5G_FIXED,
+  JW_ESIM_4G_FIXED,
   jwEsim5g,
 } from "../../../lib/japan-wireless";
 import { PARTNERS } from "../../../lib/partners";
@@ -40,7 +44,30 @@ const ROUTE = "/guides/esim/japan-wireless-review";
 const TITLE = "Japan Wireless Review 2026: Legit? Prices & JTK10 Code";
 const DESCRIPTION =
   "Japan Wireless review: a legit Tokyo pocket WiFi rental, ¥9,960 for 7 days or ¥9,014 with code JTK10, no daily cap, airport pickup and post-box return.";
-const CHECKED_TODAY = "2026-12-19";
+// jtk-20261229-R05: totals re-read on /api/booking-info on 29 Dec 2026 (unchanged, with and without JTK10);
+// eSIM US$ list, the order steps (/en/how-to-rent) and the on-site rating read the same day (.r05-1229tmp).
+const CHECKED_TODAY = "2026-12-29";
+/** On-site review figures shown on japan-wireless.com (its own "Verified Purchase" reviews), read 29 Dec 2026. */
+const RATING = "4.93";
+const RATING_WIFI_COUNT = "26,389";
+const RATING_ALL_COUNT = "28,878";
+/** The ¥1,100 per-device fee once the router has shipped (how-to-rent, Step 2). */
+const CANCEL_FEE = 1100;
+const JW_ESIM_ROWS: { plan: string; data: string; usd: number }[] = [
+  ...[3, 5, 7, 10, 14, 30].map((d) => ({
+    plan: `5G Unlimited, ${d} days`,
+    data: "No daily cutoff (KDDI)",
+    usd: JW_ESIM_5G_UNLIMITED.find((p) => p.days === d)?.usd ?? 0,
+  })),
+  ...[7, 14].map((d) => ({
+    plan: `4G LTE Unlimited, ${d} days`,
+    data: "3GB a day at high speed (NTT Docomo)",
+    usd: JW_ESIM_4G_UNLIMITED.find((p) => p.days === d)?.usd ?? 0,
+  })),
+  { plan: "5G Fixed, 7 days", data: "21GB (KDDI)", usd: JW_ESIM_5G_FIXED.find((p) => p.days === 7)?.usd ?? 0 },
+  { plan: "4G LTE Fixed, 7 days", data: "5GB (NTT Docomo)", usd: JW_ESIM_4G_FIXED.find((p) => p.days === 7 && p.gb === 5)?.usd ?? 0 },
+  { plan: "4G LTE Fixed, 15 days", data: "10GB (NTT Docomo)", usd: JW_ESIM_4G_FIXED.find((p) => p.days === 15 && p.gb === 10)?.usd ?? 0 },
+];
 
 const yen = (n: number) => `¥${n.toLocaleString("en-US")}`;
 const W7 = jwPrice(7);
@@ -73,7 +100,7 @@ const JW_SRC = {
 const faq: FaqItem[] = [
   {
     q: "Is Japan Wireless legit?",
-    a: "Yes. Japan Wireless is a Tokyo-based rental service run since 2012 by Inbound Platform Corp., a company listed on the Tokyo Stock Exchange (code 5587), as its own site states. Orders are collected at counters at six airports (Narita, Haneda, Kansai, Chubu Centrair, Fukuoka, New Chitose) or delivered to a hotel, and returned in a prepaid envelope through any Japanese post box by noon the day after the rental ends.",
+    a: `Yes. Japan Wireless is a Tokyo-based rental service run since 2012 by Inbound Platform Corp., a company listed on the Tokyo Stock Exchange (code 5587), as its own site states. Its pocket WiFi page shows a ${RATING} out of 5 rating from ${RATING_WIFI_COUNT} reviews collected on its own site (checked ${CHECKED_TODAY}). Orders are collected at counters at six airports (Narita, Haneda, Kansai, Chubu Centrair, Fukuoka, New Chitose) or delivered to a hotel, and returned in a prepaid envelope through any Japanese post box by noon the day after the rental ends.`,
   },
   {
     q: "How much is Japan Wireless pocket WiFi?",
@@ -84,12 +111,12 @@ const faq: FaqItem[] = [
     a: `Yes: reader code ${COUPON} takes ${COUPON_PCT}% off the rental on Japan Wireless pocket WiFi and its eSIM. Entered on the order page, it brings 7 days with airport pickup from ${yen(W7)} to ${yen(W7C)} and 14 days from ${yen(W14)} to ${yen(W14C)}; the ¥${JW_DELIVERY_FEE} delivery fee is not discounted (order page, checked ${CHECKED_TODAY}).`,
   },
   {
-    q: "Is Japan Wireless pocket WiFi really unlimited?",
-    a: "Japan Wireless states that its pocket WiFi has no daily cap, no fair-usage policy and no throttling by the company, and that it will make good the rental if policy-based throttling ever happens. Like any mobile network, temporary congestion can still slow the connection, which it also says.",
+    q: "What eSIM plans does Japan Wireless have?",
+    a: `Three kinds: 5G Unlimited on KDDI with no daily cutoff (2–20, 25 and 30 days; 7 days US$${jwEsim5g(7)?.usd.toFixed(2)}), 4G LTE Unlimited on NTT Docomo with 3GB a day at high speed (1–30 days), and fixed-data plans from 1GB to 50GB. They are data only, delivered as a QR code right after purchase, and code ${COUPON} takes ${COUPON_PCT}% off them too (plan page, checked ${CHECKED_TODAY}).`,
   },
   {
-    q: "How do I return Japan Wireless pocket WiFi?",
-    a: "Put the router back in the prepaid return envelope and drop it in any post box or post office in Japan by noon the day after the rental ends; a late return is charged. At the airport, post it before you pass through security.",
+    q: "How do I order and return Japan Wireless pocket WiFi?",
+    a: `Online: choose the plan and dates, choose airport pickup, hotel delivery or a home or office address, enter your details and any coupon code, then pay by card, PayPal, Apple Pay or Google Pay and keep the confirmation email. To return it, put the router in the prepaid envelope and drop it in any post box or post office in Japan by noon the day after the rental ends — at the airport, before security, as the counters do not take returns. Cancelling at least 3 days before the start is refunded in full if the router has not shipped; after shipment it costs ¥${CANCEL_FEE.toLocaleString("en-US")} per device.`,
   },
 ];
 
@@ -136,19 +163,15 @@ export default function JapanWirelessReviewPage({ updated }: { updated: PageUpda
               Exchange, code 5587), at {yen(W7)} for 7 days with airport pickup, or {yen(W7C)} with reader code{" "}
               {COUPON} ({COUPON_PCT}% off the rental), tax and the ¥{JW_DELIVERY_FEE} delivery fee included.
             </strong>{" "}
-            You collect it at a counter at one of six airports — Narita, Haneda, Kansai, Chubu Centrair, Fukuoka or New
+            Two weeks cost {yen(W14)} ({yen(W14C)} with the code), and its pocket WiFi page shows {RATING} out of 5 from{" "}
+            {RATING_WIFI_COUNT} reviews collected on its own site. You collect it at a counter at one of six airports — Narita, Haneda, Kansai, Chubu Centrair, Fukuoka or New
             Chitose — or have it delivered to your hotel, and return it in the prepaid envelope through any post box in
             Japan by noon the day after the rental ends. It states no daily cap and no fair-usage policy and connects up
             to {JW_MAX_DEVICES} devices; Sakura Mobile is cheaper for a week ({yen(SAKURA_7)}) but guarantees full speed
             only for the first 10GB a day. Japan Wireless figures read on japan-wireless.com on {CHECKED_TODAY}.
           </p>
+          {/* R05 (29 Dec 2026): the only affiliate element above the first H2; the eSIM button moved under the eSIM plans section. */}
           <JapanWirelessPick placement="jw-review-answer" />
-          <div className={styles.pickCtaRow} style={{ marginTop: "-0.75rem" }} data-placement="jw-review-answer-esim">
-            <a href={JW_ESIM_PLANS_URL} target="_blank" rel={JW_REL} className={styles.pickCta}>
-              Japan Wireless eSIM: 5G unlimited, US${jwEsim5g(7)?.usd.toFixed(2)} for 7 days →
-            </a>
-            <JwCouponNote product="esim" inline />
-          </div>
         </div>
       </div>
 
@@ -181,6 +204,46 @@ export default function JapanWirelessReviewPage({ updated }: { updated: PageUpda
             </>
           }
         />
+      </section>
+
+      <section className={styles.bodySection} id="how-to-order">
+        <span className={styles.sectionLabel}>Order</span>
+        <h2 className={styles.sectionTitle}>How Do You Order Japan Wireless Pocket WiFi?</h2>
+        <p className={styles.bodyText}>
+          Online, in five steps, as Japan Wireless sets them out on its how-to-rent page:
+        </p>
+        <ol className={styles.bodyText} style={{ paddingLeft: "1.4rem" }}>
+          <li>
+            <strong>Choose the plan and dates.</strong> Rental days are counted by the calendar day: the pickup day counts
+            even if you collect in the evening, and the router is due back by noon the day after the last day.
+          </li>
+          <li>
+            <strong>Choose where to receive it.</strong> An airport counter (Narita, Haneda, Kansai, Chubu Centrair,
+            Fukuoka, New Chitose), your hotel (name and check-in date) or a home or office address in Japan — not an Airbnb.
+          </li>
+          <li>
+            <strong>Enter your details, the coupon and pay.</strong> Type {COUPON} in the &ldquo;Coupon Code&rdquo; field
+            and press Apply before paying ({COUPON_PCT}% off the rental; coupons do not cover add-ons or device
+            protection). Visa, Mastercard, American Express, PayPal, Apple Pay and Google Pay are accepted; the booking is
+            confirmed once payment goes through.
+          </li>
+          <li>
+            <strong>Keep the confirmation email</strong> — it carries the pickup or delivery instructions (check the spam
+            folder if it does not arrive).
+          </li>
+          <li>
+            <strong>Pick it up, then post it back.</strong> The package holds the router, a power bank, a USB cable and
+            plug, the prepaid return envelope and a pouch; the envelope goes into any post box in Japan when the rental
+            ends.
+          </li>
+        </ol>
+        <p className={styles.bodyText}>
+          Changing your mind: cancel at least 3 days before the start and the rental is refunded in full if the router
+          has not shipped; once it has shipped, cancelling costs ¥{CANCEL_FEE.toLocaleString("en-US")} per device (
+          <a href={JW_SRC.rent} className={tools.inlineLink} target="_blank" rel="noopener noreferrer nofollow">how to rent</a>,
+          read {CHECKED_TODAY}). The order page itself is{" "}
+          <a href={JW_ORDER} className={tools.inlineLink} target="_blank" rel={JW_REL}>japan-wireless.com/en/product/order</a>.
+        </p>
       </section>
 
       <section className={styles.bodySection}>
@@ -255,6 +318,20 @@ export default function JapanWirelessReviewPage({ updated }: { updated: PageUpda
         </p>
       </section>
 
+      <section className={styles.bodySection} id="reviews">
+        <span className={styles.sectionLabel}>Reviews</span>
+        <h2 className={styles.sectionTitle}>What Do Japan Wireless Reviews Say?</h2>
+        <p className={styles.bodyText}>
+          On {CHECKED_TODAY} its pocket WiFi page showed a rating of {RATING} out of 5 from {RATING_WIFI_COUNT} reviews,
+          and its home page {RATING} from {RATING_ALL_COUNT} across pocket WiFi, eSIM and SIM cards. These are reviews it
+          collects on its own site, each marked &ldquo;Verified Purchase&rdquo;; the most recent ones on the page praise the
+          pickup and post-box return (&ldquo;Very easy pick up and drop off procedures&rdquo;). Read them as the
+          company&apos;s own showcase rather than an independent score, and weigh them against the published terms above:
+          the post-only return and the ¥40,000 charge for a lost router without device protection (
+          <a href={JW_SRC.wifi} className={tools.inlineLink} target="_blank" rel="noopener noreferrer nofollow">japan-wireless.com/en/pocket-wifi</a>).
+        </p>
+      </section>
+
       <section className={styles.comparisonSection}>
         <span className={styles.sectionLabel}>Compared</span>
         <h2 className={styles.sectionTitle}>Japan Wireless vs Sakura Mobile vs Klook WiFi</h2>
@@ -323,6 +400,38 @@ export default function JapanWirelessReviewPage({ updated }: { updated: PageUpda
         </div>
       </section>
 
+      <section className={styles.comparisonSection} id="esim-plans">
+        <span className={styles.sectionLabel}>eSIM</span>
+        <h2 className={styles.sectionTitle}>What Are the Japan Wireless eSIM Plans?</h2>
+        <p className={styles.bodyText}>
+          Japan Wireless also sells a data-only eSIM in three kinds: 5G Unlimited on KDDI with no daily cutoff, 4G LTE
+          Unlimited on NTT Docomo with 3GB a day at high speed, and fixed-data plans from 1GB to 50GB. A week of 5G
+          Unlimited is US${jwEsim5g(7)?.usd.toFixed(2)}, about a third of the {yen(W7)} router — but it covers one phone,
+          where the router covers {JW_MAX_DEVICES} devices. The QR code arrives straight after purchase and {COUPON} takes{" "}
+          {COUPON_PCT}% off here too.
+        </p>
+        <SilkTable
+          head={["Plan", "Data", "Price (US$)"]}
+          rows={JW_ESIM_ROWS.map((r) => [r.plan, r.data, <strong key="p">{`US$${r.usd.toFixed(2)}`}</strong>])}
+          note={
+            <>
+              Last checked: {CHECKED_TODAY}. US-dollar prices as listed on the{" "}
+              <a href={JW_ESIM_SRC} className={tools.inlineLink} target="_blank" rel="noopener noreferrer nofollow">Japan Wireless eSIM plan page</a>{" "}
+              (the yen price it shows follows the day&apos;s exchange rate), before the {COUPON} discount. 5G Unlimited is
+              sold for 2–20, 25 and 30 days and 4G LTE Unlimited for 1–30 days; a selection is shown. Every length, the
+              hotspot limit and the refund terms are in{" "}
+              <Link href="/guides/esim/japan-wireless-esim-review" className={tools.inlineLink}>Japan Wireless eSIM plans</Link>.
+            </>
+          }
+        />
+        <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }} data-placement="jw-review-esim-plans">
+          <a href={JW_ESIM_PLANS_URL} target="_blank" rel={JW_REL} className={styles.pickCta}>
+            Japan Wireless eSIM: 5G unlimited, US${jwEsim5g(7)?.usd.toFixed(2)} for 7 days →
+          </a>
+          <JwCouponNote product="esim" inline />
+        </div>
+      </section>
+
       <section className={styles.bodySection}>
         <span className={styles.sectionLabel}>Verdict</span>
         <h2 className={styles.sectionTitle}>Who Should Rent Japan Wireless?</h2>
@@ -335,12 +444,6 @@ export default function JapanWirelessReviewPage({ updated }: { updated: PageUpda
           comparison sets 7- and 14-day prices, data limits and returns side by side. Travelling alone with an eSIM phone? An eSIM is simpler and cheaper — the{" "}
           <Link href="/guides/esim/best-esim-japan" className={tools.inlineLink}>best eSIM for Japan</Link> comparison has
           today&apos;s prices.
-        </p>
-        <p className={styles.bodyText}>
-          Japan Wireless also sells an eSIM: 5G Unlimited on KDDI with no daily cap, US$
-          {jwEsim5g(7)?.usd.toFixed(2)} for 7 days (read {JW_ESIM_CHECKED}), and the same {COUPON} code takes {COUPON_PCT}%
-          off it. Every length, the 4G plans, the hotspot limit and the refund terms are in{" "}
-          <Link href="/guides/esim/japan-wireless-esim-review" className={tools.inlineLink}>Japan Wireless eSIM plans</Link>.
         </p>
       </section>
     </SilkroamGuideLayout>

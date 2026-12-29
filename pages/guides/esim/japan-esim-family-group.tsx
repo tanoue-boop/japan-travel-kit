@@ -449,7 +449,11 @@ export default function JapanEsimFamilyGroupPage({ updated }: { updated: PageUpd
             <Link href="/guides/esim/japan-wireless-vs-ninja-wifi" style={{ color: "var(--accent)", fontWeight: 600 }}>
               Japan Wireless vs Ninja WiFi
             </Link>{" "}
-            shows which router connects more devices and costs less for a week.
+            shows which router connects more devices and costs less for a week, and the{" "}
+            <Link href="/guides/esim/japan-wireless-review" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Japan Wireless pocket WiFi rental
+            </Link>{" "}
+            review has its 5- to 14-day prices and how to order one.
           </p>
           <JwPocketWifiLine placement="r05-jw-line-family-group" />
           <div className={styles.pickGrid}>

@@ -314,7 +314,9 @@ export default function JapanWirelessVsNinjaWifiPage({ updated }: { updated: Pag
           day after the rental ends — at the airport, before security; its counters do not accept returns. Ninja WiFi goes
           back at its airport counter or return box, or by courier from a convenience store or Yamato counter with the slip
           in the pouch. A Ninja WiFi router dropped in a return box outside counter hours counts as returned the previous
-          day.
+          day. The five steps to{" "}
+          <Link href="/guides/esim/japan-wireless-review#how-to-order" className={tools.inlineLink}>order Japan Wireless pocket WiFi</Link>{" "}
+          — pickup choice, coupon, payment and the cancellation fee — are set out in the Japan Wireless review.
         </p>
       </section>
 

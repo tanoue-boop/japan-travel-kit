@@ -819,7 +819,10 @@ export default function JapanAirportSimCardsPage({ updated }: { updated: PageUpd
             selling SIMs shuts at 21:00 (Rakuten Mobile at 20:00), and the {NARITA_MACHINES} GPA SIM machines in the
             Terminal 1, 2 and 3 arrivals areas list no hours. The JAL ABC counters in the Terminal 1 (North and South
             Wing) and Terminal 2 arrivals lobbies stay open from 06:30 to 1 hour after the last international arrival,
-            which is where a Sakura Mobile SIM or Japan Wireless router pre-ordered for pickup is handed over.
+            which is where a Sakura Mobile SIM or Japan Wireless router pre-ordered for pickup is handed over. Prices,
+            pickup counters and the post-box return of that{" "}
+            <Link href="/guides/esim/japan-wireless-review" style={linkStyle}>Japan Wireless pocket WiFi</Link> are in its
+            review.
           </p>
           <p className={styles.bodyText}>
             Landing at Haneda instead, the AnyFone JAPAN SIM machines in Terminals 1 and 2 run until 24:00, Terminal
