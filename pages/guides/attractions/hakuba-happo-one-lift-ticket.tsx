@@ -186,7 +186,8 @@ export default function HakubaHappoOneLiftTicketPage({ updated }: { updated: Pag
           <Link href="/guides/attractions/japan-ski-trip-itinerary" style={linkStyle}>Japan ski trip itinerary</Link>; Happo-one as one day of five is in the{" "}
           <Link href="/guides/attractions/hakuba-5-day-ski-itinerary" style={linkStyle}>Hakuba ski itinerary</Link>. Where to sleep near the lifts:{" "}
           <Link href="/guides/attractions/where-to-stay-in-hakuba" style={linkStyle}>where to stay in Hakuba</Link> (Happo, Wadano, Echoland or Goryu); the train and bus from Tokyo:{" "}
-          <Link href="/guides/transport/tokyo-to-hakuba" style={linkStyle}>Tokyo to Hakuba</Link>. Nearby, see{" "}
+          <Link href="/guides/transport/tokyo-to-hakuba" style={linkStyle}>Tokyo to Hakuba</Link>. Which Hakuba hotels are on the free Happo-one shuttle, and what they cost:{" "}
+          <Link href="/guides/attractions/where-to-stay-in-hakuba" style={linkStyle}>Hakuba hotels and accommodation</Link>. Nearby, see{" "}
           <Link href="/guides/attractions/nozawa-onsen-ski" style={linkStyle}>Nozawa Onsen ski</Link> and the{" "}
           <Link href="/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>snow monkey tour</Link>. For the next resort north, see{" "}
           <Link href="/guides/attractions/hakuba-iwatake-lift-ticket" style={linkStyle}>Hakuba Iwatake lift ticket prices</Link>. Before you go, see{" "}

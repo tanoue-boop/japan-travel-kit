@@ -493,7 +493,8 @@ export default function TokyoToHakubaPage({ updated }: { updated: PageUpdated })
             go on to Hakuba Iwatake or Tsugaike (those stops are on the spring–autumn timetable only): for{" "}
             <Link href={LIFT.iwatake}>Hakuba Iwatake</Link> in winter, the Nagano bus stops at Hakuba Iwatake Mountain
             Resort; from Happo, the valley shuttles are in{" "}
-            <Link href="/guides/attractions/where-to-stay-in-hakuba">where to stay in Hakuba</Link>.
+            <Link href="/guides/attractions/where-to-stay-in-hakuba">where to stay in Hakuba</Link>. What a room costs at the end of the bus, by type and
+            area, is in <Link href="/guides/attractions/where-to-stay-in-hakuba">Hakuba accommodation prices for 2026-27</Link>.
           </p>
           <p className={styles.bodyText} style={note}>
             Last checked: 2026-12-09 — {ext(ALPICO_SHINJUKU_URL, "Alpico, Shinjuku–Hakuba highway bus")} and{" "}

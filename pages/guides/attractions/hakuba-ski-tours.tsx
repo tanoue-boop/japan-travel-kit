@@ -675,7 +675,9 @@ export default function HakubaSkiToursPage({ updated }: { updated: PageUpdated }
             hotel. Which village to sleep in — Happo, Wadano, Echoland or Goryu — is in{" "}
             <Link href="/guides/attractions/where-to-stay-in-hakuba">where to stay in Hakuba</Link>, and how to
             spread five days across Happo-one, Goryu, Iwatake and Tsugaike is in our{" "}
-            <Link href="/guides/attractions/hakuba-5-day-ski-itinerary">Hakuba ski itinerary</Link>.
+            <Link href="/guides/attractions/hakuba-5-day-ski-itinerary">Hakuba ski itinerary</Link>. Hotels, lodges and
+            chalets still bookable for late January and February are compared in{" "}
+            <Link href="/guides/attractions/where-to-stay-in-hakuba">Hakuba accommodation 2026-27</Link>.
           </p>
           <div className={styles.whoForGrid}>
             <div className={styles.whoForCard}>
