@@ -515,6 +515,12 @@ export default function WhereToStayInKyotoPage({ updated }: { updated: PageUpdat
             <Link href="/guides/attractions/kyoto-kimono-rental">Kyoto kimono rental</Link> shops have a Kyoto Station store, and
             most of the rest are in Gion and Kiyomizu.
           </p>
+          <p className={styles.bodyText}>
+            Want a ryokan rather than a hotel, with a tatami room, dinner and breakfast? Our{" "}
+            <Link href="/guides/attractions/kyoto-ryokan">Kyoto ryokan</Link> guide compares 12 inns in Gion, central
+            Kyoto, by Kyoto Station, in Arashiyama and in Kibune and Ohara, with the price for two from each
+            inn&apos;s own booking page.
+          </p>
         </section>
 
         <section className={styles.bodySection}>

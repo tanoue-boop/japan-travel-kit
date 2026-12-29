@@ -1355,6 +1355,19 @@ export default function KyotoKimonoRentalPage({ updated }: { updated: PageUpdate
           <span className={styles.sectionLabel}>Related guides</span>
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
+            {/* Added 29 Dec 2026 (task jtk-20261229-01): the night after the kimono day. */}
+            <Link href="/guides/attractions/kyoto-ryokan" className={styles.relatedCard}>
+              <div className={styles.relatedIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 21h18M5 21V10l7-5 7 5v11" />
+                  <path d="M9 21v-6h6v6" />
+                </svg>
+              </div>
+              <div className={styles.relatedMeta}>
+                <p className={styles.relatedTitle}>Kyoto Ryokan 2026: 12 Stays by Area &amp; Price</p>
+                <span className={styles.relatedArrow}>Read guide →</span>
+              </div>
+            </Link>
             {/* Added 6 Nov 2026: the grove, the walk and who needs a guide. */}
             <Link href="/guides/attractions/arashiyama-bamboo-forest-tour" className={styles.relatedCard}>
               <div className={styles.relatedIcon}>

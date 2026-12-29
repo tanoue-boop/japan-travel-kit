@@ -2,6 +2,8 @@
 
 新しい記録を上に追記する。
 
+- 2026-12-29（task-jtk-20261229-01、新規・受け皿の無い需要語）/guides/attractions/kyoto-ryokan（英語版のみ。Bing「ryokan kyoto」834／3か月・12/25確認、GSC は where to stay in kyoto 45.8→53.4位に着地するのみ）：変更前＝ページなし（12/25 の日次01で一度投入し急落対応で取り消し）→変更後＝title「Kyoto Ryokan 2026: 12 by Area & Price | Japan Travel Kit」（57字）、H1「Kyoto Ryokan 2026: 12 Stays by Area & Price」、meta 149字。冒頭は価格帯（2名・夕朝食付 ¥43,120〜¥189,200、2027/2/3 水、各旅館の公式予約ページ 12/29 読み）とエリア、冒頭のアフィリエイトは Stay22 地図（Gion）1つのみ。宿表12軒（柊家・柚子屋・祇園吉今・井筒安・ハトヤ瑞鳳閣・花筏・渡月亭・嵐月・花伝抄・貴船ふじや・ひろ文・芹生）に最寄り駅と徒歩分・部屋風呂・2名1泊・確認日。H2 は質問6本（予算／エリア／部屋風呂・温泉／料金＋京都市宿泊税／夕食時間・門限・タトゥー／2027年春の予約）、比較節の後に Trip.com（city 734）・Agoda（kyoto-jp）・Klook 祇園／京都駅ホテル、FAQPage 5問。Klook 広告IDは spare が空のため未割当（?aid=119070）。内部リンク：where-to-stay-in-kyoto（新設の旅館の段落）、kyoto-tea-ceremony・kyoto-kimono-rental・hakone-ryokan-private-onsen（Keep Reading）、ガイド一覧（cities／kyoto）。効果測定は 1/12 以降（ryokan kyoto・kyoto ryokan の表示と順位）。
+
 - 2026-12-07 W22：best-pocket-wifi-japan、改善前 28日 wifi を含む語 2,100表示・0クリック（本ページ 1,918・24.3位）。日次は 12/21 まで対象外（best-pocket-wifi-japan・pocket-wifi-vs-esim-japan）
 
 - 2026-12-07 W21：kansai-wide-area-pass、改善前 28日 439表示・0クリック・15.4位、kansai wide を含む語 386表示（kansai-area-pass 233・20.8位／専用 198・18.7位）。日次は 12/21 まで対象外（kansai-wide-area-pass・kansai-area-pass 英語版）

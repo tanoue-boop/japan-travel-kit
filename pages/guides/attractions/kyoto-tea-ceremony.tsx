@@ -260,6 +260,7 @@ const related = [
   { href: "/guides/attractions/kyoto-maiko-dinner", title: "Kyoto Maiko Dinner" },
   { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2 Day Itinerary" },
   { href: "/guides/attractions/kyoto-cooking-class", title: "Kyoto Cooking Class" },
+  { href: "/guides/attractions/kyoto-ryokan", title: "Kyoto Ryokan 2026: 12 Stays by Area & Price" },
   { href: "/guides/attractions", title: "More Things to Do in Japan →" },
 ];
 

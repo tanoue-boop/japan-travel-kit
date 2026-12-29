@@ -1368,6 +1368,15 @@ export const attractionArticles: GuideArticle[] = [
     city: "kyoto",
   },
   {
+    // Added 29 Dec 2026 (task jtk-20261229-01): the ryokan, where where-to-stay-in-kyoto picks the area.
+    href: "/guides/attractions/kyoto-ryokan",
+    badge: "Where to stay",
+    title: "Kyoto Ryokan 2026: 12 Stays by Area & Price",
+    desc: "Twelve Kyoto ryokan in Gion, by Kyoto Station, in Arashiyama, Kibune and Ohara: ¥43,120 to ¥189,200 for two with dinner on the inns' own pages, room baths, rules and spring 2027.",
+    group: "cities",
+    city: "kyoto",
+  },
+  {
     // Added 29 Nov 2026 (task jtk-20261129-02).
     href: "/guides/attractions/where-to-stay-in-sapporo",
     badge: "Where to stay",
