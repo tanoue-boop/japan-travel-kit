@@ -984,6 +984,27 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
                 USJ 익스프레스 패스 →
               </KlookLink>
             </div>
+            {/* 29 Dec 2026 (task-jtk-20261229-P01): every Express Pass button points at Klook 3407, which
+                paid 0% (Excluded Activities) on 3, 6 and 17 Dec; each of those orders came with the Studio
+                Pass on the same booking at 5%. One card for that 5% ticket directly under the 0% button.
+                No new ad id (spare empty): the page's 1528179, told apart by GA4 placement. */}
+            <div className={styles.sameDayGrid} data-placement="express-verdict-studio-pass" style={{ marginTop: "0.75rem" }}>
+              <KlookLink
+                href={koUsjStudioPass.url}
+                adPlacement="express-verdict-studio-pass"
+                target="_blank"
+                rel={KLOOK_REL}
+                className={styles.sameDayCard}
+              >
+                <span className={styles.sameDayKind}>입장권 · 함께 필요</span>
+                <span className={styles.sameDayTitle}>유니버설 스튜디오 재팬 스튜디오 패스</span>
+                <span className={styles.sameDayWhy}>
+                  익스프레스 패스는 입장권이 아니므로 같은 날짜의 스튜디오 패스가 따로 필요합니다. 클룩 스튜디오 패스는 QR
+                  전자 티켓으로, 클룩 앱이나 이메일의 QR 코드로 바로 입장합니다.
+                </span>
+                <span className={styles.sameDayCta}>스튜디오 패스 날짜 보기 →</span>
+              </KlookLink>
+            </div>
             <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
               <GygCompareButton slug={GYG_SLUG} listing={gygUsjExpressPass} label="익스프레스 패스를 GetYourGuide에서 비교 →" />
             </div>
