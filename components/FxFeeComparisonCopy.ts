@@ -51,7 +51,7 @@ export const FX_COPY: Record<TranslatedLocale, FxCopy> = {
     hint: "참고용입니다. 오늘의 환율은 Google에서 확인하세요. 이 값은 엔화 금액에만 반영되며 순위는 바뀌지 않습니다.",
     headline: (best, yen, home) => `가장 많이 받는 방법은 ${best}입니다. ${home}로 ${yen}을 받습니다.`,
     sub: (worst, spread, spreadHome, worstPct, bestPct) =>
-      `같은 금액이면 최하위(${worst})보다 ${spread}(${spreadHome}) 더 받습니다. 줄어드는 금액의 비율은 약 ${worstPct}%와 ${bestPct}%입니다.`,
+      `같은 금액이면 가장 불리한 방법인 ${worst}보다 ${spread}(${spreadHome}) 더 받습니다. 손실률은 ${worst} 약 ${worstPct}%, 이 방법 약 ${bestPct}%입니다.`,
     bestTag: "가장 유리",
     worstTag: "가장 불리",
     lose: (yen, pct) => `손실 ${yen}(${pct}%)`,
@@ -59,11 +59,11 @@ export const FX_COPY: Record<TranslatedLocale, FxCopy> = {
     note:
       "2026년 9월 기준의 일반적인 공개 수수료입니다. 카드 수수료는 플랜과 계좌를 개설한 국가에 따라 다르고, 환전소의 환율 차이는 장소와 날짜에 따라 다릅니다. 참고용 중간 환율은 도구에서 수정할 수 있으며, 엔화 금액에만 영향을 주고 비율 비교에는 영향을 주지 않습니다.",
     loseNote: "'손실'은 받는 금액과 수수료 없이 중간 환율로 바꿨을 때 받는 금액의 차이입니다.",
-    notAdvice: "금융 자문이 아닙니다.",
+    notAdvice: "본 가이드는 금융 자문을 제공하지 않습니다.",
     methods: {
       wise: {
         name: "Wise 카드",
-        desc: "중간 환율에 투명한 소액 환전 수수료(통화마다 다름)가 붙습니다.",
+        desc: "중간 환율이 적용되며, 소액의 환전 수수료가 별도로 명시됩니다(통화마다 다름).",
         guideLabel: "일본에서 Wise 카드(영어)",
       },
       revolut: {
@@ -77,18 +77,18 @@ export const FX_COPY: Record<TranslatedLocale, FxCopy> = {
         guideLabel: "일본 여행 카드 추천",
       },
       "atm-home-bank": {
-        name: "일반 은행 카드로 일본 ATM 인출",
-        desc: "세븐일레븐·유초은행 ATM: 약 3%의 해외 수수료, 은행의 정액 인출 수수료, ATM 수수료 ¥220이 붙습니다.",
+        name: "일반 은행 카드로 일본 ATM 출금",
+        desc: "세븐일레븐·유초은행 ATM: 해외 이용 수수료(약 3%), 건당 정액 출금 수수료, ATM 수수료 ¥220이 붙습니다.",
         guideLabel: "일본 ATM 가이드(영어)",
       },
       "city-exchange": {
         name: "시내 환전소(도쿄·오사카)",
-        desc: "신주쿠, 긴자, 난바 주변 등 경쟁이 있는 시내 환전소입니다. 환율 안에 약 2~3%의 차이가 들어 있습니다.",
+        desc: "신주쿠, 긴자, 난바 주변 등 환전소 간 경쟁이 활발한 시내 지역의 환전소입니다. 약 2~3%의 환전 마진이 환율에 반영되어 있습니다.",
         guideLabel: "일본 현금 vs 카드(영어)",
       },
       "airport-exchange": {
         name: "공항 환전소",
-        desc: "나리타·하네다·간사이 공항 환전소입니다. 편의성의 대가로 5~7%의 차이가 환율 안에 들어 있습니다.",
+        desc: "나리타·하네다·간사이 공항 환전소입니다. 편의성의 대가로 5~7%의 환전 마진이 환율에 반영되어 있습니다.",
         guideLabel: "환전하지 말아야 할 곳",
       },
     },

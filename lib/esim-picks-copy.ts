@@ -129,7 +129,7 @@ export const esimPicksCopy: Record<"en" | "ko" | "zh-tw" | "zh-cn" | "th", EsimP
       klook: { need: "클룩의 다른 여행 상품과 함께 결제 가능", why: "QR 코드가 담긴 바우처로 판매되며, 상품 설명에 테더링 지원이 명시되어 있습니다." },
       iphone: { need: "아이폰에서 eSIM을 처음 사용하는 분도 쉽게 이용할 수 있습니다", why: "Airalo 앱에서 바로 설치할 수 있고, 문제가 발생하면 실시간 채팅으로 고객 지원을 받을 수 있습니다." },
       tether: { need: "노트북 테더링이 가능한 무제한 요금제", why: "하루 3 GB까지 최고 속도, 이후 1 Mbps. 테더링에 제한이 없습니다." },
-      number: { need: "일본 전화번호", why: "음성+데이터(Voice + Data) 요금제에서만 제공됩니다. 일본 현지에서 대면 본인 인증 절차를 거쳐야 합니다." },
+      number: { need: "일본 전화번호", why: "음성통화+데이터(Voice + Data) 요금제에서만 제공됩니다. 일본 현지에서 대면 본인 확인 절차를 거쳐야 합니다." },
     },
     cta: { simbye: "Simbye 보기 →", klook: "클룩 eSIM 보기 →", airalo: "Airalo 보기 →", sakura: "Sakura Mobile 보기 →" },
     noPrice: { klook: "상품 페이지 참고", sakura: "요금제 참고" },
@@ -138,7 +138,7 @@ export const esimPicksCopy: Record<"en" | "ko" | "zh-tw" | "zh-cn" | "th", EsimP
     codeText: "모든 Simbye eSIM 요금제 {percent}% 할인. 이 페이지의 버튼을 누르면 자동으로 적용되며, 결제 때 직접 입력해도 됩니다.",
     codeNote: "Simbye 전화번호 상품에는 적용되지 않습니다.",
     tableNote:
-      "Holafly는 아래에서 비교하지만 제휴 링크가 없어 버튼을 두지 않았습니다. 링크는 제휴 링크이며, 구매 시 추가 비용 없이 저희가 수수료를 받을 수 있습니다.",
+      "Holafly는 아래에서 비교하지만 제휴 링크가 없어 버튼을 두지 않았습니다. 링크는 제휴 링크입니다. 구매 시 이용자에게 추가 비용은 발생하지 않으며, 저희는 제휴 수수료를 받을 수 있습니다.",
     phoneHeading: "내 휴대폰이 eSIM을 지원하는지 확인하는 방법",
     phoneIntro:
       "휴대폰이 eSIM을 지원하고 통신사 잠금이 풀려 있어야 합니다. 어떤 기종이든 설정 → 휴대전화 정보에서 EID를 확인하세요. 사업자가 확인 도구를 제공하면 함께 쓰세요.",
