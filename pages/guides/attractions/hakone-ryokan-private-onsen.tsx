@@ -127,6 +127,24 @@ import { hreflangLinks } from "../../../components/Hreflang";
  *     dinner and breakfast; script .r03-1219tmp/pw.mjs). Mikawaya is given as on sale / sold out only;
  *   gov.hk 2027 public holidays: Lunar New Year's Day Sat 6 Feb, holidays 8 and 9 Feb;
  *   Hanaori access page: free Gora shuttle about 20 min, no time given for the J Line bus.
+ *
+ * 29 Dec 2026 (task-jtk-20261229-R01, GSC 29 Nov to 26 Dec: "hakone ryokan with private onsen"
+ * 13.2 average position). Title, description and H1 unchanged. Read that day:
+ *   walking times on each inn's access page: yoshiike.org/access/ (Hakone-Yumoto 7 min),
+ *     dormy-hotels.com/resort/hotels/{sara,setsugetsuka,suiun}/access/ (10, 1 and 5 min),
+ *     tensui-saryo.com/access/ (Gora 2-3 min), hakoneginyu.co.jp/en/ (Miyanoshita 3 min), Hanaori's
+ *     standard plan text on go-ohr.reservation.jp (Togendai about 3 min). Gora Kadan's access page
+ *     gives no walking time (pick-up from Gora Station by phone), so it is left out of that table;
+ *   ages: suiun top page (junior-high age and up only), tensui-saryo.com/category03/ (annex: no
+ *     children of primary-school age or under), yoshiike.org/faq/ and hakoneginyu.co.jp/reservation.html
+ *     (child rates). None of the 15 says "adults only";
+ *   prices for Wed 3 Feb 2027, 2 adults, rendered with Playwright (.r01-1229tmp/pw.mjs): Hanaori
+ *     ¥41,360 (casual twin with open-air bath, standard plan, 2 meals, non-member total), dormy
+ *     per-person "from" figures doubled: Setsugetsuka ¥47,000 (standard, 2 meals), Sara ¥48,400
+ *     (breakfast) / ¥56,400 (standard, 2 meals), Suiun ¥79,000 (standard, 2 meals);
+ *   odakyu-global.com/passes/romancecar/ and /passes/hakone-freepass/: Shinjuku to Hakone-Yumoto
+ *     approx. 80 min, limited express ¥1,200 (child ¥600), Freepass from Shinjuku 2 days ¥7,100 /
+ *     3 days ¥7,500 (child ¥1,600 / ¥1,850), Odakyu's own return example ¥9,500, ¥50 off online.
  */
 
 const CHECKED = "2026-11-23";
@@ -139,6 +157,11 @@ const PASS_DATE = checkedLabel("2026-10-25");
 /** Area table, bath types, day-use bath and the January–February check (task jtk-20261219-R03). */
 const R03_CHECKED = "2026-12-19";
 const R03 = checkedLabel(R03_CHECKED);
+/** Walking table, under-¥50,000 picks and the Odakyu fares (task jtk-20261229-R01). */
+const R01_CHECKED = "2026-12-29";
+const R01 = checkedLabel(R01_CHECKED);
+const ODAKYU_ROMANCECAR_URL = "https://odakyu-global.com/passes/romancecar/";
+const ODAKYU_FREEPASS_URL = "https://odakyu-global.com/passes/hakone-freepass/";
 
 const SLUG = "hakone-ryokan-private-onsen";
 const TRIPCOM = tripcomHotelListUrl("hakone", SLUG);
@@ -473,6 +496,28 @@ const bathTypeRows = [
   },
 ];
 
+/**
+ * Stays a short walk from a station (task jtk-20261229-R01), Hakone-Yumoto first (the Romancecar's
+ * last stop), then by minutes. Walking times and age rules from the inns' own pages, 29 Dec 2026;
+ * prices for Wednesday 3 February 2027 on the inns' own booking pages (Ginyu: its rate table).
+ */
+const walkRows = [
+  { inn: "Yoshiike", station: "Hakone-Yumoto", walk: "7 min (or the 3-min shared bus)", bath: "Some rooms", age: "Child rates listed", price: "Booking calendar only" },
+  { inn: "Tsuki no Yado Sara", station: "Hakone-Yumoto", walk: "10 min", bath: "Every room (not onsen water, except the 58 m² rooms)", age: "Not stated", price: "¥48,400 with breakfast; ¥56,400 with dinner" },
+  { inn: "Setsugetsuka", station: "Gora", walk: "1 min", bath: "Every room (cypress, not onsen water)", age: "Not stated", price: "¥47,000 with dinner and breakfast" },
+  { inn: "Tensui Saryo", station: "Gora", walk: "2 to 3 min", bath: "Some rooms", age: "Annex: no children of primary-school age or under", price: "Booking calendar only" },
+  { inn: "Hakone Ginyu", station: "Miyanoshita", walk: "3 min", bath: "Every room", age: "Child rates listed", price: "¥85,000 to ¥133,400 by season (rate table)" },
+  { inn: "Hanaori", station: "Togendai (ropeway)", walk: "About 3 min", bath: "Some room types", age: "Not stated", price: "¥41,360 with dinner and breakfast" },
+  { inn: "Suiun", station: "Gora", walk: "5 min (1 min from Koen-shimo)", bath: "Every room, onsen water", age: "★ Junior-high age and up only", price: "¥79,000 with dinner and breakfast" },
+];
+
+/** Under ¥50,000 for two, Wednesday 3 February 2027, the inns' own booking pages (task jtk-20261229-R01). */
+const under50Rows = [
+  { inn: "Hanaori", where: "Lake Ashi, about 3 min from Togendai", room: "Casual twin with an open-air bath; buffet dinner and breakfast", price: "¥41,360" },
+  { inn: "Setsugetsuka", where: "Gora, 1 min from the station", room: "Every room has a cypress open-air bath (not onsen water); standard plan, dinner and breakfast", price: "¥47,000" },
+  { inn: "Tsuki no Yado Sara", where: "Hakone-Yumoto, 10 min from the station", room: "Every room has an open-air bath; breakfast only (¥56,400 with dinner)", price: "¥48,400" },
+];
+
 const priceSources = [
   ["Karaku", "https://go-ohr.reservation.jp/ja/hotels/ohr-gora-karaku/plans"],
   ["Hanaori", "https://go-ohr.reservation.jp/ja/hotels/ohr-ashinoko-hanaori/plans"],
@@ -490,11 +535,11 @@ const faqItems = [
   },
   {
     q: "How much is a ryokan with a private onsen in Hakone?",
-    a: `From ¥45,780 to ¥137,500 a night for two with dinner and breakfast, at the 8 of these 15 stays whose own booking pages show a price for Wednesday 16 December 2026: Hanaori by Lake Ashi ¥45,780, Setsugetsuka in Gora ¥66,200, Suiun in Gora ¥87,000 and Karaku in Gora ¥137,500. Hakone Ginyu's rate table runs from ¥85,000 to ¥133,400 for two by season. Weekends, November and the New Year cost more.`,
+    a: `From ¥45,780 to ¥137,500 a night for two with dinner and breakfast, at the 8 of these 15 stays whose own booking pages show a price for Wednesday 16 December 2026: Hanaori by Lake Ashi ¥45,780, Setsugetsuka in Gora ¥66,200, Suiun in Gora ¥87,000 and Karaku in Gora ¥137,500. Hakone Ginyu's rate table runs from ¥85,000 to ¥133,400 for two by season. For Wednesday 3 February 2027 three were under ¥50,000 for two: Hanaori ¥41,360 and Setsugetsuka ¥47,000 with dinner and breakfast, and Tsuki no Yado Sara ¥48,400 with breakfast (read ${R01}). Weekends, November and the New Year cost more.`,
   },
   {
     q: "Which area of Hakone should you stay in for a private onsen?",
-    a: "Gora for a first visit: 6 of these 15 stays are there, the cable car up to the ropeway leaves from Gora Station, and it is 40 to 45 minutes from Hakone-Yumoto on the Hakone Tozan Train. Lake Ashi has the lowest price with a room bath (Hanaori, ¥45,780 for two with dinner). Hakone-Yumoto is the shortest trip: the Romancecar from Shinjuku ends there in 75 to about 90 minutes, and Sara is 10 minutes on foot. Sengokuhara is the quiet choice, by bus or car only.",
+    a: "Gora for a first visit: 6 of these 15 stays are there, the cable car up to the ropeway leaves from Gora Station, and it is 40 to 45 minutes from Hakone-Yumoto on the Hakone Tozan Train. Lake Ashi has the lowest price with a room bath (Hanaori, ¥45,780 for two with dinner). Hakone-Yumoto is the shortest trip: the Romancecar from Shinjuku ends there in about 80 minutes (¥1,200 on top of the fare or the Hakone Freepass), and Yoshiike is 7 minutes and Sara 10 minutes on foot. Sengokuhara is the quiet choice, by bus or car only.",
   },
   {
     q: "Can you use a private onsen in Hakone without staying the night?",
@@ -633,21 +678,27 @@ export default function HakoneRyokanPrivateOnsenPage({ updated }: { updated: Pag
         {/* Lead paragraph: the whole answer, in the body rather than the hero. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Most <strong>Hakone ryokan with a private onsen in the room are in Gora</strong>: 6 of the 15 stays in
-            this guide, with 3 more in Kowakudani and Ninotaira next door. A night for two with dinner and
-            breakfast costs <strong>¥45,780 to ¥137,500</strong> on the inns&apos; own booking pages for a
-            Wednesday in December (Hanaori at Lake Ashi ¥45,780, Setsugetsuka in Gora ¥66,200, Karaku in Gora
-            ¥137,500); New Year nights cost more and sell out first (Hanaori ¥120,920 on 31 December; Karaku
-            already full that night). From Shinjuku, the
-            Romancecar reaches Hakone-Yumoto in <strong>75 to about 90 minutes</strong>, and Gora is 40 to 45
+            A <strong>Hakone ryokan with a private onsen</strong> in the room starts at{" "}
+            <strong>¥41,360 for two with dinner and breakfast</strong> (Hanaori at Lake Ashi, Wednesday 3 February
+            2027, on its own booking page), and three of the 15 stays in this guide are under ¥50,000 for two. From
+            Shinjuku the Romancecar takes <strong>about 80 minutes</strong> to Hakone-Yumoto for ¥1,200 on top of
+            the ¥7,100 2-day Hakone Freepass, and Setsugetsuka is 1 minute on foot from Gora Station, 40 to 45
             minutes further on the Hakone Tozan Train.
+          </p>
+          <p className={styles.bodyText}>
+            Most of these inns are in Gora: 6 of the 15, with 3 more in Kowakudani and Ninotaira next door. For a
+            Wednesday in December the inns&apos; own price for two with dinner and breakfast ran from{" "}
+            <strong>¥45,780 to ¥137,500</strong> (Hanaori ¥45,780, Setsugetsuka ¥66,200, Karaku in Gora ¥137,500);
+            New Year nights cost more and sell out first (Hanaori ¥120,920 on 31 December; Karaku already full
+            that night).
           </p>
           <p className={styles.bodyText}>
             Nine of the 15 put an open-air bath in every room. If you only want a private bath for one session,
             Mikawaya&apos;s family bath in Kowakudani is free for guests, Hanaori&apos;s two semi-open-air baths cost
             ¥3,000 for 40 minutes, and without staying the night Hakone Yuryo in Hakone-Yumoto rents 19 private
             open-air bath rooms from ¥10,400 for 120 minutes. Every bath here is stated on the inn&apos;s own site,
-            read {OWN}, {NEW_OWN} and {R03}; prices were read {checkedLabel(PRICE_CHECKED)}, {NEW_OWN} and {R03}.
+            read {OWN}, {NEW_OWN}, {R03} and {R01}; prices were read {checkedLabel(PRICE_CHECKED)}, {NEW_OWN},{" "}
+            {R03} and {R01}.
           </p>
         </section>
 
@@ -890,6 +941,111 @@ export default function HakoneRyokanPrivateOnsenPage({ updated }: { updated: Pag
             <a href={AGODA} target="_blank" rel="sponsored nofollow noopener" data-partner="agoda" className={styles.verdictBtn}>
               Compare Hakone hotels on Agoda →
             </a>
+          </div>
+        </section>
+
+        {/* Near the station and under ¥50,000 (task jtk-20261229-R01). */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Near the station</span>
+          <h2 className={styles.sectionTitle}>Which Hakone Ryokan Are a Short Walk From the Station?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Seven of the 15. From Hakone-Yumoto, where the Romancecar from Shinjuku stops, Yoshiike is 7 minutes on
+            foot and Tsuki no Yado Sara 10. Further up, Setsugetsuka is 1 minute from Gora Station, Tensui Saryo 2
+            to 3 and Suiun 5, Hakone Ginyu 3 minutes from Miyanoshita, and Hanaori about 3 minutes from Togendai on
+            the ropeway. None of the 15 calls itself adults only; Suiun (★) comes closest, taking guests of
+            junior-high age and up only.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Inn", "Station", "On foot", "Private open-air bath", "Children", "For 2, 1 night (3 Feb 2027)"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>Our pick</td>
+                    <td colSpan={5} style={cellStyle}>
+                      <strong>Straight off the Romancecar:</strong> Sara, 10 minutes, a bath in every room.{" "}
+                      <strong>Closest of all:</strong> Setsugetsuka, 1 minute from Gora, ¥47,000 with dinner.{" "}
+                      <strong>Adults-leaning:</strong> Suiun, 5 minutes from Gora, onsen water in every room bath.
+                    </td>
+                  </tr>
+                  {walkRows.map((row) => (
+                    <tr key={row.inn}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.inn}</td>
+                      <td style={cellStyle}>{row.station}</td>
+                      <td style={cellStyle}><strong>{row.walk}</strong></td>
+                      <td style={cellStyle}>{row.bath}</td>
+                      <td style={cellStyle}>{row.age}</td>
+                      <td style={cellStyle}>{row.price}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R01_CHECKED}. Walking times from each inn&apos;s access page (yoshiike.org/access/,
+            dormy-hotels.com for Sara, Setsugetsuka and Suiun, tensui-saryo.com/access/, hakoneginyu.co.jp/en/) and
+            Hanaori&apos;s plan page; age rules from yoshiike.org/faq/, hakoneginyu.co.jp/reservation.html,
+            tensui-saryo.com/category03/ and Suiun&apos;s page on dormy-hotels.com. Prices for two adults on the inns&apos;
+            own booking pages for Wednesday 3 February 2027, tax included (dormy-hotels.com shows a per-person
+            price, doubled here); Hakone Ginyu from its rate table. Gora Kadan gives no walking time and picks you up
+            from Gora Station when you call. Hotel Indigo&apos;s minimum check-in age of 18 is a booking rule, not an
+            adults-only policy.
+          </p>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
+            Which Hakone Ryokan with a Private Onsen Cost Under ¥50,000 for Two?
+          </h3>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Three, on a weekday in February: Hanaori at Lake Ashi (¥41,360) and Setsugetsuka in Gora (¥47,000), both
+            with dinner and breakfast, and Tsuki no Yado Sara in Hakone-Yumoto (¥48,400 with breakfast). At
+            Setsugetsuka and Sara the room bath is heated water, not onsen; Hanaori&apos;s is in the room types sold
+            &quot;with open-air bath&quot;, so book that type.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Inn", "Where", "Room and plan", "For 2, Wed 3 Feb 2027"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {under50Rows.map((row) => (
+                    <tr key={row.inn}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.inn}</td>
+                      <td style={cellStyle}>{row.where}</td>
+                      <td style={cellStyle}>{row.room}</td>
+                      <td style={cellStyle}><strong>{row.price}</strong></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R01_CHECKED}, on go-ohr.reservation.jp (Hanaori, non-member total) and
+            dormy-hotels.com/reserve/search-plan (Setsugetsuka and Sara), two adults, tax included (dormy-hotels.com adds
+            the bathing tax on top). Hanaori listed no plan at all for Wednesday 20 January when checked.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={hakoneAshinokoHanaori.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Hanaori →
+            </KlookLink>
+            <KlookLink href={hakoneTokinoyuSetsugetsuka.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Setsugetsuka →
+            </KlookLink>
+            <KlookLink href={hakoneSetsugetsukaSuiun.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Suiun →
+            </KlookLink>
           </div>
         </section>
 
@@ -1146,10 +1302,48 @@ export default function HakoneRyokanPrivateOnsenPage({ updated }: { updated: Pag
         {/* Freepass (2%): below the same-day block near the top of the page. */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Freepass</span>
-          <h2 className={styles.sectionTitle}>Can You Book a Hakone Ryokan with the Hakone Freepass?</h2>
+          <h2 className={styles.sectionTitle}>How Long and How Much Is the Romancecar and Hakone Freepass to Your Ryokan?</h2>
           <p className={styles.bodyText}>
-            No. The Hakone Freepass is a transport ticket, ¥7,100 for 2 days from Shinjuku (read {PASS_DATE}), and
-            the room is booked separately. What it covers is the way to most of these inns: the Hakone Tozan Train
+            About 80 minutes from Shinjuku to Hakone-Yumoto, and ¥9,500 return for an adult in Odakyu&apos;s own
+            example: the 2-day Hakone Freepass from Shinjuku (¥7,100) plus a Romancecar ticket each way (¥1,200).
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["From Shinjuku", "Time", "Adult (child)"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["Romancecar to Hakone-Yumoto", "About 80 min", "¥1,200 (¥600) limited express ticket, on top of the pass or fare"],
+                    ["Hakone Freepass from Shinjuku", "2 days / 3 days", "¥7,100 (¥1,600) / ¥7,500 (¥1,850)"],
+                    ["Hakone-Yumoto to Gora, Hakone Tozan Train", "40 to 45 min", "In the Freepass"],
+                    ["Return with the Romancecar both ways", "", "¥9,500 (2-day pass + 2 × ¥1,200)"],
+                  ].map((row) => (
+                    <tr key={row[0]}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row[0]}</td>
+                      <td style={cellStyle}>{row[1]}</td>
+                      <td style={cellStyle}>{row[2]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R01_CHECKED}, Odakyu (
+            <a href={ODAKYU_ROMANCECAR_URL} target="_blank" rel="noopener noreferrer">odakyu-global.com/passes/romancecar/</a>,{" "}
+            <a href={ODAKYU_FREEPASS_URL} target="_blank" rel="noopener noreferrer">odakyu-global.com/passes/hakone-freepass/</a>
+            ). A Romancecar ticket bought on EMot Online Tickets is ¥50 less. The Gora time is Hakone Navi&apos;s, as in the
+            area table.
+          </p>
+          <p className={styles.bodyText}>
+            The pass does not book the room: it is a transport ticket, and the inn is booked separately. What it
+            covers is the way to most of these inns: the Hakone Tozan Train
             to Hakone-Yumoto, Miyanoshita and Gora, the cable car and ropeway to Togendai for Hanaori, and Hakone
             Tozan Bus to Sengokuhara. Izu-Hakone Bus is not included, and the inns&apos; own shuttles from Gora and
             Odawara are free anyway. Prices, coverage and the Romancecar surcharge are in our{" "}

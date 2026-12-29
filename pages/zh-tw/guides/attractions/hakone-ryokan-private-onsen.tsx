@@ -59,6 +59,9 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 // Title term: 箱根 私人湯屋 溫泉旅館 推薦 (Taiwan / Hong Kong); 客房露天風呂 and 包場 in the body.
 // Klook ad id: the spare list in data/klook-adids.json was empty on 20 Dec 2026, so the page
 // publishes on the ?aid=119070 fallback.
+// 29 Dec 2026 (task jtk-20261229-R01): same additions as the English page — answer-first lead, the
+// walk-from-station table with age rules, three stays under ¥50,000 (3 Feb 2027) and the Odakyu
+// Romancecar + Freepass table. Title, description and H1 unchanged.
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/attractions/hakone-ryokan-private-onsen";
@@ -78,6 +81,11 @@ const PRICE_OWN = dateLabel(PRICE_CHECKED, LOCALE);
 const R03 = dateLabel(R03_CHECKED, LOCALE);
 const FIRST_READ = dateLabel("2026-11-07", LOCALE);
 const PASS_DATE = dateLabel("2026-10-25", LOCALE);
+// Walking table, under-¥50,000 picks and Odakyu fares, as the English page (task jtk-20261229-R01).
+const R01_CHECKED = "2026-12-29";
+const R01 = dateLabel(R01_CHECKED, LOCALE);
+const ODAKYU_ROMANCECAR_URL = "https://odakyu-global.com/passes/romancecar/";
+const ODAKYU_FREEPASS_URL = "https://odakyu-global.com/passes/hakone-freepass/";
 
 const TRIPCOM = tripcomHotelListUrl("hakone", SLUG);
 const AGODA = agodaCityUrl("hakone", LOCALE, SLUG);
@@ -424,6 +432,22 @@ const bathTypeRows = [
   },
 ];
 
+const walkRows = [
+  { inn: "Yoshiike", station: "箱根湯本", walk: "7 分鐘（或共乘巴士 3 分鐘）", bath: "部分客房", age: "有兒童價", price: "僅能在訂房日曆查看" },
+  { inn: "Tsuki no Yado Sara", station: "箱根湯本", walk: "10 分鐘", bath: "所有客房（非溫泉水，58 m² 客房除外）", age: "未載明", price: "附早餐 ¥48,400；附晚餐 ¥56,400" },
+  { inn: "Setsugetsuka", station: "強羅", walk: "1 分鐘", bath: "所有客房（檜木，非溫泉水）", age: "未載明", price: "附晚餐與早餐 ¥47,000" },
+  { inn: "Tensui Saryo", station: "強羅", walk: "2～3 分鐘", bath: "部分客房", age: "別館：小學生以下不可入住", price: "僅能在訂房日曆查看" },
+  { inn: "Hakone Ginyu", station: "宮之下", walk: "3 分鐘", bath: "所有客房", age: "有兒童價", price: "依季節 ¥85,000～¥133,400（價目表）" },
+  { inn: "Hanaori", station: "桃源台（空中纜車）", walk: "約 3 分鐘", bath: "部分房型", age: "未載明", price: "附晚餐與早餐 ¥41,360" },
+  { inn: "Suiun", station: "強羅", walk: "5 分鐘（公園下站 1 分鐘）", bath: "所有客房，溫泉水", age: "★ 僅限國中生以上入住", price: "附晚餐與早餐 ¥79,000" },
+];
+
+const under50Rows = [
+  { inn: "Hanaori", where: "蘆之湖，桃源台站約 3 分鐘", room: "附露天風呂的休閒雙床房，自助式晚餐與早餐", price: "¥41,360" },
+  { inn: "Setsugetsuka", where: "強羅，車站 1 分鐘", room: "所有客房都有檜木露天風呂（非溫泉水），標準方案附晚餐與早餐", price: "¥47,000" },
+  { inn: "Tsuki no Yado Sara", where: "箱根湯本，車站 10 分鐘", room: "所有客房都有露天風呂，只附早餐（附晚餐 ¥56,400）", price: "¥48,400" },
+];
+
 const bookingRows: string[][] = [
   ["2026 年 12 月 16 日（三）（比較用）", "¥45,780", "¥137,500", "¥92,400", "¥73,920"],
   ["2026 年 12 月 31 日（四）", "¥120,920，剩 3 間", "售罄", "¥125,400", "露天風呂客房已售罄（只剩沒有浴池的客房與別館套房）"],
@@ -440,11 +464,11 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "箱根附私人湯屋的溫泉旅館一晚多少錢？",
-    a: "以官方訂房頁面公布 2026 年 12 月 16 日（三）價格的 8 間計算，2 人附晚餐與早餐一晚 ¥45,780～¥137,500：蘆之湖的 Hanaori ¥45,780、強羅的 Setsugetsuka ¥66,200、強羅的 Suiun ¥87,000、強羅的 Karaku ¥137,500。Hakone Ginyu 的官方價目表依季節為 2 人 ¥85,000～¥133,400。週末、11 月與新年期間價格更高。",
+    a: `以官方訂房頁面公布 2026 年 12 月 16 日（三）價格的 8 間計算，2 人附晚餐與早餐一晚 ¥45,780～¥137,500：蘆之湖的 Hanaori ¥45,780、強羅的 Setsugetsuka ¥66,200、強羅的 Suiun ¥87,000、強羅的 Karaku ¥137,500。Hakone Ginyu 的官方價目表依季節為 2 人 ¥85,000～¥133,400。2027 年 2 月 3 日（三）有 3 間 2 人低於 ¥50,000：附晚餐與早餐的 Hanaori ¥41,360 與 Setsugetsuka ¥47,000，以及附早餐的 Tsuki no Yado Sara ¥48,400（${R01}確認）。週末、11 月與新年期間價格更高。`,
   },
   {
     q: "想住附私人湯屋的旅館，箱根住哪一區比較好？",
-    a: "第一次去選強羅：15 間中有 6 間在強羅，從強羅站搭乘登山纜車，可前往空中纜車的轉乘站，從箱根湯本搭箱根登山電車 40～45 分鐘。附客房露天風呂且價格最低的是蘆之湖的 Hanaori（2 人附晚餐 ¥45,780）。交通時間最短的是箱根湯本：從新宿搭乘浪漫特快，車程 75 分鐘至約 90 分鐘，Sara 距離車站步行 10 分鐘。想要安靜可選仙石原，只能搭巴士或開車前往。",
+    a: "第一次去選強羅：15 間中有 6 間在強羅，從強羅站搭乘登山纜車，可前往空中纜車的轉乘站，從箱根湯本搭箱根登山電車 40～45 分鐘。附客房露天風呂且價格最低的是蘆之湖的 Hanaori（2 人附晚餐 ¥45,780）。交通時間最短的是箱根湯本：從新宿搭乘浪漫特快約 80 分鐘（在車資或箱根周遊券之外另付 ¥1,200），Yoshiike 距離車站步行 7 分鐘、Sara 10 分鐘。想要安靜可選仙石原，只能搭巴士或開車前往。",
   },
   {
     q: "不住宿也能在箱根泡私人湯屋嗎？",
@@ -599,10 +623,13 @@ export default function ZhTwHakoneRyokanPrivateOnsenPage({ updated }: { updated:
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>箱根設有客房露天風呂的溫泉旅館，大多位於強羅</strong>：本文 15 間中有 6 間在強羅，鄰近的小涌谷與二之平另有 3 間。以 12 月的週三為例，各旅館官方訂房頁面上 2 人附晚餐與早餐一晚 <strong>¥45,780～¥137,500</strong>（蘆之湖的 Hanaori ¥45,780、強羅的 Setsugetsuka ¥66,200、強羅的 Karaku ¥137,500）；新年期間房價更高，也最早售罄（Hanaori 12 月 31 日 ¥120,920，Karaku 當晚已客滿）。從新宿搭乘浪漫特快前往箱根湯本，車程 <strong>75 分鐘至約 90 分鐘</strong>，再轉乘箱根登山電車，約 40～45 分鐘可抵達強羅。
+            客房附露天風呂的<strong>箱根私人湯屋溫泉旅館</strong>，<strong>2 人附晚餐與早餐 ¥41,360 起</strong>（蘆之湖的 Hanaori，2027 年 2 月 3 日（三），旅館官方訂房頁面），本文 15 間中有 3 間 2 人低於 ¥50,000。從新宿搭乘浪漫特快到箱根湯本<strong>約 80 分鐘</strong>，在新宿出發 2 日券箱根周遊券 ¥7,100 之外另付 ¥1,200；再搭箱根登山電車 40～45 分鐘到強羅站，Setsugetsuka 距離車站步行 1 分鐘。
           </p>
           <p className={styles.bodyText}>
-            15 間中有 9 間的所有客房都附露天風呂。如果只想預約一次私人湯屋，小涌谷 Mikawaya 的家庭風呂免費提供給房客使用，Hanaori 的 2 處半露天私人湯屋 40 分鐘 ¥3,000；如果不住宿，也可以前往箱根湯本的 Hakone Yuryo，使用 19 間私人露天湯屋，120 分鐘 ¥10,400 起。所有浴池資訊都來自各旅館官方網站，於{OWN}、{NEW_OWN}與{R03}確認；價格於{PRICE_OWN}、{NEW_OWN}與{R03}確認。
+            這些旅館大多位於強羅：15 間中有 6 間在強羅，鄰近的小涌谷與二之平另有 3 間。以 12 月的週三為例，各旅館官方 2 人附晚餐與早餐一晚 <strong>¥45,780～¥137,500</strong>（Hanaori ¥45,780、Setsugetsuka ¥66,200、強羅的 Karaku ¥137,500）；新年期間房價更高，也最早售罄（Hanaori 12 月 31 日 ¥120,920，Karaku 當晚已客滿）。
+          </p>
+          <p className={styles.bodyText}>
+            15 間中有 9 間的所有客房都附露天風呂。如果只想預約一次私人湯屋，小涌谷 Mikawaya 的家庭風呂免費提供給房客使用，Hanaori 的 2 處半露天私人湯屋 40 分鐘 ¥3,000；如果不住宿，也可以前往箱根湯本的 Hakone Yuryo，使用 19 間私人露天湯屋，120 分鐘 ¥10,400 起。所有浴池資訊都來自各旅館官方網站，於{OWN}、{NEW_OWN}、{R03}與{R01}確認；價格於{PRICE_OWN}、{NEW_OWN}、{R03}與{R01}確認。
           </p>
         </section>
 
@@ -802,6 +829,94 @@ export default function ZhTwHakoneRyokanPrivateOnsenPage({ updated }: { updated:
           </div>
         </section>
 
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>車站附近</span>
+          <h2 className={styles.sectionTitle}>哪些箱根溫泉旅館從車站步行就能到？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            15 間中有 7 間。從新宿出發的浪漫特快停靠的箱根湯本站，步行到 Yoshiike 7 分鐘、到 Tsuki no Yado Sara 10 分鐘。再往山上，Setsugetsuka 距強羅站 1 分鐘、Tensui Saryo 2～3 分鐘、Suiun 5 分鐘，Hakone Ginyu 距宮之下站 3 分鐘，Hanaori 距空中纜車桃源台站約 3 分鐘。15 間中沒有一間自稱「僅限成人（adults only）」，最接近的是只接待國中生以上房客的 Suiun（★）。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["旅館", "車站", "步行", "客房露天風呂", "兒童", "2 人 1 晚（2027 年 2 月 3 日）"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>推薦</td>
+                    <td colSpan={5} style={cellStyle}>
+                      <strong>下了浪漫特快就到：</strong>Sara，10 分鐘，所有客房都有露天風呂。{" "}
+                      <strong>離車站最近：</strong>Setsugetsuka，強羅站 1 分鐘，附晚餐 ¥47,000。{" "}
+                      <strong>偏向成人：</strong>Suiun，強羅站 5 分鐘，所有客房露天風呂都是溫泉水。
+                    </td>
+                  </tr>
+                  {walkRows.map((row) => (
+                    <tr key={row.inn}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.inn}</td>
+                      <td style={cellStyle}>{row.station}</td>
+                      <td style={cellStyle}><strong>{row.walk}</strong></td>
+                      <td style={cellStyle}>{row.bath}</td>
+                      <td style={cellStyle}>{row.age}</td>
+                      <td style={cellStyle}>{row.price}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            最後確認：{R01_CHECKED}。步行時間取自各旅館交通頁面（yoshiike.org/access/、Sara・Setsugetsuka・Suiun 為 dormy-hotels.com、tensui-saryo.com/access/、hakoneginyu.co.jp/en/）與 Hanaori 方案頁面；年齡規定取自 yoshiike.org/faq/、hakoneginyu.co.jp/reservation.html、tensui-saryo.com/category03/ 與 dormy-hotels.com 的 Suiun 頁面。價格為各旅館官方訂房頁面 2027 年 2 月 3 日（三）成人 2 人含稅價格（dormy-hotels.com 顯示每人價格，此處乘以 2）；Hakone Ginyu 依其價目表。Gora Kadan 未載明步行時間，抵達強羅站後打電話會派車接送。Hotel Indigo 的最低入住年齡 18 歲是訂房規定，並非僅限成人的政策。
+          </p>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
+            哪些箱根私人湯屋溫泉旅館 2 人低於 ¥50,000？
+          </h3>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            2 月平日有 3 間：附晚餐與早餐的蘆之湖 Hanaori（¥41,360）與強羅 Setsugetsuka（¥47,000），以及只附早餐的箱根湯本 Tsuki no Yado Sara（¥48,400）。Setsugetsuka 與 Sara 的客房露天風呂是加熱的水，不是溫泉；Hanaori 只有以「附露天風呂」販售的房型才有，請預訂該房型。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["旅館", "地點", "房型與方案", "2 人，2027 年 2 月 3 日（三）"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {under50Rows.map((row) => (
+                    <tr key={row.inn}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.inn}</td>
+                      <td style={cellStyle}>{row.where}</td>
+                      <td style={cellStyle}>{row.room}</td>
+                      <td style={cellStyle}><strong>{row.price}</strong></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            最後確認：{R01_CHECKED}。go-ohr.reservation.jp（Hanaori，非會員合計）與 dormy-hotels.com/reserve/search-plan（Setsugetsuka、Sara），成人 2 人，含稅（dormy-hotels.com 另收入湯稅）。確認時 Hanaori 在 1 月 20 日（三）沒有任何販售中的方案。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={k(hakoneAshinokoHanaori)} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              Hanaori →
+            </KlookLink>
+            <KlookLink href={k(hakoneTokinoyuSetsugetsuka)} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              Setsugetsuka →
+            </KlookLink>
+            <KlookLink href={k(hakoneSetsugetsukaSuiun)} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              Suiun →
+            </KlookLink>
+          </div>
+        </section>
+
         <EsimCtaTop />
 
         <section className={styles.comparisonSection}>
@@ -995,9 +1110,45 @@ export default function ZhTwHakoneRyokanPrivateOnsenPage({ updated }: { updated:
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>周遊券</span>
-          <h2 className={styles.sectionTitle}>可以用箱根周遊券預訂溫泉旅館嗎？</h2>
+          <h2 className={styles.sectionTitle}>搭浪漫特快加箱根周遊券到旅館要多久、多少錢？</h2>
           <p className={styles.bodyText}>
-            不行。箱根周遊券是交通票券，新宿出發 2 日券 ¥7,100（{PASS_DATE}確認），客房要另外預訂。周遊券可以搭乘前往大部分旅館的交通工具：到箱根湯本、宮之下與強羅的箱根登山電車，到 Hanaori 所在桃源台的登山纜車與空中纜車，以及到仙石原的箱根登山巴士。伊豆箱根巴士不包含在內，而旅館提供的強羅及小田原出發接駁車本來就免費。價格、適用範圍與浪漫特快加購費用請見{" "}
+            從新宿到箱根湯本約 80 分鐘；依小田急官方的範例，成人來回 ¥9,500，也就是新宿出發 2 日券箱根周遊券（¥7,100）加上去回各一張浪漫特快特急券（¥1,200）。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["從新宿出發", "時間", "成人（兒童）"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["浪漫特快到箱根湯本", "約 80 分鐘", "特急券 ¥1,200（¥600），另加周遊券或車資"],
+                    ["新宿出發箱根周遊券", "2 日 / 3 日", "¥7,100（¥1,600）/ ¥7,500（¥1,850）"],
+                    ["箱根湯本→強羅，箱根登山電車", "40～45 分鐘", "包含在周遊券內"],
+                    ["去回都搭浪漫特快的合計", "", "¥9,500（2 日券 + ¥1,200 × 2）"],
+                  ].map((row) => (
+                    <tr key={row[0]}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row[0]}</td>
+                      <td style={cellStyle}>{row[1]}</td>
+                      <td style={cellStyle}>{row[2]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            最後確認：{R01_CHECKED}，小田急（
+            <a href={ODAKYU_ROMANCECAR_URL} target="_blank" rel="noopener noreferrer">odakyu-global.com/passes/romancecar/</a>、
+            <a href={ODAKYU_FREEPASS_URL} target="_blank" rel="noopener noreferrer">odakyu-global.com/passes/hakone-freepass/</a>
+            ）。在 EMot 線上購票買浪漫特快特急券便宜 ¥50。到強羅的時間與地區表相同，依箱根 Navi。
+          </p>
+          <p className={styles.bodyText}>
+            周遊券不能用來預訂旅館：它是交通票券，客房要另外預訂。周遊券可以搭乘前往大部分旅館的交通工具：到箱根湯本、宮之下與強羅的箱根登山電車，到 Hanaori 所在桃源台的登山纜車與空中纜車，以及到仙石原的箱根登山巴士。伊豆箱根巴士不包含在內，而旅館提供的強羅及小田原出發接駁車本來就免費。價格、適用範圍與浪漫特快加購費用請見{" "}
             <Link href="/zh-tw/guides/attractions/hakone-free-pass" style={linkStyle}>箱根周遊券價格</Link>。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>

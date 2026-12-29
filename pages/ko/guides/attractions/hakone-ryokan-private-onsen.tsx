@@ -61,6 +61,9 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 // 추천 in the body and FAQ.
 // Klook ad id: the spare list in data/klook-adids.json was empty on 20 Dec 2026, so the page
 // publishes on the ?aid=119070 fallback.
+// 29 Dec 2026 (task jtk-20261229-R01): same additions as the English page — answer-first lead, the
+// walk-from-station table with age rules, three stays under ¥50,000 (3 Feb 2027) and the Odakyu
+// Romancecar + Freepass table. Title, description and H1 unchanged.
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/hakone-ryokan-private-onsen";
@@ -80,6 +83,11 @@ const PRICE_OWN = dateLabel(PRICE_CHECKED, LOCALE);
 const R03 = dateLabel(R03_CHECKED, LOCALE);
 const FIRST_READ = dateLabel("2026-11-07", LOCALE);
 const PASS_DATE = dateLabel("2026-10-25", LOCALE);
+// Walking table, under-¥50,000 picks and Odakyu fares, as the English page (task jtk-20261229-R01).
+const R01_CHECKED = "2026-12-29";
+const R01 = dateLabel(R01_CHECKED, LOCALE);
+const ODAKYU_ROMANCECAR_URL = "https://odakyu-global.com/passes/romancecar/";
+const ODAKYU_FREEPASS_URL = "https://odakyu-global.com/passes/hakone-freepass/";
 
 const TRIPCOM = tripcomHotelListUrl("hakone", SLUG);
 const AGODA = agodaCityUrl("hakone", LOCALE, SLUG);
@@ -426,6 +434,22 @@ const bathTypeRows = [
   },
 ];
 
+const walkRows = [
+  { inn: "Yoshiike", station: "하코네유모토", walk: "7분(또는 공동 버스 3분)", bath: "일부 객실", age: "어린이 요금 있음", price: "예약 캘린더에서만 확인 가능" },
+  { inn: "Tsuki no Yado Sara", station: "하코네유모토", walk: "10분", bath: "모든 객실(온천수 아님, 58㎡ 객실 제외)", age: "안내 없음", price: "조식 포함 ¥48,400, 석식 포함 ¥56,400" },
+  { inn: "Setsugetsuka", station: "고라", walk: "1분", bath: "모든 객실(히노키, 온천수 아님)", age: "안내 없음", price: "석식·조식 포함 ¥47,000" },
+  { inn: "Tensui Saryo", station: "고라", walk: "2~3분", bath: "일부 객실", age: "별관: 초등학생 이하 숙박 불가", price: "예약 캘린더에서만 확인 가능" },
+  { inn: "Hakone Ginyu", station: "미야노시타", walk: "3분", bath: "모든 객실", age: "어린이 요금 있음", price: "시즌별 ¥85,000~¥133,400(요금표)" },
+  { inn: "Hanaori", station: "도겐다이(로프웨이)", walk: "약 3분", bath: "일부 객실 타입", age: "안내 없음", price: "석식·조식 포함 ¥41,360" },
+  { inn: "Suiun", station: "고라", walk: "5분(고엔시모역에서 1분)", bath: "모든 객실, 온천수", age: "★ 중학생 이상만 숙박 가능", price: "석식·조식 포함 ¥79,000" },
+];
+
+const under50Rows = [
+  { inn: "Hanaori", where: "아시노코 호수, 도겐다이역에서 약 3분", room: "노천탕이 딸린 캐주얼 트윈, 뷔페 석식·조식", price: "¥41,360" },
+  { inn: "Setsugetsuka", where: "고라, 역에서 1분", room: "모든 객실에 히노키 노천탕(온천수 아님), 스탠더드 플랜 석식·조식", price: "¥47,000" },
+  { inn: "Tsuki no Yado Sara", where: "하코네유모토, 역에서 10분", room: "모든 객실에 노천탕, 조식만 포함(석식 포함 ¥56,400)", price: "¥48,400" },
+];
+
 const bookingRows: string[][] = [
   ["2026년 12월 16일(수)(비교용)", "¥45,780", "¥137,500", "¥92,400", "¥73,920"],
   ["2026년 12월 31일(목)", "¥120,920, 남은 객실 3실", "매진", "¥125,400", "노천탕이 딸린 객실 매진(노천탕 없는 객실과 별관 스위트만 남음)"],
@@ -442,11 +466,11 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "하코네 개인 온천 료칸은 1박에 얼마인가요?",
-    a: "2026년 12월 16일(수) 요금을 공식 예약 페이지에 게재한 15곳 중 8곳 기준으로 2인 석식·조식 포함 1박 ¥45,780~¥137,500입니다. 아시노코 호수의 Hanaori ¥45,780, 고라의 Setsugetsuka ¥66,200, 고라의 Suiun ¥87,000, 고라의 Karaku ¥137,500입니다. Hakone Ginyu의 요금표는 시즌에 따라 2인 ¥85,000~¥133,400입니다. 주말, 11월, 연말연시에는 요금이 더 비쌉니다.",
+    a: `2026년 12월 16일(수) 요금을 공식 예약 페이지에 게재한 15곳 중 8곳 기준으로 2인 석식·조식 포함 1박 ¥45,780~¥137,500입니다. 아시노코 호수의 Hanaori ¥45,780, 고라의 Setsugetsuka ¥66,200, 고라의 Suiun ¥87,000, 고라의 Karaku ¥137,500입니다. Hakone Ginyu의 요금표는 시즌에 따라 2인 ¥85,000~¥133,400입니다. 2027년 2월 3일(수)에는 3곳이 2인 ¥50,000 미만이었습니다. 석식·조식 포함 Hanaori ¥41,360과 Setsugetsuka ¥47,000, 조식 포함 Tsuki no Yado Sara ¥48,400입니다(${R01} 확인). 주말, 11월, 연말연시에는 요금이 더 비쌉니다.`,
   },
   {
     q: "개인 온천 료칸에 묵으려면 하코네 어느 지역이 좋나요?",
-    a: "처음 간다면 고라입니다. 15곳 중 6곳이 고라에 있고, 로프웨이로 가는 케이블카가 고라역에서 출발하며, 하코네유모토에서 하코네 등산전차로 40~45분 걸립니다. 객실 노천탕이 있는 가장 저렴한 료칸은 아시노코 호수에 있습니다(Hanaori, 2인 석식 포함 ¥45,780). 이동 시간이 가장 짧은 곳은 하코네유모토로, 신주쿠에서 로망스카로 75분에서 약 90분이 걸리고 Sara는 역에서 걸어서 10분입니다. 조용한 곳을 원하면 센고쿠하라이며, 버스나 차로만 갈 수 있습니다.",
+    a: "처음 간다면 고라입니다. 15곳 중 6곳이 고라에 있고, 로프웨이로 가는 케이블카가 고라역에서 출발하며, 하코네유모토에서 하코네 등산전차로 40~45분 걸립니다. 객실 노천탕이 있는 가장 저렴한 료칸은 아시노코 호수에 있습니다(Hanaori, 2인 석식 포함 ¥45,780). 이동 시간이 가장 짧은 곳은 하코네유모토로, 신주쿠에서 로망스카로 약 80분(운임이나 하코네 프리패스에 ¥1,200 추가)이 걸리고, 역에서 Yoshiike는 걸어서 7분, Sara는 10분입니다. 조용한 곳을 원하면 센고쿠하라이며, 버스나 차로만 갈 수 있습니다.",
   },
   {
     q: "숙박하지 않고 하코네에서 개인 온천을 이용할 수 있나요?",
@@ -601,10 +625,13 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>객실 노천탕이 있는 하코네 개인 온천 료칸은 고라에 가장 많습니다.</strong> 이 가이드의 15곳 중 6곳이 고라에 있고, 바로 옆 고와쿠다니와 니노타이라에 3곳이 더 있습니다. 2인 석식·조식 포함 1박 요금은 12월 수요일 기준 각 료칸 공식 예약 페이지에서 <strong>¥45,780~¥137,500</strong>입니다(아시노코 호수의 Hanaori ¥45,780, 고라의 Setsugetsuka ¥66,200, 고라의 Karaku ¥137,500). 연말연시에는 요금이 더 비싸고 객실도 가장 먼저 매진됩니다(Hanaori는 12월 31일 ¥120,920, Karaku는 그날 이미 만실). 신주쿠에서 로망스카로 하코네유모토까지 <strong>75분에서 약 90분</strong>이 걸리고, 고라는 하코네 등산전차로 40~45분 더 갑니다.
+            객실 노천탕이 있는 <strong>하코네 개인 온천 료칸</strong>은 <strong>2인 석식·조식 포함 ¥41,360부터</strong>입니다(아시노코 호수의 Hanaori, 2027년 2월 3일(수), 료칸 공식 예약 페이지). 이 가이드의 15곳 중 3곳은 2인 ¥50,000 미만입니다. 신주쿠에서 하코네유모토까지 로망스카로 <strong>약 80분</strong>이며, 신주쿠 출발 2일권 하코네 프리패스 ¥7,100에 ¥1,200을 더합니다. Setsugetsuka는 하코네 등산전차로 40~45분 더 가는 고라역에서 걸어서 1분입니다.
           </p>
           <p className={styles.bodyText}>
-            15곳 중 9곳은 모든 객실에 노천탕이 있습니다. 개인 온천을 한 번만 이용해도 된다면 고와쿠다니 Mikawaya의 가족탕은 투숙객이 무료로 이용할 수 있고, Hanaori의 반노천 전세탕 2곳은 40분 ¥3,000이고, 숙박 없이 이용하려면 하코네유모토의 Hakone Yuryo가 개인 노천탕이 딸린 객실 19실을 120분 ¥10,400부터 운영합니다. 모든 욕탕 정보는 각 료칸 공식 사이트에서 {OWN}, {NEW_OWN}, {R03}에 확인했고, 요금은 {PRICE_OWN}, {NEW_OWN}, {R03}에 확인했습니다.
+            이 료칸들은 고라에 가장 많습니다. 15곳 중 6곳이 고라에 있고, 바로 옆 고와쿠다니와 니노타이라에 3곳이 더 있습니다. 12월 수요일 기준 각 료칸 공식 2인 석식·조식 포함 요금은 <strong>¥45,780~¥137,500</strong>이었습니다(Hanaori ¥45,780, Setsugetsuka ¥66,200, 고라의 Karaku ¥137,500). 연말연시에는 요금이 더 비싸고 객실도 가장 먼저 매진됩니다(Hanaori는 12월 31일 ¥120,920, Karaku는 그날 이미 만실).
+          </p>
+          <p className={styles.bodyText}>
+            15곳 중 9곳은 모든 객실에 노천탕이 있습니다. 개인 온천을 한 번만 이용해도 된다면 고와쿠다니 Mikawaya의 가족탕은 투숙객이 무료로 이용할 수 있고, Hanaori의 반노천 전세탕 2곳은 40분 ¥3,000이고, 숙박 없이 이용하려면 하코네유모토의 Hakone Yuryo가 개인 노천탕이 딸린 객실 19실을 120분 ¥10,400부터 운영합니다. 모든 욕탕 정보는 각 료칸 공식 사이트에서 {OWN}, {NEW_OWN}, {R03}, {R01}에 확인했고, 요금은 {PRICE_OWN}, {NEW_OWN}, {R03}, {R01}에 확인했습니다.
           </p>
         </section>
 
@@ -804,6 +831,94 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
           </div>
         </section>
 
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>역에서 가까운 료칸</span>
+          <h2 className={styles.sectionTitle}>역에서 걸어서 갈 수 있는 하코네 료칸은 어디인가요?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            15곳 중 7곳입니다. 신주쿠발 로망스카가 도착하는 하코네유모토역에서 Yoshiike는 걸어서 7분, Tsuki no Yado Sara는 10분입니다. 더 위쪽에서는 Setsugetsuka가 고라역에서 1분, Tensui Saryo가 2~3분, Suiun이 5분, Hakone Ginyu가 미야노시타역에서 3분, Hanaori가 로프웨이 도겐다이역에서 약 3분입니다. 15곳 중 성인 전용(adults only)이라고 밝힌 곳은 없고, 중학생 이상만 받는 Suiun(★)이 가장 가깝습니다.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["료칸", "역", "도보", "객실 노천탕", "어린이", "2인 1박(2027년 2월 3일)"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>추천</td>
+                    <td colSpan={5} style={cellStyle}>
+                      <strong>로망스카에서 내려 바로:</strong> Sara, 10분, 모든 객실에 노천탕.{" "}
+                      <strong>가장 가까운 곳:</strong> Setsugetsuka, 고라역에서 1분, 석식 포함 ¥47,000.{" "}
+                      <strong>어른 위주:</strong> Suiun, 고라역에서 5분, 모든 객실 노천탕이 온천수.
+                    </td>
+                  </tr>
+                  {walkRows.map((row) => (
+                    <tr key={row.inn}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.inn}</td>
+                      <td style={cellStyle}>{row.station}</td>
+                      <td style={cellStyle}><strong>{row.walk}</strong></td>
+                      <td style={cellStyle}>{row.bath}</td>
+                      <td style={cellStyle}>{row.age}</td>
+                      <td style={cellStyle}>{row.price}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            최종 확인: {R01_CHECKED}. 도보 시간은 각 료칸 교통 안내 페이지(yoshiike.org/access/, Sara·Setsugetsuka·Suiun은 dormy-hotels.com, tensui-saryo.com/access/, hakoneginyu.co.jp/en/)와 Hanaori 플랜 페이지, 나이 규정은 yoshiike.org/faq/, hakoneginyu.co.jp/reservation.html, tensui-saryo.com/category03/, dormy-hotels.com의 Suiun 페이지 기준입니다. 요금은 2027년 2월 3일(수) 각 료칸 공식 예약 페이지의 성인 2인, 세금 포함 요금입니다(dormy-hotels.com은 1인 요금이라 2배로 계산). Hakone Ginyu는 요금표 기준입니다. Gora Kadan은 도보 시간을 안내하지 않으며, 고라역에서 전화하면 데리러 옵니다. Hotel Indigo의 체크인 최소 연령 18세는 예약 규정이며 성인 전용 정책은 아닙니다.
+          </p>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
+            2인 ¥50,000 미만인 하코네 개인 온천 료칸은?
+          </h3>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            2월 평일 기준 3곳입니다. 석식·조식 포함 아시노코 호수의 Hanaori(¥41,360)와 고라의 Setsugetsuka(¥47,000), 조식 포함 하코네유모토의 Tsuki no Yado Sara(¥48,400)입니다. Setsugetsuka와 Sara의 객실 노천탕은 온천수가 아닌 데운 물이며, Hanaori는 &quot;노천탕 포함&quot;으로 판매하는 객실 타입에만 노천탕이 있으니 그 타입으로 예약하세요.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["료칸", "위치", "객실·플랜", "2인, 2027년 2월 3일(수)"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {under50Rows.map((row) => (
+                    <tr key={row.inn}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.inn}</td>
+                      <td style={cellStyle}>{row.where}</td>
+                      <td style={cellStyle}>{row.room}</td>
+                      <td style={cellStyle}><strong>{row.price}</strong></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            최종 확인: {R01_CHECKED}. go-ohr.reservation.jp(Hanaori, 비회원 합계)와 dormy-hotels.com/reserve/search-plan(Setsugetsuka, Sara), 성인 2인, 세금 포함(dormy-hotels.com은 입탕세 별도). 확인 시점에 Hanaori는 1월 20일(수)에 판매 중인 플랜이 없었습니다.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={k(hakoneAshinokoHanaori)} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              Hanaori →
+            </KlookLink>
+            <KlookLink href={k(hakoneTokinoyuSetsugetsuka)} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              Setsugetsuka →
+            </KlookLink>
+            <KlookLink href={k(hakoneSetsugetsukaSuiun)} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              Suiun →
+            </KlookLink>
+          </div>
+        </section>
+
         <EsimCtaTop />
 
         <section className={styles.comparisonSection}>
@@ -995,9 +1110,45 @@ export default function KoHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>프리패스</span>
-          <h2 className={styles.sectionTitle}>하코네 프리패스로 료칸을 예약할 수 있나요?</h2>
+          <h2 className={styles.sectionTitle}>로망스카와 하코네 프리패스로 료칸까지 시간과 요금은?</h2>
           <p className={styles.bodyText}>
-            아니요. 하코네 프리패스는 교통 패스이며 신주쿠 출발 2일권 ¥7,100입니다({PASS_DATE} 확인). 객실은 별도로 예약합니다. 프리패스로 대부분의 료칸까지 가는 교통수단을 이용할 수 있습니다. 하코네유모토, 미야노시타, 고라까지 하코네 등산전차, Hanaori가 있는 도겐다이까지 케이블카와 로프웨이, 센고쿠하라까지 하코네 등산버스입니다. 이즈하코네 버스는 포함되지 않으며, 고라와 오다와라에서 출발하는 료칸 셔틀버스는 원래 무료입니다. 가격, 이용 범위, 로망스카 추가 요금은{" "}
+            신주쿠에서 하코네유모토까지 약 80분이며, 오다큐가 직접 든 예시로 성인 왕복 ¥9,500입니다. 신주쿠 출발 2일권 하코네 프리패스(¥7,100)에 편도 로망스카 특급권(¥1,200)을 왕복으로 더한 금액입니다.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["신주쿠에서", "소요 시간", "성인(어린이)"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["로망스카로 하코네유모토까지", "약 80분", "특급권 ¥1,200(¥600), 패스나 운임에 추가"],
+                    ["신주쿠 출발 하코네 프리패스", "2일 / 3일", "¥7,100(¥1,600) / ¥7,500(¥1,850)"],
+                    ["하코네유모토→고라, 하코네 등산전차", "40~45분", "프리패스에 포함"],
+                    ["로망스카 왕복 이용 시 합계", "", "¥9,500(2일권 + ¥1,200 × 2)"],
+                  ].map((row) => (
+                    <tr key={row[0]}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row[0]}</td>
+                      <td style={cellStyle}>{row[1]}</td>
+                      <td style={cellStyle}>{row[2]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            최종 확인: {R01_CHECKED}, 오다큐(
+            <a href={ODAKYU_ROMANCECAR_URL} target="_blank" rel="noopener noreferrer">odakyu-global.com/passes/romancecar/</a>,{" "}
+            <a href={ODAKYU_FREEPASS_URL} target="_blank" rel="noopener noreferrer">odakyu-global.com/passes/hakone-freepass/</a>
+            ). EMot 온라인 티켓으로 사면 로망스카 특급권이 ¥50 저렴합니다. 고라까지 시간은 지역 표와 같은 하코네 내비 기준입니다.
+          </p>
+          <p className={styles.bodyText}>
+            프리패스로 료칸을 예약할 수는 없습니다. 교통 패스이며 객실은 별도로 예약합니다. 프리패스로 대부분의 료칸까지 가는 교통수단을 이용할 수 있습니다. 하코네유모토, 미야노시타, 고라까지 하코네 등산전차, Hanaori가 있는 도겐다이까지 케이블카와 로프웨이, 센고쿠하라까지 하코네 등산버스입니다. 이즈하코네 버스는 포함되지 않으며, 고라와 오다와라에서 출발하는 료칸 셔틀버스는 원래 무료입니다. 가격, 이용 범위, 로망스카 추가 요금은{" "}
             <Link href="/ko/guides/attractions/hakone-free-pass" style={linkStyle}>하코네 프리패스 가격</Link> 가이드에 정리했습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>

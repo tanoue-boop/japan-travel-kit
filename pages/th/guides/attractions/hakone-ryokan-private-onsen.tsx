@@ -59,6 +59,9 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 // Title term: เรียวกังฮาโกเน่ ออนเซ็นส่วนตัว (Thailand); ออนเซ็นในห้องพัก in the body; แนะนำ, not รีวิว.
 // Klook ad id: the spare list in data/klook-adids.json was empty on 20 Dec 2026, so the page
 // publishes on the ?aid=119070 fallback.
+// 29 Dec 2026 (task jtk-20261229-R01): same additions as the English page — answer-first lead, the
+// walk-from-station table with age rules, three stays under ¥50,000 (3 Feb 2027) and the Odakyu
+// Romancecar + Freepass table. Title, description and H1 unchanged.
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/attractions/hakone-ryokan-private-onsen";
@@ -78,6 +81,11 @@ const PRICE_OWN = dateLabel(PRICE_CHECKED, LOCALE);
 const R03 = dateLabel(R03_CHECKED, LOCALE);
 const FIRST_READ = dateLabel("2026-11-07", LOCALE);
 const PASS_DATE = dateLabel("2026-10-25", LOCALE);
+// Walking table, under-¥50,000 picks and Odakyu fares, as the English page (task jtk-20261229-R01).
+const R01_CHECKED = "2026-12-29";
+const R01 = dateLabel(R01_CHECKED, LOCALE);
+const ODAKYU_ROMANCECAR_URL = "https://odakyu-global.com/passes/romancecar/";
+const ODAKYU_FREEPASS_URL = "https://odakyu-global.com/passes/hakone-freepass/";
 
 const TRIPCOM = tripcomHotelListUrl("hakone", SLUG);
 const AGODA = agodaCityUrl("hakone", LOCALE, SLUG);
@@ -424,6 +432,22 @@ const bathTypeRows = [
   },
 ];
 
+const walkRows = [
+  { inn: "Yoshiike", station: "ฮาโกเน่ยูโมโตะ", walk: "7 นาที (หรือรถบัสร่วม 3 นาที)", bath: "บางห้อง", age: "มีราคาเด็ก", price: "ดูได้เฉพาะในปฏิทินการจอง" },
+  { inn: "Tsuki no Yado Sara", station: "ฮาโกเน่ยูโมโตะ", walk: "10 นาที", bath: "ทุกห้อง (ไม่ใช่น้ำออนเซ็น ยกเว้นห้อง 58 ตร.ม.)", age: "ไม่ได้ระบุ", price: "รวมอาหารเช้า ¥48,400; รวมอาหารเย็น ¥56,400" },
+  { inn: "Setsugetsuka", station: "โกระ", walk: "1 นาที", bath: "ทุกห้อง (ไม้สนฮิโนกิ ไม่ใช่น้ำออนเซ็น)", age: "ไม่ได้ระบุ", price: "รวมอาหารเย็นและอาหารเช้า ¥47,000" },
+  { inn: "Tensui Saryo", station: "โกระ", walk: "2–3 นาที", bath: "บางห้อง", age: "อาคารเสริม: ไม่รับเด็กระดับประถมหรือเล็กกว่า", price: "ดูได้เฉพาะในปฏิทินการจอง" },
+  { inn: "Hakone Ginyu", station: "มิยาโนชิตะ", walk: "3 นาที", bath: "ทุกห้อง", age: "มีราคาเด็ก", price: "¥85,000–¥133,400 ตามฤดูกาล (ตารางราคา)" },
+  { inn: "Hanaori", station: "โทเง็นได (กระเช้าลอยฟ้า)", walk: "ประมาณ 3 นาที", bath: "บางประเภทห้อง", age: "ไม่ได้ระบุ", price: "รวมอาหารเย็นและอาหารเช้า ¥41,360" },
+  { inn: "Suiun", station: "โกระ", walk: "5 นาที (1 นาทีจากสถานีโคเอ็นชิตะ)", bath: "ทุกห้อง น้ำออนเซ็น", age: "★ รับเฉพาะผู้เข้าพักอายุระดับมัธยมต้นขึ้นไป", price: "รวมอาหารเย็นและอาหารเช้า ¥79,000" },
+];
+
+const under50Rows = [
+  { inn: "Hanaori", where: "ทะเลสาบอาชิ ประมาณ 3 นาทีจากโทเง็นได", room: "ห้องแคชชวลทวินพร้อมบ่อแช่กลางแจ้ง อาหารเย็นและอาหารเช้าแบบบุฟเฟต์", price: "¥41,360" },
+  { inn: "Setsugetsuka", where: "โกระ 1 นาทีจากสถานี", room: "ทุกห้องมีบ่อไม้ฮิโนกิกลางแจ้ง (ไม่ใช่น้ำออนเซ็น) แพ็กเกจมาตรฐาน อาหารเย็นและอาหารเช้า", price: "¥47,000" },
+  { inn: "Tsuki no Yado Sara", where: "ฮาโกเน่ยูโมโตะ 10 นาทีจากสถานี", room: "ทุกห้องมีบ่อแช่กลางแจ้ง รวมเฉพาะอาหารเช้า (รวมอาหารเย็น ¥56,400)", price: "¥48,400" },
+];
+
 const bookingRows: string[][] = [
   ["พุธ 16 ธ.ค. 2026 (ไว้เทียบ)", "¥45,780", "¥137,500", "¥92,400", "¥73,920"],
   ["พฤหัส 31 ธ.ค. 2026", "¥120,920 เหลือ 3 ห้อง", "เต็ม", "¥125,400", "ห้องที่มีบ่อเต็ม (เหลือห้องไม่มีบ่อและสวีทอาคารเสริม)"],
@@ -440,11 +464,11 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "เรียวกังฮาโกเน่ ออนเซ็นส่วนตัว ราคาเท่าไร",
-    a: "¥45,780–¥137,500 ต่อคืนสำหรับ 2 คน พร้อมอาหารเย็นและอาหารเช้า จากเรียวกัง 15 แห่ง มี 8 แห่งที่หน้าจองแสดงราคาวันพุธที่ 16 ธันวาคม 2026 ได้แก่ Hanaori ริมทะเลสาบอาชิ ¥45,780, Setsugetsuka ที่โกระ ¥66,200, Suiun ที่โกระ ¥87,000 และ Karaku ที่โกระ ¥137,500 ตารางราคาของ Hakone Ginyu อยู่ที่ ¥85,000–¥133,400 สำหรับ 2 คนตามฤดูกาล วันหยุดสุดสัปดาห์ เดือนพฤศจิกายน และช่วงปีใหม่แพงกว่า",
+    a: `¥45,780–¥137,500 ต่อคืนสำหรับ 2 คน พร้อมอาหารเย็นและอาหารเช้า จากเรียวกัง 15 แห่ง มี 8 แห่งที่หน้าจองแสดงราคาวันพุธที่ 16 ธันวาคม 2026 ได้แก่ Hanaori ริมทะเลสาบอาชิ ¥45,780, Setsugetsuka ที่โกระ ¥66,200, Suiun ที่โกระ ¥87,000 และ Karaku ที่โกระ ¥137,500 ตารางราคาของ Hakone Ginyu อยู่ที่ ¥85,000–¥133,400 สำหรับ 2 คนตามฤดูกาล สำหรับวันพุธที่ 3 กุมภาพันธ์ 2027 มี 3 แห่งที่ต่ำกว่า ¥50,000 สำหรับ 2 คน: Hanaori ¥41,360 และ Setsugetsuka ¥47,000 พร้อมอาหารเย็นและอาหารเช้า และ Tsuki no Yado Sara ¥48,400 พร้อมอาหารเช้า (ตรวจสอบเมื่อ ${R01}) วันหยุดสุดสัปดาห์ เดือนพฤศจิกายน และช่วงปีใหม่แพงกว่า`,
   },
   {
     q: "ถ้าอยากพักเรียวกังที่มีออนเซ็นส่วนตัว ควรพักย่านไหนของฮาโกเน่",
-    a: "มาครั้งแรกแนะนำโกระ: 6 จาก 15 แห่งอยู่ที่นี่ รถรางไต่เขาที่ขึ้นไปยังกระเช้าลอยฟ้าออกจากสถานีโกระ และนั่งรถไฟฮาโกเน่โทซันจากฮาโกเน่ยูโมโตะ 40–45 นาที ทะเลสาบอาชิมีราคาถูกที่สุดสำหรับห้องที่มีบ่อ (Hanaori ¥45,780 สำหรับ 2 คนพร้อมอาหารเย็น) ฮาโกเน่ยูโมโตะเดินทางสั้นที่สุด: Romancecar จากชินจูกุมาสุดสายที่นี่ใน 75 นาทีถึงประมาณ 90 นาที และ Sara อยู่ห่างจากสถานีเดิน 10 นาที เซ็นโกกุฮาระเหมาะกับคนที่อยากได้ความเงียบ ไปได้ด้วยรถบัสหรือรถยนต์เท่านั้น",
+    a: "มาครั้งแรกแนะนำโกระ: 6 จาก 15 แห่งอยู่ที่นี่ รถรางไต่เขาที่ขึ้นไปยังกระเช้าลอยฟ้าออกจากสถานีโกระ และนั่งรถไฟฮาโกเน่โทซันจากฮาโกเน่ยูโมโตะ 40–45 นาที ทะเลสาบอาชิมีราคาถูกที่สุดสำหรับห้องที่มีบ่อ (Hanaori ¥45,780 สำหรับ 2 คนพร้อมอาหารเย็น) ฮาโกเน่ยูโมโตะเดินทางสั้นที่สุด: Romancecar จากชินจูกุมาสุดสายที่นี่ในประมาณ 80 นาที (จ่ายเพิ่ม ¥1,200 นอกเหนือจากค่าโดยสารหรือ Hakone Free Pass) และจากสถานีเดินไป Yoshiike 7 นาที ไป Sara 10 นาที เซ็นโกกุฮาระเหมาะกับคนที่อยากได้ความเงียบ ไปได้ด้วยรถบัสหรือรถยนต์เท่านั้น",
   },
   {
     q: "ใช้ออนเซ็นส่วนตัวที่ฮาโกเน่โดยไม่ค้างคืนได้ไหม",
@@ -599,10 +623,13 @@ export default function ThHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>เรียวกังฮาโกเน่ที่มีออนเซ็นส่วนตัวในห้องพักอยู่ที่โกระมากที่สุด</strong>: 6 จาก 15 แห่งในคู่มือนี้ และอีก 3 แห่งอยู่ในย่านโควาคุดานิและนิโนะไทระซึ่งอยู่ติดกัน ค่าห้อง 2 คนพร้อมอาหารเย็นและอาหารเช้าคือ <strong>¥45,780–¥137,500</strong> ต่อคืน ตามหน้าจองทางการของเรียวกังสำหรับวันพุธในเดือนธันวาคม (Hanaori ริมทะเลสาบอาชิ ¥45,780, Setsugetsuka ที่โกระ ¥66,200, Karaku ที่โกระ ¥137,500) ช่วงปีใหม่แพงกว่าและเต็มก่อน (Hanaori ¥120,920 ในคืน 31 ธันวาคม ส่วน Karaku เต็มแล้วในคืนนั้น) รถไฟ Romancecar จากชินจูกุไปฮาโกเน่ยูโมโตะใช้เวลา <strong>75 นาทีถึงประมาณ 90 นาที</strong> และนั่งรถไฟฮาโกเน่โทซันต่อไปโกระอีก 40–45 นาที
+            <strong>เรียวกังฮาโกเน่ที่มีออนเซ็นส่วนตัว</strong>ในห้องพักเริ่มต้นที่ <strong>¥41,360 สำหรับ 2 คน พร้อมอาหารเย็นและอาหารเช้า</strong> (Hanaori ริมทะเลสาบอาชิ วันพุธที่ 3 กุมภาพันธ์ 2027 ตามหน้าจองทางการของเรียวกัง) และ 3 จาก 15 แห่งในคู่มือนี้ต่ำกว่า ¥50,000 สำหรับ 2 คน Romancecar จากชินจูกุไปฮาโกเน่ยูโมโตะใช้เวลา<strong>ประมาณ 80 นาที</strong> จ่าย ¥1,200 เพิ่มจาก Hakone Free Pass 2 วันจากชินจูกุ ¥7,100 และ Setsugetsuka อยู่ห่างจากสถานีโกระเดิน 1 นาที ซึ่งนั่งรถไฟฮาโกเน่โทซันต่อไปอีก 40–45 นาที
           </p>
           <p className={styles.bodyText}>
-            9 จาก 15 แห่งมีบ่อแช่กลางแจ้งในทุกห้อง ถ้าต้องการบ่อส่วนตัวแค่รอบเดียว บ่อครอบครัวของ Mikawaya ที่โควาคุดานิฟรีสำหรับแขกที่พัก บ่อกึ่งกลางแจ้ง 2 บ่อของ Hanaori ราคา ¥3,000 ต่อ 40 นาที และถ้าไม่ค้างคืน Hakone Yuryo ที่ฮาโกเน่ยูโมโตะมีห้องอาบน้ำกลางแจ้งส่วนตัว 19 ห้อง เริ่มต้น ¥10,400 ต่อ 120 นาที ข้อมูลบ่อทั้งหมดมาจากเว็บไซต์ทางการของแต่ละเรียวกัง ตรวจสอบเมื่อ {OWN}, {NEW_OWN} และ {R03} ส่วนราคาตรวจสอบเมื่อ {PRICE_OWN}, {NEW_OWN} และ {R03}
+            เรียวกังเหล่านี้อยู่ที่โกระมากที่สุด: 6 จาก 15 แห่ง และอีก 3 แห่งอยู่ในย่านโควาคุดานิและนิโนะไทระซึ่งอยู่ติดกัน สำหรับวันพุธในเดือนธันวาคม ราคาทางการของเรียวกังสำหรับ 2 คนพร้อมอาหารเย็นและอาหารเช้าอยู่ที่ <strong>¥45,780–¥137,500</strong> ต่อคืน (Hanaori ¥45,780, Setsugetsuka ¥66,200, Karaku ที่โกระ ¥137,500) ช่วงปีใหม่แพงกว่าและเต็มก่อน (Hanaori ¥120,920 ในคืน 31 ธันวาคม ส่วน Karaku เต็มแล้วในคืนนั้น)
+          </p>
+          <p className={styles.bodyText}>
+            9 จาก 15 แห่งมีบ่อแช่กลางแจ้งในทุกห้อง ถ้าต้องการบ่อส่วนตัวแค่รอบเดียว บ่อครอบครัวของ Mikawaya ที่โควาคุดานิฟรีสำหรับแขกที่พัก บ่อกึ่งกลางแจ้ง 2 บ่อของ Hanaori ราคา ¥3,000 ต่อ 40 นาที และถ้าไม่ค้างคืน Hakone Yuryo ที่ฮาโกเน่ยูโมโตะมีห้องอาบน้ำกลางแจ้งส่วนตัว 19 ห้อง เริ่มต้น ¥10,400 ต่อ 120 นาที ข้อมูลบ่อทั้งหมดมาจากเว็บไซต์ทางการของแต่ละเรียวกัง ตรวจสอบเมื่อ {OWN}, {NEW_OWN}, {R03} และ {R01} ส่วนราคาตรวจสอบเมื่อ {PRICE_OWN}, {NEW_OWN}, {R03} และ {R01}
           </p>
         </section>
 
@@ -802,6 +829,94 @@ export default function ThHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
           </div>
         </section>
 
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>ใกล้สถานี</span>
+          <h2 className={styles.sectionTitle}>เรียวกังฮาโกเน่แห่งไหนเดินจากสถานีได้</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            7 จาก 15 แห่ง จากสถานีฮาโกเน่ยูโมโตะซึ่งเป็นปลายทางของ Romancecar จากชินจูกุ เดินไป Yoshiike 7 นาที และ Tsuki no Yado Sara 10 นาที ขึ้นไปบนเขา Setsugetsuka ห่างจากสถานีโกระ 1 นาที Tensui Saryo 2–3 นาที Suiun 5 นาที Hakone Ginyu ห่างจากสถานีมิยาโนชิตะ 3 นาที และ Hanaori ห่างจากสถานีกระเช้าโทเง็นไดประมาณ 3 นาที ไม่มีแห่งไหนใน 15 แห่งที่ระบุว่ารับเฉพาะผู้ใหญ่ (adults only) ที่ใกล้เคียงที่สุดคือ Suiun (★) ซึ่งรับเฉพาะผู้เข้าพักอายุระดับมัธยมต้นขึ้นไป
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["เรียวกัง", "สถานี", "เดิน", "บ่อแช่กลางแจ้งในห้อง", "เด็ก", "2 คน 1 คืน (3 ก.พ. 2027)"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>แนะนำ</td>
+                    <td colSpan={5} style={cellStyle}>
+                      <strong>ลงจาก Romancecar แล้วเดินไปได้เลย:</strong> Sara 10 นาที มีบ่อในทุกห้อง{" "}
+                      <strong>ใกล้สถานีที่สุด:</strong> Setsugetsuka 1 นาทีจากโกระ ¥47,000 รวมอาหารเย็น{" "}
+                      <strong>เน้นผู้ใหญ่:</strong> Suiun 5 นาทีจากโกระ บ่อในทุกห้องเป็นน้ำออนเซ็น
+                    </td>
+                  </tr>
+                  {walkRows.map((row) => (
+                    <tr key={row.inn}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.inn}</td>
+                      <td style={cellStyle}>{row.station}</td>
+                      <td style={cellStyle}><strong>{row.walk}</strong></td>
+                      <td style={cellStyle}>{row.bath}</td>
+                      <td style={cellStyle}>{row.age}</td>
+                      <td style={cellStyle}>{row.price}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            ตรวจสอบล่าสุด: {R01_CHECKED} เวลาเดินจากหน้าการเดินทางของแต่ละเรียวกัง (yoshiike.org/access/, dormy-hotels.com สำหรับ Sara, Setsugetsuka และ Suiun, tensui-saryo.com/access/, hakoneginyu.co.jp/en/) และหน้าแพ็กเกจของ Hanaori กฎเรื่องอายุจาก yoshiike.org/faq/, hakoneginyu.co.jp/reservation.html, tensui-saryo.com/category03/ และหน้า Suiun บน dormy-hotels.com ราคาเป็นของผู้ใหญ่ 2 คนจากหน้าจองทางการของเรียวกังสำหรับวันพุธที่ 3 กุมภาพันธ์ 2027 รวมภาษี (dormy-hotels.com แสดงราคาต่อคน จึงคูณ 2) Hakone Ginyu ใช้ตารางราคา Gora Kadan ไม่ได้ระบุเวลาเดิน และจะมารับที่สถานีโกระเมื่อโทรแจ้ง อายุขั้นต่ำ 18 ปีในการเช็กอินของ Hotel Indigo เป็นกฎการจอง ไม่ใช่นโยบายรับเฉพาะผู้ใหญ่
+          </p>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
+            เรียวกังฮาโกเน่ที่มีออนเซ็นส่วนตัวแห่งไหนราคาต่ำกว่า ¥50,000 สำหรับ 2 คน
+          </h3>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            3 แห่งในวันธรรมดาเดือนกุมภาพันธ์: Hanaori ริมทะเลสาบอาชิ (¥41,360) และ Setsugetsuka ที่โกระ (¥47,000) รวมอาหารเย็นและอาหารเช้า และ Tsuki no Yado Sara ที่ฮาโกเน่ยูโมโตะ (¥48,400 รวมอาหารเช้า) บ่อในห้องของ Setsugetsuka และ Sara เป็นน้ำร้อนธรรมดา ไม่ใช่ออนเซ็น ส่วน Hanaori มีบ่อเฉพาะประเภทห้องที่ขายแบบ &quot;มีบ่อแช่กลางแจ้ง&quot; จึงต้องจองประเภทห้องนั้น
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["เรียวกัง", "ที่ตั้ง", "ห้องและแพ็กเกจ", "2 คน วันพุธที่ 3 ก.พ. 2027"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {under50Rows.map((row) => (
+                    <tr key={row.inn}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.inn}</td>
+                      <td style={cellStyle}>{row.where}</td>
+                      <td style={cellStyle}>{row.room}</td>
+                      <td style={cellStyle}><strong>{row.price}</strong></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            ตรวจสอบล่าสุด: {R01_CHECKED} บน go-ohr.reservation.jp (Hanaori ราคารวมสำหรับผู้ที่ไม่ใช่สมาชิก) และ dormy-hotels.com/reserve/search-plan (Setsugetsuka และ Sara) ผู้ใหญ่ 2 คน รวมภาษี (dormy-hotels.com เก็บภาษีอาบน้ำแร่เพิ่ม) ตอนตรวจสอบ Hanaori ไม่มีแพ็กเกจขายเลยสำหรับวันพุธที่ 20 มกราคม
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={k(hakoneAshinokoHanaori)} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              Hanaori →
+            </KlookLink>
+            <KlookLink href={k(hakoneTokinoyuSetsugetsuka)} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              Setsugetsuka →
+            </KlookLink>
+            <KlookLink href={k(hakoneSetsugetsukaSuiun)} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              Suiun →
+            </KlookLink>
+          </div>
+        </section>
+
         <EsimCtaTop />
 
         <section className={styles.comparisonSection}>
@@ -995,9 +1110,45 @@ export default function ThHakoneRyokanPrivateOnsenPage({ updated }: { updated: P
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Free Pass</span>
-          <h2 className={styles.sectionTitle}>จองเรียวกังด้วย Hakone Free Pass ได้ไหม</h2>
+          <h2 className={styles.sectionTitle}>Romancecar กับ Hakone Free Pass ไปเรียวกังใช้เวลาและค่าใช้จ่ายเท่าไร</h2>
           <p className={styles.bodyText}>
-            ไม่ได้ Hakone Free Pass เป็นตั๋วโดยสาร ราคา ¥7,100 สำหรับ 2 วันจากชินจูกุ (ตรวจสอบเมื่อ {PASS_DATE}) และต้องจองห้องพักแยกต่างหาก พาสใช้กับการเดินทางไปเรียวกังส่วนใหญ่ได้ ได้แก่ รถไฟฮาโกเน่โทซันไปฮาโกเน่ยูโมโตะ มิยาโนชิตะ และโกระ รถรางไต่เขาและกระเช้าลอยฟ้าไปโทเง็นไดสำหรับ Hanaori และรถบัสฮาโกเน่โทซันไปเซ็นโกกุฮาระ ไม่รวมรถบัสอิซุฮาโกเน่ ส่วนรถรับส่งของเรียวกังจากโกระและโอดาวาระฟรีอยู่แล้ว ราคา เส้นทางที่ใช้ได้ และค่าที่นั่ง Romancecar อยู่ในคู่มือ{" "}
+            จากชินจูกุถึงฮาโกเน่ยูโมโตะประมาณ 80 นาที และตามตัวอย่างของ Odakyu เอง ผู้ใหญ่ไปกลับ ¥9,500 คือ Hakone Free Pass 2 วันจากชินจูกุ (¥7,100) บวกตั๋ว Romancecar ขาไปและขากลับ (เที่ยวละ ¥1,200)
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["จากชินจูกุ", "เวลา", "ผู้ใหญ่ (เด็ก)"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["Romancecar ถึงฮาโกเน่ยูโมโตะ", "ประมาณ 80 นาที", "ตั๋วด่วนพิเศษ ¥1,200 (¥600) จ่ายเพิ่มจากพาสหรือค่าโดยสาร"],
+                    ["Hakone Free Pass จากชินจูกุ", "2 วัน / 3 วัน", "¥7,100 (¥1,600) / ¥7,500 (¥1,850)"],
+                    ["ฮาโกเน่ยูโมโตะ→โกระ รถไฟฮาโกเน่โทซัน", "40–45 นาที", "รวมใน Free Pass"],
+                    ["ไปกลับด้วย Romancecar ทั้งสองขา", "", "¥9,500 (พาส 2 วัน + ¥1,200 × 2)"],
+                  ].map((row) => (
+                    <tr key={row[0]}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row[0]}</td>
+                      <td style={cellStyle}>{row[1]}</td>
+                      <td style={cellStyle}>{row[2]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            ตรวจสอบล่าสุด: {R01_CHECKED} จาก Odakyu (
+            <a href={ODAKYU_ROMANCECAR_URL} target="_blank" rel="noopener noreferrer">odakyu-global.com/passes/romancecar/</a>,{" "}
+            <a href={ODAKYU_FREEPASS_URL} target="_blank" rel="noopener noreferrer">odakyu-global.com/passes/hakone-freepass/</a>
+            ) ซื้อตั๋ว Romancecar ผ่าน EMot Online Tickets ถูกลง ¥50 เวลาถึงโกระเป็นของ Hakone Navi เช่นเดียวกับตารางย่าน
+          </p>
+          <p className={styles.bodyText}>
+            พาสใช้จองเรียวกังไม่ได้ เพราะเป็นตั๋วโดยสาร ต้องจองห้องพักแยกต่างหาก พาสใช้กับการเดินทางไปเรียวกังส่วนใหญ่ได้ ได้แก่ รถไฟฮาโกเน่โทซันไปฮาโกเน่ยูโมโตะ มิยาโนชิตะ และโกระ รถรางไต่เขาและกระเช้าลอยฟ้าไปโทเง็นไดสำหรับ Hanaori และรถบัสฮาโกเน่โทซันไปเซ็นโกกุฮาระ ไม่รวมรถบัสอิซุฮาโกเน่ ส่วนรถรับส่งของเรียวกังจากโกระและโอดาวาระฟรีอยู่แล้ว ราคา เส้นทางที่ใช้ได้ และค่าที่นั่ง Romancecar อยู่ในคู่มือ{" "}
             <Link href="/th/guides/attractions/hakone-free-pass" style={linkStyle}>ราคา Hakone Free Pass</Link>
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>

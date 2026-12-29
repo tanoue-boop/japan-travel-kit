@@ -518,7 +518,9 @@ export default function WhereToStayInTokyoPage({ updated }: { updated: PageUpdat
             and our{" "}
             <Link href="/guides/attractions/hakone-free-pass">Hakone Free Pass guide</Link>. Both the bus and
             the Romancecar are reserved seats, which is the one thing on a Fuji day that genuinely has to be
-            booked rather than turned up for.
+            booked rather than turned up for. To spend that night in Hakone instead, our guide to{" "}
+            <Link href="/guides/attractions/hakone-ryokan-private-onsen">Hakone ryokan with private onsen</Link>{" "}
+            lists 15 inns with a bath of their own, three of them under ¥50,000 for two on a February weekday.
           </p>
         </section>
 

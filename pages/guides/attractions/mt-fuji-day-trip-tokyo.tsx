@@ -450,7 +450,9 @@ export default function MtFujiDayTripTokyoPage({ updated }: { updated: PageUpdat
             <Link href="/guides/attractions/hakone-day-trip-from-tokyo">Hakone</Link> is the easier of the
             two to do without a tour: one ticket covers the whole loop, and the{" "}
             <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass price</Link> is ¥7,100 for 2 days
-            from Shinjuku, with no 1-day version.
+            from Shinjuku, with no 1-day version. To stay the night, a{" "}
+            <Link href="/guides/attractions/hakone-ryokan-private-onsen">Hakone private onsen ryokan</Link> with an
+            open-air bath in the room starts at ¥41,360 for two with dinner and breakfast on a February weekday.
           </p>
         </section>
 
