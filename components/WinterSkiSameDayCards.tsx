@@ -77,7 +77,7 @@ const P: Record<string, Product> = {
     url: hakubaHapponeBusLiftRental.url,
     text: {
       en: { kind: "Bus + lift + rental", label: "Hakuba Happo-one: bus from Tokyo + lift + rental", ctaLabel: "Check the Happo-one package →", why: "The round-trip coach from Tokyo, Happo-one's lift ticket and a ski or snowboard set in one checkout." },
-      ko: { kind: "버스＋리프트＋렌털", label: "하쿠바 핫포오네: 도쿄 왕복 버스＋리프트권＋렌털", ctaLabel: "핫포오네 패키지 보기 →", why: "도쿄 왕복 버스, 핫포오네 리프트권, 스키 또는 스노보드 세트를 한 번에 결제합니다." },
+      ko: { kind: "버스＋리프트권＋장비 대여", label: "하쿠바 핫포오네: 도쿄 왕복 버스＋리프트권＋렌털", ctaLabel: "핫포오네 패키지 보기 →", why: "도쿄 왕복 버스, 핫포오네 리프트권, 스키 또는 스노보드 세트를 한 번에 결제합니다." },
       "zh-tw": { kind: "巴士＋纜車＋租借", label: "白馬八方尾根：東京來回巴士＋纜車券＋裝備租借", ctaLabel: "查看八方尾根套票 →", why: "東京來回巴士、八方尾根纜車券與雙板或單板裝備，一次結帳。" },
       "zh-cn": { kind: "巴士＋缆车＋租赁", label: "白马八方尾根：东京往返巴士＋缆车券＋装备租赁", ctaLabel: "查看八方尾根套票 →", why: "东京往返巴士、八方尾根缆车票以及双板或单板滑雪装备，可一次性预订。" },
       th: { kind: "รถบัส + บัตรลิฟต์สกี + อุปกรณ์เช่า", label: "Hakuba Happo-one: รถบัสไปกลับจากโตเกียว + บัตรลิฟต์สกี + เช่าอุปกรณ์", ctaLabel: "ดูแพ็กเกจ Happo-one →", why: "รถบัสไปกลับจากโตเกียว บัตรลิฟต์สกี Happo-one และอุปกรณ์สกีหรือสโนว์บอร์ด จองและชำระเงินได้ในครั้งเดียว" },
@@ -97,7 +97,7 @@ const P: Record<string, Product> = {
     url: hakubaAirportShuttleBus.url,
     text: {
       en: { kind: "Airport transfer", label: "Hakuba shuttle bus from Narita / Haneda", ctaLabel: "Check the Hakuba shuttle →", why: "A coach from Narita, Haneda or Tokyo to the main Hakuba resorts, with ski equipment and one piece of luggage per person included." },
-      ko: { kind: "공항 이동", label: "나리타·하네다–하쿠바 셔틀버스", ctaLabel: "하쿠바 셔틀 보기 →", why: "나리타, 하네다 또는 도쿄에서 하쿠바 주요 스키장까지 가는 버스로, 스키 장비와 1인 1개 짐이 포함됩니다." },
+      ko: { kind: "공항 이동", label: "나리타·하네다–하쿠바 셔틀버스", ctaLabel: "하쿠바 셔틀 보기 →", why: "나리타, 하네다 또는 도쿄에서 하쿠바 주요 스키장까지 가는 버스로, 스키 장비와 1인당 수하물 1개를 실을 수 있습니다." },
       "zh-tw": { kind: "機場接送", label: "成田・羽田–白馬接駁巴士", ctaLabel: "查看白馬接駁 →", why: "從成田、羽田或東京前往白馬主要雪場的巴士，含滑雪裝備與每人 1 件行李。" },
       "zh-cn": { kind: "机场接送", label: "成田机场／羽田机场至白马接驳巴士", ctaLabel: "查看白马接驳 →", why: "从成田、羽田或东京前往白马主要雪场的巴士，可携带滑雪装备及每人 1 件行李。" },
       th: { kind: "รถรับส่งสนามบิน", label: "รถบัสรับส่งนาริตะ/ฮาเนดะ–ฮาคุบะ", ctaLabel: "ดูรถรับส่งฮาคุบะ →", why: "รถบัสจากนาริตะ ฮาเนดะ หรือโตเกียวไปลานสกีหลักของฮาคุบะ รวมการขนอุปกรณ์สกีและกระเป๋า 1 ใบต่อคน" },
@@ -147,7 +147,7 @@ const P: Record<string, Product> = {
     url: rusutsuResortShuttleBus.url,
     text: {
       en: { kind: "Airport transfer", label: "Rusutsu shuttle bus from New Chitose", ctaLabel: "Check the Rusutsu shuttle →", why: "A direct coach between New Chitose Airport, Sapporo and Rusutsu, stopping at the Rusutsu Resort Hotel and The Westin Rusutsu, with ski equipment and one bag per person included." },
-      ko: { kind: "공항 이동", label: "신치토세 공항–루스츠 셔틀버스", ctaLabel: "루스츠 셔틀 보기 →", why: "신치토세 공항·삿포로와 루스츠를 잇는 직행 버스로, 루스츠 리조트 호텔과 웨스틴 루스츠에서 타고 내리며 스키 장비와 1인 1개 짐이 포함됩니다." },
+      ko: { kind: "공항 이동", label: "신치토세 공항–루스츠 셔틀버스", ctaLabel: "루스츠 셔틀 보기 →", why: "신치토세 공항·삿포로와 루스츠를 잇는 직행 버스로, 루스츠 리조트 호텔과 웨스틴 루스츠에서 타고 내리며 스키 장비와 1인당 수하물 1개를 실을 수 있습니다." },
       "zh-tw": { kind: "機場接送", label: "新千歲機場–留壽都接駁巴士", ctaLabel: "查看留壽都接駁 →", why: "新千歲機場、札幌與留壽都之間的直達巴士，停靠留壽都度假村飯店與留壽都威斯汀，含滑雪裝備與每人 1 件行李。" },
       "zh-cn": { kind: "机场接送", label: "新千岁机场–留寿都接驳巴士", ctaLabel: "查看留寿都接驳 →", why: "新千岁机场、札幌与留寿都之间的直达巴士，停靠留寿都度假村酒店与留寿都威斯汀，含滑雪装备与每人 1 件行李。" },
       th: { kind: "รถรับส่งสนามบิน", label: "รถบัสรับส่งนิวชิโตเสะ–รุสุทสึ", ctaLabel: "ดูรถรับส่งรุสุทสึ →", why: "รถบัสตรงระหว่างสนามบินนิวชิโตเสะ ซัปโปโร และรุสุทสึ จอดที่ Rusutsu Resort Hotel และ The Westin Rusutsu รวมอุปกรณ์สกีและกระเป๋า 1 ใบต่อคน" },
@@ -327,7 +327,7 @@ const HEADING: Record<Page, Record<Locale, string>> = {
   },
   hakuba: {
     en: "Hakuba Ski Trip: the Airport Coach, Bus + Lift + Rental, and Gear",
-    ko: "하쿠바 스키 여행: 공항 버스, 버스＋리프트＋렌털, 장비",
+    ko: "하쿠바 스키 여행: 공항 버스, 버스·리프트권·장비 대여 패키지, 스키 장비",
     "zh-tw": "白馬滑雪：機場巴士、巴士＋纜車＋租借與裝備",
     "zh-cn": "白马滑雪：机场巴士、巴士＋缆车＋租赁与装备",
     th: "ทริปสกีฮาคุบะ: รถบัสสนามบิน รถบัส + ลิฟต์ + เช่าอุปกรณ์ และชุดสกี",

@@ -495,7 +495,7 @@ export const HOTEL_AREAS = {
     station: { en: "Nagano Station", ko: "나가노역", "zh-tw": "長野站", "zh-cn": "长野站", th: "สถานีนากาโนะ" },
     feature: {
       en: "A Hokuriku Shinkansen stop where the express buses to Hakuba and the ski areas leave — one base for several resorts.",
-      ko: "호쿠리쿠 신칸센 정차역으로 하쿠바와 스키장행 특급버스가 출발해, 여러 스키장을 한 거점에서 다닐 수 있습니다.",
+      ko: "호쿠리쿠 신칸센이 정차하는 나가노역에서 하쿠바와 스키장행 특급버스가 출발해, 한곳에 묵으며 여러 스키장을 이용할 수 있습니다.",
       "zh-tw": "北陸新幹線停靠站，往白馬與各滑雪場的特急巴士從這裡出發，一個據點就能跑好幾個雪場。",
       "zh-cn": "北陆新干线停靠站，去白马和各滑雪场的特急巴士从这里出发，一个据点就能跑好几个雪场。",
       th: "สถานีชินคันเซ็นโฮคุริคุ ที่รถบัสด่วนไปฮาคุบะและลานสกีออกเดินทาง ใช้เป็นที่พักเดียวแล้วไปได้หลายรีสอร์ต",
