@@ -21,6 +21,7 @@ import {
 } from "../../../lib/klook-links-p1202";
 import type { KlookTour } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Sushi making class in Tokyo, added 2 Dec 2026 (task-jtk-20261202-02).
@@ -189,6 +190,7 @@ export default function TokyoSushiMakingClassPage({ updated }: { updated: PageUp
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={URL} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={URL} />

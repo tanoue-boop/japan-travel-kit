@@ -144,7 +144,7 @@ const groups: ZhHubGroup[] = [
     key: "cities",
     label: "城市攻略",
     desc: "東京哪些景點需要提前買票，哪些可以直接前往，以及開街頭卡丁車需要哪些駕照。",
-    routes: ["/zh-tw/guides/attractions/things-to-do-tokyo", "/zh-tw/guides/attractions/tokyo-go-kart", "/zh-tw/guides/attractions/tea-ceremony-japan", "/zh-tw/guides/attractions/kyoto-tea-ceremony", "/zh-tw/guides/attractions/samurai-ninja-experience-tokyo"],
+    routes: ["/zh-tw/guides/attractions/things-to-do-tokyo", "/zh-tw/guides/attractions/tokyo-go-kart", "/zh-tw/guides/attractions/tea-ceremony-japan", "/zh-tw/guides/attractions/kyoto-tea-ceremony", "/zh-tw/guides/attractions/samurai-ninja-experience-tokyo", "/zh-tw/guides/attractions/tokyo-sushi-making-class"],
   },
   {
     key: "prep",
@@ -302,6 +302,8 @@ const BLURBS: Record<string, string> = {
     "東京卡丁車價格：Street Kart 官方 12 月價目表每人 ¥5,000–¥25,000，澀谷、秋葉原、東京灣等路線比較，另附大阪與沖繩。需國際駕照，台灣旅客帶駕照＋日文譯本＋護照。",
   "/zh-tw/guides/attractions/samurai-ninja-experience-tokyo":
     "東京武士體驗：淺草武士忍者博物館基本門票約 60 分鐘 ¥3,000（3 歲起），親子忍者體驗 ¥5,700，武士刀課程 ¥9,000 起、3 小時套裝 ¥14,000（10 歲起）；千駄谷 SAMURAI've 殺陣課程成人 ¥11,000。比較 7 種體驗的價格、時間、年齡與預訂時機。",
+  "/zh-tw/guides/attractions/tokyo-sushi-making-class":
+    "東京壽司製作體驗：Klook 上築地、淺草、新橋、東京鐵塔附近等 7 堂課程，1–3 小時、多數有英語人員，築地課程歡迎兒童；築地玉壽司官方價格每人 ¥11,000–¥27,500（含稅）。比較地區、時間與取消條款。",
   "/zh-tw/guides/attractions/tea-ceremony-japan":
     "東京茶道體驗：淺草、銀座、新宿、原宿 45–90 分鐘每人 ¥3,500–¥5,720，和服茶道在 Chazen ¥8,000（約 2 小時）。比較 10 個地點的時間、價格、和服與英語導覽，京都祇園也附在文中。",
   "/zh-tw/guides/attractions/kyoto-tea-ceremony":

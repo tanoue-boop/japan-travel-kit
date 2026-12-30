@@ -927,6 +927,15 @@ const SEARCH_TERMS = {
   // Added 2026-12-31 (TR01): samurai & ninja experience Tokyo, checked 30 Dec 2026 — 도쿄 사무라이 체험
   // (mai-ko.com ?locale=ko, myrealtrip), 東京武士體驗 (mai-ko.com zh-Hant, livejapan.com/zh-tw), 东京武士体验
   // (mai-ko.com ?locale=zh, GO TOKYO /cn), ประสบการณ์ซามูไร (mai-ko.com ?locale=th, tobu.co.jp/th).
+  // Added 2026-12-31 (TR02): sushi making class Tokyo, checked 30 Dec 2026 — 도쿄 스시 만들기 체험 (myrealtrip,
+  // triptojapan ko, byfood ko), 東京壽司製作體驗 (byfood zh-tw, livejapan.com/zh-tw), 东京寿司制作体验 (byfood zh,
+  // livejapan.com/zh-cn), คลาสทำซูชิ (Thai search results).
+  "/guides/attractions/tokyo-sushi-making-class": {
+    "zh-tw": "東京壽司製作體驗",
+    "zh-cn": "东京寿司制作体验",
+    ko: "도쿄 스시 만들기 체험",
+    th: "คลาสทำซูชิ",
+  },
   "/guides/attractions/samurai-ninja-experience-tokyo": {
     "zh-tw": "東京武士體驗",
     "zh-cn": "东京武士体验",

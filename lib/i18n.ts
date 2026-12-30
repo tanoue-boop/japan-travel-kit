@@ -1881,6 +1881,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Hakuba Goryu บัตรลิฟต์สกี ราคา 2026-27 วันละ ¥10,000",
     thLabel: "บัตรลิฟต์สกี Hakuba Goryu",
   },
+  // Added 2026-12-31 (task jtk-20261231-TR02): Sushi making class Tokyo (its Klook ad id 1624741 had 10 clicks
+  // on 29 Dec). Titles lead with each market's phrasing, checked 30 Dec 2026: 도쿄 스시 만들기 체험 (myrealtrip,
+  // triptojapan ko, byfood ko), 東京壽司製作體驗 (byfood zh-tw, livejapan.com/zh-tw), 东京寿司制作体验 (byfood zh,
+  // livejapan.com/zh-cn), คลาสทำซูชิ โตเกียว (Thai search results).
+  {
+    en: "/guides/attractions/tokyo-sushi-making-class",
+    zhTw: "/zh-tw/guides/attractions/tokyo-sushi-making-class",
+    zhTitle: "東京壽司製作體驗 2026：築地、淺草課程價格與預訂",
+    zhLabel: "東京壽司製作體驗",
+    zhCn: "/zh-cn/guides/attractions/tokyo-sushi-making-class",
+    zhCnTitle: "东京寿司制作体验 2026：筑地、浅草课程价格与预订",
+    zhCnLabel: "东京寿司制作体验",
+    ko: "/ko/guides/attractions/tokyo-sushi-making-class",
+    koTitle: "도쿄 스시 만들기 체험 2026: 츠키지·아사쿠사 클래스 예약",
+    koLabel: "도쿄 스시 만들기 체험",
+    th: "/th/guides/attractions/tokyo-sushi-making-class",
+    thTitle: "คลาสทำซูชิ โตเกียว 2026: สึกิจิ อาซากุสะ ราคาและที่จอง",
+    thLabel: "คลาสทำซูชิ โตเกียว",
+  },
   // Added 2026-12-31 (task jtk-20261231-TR01): Samurai & ninja experience Tokyo (English page 650 GSC
   // impressions in 28 days; its Klook ad id among the top clicks on 29 Dec). Titles lead with each market's
   // phrasing, checked 30 Dec 2026: 도쿄 사무라이 체험 (mai-ko.com ?locale=ko, myrealtrip), 東京武士體驗
