@@ -835,8 +835,8 @@ export default function ThIcCardsJapanPage({ updated }: { updated: PageUpdated }
           </p>
           <p className={styles.bodyText}>
             การใช้บัตรบนโทรศัพท์มือถือยังช่วยให้ไม่ต้องเติมเงินด้วยเงินสดเหมือนบัตรแบบกายภาพ: Suica บนโทรศัพท์เติมเงินจากบัตรชำระเงินในแอป Wallet ถ้าบัตรนั้นเป็นบัตร Wise{" "}
-            <Link href="/guides/money/wise-card-japan" style={linkStyle}>
-              คู่มือใช้บัตร Wise ในญี่ปุ่น (ภาษาอังกฤษ)
+            <Link href="/th/guides/money/wise-card-japan" style={linkStyle}>
+              คู่มือใช้บัตร Wise ในญี่ปุ่น
             </Link>{" "}
             อธิบายค่าธรรมเนียมแลกเงินและวงเงินถอนเงินจากตู้ ATM โดยไม่เสียค่าธรรมเนียมของบัตรนี้
           </p>

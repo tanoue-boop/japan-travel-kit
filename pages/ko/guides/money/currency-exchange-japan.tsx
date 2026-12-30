@@ -261,12 +261,12 @@ const copy: CurrencyExchangeCopy = {
         {WISE_FREE_UK}까지 무료로 출금할 수 있고, 한도를 넘는 금액에는 {WISE_VERIFIED.overAtmFeeUk}가 붙습니다({WISE_CHK} 확인). 출국 전에
         앱에서 계좌를 개설한 국가에 적용되는 한도를 확인하고, 한도 안에서 큰 금액을 한 번에 출금하세요. 국가별 한도, 세븐은행·우체국은행 한도, Suica 충전
         방법 및 조건은{" "}
-        <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>일본에서 Wise 카드{EN}</Link> 가이드에 표로 정리했습니다.
+        <Link href="/ko/guides/money/wise-card-japan" style={L}>일본에서 Wise 카드</Link> 가이드에 표로 정리했습니다.
       </>,
     ],
     cta: "Wise 카드 신청하기 →",
-    guideCta: "Wise 카드 가이드 보기(영어) →",
-    guideHref: "/guides/money/wise-card-japan",
+    guideCta: "Wise 카드 가이드 보기 →",
+    guideHref: "/ko/guides/money/wise-card-japan",
   },
   howMuch: {
     label: "계획",
@@ -289,7 +289,7 @@ const copy: CurrencyExchangeCopy = {
         {WISE_VERIFIED.overAtmFeeUk}를 부과하며({WISE_CHK} 확인), 일본 ATM 자체 수수료는 별도입니다. 우체국은행은 1회 ¥220(세금 포함)이 부과될
         수 있고, 세븐은행은 일률적인 수수료 금액을 공개하지 않습니다(두 곳 모두 {CHECKED} 확인). 카드별 수수료와 월 한도는{" "}
         <Link href="/ko/guides/money/best-travel-card-japan" style={L}>일본 여행 카드 추천</Link>에서 비교했고, 카드별 자세한 내용은{" "}
-        <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>일본에서 Wise 카드{EN}</Link>와{" "}
+        <Link href="/ko/guides/money/wise-card-japan" style={L}>일본에서 Wise 카드</Link>와{" "}
         <Link href="/guides/money/revolut-card-japan" hrefLang="en" style={L}>일본에서 Revolut 카드{EN}</Link>에 있습니다.
       </>
     ),

@@ -238,7 +238,7 @@ const copy: WiseVsRevolutCopy = {
         <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>일본 ATM 가이드{EN}</Link>에, 무료 한도에 맞춰 인출 금액을 정하는
         방법은 <Link href="/ko/guides/money/how-much-yen-to-bring-japan" style={L}>일본 여행 엔화 환전 얼마</Link>에 있습니다. 미국, 호주,
         일본에서 발급한 Wise 카드의 무료 한도는{" "}
-        <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>일본에서 Wise 카드{EN}</Link> 가이드를 보세요.
+        <Link href="/ko/guides/money/wise-card-japan" style={L}>일본에서 Wise 카드</Link> 가이드를 보세요.
       </>,
     ],
     sources: (
@@ -360,7 +360,7 @@ const copy: WiseVsRevolutCopy = {
     cta: "클룩 eSIM 보기 →",
   },
   related: [
-    { href: "/guides/money/wise-card-japan", title: `일본에서 Wise 카드 2026: ATM 수수료, 무료 한도, 사용할 수 있는 ATM${EN}` },
+    { href: "/ko/guides/money/wise-card-japan", title: "와이즈 카드 일본 2026: 세븐일레븐 ATM 수수료·무료 한도" },
     { href: "/guides/money/revolut-card-japan", title: `일본에서 Revolut을 쓸 수 있을까? 수수료와 ATM 2026${EN}` },
     { href: "/ko/guides/money/best-travel-card-japan", title: "일본 여행 카드 추천 2026: 호주·영국·미국별 정리" },
     { href: "/guides/money/atms-in-japan", title: `일본 ATM: 해외 발급 카드와 수수료 2026${EN}` },

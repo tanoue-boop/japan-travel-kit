@@ -836,8 +836,8 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
           </p>
           <p className={styles.bodyText}>
             使用 App 儲值，也不受實體卡只能用現金儲值的限制：手機裡的 Suica 用錢包 App 裡的付款卡儲值。如果那張卡是 Wise 卡，{" "}
-            <Link href="/guides/money/wise-card-japan" style={linkStyle}>
-              Wise 卡在日本使用指南（英文）
+            <Link href="/zh-tw/guides/money/wise-card-japan" style={linkStyle}>
+              Wise 卡在日本使用指南
             </Link>{" "}
             說明了適用的換匯手續費與免費提款額度。
           </p>

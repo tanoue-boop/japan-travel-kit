@@ -10,6 +10,7 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { wiseLink, WISE_REL, WISE_PRICING_URL } from "../../../lib/wise-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 // Tracked Wise links. pubref is this article's slug; the fees-page link deep-links
 // to Wise's own pricing page, the CTAs land on the localised home page.
@@ -342,6 +343,7 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
         <meta name="description" content={DESCRIPTION} />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/money/wise-card-japan" />
+        {hreflangLinks("/guides/money/wise-card-japan")}
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/money/wise-card-japan" />
         <meta property="og:description" content={DESCRIPTION} />

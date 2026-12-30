@@ -381,7 +381,7 @@ const copy: JapanTravelBudgetCopy = {
       <>任何预算都承担不了的，是没有保险的医疗费用：JNTO 说明没有旅游保险的游客可能需要支付全额，公布的两个案例分别为 750 万日元和 1,000 万日元。日本是否要求购买保险、保费多少，请看<Link href="/zh-cn/guides/money/japan-travel-insurance" style={L}>去日本旅游需要买旅游保险吗</Link>指南。</>,
     ],
   },
-  wise: <>用 Wise 卡取现？<Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>在 7-Eleven ATM 使用 Wise 卡{EN}</Link>指南说明了每月免费额度（250 英镑、欧元或美元）和 Seven 银行每次取现上限 ¥100,000。</>,
+  wise: <>用 Wise 卡取现？<Link href="/zh-cn/guides/money/wise-card-japan" style={L}>在 7-Eleven ATM 使用 Wise 卡</Link>指南说明了每月免费额度（250 英镑、欧元或美元）和 Seven 银行每次取现上限 ¥100,000。</>,
   faqHeading: "日本旅游预算常见问题",
   faq,
   related: [

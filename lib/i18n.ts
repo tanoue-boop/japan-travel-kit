@@ -1881,6 +1881,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Hakuba Goryu บัตรลิฟต์สกี ราคา 2026-27 วันละ ¥10,000",
     thLabel: "บัตรลิฟต์สกี Hakuba Goryu",
   },
+  // Added 2026-12-31 (task jtk-20261231-TR03): Wise card in Japan (English page 1,504 GSC impressions and
+  // 6 clicks in 28 days, the most-shown untranslated page). Titles lead with each market's question,
+  // checked 30 Dec 2026: 와이즈 카드 일본 / 세븐일레븐 ATM 수수료 (card-gorilla, okinawaobaksa, myrealtrip),
+  // Wise 卡在日本 / 提款 / 手續費 (ANA zh/hk, Expatica zh), Wise 卡在日本能用吗 / 取现 (wise.com/zh-cn help,
+  // Expatica zh), บัตร Wise ใช้ที่ญี่ปุ่นได้ไหม / กดเงิน ATM (Thai results).
+  {
+    en: "/guides/money/wise-card-japan",
+    zhTw: "/zh-tw/guides/money/wise-card-japan",
+    zhTitle: "Wise 卡在日本好用嗎？2026 7-Eleven ATM 提款手續費與免費額度",
+    zhLabel: "Wise 卡在日本好用嗎",
+    zhCn: "/zh-cn/guides/money/wise-card-japan",
+    zhCnTitle: "Wise 卡在日本能用吗？7-11 ATM 取现手续费与免费额度 2026",
+    zhCnLabel: "Wise 卡在日本能用吗",
+    ko: "/ko/guides/money/wise-card-japan",
+    koTitle: "와이즈 카드 일본 2026: 세븐일레븐 ATM 수수료·무료 한도",
+    koLabel: "와이즈 카드 일본 사용법",
+    th: "/th/guides/money/wise-card-japan",
+    thTitle: "บัตร Wise ใช้ที่ญี่ปุ่นได้ไหม 2026: กดเงิน ATM 7-Eleven ค่าธรรมเนียม",
+    thLabel: "บัตร Wise ใช้ที่ญี่ปุ่นได้ไหม",
+  },
   // Added 2026-12-31 (task jtk-20261231-TR02): Sushi making class Tokyo (its Klook ad id 1624741 had 10 clicks
   // on 29 Dec). Titles lead with each market's phrasing, checked 30 Dec 2026: 도쿄 스시 만들기 체험 (myrealtrip,
   // triptojapan ko, byfood ko), 東京壽司製作體驗 (byfood zh-tw, livejapan.com/zh-tw), 东京寿司制作体验 (byfood zh,

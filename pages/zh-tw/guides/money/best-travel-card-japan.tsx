@@ -90,7 +90,7 @@ const copy: TravelCardCopy = {
           2026 年日本旅遊信用卡推薦：多數旅客選 Wise。它以市場中間匯率換匯，ATM 提領現金在澳洲帳戶每月 400 AUD、英國 250 GBP、美國 250 USD 以內免費。從英國出發，Starling 本身不收取海外刷卡及現金提領手續費（每日現金提領上限為 £300）；從美國出發，除了 Wise，再帶一張免國外交易服務費的信用卡，例如 Chase Sapphire Preferred（年費 $95），用來支付飯店與鐵路周遊券。
         </strong>{" "}
         刷卡消費或使用 ATM 提領現金時，一律選擇以日圓（JPY）交易：日本 ATM 業者收取的手續費（日本郵政銀行對部分海外發行卡每次 ¥220）與發卡機構收取的手續費分開計算。Wise、Starling 與日本郵政銀行的數字於2026年12月7日重新確認。單張卡的詳情請看{" "}
-        <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>Wise 卡在日本（英文）</Link>與{" "}
+        <Link href="/zh-tw/guides/money/wise-card-japan" style={L}>Wise 卡在日本</Link>與{" "}
         <Link href="/guides/money/revolut-card-japan" hrefLang="en" style={L}>Revolut 在日本（英文）</Link>（Revolut 那篇整理了各方案的 ATM 免費額度），若想比較兩張卡片的差異，請參考{" "}
         <Link href="/zh-tw/guides/money/wise-vs-revolut-japan" style={L}>日本旅遊 Wise vs Revolut</Link>。支付電車與公車車資的交通 IC 卡（Suica、PASMO、ICOCA）請看{" "}
         <Link href="/zh-tw/guides/transport/ic-cards-japan" style={L}>日本交通卡</Link>。卡片與現金、ATM、退稅購物之間的關係，整理在{" "}
@@ -217,7 +217,7 @@ const copy: TravelCardCopy = {
         suits: "多數旅客，特別是來自美國、歐元區與澳洲的旅客。",
         more: (
           <>
-            詳情：<Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>Wise 卡在日本：ATM 手續費與免費額度（英文）</Link>。
+            詳情：<Link href="/zh-tw/guides/money/wise-card-japan" style={L}>Wise 卡在日本：ATM 手續費與免費額度</Link>。
           </>
         ),
       },
@@ -524,7 +524,7 @@ const copy: TravelCardCopy = {
   related: [
     { href: "/zh-tw/guides/money/wise-vs-revolut-japan", title: "Wise vs Revolut 日本旅遊比較 2026：多幣卡怎麼選" },
     { href: "/zh-tw/guides/money/best-travel-insurance-japan", title: "日本旅遊保險推薦 2026：價格與保障比較" },
-    { href: "/guides/money/wise-card-japan", title: "Wise 卡在日本 2026：ATM 手續費與免費額度（英文）" },
+    { href: "/zh-tw/guides/money/wise-card-japan", title: "Wise 卡在日本好用嗎？2026 7-Eleven ATM 提款手續費與免費額度" },
     { href: "/guides/money/cash-vs-card-japan", title: "日本現金與刷卡 2026（英文）" },
     { href: "/guides/money/atms-in-japan", title: "日本 ATM：外國卡與手續費 2026（英文）" },
     { href: "/zh-tw/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 差別與推薦" },

@@ -96,7 +96,7 @@ const copy: TravelCardCopy = {
         </strong>{" "}
         เมื่อใช้เครื่องรูดบัตรหรือ ATM ให้เลือกสกุลเงินเยน (JPY) ทุกครั้ง ค่าธรรมเนียมของผู้ให้บริการ ATM ในญี่ปุ่นเอง (Japan Post Bank เก็บ ¥220 ต่อครั้งสำหรับบัตรที่ออกในต่างประเทศบางใบ)
         แยกจากค่าธรรมเนียมของบัตรคุณ ตัวเลขของ Wise, Starling และ Japan Post Bank ตรวจสอบซ้ำเมื่อ 7 ธันวาคม 2026 รายละเอียดของบัตรแต่ละใบดูได้ที่คู่มือ{" "}
-        <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>บัตร Wise ในญี่ปุ่น (ภาษาอังกฤษ)</Link> และ{" "}
+        <Link href="/th/guides/money/wise-card-japan" style={L}>บัตร Wise ในญี่ปุ่น</Link> และ{" "}
         <Link href="/guides/money/revolut-card-japan" hrefLang="en" style={L}>Revolut ในญี่ปุ่น (ภาษาอังกฤษ)</Link> (คู่มือ Revolut สรุปวงเงินถอนเงินจาก ATM โดยไม่มีค่าธรรมเนียมของแต่ละแพ็กเกจ)
         หรือดูการเทียบสองใบที่{" "}
         <Link href="/th/guides/money/wise-vs-revolut-japan" style={L}>Wise vs Revolut ในญี่ปุ่น</Link> ส่วนบัตร IC สำหรับจ่ายค่ารถไฟและรถบัส
@@ -232,7 +232,7 @@ const copy: TravelCardCopy = {
         suits: "นักท่องเที่ยวส่วนใหญ่ โดยเฉพาะจากสหรัฐอเมริกา ยูโรโซน และออสเตรเลีย",
         more: (
           <>
-            เพิ่มเติม: <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>บัตร Wise ในญี่ปุ่น: ค่าธรรมเนียม ATM และวงเงินถอนเงินโดยไม่มีค่าธรรมเนียม (ภาษาอังกฤษ)</Link>
+            เพิ่มเติม: <Link href="/th/guides/money/wise-card-japan" style={L}>บัตร Wise ในญี่ปุ่น: ค่าธรรมเนียม ATM และวงเงินถอนเงินโดยไม่มีค่าธรรมเนียม</Link>
           </>
         ),
       },
@@ -575,7 +575,7 @@ const copy: TravelCardCopy = {
   related: [
     { href: "/th/guides/money/wise-vs-revolut-japan", title: "Wise กับ Revolut ญี่ปุ่น 2026 ใบไหนคุ้มกว่า" },
     { href: "/th/guides/money/best-travel-insurance-japan", title: "ประกันเดินทางญี่ปุ่น 2026: ที่ไหนดี เทียบราคา" },
-    { href: "/guides/money/wise-card-japan", title: "บัตร Wise ในญี่ปุ่น 2026: ค่าธรรมเนียม ATM และวงเงินถอนเงินโดยไม่มีค่าธรรมเนียม (ภาษาอังกฤษ)" },
+    { href: "/th/guides/money/wise-card-japan", title: "บัตร Wise ใช้ที่ญี่ปุ่นได้ไหม 2026: กดเงิน ATM 7-Eleven ค่าธรรมเนียม" },
     { href: "/guides/money/cash-vs-card-japan", title: "เงินสดหรือบัตรในญี่ปุ่น 2026 (ภาษาอังกฤษ)" },
     { href: "/guides/money/atms-in-japan", title: "ATM ในญี่ปุ่น: บัตรที่ออกในต่างประเทศและค่าธรรมเนียม 2026 (ภาษาอังกฤษ)" },
     { href: "/th/guides/transport/ic-cards-japan", title: "บัตร Suica PASMO ICOCA TOICA ต่างกันยังไง: บัตร IC ญี่ปุ่น 2026" },

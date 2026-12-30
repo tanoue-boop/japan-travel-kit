@@ -258,12 +258,12 @@ const copy: CurrencyExchangeCopy = {
         สำหรับเงินสดที่ยังต้องใช้ สิ่งสำคัญคือวงเงินถอนเงินจากตู้ ATM โดยไม่เสียค่าธรรมเนียม ซึ่งขึ้นอยู่กับประเทศที่ลงทะเบียนบัญชี หน้าบัตร Wise สำหรับบัญชีในสหราชอาณาจักรระบุว่าถอนฟรีได้สูงสุด{" "}
         {WISE_FREE_UK} ต่อเดือน และเก็บ {WISE_VERIFIED.overAtmFeeUk} สำหรับส่วนที่เกินวงเงิน (ตรวจสอบเมื่อ {WISE_CHK}) ตรวจสอบวงเงินของประเทศคุณในแอปก่อนเดินทาง
         แล้วถอนเงินจำนวนมากขึ้นในแต่ละครั้งเพื่อให้อยู่ในวงเงิน วงเงินของทุกประเทศ วงเงินของ Seven Bank และ Japan Post Bank และเงื่อนไขการเติมเงินบัตร Suica อยู่ในตารางของ{" "}
-        <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>คู่มือบัตร Wise ในญี่ปุ่น{EN}</Link>
+        <Link href="/th/guides/money/wise-card-japan" style={L}>คู่มือบัตร Wise ในญี่ปุ่น</Link>
       </>,
     ],
     cta: "สมัครบัตร Wise →",
-    guideCta: "อ่านคู่มือบัตร Wise (ภาษาอังกฤษ) →",
-    guideHref: "/guides/money/wise-card-japan",
+    guideCta: "อ่านคู่มือบัตร Wise →",
+    guideHref: "/th/guides/money/wise-card-japan",
   },
   howMuch: {
     label: "วางแผน",
@@ -286,7 +286,7 @@ const copy: CurrencyExchangeCopy = {
         สำหรับส่วนที่เกิน (ตรวจสอบเมื่อ {WISE_CHK}) และมีค่าธรรมเนียมของตู้ ATM ญี่ปุ่นเพิ่ม: Japan Post Bank อาจเก็บ ¥220 (รวมภาษี) ต่อครั้ง ส่วน Seven Bank
         ไม่ได้ระบุค่าธรรมเนียมเป็นจำนวนเดียวสำหรับทุกบัตร (ตรวจสอบทั้งสองแห่งเมื่อ {CHECKED}) ค่าธรรมเนียมและวงเงินรายเดือนของแต่ละบัตรเปรียบเทียบไว้ใน{" "}
         <Link href="/th/guides/money/best-travel-card-japan" style={L}>บัตรเที่ยวญี่ปุ่น บัตรไหนดี</Link> และรายละเอียดของแต่ละบัตรอยู่ใน{" "}
-        <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>คู่มือบัตร Wise ในญี่ปุ่น{EN}</Link> และ{" "}
+        <Link href="/th/guides/money/wise-card-japan" style={L}>คู่มือบัตร Wise ในญี่ปุ่น</Link> และ{" "}
         <Link href="/guides/money/revolut-card-japan" hrefLang="en" style={L}>คู่มือบัตร Revolut ในญี่ปุ่น{EN}</Link>
       </>
     ),

@@ -212,7 +212,7 @@ const copy: YenCopy = {
         para: (
           <>
             可以。Wise 卡可以在 7-Eleven 的 Seven 银行 ATM 与日本邮政银行取日元，每月免费额度以内（按卡片所属国家为 250 USD、GBP、EUR 或 400 AUD）免费，超出部分 2.69%，于{D.wise}核实；各国额度见
-            <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>在日本使用 Wise 卡（英文）</Link>。日本机器本身的手续费另计，见下方 ATM 表。
+            <Link href="/zh-cn/guides/money/wise-card-japan" style={L}>在日本使用 Wise 卡</Link>。日本机器本身的手续费另计，见下方 ATM 表。
           </>
         ),
       },
@@ -426,7 +426,7 @@ const copy: YenCopy = {
     after: (
       <>
         免费额度与超出后的费用因账户注册国家而不同，因此数字整理在核实过的攻略中：额度与哪些日本 ATM 受理 Wise 卡，见
-        <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>在日本使用 Wise 卡（英文）</Link>；五个网络的手续费、营业时间与上限，见
+        <Link href="/zh-cn/guides/money/wise-card-japan" style={L}>在日本使用 Wise 卡</Link>；五个网络的手续费、营业时间与上限，见
         <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>日本 ATM 攻略（英文）</Link>。不论带什么卡，都有一条规则：用信用卡取现属于预借现金，通常有手续费，而且从第一天起计息。日元请用借记卡取现。
       </>
     ),
@@ -504,7 +504,7 @@ const copy: YenCopy = {
     { href: "/guides/money/cash-vs-card-japan", title: "日本现金与银行卡 2026（英文）" },
     { href: "/guides/money/atms-in-japan", title: "日本 ATM：境外发行的卡与手续费 2026（英文）" },
     { href: "/zh-cn/guides/money/japan-travel-budget", title: "去日本旅游要多少钱？2026 日本旅游预算与每天费用" },
-    { href: "/guides/money/wise-card-japan", title: "在日本使用 Wise 卡 2026：ATM 手续费与免费额度（英文）" },
+    { href: "/zh-cn/guides/money/wise-card-japan", title: "Wise 卡在日本能用吗？7-11 ATM 取现手续费与免费额度 2026" },
     { href: "/zh-cn/guides/transport/ic-cards-japan", title: "日本交通 IC 卡 2026：Suica、PASMO 与 ICOCA" },
     { href: "/guides/money/tax-free-shopping-japan", title: "日本免税购物 2026：¥5,000 门槛与新的机场退税（英文）" },
     { href: "/guides/money", title: "日本的钱与支付攻略总览（英文）" },

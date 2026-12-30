@@ -549,6 +549,7 @@ A trial edition of 36 guides in Taiwanese Traditional Chinese, under /zh-tw/, wi
 - [日本 WiFi 分享器租借 2026：每天 ¥830 起價格比較](https://www.japan-travel-kit.com/zh-tw/guides/esim/best-pocket-wifi-japan): 繁體中文 version of https://www.japan-travel-kit.com/guides/esim/best-pocket-wifi-japan
 - [日本 eSIM 設定教學 2026：購買、安裝、開通 5 步驟](https://www.japan-travel-kit.com/zh-tw/guides/esim/how-to-set-up-esim-japan): 繁體中文 version of https://www.japan-travel-kit.com/guides/esim/how-to-set-up-esim-japan
 - [Wise vs Revolut 日本旅遊比較 2026：多幣卡怎麼選](https://www.japan-travel-kit.com/zh-tw/guides/money/wise-vs-revolut-japan): 繁體中文 version of https://www.japan-travel-kit.com/guides/money/wise-vs-revolut-japan
+- [Wise 卡在日本好用嗎？2026 7-Eleven ATM 提款手續費與免費額度](https://www.japan-travel-kit.com/zh-tw/guides/money/wise-card-japan): 繁體中文 version of https://www.japan-travel-kit.com/guides/money/wise-card-japan
 - [Airalo 日本 eSIM 評價 2026：方案費用、網路與設定](https://www.japan-travel-kit.com/zh-tw/guides/esim/airalo-japan-review): 繁體中文 version of https://www.japan-travel-kit.com/guides/esim/airalo-japan-review
 - [Sakura Mobile 評價 2026：日本 eSIM 與 SIM 卡價格、可靠嗎？](https://www.japan-travel-kit.com/zh-tw/guides/esim/sakura-mobile-review): 繁體中文 version of https://www.japan-travel-kit.com/guides/esim/sakura-mobile-review
 - [日本 eSIM 吃到飽推薦 2026：每天價格與實際降速門檻](https://www.japan-travel-kit.com/zh-tw/guides/esim/japan-esim-unlimited): 繁體中文 version of https://www.japan-travel-kit.com/guides/esim/japan-esim-unlimited
@@ -672,6 +673,7 @@ The same 36 guides in Simplified Chinese, under /zh-cn/, with its own entry page
 - [日本随身 WiFi 租赁 2026：每天 ¥830 起价格比较](https://www.japan-travel-kit.com/zh-cn/guides/esim/best-pocket-wifi-japan): 简体中文 version of https://www.japan-travel-kit.com/guides/esim/best-pocket-wifi-japan
 - [日本 eSIM 怎么设置？购买、安装、开通 5 步教程 2026](https://www.japan-travel-kit.com/zh-cn/guides/esim/how-to-set-up-esim-japan): 简体中文 version of https://www.japan-travel-kit.com/guides/esim/how-to-set-up-esim-japan
 - [Wise 和 Revolut 哪个好？日本旅游多币种卡比较 2026](https://www.japan-travel-kit.com/zh-cn/guides/money/wise-vs-revolut-japan): 简体中文 version of https://www.japan-travel-kit.com/guides/money/wise-vs-revolut-japan
+- [Wise 卡在日本能用吗？7-11 ATM 取现手续费与免费额度 2026](https://www.japan-travel-kit.com/zh-cn/guides/money/wise-card-japan): 简体中文 version of https://www.japan-travel-kit.com/guides/money/wise-card-japan
 - [Airalo 日本 eSIM 测评 2026：价格、网络与设置](https://www.japan-travel-kit.com/zh-cn/guides/esim/airalo-japan-review): 简体中文 version of https://www.japan-travel-kit.com/guides/esim/airalo-japan-review
 - [Sakura Mobile 日本 eSIM 评测 2026：eSIM 与 SIM 卡价格、是否可靠](https://www.japan-travel-kit.com/zh-cn/guides/esim/sakura-mobile-review): 简体中文 version of https://www.japan-travel-kit.com/guides/esim/sakura-mobile-review
 - [日本 eSIM 无限流量推荐 2026：每天价格与实际降速门槛](https://www.japan-travel-kit.com/zh-cn/guides/esim/japan-esim-unlimited): 简体中文 version of https://www.japan-travel-kit.com/guides/esim/japan-esim-unlimited
@@ -796,6 +798,7 @@ A trial edition of 32 guides in Korean, under /ko/ (hreflang ko-KR), with its ow
 - [일본 포켓와이파이 대여 2026: 하루 ¥830부터 가격 비교](https://www.japan-travel-kit.com/ko/guides/esim/best-pocket-wifi-japan): 한국어 version of https://www.japan-travel-kit.com/guides/esim/best-pocket-wifi-japan
 - [일본 eSIM 설정 방법 2026: 구매, 설치, 개통 5단계](https://www.japan-travel-kit.com/ko/guides/esim/how-to-set-up-esim-japan): 한국어 version of https://www.japan-travel-kit.com/guides/esim/how-to-set-up-esim-japan
 - [와이즈 레볼루트 비교 2026: 일본 여행 트래블카드](https://www.japan-travel-kit.com/ko/guides/money/wise-vs-revolut-japan): 한국어 version of https://www.japan-travel-kit.com/guides/money/wise-vs-revolut-japan
+- [와이즈 카드 일본 2026: 세븐일레븐 ATM 수수료·무료 한도](https://www.japan-travel-kit.com/ko/guides/money/wise-card-japan): 한국어 version of https://www.japan-travel-kit.com/guides/money/wise-card-japan
 - [에어알로(Airalo) 일본 eSIM 후기 2026: 요금·통신망·설정](https://www.japan-travel-kit.com/ko/guides/esim/airalo-japan-review): 한국어 version of https://www.japan-travel-kit.com/guides/esim/airalo-japan-review
 - [사쿠라 모바일 후기 2026: Sakura Mobile eSIM·SIM 카드 가격, 믿을 만할까?](https://www.japan-travel-kit.com/ko/guides/esim/sakura-mobile-review): 한국어 version of https://www.japan-travel-kit.com/guides/esim/sakura-mobile-review
 - [일본 eSIM 무제한 추천 2026: 하루 가격과 실제 속도 제한](https://www.japan-travel-kit.com/ko/guides/esim/japan-esim-unlimited): 한국어 version of https://www.japan-travel-kit.com/guides/esim/japan-esim-unlimited
@@ -916,6 +919,7 @@ The same 32 guides in Thai, under /th/ (hreflang th-TH), with its own entry page
 - [เช่า Pocket WiFi ญี่ปุ่น 2026: เริ่มต้นวันละ ¥830 เทียบราคา](https://www.japan-travel-kit.com/th/guides/esim/best-pocket-wifi-japan): ไทย version of https://www.japan-travel-kit.com/guides/esim/best-pocket-wifi-japan
 - [วิธีตั้งค่า eSIM ญี่ปุ่น 2026: ซื้อ ติดตั้ง เปิดใช้งาน 5 ขั้นตอน](https://www.japan-travel-kit.com/th/guides/esim/how-to-set-up-esim-japan): ไทย version of https://www.japan-travel-kit.com/guides/esim/how-to-set-up-esim-japan
 - [Wise กับ Revolut ญี่ปุ่น 2026 ใบไหนคุ้มกว่า](https://www.japan-travel-kit.com/th/guides/money/wise-vs-revolut-japan): ไทย version of https://www.japan-travel-kit.com/guides/money/wise-vs-revolut-japan
+- [บัตร Wise ใช้ที่ญี่ปุ่นได้ไหม 2026: กดเงิน ATM 7-Eleven ค่าธรรมเนียม](https://www.japan-travel-kit.com/th/guides/money/wise-card-japan): ไทย version of https://www.japan-travel-kit.com/guides/money/wise-card-japan
 - [รีวิว Airalo eSIM ญี่ปุ่น 2026: ราคา เครือข่าย และวิธีตั้งค่า](https://www.japan-travel-kit.com/th/guides/esim/airalo-japan-review): ไทย version of https://www.japan-travel-kit.com/guides/esim/airalo-japan-review
 - [รีวิว Sakura Mobile 2026: ราคา eSIM และซิมการ์ดญี่ปุ่น เชื่อถือได้ไหม](https://www.japan-travel-kit.com/th/guides/esim/sakura-mobile-review): ไทย version of https://www.japan-travel-kit.com/guides/esim/sakura-mobile-review
 - [eSIM ญี่ปุ่น ไม่จำกัด 2026: ราคาต่อวันและเกณฑ์ลดความเร็วจริง](https://www.japan-travel-kit.com/th/guides/esim/japan-esim-unlimited): ไทย version of https://www.japan-travel-kit.com/guides/esim/japan-esim-unlimited

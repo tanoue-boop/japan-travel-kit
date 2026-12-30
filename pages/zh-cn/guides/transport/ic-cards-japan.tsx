@@ -896,8 +896,8 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
           </p>
           <p className={styles.bodyText}>
             App 也能避开实体卡只收现金的规则：手机里的 Suica 用钱包 App 里的付款卡充值。如果那张卡是 Wise 卡，{" "}
-            <Link href="/guides/money/wise-card-japan" style={linkStyle}>
-              Wise 卡在日本使用指南（英文）
+            <Link href="/zh-cn/guides/money/wise-card-japan" style={linkStyle}>
+              Wise 卡在日本使用指南
             </Link>{" "}
             说明了适用的换汇手续费与免费取现额度。
           </p>

@@ -279,7 +279,11 @@ export default function CurrencyExchangeIntl({
             <a href={WISE_URL} className={styles.pickCta} target="_blank" rel={WISE_REL}>
               {c.cheaper.cta}
             </a>
-            <Link href={c.cheaper.guideHref} hrefLang="en" className={styles.pickCtaInternal}>
+            <Link
+              href={c.cheaper.guideHref}
+              hrefLang={c.cheaper.guideHref.startsWith("/guides/") ? "en" : undefined}
+              className={styles.pickCtaInternal}
+            >
               {c.cheaper.guideCta}
             </Link>
           </div>

@@ -241,12 +241,12 @@ const copy: CurrencyExchangeCopy = {
         仍需要的現金，重點在卡片的 ATM 免手續費提領額度，而額度依帳戶註冊國家而異：Wise 英國卡片頁面顯示每月 {WISE_FREE_UK} 以內免費提領，超過部分收取{" "}
         {WISE_VERIFIED.overAtmFeeUk}（{WISE_CHK}確認）。出發前請在 App 中確認您所在國家的額度，並在額度內一次提領較大的金額。各國額度、Seven 銀行與日本郵政銀行的限額，以及
         Suica 加值規則，請見
-        <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>在日本使用 Wise 卡{EN}</Link>攻略中的表格。
+        <Link href="/zh-tw/guides/money/wise-card-japan" style={L}>在日本使用 Wise 卡</Link>攻略中的表格。
       </>,
     ],
     cta: "申辦 Wise 卡 →",
-    guideCta: "看 Wise 卡攻略（英文）→",
-    guideHref: "/guides/money/wise-card-japan",
+    guideCta: "看 Wise 卡攻略 →",
+    guideHref: "/zh-tw/guides/money/wise-card-japan",
   },
   howMuch: {
     label: "規劃",
@@ -268,7 +268,7 @@ const copy: CurrencyExchangeCopy = {
         以中間匯率換匯、手續費另行標示的卡片：Wise 英國卡每月 {WISE_FREE_UK} 以內免費提領，超過收取 {WISE_VERIFIED.overAtmFeeUk}（{WISE_CHK}確認），日本 ATM
         本身的手續費另計：日本郵政銀行每次可能收取 ¥220（含稅），Seven 銀行則沒有公布單一金額（兩者皆於{CHECKED}確認）。各卡的手續費與每月額度比較，請見
         <Link href="/zh-tw/guides/money/best-travel-card-japan" style={L}>日本旅遊信用卡推薦</Link>；各卡詳細內容請見
-        <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>在日本使用 Wise 卡{EN}</Link>與
+        <Link href="/zh-tw/guides/money/wise-card-japan" style={L}>在日本使用 Wise 卡</Link>與
         <Link href="/guides/money/revolut-card-japan" hrefLang="en" style={L}>在日本使用 Revolut 卡{EN}</Link>。
       </>
     ),

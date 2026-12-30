@@ -236,7 +236,7 @@ const copy: WiseVsRevolutCopy = {
         <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>คู่มือ ATM ในญี่ปุ่น{EN}</Link> ส่วนการกำหนดยอดกดให้พอดีกับโควต้า ดู{" "}
         <Link href="/th/guides/money/how-much-yen-to-bring-japan" style={L}>เที่ยวญี่ปุ่น แลกเงินเยนเท่าไหร่</Link> โควต้าของบัตร Wise
         ที่ออกในอเมริกา ออสเตรเลีย และญี่ปุ่น ดูได้ใน{" "}
-        <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>คู่มือบัตร Wise ในญี่ปุ่น{EN}</Link>
+        <Link href="/th/guides/money/wise-card-japan" style={L}>คู่มือบัตร Wise ในญี่ปุ่น</Link>
       </>,
     ],
     sources: (
@@ -355,7 +355,7 @@ const copy: WiseVsRevolutCopy = {
     cta: "ดู eSIM บน Klook →",
   },
   related: [
-    { href: "/guides/money/wise-card-japan", title: `บัตร Wise ในญี่ปุ่น 2026: ค่าธรรมเนียม ATM โควต้าฟรี และตู้ที่ใช้ได้${EN}` },
+    { href: "/th/guides/money/wise-card-japan", title: "บัตร Wise ใช้ที่ญี่ปุ่นได้ไหม 2026: กดเงิน ATM 7-Eleven ค่าธรรมเนียม" },
     { href: "/guides/money/revolut-card-japan", title: `ใช้ Revolut ในญี่ปุ่นได้ไหม? ค่าธรรมเนียมและ ATM 2026${EN}` },
     { href: "/th/guides/money/best-travel-card-japan", title: "บัตรเที่ยวญี่ปุ่น บัตรไหนดี 2026: ออสเตรเลีย อังกฤษ อเมริกา" },
     { href: "/guides/money/atms-in-japan", title: `ATM ในญี่ปุ่น: บัตรต่างประเทศและค่าธรรมเนียม 2026${EN}` },

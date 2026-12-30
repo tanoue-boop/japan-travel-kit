@@ -235,7 +235,7 @@ const copy: YenCopy = {
           <>
             네. Wise 카드로 세븐일레븐의 세븐은행 ATM과 유초은행에서 엔화를 인출할 수 있으며, 월 무료 한도(카드 국가에 따라 250 USD,
             GBP, EUR 또는 400 AUD)까지 무료, 초과분은 2.69%입니다({D.wise} 확인). 국가별 한도는{" "}
-            <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>일본에서 Wise 카드(영어)</Link>에 있습니다. 일본 ATM 자체
+            <Link href="/ko/guides/money/wise-card-japan" style={L}>일본에서 Wise 카드</Link>에 있습니다. 일본 ATM 자체
             수수료는 별도이며, 아래 ATM 표를 보세요.
           </>
         ),
@@ -504,7 +504,7 @@ const copy: YenCopy = {
       <>
         무료 한도와 초과 수수료는 계좌를 등록한 국가에 따라 다르므로, 수치는 확인한 가이드에 정리했습니다. 한도와 Wise 카드를 받는 일본
         ATM은{" "}
-        <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>일본에서 Wise 카드(영어)</Link>, 다섯 네트워크의 수수료,
+        <Link href="/ko/guides/money/wise-card-japan" style={L}>일본에서 Wise 카드</Link>, 다섯 네트워크의 수수료,
         이용 시간, 한도는{" "}
         <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>일본 ATM 가이드(영어)</Link>에 있습니다. 어떤 카드를 가져가든
         같은 규칙이 있습니다. 신용카드로 현금을 인출하면 현금서비스로 처리되며, 보통 수수료와 첫날부터 붙는 이자가 있습니다. 엔화는
@@ -612,7 +612,7 @@ const copy: YenCopy = {
     { href: "/guides/money/cash-vs-card-japan", title: "일본 현금 vs 카드 2026(영어)" },
     { href: "/guides/money/atms-in-japan", title: "일본 ATM: 해외 발급 카드와 수수료 2026(영어)" },
     { href: "/ko/guides/money/japan-travel-budget", title: "일본 여행 경비 하루 얼마? 2026 하루 예산·교통비 정리" },
-    { href: "/guides/money/wise-card-japan", title: "일본에서 Wise 카드 2026: ATM 수수료와 무료 한도(영어)" },
+    { href: "/ko/guides/money/wise-card-japan", title: "와이즈 카드 일본 2026: 세븐일레븐 ATM 수수료·무료 한도" },
     { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 추천 2026: 스이카·파스모·이코카" },
     { href: "/guides/money/tax-free-shopping-japan", title: "일본 면세 쇼핑 2026: ¥5,000 규칙과 새 공항 환급(영어)" },
     { href: "/guides/money", title: "일본 돈·결제 가이드 전체(영어)" },

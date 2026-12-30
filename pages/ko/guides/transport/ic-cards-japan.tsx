@@ -933,8 +933,8 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
           <p className={styles.bodyText}>
             앱을 쓰면 실물 카드의 현금 충전 규칙을 피할 수 있습니다. 스마트폰의 Suica는 지갑 앱에 등록한 결제 카드로
             충전합니다. 그 카드가 Wise 카드라면{" "}
-            <Link href="/guides/money/wise-card-japan" style={linkStyle}>
-              일본에서 Wise 카드 쓰기 가이드(영어)
+            <Link href="/ko/guides/money/wise-card-japan" style={linkStyle}>
+              일본에서 Wise 카드 쓰기 가이드
             </Link>
             에서 환전 수수료와 무료 ATM 인출 한도를 확인하세요.
           </p>

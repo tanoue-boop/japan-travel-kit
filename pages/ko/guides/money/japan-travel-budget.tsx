@@ -682,7 +682,7 @@ const copy: JapanTravelBudgetCopy = {
   wise: (
     <>
       Wise 카드로 현금을 인출한다면{" "}
-      <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>세븐일레븐 ATM에서 Wise 카드 쓰기{EN}</Link> 가이드에 월 수수료 무료 인출 한도(250
+      <Link href="/ko/guides/money/wise-card-japan" style={L}>세븐일레븐 ATM에서 Wise 카드 쓰기</Link> 가이드에 월 수수료 무료 인출 한도(250
       GBP, EUR 또는 USD)와 세븐은행의 1회 인출 한도 ¥100,000을 정리했습니다.
     </>
   ),

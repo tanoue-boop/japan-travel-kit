@@ -230,7 +230,7 @@ const copy: WiseVsRevolutCopy = {
         ¥30,000）、日本郵政銀行 ¥50,000。哪些 ATM 網路接受海外發行的卡片，請看{" "}
         <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>日本 ATM 指南{EN}</Link>；依免費額度決定提領金額，請看{" "}
         <Link href="/zh-tw/guides/money/how-much-yen-to-bring-japan" style={L}>去日本要換多少日幣</Link>。美國、澳洲與日本發行的 Wise 卡免費額度，請看{" "}
-        <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>在日本使用 Wise 卡{EN}</Link>。
+        <Link href="/zh-tw/guides/money/wise-card-japan" style={L}>在日本使用 Wise 卡</Link>。
       </>,
     ],
     sources: (
@@ -337,7 +337,7 @@ const copy: WiseVsRevolutCopy = {
     cta: "查看 Klook eSIM →",
   },
   related: [
-    { href: "/guides/money/wise-card-japan", title: `在日本使用 Wise 卡 2026：ATM 手續費、免費額度與可用 ATM${EN}` },
+    { href: "/zh-tw/guides/money/wise-card-japan", title: "Wise 卡在日本好用嗎？2026 7-Eleven ATM 提款手續費與免費額度" },
     { href: "/guides/money/revolut-card-japan", title: `在日本能用 Revolut 嗎？手續費與 ATM 2026${EN}` },
     { href: "/zh-tw/guides/money/best-travel-card-japan", title: "日本旅遊信用卡推薦 2026：澳洲、英國、美國怎麼選" },
     { href: "/guides/money/atms-in-japan", title: `日本 ATM：海外發行卡片與手續費 2026${EN}` },

@@ -215,7 +215,7 @@ const copy: YenCopy = {
         para: (
           <>
             ได้ บัตร Wise กดเงินเยนได้ที่ ATM ของ Seven Bank ใน 7-Eleven และที่ Japan Post Bank ฟรีถึงวงเงินรายเดือน (250 USD, GBP หรือ EUR หรือ 400 AUD ตามประเทศของบัตร) และคิด 2.69% ของส่วนที่เกิน ตรวจสอบเมื่อ {D.wise} วงเงินแยกตามประเทศอยู่ใน{" "}
-            <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>บัตร Wise ในญี่ปุ่น (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/money/wise-card-japan" style={L}>บัตร Wise ในญี่ปุ่น</Link>{" "}
             ค่าธรรมเนียมของตู้ ATM ญี่ปุ่นคิดแยก ดูตาราง ATM ด้านล่าง
           </>
         ),
@@ -427,7 +427,7 @@ const copy: YenCopy = {
     after: (
       <>
         วงเงินฟรีและค่าธรรมเนียมส่วนที่เกินต่างกันตามประเทศที่ลงทะเบียนบัญชี ตัวเลขจึงอยู่ในคู่มือที่ตรวจสอบไว้:{" "}
-        <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>บัตร Wise ในญี่ปุ่น (ภาษาอังกฤษ)</Link>{" "}
+        <Link href="/th/guides/money/wise-card-japan" style={L}>บัตร Wise ในญี่ปุ่น</Link>{" "}
         สำหรับวงเงินและ ATM ญี่ปุ่นที่รับบัตร และ{" "}
         <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>ATM ในญี่ปุ่น (ภาษาอังกฤษ)</Link>{" "}
         สำหรับค่าธรรมเนียม เวลาให้บริการ และวงเงินของ 5 เครือข่าย กฎข้อหนึ่งใช้ได้ไม่ว่าจะพกบัตรอะไร: การกดเงินสดด้วยบัตรเครดิตคือการเบิกเงินสดล่วงหน้า ซึ่งปกติมีค่าธรรมเนียมและดอกเบี้ยตั้งแต่วันแรก ให้กดเงินเยนด้วยบัตรเดบิต
@@ -510,7 +510,7 @@ const copy: YenCopy = {
     { href: "/guides/money/cash-vs-card-japan", title: "เงินสดหรือบัตรในญี่ปุ่น 2026 (ภาษาอังกฤษ)" },
     { href: "/guides/money/atms-in-japan", title: "ATM ในญี่ปุ่น: บัตรต่างประเทศและค่าธรรมเนียม 2026 (ภาษาอังกฤษ)" },
     { href: "/th/guides/money/japan-travel-budget", title: "เที่ยวญี่ปุ่น งบเท่าไหร่ 2026: ค่าใช้จ่ายต่อวันและค่าเดินทาง" },
-    { href: "/guides/money/wise-card-japan", title: "บัตร Wise ในญี่ปุ่น 2026: ค่าธรรมเนียม ATM และวงเงินฟรี (ภาษาอังกฤษ)" },
+    { href: "/th/guides/money/wise-card-japan", title: "บัตร Wise ใช้ที่ญี่ปุ่นได้ไหม 2026: กดเงิน ATM 7-Eleven ค่าธรรมเนียม" },
     { href: "/th/guides/transport/ic-cards-japan", title: "บัตร IC ญี่ปุ่น 2026: Suica, PASMO และ ICOCA" },
     { href: "/guides/money/tax-free-shopping-japan", title: "ช้อปปลอดภาษีในญี่ปุ่น 2026: กฎ ¥5,000 และการคืนภาษีที่สนามบินแบบใหม่ (ภาษาอังกฤษ)" },
     { href: "/guides/money", title: "คู่มือเงินและการชำระเงินในญี่ปุ่นทั้งหมด (ภาษาอังกฤษ)" },

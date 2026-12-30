@@ -381,7 +381,7 @@ const copy: JapanTravelBudgetCopy = {
       <>任何預算都承擔不了的，是沒有保險的醫療費用：JNTO 說明沒有旅遊保險的旅客可能須支付全額，公布的兩個案例分別為 750 萬日圓與 1,000 萬日圓。日本是否要求投保、保費多少，請看<Link href="/zh-tw/guides/money/japan-travel-insurance" style={L}>去日本旅遊需要投保旅平險嗎？</Link>。</>,
     ],
   },
-  wise: <>用 Wise 卡提領現金？<Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>在 7-Eleven ATM 使用 Wise 卡{EN}</Link>指南說明每月免費額度（250 GBP、EUR 或 USD）與 Seven 銀行每次提領上限 ¥100,000。</>,
+  wise: <>用 Wise 卡提領現金？<Link href="/zh-tw/guides/money/wise-card-japan" style={L}>在 7-Eleven ATM 使用 Wise 卡</Link>指南說明每月免費額度（250 GBP、EUR 或 USD）與 Seven 銀行每次提領上限 ¥100,000。</>,
   faqHeading: "日本自由行預算常見問題",
   faq,
   related: [

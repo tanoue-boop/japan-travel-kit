@@ -1015,6 +1015,15 @@ const SEARCH_TERMS = {
     ko: "일본 eSIM 설정 방법",
     th: "วิธีตั้งค่า eSIM ญี่ปุ่น",
   },
+  // Added 2026-12-31 (TR03): the Wise-card question, checked 30 Dec 2026: 와이즈 카드 일본 / 세븐일레븐 ATM
+  // 수수료 (card-gorilla, okinawaobaksa, myrealtrip — the brand in Hangul), Wise 卡在日本 / 提款 / 手續費 (ANA zh/hk,
+  // Expatica zh), Wise 卡在日本能用吗 / 取现 (wise.com/zh-cn help, Expatica zh), บัตร Wise ใช้ที่ญี่ปุ่น (Thai results).
+  "/guides/money/wise-card-japan": {
+    "zh-tw": "Wise 卡在日本",
+    "zh-cn": "Wise 卡在日本能用吗",
+    ko: "와이즈 카드 일본",
+    th: "บัตร Wise ใช้ที่ญี่ปุ่น",
+  },
   "/guides/money/wise-vs-revolut-japan": {
     "zh-tw": "Wise vs Revolut 日本旅遊",
     "zh-cn": "Wise 和 Revolut 哪个好",

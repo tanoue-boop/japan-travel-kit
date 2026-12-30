@@ -212,7 +212,7 @@ const copy: YenCopy = {
         para: (
           <>
             可以。Wise 卡可在 7-Eleven 的 Seven 銀行 ATM 與日本郵政銀行提領日幣，每月免費額度內（依卡片國家為 250 USD、GBP、EUR 或 400 AUD）免費，超過部分 2.69%，於{D.wise}確認；各國額度請見
-            <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>日本使用 Wise 卡（英文）</Link>。日本機台本身的手續費另計，請見下方 ATM 表。
+            <Link href="/zh-tw/guides/money/wise-card-japan" style={L}>日本使用 Wise 卡</Link>。日本機台本身的手續費另計，請見下方 ATM 表。
           </>
         ),
       },
@@ -428,7 +428,7 @@ const copy: YenCopy = {
     after: (
       <>
         免費額度與超過後的費用依帳戶註冊國家而不同，因此數字整理在確認過的攻略中：額度與哪些日本 ATM 接受 Wise 卡，請見
-        <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>日本使用 Wise 卡（英文）</Link>；五個網路的手續費、營業時間與上限，請見
+        <Link href="/zh-tw/guides/money/wise-card-japan" style={L}>日本使用 Wise 卡</Link>；五個網路的手續費、營業時間與上限，請見
         <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>日本 ATM 攻略（英文）</Link>。無論帶什麼卡，都有一條規則：用信用卡提領現金屬於預借現金，通常有手續費，而且從第一天起計息。日幣請用簽帳金融卡提領。
       </>
     ),
@@ -507,7 +507,7 @@ const copy: YenCopy = {
     { href: "/guides/money/cash-vs-card-japan", title: "日本現金與信用卡 2026（英文）" },
     { href: "/guides/money/atms-in-japan", title: "日本 ATM：海外發行卡與手續費 2026（英文）" },
     { href: "/zh-tw/guides/money/japan-travel-budget", title: "日本自由行預算一天多少？2026 日本旅遊費用・交通費整理" },
-    { href: "/guides/money/wise-card-japan", title: "日本使用 Wise 卡 2026：ATM 手續費與免費額度（英文）" },
+    { href: "/zh-tw/guides/money/wise-card-japan", title: "Wise 卡在日本好用嗎？2026 7-Eleven ATM 提款手續費與免費額度" },
     { href: "/zh-tw/guides/transport/ic-cards-japan", title: "日本交通 IC 卡 2026：Suica、PASMO 與 ICOCA" },
     { href: "/guides/money/tax-free-shopping-japan", title: "日本免稅購物 2026：¥5,000 門檻與新的機場退稅（英文）" },
     { href: "/guides/money", title: "日本的錢與付款攻略總覽（英文）" },

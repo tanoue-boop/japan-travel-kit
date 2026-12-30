@@ -93,7 +93,7 @@ const copy: TravelCardCopy = {
         </strong>{" "}
         모든 결제 단말기와 ATM에서 엔화(JPY)를 선택하세요. 일본 ATM 운영사의 자체 수수료(유초은행은 일부 해외 발급 카드에 1회 ¥220)는 본인 카드의
         수수료와 별개입니다. Wise, Starling, 유초은행의 수수료 및 한도 정보는 2026년 12월 7일에 다시 확인했습니다. 각 카드에 대한 자세한 내용은{" "}
-        <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>일본에서 Wise 카드(영어)</Link>와{" "}
+        <Link href="/ko/guides/money/wise-card-japan" style={L}>일본에서 Wise 카드</Link>와{" "}
         <Link href="/guides/money/revolut-card-japan" hrefLang="en" style={L}>일본에서 Revolut(영어)</Link> 가이드(Revolut 가이드는
         플랜별 무료 ATM 한도를 정리)를, 두 카드의 비교 정보는{" "}
         <Link href="/ko/guides/money/wise-vs-revolut-japan" style={L}>일본 여행 Wise vs Revolut</Link>를 보세요. 열차와 버스 요금을 결제할 수 있는 교통카드(Suica, PASMO, ICOCA)는{" "}
@@ -227,7 +227,7 @@ const copy: TravelCardCopy = {
         suits: "대부분의 여행자, 특히 미국, 유로존, 호주에서 오는 여행자.",
         more: (
           <>
-            자세히: <Link href="/guides/money/wise-card-japan" hrefLang="en" style={L}>일본에서 Wise 카드: ATM 수수료와 무료 한도(영어)</Link>.
+            자세히: <Link href="/ko/guides/money/wise-card-japan" style={L}>일본에서 Wise 카드: ATM 수수료와 무료 한도</Link>.
           </>
         ),
       },
@@ -560,7 +560,7 @@ const copy: TravelCardCopy = {
   related: [
     { href: "/ko/guides/money/wise-vs-revolut-japan", title: "와이즈 레볼루트 비교 2026: 일본 여행 트래블카드" },
     { href: "/ko/guides/money/best-travel-insurance-japan", title: "일본 여행자 보험 추천 2026: 가격·보장 비교" },
-    { href: "/guides/money/wise-card-japan", title: "일본에서 Wise 카드 2026: ATM 수수료와 무료 한도(영어)" },
+    { href: "/ko/guides/money/wise-card-japan", title: "와이즈 카드 일본 2026: 세븐일레븐 ATM 수수료·무료 한도" },
     { href: "/guides/money/cash-vs-card-japan", title: "일본 현금 vs 카드 2026(영어)" },
     { href: "/guides/money/atms-in-japan", title: "일본 ATM: 해외 발급 카드와 수수료 2026(영어)" },
     { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 추천 2026: 스이카·파스모·이코카" },
