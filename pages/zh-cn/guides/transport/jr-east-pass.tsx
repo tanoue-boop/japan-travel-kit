@@ -57,6 +57,8 @@ const H1 = "JR东日本Pass 2026：¥35,000 值不值？JR东日本铁路周游�
 const DESC =
   "JR东日本Pass（JR东日本铁路周游券）连续5天¥35,000、10天¥50,000，可坐东北・上越・北陆新干线到新青森、新潟、上越妙高。东京⇄新青森往返就回本，只往返仙台不划算。";
 
+// R01 (30 Dec 2026): synced with the English page — price section first (JrEastPassExtras part="price"), one
+// affiliate button before the first H2, pass comparison with child prices and days, price FAQ; title unchanged.
 // R02 (16 Dec 2026): coverage (✓/✗/extra), break-even and JR East-South Hokkaido tables from
 // components/JrEastPassExtras.tsx (same figures as the English page), opening answer and FAQ synced.
 const CHECKED_ISO = "2026-12-16";
@@ -94,22 +96,12 @@ const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const textLink = { color: "var(--text)", fontWeight: 600 } as const;
 const noteStyle = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
 
-const priceRows = [
-  { item: "连续 5 天", adult: PASS_5, child: "¥17,500", note: "从你选择的日期开始。" },
-  { item: "连续 10 天", adult: PASS_10, child: "¥25,000", note: "仅比 5 天券贵 ¥15,000。" },
-  {
-    item: "0–5 岁",
-    adult: "—",
-    child: "免费",
-    note: "根据 Klook 商品页面的说明，未满 6 岁且不单独占用座位的儿童可免费乘车。",
-  },
-  {
-    item: "购买资格",
-    adult: "持外国护照者",
-    child: "—",
-    note: "JR 东日本只向持非日本护照的旅客销售，领取时请携带护照原件。",
-  },
-];
+// R01 (30 Dec 2026): same columns and official sources as the English page (price adult / child, days, area).
+const COMPARE_CHECKED_ISO = "2026-12-30";
+const WIDE_OFFICIAL_URL = "https://www.jreast.co.jp/en/multi/pass/tokyowidepass.html";
+const HOKKAIDO_OFFICIAL_URL = "https://www.jreast.co.jp/en/multi/pass/easthokkaido.html";
+const ARCH_OFFICIAL_URL = "https://www.jreast.co.jp/en/multi/pass/hokurikuarch.html";
+const JRP_OFFICIAL_URL = "https://japanrailpass.net/en/purchase/price/";
 
 /** 旧地区周游券与新周游券（第一行为结论）。 */
 const areaRows = [
@@ -260,25 +252,36 @@ const worthRows = [
 const passRows = [
   {
     pass: "JR东日本铁路周游券",
-    price: `${PASS_5}（5 天）/ ${PASS_10}（10 天）`,
+    price: `${PASS_5} / ${PASS_10}（儿童 ¥17,500／¥25,000）`,
+    days: "连续 5 天或 10 天",
     covers: "JR 东日本全线，含东北、上越、秋田、山形新干线与到上越妙高的北陆新干线",
     pick: "超出东京一日游范围，前往东北、新潟或长野",
   },
   {
     pass: "JR东京广域周游券",
-    price: "¥16,000（3 天）",
+    price: "¥16,000（儿童 ¥8,000）",
+    days: "连续 3 天",
     covers: "关东一带的 JR 东日本，加上到河口湖的富士急行、轻井泽与 GALA汤泽",
     pick: "以东京为住宿地点，安排两三次一日游",
   },
   {
+    pass: "JR东日本・南北海道铁路周游券",
+    price: "¥40,000（儿童 ¥20,000）",
+    days: "连续 6 天",
+    covers: "JR 东日本，加上北海道新干线与到函馆、札幌、小樽的 JR 北海道",
+    pick: "从东北继续前往函馆或札幌",
+  },
+  {
     pass: "北陆拱型铁路周游券",
-    price: "¥35,000（7 天）",
+    price: "¥35,000（儿童 ¥17,500）",
+    days: "连续 7 天",
     covers: "经北陆新干线的东京–金泽–大阪",
     pick: "从东京经金泽前往关西",
   },
   {
     pass: "JAPAN RAIL PASS（全国版）",
-    price: "¥53,000 / ¥84,000 / ¥105,000（7 / 14 / 21 天）",
+    price: "在线 ¥50,000 / ¥80,000 / ¥100,000（儿童 ¥25,000 / ¥40,000 / ¥50,000）",
+    days: "连续 7、14 或 21 天",
     covers: "全国 JR，含东海道与北海道新干线（希望号、瑞穗号需另付费）",
     pick: "同时去东日本和西日本的行程",
   },
@@ -310,7 +313,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "JR东日本Pass 2026 年多少钱？值不值？",
-    a: "新的 JR东日本Pass（JR东日本铁路周游券）连续 5 天 ¥35,000（儿童 ¥17,500），连续 10 天 ¥50,000（儿童 ¥25,000），自 2026 年 3 月 14 日起销售。东京 ⇄ 新青森往返单买 ¥35,820，已超过 5 天券；只往返东京 ⇄ 仙台（¥22,860）则不划算。它取代了东北地区周游券（5 天 ¥30,000）和长野、新潟地区周游券（¥27,000），两者已于 2026 年 3 月 13 日停售。2026 年 12 月 16 日核实。",
+    a: "JR东日本Pass（JR东日本铁路周游券）连续 5 天 ¥35,000（每天 ¥7,000；6–11 岁儿童 ¥17,500），连续 10 天 ¥50,000（每天 ¥5,000；儿童 ¥25,000）。不需要指定席的未满 6 岁儿童不用买券，没有学生优惠。东京 ⇄ 新青森或秋田新干线往返 1 次，或仙台、新潟往返 2 次，车票就比 5 天券贵；只往返东京 ⇄ 仙台一次（¥22,860）则不划算。它取代了东北地区周游券（5 天 ¥30,000）和长野、新潟地区周游券（¥27,000），两者已于 2026 年 3 月 13 日停售。2026 年 12 月 30 日核实。",
   },
   {
     q: "东京到青森用JR东日本铁路周游券划算吗？",
@@ -391,7 +394,7 @@ export default function ZhCnJrEastPassPage({ updated }: { updated: PageUpdated }
             自 2026 年 3 月起，一张周游券即可畅游东日本。本文介绍 JR 东日本铁路周游券的价格、适用范围，以及哪些行程更适合使用东京广域周游券或 JR Pass。
           </p>
           <div className={styles.heroBadges}>
-            {[`${CHECKED}核实价格`, "JR 东日本官方票价", "新旧周游券对比"].map((t) => (
+            {[`${dateLabel(COMPARE_CHECKED_ISO, LOCALE)}核实价格`, "JR 东日本官方票价", "新旧周游券对比"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -427,7 +430,7 @@ export default function ZhCnJrEastPassPage({ updated }: { updated: PageUpdated }
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR东日本Pass（JR东日本铁路周游券）</strong>连续 5 天 <strong>{PASS_5}</strong>、10 天 <strong>{PASS_10}</strong>（儿童 ¥17,500／¥25,000），可乘坐 JR 东日本所有列车的普通车厢：新干线最远到<strong>新青森、秋田、新庄、新潟、上越妙高</strong>（含轻井泽、长野），JR・东武直通特急到日光、鬼怒川温泉，线路图边缘到松本、伊东、铫子。<strong>不含</strong>东海道・北海道新干线、伊豆急行、富士急行、地铁和高速巴士，绿色车厢需另付费。东京 ⇄ 新青森往返（车票 ¥35,820）或东京 → 仙台 → 新青森一圈（{LOOP_TOTAL}）划算，只往返东京 ⇄ 仙台（¥22,860）或东京 ⇄ 长野（¥16,500）则不划算。{CHECKED}核实。
+              <strong>JR东日本Pass（JR东日本铁路周游券）</strong>连续 5 天 <strong>{PASS_5}</strong>（每天 ¥7,000）、10 天 <strong>{PASS_10}</strong>（每天 ¥5,000），6–11 岁儿童 ¥17,500／¥25,000，不需要指定席的未满 6 岁儿童免费。光是东京 ⇄ 新青森往返（车票 ¥35,820）或东京 → 仙台 → 新青森一圈（{LOOP_TOTAL}）就比 5 天券贵，只往返东京 ⇄ 仙台（¥22,860）或东京 ⇄ 长野（¥16,500）一次则不划算。可乘坐 JR 东日本所有列车的普通车厢：新干线最远到<strong>新青森、秋田、新庄、新潟、上越妙高</strong>（含轻井泽、长野），JR・东武直通特急到日光、鬼怒川温泉，线路图边缘到松本、伊东、铫子。<strong>不含</strong>东海道・北海道新干线、伊豆急行、富士急行、地铁和高速巴士，绿色车厢需另付费。{dateLabel(COMPARE_CHECKED_ISO, LOCALE)}核实。
             </p>
             <p className={styles.verdictText}>
               自 2026 年 3 月 14 日起，这是一张覆盖整个 JR 东日本区域的周游券，取代了<strong>东北地区周游券（{OLD_TOHOKU}）和长野、新潟地区周游券（{OLD_NAGANO}）</strong>（两者已于 2026 年 3 月 13 日停售）。成田特快和东京单轨电车也包含在内（不用周游券时成田、羽田到东京的票价，请看<Link href="/zh-cn/guides/transport/tokyo-airport-transfer" style={textLink}>成田机场到东京交通</Link>）。这张周游券适合前往东北地区旅游或长途铁路出行；如果以东京为住宿地点，安排 3 天的关东一日游，¥16,000 的<Link href="/zh-cn/guides/transport/tokyo-wide-pass" style={textLink}>JR东京广域周游券</Link>更便宜；如果要走遍全日本，则选 7 天 ¥53,000 的 JR Pass。
@@ -436,38 +439,14 @@ export default function ZhCnJrEastPassPage({ updated }: { updated: PageUpdated }
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
                 在 Klook 查看 JR东日本铁路周游券 →
               </KlookLink>
-              <KlookLink href={WIDE_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
-                查看 JR东京广域周游券 →
-              </KlookLink>
             </div>
           </div>
         </div>
 
-        <EsimCtaTop />
-
+        {/* R01 (30 Dec 2026): price first, shared with the English page. */}
+        <JrEastPassExtras locale="zh-cn" part="price" />
         <JrEastPassExtras locale="zh-cn" part="cover" />
         <JrEastPassExtras locale="zh-cn" part="worth" />
-
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>价格</span>
-          <h2 className={styles.sectionTitle}>JR东日本铁路周游券 2026 年多少钱？</h2>
-          <p className={styles.bodyText}>
-            连续 5 天 {PASS_5}，10 天 {PASS_10}，这是 JR 东日本自 2026 年 3 月 14 日起实行的新周游券价格。6–11 岁儿童半价。
-          </p>
-          <Table head={["周游券", "成人", "儿童（6–11 岁）", "备注"]}>
-            {priceRows.map((row) => (
-              <tr key={row.item}>
-                <td className={styles.tdProvider}>{row.item}</td>
-                <td className={styles.tdPrice}>{row.adult}</td>
-                <td style={{ fontSize: "0.88rem" }}>{row.child}</td>
-                <td style={{ fontSize: "0.85rem" }}>{row.note}</td>
-              </tr>
-            ))}
-          </Table>
-          <p className={styles.bodyText} style={noteStyle}>
-            最近核实日期：{CHECKED_ISO}——<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/eastpass.html</a> 与 JR 东日本 2026 年 1 月 28 日的新闻稿（<a href={PRESS_URL} target="_blank" rel="noopener noreferrer">0128_pass_en.pdf</a>）。未满 6 岁儿童的乘车规定以 Klook 商品页面的说明为准。
-          </p>
-        </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>新旧对比</span>
@@ -598,18 +577,19 @@ export default function ZhCnJrEastPassPage({ updated }: { updated: PageUpdated }
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>比较</span>
           <h2 className={styles.sectionTitle}>JR东日本铁路周游券、东京广域周游券与 JR Pass 比较</h2>
-          <Table head={["周游券", "价格（成人）", "适用范围", "适合谁"]}>
+          <Table head={["周游券", "价格（成人／儿童）", "天数", "适用范围", "适合谁"]}>
             {passRows.map((row) => (
               <tr key={row.pass}>
                 <td className={styles.tdProvider}>{row.pass}</td>
                 <td className={styles.tdPrice} style={{ fontSize: "0.85rem" }}>{row.price}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.days}</td>
                 <td style={{ fontSize: "0.85rem" }}>{row.covers}</td>
                 <td style={{ fontSize: "0.85rem" }}>{row.pick}</td>
               </tr>
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            JR东日本铁路周游券于 {CHECKED}核实；东京广域周游券依据我们的<Link href="/zh-cn/guides/transport/tokyo-wide-pass" style={textLink}>JR东京广域周游券攻略</Link>（{WIDE_CHECKED}）；2026 年 10 月 1 日起海外代理商的 JAPAN RAIL PASS 价格依据<Link href="/zh-cn/guides/transport/jr-pass-guide" style={textLink}>JR Pass 攻略</Link>。
+            最近核实日期：{COMPARE_CHECKED_ISO}——官方页面：<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR EAST PASS</a>、<a href={WIDE_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR TOKYO Wide Pass</a>、<a href={HOKKAIDO_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR East-South Hokkaido Rail Pass</a>、<a href={ARCH_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">Hokuriku Arch Pass</a>、<a href={JRP_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JAPAN RAIL PASS</a>（海外代理商 ¥53,000 / ¥84,000 / ¥105,000）。线路图和一日游请看<Link href="/zh-cn/guides/transport/tokyo-wide-pass" style={textLink}>JR东京广域周游券攻略</Link>和<Link href="/zh-cn/guides/transport/jr-pass-guide" style={textLink}>JR Pass 攻略</Link>。
           </p>
         </section>
 
@@ -652,6 +632,8 @@ export default function ZhCnJrEastPassPage({ updated }: { updated: PageUpdated }
             可以。普通车厢指定席已包含在周游券内，不另收费。请在上车前到指定席售票机或 JR 售票处取得指定席券。绿色车厢和 GranClass 需另付费用。
           </p>
         </section>
+
+        <EsimCtaTop />
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>一日游</span>

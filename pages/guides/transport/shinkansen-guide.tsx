@@ -771,9 +771,9 @@ export default function ShinkansenGuidePage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
             The Tokaido Shinkansen (Tokyo–Osaka) is the world&apos;s busiest high-speed rail corridor and the most useful line for most tourist itineraries.
             The Tohoku Shinkansen connects Tokyo to Sendai, Aomori, and — via the Hokkaido Shinkansen — Sapporo. For
-            the Tohoku, Joetsu and Hokuriku (to Joetsumyoko) lines, the ¥35,000 5-day{" "}
-            <Link href="/guides/transport/jr-east-pass" style={{ color: "var(--red)", fontWeight: 600 }}>JR East Pass</Link>{" "}
-            covers all three.
+            the Tohoku, Joetsu and Hokuriku (to Joetsumyoko) lines, the{" "}
+            <Link href="/guides/transport/jr-east-pass" style={{ color: "var(--red)", fontWeight: 600 }}>JR East Pass, which costs ¥35,000 for 5 days</Link>,{" "}
+            covers all three; one Tokyo ⇄ Shin-Aomori return (¥35,820 on single tickets) already costs more.
           </p>
         </section>
 

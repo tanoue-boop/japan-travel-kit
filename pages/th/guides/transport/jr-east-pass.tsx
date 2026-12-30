@@ -54,6 +54,8 @@ const H1 = TITLE;
 const DESC =
   "JR East Pass 5 วัน ¥35,000 / 10 วัน ¥50,000 ใช้ทั่วโทโฮคุ นากาโนะ นีงาตะ คุ้มไหม";
 
+// R01 (30 Dec 2026): synced with the English page — price section first (JrEastPassExtras part="price"), one
+// affiliate button before the first H2, pass comparison with child prices and days, price FAQ; title unchanged.
 // R02 (16 Dec 2026): coverage (✓/✗/extra), break-even and JR East-South Hokkaido tables from
 // components/JrEastPassExtras.tsx (same figures as the English page), opening answer and FAQ synced.
 const CHECKED_ISO = "2026-12-16";
@@ -91,22 +93,12 @@ const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const textLink = { color: "var(--text)", fontWeight: 600 } as const;
 const noteStyle = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
 
-const priceRows = [
-  { item: "5 วันติดต่อกัน", adult: PASS_5, child: "¥17,500", note: "เริ่มนับระยะเวลาใช้งานจากวันที่เลือก" },
-  { item: "10 วันติดต่อกัน", adult: PASS_10, child: "¥25,000", note: "แพงกว่าพาส 5 วันเพียง ¥15,000" },
-  {
-    item: "เด็ก 0–5 ปี",
-    adult: "—",
-    child: "ฟรี",
-    note: "หน้าจองของ Klook ระบุว่าเด็กอายุต่ำกว่า 6 ปีที่ไม่ใช้ที่นั่งแยกสามารถเดินทางได้ฟรี",
-  },
-  {
-    item: "คุณสมบัติของผู้ซื้อ",
-    adult: "ผู้ถือหนังสือเดินทางต่างชาติ",
-    child: "—",
-    note: "JR East ขายให้เฉพาะผู้ถือหนังสือเดินทางที่ไม่ใช่ของญี่ปุ่น ต้องนำหนังสือเดินทางฉบับจริงไปรับพาส",
-  },
-];
+// R01 (30 Dec 2026): same columns and official sources as the English page (price adult / child, days, area).
+const COMPARE_CHECKED_ISO = "2026-12-30";
+const WIDE_OFFICIAL_URL = "https://www.jreast.co.jp/en/multi/pass/tokyowidepass.html";
+const HOKKAIDO_OFFICIAL_URL = "https://www.jreast.co.jp/en/multi/pass/easthokkaido.html";
+const ARCH_OFFICIAL_URL = "https://www.jreast.co.jp/en/multi/pass/hokurikuarch.html";
+const JRP_OFFICIAL_URL = "https://japanrailpass.net/en/purchase/price/";
 
 /** พาสสำหรับแต่ละภูมิภาคที่เลิกขายแล้ว เทียบกับพาสใหม่ — แถวแรกคือข้อสรุป */
 const areaRows = [
@@ -267,25 +259,36 @@ const worthRows = [
 const passRows = [
   {
     pass: "JR EAST PASS",
-    price: `${PASS_5} (5 วัน) / ${PASS_10} (10 วัน)`,
+    price: `${PASS_5} / ${PASS_10} (เด็ก ¥17,500 / ¥25,000)`,
+    days: "ต่อเนื่อง 5 หรือ 10 วัน",
     covers: "JR East ทุกสาย รวมชินคันเซ็นโทโฮคุ โจเอ็ตสึ อากิตะ ยามากาตะ และโฮคุริกุถึงโจเอ็ตสึเมียวโค",
     pick: "ไปโทโฮคุ นีงาตะ หรือนากาโนะไกลกว่าการเที่ยวไปกลับจากโตเกียว",
   },
   {
     pass: "JR Tokyo Wide Pass",
-    price: "¥16,000 (3 วัน)",
+    price: "¥16,000 (เด็ก ¥8,000)",
+    days: "ต่อเนื่อง 3 วัน",
     covers: "รถไฟ JR East ในภูมิภาคคันโต รวมถึงรถไฟ Fujikyu ไปคาวากุจิโกะ และเส้นทางไปคารุอิซาวะกับ GALA Yuzawa",
     pick: "พักในโตเกียวแล้วเที่ยวไปกลับ 2–3 วัน",
   },
   {
+    pass: "JR East-South Hokkaido Rail Pass",
+    price: "¥40,000 (เด็ก ¥20,000)",
+    days: "ต่อเนื่อง 6 วัน",
+    covers: "JR East รวมชินคันเซ็นฮอกไกโดและ JR Hokkaido ถึงฮาโกดาเตะ ซัปโปโร และโอตารุ",
+    pick: "เที่ยวโทโฮคุแล้วต่อไปฮาโกดาเตะหรือซัปโปโร",
+  },
+  {
     pass: "Hokuriku Arch Pass",
-    price: "¥35,000 (7 วัน)",
+    price: "¥35,000 (เด็ก ¥17,500)",
+    days: "ต่อเนื่อง 7 วัน",
     covers: "โตเกียว–คานาซาวะ–โอซาก้า ผ่านชินคันเซ็นสายโฮคุริกุ",
     pick: "โตเกียวไปคานาซาวะแล้วต่อไปคันไซ",
   },
   {
     pass: "JAPAN RAIL PASS (ทั่วประเทศ)",
-    price: "¥53,000 / ¥84,000 / ¥105,000 (7 / 14 / 21 วัน)",
+    price: "ออนไลน์ ¥50,000 / ¥80,000 / ¥100,000 (เด็ก ¥25,000 / ¥40,000 / ¥50,000)",
+    days: "ต่อเนื่อง 7, 14 หรือ 21 วัน",
     covers: "JR ทั่วประเทศ รวมชินคันเซ็นโทไกโดและฮอกไกโด (Nozomi และ Mizuho ต้องจ่ายเพิ่ม)",
     pick: "ทริปที่เที่ยวทั้งญี่ปุ่นตะวันออกและตะวันตก",
   },
@@ -317,7 +320,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "JR East Pass ปี 2026 ราคาเท่าไหร่?",
-    a: "JR EAST PASS ใหม่ราคา ¥35,000 สำหรับ 5 วันติดต่อกัน (เด็ก ¥17,500) หรือ ¥50,000 สำหรับ 10 วันติดต่อกัน (เด็ก ¥25,000) วางขายตั้งแต่ 14 มีนาคม 2026 แทนพาสพื้นที่โทโฮคุ (¥30,000 สำหรับ 5 วัน) และพาสพื้นที่นากาโนะ–นีงาตะ (¥27,000) ซึ่งเลิกขายเมื่อ 13 มีนาคม 2026 ตรวจสอบเมื่อ 16 ธันวาคม 2026",
+    a: "JR EAST PASS ราคา ¥35,000 สำหรับ 5 วันติดต่อกัน (วันละ ¥7,000; เด็ก 6–11 ปี ¥17,500) หรือ ¥50,000 สำหรับ 10 วันติดต่อกัน (วันละ ¥5,000; เด็ก ¥25,000) เด็กต่ำกว่า 6 ปีที่ไม่ต้องใช้ที่นั่งจองไม่ต้องซื้อพาส และไม่มีราคานักเรียน ชินคันเซ็นโตเกียว ⇄ ชินอาโอโมริหรืออาคิตะไป-กลับ 1 ครั้ง หรือเซ็นไดหรือนีงาตะ 2 ครั้ง ค่าตั๋วก็แพงกว่าพาส 5 วันแล้ว พาสนี้มาแทนพาสพื้นที่โทโฮคุ (¥30,000 สำหรับ 5 วัน) และพาสพื้นที่นากาโนะ–นีงาตะ (¥27,000) ซึ่งเลิกขายเมื่อ 13 มีนาคม 2026 ตรวจสอบเมื่อ 30 ธันวาคม 2026",
   },
   {
     q: "JR East Pass คุ้มไหมสำหรับโตเกียว–อาโอโมริ?",
@@ -398,7 +401,7 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
             ตั้งแต่เดือนมีนาคม 2026 สามารถเดินทางทั่วญี่ปุ่นตะวันออกได้ด้วยพาสเพียงใบเดียว สรุปราคา JR East Pass เส้นทางที่ใช้ได้ และกรณีที่ Tokyo Wide Pass หรือ JR Pass คุ้มกว่า
           </p>
           <div className={styles.heroBadges}>
-            {[`ตรวจสอบราคาเมื่อ ${CHECKED}`, "ราคาอย่างเป็นทางการจาก JR East", "เปรียบเทียบพาสเดิมกับพาสใหม่"].map((t) => (
+            {[`ตรวจสอบราคาเมื่อ ${dateLabel(COMPARE_CHECKED_ISO, LOCALE)}`, "ราคาอย่างเป็นทางการจาก JR East", "เปรียบเทียบพาสเดิมกับพาสใหม่"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -434,7 +437,7 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR East Pass ราคา</strong> <strong>{PASS_5}</strong> สำหรับ 5 วันติดต่อกัน หรือ <strong>{PASS_10}</strong> สำหรับ 10 วัน (เด็ก ¥17,500 / ¥25,000) ใช้ได้กับรถไฟ JR East ทุกขบวนในตู้ธรรมดา ไปได้ถึง <strong>ชินอาโอโมริ อาคิตะ ชินโจ นีงาตะ และโจเอ็ตสึเมียวโค</strong> ด้วยชินคันเซ็น (รวมคารุอิซาวะและนากาโนะ) ไปนิกโกและคินุงาวะออนเซ็นด้วยรถด่วน JR–Tobu และถึงมัตสึโมโตะ อิโต และโชชิที่ขอบแผนที่ <strong>ไม่ครอบคลุม</strong> ชินคันเซ็นโทไกโดและฮอกไกโด อิซุคิวโค ฟูจิคิว รถไฟใต้ดิน และรถบัสทางด่วน ส่วน Green Car ต้องจ่ายเพิ่ม คุ้มสำหรับโตเกียว ⇄ ชินอาโอโมริไป-กลับ (ตั๋ว ¥35,820) หรือวงโตเกียว → เซ็นได → ชินอาโอโมริ ({LOOP_TOTAL}) แต่ไม่คุ้มสำหรับโตเกียว ⇄ เซ็นได (¥22,860) หรือโตเกียว ⇄ นากาโนะ (¥16,500) ไป-กลับ ตรวจสอบเมื่อ {CHECKED}
+              <strong>JR East Pass ราคา</strong> <strong>{PASS_5}</strong> สำหรับ 5 วันติดต่อกัน (วันละ ¥7,000) หรือ <strong>{PASS_10}</strong> สำหรับ 10 วัน (วันละ ¥5,000) เด็ก 6–11 ปี ¥17,500 / ¥25,000 เด็กต่ำกว่า 6 ปีที่ไม่ต้องใช้ที่นั่งจองไม่ต้องซื้อพาส แค่โตเกียว ⇄ ชินอาโอโมริไป-กลับ (ตั๋ว ¥35,820) หรือวงโตเกียว → เซ็นได → ชินอาโอโมริ ({LOOP_TOTAL}) ก็แพงกว่าพาส 5 วันแล้ว แต่โตเกียว ⇄ เซ็นได (¥22,860) หรือโตเกียว ⇄ นากาโนะ (¥16,500) ไป-กลับครั้งเดียวไม่คุ้ม พาสใช้ได้กับรถไฟ JR East ทุกขบวนในตู้ธรรมดา ไปได้ถึง <strong>ชินอาโอโมริ อาคิตะ ชินโจ นีงาตะ และโจเอ็ตสึเมียวโค</strong> ด้วยชินคันเซ็น (รวมคารุอิซาวะและนากาโนะ) ไปนิกโกและคินุงาวะออนเซ็นด้วยรถด่วน JR–Tobu และถึงมัตสึโมโตะ อิโต และโชชิที่ขอบแผนที่ <strong>ไม่ครอบคลุม</strong> ชินคันเซ็นโทไกโดและฮอกไกโด อิซุคิวโค ฟูจิคิว รถไฟใต้ดิน และรถบัสทางด่วน ส่วน Green Car ต้องจ่ายเพิ่ม ตรวจสอบเมื่อ {dateLabel(COMPARE_CHECKED_ISO, LOCALE)}
             </p>
             <p className={styles.verdictText}>
               ตั้งแต่ 14 มีนาคม 2026 เป็นพาสใบเดียวสำหรับพื้นที่ JR East ทั้งหมด มาแทน <strong>พาสพื้นที่โทโฮคุ ({OLD_TOHOKU}) และพาสพื้นที่นากาโนะ–นีงาตะ ({OLD_NAGANO})</strong> ซึ่งเลิกขายเมื่อ 13 มีนาคม 2026 รวม Narita Express และ Tokyo Monorail ด้วย (ค่าโดยสารจากสนามบินนาริตะและสนามบินฮาเนดะเข้าโตเกียวโดยไม่ใช้พาส ดูได้ใน <Link href="/th/guides/transport/tokyo-airport-transfer" style={textLink}>คู่มือการเดินทางจากสนามบินเข้าโตเกียว</Link>) พาสนี้เหมาะสำหรับการเที่ยวภูมิภาคโทโฮคุและการเดินทางระยะไกล หากพักในโตเกียวและเที่ยวแบบไปเช้าเย็นกลับในภูมิภาคคันโต 3 วัน <Link href="/th/guides/transport/tokyo-wide-pass" style={textLink}>JR Tokyo Wide Pass</Link> ราคา ¥16,000 ถูกกว่า ถ้าเที่ยวทั่วญี่ปุ่น เลือก JR Pass 7 วัน ¥53,000
@@ -443,38 +446,14 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
                 ดู JR East Pass บน Klook →
               </KlookLink>
-              <KlookLink href={WIDE_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
-                ดู JR Tokyo Wide Pass แทน →
-              </KlookLink>
             </div>
           </div>
         </div>
 
-        <EsimCtaTop />
-
+        {/* R01 (30 Dec 2026): price first, shared with the English page. */}
+        <JrEastPassExtras locale="th" part="price" />
         <JrEastPassExtras locale="th" part="cover" />
         <JrEastPassExtras locale="th" part="worth" />
-
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>ราคา</span>
-          <h2 className={styles.sectionTitle}>JR East Pass ปี 2026 ราคาเท่าไหร่?</h2>
-          <p className={styles.bodyText}>
-            {PASS_5} สำหรับ 5 วันติดต่อกัน หรือ {PASS_10} สำหรับ 10 วัน เป็นราคาที่ JR East กำหนดสำหรับพาสใหม่ตั้งแต่ 14 มีนาคม 2026 เด็กอายุ 6–11 ปีจ่ายครึ่งราคา
-          </p>
-          <Table head={["พาส", "ผู้ใหญ่", "เด็ก (6–11 ปี)", "หมายเหตุ"]}>
-            {priceRows.map((row) => (
-              <tr key={row.item}>
-                <td className={styles.tdProvider}>{row.item}</td>
-                <td className={styles.tdPrice}>{row.adult}</td>
-                <td style={{ fontSize: "0.88rem" }}>{row.child}</td>
-                <td style={{ fontSize: "0.85rem" }}>{row.note}</td>
-              </tr>
-            ))}
-          </Table>
-          <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {CHECKED_ISO} — <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/eastpass.html</a> และข่าวประชาสัมพันธ์ของ JR East วันที่ 28 มกราคม 2026 (<a href={PRESS_URL} target="_blank" rel="noopener noreferrer">0128_pass_en.pdf</a>) เงื่อนไขสำหรับเด็กอายุต่ำกว่า 6 ปีอ้างอิงจากหน้าจองของ Klook
-          </p>
-        </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>เปรียบเทียบพาสเดิมกับพาสใหม่</span>
@@ -609,18 +588,19 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>เปรียบเทียบ</span>
           <h2 className={styles.sectionTitle}>JR East Pass เทียบ Tokyo Wide Pass และ JR Pass</h2>
-          <Table head={["พาส", "ราคา (ผู้ใหญ่)", "เส้นทางที่ใช้ได้", "เหมาะกับ"]}>
+          <Table head={["พาส", "ราคา (ผู้ใหญ่ / เด็ก)", "จำนวนวัน", "เส้นทางที่ใช้ได้", "เหมาะกับ"]}>
             {passRows.map((row) => (
               <tr key={row.pass}>
                 <td className={styles.tdProvider}>{row.pass}</td>
                 <td className={styles.tdPrice} style={{ fontSize: "0.85rem" }}>{row.price}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.days}</td>
                 <td style={{ fontSize: "0.85rem" }}>{row.covers}</td>
                 <td style={{ fontSize: "0.85rem" }}>{row.pick}</td>
               </tr>
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            JR EAST PASS ตรวจสอบเมื่อ {CHECKED} Tokyo Wide Pass จาก<Link href="/th/guides/transport/tokyo-wide-pass" style={textLink}>คู่มือ JR Tokyo Wide Pass</Link> ({WIDE_CHECKED}) ราคา JAPAN RAIL PASS จากตัวแทนจำหน่ายต่างประเทศตั้งแต่ 1 ตุลาคม 2026 จาก<Link href="/th/guides/transport/jr-pass-guide" style={textLink}>คู่มือ JR Pass</Link>
+            ตรวจสอบล่าสุด: {COMPARE_CHECKED_ISO} — หน้าทางการของ <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR EAST PASS</a>, <a href={WIDE_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR TOKYO Wide Pass</a>, <a href={HOKKAIDO_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR East-South Hokkaido Rail Pass</a>, <a href={ARCH_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">Hokuriku Arch Pass</a> และ <a href={JRP_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JAPAN RAIL PASS</a> (ตัวแทนต่างประเทศ ¥53,000 / ¥84,000 / ¥105,000) แผนที่และทริปไปเช้าเย็นกลับดูได้ใน<Link href="/th/guides/transport/tokyo-wide-pass" style={textLink}>คู่มือ JR Tokyo Wide Pass</Link> และ<Link href="/th/guides/transport/jr-pass-guide" style={textLink}>คู่มือ JR Pass</Link>
           </p>
         </section>
 
@@ -663,6 +643,8 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
             ได้ พาสรวมที่นั่งแบบระบุที่นั่งในตู้โดยสารชั้นปกติโดยไม่มีค่าใช้จ่ายเพิ่ม ให้รับตั๋วที่นั่งที่เครื่องขายตั๋วแบบระบุที่นั่งหรือเคาน์เตอร์จำหน่ายตั๋วของ JR ก่อนขึ้นรถไฟ ส่วน Green Car และ GranClass ต้องจ่ายค่าธรรมเนียมแยก
           </p>
         </section>
+
+        <EsimCtaTop />
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>เที่ยวไปกลับในวันเดียว</span>

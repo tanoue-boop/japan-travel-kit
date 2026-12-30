@@ -55,6 +55,8 @@ const DESC =
 
 // R02 (16 Dec 2026): coverage (✓/✗/extra), break-even and JR East-South Hokkaido tables from
 // components/JrEastPassExtras.tsx (same figures as the English page), opening answer and FAQ synced.
+// R01 (30 Dec 2026): synced with the English page — price section first (JrEastPassExtras part="price"), one
+// affiliate button before the first H2, pass comparison with child prices and days, price FAQ; title unchanged.
 const CHECKED_ISO = "2026-12-16";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const FIRST_READ = dateLabel("2026-11-03", LOCALE);
@@ -89,23 +91,6 @@ const ESIM_LABEL = "클룩 eSIM 가격 보기 →";
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const textLink = { color: "var(--text)", fontWeight: 600 } as const;
 const noteStyle = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
-
-const priceRows = [
-  { item: "연속 5일", adult: PASS_5, child: "¥17,500", note: "원하는 날짜부터 이용할 수 있습니다." },
-  { item: "연속 10일", adult: PASS_10, child: "¥25,000", note: "5일권과의 가격 차이는 ¥15,000입니다." },
-  {
-    item: "0~5세",
-    adult: "—",
-    child: "무료",
-    note: "클룩 상품 페이지에는 별도의 좌석을 이용하지 않는 6세 미만 어린이는 무료라고 안내되어 있습니다.",
-  },
-  {
-    item: "구매 자격",
-    adult: "외국 여권 소지자",
-    child: "—",
-    note: "JR 동일본은 외국 여권 소지자에게만 판매하며, 수령할 때 여권 원본이 필요합니다.",
-  },
-];
 
 /** 판매가 끝난 지역 패스와 새 패스 — 결론 행이 먼저. */
 const areaRows = [
@@ -253,28 +238,46 @@ const worthRows = [
   },
 ];
 
+// R01 (30 Dec 2026): same columns and official sources as the English page (price adult / child, days, area).
+const COMPARE_CHECKED_ISO = "2026-12-30";
+const WIDE_OFFICIAL_URL = "https://www.jreast.co.jp/en/multi/pass/tokyowidepass.html";
+const HOKKAIDO_OFFICIAL_URL = "https://www.jreast.co.jp/en/multi/pass/easthokkaido.html";
+const ARCH_OFFICIAL_URL = "https://www.jreast.co.jp/en/multi/pass/hokurikuarch.html";
+const JRP_OFFICIAL_URL = "https://japanrailpass.net/en/purchase/price/";
+
 const passRows = [
   {
     pass: "JR 동일본 패스",
-    price: `${PASS_5}(5일) / ${PASS_10}(10일)`,
+    price: `${PASS_5} / ${PASS_10}(어린이 ¥17,500 / ¥25,000)`,
+    days: "연속 5일 또는 10일",
     covers: "도호쿠, 조에쓰, 아키타, 야마가타 신칸센과 조에쓰묘코까지의 호쿠리쿠 신칸센을 포함한 JR 동일본 전 노선",
     pick: "도쿄 당일치기 범위를 넘어 도호쿠, 니가타, 나가노까지 갈 때",
   },
   {
     pass: "JR 도쿄 와이드 패스",
-    price: "¥16,000(3일)",
+    price: "¥16,000(어린이 ¥8,000)",
+    days: "연속 3일",
     covers: "간토 지역의 JR 동일본과 가와구치코까지의 후지큐, 가루이자와, 갈라유자와",
     pick: "도쿄에 묵으며 당일치기를 2~3회 할 때",
   },
   {
+    pass: "JR 동일본·남홋카이도 레일 패스",
+    price: "¥40,000(어린이 ¥20,000)",
+    days: "연속 6일",
+    covers: "JR 동일본과 홋카이도 신칸센, 하코다테·삿포로·오타루까지의 JR 홋카이도",
+    pick: "도호쿠에서 하코다테·삿포로까지 갈 때",
+  },
+  {
     pass: "호쿠리쿠 아치 패스",
-    price: "¥35,000(7일)",
+    price: "¥35,000(어린이 ¥17,500)",
+    days: "연속 7일",
     covers: "호쿠리쿠 신칸센 경유 도쿄–가나자와–오사카",
     pick: "도쿄에서 가나자와를 거쳐 간사이로 갈 때",
   },
   {
     pass: "JAPAN RAIL PASS(전국)",
-    price: "¥53,000 / ¥84,000 / ¥105,000(7 / 14 / 21일)",
+    price: "온라인 ¥50,000 / ¥80,000 / ¥100,000(어린이 ¥25,000 / ¥40,000 / ¥50,000)",
+    days: "연속 7일, 14일, 21일",
     covers: "도카이도, 홋카이도 신칸센을 포함한 전국 JR(노조미, 미즈호는 추가 요금 필요)",
     pick: "동일본과 서일본을 모두 다니는 여행",
   },
@@ -306,7 +309,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "2026년 JR 동일본 패스는 얼마인가요?",
-    a: "새 JR 동일본 패스는 연속 5일 ¥35,000(어린이 ¥17,500), 연속 10일 ¥50,000(어린이 ¥25,000)이며 2026년 3월 14일부터 판매합니다. 판매가 2026년 3월 13일에 끝난 도호쿠 지역 패스(5일 ¥30,000)와 나가노·니가타 지역 패스(¥27,000)를 대신합니다. 2026년 12월 16일 확인.",
+    a: "JR 동일본 패스는 연속 5일 ¥35,000(하루 ¥7,000, 6~11세 어린이 ¥17,500), 연속 10일 ¥50,000(하루 ¥5,000, 어린이 ¥25,000)입니다. 지정석이 필요 없는 6세 미만은 패스가 필요 없고 학생 할인은 없습니다. 도쿄 ⇄ 신아오모리·아키타 신칸센 왕복 1회, 또는 센다이·니가타 왕복 2회면 5일권보다 비쌉니다. 판매가 2026년 3월 13일에 끝난 도호쿠 지역 패스(5일 ¥30,000)와 나가노·니가타 지역 패스(¥27,000)를 대신합니다. 2026년 12월 30일 확인.",
   },
   {
     q: "도쿄–아오모리라면 JR 동일본 패스가 이득인가요?",
@@ -388,7 +391,7 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
             와이드 패스나 JR 패스가 더 나은 경우를 정리했습니다.
           </p>
           <div className={styles.heroBadges}>
-            {[`${CHECKED} 가격 확인`, "JR 동일본 공식 요금", "기존 패스와 신규 패스 비교"].map((t) => (
+            {[`${dateLabel(COMPARE_CHECKED_ISO, LOCALE)} 가격 확인`, "JR 동일본 공식 요금", "기존 패스와 신규 패스 비교"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -424,13 +427,15 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR 동일본 패스</strong>는 연속 5일 <strong>{PASS_5}</strong>, 10일 <strong>{PASS_10}</strong>
-              (어린이 ¥17,500 / ¥25,000)이며, JR 동일본 모든 열차의 보통차를 이용해 신칸센으로{" "}
+              <strong>JR 동일본 패스</strong>는 연속 5일 <strong>{PASS_5}</strong>(하루 ¥7,000), 10일{" "}
+              <strong>{PASS_10}</strong>(하루 ¥5,000)이며, 6~11세 어린이는 ¥17,500 / ¥25,000, 지정석이 필요 없는 6세
+              미만은 무료입니다. 도쿄 ⇄ 신아오모리 왕복(승차권 ¥35,820)이나 도쿄 → 센다이 → 신아오모리 일주(
+              {LOOP_TOTAL})만으로 5일권보다 비싸지고, 도쿄 ⇄ 센다이(¥22,860)나 도쿄 ⇄ 나가노(¥16,500) 왕복 1회로는
+              그렇지 않습니다. JR 동일본 모든 열차의 보통차를 이용해 신칸센으로{" "}
               <strong>신아오모리, 아키타, 신조, 니가타, 조에쓰묘코</strong>까지(가루이자와·나가노 포함), JR·도부 직통
               특급으로 닛코·기누가와온센까지, 노선도 끝의 마쓰모토·이토·조시까지 갈 수 있습니다. 도카이도·홋카이도
-              신칸센, 이즈큐, 후지큐, 지하철, 고속버스는 <strong>포함되지 않고</strong> 그린차는 별도 요금입니다. 도쿄 ⇄
-              신아오모리 왕복(승차권 ¥35,820)이나 도쿄 → 센다이 → 신아오모리 일주({LOOP_TOTAL})라면 이득이고, 도쿄 ⇄
-              센다이(¥22,860)나 도쿄 ⇄ 나가노(¥16,500) 왕복만으로는 이득이 아닙니다. {CHECKED} 확인.
+              신칸센, 이즈큐, 후지큐, 지하철, 고속버스는 <strong>포함되지 않고</strong> 그린차는 별도 요금입니다.{" "}
+              {dateLabel(COMPARE_CHECKED_ISO, LOCALE)} 확인.
             </p>
             <p className={styles.verdictText}>
               2026년 3월 14일부터 JR 동일본 구역 전체를 하나로 묶은 패스로,{" "}
@@ -450,42 +455,14 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
                 클룩에서 JR 동일본 패스 보기 →
               </KlookLink>
-              <KlookLink href={WIDE_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
-                JR 도쿄 와이드 패스 보기 →
-              </KlookLink>
             </div>
           </div>
         </div>
 
-        <EsimCtaTop />
-
+        {/* R01 (30 Dec 2026): price first, shared with the English page. */}
+        <JrEastPassExtras locale="ko" part="price" />
         <JrEastPassExtras locale="ko" part="cover" />
         <JrEastPassExtras locale="ko" part="worth" />
-
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>가격</span>
-          <h2 className={styles.sectionTitle}>2026년 JR 동일본 패스는 얼마인가요?</h2>
-          <p className={styles.bodyText}>
-            연속 5일 {PASS_5}, 10일 {PASS_10}으로, 2026년 3월 14일부터 적용된 JR 동일본의 신규 패스 공식 가격입니다. 6~11세
-            어린이는 반값입니다.
-          </p>
-          <Table head={["패스", "성인", "어린이(6~11세)", "참고"]}>
-            {priceRows.map((row) => (
-              <tr key={row.item}>
-                <td className={styles.tdProvider}>{row.item}</td>
-                <td className={styles.tdPrice}>{row.adult}</td>
-                <td style={{ fontSize: "0.88rem" }}>{row.child}</td>
-                <td style={{ fontSize: "0.85rem" }}>{row.note}</td>
-              </tr>
-            ))}
-          </Table>
-          <p className={styles.bodyText} style={noteStyle}>
-            최종 확인일: {CHECKED_ISO} —{" "}
-            <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/eastpass.html</a>
-            과 JR 동일본의 2026년 1월 28일 보도자료(
-            <a href={PRESS_URL} target="_blank" rel="noopener noreferrer">0128_pass_en.pdf</a>) 기준입니다. 6세 미만 어린이의 이용 조건은 클룩 상품 페이지의 안내를 기준으로 합니다.
-          </p>
-        </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>기존 패스와 신규 패스 비교</span>
@@ -652,26 +629,33 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>비교</span>
           <h2 className={styles.sectionTitle}>JR 동일본 패스, 도쿄 와이드 패스, JR 패스 비교</h2>
-          <Table head={["패스", "가격(성인)", "이용 범위", "이럴 때 추천"]}>
+          <Table head={["패스", "가격(성인 / 어린이)", "기간", "이용 범위", "이럴 때 추천"]}>
             {passRows.map((row) => (
               <tr key={row.pass}>
                 <td className={styles.tdProvider}>{row.pass}</td>
                 <td className={styles.tdPrice} style={{ fontSize: "0.85rem" }}>{row.price}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.days}</td>
                 <td style={{ fontSize: "0.85rem" }}>{row.covers}</td>
                 <td style={{ fontSize: "0.85rem" }}>{row.pick}</td>
               </tr>
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            JR 동일본 패스는 {CHECKED} 확인. 도쿄 와이드 패스는{" "}
+            최종 확인일: {COMPARE_CHECKED_ISO} — 공식 페이지:{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR EAST PASS</a>,{" "}
+            <a href={WIDE_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR TOKYO Wide Pass</a>,{" "}
+            <a href={HOKKAIDO_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR East-South Hokkaido Rail Pass</a>,{" "}
+            <a href={ARCH_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">Hokuriku Arch Pass</a>,{" "}
+            <a href={JRP_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JAPAN RAIL PASS</a>(해외 대리점
+            ¥53,000 / ¥84,000 / ¥105,000). 노선도와 당일치기는{" "}
             <Link href="/ko/guides/transport/tokyo-wide-pass" style={textLink}>
               JR 도쿄 와이드 패스 가이드
             </Link>
-            ({WIDE_CHECKED}), 2026년 10월 1일 이후 해외 판매 대리점의 JAPAN RAIL PASS 가격은{" "}
+            와{" "}
             <Link href="/ko/guides/transport/jr-pass-guide" style={textLink}>
               JR 패스 가이드
             </Link>
-            기준입니다.
+            에서 다룹니다.
           </p>
         </section>
 
@@ -721,6 +705,8 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
             그린카와 그란 클래스는 요금을 따로 내야 합니다.
           </p>
         </section>
+
+        <EsimCtaTop />
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>당일치기</span>

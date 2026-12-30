@@ -1304,9 +1304,9 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             (JR East, checked 2026-12-07). Tokyo → Sendai → Shin-Aomori and back on single tickets is ¥40,780 in
             reserved seats, so the 5-day pass saves ¥5,780 — the{" "}
             <Link href="/guides/transport/jr-east-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
-              JR East Pass worth-it calculation
+              JR East Pass price and cost breakdown
             </Link>{" "}
-            has the leg-by-leg fares.
+            has the leg-by-leg fares and how many returns from Tokyo pay for the pass.
           </p>
           <p className={styles.bodyText}>
             In winter the JR Pass also covers a ski day out of Tokyo: the Joetsu Shinkansen runs direct

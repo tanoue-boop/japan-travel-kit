@@ -77,6 +77,180 @@ const yen = (n: number) => `¥${n.toLocaleString("en-US")}`;
 const save = (n: number) => yen(n - PASS5);
 const lose = (n: number) => yen(PASS5 - n);
 
+/*
+ * Price part (task jtk-20261230-R01), read by node fetch / pdfjs on 30 December 2026:
+ *  - eastpass.html: adult (12+) ¥35,000 / child (6–11) ¥17,500 for 5 days, ¥50,000 / ¥25,000 for 10 days;
+ *    "Children under 6 years old who do not require seat reservations do not need a pass"; "Youth fares
+ *    (including student discount) are not offered for this pass"; one JR EAST PASS at a time.
+ *  - The four eki-net tables above, re-read: every one-way figure in F unchanged.
+ * Returns needed = the smallest number of Tokyo round trips whose ticket total reaches the pass price.
+ */
+export const EAST_PRICE_CHECKED_ISO = "2026-12-30";
+const PER_DAY5 = PASS5 / 5;
+const PER_DAY10 = PASS10 / 10;
+const RETURN_LEGS = [
+  ["aomori", F.aomori],
+  ["akita", F.akita],
+  ["sendai", F.sendai],
+  ["niigata", F.niigata],
+  ["joetsumyoko", F.joetsumyoko],
+  ["nagano", F.nagano],
+  ["karuizawa", F.karuizawa],
+] as const;
+const returnsNeeded = (oneWay: number, pass: number) => Math.ceil(pass / (oneWay * 2));
+
+type PriceCopy = {
+  label: string;
+  h2: string;
+  lead: string;
+  head: readonly string[];
+  rows: readonly (readonly string[])[];
+  h3: string;
+  retLead: string;
+  retHead: readonly string[];
+  dest: Record<(typeof RETURN_LEGS)[number][0], string>;
+  times: (n: number) => string;
+  note: string;
+};
+
+const P: Record<Loc, PriceCopy> = {
+  en: {
+    label: "Price",
+    h2: "How Much Does the JR East Pass Cost in 2026?",
+    lead: `${yen(PASS5)} for 5 consecutive days (${yen(PER_DAY5)} a day) or ${yen(PASS10)} for 10 (${yen(PER_DAY10)} a day). Children aged 6 to 11 pay half, under-sixes who do not need a reserved seat need no pass, and there is no student or youth price. The pass pays once the shinkansen tickets it replaces cost more than the pass — one Tokyo return to Aomori or Akita, or two to Sendai or Niigata.`,
+    head: ["", "Adult (12+)", "Child (6–11)", "Per day (adult)", "Note"],
+    rows: [
+      ["5 consecutive days", yen(PASS5), "¥17,500", yen(PER_DAY5), "Starts on the day you choose"],
+      ["10 consecutive days", yen(PASS10), "¥25,000", yen(PER_DAY10), `${yen(PASS10 - PASS5)} more than the 5-day pass for twice the days`],
+      ["Under 6", "—", "Free", "—", "No pass needed if the child does not need a reserved seat"],
+      ["Student or youth price", "None", "None", "—", "JR East offers no youth or student discount on this pass"],
+      ["Who can buy it", "Non-Japanese passport", "Non-Japanese passport", "—", "Foreign residents included; one JR East Pass per person at a time"],
+    ],
+    h3: "How many return trips from Tokyo pay for the JR East Pass?",
+    retLead: "Count the shinkansen returns from Tokyo on your plan. The table shows how many returns to one destination it takes before single tickets cost more than the pass.",
+    retHead: ["Tokyo ⇄", "One way", "Return", "Returns to beat 5-day (¥35,000)", "Returns to beat 10-day (¥50,000)"],
+    dest: {
+      aomori: "Shin-Aomori (Hayabusa)",
+      akita: "Akita (Komachi)",
+      sendai: "Sendai (Hayabusa)",
+      niigata: "Niigata (Toki)",
+      joetsumyoko: "Jōetsumyōkō (Hokuriku)",
+      nagano: "Nagano (Hokuriku)",
+      karuizawa: "Karuizawa (Hokuriku)",
+    },
+    times: (n) => (n === 1 ? "1 return" : `${n} returns`),
+    note: "One-way fare + reserved express charge, adult, regular season, from JR East's eki-net tables for purchases from 14 March 2026. Mixed trips work the same way: add up the legs and compare with the pass.",
+  },
+  ko: {
+    label: "가격",
+    h2: "2026년 JR 동일본 패스는 얼마인가요?",
+    lead: `연속 5일 ${yen(PASS5)}(하루 ${yen(PER_DAY5)}), 연속 10일 ${yen(PASS10)}(하루 ${yen(PER_DAY10)})입니다. 6~11세 어린이는 반값, 지정석이 필요 없는 6세 미만은 패스가 필요 없고, 학생·청소년 할인은 없습니다. 패스 대신 살 신칸센 승차권이 패스 가격보다 비싸지면 이득입니다 — 도쿄에서 아오모리·아키타 왕복 1회, 센다이·니가타 왕복 2회가 기준입니다.`,
+    head: ["", "성인(12세 이상)", "어린이(6~11세)", "하루당(성인)", "비고"],
+    rows: [
+      ["연속 5일", yen(PASS5), "¥17,500", yen(PER_DAY5), "원하는 날짜부터 시작"],
+      ["연속 10일", yen(PASS10), "¥25,000", yen(PER_DAY10), `5일권보다 ${yen(PASS10 - PASS5)} 더 내면 기간이 2배`],
+      ["6세 미만", "—", "무료", "—", "지정석이 필요 없으면 패스 불필요"],
+      ["학생·청소년 요금", "없음", "없음", "—", "JR 동일본은 이 패스에 학생·청소년 할인을 두지 않습니다"],
+      ["구매 자격", "일본 외 여권", "일본 외 여권", "—", "일본 거주 외국인 포함, 1인당 같은 기간에 1장만"],
+    ],
+    h3: "도쿄에서 몇 번 왕복하면 JR 동일본 패스 본전을 뽑나요?",
+    retLead: "일정에 있는 도쿄발 신칸센 왕복 횟수를 세어 보세요. 한 목적지로 몇 번 왕복해야 개별 승차권이 패스보다 비싸지는지 정리했습니다.",
+    retHead: ["도쿄 ⇄", "편도", "왕복", "5일권(¥35,000)을 넘는 왕복 횟수", "10일권(¥50,000)을 넘는 왕복 횟수"],
+    dest: {
+      aomori: "신아오모리(하야부사)",
+      akita: "아키타(고마치)",
+      sendai: "센다이(하야부사)",
+      niigata: "니가타(도키)",
+      joetsumyoko: "조에쓰묘코(호쿠리쿠)",
+      nagano: "나가노(호쿠리쿠)",
+      karuizawa: "가루이자와(호쿠리쿠)",
+    },
+    times: (n) => `왕복 ${n}회`,
+    note: "편도 운임 + 지정석 특급요금, 성인, 통상기, 2026년 3월 14일 구매분부터의 JR 동일본 eki-net 가격표 기준. 여러 목적지를 섞어도 같은 방식으로 구간 합계를 패스 가격과 비교하면 됩니다.",
+  },
+  "zh-tw": {
+    label: "價格",
+    h2: "2026年JR東日本鐵路周遊券多少錢？",
+    lead: `連續5日 ${yen(PASS5)}（每天 ${yen(PER_DAY5)}），連續10日 ${yen(PASS10)}（每天 ${yen(PER_DAY10)}）。6～11歲兒童半價，不需要指定席的未滿6歲兒童不用買券，沒有學生・青年優惠。只要原本要買的新幹線車票超過周遊券價格就划算——從東京到青森或秋田來回1次，到仙台或新潟來回2次。`,
+    head: ["", "成人（12歲以上）", "兒童（6～11歲）", "每天（成人）", "備註"],
+    rows: [
+      ["連續5日", yen(PASS5), "¥17,500", yen(PER_DAY5), "從自選日期開始"],
+      ["連續10日", yen(PASS10), "¥25,000", yen(PER_DAY10), `比5日券多 ${yen(PASS10 - PASS5)}，天數加倍`],
+      ["未滿6歲", "—", "免費", "—", "不需要指定席則不用買券"],
+      ["學生・青年價", "無", "無", "—", "JR東日本此券沒有學生・青年優惠"],
+      ["購買資格", "非日本護照", "非日本護照", "—", "含在日外國居民；每人同一期間限1張"],
+    ],
+    h3: "從東京來回幾次，JR東日本鐵路周遊券才回本？",
+    retLead: "數一數行程中從東京出發的新幹線來回次數。下表列出往同一目的地要來回幾次，單買車票才會比周遊券貴。",
+    retHead: ["東京 ⇄", "單程", "來回", "超過5日券（¥35,000）所需來回次數", "超過10日券（¥50,000）所需來回次數"],
+    dest: {
+      aomori: "新青森（隼號）",
+      akita: "秋田（小町號）",
+      sendai: "仙台（隼號）",
+      niigata: "新潟（朱鷺號）",
+      joetsumyoko: "上越妙高（北陸）",
+      nagano: "長野（北陸）",
+      karuizawa: "輕井澤（北陸）",
+    },
+    times: (n) => `來回${n}次`,
+    note: "單程運費＋指定席特急費，成人，平常期，依JR東日本eki-net 2026年3月14日起購買的價格表。多個目的地混搭時，同樣把各段相加後和周遊券比較即可。",
+  },
+  "zh-cn": {
+    label: "价格",
+    h2: "2026年JR东日本铁路周游券多少钱？",
+    lead: `连续5日 ${yen(PASS5)}（每天 ${yen(PER_DAY5)}），连续10日 ${yen(PASS10)}（每天 ${yen(PER_DAY10)}）。6～11岁儿童半价，不需要指定席的未满6岁儿童不用买券，没有学生・青年优惠。只要原本要买的新干线车票超过周游券价格就划算——从东京到青森或秋田往返1次，到仙台或新潟往返2次。`,
+    head: ["", "成人（12岁以上）", "儿童（6～11岁）", "每天（成人）", "备注"],
+    rows: [
+      ["连续5日", yen(PASS5), "¥17,500", yen(PER_DAY5), "从自选日期开始"],
+      ["连续10日", yen(PASS10), "¥25,000", yen(PER_DAY10), `比5日券多 ${yen(PASS10 - PASS5)}，天数翻倍`],
+      ["未满6岁", "—", "免费", "—", "不需要指定席则不用买券"],
+      ["学生・青年价", "无", "无", "—", "JR东日本此券没有学生・青年优惠"],
+      ["购买资格", "非日本护照", "非日本护照", "—", "含在日外国居民；每人同一期间限1张"],
+    ],
+    h3: "从东京往返几次，JR东日本铁路周游券才回本？",
+    retLead: "数一数行程中从东京出发的新干线往返次数。下表列出去同一目的地要往返几次，单买车票才会比周游券贵。",
+    retHead: ["东京 ⇄", "单程", "往返", "超过5日券（¥35,000）所需往返次数", "超过10日券（¥50,000）所需往返次数"],
+    dest: {
+      aomori: "新青森（隼号）",
+      akita: "秋田（小町号）",
+      sendai: "仙台（隼号）",
+      niigata: "新潟（朱鹭号）",
+      joetsumyoko: "上越妙高（北陆）",
+      nagano: "长野（北陆）",
+      karuizawa: "轻井泽（北陆）",
+    },
+    times: (n) => `往返${n}次`,
+    note: "单程运费＋指定席特急费，成人，平常期，依据JR东日本eki-net 2026年3月14日起购买的价格表。多个目的地混搭时，同样把各段相加后和周游券比较即可。",
+  },
+  th: {
+    label: "ราคา",
+    h2: "JR EAST PASS ปี 2026 ราคาเท่าไร?",
+    lead: `ต่อเนื่อง 5 วัน ${yen(PASS5)} (วันละ ${yen(PER_DAY5)}) หรือ 10 วัน ${yen(PASS10)} (วันละ ${yen(PER_DAY10)}) เด็กอายุ 6–11 ปีจ่ายครึ่งราคา เด็กต่ำกว่า 6 ปีที่ไม่ต้องใช้ที่นั่งจองไม่ต้องมีพาส และไม่มีราคานักเรียนหรือเยาวชน พาสคุ้มเมื่อค่าตั๋วชินคันเซ็นที่ต้องซื้อแทนแพงกว่าราคาพาส — จากโตเกียวไป-กลับอาโอโมริหรืออาคิตะ 1 ครั้ง หรือเซ็นไดหรือนีงาตะ 2 ครั้ง`,
+    head: ["", "ผู้ใหญ่ (12 ปีขึ้นไป)", "เด็ก (6–11 ปี)", "ต่อวัน (ผู้ใหญ่)", "หมายเหตุ"],
+    rows: [
+      ["ต่อเนื่อง 5 วัน", yen(PASS5), "¥17,500", yen(PER_DAY5), "เริ่มวันที่เลือกเอง"],
+      ["ต่อเนื่อง 10 วัน", yen(PASS10), "¥25,000", yen(PER_DAY10), `แพงกว่าพาส 5 วัน ${yen(PASS10 - PASS5)} แต่ได้จำนวนวันเป็น 2 เท่า`],
+      ["ต่ำกว่า 6 ปี", "—", "ฟรี", "—", "ไม่ต้องมีพาสถ้าไม่ต้องใช้ที่นั่งจอง"],
+      ["ราคานักเรียน/เยาวชน", "ไม่มี", "ไม่มี", "—", "JR East ไม่มีส่วนลดนักเรียนหรือเยาวชนสำหรับพาสนี้"],
+      ["ผู้มีสิทธิ์ซื้อ", "พาสปอร์ตที่ไม่ใช่ญี่ปุ่น", "พาสปอร์ตที่ไม่ใช่ญี่ปุ่น", "—", "รวมชาวต่างชาติที่พำนักในญี่ปุ่น ถือได้คนละ 1 ใบในช่วงเวลาเดียวกัน"],
+    ],
+    h3: "ต้องนั่งไป-กลับจากโตเกียวกี่ครั้ง JR EAST PASS ถึงคุ้ม?",
+    retLead: "นับจำนวนเที่ยวไป-กลับชินคันเซ็นจากโตเกียวในแผนของคุณ ตารางนี้แสดงว่าต้องไป-กลับจุดหมายเดียวกันกี่ครั้ง ตั๋วแยกถึงจะแพงกว่าพาส",
+    retHead: ["โตเกียว ⇄", "เที่ยวเดียว", "ไป-กลับ", "ไป-กลับกี่ครั้งจึงเกินพาส 5 วัน (¥35,000)", "ไป-กลับกี่ครั้งจึงเกินพาส 10 วัน (¥50,000)"],
+    dest: {
+      aomori: "ชินอาโอโมริ (ฮายาบุสะ)",
+      akita: "อาคิตะ (โคมาจิ)",
+      sendai: "เซ็นได (ฮายาบุสะ)",
+      niigata: "นีงาตะ (โทกิ)",
+      joetsumyoko: "โจเอ็ตสึเมียวโค (โฮคุริคุ)",
+      nagano: "นากาโนะ (โฮคุริคุ)",
+      karuizawa: "คารุอิซาวะ (โฮคุริคุ)",
+    },
+    times: (n) => `ไป-กลับ ${n} ครั้ง`,
+    note: "ค่าโดยสารเที่ยวเดียว + ค่าด่วนพิเศษที่นั่งจอง ผู้ใหญ่ ช่วงปกติ จากตารางราคา eki-net ของ JR East สำหรับการซื้อตั้งแต่ 14 มีนาคม 2026 ถ้าไปหลายจุดหมาย ให้รวมค่าตั๋วแต่ละช่วงแล้วเทียบกับราคาพาสแบบเดียวกัน",
+  },
+};
+
 /** Break-even rows, shared by every edition: [route key, ticket total]. */
 const R = {
   loop: LOOP,
@@ -432,10 +606,47 @@ const ext = (href: string, label: string) => (
   </a>
 );
 
-export default function JrEastPassExtras({ locale, part }: { locale: Loc; part: "cover" | "worth" | "hokkaido" }) {
+export default function JrEastPassExtras({
+  locale,
+  part,
+}: {
+  locale: Loc;
+  part: "price" | "cover" | "worth" | "hokkaido";
+}) {
   const t = T[locale];
   const k = (url: string) => (locale === "en" ? url : klookFor(url, locale));
   const checked = `${t.lastChecked}: ${EAST_EXTRAS_CHECKED_ISO}.`;
+
+  if (part === "price") {
+    const p = P[locale];
+    const retRows = RETURN_LEGS.map(([key, oneWay]) => [
+      p.dest[key],
+      yen(oneWay),
+      yen(oneWay * 2),
+      p.times(returnsNeeded(oneWay, PASS5)),
+      p.times(returnsNeeded(oneWay, PASS10)),
+    ]);
+    return (
+      <section className={styles.comparisonSection} id="price">
+        <span className={styles.sectionLabel}>{p.label}</span>
+        <h2 className={styles.sectionTitle}>{p.h2}</h2>
+        <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>{p.lead}</p>
+        <Grid head={p.head} rows={p.rows} priceCols={[1]} />
+        <p className={styles.bodyText} style={noteStyle}>
+          {t.lastChecked}: {EAST_PRICE_CHECKED_ISO}. {ext(PASS_URL, t.srcPass)}
+        </p>
+        <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
+          {p.h3}
+        </h3>
+        <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>{p.retLead}</p>
+        <Grid head={p.retHead} rows={retRows} priceCols={[2]} />
+        <p className={styles.bodyText} style={noteStyle}>
+          {t.lastChecked}: {EAST_PRICE_CHECKED_ISO}. {p.note} {ext(EKI.tohoku, `${t.srcEki} (Tohoku)`)} ·{" "}
+          {ext(EKI.akita, "Akita")} · {ext(EKI.joetsu, "Joetsu")} · {ext(EKI.hokuriku, "Hokuriku")}
+        </p>
+      </section>
+    );
+  }
 
   if (part === "cover") {
     const tours = [zaoGinzanDayTourFromSendai.url, zaoTwoDayTourFromTokyo.url, nikkoWorldHeritageDayTour.url, karuizawaShinkansenDayTrip.url];

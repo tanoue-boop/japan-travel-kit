@@ -83,6 +83,12 @@ import Stay22Map from "../../../components/Stay22Map";
 // holders get 10% off JR Rent-A-Car. eki-net Hayabusa fares re-read (unchanged). New coverage, break-even
 // and JR East-South Hokkaido tables live in components/JrEastPassExtras.tsx, shared with ko/zh-tw/zh-cn/th.
 // Title unchanged: 3 past TITLE changes (cap is 2).
+// 30 Dec 2026 (task-jtk-20261230-R01, for "jr east pass price / cost"): eastpass.html re-read (prices, under-6
+// rule and no youth/student fare now from JR East, not Klook); eki-net tables re-read (unchanged). The price
+// section moved to the top as JrEastPassExtras part="price" (per-day cost + returns that pay for the pass);
+// the pass comparison gained Days and child-price columns and the JR East-South Hokkaido row, all read on
+// official pages that day. Before the first H2 only the JR East Pass button remains (Tokyo Wide button
+// dropped, EsimCtaTop moved below the seat-reservation section). Title, description and H1 unchanged.
 const CHECKED_ISO = "2026-12-16";
 const CHECKED = checkedLabel(CHECKED_ISO);
 // The ¥52,000 worked example and the partner-railway list were first read on 3 Nov 2026.
@@ -113,23 +119,6 @@ const EKI_URL = "https://www.eki-net.com/top/e-ticket/pdf/pr_tohoku_hokkaido_hay
 const TITLE = "JR East Pass 2026: New ¥35,000 Price, Area Map & Worth It?";
 const DESCRIPTION =
   "JR East Pass 2026: the new pass is ¥35,000 for 5 days or ¥50,000 for 10, replacing the Tohoku and Nagano-Niigata passes. Area map, Hayabusa, worth it.";
-
-const priceRows = [
-  { item: "5 consecutive days", adult: PASS_5, child: "¥17,500", note: "Starting on the day you choose." },
-  { item: "10 consecutive days", adult: PASS_10, child: "¥25,000", note: "Only ¥15,000 more than the 5-day pass." },
-  {
-    item: "Children 0 to 5",
-    adult: "—",
-    child: "Free",
-    note: "Klook's listing states under-sixes ride free if they do not occupy a seat.",
-  },
-  {
-    item: "Who can buy it",
-    adult: "Non-Japanese passport holders",
-    child: "—",
-    note: "JR East sells it only to holders of a non-Japanese passport; bring the original to collect it.",
-  },
-];
 
 /** The withdrawn passes against the current one — conclusion row first. */
 const areaRows = [
@@ -287,28 +276,48 @@ const worthRows = [
   },
 ];
 
+// R01 (30 Dec 2026): price (adult / child), days and area in separate columns, each read on the official page
+// that day — JR East eastpass.html, tokyowidepass.html, easthokkaido.html, hokurikuarch.html and
+// japanrailpass.net/en/purchase/price/.
+const COMPARE_CHECKED_ISO = "2026-12-30";
+const WIDE_URL = "https://www.jreast.co.jp/en/multi/pass/tokyowidepass.html";
+const HOKKAIDO_URL = "https://www.jreast.co.jp/en/multi/pass/easthokkaido.html";
+const ARCH_URL = "https://www.jreast.co.jp/en/multi/pass/hokurikuarch.html";
+const JRP_URL = "https://japanrailpass.net/en/purchase/price/";
+
 const passRows = [
   {
     pass: "JR EAST PASS",
-    price: `${PASS_5} (5 days) / ${PASS_10} (10 days)`,
+    price: `${PASS_5} / ${PASS_10} (child ¥17,500 / ¥25,000)`,
+    days: "5 or 10 consecutive",
     covers: "All JR East lines incl. Tohoku, Joetsu, Akita, Yamagata shinkansen and Hokuriku to Joetsumyoko",
     pick: "Tohoku, Niigata or Nagano beyond a day trip from Tokyo",
   },
   {
     pass: "JR TOKYO Wide Pass",
-    price: "¥16,000 (3 days)",
+    price: "¥16,000 (child ¥8,000)",
+    days: "3 consecutive",
     covers: "JR East around Kanto, plus Fujikyu to Kawaguchiko, Karuizawa and GALA Yuzawa",
     pick: "A Tokyo base with two or three day trips",
   },
   {
+    pass: "JR East-South Hokkaido Rail Pass",
+    price: "¥40,000 (child ¥20,000)",
+    days: "6 consecutive",
+    covers: "JR East plus the Hokkaido Shinkansen and JR Hokkaido to Hakodate, Sapporo and Otaru",
+    pick: "Tohoku and on to Hakodate or Sapporo",
+  },
+  {
     pass: "Hokuriku Arch Pass",
-    price: "¥35,000 (7 days)",
+    price: "¥35,000 (child ¥17,500)",
+    days: "7 consecutive",
     covers: "Tokyo–Kanazawa–Osaka via the Hokuriku Shinkansen",
     pick: "Tokyo to Kanazawa and on to Kansai",
   },
   {
     pass: "JAPAN RAIL PASS (nationwide)",
-    price: "¥53,000 / ¥84,000 / ¥105,000 (7 / 14 / 21 days)",
+    price: "¥50,000 / ¥80,000 / ¥100,000 online (child ¥25,000 / ¥40,000 / ¥50,000)",
+    days: "7, 14 or 21 consecutive",
     covers: "JR nationwide incl. Tokaido and Hokkaido shinkansen (not Nozomi/Mizuho without supplement)",
     pick: "A trip that covers both eastern and western Japan",
   },
@@ -339,8 +348,8 @@ const faqItems = [
     a: "Every JR East train in ordinary cars, reserved or non-reserved: the Tohoku (to Shin-Aomori, Hayabusa included), Akita, Yamagata, Joetsu and Hokuriku (to Jōetsumyōkō) shinkansen, the Narita Express and every JR East limited express and local train, plus Tokyo Monorail, Aoimori, IGR, Sendai Airport Transit, Sanriku, Hokuetsu Express, Echigo Tokimeki (Naoetsu–Arai), the JR–Tobu Nikko / Kinugawa / SPACIA Kinugawa expresses and JR buses in the area. Not covered: the Tokaido and Hokkaido shinkansen, Izu Kyuko, Fujikyu, subways and highway buses; Green Car and GranClass cost extra. Checked 16 December 2026.",
   },
   {
-    q: "How much is the JR East Pass in 2026?",
-    a: "The new JR EAST PASS costs ¥35,000 for 5 consecutive days (child ¥17,500) or ¥50,000 for 10 consecutive days (child ¥25,000), on sale since 14 March 2026. It replaced the Tohoku-area pass (¥30,000 for 5 days) and the Nagano-Niigata-area pass (¥27,000), whose sales ended on 13 March 2026. Checked 16 December 2026.",
+    q: "How much does the JR East Pass cost in 2026?",
+    a: "The JR EAST PASS costs ¥35,000 for 5 consecutive days (¥7,000 a day; child 6–11 ¥17,500) or ¥50,000 for 10 consecutive days (¥5,000 a day; child ¥25,000). Under-sixes who do not need a reserved seat need no pass, and there is no student price. One Tokyo ⇄ Shin-Aomori or Akita shinkansen return, or two to Sendai or Niigata, costs more than the 5-day pass. It replaced the Tohoku-area pass (¥30,000 for 5 days) and the Nagano-Niigata-area pass (¥27,000), whose sales ended on 13 March 2026. Checked 30 December 2026.",
   },
   {
     q: "Is the JR East Pass worth it for Tokyo to Aomori?",
@@ -453,7 +462,7 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
             Tokyo Wide Pass or JR Pass is the better buy.
           </p>
           <div className={styles.heroBadges}>
-            {[`Prices checked ${CHECKED}`, "Official JR East fares", "Old vs new pass"].map((t) => (
+            {[`Prices checked ${checkedLabel(COMPARE_CHECKED_ISO)}`,"Official JR East fares", "Old vs new pass"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -498,15 +507,16 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
             </div>
             {/* Answer-first: this is the article's first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              The <strong>JR East Pass</strong> costs <strong>{PASS_5}</strong> for 5 consecutive days or{" "}
-              <strong>{PASS_10}</strong> for 10 (children ¥17,500 / ¥25,000) and covers every JR East train in
+              The <strong>JR East Pass</strong> costs <strong>{PASS_5}</strong> for 5 consecutive days (¥7,000 a
+              day) or <strong>{PASS_10}</strong> for 10 (¥5,000 a day); children 6–11 pay ¥17,500 / ¥25,000 and
+              under-sixes without a reserved seat ride free. One Tokyo ⇄ Shin-Aomori return (¥35,820 on tickets) or
+              a Tokyo → Sendai → Shin-Aomori loop ({LOOP_TOTAL}) already costs more than the 5-day pass; a single
+              Tokyo ⇄ Sendai (¥22,860) or Tokyo ⇄ Nagano (¥16,500) return does not. It covers every JR East train in
               ordinary cars, out to <strong>Shin-Aomori, Akita, Shinjō, Niigata and Jōetsumyōkō</strong> by
               shinkansen (Karuizawa and Nagano included), Nikko and Kinugawa-Onsen on the JR–Tobu expresses, and
               Matsumoto, Itō and Chōshi at the edges of the map. It does <strong>not</strong> cover the Tokaido or
-              Hokkaido shinkansen, Izu Kyuko, Fujikyu, subways or highway buses, and Green Car seats cost extra. It
-              pays on a Tokyo ⇄ Shin-Aomori return (¥35,820 on tickets) or a Tokyo → Sendai → Shin-Aomori loop (
-              {LOOP_TOTAL}), not on a Tokyo ⇄ Sendai (¥22,860) or Tokyo ⇄ Nagano (¥16,500) return. Checked{" "}
-              {CHECKED}.
+              Hokkaido shinkansen, Izu Kyuko, Fujikyu, subways or highway buses, and Green Car seats cost extra.
+              Checked {checkedLabel(COMPARE_CHECKED_ISO)}.
             </p>
             <p className={styles.verdictText}>
               Since 14 March 2026 it is one pass for the whole JR East area: it replaced the{" "}
@@ -532,64 +542,15 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
               >
                 JR East Pass on Klook →
               </KlookLink>
-              <KlookLink
-                href={jrTokyoWidePass.url}
-                target="_blank"
-                rel="sponsored nofollow noopener"
-                className={styles.verdictBtn}
-                style={{ flex: "1 1 200px" }}
-              >
-                JR Tokyo Wide Pass Instead →
-              </KlookLink>
             </div>
           </div>
         </div>
 
-        <EsimCtaTop />
-
-        {/* Coverage (○ / × / extra) and break-even — shared with the translations */}
+        {/* Price (per day, under-6, returns that pay for it), coverage (○ / × / extra) and break-even —
+            shared with the translations. R01 (30 Dec 2026): price first, for the "price" / "cost" searches. */}
+        <JrEastPassExtras locale="en" part="price" />
         <JrEastPassExtras locale="en" part="cover" />
         <JrEastPassExtras locale="en" part="worth" />
-
-        {/* Price */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Pricing</span>
-          <h2 className={styles.sectionTitle}>How Much Is the JR East Pass in 2026?</h2>
-          <p className={styles.bodyText}>
-            {PASS_5} for 5 consecutive days or {PASS_10} for 10, the prices JR East set for the new pass on 14 March
-            2026. Children aged 6 to 11 pay half.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Pass", "Adult", "Child (6–11)", "Note"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {priceRows.map((row) => (
-                    <tr key={row.item}>
-                      <td className={styles.tdProvider}>{row.item}</td>
-                      <td className={styles.tdPrice}>{row.adult}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.child}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {CHECKED_ISO} —{" "}
-            <a href={PASS_URL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/eastpass.html</a>{" "}
-            and JR East&apos;s 28 January 2026 press release (
-            <a href={PRESS_URL} target="_blank" rel="noopener noreferrer">0128_pass_en.pdf</a>). The under-six rule is
-            as Klook&apos;s listing states it.
-          </p>
-        </section>
 
         {/* Area passes */}
         <section className={styles.comparisonSection}>
@@ -840,7 +801,8 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
           <span className={styles.sectionLabel}>Compare</span>
           <h2 className={styles.sectionTitle}>JR East Pass vs Tokyo Wide Pass vs the JR Pass</h2>
           <p className={styles.bodyText}>
-            The split is the map. The{" "}
+            On price, days and area: the JR East Pass ({PASS_5}, 5 days) costs more than twice the ¥16,000 3-day Tokyo
+            Wide Pass and ¥15,000 less than the ¥50,000 7-day JR Pass bought online. The split is the map. The{" "}
             <Link href="/guides/transport/tokyo-wide-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
               Tokyo Wide Pass map
             </Link>{" "}
@@ -852,7 +814,7 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Pass", "Price (adult)", "What it covers", "When to pick it"].map((h) => (
+                    {["Pass", "Price (adult / child)", "Days", "What it covers", "When to pick it"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -862,6 +824,7 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
                     <tr key={row.pass}>
                       <td className={styles.tdProvider}>{row.pass}</td>
                       <td className={styles.tdPrice} style={{ fontSize: "0.85rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.days}</td>
                       <td style={{ fontSize: "0.85rem" }}>{row.covers}</td>
                       <td style={{ fontSize: "0.85rem" }}>{row.pick}</td>
                     </tr>
@@ -871,16 +834,21 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            JR EAST PASS read {CHECKED}; Tokyo Wide Pass from our{" "}
+            Last checked: {COMPARE_CHECKED_ISO} — official pages for the{" "}
+            <a href={PASS_URL} target="_blank" rel="noopener noreferrer">JR EAST PASS</a>,{" "}
+            <a href={WIDE_URL} target="_blank" rel="noopener noreferrer">JR TOKYO Wide Pass</a>,{" "}
+            <a href={HOKKAIDO_URL} target="_blank" rel="noopener noreferrer">JR East-South Hokkaido Rail Pass</a>,{" "}
+            <a href={ARCH_URL} target="_blank" rel="noopener noreferrer">Hokuriku Arch Pass</a> and{" "}
+            <a href={JRP_URL} target="_blank" rel="noopener noreferrer">JAPAN RAIL PASS</a> (¥53,000 / ¥84,000 /
+            ¥105,000 through overseas agencies). Maps and day trips in our{" "}
             <Link href="/guides/transport/tokyo-wide-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
               JR Tokyo Wide Pass price and coverage map
             </Link>{" "}
-            guide
-            ({WIDE_CHECKED}); JAPAN RAIL PASS overseas-agency prices since 1 October 2026 from our{" "}
+            and{" "}
             <Link href="/guides/transport/jr-pass-guide" style={{ color: "var(--text)", fontWeight: 600 }}>
               JR Pass price 2026
-            </Link>
-            .
+            </Link>{" "}
+            guides.
           </p>
         </section>
 
@@ -933,6 +901,9 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
             separate fee.
           </p>
         </section>
+
+        {/* R01 (30 Dec 2026): moved here from above the first H2 (one affiliate element before the first H2). */}
+        <EsimCtaTop />
 
         {/* Day trips */}
         <section className={styles.bodySection}>
