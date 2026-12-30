@@ -1,6 +1,6 @@
 {
   "currency": "USD",
-  "generatedAt": "2026-12-29T11:17:10.110Z",
+  "generatedAt": "2026-12-30T10:55:07.592Z",
   "providers": {
     "airalo": {
       "name": "Airalo",
@@ -8,7 +8,7 @@
       "network": "SoftBank (+2 others)",
       "sourceUrl": "https://www.airalo.com/japan-esim",
       "affiliateUrl": "https://airalo.pxf.io/c/7213504/1268485/15608",
-      "fetchedAt": "2026-12-29T11:17:10.110Z",
+      "fetchedAt": "2026-12-30T10:55:07.592Z",
       "updatedAt": "2026-12-09T16:58:02.757Z",
       "plans": [
         {
@@ -161,7 +161,7 @@
       "network": "SoftBank / KDDI (5G)",
       "sourceUrl": "https://esim.holafly.com/esim-japan/",
       "affiliateUrl": "#",
-      "fetchedAt": "2026-12-29T11:17:10.110Z",
+      "fetchedAt": "2026-12-30T10:55:07.592Z",
       "updatedAt": "2026-09-18T01:19:25.371Z",
       "plans": [
         {
@@ -226,7 +226,7 @@
       "network": "Docomo / SoftBank",
       "sourceUrl": "https://breezesim.com/products/esim-japan",
       "affiliateUrl": "https://breezesim.com?sca_ref=11082101.AF8vabyRKN",
-      "fetchedAt": "2026-12-29T11:17:10.110Z",
+      "fetchedAt": "2026-12-30T10:55:07.592Z",
       "updatedAt": "2026-11-21T11:20:26.941Z",
       "plans": [
         {
@@ -363,7 +363,7 @@
       "network": "au/KDDI (Unlimited) or Docomo (3 GB/day)",
       "sourceUrl": "https://www.sakuramobile.jp/travel/esim/",
       "affiliateUrl": "https://p.sakuramobile.jp/idevaffiliate.php?id=486",
-      "fetchedAt": "2026-12-29T11:17:10.110Z",
+      "fetchedAt": "2026-12-30T10:55:07.592Z",
       "updatedAt": "2026-09-18T01:33:09.373Z",
       "plans": [
         {
@@ -488,8 +488,8 @@
       "network": "NTT docomo, KDDI/au, SoftBank, Rakuten Mobile",
       "sourceUrl": "https://simbye.com/products/esim-japan",
       "affiliateUrl": "https://simbye.com/products/esim-japan",
-      "fetchedAt": "2026-12-29T11:17:10.110Z",
-      "updatedAt": "2026-11-05T05:13:33.841Z",
+      "fetchedAt": "2026-12-30T10:55:07.592Z",
+      "updatedAt": "2026-12-30T10:55:07.592Z",
       "plans": [
         {
           "id": "simbye-1-gb-7-days",
@@ -499,7 +499,7 @@
           "priceUsd": 1.99,
           "unlimited": false,
           "discountedUsd": 1.69,
-          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan?ref=eqvmffxd",
+          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan&ref=eqvmffxd&variant=54820389847378",
           "tethering": true,
           "network5G": true,
           "topUp": true,
@@ -518,7 +518,7 @@
           "priceUsd": 4.99,
           "unlimited": false,
           "discountedUsd": 4.24,
-          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan?ref=eqvmffxd",
+          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan&ref=eqvmffxd&variant=54820389880146",
           "tethering": true,
           "network5G": true,
           "topUp": true,
@@ -537,7 +537,7 @@
           "priceUsd": 6.99,
           "unlimited": false,
           "discountedUsd": 5.94,
-          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan?ref=eqvmffxd",
+          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan&ref=eqvmffxd&variant=54820389912914",
           "tethering": true,
           "network5G": true,
           "topUp": true,
@@ -556,7 +556,7 @@
           "priceUsd": 11.99,
           "unlimited": false,
           "discountedUsd": 10.19,
-          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan?ref=eqvmffxd",
+          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan&ref=eqvmffxd&variant=54820389945682",
           "tethering": true,
           "network5G": true,
           "topUp": true,
@@ -575,7 +575,7 @@
           "priceUsd": 19.99,
           "unlimited": false,
           "discountedUsd": 16.99,
-          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan?ref=eqvmffxd",
+          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan&ref=eqvmffxd&variant=54820389978450",
           "tethering": true,
           "network5G": true,
           "topUp": true,
@@ -594,7 +594,7 @@
           "priceUsd": 44.99,
           "unlimited": false,
           "discountedUsd": 38.24,
-          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan?ref=eqvmffxd",
+          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan&ref=eqvmffxd&variant=54820390011218",
           "tethering": true,
           "network5G": true,
           "topUp": true,
@@ -614,7 +614,7 @@
           "unlimited": true,
           "note": "2 GB/day at full speed, then unlimited at 1 Mbps",
           "discountedUsd": 16.99,
-          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan?ref=eqvmffxd",
+          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan&ref=eqvmffxd&variant=54820390043986",
           "tethering": true,
           "network5G": true,
           "topUp": false,
@@ -634,7 +634,7 @@
           "unlimited": true,
           "note": "2 GB/day at full speed, then unlimited at 1 Mbps",
           "discountedUsd": 29.74,
-          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan?ref=eqvmffxd",
+          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan&ref=eqvmffxd&variant=54820390076754",
           "tethering": true,
           "network5G": true,
           "topUp": false,
@@ -654,7 +654,7 @@
           "unlimited": true,
           "note": "2 GB/day at full speed, then unlimited at 1 Mbps",
           "discountedUsd": 55.24,
-          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan?ref=eqvmffxd",
+          "link": "https://simbye.com/discount/ROEBHIOM?redirect=/products/esim-japan&ref=eqvmffxd&variant=54820390109522",
           "tethering": true,
           "network5G": true,
           "topUp": false,
