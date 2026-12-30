@@ -2032,7 +2032,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/shiga-kogen-lift-ticket",
     badge: "Ski",
-    title: "Shiga Kogen Lift Pass Price 2026-27: ¥9,500, ¥8,500 Online",
+    title: "Shiga Kogen Lift Ticket Prices 2026-27",
     desc: "One pass for all 18 areas: ¥9,500 a day for adults at the window, ¥8,500 online, ¥4,000 for children, ¥7,500 early and spring; multi-day passes need not be consecutive.",
     group: "daytrips",
     city: "other",

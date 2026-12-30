@@ -111,7 +111,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/airalo-japan-review",
     badge: "Review",
-    title: "Airalo Japan Review 2026: Is It Worth It?",
+    title: "Is Airalo Good in Japan? 2026 Review",
     desc: "Airalo's Japan eSIM plans, networks, and setup process — plus whether it really works nationwide. An honest verdict on pricing, coverage, and who it's best for.",
     group: "reviews",
     city: "other",

@@ -30,9 +30,12 @@ import { tripcomHotelListUrl } from "../../../lib/tripcom-links";
 //   early/spring, opening-festival and pack tickets only; 4-hour and point tickets are window only. QR code
 //   to collect the key ticket at a SKIOSK or a ticket window, or "Direct In" onto a key ticket you already
 //   have. Sellers (/purchase/): asoview!, WAmazing, official LINE CRAFT, Rakuten Travel (1-5 and 10 days).
+// Task jtk-20261230-C01 (30 Dec 2026), rendered with Playwright that day (.c01-1230tmp/pw.mjs):
+//   /english/ticket/ and /english/ticket/online.html — every window, online, 4-hour and early/spring price in
+//   the table below unchanged. Title changed to the top landing query ("lift ticket prices").
 const ROUTE = "/guides/attractions/shiga-kogen-lift-ticket";
-const CHECKED = checkedLabel("2026-12-19");
-const TITLE = "Shiga Kogen Lift Pass Price 2026-27: ¥9,500, ¥8,500 Online";
+const CHECKED = checkedLabel("2026-12-30");
+const TITLE = "Shiga Kogen Lift Ticket Prices 2026-27";
 const OFFICIAL = "https://www.shigakogen-ski.or.jp/english/ticket/";
 const ONLINE = "https://www.shigakogen-ski.or.jp/english/ticket/online.html";
 const PURCHASE = "https://www.shigakogen-ski.or.jp/purchase/";
@@ -52,18 +55,19 @@ export default function ShigaKogenLiftTicketPage({ updated }: { updated: PageUpd
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb={TITLE}
       title={TITLE}
-      description="Shiga Kogen lift ticket prices 2026-27: ¥9,500 a day at the window, ¥8,500 online, ¥4,000 for children. One pass for all 18 areas; ¥7,500 early and spring."
-      h1={<>Shiga Kogen Lift Pass Price 2026-27: <br />¥9,500, ¥8,500 Online</>}
+      description="1-day lift ticket ¥9,500 at the window, ¥8,500 online, child ¥4,000 (2026-27, checked 30 Dec 2026). One pass covers all 18 Shiga Kogen ski areas."
+      h1={<>Shiga Kogen Lift Ticket Prices 2026-27</>}
       subtitle="What a day at Shiga Kogen costs in 2026-27 at the window and online, the multi-day and early-season rates, where to buy, and how to get there from Nagano."
       badges={[`Checked ${CHECKED}`, "¥9,500 window", "¥8,500 online", "18 ski areas"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            A <strong>Shiga Kogen one-day lift pass is ¥9,500 for adults at the ticket window and ¥8,500 online</strong>,
-            ¥1,000 less. Children up to elementary school pay ¥4,000 (¥3,500 online), students aged 13-18 ¥6,500
-            (¥6,000) and seniors 60+ ¥8,000 (¥7,500); the one pass covers the 45 lifts and gondolas of all 18 Shiga
-            Kogen ski areas. The 2026-27 season runs from 5 December 2026 to 5 May 2027, and the lifts run 8:30-16:30.
+            A <strong>Shiga Kogen 1-day lift ticket is ¥9,500 at the window, ¥8,500 online, and ¥4,000 for a child</strong>{" "}
+            (2026-27 adult and child window prices, checked {CHECKED}). Children aged 12 and under pay ¥3,500 online,
+            students aged 13-18 ¥6,500 (¥6,000 online) and seniors 60+ ¥8,000 (¥7,500); the one ticket covers the 45
+            lifts and gondolas of all 18 Shiga Kogen ski areas. The 2026-27 season runs from 5 December 2026 to 5 May
+            2027, and the lifts run 8:30-16:30.
           </p>
           <p className={styles.bodyText}>
             Online passes are sold through asoview!, WAmazing, the official LINE shop (CRAFT) and Rakuten Travel; you
@@ -113,7 +117,7 @@ export default function ShigaKogenLiftTicketPage({ updated }: { updated: PageUpd
             ],
             note: (
               <>
-                Last checked: 2026-12-19.{" "}
+                Last checked: 2026-12-30.{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Window prices</a>{" · "}
                 <a href={ONLINE} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Online prices</a>{" · "}
                 <a href={PURCHASE} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Where to buy online</a>.{" "}
@@ -202,8 +206,8 @@ export default function ShigaKogenLiftTicketPage({ updated }: { updated: PageUpd
       }
       faq={[
         {
-          q: "How much is a Shiga Kogen lift pass in 2026-27?",
-          a: `A one-day all-area pass is ¥9,500 for adults at the window and ¥8,500 online; children pay ¥4,000 (¥3,500 online), students aged 13-18 ¥6,500 (¥6,000) and seniors ¥8,000 (¥7,500). Checked ${CHECKED}.`,
+          q: "How much is a Shiga Kogen lift ticket?",
+          a: `A 1-day lift ticket is ¥9,500 at the window, ¥8,500 online, and ¥4,000 for a child (2026-27, checked ${CHECKED}). Children pay ¥3,500 online, students aged 13-18 ¥6,500 (¥6,000 online) and seniors ¥8,000 (¥7,500); one ticket covers all 18 ski areas.`,
         },
         {
           q: "Is it cheaper to buy Shiga Kogen lift tickets online?",

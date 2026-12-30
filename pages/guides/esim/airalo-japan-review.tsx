@@ -10,7 +10,6 @@ import ProviderPlanTable from "../../../components/ProviderPlanTable";
 import {
   cheapestAtLeastGb,
   cheapestPlan,
-  cheapestUnlimited,
   formatUsd,
   getProvider,
   priceFromLabel,
@@ -72,7 +71,6 @@ const LAST_CHECKED = "2026-12-15";
 
 const A_FROM = cheapestPlan("airalo");
 const A_5GB = cheapestAtLeastGb("airalo", 5);
-const A_UNL7 = cheapestUnlimited("airalo", 7);
 
 /** Cheapest plan lasting at least `days` with at least `gb` GB (null = unlimited only). */
 function cheapestFor(id: EsimProviderId, days: number, gb: number | null): EsimPlan | null {
@@ -215,8 +213,12 @@ const AIRALO_LINES: {
   },
 ];
 
-const TITLE = "Airalo Japan eSIM Review 2026: Price, Network & Setup";
-const DESCRIPTION = `Airalo's Japan eSIM costs ${A_FROM ? formatUsd(A_FROM.priceUsd) : "—"} for ${A_FROM?.name ?? ""}, ${A_5GB ? formatUsd(A_5GB.priceUsd) : "—"} for ${A_5GB?.name ?? ""}, on SoftBank, KDDI and Rakuten. Price vs Klook eSIM, Simbye and Sakura Mobile.`;
+// Task jtk-20261230-C01 (30 Dec 2026): title in the question form the page-one queries use ("is airalo good
+// in japan"). Re-read that day: airalo.com/japan-esim?currency=USD (node fetch, Nuxt payload) — all 17 Moshi
+// Moshi prices equal the price file of 29 Dec, networks Softbank / KDDI / Rakuten; the Simbye partner feed —
+// all nine Japan prices equal the price file. Simbye is cheaper in all four same-trip rows.
+const TITLE = "Is Airalo Good in Japan? 2026 Review";
+const DESCRIPTION = `Yes for 1–3 GB a day: Airalo's eSIM runs on SoftBank (KDDI, Rakuten backup), from ${A_FROM ? `${formatUsd(A_FROM.priceUsd)} for ${A_FROM.name.replace(" / ", "/")}` : "—"}. Not the cheapest: Simbye is lower in ${simbyeCheaperRows} of ${compareRows.length} trips.`;
 
 const pros = [
   "Airalo says over 30 million people have used it",
@@ -291,7 +293,7 @@ const setupSteps = [
  * "Does Airalo work in Japan?" H2 into "Is Airalo good for Japan?".
  */
 const FAQ_GOOD = {
-  q: "Is Airalo good for Japan?",
+  q: "Is Airalo good in Japan?",
   a: `Yes, for a Japan trip that uses about 1–3 GB a day. Airalo's Japan eSIM (Moshi Moshi) is a data-only 5G eSIM on SoftBank, with KDDI and Rakuten as its other networks, from ${A_FROM ? `${formatUsd(A_FROM.priceUsd)} for ${A_FROM.name}` : "—"} to ${mmUsd(null, 7)} for 7 days of unlimited data at full speed up to 3 GB a day (Airalo's Japan page, checked ${AIRALO_READ_ON}). It has no phone number, so calls go through WhatsApp or LINE, and it is not the cheapest: Simbye's list price is lower in ${simbyeCheaperRows} of ${compareRows.length} same-trip rows on this page.`,
 };
 const FAQ_WHICH = {
@@ -318,6 +320,7 @@ const answerFaq = [
 ];
 
 const faqItems = [
+  FAQ_GOOD,
   {
     q: "Is Airalo legit?",
     a: "Yes. Airalo is an eSIM store that sells data plans covering 200+ locations through its app and website, and its own site says over 30 million people have chosen it. In Japan its eSIM runs on SoftBank, with KDDI and Rakuten as the other networks it can use.",
@@ -444,7 +447,7 @@ export default function AiraloJapanReviewPage({ updated, promoLive }: { updated:
             Prices checked {pricesCheckedAt}
           </p>
           <h1 className={styles.heroTitle}>
-            Airalo Japan eSIM Review 2026: <br />Price, Network &amp; Setup
+            Is Airalo Good in Japan? 2026 Review
           </h1>
           <p className={styles.heroSubtitle}>
             Airalo&apos;s Japan plans and prices, the networks it uses, how it compares with Klook eSIM, Simbye and
@@ -463,14 +466,13 @@ export default function AiraloJapanReviewPage({ updated, promoLive }: { updated:
       <div className={styles.content}>
         {/* The answer, before anything else (tasks jtk-20261123-03, jtk-20261215-R03: "Is Airalo good for Japan?") */}
         <p className={styles.bodyText}>
-          <strong>Airalo is good for Japan if about 1–3 GB a day is enough for you:</strong> its Japan eSIM (Moshi
-          Moshi) costs {A_5GB ? `${formatUsd(A_5GB.priceUsd)} for ${A_5GB.name}` : "—"}, {mmUsd(10, 7)} for 10 GB over 7 days
-          and {A_UNL7 ? formatUsd(A_UNL7.priceUsd) : "—"} for 7 days of unlimited data, on{" "}
-          <strong>SoftBank 5G</strong> with KDDI and Rakuten as its other networks (Airalo&apos;s Japan page, checked{" "}
-          {AIRALO_READ_ON}). The unlimited plans run at full speed to 3 GB a day and then slow down, and no Moshi Moshi
-          plan includes a phone number. It is not the cheapest: for 7 days with 7 GB, Simbye lists {usd(R7.cells.simbye)}{" "}
-          against Airalo&apos;s {usd(R7.cells.airalo)}, and for 7 days of unlimited data {usd(U7.cells.simbye)} against{" "}
-          {usd(U7.cells.airalo)}.
+          <strong>Yes, Airalo is good in Japan if you use about 1–3 GB a day.</strong> Its Japan eSIM (Moshi Moshi)
+          runs on <strong>SoftBank 5G</strong> with KDDI and Rakuten as backup networks, and costs from{" "}
+          {A_FROM ? `${formatUsd(A_FROM.priceUsd)} for ${A_FROM.name}` : "—"} to {mmUsd(null, 7)} for 7 days of unlimited
+          data at full speed up to 3 GB a day (Airalo&apos;s Japan page, checked {AIRALO_READ_ON}). It has no phone
+          number, and it is not the cheapest: Simbye&apos;s list price is lower in {simbyeCheaperRows} of{" "}
+          {compareRows.length} same-trip rows on this page — for 7 days with 7 GB, {usd(R7.cells.simbye)} against
+          Airalo&apos;s {usd(R7.cells.airalo)}.
         </p>
 
         {/* Disclosure */}
