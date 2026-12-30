@@ -75,10 +75,10 @@ const COPY: Record<Locale, Copy> = {
   th: {
     lead: "ซื้อในราคานี้:",
     simbye: (c, p) => `Simbye — กรอกรหัส ${c} ขณะชำระเงิน เพื่อรับส่วนลด ${p}% สำหรับแพ็กเกจ eSIM ทุกแพ็กเกจ`,
-    simbyeCta: "ซื้อ Simbye พร้อมโค้ด →",
-    klook: "Klook eSIM — จัดการ eSIM ร่วมกับการจองอื่น ๆ ใน Klook ได้ เลือกจำนวนวันและปริมาณอินเทอร์เน็ตบน Klook",
+    simbyeCta: "ซื้อ eSIM ของ Simbye พร้อมโค้ดส่วนลด →",
+    klook: "Klook eSIM — จัดการ eSIM และการจองอื่น ๆ ได้ในบัญชี Klook เดียวกัน เลือกจำนวนวันและปริมาณอินเทอร์เน็ตบน Klook",
     klookCta: "ดู Klook eSIM →",
-    jw: (p) => `Japan Wireless eSIM — 5G แบบไม่จำกัดบนเครือข่าย KDDI 7 วัน ราคา ${p}`,
+    jw: (p) => `Japan Wireless eSIM — อินเทอร์เน็ต 5G ไม่จำกัดบนเครือข่าย KDDI ใช้ได้ 7 วัน ราคา ${p}`,
     jwCta: "ดู Japan Wireless eSIM →",
     note: "เป็นลิงก์พันธมิตร เราอาจได้รับค่าคอมมิชชันโดยคุณไม่ต้องจ่ายเพิ่ม",
   },

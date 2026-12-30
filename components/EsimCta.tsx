@@ -204,10 +204,10 @@ const COPY: Record<Locale, Copy> = {
     topLabel: "อินเทอร์เน็ตมือถือในญี่ปุ่น",
     topLine: "เราแนะนำ Simbye เป็นอันดับแรก: {plan} ราคาเริ่มต้น {price} กรอกรหัส {code} เพื่อรับส่วนลด {percent}% เหลือเพียง {discounted}",
     topLowest: "เป็นแพ็กเกจราคาถูกที่สุดในบรรดาแพ็กเกจที่เราตรวจสอบ",
-    networks: "เครือข่ายที่ Simbye ระบุว่าใช้ในญี่ปุ่น ได้แก่ {networks}",
+    networks: "เครือข่ายในญี่ปุ่นที่ Simbye ระบุว่ารองรับ ได้แก่ {networks}",
     others: "ตัวเลือกอื่น:",
     bottomHeading: "สิ่งที่ต้องเตรียมก่อนออกเดินทาง: อินเทอร์เน็ตมือถือ",
-    bottomIntro: "สแกน QR Code เพื่อติดตั้ง eSIM ก่อนออกเดินทาง แล้วเริ่มใช้งานได้ทันทีเมื่อเดินทางถึงญี่ปุ่น ต่อไปนี้คือ 4 ตัวเลือกที่เราแนะนำ เรียงตามลำดับความแนะนำ พร้อมเหตุผลประกอบ",
+    bottomIntro: "สแกน QR Code เพื่อติดตั้ง eSIM ก่อนออกเดินทาง แล้วเริ่มใช้งานได้ทันทีเมื่อเดินทางถึงญี่ปุ่น ต่อไปนี้คือ 4 ตัวเลือกที่เราแนะนำ เรียงตามลำดับที่เราแนะนำ พร้อมเหตุผลประกอบ",
     simbyeFrom: "ราคาเริ่มต้น {price} ({plan})",
     simbyeCode: "กรอกรหัส {code} เพื่อรับส่วนลด {percent}% เหลือเพียง {discounted}",
     lowest: "แพ็กเกจราคาถูกที่สุดในบรรดาแพ็กเกจที่เราตรวจสอบ",
@@ -218,7 +218,7 @@ const COPY: Record<Locale, Copy> = {
     orderLowest: "Simbye มีแพ็กเกจราคาถูกที่สุดในบรรดาแพ็กเกจที่เราตรวจสอบ",
     orderNetworks: "Simbye ระบุว่าใช้ได้กับเครือข่ายญี่ปุ่นทั้งสี่ราย",
     insuranceName: "ประกันการเดินทาง",
-    insuranceText: "SafetyWing Nomad Insurance เป็นประกันภัยแบบสมัครใช้บริการต่อเนื่อง เริ่มความคุ้มครองได้ทั้งก่อนออกเดินทางและระหว่างเดินทาง และแผนประกันทั้งสองแบบไม่มีค่าเสียหายส่วนแรก",
+    insuranceText: "SafetyWing Nomad Insurance เป็นประกันภัยแบบสมัครสมาชิก เริ่มความคุ้มครองได้ทั้งก่อนออกเดินทางและระหว่างเดินทาง และแผนประกันทั้งสองแบบไม่มีค่าเสียหายส่วนแรก",
     insuranceSki: "คุ้มครองการเล่นสกีและสโนว์บอร์ดบนเส้นทางสกีที่กำหนด โดยผู้เล่นต้องสวมหมวกกันน็อก ไม่คุ้มครองการเล่นสกีหรือสโนว์บอร์ดนอกเส้นทางที่กำหนด (off-piste)",
     insuranceCta: "ดูราคาเบี้ยประกันของ SafetyWing →",
     insuranceMore: { href: "/th/guides/money/best-travel-insurance-japan", label: "เปรียบเทียบบริษัทประกันภัย" },
@@ -226,6 +226,8 @@ const COPY: Record<Locale, Copy> = {
     swNote: "ตรวจสอบเงื่อนไข SafetyWing เมื่อ {swdate}",
     days: "{n} วัน",
     sep: ": ",
+    iphoneSep: " ",
+    numberWhy: "มีเฉพาะในแพ็กเกจ Voice + Data และต้องไปยืนยันตัวตนด้วยตนเองในญี่ปุ่น",
   },
 };
 
@@ -399,7 +401,7 @@ export function EsimCtaBottom({ insurance }: { insurance?: boolean }) {
               {fromLine(sakura)}
               {locale === "th" ? (
                 <>
-                  <strong>{picks.rows.number.need}</strong>{picks.rows.number.why}
+                  <strong>{picks.rows.number.need}</strong>{copy.numberWhy ?? picks.rows.number.why}
                 </>
               ) : copy.numberLead ? (
                 <>
