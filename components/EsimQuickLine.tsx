@@ -46,7 +46,7 @@ const COPY: Record<Locale, Copy> = {
   },
   "zh-tw": {
     lead: "日本行動網路：",
-    line: "Simbye eSIM {plan}，{price} 起（輸入折扣碼 {code} 享 {percent}% 折扣，為 {discounted}）。",
+    line: "Simbye eSIM {plan}，{price} 起（輸入折扣碼 {code} 可享 {percent}% 折扣，折扣後為 {discounted}）。",
     get: "查看 Simbye →",
     or: "或",
     note: "（聯盟行銷連結）",

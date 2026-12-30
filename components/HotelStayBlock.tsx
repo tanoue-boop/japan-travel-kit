@@ -89,7 +89,7 @@ const COPY: Record<Locale, Copy> = {
     note: "飯店連結將導向 Klook 該區域的搜尋結果或 Trip.com 該城市的飯店清單，若透過連結預訂，我們會獲得分潤，您無須因此支付額外費用。房價與空房狀況以各網站顯示為準。",
     agodaBtn: "Agoda 飯店 →",
     klookBtn: "Klook 飯店 →",
-    noteAgoda: "飯店連結將導向 Agoda 的該城市中文頁面、Klook 該區域的搜尋結果或 Trip.com 該城市的飯店清單，若透過連結預訂，我們會獲得分潤，您無須因此支付額外費用。房價與空房狀況以各網站顯示為準。",
+    noteAgoda: "飯店連結將導向 Agoda 該城市的中文住宿頁面、Klook 該區域的搜尋結果或 Trip.com 該城市的飯店清單，若透過連結預訂，我們會獲得分潤，您無須因此支付額外費用。房價與空房狀況以各網站顯示為準。",
   },
   "zh-cn": {
     label: "住哪里",
