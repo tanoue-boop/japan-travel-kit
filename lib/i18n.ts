@@ -1289,7 +1289,7 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
   {
     en: "/guides/esim/best-pocket-wifi-japan",
     zhTw: "/zh-tw/guides/esim/best-pocket-wifi-japan",
-    zhTitle: "日本 WiFi 分享器租借 2026：每天 ¥830 起價格比較",
+    zhTitle: "Pocket WiFi Japan 比較 2026：日本 WiFi 分享器每天 ¥830 起", // C02 (30 Dec 2026)
     zhLabel: "日本 WiFi 分享器",
     zhCn: "/zh-cn/guides/esim/best-pocket-wifi-japan",
     zhCnTitle: "日本随身 WiFi 租赁 2026：每天 ¥830 起价格比较",

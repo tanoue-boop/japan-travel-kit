@@ -99,6 +99,17 @@ const JW_PRICES: { days: number; yen: number }[] = [
 const JW_7 = yen(JW_PRICES[1].yen);
 const JW_14 = yen(JW_PRICES[2].yen);
 const NINJA_7 = yen(1980 * 7);
+// C02 (30 Dec 2026): long-term figures re-read on the official sites. Sakura Mobile pricing3.1.js
+// unlimitedDay{14,30,90}Col4Row1 (tax incl. ¥11,616 / ¥18,579 / ¥29,689); Japan Wireless
+// /api/booking-info: short-term 30 days ¥22,016 incl. ¥500 delivery, ¥19,865 with JTK10 (10% off the
+// rental, delivery not discounted); Long Term product 22, 3 months ¥19,800 (JTK10 does not apply).
+const LONG_CHECKED_LABEL = dateLabel("2026-12-30", LOCALE);
+const SAKURA_30 = yen(18579);
+const SAKURA_90 = yen(29689);
+const JW_30 = yen(22016);
+const JW_30_COUPON = yen(19865);
+const JW_LONG_3M = yen(19800);
+const JW_LONG_MONTH = yen(19800 / 3);
 
 const linkStyle = { color: "var(--accent)", fontWeight: 600 } as const;
 const noteStyle = { marginTop: "1rem", fontSize: "0.8rem", color: "var(--text-muted)" } as const;
@@ -244,12 +255,12 @@ const faqItems: FaqItem[] = [
     a: `行動數據吃到飽每天 ${SAKURA_DAY_LOW}～${NINJA_DAY}（含稅）。租 7 天的話，Sakura Mobile 為 ${SAKURA_7}（每天 ${perDay(SAKURA_PRICES[1])}），Japan Wireless 含 ¥500 配送費為 ${JW_7}（每天 ${perDay(JW_PRICES[1])}），Ninja WiFi 每天 ${NINJA_DAY}，一週 ${NINJA_7}（各業者官網，${OFFICIAL_CHECKED_LABEL}確認）。價格是每台分享器的費用，不是每人。`,
   },
   {
-    q: "在成田、羽田、關西機場要去哪裡領 WiFi 分享器？",
-    a: `出發前預訂，到租借業者的機場櫃檯領取。Sakura Mobile 使用成田第 1 航廈（南翼）與第 2 航廈的 JAL ABC 櫃檯（06:30 起）、羽田的 Mobile Center（第 2 航廈，07:00～22:00）與 JAL ABC 櫃檯（第 3 航廈），以及關西第 1 航廈的自家櫃檯（06:00～23:00）；Ninja WiFi 在成田第 1、第 2 航廈、羽田第 3 航廈（06:30～23:00）與關西第 1 航廈（06:30～22:30）設有櫃檯（官網，${OFFICIAL_CHECKED_LABEL}確認）。`,
+    q: "長期（1個月以上）租借日本 WiFi 分享器多少錢？",
+    a: `租 1 個月（30 天）Sakura Mobile 為 ${SAKURA_30}（含稅）；Japan Wireless 短期方案（最長 30 天）含 ¥500 運費為 ${JW_30}，輸入優惠碼 JTK10 租金打 9 折為 ${JW_30_COUPON}（運費不打折）。租 3 個月以上可選 Japan Wireless 長期方案（Long Term），3 個月 ${JW_LONG_3M}，約每月 ${JW_LONG_MONTH}，JTK10 不適用，官網未寫明每日流量上限；Sakura Mobile 旅遊租借最長 90 天，${SAKURA_90}（各業者官網，${LONG_CHECKED_LABEL}確認）。`,
   },
   {
-    q: "在日本要怎麼歸還 WiFi 分享器？",
-    a: `Sakura Mobile 與 Japan Wireless 會附上已付郵資的回郵信封，投入日本任一郵筒即可，包括機場出境大廳安檢前的郵筒；Sakura Mobile 須在最後一天午夜前，Japan Wireless 須在隔天中午前。Klook 上的 ${AIRPORT.name} 在機場櫃檯歸還，關西第 1 航廈另有還機箱（官網與 Klook 商品頁）。`,
+    q: "在成田、羽田、關西機場要去哪裡領、怎麼歸還 WiFi 分享器？",
+    a: `出發前預訂，到租借業者的機場櫃檯領取。Sakura Mobile 使用成田第 1 航廈（南翼）與第 2 航廈的 JAL ABC 櫃檯（06:30 起）、羽田的 Mobile Center（第 2 航廈，07:00～22:00）與 JAL ABC 櫃檯（第 3 航廈），以及關西第 1 航廈的自家櫃檯（06:00～23:00）；Ninja WiFi 在成田第 1、第 2 航廈、羽田第 3 航廈（06:30～23:00）與關西第 1 航廈（06:30～22:30）設有櫃檯（官網，${OFFICIAL_CHECKED_LABEL}確認）。歸還時，Sakura Mobile（最後一天午夜前）與 Japan Wireless（隔天中午前）把已付郵資的回郵信封投入日本任一郵筒即可，機場安檢前也有郵筒；Klook 上的 ${AIRPORT.name} 在機場櫃檯歸還，關西第 1 航廈另有還機箱。`,
   },
   {
     q: "吃到飽的 WiFi 分享器真的吃到飽嗎？",
@@ -261,10 +272,13 @@ const faqItems: FaqItem[] = [
   },
 ];
 
-const TITLE = "日本 WiFi 分享器租借 2026：每天 ¥830 起價格比較";
-const H1 = TITLE;
+// C02 (30 Dec 2026): Taiwanese readers find this page with English queries ("long term pocket wifi
+// japan", "pocket wifi japan comparison", "japan pocketwifi"), so the English term leads the title.
+// Was: "日本 WiFi 分享器租借 2026：每天 ¥830 起價格比較" (H1 was the same string).
+const TITLE = "Pocket WiFi Japan 比較 2026：日本 WiFi 分享器每天 ¥830 起";
+const H1 = "Pocket WiFi Japan｜日本 WiFi 分享器租借 2026：每天 ¥830 起價格比較";
 const DESC =
-  "日本 WiFi 分享器（WiFi 機）租借，吃到飽每天 ¥830～¥1,980。比較 Sakura Mobile、Japan Wireless、Ninja WiFi 與成田、羽田、關西機場取機、歸還。";
+  "長期租借（long term）與短期的每日價格比較：日本 WiFi 分享器吃到飽短期最低每天 ¥830（14 天），租 1 個月 ¥18,579，3 個月以上約每月 ¥6,600；Japan Wireless 輸入 JTK10 租金打 9 折（運費除外）。";
 
 const trail: Crumb[] = [...TRAIL_BASE["zh-tw"], { href: "/zh-tw/guides/esim/best-esim-japan", label: "日本網卡推薦" }, { label: "日本 WiFi 分享器" }];
 
@@ -324,7 +338,7 @@ export default function ZhTwBestPocketWifiJapanPage({ updated }: { updated: Page
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            在日本租 WiFi 分享器，行動數據吃到飽每天 {SAKURA_DAY_LOW}（Sakura Mobile，14 天 {SAKURA_14}）至每天 {NINJA_DAY}（Ninja WiFi），皆含稅；租 7 天在各業者官網為 {SAKURA_7}～{NINJA_7}（{OFFICIAL_CHECKED_LABEL}確認）。出發前在網路上預訂，到成田、羽田或關西機場櫃檯領取分享器，或配送到飯店。歸還時把已付郵資的回郵信封投入日本任一郵筒即可，機場安檢前也有郵筒；Ninja WiFi 則在機場櫃檯歸還。
+            在日本租 WiFi 分享器（Pocket WiFi），短期行動數據吃到飽每天 {SAKURA_DAY_LOW}（Sakura Mobile，14 天 {SAKURA_14}）至每天 {NINJA_DAY}（Ninja WiFi），皆含稅；租 7 天在各業者官網為 {SAKURA_7}～{NINJA_7}（{OFFICIAL_CHECKED_LABEL}確認）。長期租借 1 個月（30 天）Sakura Mobile 為 {SAKURA_30}，3 個月以上 Japan Wireless 長期方案約每月 {JW_LONG_MONTH}（3 個月 {JW_LONG_3M}）；Japan Wireless 短期方案輸入優惠碼 JTK10 租金打 9 折，30 天由 {JW_30} 降為 {JW_30_COUPON}（¥500 運費不打折，長期方案不適用；{LONG_CHECKED_LABEL}確認）。出發前在網路上預訂，到成田、羽田或關西機場櫃檯領取分享器，或配送到飯店。歸還時把已付郵資的回郵信封投入日本任一郵筒即可，機場安檢前也有郵筒；Ninja WiFi 則在機場櫃檯歸還。
           </p>
           <p className={styles.bodyText}>
             獨自旅行，且使用 iPhone 或其他支援 eSIM 的手機？eSIM 比任何分享器都便宜，請見{" "}
