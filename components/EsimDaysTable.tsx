@@ -113,7 +113,7 @@ const COPY: Record<Locale, Copy> = {
     heading: "按旅行天数找最便宜的日本 eSIM",
     daysAria: "旅行天数",
     day: (n) => `${n} 天`,
-    headers: (d) => ["eSIM", `${d} 天最便宜套餐`, "价格", "购买"],
+    headers: (d) => ["eSIM", `${d} 天行程的最低价套餐`, "价格", "购买"],
     withCode: "使用优惠码",
     simbyeCta: "查看 Simbye →",
     klookName: "Klook eSIM",
@@ -121,11 +121,11 @@ const COPY: Record<Locale, Copy> = {
     klookPrice: "请在 Klook 查看",
     klookCta: "查看 Klook eSIM →",
     airaloCta: "查看 Airalo →",
-    code: (c, p) => <>输入优惠码 {c}，所有 Simbye eSIM 套餐 {p}% 折扣；从 Simbye 按钮进入会自动使用。</>,
+    code: (c, p) => <>输入优惠码 {c}，所有 Simbye eSIM 套餐 {p}% 折扣；点击 Simbye 按钮进入购买页面，优惠码将自动应用。</>,
     linkText: "需要多少流量",
     note: (link, checked) => (
       <>
-        每一行是能覆盖整个行程的最便宜套餐，通常容量较小。按每天 0.5～1 GB 估算，并参考{link}。以上为推广联盟链接。价格于 {checked}{" "}
+        每一行是能覆盖整个行程的最便宜套餐，通常所含流量较少。按每天 0.5～1 GB 估算，并参考{link}。以上为推广联盟链接。价格于 {checked}{" "}
         确认；Klook 价格随日期变化，因此不列出。
       </>
     ),
