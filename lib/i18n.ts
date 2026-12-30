@@ -1881,6 +1881,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Hakuba Goryu บัตรลิฟต์สกี ราคา 2026-27 วันละ ¥10,000",
     thLabel: "บัตรลิฟต์สกี Hakuba Goryu",
   },
+  // Added 2026-12-31 (task jtk-20261231-TR01): Samurai & ninja experience Tokyo (English page 650 GSC
+  // impressions in 28 days; its Klook ad id among the top clicks on 29 Dec). Titles lead with each market's
+  // phrasing, checked 30 Dec 2026: 도쿄 사무라이 체험 (mai-ko.com ?locale=ko, myrealtrip), 東京武士體驗
+  // (mai-ko.com zh-Hant listing, livejapan.com/zh-tw), 东京武士体验 (mai-ko.com ?locale=zh, GO TOKYO /cn),
+  // ประสบการณ์ซามูไร (mai-ko.com ?locale=th, tobu.co.jp/th).
+  {
+    en: "/guides/attractions/samurai-ninja-experience-tokyo",
+    zhTw: "/zh-tw/guides/attractions/samurai-ninja-experience-tokyo",
+    zhTitle: "東京武士體驗 2026：忍者體驗價格、時間與怎麼選",
+    zhLabel: "東京武士體驗",
+    zhCn: "/zh-cn/guides/attractions/samurai-ninja-experience-tokyo",
+    zhCnTitle: "东京武士体验 2026：忍者体验价格、时长与怎么选",
+    zhCnLabel: "东京武士体验",
+    ko: "/ko/guides/attractions/samurai-ninja-experience-tokyo",
+    koTitle: "도쿄 사무라이 체험 2026: 닌자 체험 가격과 예약",
+    koLabel: "도쿄 사무라이 체험",
+    th: "/th/guides/attractions/samurai-ninja-experience-tokyo",
+    thTitle: "ประสบการณ์ซามูไร โตเกียว 2026: นินจา ราคา และควรจองแบบไหน",
+    thLabel: "ประสบการณ์ซามูไร โตเกียว",
+  },
   // Added 2026-12-30 (task jtk-20261230-TR03): Where to stay in Hakuba (English page 561 GSC impressions in
   // 28 days, ski season). Titles lead with each market's phrasing, checked 29 Dec 2026: 하쿠바 숙소 추천
   // (livejapan.com/ko, yeogi.com), 白馬住宿推薦 (livejapan.com/zh-tw), 白马住宿推荐 (snowmonkeyresorts.com/zh-hans,

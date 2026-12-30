@@ -612,7 +612,7 @@ export default function ThTokyoGoKartPage({ updated }: { updated: PageUpdated })
             { href: "/guides/attractions/akihabara-anime-tour", title: "ทัวร์อนิเมะในอากิฮาบาระ (2026): ทัวร์พร้อมไกด์ เวลาเปิดทำการของร้าน และวิธีเดินทาง (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "กิจกรรมน่าทำในโตเกียว (2026): อะไรต้องจองก่อน อะไรไปได้เลย (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/samurai-ninja-experience-tokyo", title: "กิจกรรมสัมผัสประสบการณ์ซามูไรและนินจาในโตเกียว (2026): ควรจองแบบไหน (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/samurai-ninja-experience-tokyo", title: "ประสบการณ์ซามูไร โตเกียว 2026: นินจา ราคา และควรจองแบบไหน" },
             { href: "/guides/attractions/tokyo-food-tour", title: "ทัวร์ชิมอาหารในโตเกียว (2026): เลือกย่านไหนดี และทัวร์มีข้อดีอย่างไร (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: 24 ชม. ¥1,000, 48 ชม. ¥1,500, 72 ชม. ¥2,000" },
             { href: "/th", title: "คู่มือเที่ยวญี่ปุ่นเพิ่มเติม →" },

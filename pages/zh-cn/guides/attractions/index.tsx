@@ -143,7 +143,7 @@ const groups: CnHubGroup[] = [
     key: "cities",
     label: "城市攻略",
     desc: "东京哪些景点需要提前订票，哪些可以直接前往，以及开街头卡丁车需要哪些驾照。",
-    routes: ["/zh-cn/guides/attractions/things-to-do-tokyo", "/zh-cn/guides/attractions/tokyo-go-kart", "/zh-cn/guides/attractions/tea-ceremony-japan", "/zh-cn/guides/attractions/kyoto-tea-ceremony"],
+    routes: ["/zh-cn/guides/attractions/things-to-do-tokyo", "/zh-cn/guides/attractions/tokyo-go-kart", "/zh-cn/guides/attractions/tea-ceremony-japan", "/zh-cn/guides/attractions/kyoto-tea-ceremony", "/zh-cn/guides/attractions/samurai-ninja-experience-tokyo"],
   },
   {
     key: "prep",
@@ -297,6 +297,8 @@ const BLURBS: Record<string, string> = {
     "实际上，容易售罄的景点门票只有四五类。这份简短清单列出了哪些景点需要提前多久预订，以及哪些可以当天早上再决定。",
   "/zh-cn/guides/attractions/tokyo-go-kart":
     "东京街头卡丁车：Street Kart 官方价目表每人 ¥5,000–¥25,000，比较涩谷、秋叶原、东京湾等路线。需要 1949 年日内瓦公约国际驾照、本国驾照和护照原件。",
+  "/zh-cn/guides/attractions/samurai-ninja-experience-tokyo":
+    "东京武士体验：浅草武士忍者博物馆普通门票约 60 分钟 ¥3,000（3 岁起），亲子忍者体验 ¥5,700，武士刀课程 ¥9,000 起、3 小时套餐 ¥14,000（10 岁起）；千驮谷 SAMURAI've 杀阵课程成人 ¥11,000。比较 7 种体验的价格、时长、年龄与预订时机。",
   "/zh-cn/guides/attractions/tea-ceremony-japan":
     "东京茶道体验：浅草、银座、新宿、原宿 45–90 分钟每人 ¥3,500–¥5,720，穿和服的茶道在 Chazen ¥8,000（约 2 小时）。比较 10 个地点的时长、价格、和服与英语讲解，京都祇园也附在文中。",
   "/zh-cn/guides/attractions/kyoto-tea-ceremony":

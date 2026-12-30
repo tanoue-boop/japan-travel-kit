@@ -771,7 +771,7 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
             是要投入半天、有固定归还时间的行程，而不只是简单租一套和服；{" "}
             <Link href="/zh-cn/guides/attractions/tea-ceremony-japan" style={linkStyle}>东京茶道体验</Link>{" "}
             不到一小时，大多数面向游客的项目都用英文教学；而{" "}
-            <Link href="/guides/attractions/samurai-ninja-experience-tokyo" style={linkStyle}>武士与忍者体验（英文）</Link>{" "}
+            <Link href="/zh-cn/guides/attractions/samurai-ninja-experience-tokyo" style={linkStyle}>武士与忍者体验</Link>{" "}
             实际上，这个名称下包含三种差别很大的体验项目。
           </p>
         </section>
@@ -852,7 +852,7 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
             { href: "/zh-cn/guides/attractions/tokyo-observation-decks", title: "东京观景台推荐 2026：涩谷SKY、晴空塔、东京塔比较" },
             { href: "/guides/attractions/tokyo-food-tour", title: "东京美食导览（2026）：选哪个区域，以及导览多给你什么（英文）" },
             { href: "/guides/attractions/tokyo-cooking-class", title: "东京料理课（2026）：寿司、拉面与上课内容（英文）" },
-            { href: "/guides/attractions/samurai-ninja-experience-tokyo", title: "东京武士与忍者体验（2026）：该订哪一种（英文）" },
+            { href: "/zh-cn/guides/attractions/samurai-ninja-experience-tokyo", title: "东京武士体验 2026：忍者体验价格、时长与怎么选" },
             { href: "/guides/attractions/nikko-day-trip", title: "从东京出发的日光一日游（2026）：交通、花费与要不要跟团（英文）" },
             { href: "/zh-cn/guides/attractions", title: "日本景点门票攻略（2026）：官方票价、预约方式与一日游 →" },
             { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },

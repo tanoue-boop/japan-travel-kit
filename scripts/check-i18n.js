@@ -924,6 +924,15 @@ const SEARCH_TERMS = {
   // Added 2026-12-18 (TR03): each market's phrasing for a Tokyo tea ceremony — 도쿄 다도 체험 (Naver /
   // Google Korea), 東京茶道體驗 (Taiwan / Hong Kong), 东京茶道体验 (Singapore / Malaysia) and
   // พิธีชงชาญี่ปุ่น โตเกียว (Thailand).
+  // Added 2026-12-31 (TR01): samurai & ninja experience Tokyo, checked 30 Dec 2026 — 도쿄 사무라이 체험
+  // (mai-ko.com ?locale=ko, myrealtrip), 東京武士體驗 (mai-ko.com zh-Hant, livejapan.com/zh-tw), 东京武士体验
+  // (mai-ko.com ?locale=zh, GO TOKYO /cn), ประสบการณ์ซามูไร (mai-ko.com ?locale=th, tobu.co.jp/th).
+  "/guides/attractions/samurai-ninja-experience-tokyo": {
+    "zh-tw": "東京武士體驗",
+    "zh-cn": "东京武士体验",
+    ko: "도쿄 사무라이 체험",
+    th: "ประสบการณ์ซามูไร",
+  },
   "/guides/attractions/tea-ceremony-japan": {
     "zh-tw": "東京茶道體驗",
     "zh-cn": "东京茶道体验",

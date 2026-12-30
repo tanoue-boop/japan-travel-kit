@@ -211,6 +211,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/things-to-do-tokyo",
           "/zh-tw/guides/attractions/tokyo-go-kart",
           "/zh-tw/guides/attractions/tea-ceremony-japan",
+          "/zh-tw/guides/attractions/samurai-ninja-experience-tokyo",
           "/zh-tw/guides/attractions/kyoto-tea-ceremony",
           "/zh-tw/guides/attractions",
         ],
@@ -394,6 +395,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "真正會售罄的門票只有四、五種。哪些要提前訂，哪些可以當天再決定。",
       "/zh-tw/guides/attractions/tokyo-go-kart":
         "官方 12 月價目表每人 ¥5,000–¥25,000。需國際駕照，台灣旅客帶駕照＋日文譯本＋護照正本。",
+      "/zh-tw/guides/attractions/samurai-ninja-experience-tokyo":
+        "東京武士體驗：淺草武士忍者博物館基本門票約 60 分鐘 ¥3,000（3 歲起），親子忍者體驗 ¥5,700，武士刀課程 ¥9,000 起、3 小時套裝 ¥14,000（10 歲起）；千駄谷 SAMURAI've 殺陣課程成人 ¥11,000。比較 7 種體驗的價格、時間、年齡與預訂時機。",
       "/zh-tw/guides/attractions/tea-ceremony-japan":
         "東京茶道體驗：淺草、銀座、新宿、原宿 45–90 分鐘每人 ¥3,500–¥5,720，和服茶道在 Chazen ¥8,000（約 2 小時）。比較 10 個地點的時間、價格、和服與英語導覽，京都祇園也附在文中。",
       "/zh-tw/guides/attractions/kyoto-tea-ceremony":
@@ -628,6 +631,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/things-to-do-tokyo",
           "/zh-cn/guides/attractions/tokyo-go-kart",
           "/zh-cn/guides/attractions/tea-ceremony-japan",
+          "/zh-cn/guides/attractions/samurai-ninja-experience-tokyo",
           "/zh-cn/guides/attractions/kyoto-tea-ceremony",
           "/zh-cn/guides/attractions",
         ],
@@ -811,6 +815,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "真正容易售罄的只有四五个项目。哪些要提前订，哪些可以当天再决定。",
       "/zh-cn/guides/attractions/tokyo-go-kart":
         "官方价目表每人 ¥5,000–¥25,000。需要 1949 年日内瓦公约国际驾照、本国驾照和护照原件。",
+      "/zh-cn/guides/attractions/samurai-ninja-experience-tokyo":
+        "东京武士体验：浅草武士忍者博物馆普通门票约 60 分钟 ¥3,000（3 岁起），亲子忍者体验 ¥5,700，武士刀课程 ¥9,000 起、3 小时套餐 ¥14,000（10 岁起）；千驮谷 SAMURAI've 杀阵课程成人 ¥11,000。比较 7 种体验的价格、时长、年龄与预订时机。",
       "/zh-cn/guides/attractions/tea-ceremony-japan":
         "东京茶道体验：浅草、银座、新宿、原宿 45–90 分钟每人 ¥3,500–¥5,720，穿和服的茶道在 Chazen ¥8,000（约 2 小时）。比较 10 个地点的时长、价格、和服与英语讲解，京都祇园也附在文中。",
       "/zh-cn/guides/attractions/kyoto-tea-ceremony":
@@ -1010,6 +1016,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/tokyo-go-kart",
           "/ko/guides/attractions/osaka-go-kart",
           "/ko/guides/attractions/tea-ceremony-japan",
+          "/ko/guides/attractions/samurai-ninja-experience-tokyo",
           "/ko/guides/attractions/kyoto-tea-ceremony",
           "/ko/guides/attractions/umeda-sky-building-tickets",
           "/ko/guides/attractions/osaka-castle-tickets",
@@ -1298,6 +1305,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "공식 요금표 기준 1인 ¥5,000~¥25,000입니다. 1949년 제네바 협약 국제운전면허증, 본국 면허증, 여권 원본이 필요합니다.",
       "/ko/guides/attractions/osaka-go-kart":
         "도톤보리·난바를 약 1시간, 1인 ¥7,000부터(정가 ¥12,000). 한국 면허증만으로는 안 되고 국제운전면허증과 여권 원본이 필요합니다.",
+      "/ko/guides/attractions/samurai-ninja-experience-tokyo":
+        "도쿄 사무라이 체험: 아사쿠사 사무라이 닌자 박물관 일반 입장권 약 60분 ¥3,000(3세부터), 가족용 닌자 체험 ¥5,700, 검술 레슨 ¥9,000부터, 3시간 콤보 ¥14,000(10세부터)이며, 센다가야 SAMURAI've 칼싸움 클래스는 성인 ¥11,000입니다. 7가지 체험의 가격, 소요 시간, 나이 기준, 예약 시기를 비교합니다.",
       "/ko/guides/attractions/tea-ceremony-japan":
         "도쿄 다도 체험: 아사쿠사·긴자·신주쿠·하라주쿠에서 45~90분, 1인 ¥3,500~¥5,720, 기모노 다도는 차젠 ¥8,000(약 2시간). 10곳의 소요 시간, 가격, 기모노와 영어 진행 여부를 비교하고 교토 기온도 함께 다룹니다.",
       "/ko/guides/attractions/kyoto-tea-ceremony":
@@ -1417,6 +1426,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/dotonbori-river-cruise",
           "/th/guides/attractions/tokyo-go-kart",
           "/th/guides/attractions/tea-ceremony-japan",
+          "/th/guides/attractions/samurai-ninja-experience-tokyo",
           "/th/guides/attractions/kyoto-tea-ceremony",
           "/th/guides/attractions/umeda-sky-building-tickets",
           "/th/guides/attractions/osaka-castle-tickets",
@@ -1701,6 +1711,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "รถไฟโทรกโกะที่อาราชิยามะเปิดขาย 00:00 น. ล่วงหน้า 1 เดือน เที่ยวเดียว ¥880 หยุดหน้าหนาวหลัง 29 ธ.ค. และมีขบวนใหม่ปี 2027",
       "/th/guides/attractions/tokyo-go-kart":
         "ราคา ¥5,000–¥25,000 ต่อคนตามตารางราคาทางการ ต้องมีใบขับขี่สากลตามอนุสัญญาเจนีวา 1949 ใบขับขี่ และพาสปอร์ตตัวจริง",
+      "/th/guides/attractions/samurai-ninja-experience-tokyo":
+        "ประสบการณ์ซามูไร โตเกียว: ตั๋วเข้าชมทั่วไปของพิพิธภัณฑ์ซามูไรนินจาที่อาซากุสะ ประมาณ 60 นาที ¥3,000 (อายุ 3 ปีขึ้นไป) ประสบการณ์นินจาสำหรับครอบครัว ¥5,700 เรียนดาบเริ่มต้น ¥9,000 คอร์สรวม 3 ชั่วโมง ¥14,000 (10 ปีขึ้นไป) และคลาสฉากต่อสู้ด้วยดาบของ SAMURAI've ที่เซนดางายะ ผู้ใหญ่ ¥11,000 เทียบราคา เวลา อายุ และควรจองเมื่อไร 7 แบบ",
       "/th/guides/attractions/tea-ceremony-japan":
         "พิธีชงชาญี่ปุ่นในโตเกียว 45–90 นาที คนละ ¥3,500–¥5,720 ที่อาซากุสะ กินซ่า ชินจูกุ ฮาราจูกุ ใส่กิโมโนที่ Chazen ¥8,000 (ประมาณ 2 ชม.) เทียบเวลา ราคา กิโมโน และภาษาอังกฤษ 10 แห่ง พร้อมกิออนที่เกียวโต",
       "/th/guides/attractions/kyoto-tea-ceremony":
