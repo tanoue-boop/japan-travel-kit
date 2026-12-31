@@ -936,6 +936,15 @@ const SEARCH_TERMS = {
     ko: "도쿄 스시 만들기 체험",
     th: "คลาสทำซูชิ",
   },
+  // Added 2027-01-01 (TR03): Japan cherry blossom season, checked 31 Dec 2026 — 일본 벚꽃 개화 시기 (livejapan.com/ko,
+  // fun-japan.jp/ko), 日本櫻花季 (n.yam.com, funliday.com), 日本樱花季 (global.hk01.com, livejapan.com/zh-cn),
+  // ซากุระญี่ปุ่น (hypebeast.com/th, japan.travel/th).
+  "/guides/attractions/japan-cherry-blossom-season": {
+    "zh-tw": "日本櫻花季",
+    "zh-cn": "日本樱花季",
+    ko: "일본 벚꽃 개화 시기",
+    th: "ซากุระญี่ปุ่น",
+  },
   // Added 2027-01-01 (TR01): Yufuin & Beppu day tour from Fukuoka, checked 31 Dec 2026 — 유후인 벳푸 투어
   // (myrealtrip, waug, livejapan.com/ko), 由布院別府一日遊 (livejapan.com/zh-tw, funtime.com.tw), 由布院别府一日游
   // (livejapan.com/zh-cn, funliday.com/cn), ทัวร์ยูฟุอิน เบปปุ (trvlogue.com/th).

@@ -129,6 +129,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/kansai-area-pass",
       "/zh-cn/guides/attractions/amanohashidate-ine-day-trip",
       "/zh-cn/guides/attractions/yufuin-beppu-tour-from-fukuoka",
+      "/zh-cn/guides/attractions/japan-cherry-blossom-season",
       "/zh-cn/guides/attractions/kumano-kodo-tour",
       "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo",
       "/zh-cn/guides/attractions/tokyo-snow-day-trip",
@@ -265,6 +266,8 @@ const BLURBS: Record<string, string> = {
     "天桥立与伊根舟屋一日游：从京都搭特急“桥立号”到天桥立 2 小时 14 分、单程 ¥4,790（往返 ¥9,580），丹海高速巴士 ¥3,400–3,900。伊根没有铁路，自由行要再换乘巴士约 1 小时；一日游行程 9–11 小时。附跟团与自由行比较、一日行程表、伊根湾游览船 ¥1,200 与冬季开放时间。",
   "/zh-cn/guides/attractions/yufuin-beppu-tour-from-fukuoka":
     "福冈出发由布院别府一日游：跟团大巴 10–10.5 小时，Klook 约 US$44 起；坐由布院之森从博多到由布院 2 小时 12–21 分钟、单程 ¥6,130，每天只有 1 班开到别府。别府地狱 7 处通用观览券 ¥2,400，8:00–17:00。",
+  "/zh-cn/guides/attractions/japan-cherry-blossom-season":
+    "日本樱花季 2027：日本气象厅平年值东京 3 月 31 日、京都和大阪 4 月 4 日满开；首份预测东京约 3 月 19 日开花、约 3 月 27 日满开。附 8 个城市开花表、11 个赏樱景点的门票与夜樱，以及赏樱一日游。",
   "/zh-cn/guides/attractions/kumano-kodo-tour":
     "熊野古道一日游攻略：大阪出发的导览巴士一日游约 10–12 小时 45 分钟，或用两天走完中边路约 38 km。发心门王子到熊野本宫大社约 7 km、2–3 小时，附 5 个行程比较、各段难度和行李寄送方式。",
   "/zh-cn/guides/attractions/umeda-sky-building-tickets":

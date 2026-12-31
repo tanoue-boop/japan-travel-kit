@@ -1902,6 +1902,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ทัวร์ยูฟุอิน เบปปุ 1 วัน จากฟุกุโอกะ 2026",
     thLabel: "ทัวร์ยูฟุอิน เบปปุ จากฟุกุโอกะ",
   },
+  // Added 2027-01-01 (task jtk-20270101-TR03): Japan cherry blossom season (seasonal: sakura searches rise from
+  // January, so the editions are up before the March–April bloom; no edition yet). Titles lead with each market's
+  // phrasing, checked 31 Dec 2026: 일본 벚꽃 개화 시기 (livejapan.com/ko, fun-japan.jp/ko), 日本櫻花季 with 開花預測 /
+  // 滿開 (n.yam.com, funliday.com, peoplenews.tw), 日本樱花季 with 开花预测 / 满开 (global.hk01.com, livejapan.com/zh-cn,
+  // bring-you.info/zh-hans) and ซากุระญี่ปุ่น (hypebeast.com/th, japan.travel/th).
+  {
+    en: "/guides/attractions/japan-cherry-blossom-season",
+    zhTw: "/zh-tw/guides/attractions/japan-cherry-blossom-season",
+    zhTitle: "日本櫻花季 2027：開花預測、滿開日期與賞櫻名所",
+    zhLabel: "日本櫻花季",
+    zhCn: "/zh-cn/guides/attractions/japan-cherry-blossom-season",
+    zhCnTitle: "日本樱花季 2027：开花预测、满开日期与赏樱景点",
+    zhCnLabel: "日本樱花季",
+    ko: "/ko/guides/attractions/japan-cherry-blossom-season",
+    koTitle: "일본 벚꽃 개화 시기 2027: 만개 날짜·명소·투어",
+    koLabel: "일본 벚꽃 개화 시기",
+    th: "/th/guides/attractions/japan-cherry-blossom-season",
+    thTitle: "ซากุระญี่ปุ่น 2027: ช่วงบานและจุดชมซากุระ",
+    thLabel: "ซากุระญี่ปุ่น",
+  },
   // Added 2027-01-01 (task jtk-20270101-TR02): Kansai Airport to Kyoto (Klook HARUKA and Kyoto→Shin-Osaka
   // bookings on 31 Dec; the main arrival route from Korea, Taiwan and Thailand; no edition yet), next to each
   // language's osaka-airport-transfer and haruka-vs-nankai-rapit. Titles lead with each market's phrasing,
