@@ -128,7 +128,7 @@ export default function KoSunqPassPage({ updated }: { updated: PageUpdated }) {
           <Link href="/ko/guides/transport/jr-kyushu-rail-pass" style={linkStyle}>JR 큐슈 레일패스</Link>와 비교해 보세요. 이동 경로와 일정은{" "}
           <Link href="/guides/attractions/kyushu-5-day-itinerary" hrefLang="en" style={linkStyle}>큐슈 5일 일정(영어)</Link>,{" "}
           <Link href="/guides/attractions/fukuoka-2-day-itinerary" hrefLang="en" style={linkStyle}>후쿠오카 2일 일정(영어)</Link>,{" "}
-          <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" hrefLang="en" style={linkStyle}>유후인·벳푸 당일 여행 가이드(영어)</Link>를 참고하세요.
+          <Link href="/ko/guides/attractions/yufuin-beppu-tour-from-fukuoka" style={linkStyle}>유후인·벳푸 당일 여행 가이드</Link>를 참고하세요.
           {" "}후쿠오카와 인근 지역을 하루 동안 여행한다면 <Link href="/guides/transport/fukuoka-tourist-city-pass" hrefLang="en" style={linkStyle}>Fukuoka Tourist City Pass(영어)</Link>(¥2,500, 다자이후 포함 ¥2,800)와 <Link href="/guides/transport/dazaifu-yanagawa-pass" hrefLang="en" style={linkStyle}>다자이후·야나가와 패스(영어)</Link>(야나가와 뱃놀이 포함 ¥3,620)를 비교해 보세요.
           {" "}오이타의 <Link href="/guides/attractions/harmonyland-tickets" hrefLang="en" style={linkStyle}>산리오 하모니랜드(영어)</Link> 1일 패스포트는 ¥3,600 또는 ¥4,200이며, 12월에는 일부 수요일과 목요일에 휴무입니다.
         </p>
@@ -159,7 +159,7 @@ export default function KoSunqPassPage({ updated }: { updated: PageUpdated }) {
         { href: "/ko/guides/transport/jr-kyushu-rail-pass", title: "JR 큐슈 레일패스 2026: 전큐슈·북큐슈·남큐슈 가격" },
         { href: "/guides/attractions/kyushu-5-day-itinerary", title: "큐슈 5일 일정(영어)" },
         { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "후쿠오카 2일 일정(영어)" },
-        { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "유후인·벳푸 당일 여행(영어)" },
+        { href: "/ko/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "후쿠오카 출발 유후인 벳푸 투어 2026: 시간·가격·열차" },
       ]}
       banner={{
         title: "버스로 떠나는 큐슈 여행",

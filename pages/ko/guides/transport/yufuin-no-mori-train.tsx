@@ -413,8 +413,8 @@ export default function KoYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>후쿠오카에서 유후인까지 버스가 유후인노모리보다 저렴한가요?</h2>
           <p className={styles.bodyText}>
             <strong>네. {FARE} 대신 ¥3,250이고, 시간은 5~15분 더 걸립니다.</strong> 텐진에서 유후인역까지 가는 고속버스는 약 2시간 25분 걸리며(웹 할인 요금 ¥2,880) 모든 좌석이 지정석입니다. 유후인노모리는 하루 3편 운행하며 뷔페 칸(차내 판매 코너)과 넓은 차창이 있습니다. JR 패스나 JR 큐슈 레일패스가 있다면 열차는 추가 요금이 없으므로 열차를 타세요. 유후인과 벳푸 지옥온천 순례를 하루에 둘러보고 싶다면 버스 투어로 두 곳을 모두 다녀올 수 있습니다. 투어 비교는{" "}
-            <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" hrefLang="en" style={linkStyle}>
-              후쿠오카 출발 유후인·벳푸 투어(영어)
+            <Link href="/ko/guides/attractions/yufuin-beppu-tour-from-fukuoka" style={linkStyle}>
+              후쿠오카 출발 유후인·벳푸 투어
             </Link>
             , 지옥온천 입장권은{" "}
             <Link href="/guides/attractions/beppu-hells-tickets" hrefLang="en" style={linkStyle}>벳푸 지옥온천 순례 입장권(영어)</Link>
@@ -446,7 +446,7 @@ export default function KoYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
         <Related
           items={[
             { href: "/ko/guides/transport/jr-kyushu-rail-pass", title: "JR 큐슈 레일패스 2026: 전큐슈·북큐슈·남큐슈 가격" },
-            { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "후쿠오카 출발 유후인·벳푸 투어 2026: 투어, 열차, 온천 시간(영어)" },
+            { href: "/ko/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "후쿠오카 출발 유후인 벳푸 투어 2026: 시간·가격·열차" },
             { href: "/guides/attractions/beppu-hells-tickets", title: "벳푸 지옥온천 순례 입장권 2026: 요금, 운영 시간, 7곳 통합 입장권(영어)" },
             { href: "/guides/attractions/kyushu-5-day-itinerary", title: "큐슈 5일 일정 2026: 후쿠오카, 벳푸, 구마모토, 다카치호(영어)" },
             { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "후쿠오카 2일 일정 2026: 다자이후, 야나가와, 유후인(영어)" },

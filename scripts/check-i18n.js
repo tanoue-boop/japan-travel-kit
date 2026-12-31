@@ -936,6 +936,15 @@ const SEARCH_TERMS = {
     ko: "도쿄 스시 만들기 체험",
     th: "คลาสทำซูชิ",
   },
+  // Added 2027-01-01 (TR01): Yufuin & Beppu day tour from Fukuoka, checked 31 Dec 2026 — 유후인 벳푸 투어
+  // (myrealtrip, waug, livejapan.com/ko), 由布院別府一日遊 (livejapan.com/zh-tw, funtime.com.tw), 由布院别府一日游
+  // (livejapan.com/zh-cn, funliday.com/cn), ทัวร์ยูฟุอิน เบปปุ (trvlogue.com/th).
+  "/guides/attractions/yufuin-beppu-tour-from-fukuoka": {
+    "zh-tw": "由布院別府一日遊",
+    "zh-cn": "由布院别府一日游",
+    ko: "유후인 벳푸 투어",
+    th: "ทัวร์ยูฟุอิน เบปปุ",
+  },
   "/guides/attractions/samurai-ninja-experience-tokyo": {
     "zh-tw": "東京武士體驗",
     "zh-cn": "东京武士体验",

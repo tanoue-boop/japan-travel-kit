@@ -941,7 +941,7 @@ export default function KoJrKyushuRailPassPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>유후인·나가사키 여행에는 패스와 당일 투어 중 무엇이 나을까요?</h2>
           <p className={styles.bodyText}>
             후쿠오카에서 다녀올 곳이 유후인과 벳푸뿐이라면 당일 버스 투어로 두 마을과 벳푸 지옥 온천 순례를 패스 없이 한 번에 다녀올 수 있습니다. 이동 경로 비교는{" "}
-            <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" hrefLang="en" style={linkStyle}>후쿠오카 출발 유후인·벳푸 당일치기 가이드(영어)</Link>
+            <Link href="/ko/guides/attractions/yufuin-beppu-tour-from-fukuoka" style={linkStyle}>후쿠오카 출발 유후인·벳푸 당일치기 가이드</Link>
             에서 볼 수 있습니다. 더 긴 여행이라면{" "}
             <Link href="/guides/attractions/kyushu-5-day-itinerary" hrefLang="en" style={linkStyle}>큐슈 5일 일정(영어)</Link>
             에서 북큐슈 패스 이용 시 교통비를 날짜별로 정리했고,{" "}
@@ -1004,7 +1004,7 @@ export default function KoJrKyushuRailPassPage({ updated }: { updated: PageUpdat
           items={[
             { href: "/guides/attractions/kyushu-5-day-itinerary", title: "큐슈 5일 일정 2026: JR로 후쿠오카, 벳푸, 나가사키(영어)" },
             { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "후쿠오카 2일 일정 2026: 다자이후, 야나가와, 유후인(영어)" },
-            { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "후쿠오카 출발 유후인·벳푸 투어 2026: 투어와 열차 비교(영어)" },
+            { href: "/ko/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "후쿠오카 출발 유후인 벳푸 투어 2026: 시간·가격·열차" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "팀랩 포레스트 후쿠오카 입장권 2026: 요금과 소요 시간(영어)" },
             { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가격 2026: 7일, 14일, 21일권과 이득 여부" },
             { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "오사카–히로시마 신칸센(영어)" },

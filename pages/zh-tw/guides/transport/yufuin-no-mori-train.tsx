@@ -413,8 +413,8 @@ export default function ZhTwYufuinNoMoriTrainPage({ updated }: { updated: PageUp
           <h2 className={styles.sectionTitle}>從福岡出發，巴士比由布院之森便宜嗎？</h2>
           <p className={styles.bodyText}>
             <strong>是的，巴士票價為 ¥3,250，列車為 {FARE}，但巴士車程多出 5～15 分鐘。</strong>從天神到由布院站的高速巴士約 2 小時 25 分（網路優惠票價 ¥2,880），全車指定席。由布院之森每天 3 班，設有車內販售吧台與大型觀景車窗。持 JR Pass 或九州的鐵路周遊券時搭火車不必另付費，就選火車。若想一天內同時去由布院與別府地獄，巴士一日遊可以兩地都去，比較請看{" "}
-            <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" hrefLang="en" style={linkStyle}>
-              福岡出發由布院、別府一日遊（英文）
+            <Link href="/zh-tw/guides/attractions/yufuin-beppu-tour-from-fukuoka" style={linkStyle}>
+              福岡出發由布院、別府一日遊
             </Link>
             ，別府地獄巡禮的門票資訊，請參考{" "}
             <Link href="/guides/attractions/beppu-hells-tickets" hrefLang="en" style={linkStyle}>別府地獄巡禮門票（英文）</Link>
@@ -446,7 +446,7 @@ export default function ZhTwYufuinNoMoriTrainPage({ updated }: { updated: PageUp
         <Related
           items={[
             { href: "/zh-tw/guides/transport/jr-kyushu-rail-pass", title: "JR九州鐵路周遊券 2026：全九州版、北部九州版、南部九州版價格" },
-            { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "福岡出發由布院、別府一日遊 2026：旅遊團、火車與溫泉時間（英文）" },
+            { href: "/zh-tw/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "福岡出發由布院別府一日遊 2026：時間、價格與跟團或火車" },
             { href: "/guides/attractions/beppu-hells-tickets", title: "別府地獄巡禮門票 2026：票價、開放時間與 7 大地獄共通門票（英文）" },
             { href: "/guides/attractions/kyushu-5-day-itinerary", title: "九州 5 天行程 2026：福岡、別府、熊本、高千穗（英文）" },
             { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "福岡 2 天行程 2026：太宰府、柳川或由布院（英文）" },

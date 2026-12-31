@@ -1881,6 +1881,27 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Hakuba Goryu บัตรลิฟต์สกี ราคา 2026-27 วันละ ¥10,000",
     thLabel: "บัตรลิฟต์สกี Hakuba Goryu",
   },
+  // Added 2027-01-01 (task jtk-20270101-TR01): Yufuin & Beppu day tour from Fukuoka (a Klook Yufuin→Hakata
+  // booking from Taiwan on 30 Dec; no edition yet), next to each language's Yufuin no Mori, JR Kyushu Rail
+  // Pass and SUNQ Pass. Titles lead with each market's phrasing, checked 31 Dec 2026: 후쿠오카 출발 유후인 벳푸
+  // 투어 (myrealtrip, waug, livejapan.com/ko Klook listings), 福岡出發由布院別府一日遊 (livejapan.com/zh-tw Klook
+  // listings, funtime.com.tw, veltra), 福冈出发由布院别府一日游 (livejapan.com/zh-cn Klook listings,
+  // funliday.com/cn) and ทัวร์ยูฟุอิน เบปปุ 1 วัน จากฟุกุโอกะ (trvlogue.com/th).
+  {
+    en: "/guides/attractions/yufuin-beppu-tour-from-fukuoka",
+    zhTw: "/zh-tw/guides/attractions/yufuin-beppu-tour-from-fukuoka",
+    zhTitle: "福岡出發由布院別府一日遊 2026：時間、價格與跟團或火車",
+    zhLabel: "福岡出發由布院別府一日遊",
+    zhCn: "/zh-cn/guides/attractions/yufuin-beppu-tour-from-fukuoka",
+    zhCnTitle: "福冈出发由布院别府一日游 2026：时长、价格、跟团还是火车",
+    zhCnLabel: "福冈出发由布院别府一日游",
+    ko: "/ko/guides/attractions/yufuin-beppu-tour-from-fukuoka",
+    koTitle: "후쿠오카 출발 유후인 벳푸 투어 2026: 시간·가격·열차",
+    koLabel: "후쿠오카 출발 유후인 벳푸 투어",
+    th: "/th/guides/attractions/yufuin-beppu-tour-from-fukuoka",
+    thTitle: "ทัวร์ยูฟุอิน เบปปุ 1 วัน จากฟุกุโอกะ 2026",
+    thLabel: "ทัวร์ยูฟุอิน เบปปุ จากฟุกุโอกะ",
+  },
   // Added 2026-12-31 (task jtk-20261231-TR03): Wise card in Japan (English page 1,504 GSC impressions and
   // 6 clicks in 28 days, the most-shown untranslated page). Titles lead with each market's question,
   // checked 30 Dec 2026: 와이즈 카드 일본 / 세븐일레븐 ATM 수수료 (card-gorilla, okinawaobaksa, myrealtrip),

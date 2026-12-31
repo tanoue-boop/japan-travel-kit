@@ -943,7 +943,7 @@ export default function ThJrKyushuRailPassPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>ไปยูฟุอินและนางาซากิ ใช้พาสหรือทัวร์ 1 วันดี</h2>
           <p className={styles.bodyText}>
             ถ้ายูฟุอินและเบปปุเป็นทริปเดียวที่ออกจากฟุกุโอกะ จองทัวร์รถบัส 1 วันเพียงครั้งเดียว ก็สามารถเที่ยวได้ทั้งสองเมืองและบ่อนรกเบปปุโดยไม่ต้องซื้อพาส{" "}
-            <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" hrefLang="en" style={linkStyle}>คู่มือเที่ยวยูฟุอินและเบปปุ 1 วันจากฟุกุโอกะ (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/attractions/yufuin-beppu-tour-from-fukuoka" style={linkStyle}>คู่มือเที่ยวยูฟุอินและเบปปุ 1 วันจากฟุกุโอกะ</Link>{" "}
             เปรียบเทียบเส้นทางไว้ ถ้าทริปยาวกว่านั้น{" "}
             <Link href="/guides/attractions/kyushu-5-day-itinerary" hrefLang="en" style={linkStyle}>แผนเที่ยวคิวชู 5 วัน (ภาษาอังกฤษ)</Link>{" "}
             แสดงการคำนวณความคุ้มค่าของพาสคิวชูตอนเหนือแยกตามวัน และ{" "}
@@ -1005,7 +1005,7 @@ export default function ThJrKyushuRailPassPage({ updated }: { updated: PageUpdat
           items={[
             { href: "/guides/attractions/kyushu-5-day-itinerary", title: "แผนเที่ยวคิวชู 5 วัน 2026: ฟุกุโอกะ เบปปุ และนางาซากิด้วย JR (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "แผนเที่ยวฟุกุโอกะ 2 วัน 2026: ดาไซฟุ ยานากาวะ หรือยูฟุอิน (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "ทัวร์ยูฟุอินและเบปปุจากฟุกุโอกะ 2026: ทัวร์หรือรถไฟ (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "ทัวร์ยูฟุอิน เบปปุ 1 วัน จากฟุกุโอกะ 2026" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "ตั๋ว teamLab Forest ฟุกุโอกะ 2026: ราคาและเวลาที่ใช้ (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: 7, 14 และ 21 วัน และคุ้มไหม" },
             { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "ชินคันเซ็นโอซาก้า–ฮิโรชิมา (ภาษาอังกฤษ)" },

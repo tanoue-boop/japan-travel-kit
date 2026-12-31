@@ -130,7 +130,7 @@ export default function ThSunqPassPage({ updated }: { updated: PageUpdated }) {
           <Link href="/th/guides/transport/jr-kyushu-rail-pass" style={linkStyle}>JR Kyushu Rail Pass</Link> สำหรับการวางแผนเส้นทางและระยะเวลาเดินทาง ดู
           <Link href="/guides/attractions/kyushu-5-day-itinerary" hrefLang="en" style={linkStyle}>แผนเที่ยวคิวชู 5 วัน (ภาษาอังกฤษ)</Link>{" "}
           <Link href="/guides/attractions/fukuoka-2-day-itinerary" hrefLang="en" style={linkStyle}>แผนเที่ยวฟุกุโอกะ 2 วัน (ภาษาอังกฤษ)</Link> และ
-          <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" hrefLang="en" style={linkStyle}>คู่มือเที่ยวยูฟุอินและเบปปุ 1 วัน (ภาษาอังกฤษ)</Link>
+          <Link href="/th/guides/attractions/yufuin-beppu-tour-from-fukuoka" style={linkStyle}>คู่มือเที่ยวยูฟุอินและเบปปุ 1 วัน</Link>
           {" "}หากมีเวลาเที่ยวฟุกุโอกะและพื้นที่ใกล้เคียงเพียง 1 วัน ลองเทียบ <Link href="/guides/transport/fukuoka-tourist-city-pass" hrefLang="en" style={linkStyle}>Fukuoka Tourist City Pass (ภาษาอังกฤษ)</Link> (¥2,500 หรือ ¥2,800 สำหรับแบบที่ครอบคลุมดาไซฟุด้วย) กับ<Link href="/guides/transport/dazaifu-yanagawa-pass" hrefLang="en" style={linkStyle}>บัตรดาไซฟุและยานางาวะ (ภาษาอังกฤษ)</Link> (¥3,620 รวมล่องเรือยานางาวะ)
           {" "}สวนสนุก <Link href="/guides/attractions/harmonyland-tickets" hrefLang="en" style={linkStyle}>Sanrio Harmonyland (ภาษาอังกฤษ)</Link> ในจังหวัดโออิตะ จำหน่ายบัตร Day Passport ราคา ¥3,600 หรือ ¥4,200 และในเดือนธันวาคมปิดบางวันพุธและวันพฤหัสบดี
         </p>
@@ -161,7 +161,7 @@ export default function ThSunqPassPage({ updated }: { updated: PageUpdated }) {
         { href: "/th/guides/transport/jr-kyushu-rail-pass", title: "JR Kyushu Rail Pass 2026: ราคาทุกแบบ" },
         { href: "/guides/attractions/kyushu-5-day-itinerary", title: "แผนเที่ยวคิวชู 5 วัน (ภาษาอังกฤษ)" },
         { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "แผนเที่ยวฟุกุโอกะ 2 วัน (ภาษาอังกฤษ)" },
-        { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "เที่ยวยูฟุอินและเบปปุ 1 วัน (ภาษาอังกฤษ)" },
+        { href: "/th/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "ทัวร์ยูฟุอิน เบปปุ 1 วัน จากฟุกุโอกะ 2026" },
       ]}
       banner={{
         title: "เที่ยวคิวชูด้วยรถบัส",

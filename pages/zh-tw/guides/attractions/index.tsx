@@ -129,6 +129,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/attractions/sagano-romantic-train-tickets",
       "/zh-tw/guides/attractions/kansai-area-pass",
       "/zh-tw/guides/attractions/amanohashidate-ine-day-trip",
+      "/zh-tw/guides/attractions/yufuin-beppu-tour-from-fukuoka",
       "/zh-tw/guides/attractions/kumano-kodo-tour",
       "/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo",
       "/zh-tw/guides/attractions/tokyo-snow-day-trip",
@@ -263,6 +264,8 @@ const BLURBS: Record<string, string> = {
     "JR 西日本關西地區鐵路周遊券：1 日 ¥2,700、4 日 ¥6,700，含關西機場 HARUKA，不含新幹線。與關西廣域鐵路周遊券、ICOCA 比較，以及從京都入境為什麼 1 日券就划算。",
   "/zh-tw/guides/attractions/amanohashidate-ine-day-trip":
     "天橋立與伊根舟屋一日遊：從京都搭特急「橋立號」到天橋立 2 小時 14 分、單程 ¥4,790（來回 ¥9,580），丹海高速巴士 ¥3,400–3,900。伊根沒有鐵路，自由行要再轉乘巴士約 1 小時；一日遊行程 9–11 小時。附跟團與自由行比較、一日行程表、伊根灣遊覽船 ¥1,200 與冬季營業時間。",
+  "/zh-tw/guides/attractions/yufuin-beppu-tour-from-fukuoka":
+    "福岡出發由布院別府一日遊：跟團巴士 10–10.5 小時，Klook 約 US$44 起；搭由布院之森從博多到由布院 2 小時 12–21 分、單程 ¥6,130，每天只有 1 班開到別府。別府地獄 7 處共通觀覽券 ¥2,400，8:00–17:00。",
   "/zh-tw/guides/attractions/kumano-kodo-tour":
     "熊野古道一日遊攻略：大阪出發的導覽巴士一日遊約 10–12 小時 45 分鐘，或用兩天走完中邊路約 38 km。發心門王子到熊野本宮大社約 7 km、2–3 小時，附 5 個行程比較、各段難度與行李寄送方式。",
   "/zh-tw/guides/attractions/umeda-sky-building-tickets":

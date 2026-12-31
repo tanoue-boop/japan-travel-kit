@@ -412,8 +412,8 @@ export default function ThYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>จากฟุกุโอกะ รถบัสถูกกว่ารถไฟยูฟุอินโนะโมริไหม</h2>
           <p className={styles.bodyText}>
             <strong>รถบัสถูกกว่า: ¥3,250 เทียบกับรถไฟ {FARE} แต่ใช้เวลานานกว่า 5–15 นาที</strong> รถบัสด่วนระหว่างเมืองจากเท็นจินถึงสถานียูฟุอินใช้เวลาราว 2 ชั่วโมง 25 นาที (ราคาจองออนไลน์ ¥2,880) และเป็นแบบระบุที่นั่งทั้งหมด รถไฟ Yufuin no Mori วิ่งวันละ 3 เที่ยว มีตู้จำหน่ายอาหารและเครื่องดื่มและหน้าต่างบานใหญ่ หากถือ JR Pass หรือ JR Kyushu Rail Pass แบบที่ใช้กับรถไฟขบวนนี้ได้ ก็โดยสารได้โดยไม่เสียค่าใช้จ่ายเพิ่มเติม จึงเลือกรถไฟได้เลย ถ้าอยากเที่ยวทั้งยูฟุอินและบ่อนรกเบปปุในวันเดียว ทัวร์รถบัสไปได้ทั้งสองที่ เปรียบเทียบไว้ในคู่มือ{" "}
-            <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" hrefLang="en" style={linkStyle}>
-              ทัวร์ยูฟุอินและเบปปุจากฟุกุโอกะ (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/yufuin-beppu-tour-from-fukuoka" style={linkStyle}>
+              ทัวร์ยูฟุอินและเบปปุจากฟุกุโอกะ
             </Link>{" "}
             และบัตรเข้าชมบ่อนรกอยู่ในคู่มือ{" "}
             <Link href="/guides/attractions/beppu-hells-tickets" hrefLang="en" style={linkStyle}>บัตรเข้าชมบ่อนรกเบปปุ (ภาษาอังกฤษ)</Link>
@@ -444,7 +444,7 @@ export default function ThYufuinNoMoriTrainPage({ updated }: { updated: PageUpda
         <Related
           items={[
             { href: "/th/guides/transport/jr-kyushu-rail-pass", title: "JR Kyushu Rail Pass 2026: ราคาทุกแบบ" },
-            { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "ทัวร์ยูฟุอินและเบปปุจากฟุกุโอกะ 2026: ทัวร์ รถไฟ และเวลาแช่ออนเซ็น (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "ทัวร์ยูฟุอิน เบปปุ 1 วัน จากฟุกุโอกะ 2026" },
             { href: "/guides/attractions/beppu-hells-tickets", title: "บัตรเข้าชมบ่อนรกเบปปุ 2026: ราคา เวลาเปิด และบัตรรวม 7 บ่อ (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/kyushu-5-day-itinerary", title: "แผนเที่ยวคิวชู 5 วัน 2026: ฟุกุโอกะ เบปปุ คุมาโมโตะ ทาคาจิโฮะ (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "แผนเที่ยวฟุกุโอกะ 2 วัน 2026: ดาไซฟุ ยานางาวะ หรือยูฟุอิน (ภาษาอังกฤษ)" },

@@ -200,6 +200,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/sagano-romantic-train-tickets",
           "/zh-tw/guides/attractions/kansai-area-pass",
           "/zh-tw/guides/attractions/amanohashidate-ine-day-trip",
+          "/zh-tw/guides/attractions/yufuin-beppu-tour-from-fukuoka",
           "/zh-tw/guides/attractions/kumano-kodo-tour",
         ],
       },
@@ -389,6 +390,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "1 日 ¥2,700 起，含關西機場 HARUKA，不含新幹線。與關西廣域鐵路周遊券、ICOCA 比較，以及哪些行程划算。",
       "/zh-tw/guides/attractions/amanohashidate-ine-day-trip":
         "從京都搭特急「橋立號」2 小時 14 分、單程 ¥4,790，高速巴士 ¥3,400–3,900。伊根沒有鐵路，自由行要轉乘巴士約 1 小時；一日遊行程 9–11 小時，伊根灣遊覽船 ¥1,200。",
+      "/zh-tw/guides/attractions/yufuin-beppu-tour-from-fukuoka":
+        "福岡出發由布院別府一日遊：跟團巴士 10–10.5 小時，Klook 約 US$44 起；搭由布院之森從博多到由布院 2 小時 12–21 分、單程 ¥6,130，每天只有 1 班開到別府。別府地獄 7 處共通觀覽券 ¥2,400，8:00–17:00。",
       "/zh-tw/guides/attractions/kumano-kodo-tour":
         "熊野古道一日遊攻略：大阪出發的導覽巴士一日遊約 10–12 小時 45 分鐘，或用兩天走完中邊路約 38 km。發心門王子到熊野本宮大社約 7 km、2–3 小時，附 5 個行程比較、各段難度與行李寄送方式。",
       "/zh-tw/guides/attractions/sagano-romantic-train-tickets":
@@ -626,6 +629,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/sagano-romantic-train-tickets",
           "/zh-cn/guides/attractions/kansai-area-pass",
           "/zh-cn/guides/attractions/amanohashidate-ine-day-trip",
+          "/zh-cn/guides/attractions/yufuin-beppu-tour-from-fukuoka",
           "/zh-cn/guides/attractions/kumano-kodo-tour",
         ],
       },
@@ -815,6 +819,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "1 日 ¥2,700 起，含关西机场 HARUKA，不含新干线。与关西广域铁路周游券、ICOCA 比较，以及哪些行程划算。",
       "/zh-cn/guides/attractions/amanohashidate-ine-day-trip":
         "从京都搭特急“桥立号”2 小时 14 分、单程 ¥4,790，高速巴士 ¥3,400–3,900。伊根没有铁路，自由行要换乘巴士约 1 小时；一日游行程 9–11 小时，伊根湾游览船 ¥1,200。",
+      "/zh-cn/guides/attractions/yufuin-beppu-tour-from-fukuoka":
+        "福冈出发由布院别府一日游：跟团大巴 10–10.5 小时，Klook 约 US$44 起；坐由布院之森从博多到由布院 2 小时 12–21 分钟、单程 ¥6,130，每天只有 1 班开到别府。别府地狱 7 处通用观览券 ¥2,400，8:00–17:00。",
       "/zh-cn/guides/attractions/kumano-kodo-tour":
         "熊野古道一日游攻略：大阪出发的导览巴士一日游约 10–12 小时 45 分钟，或用两天走完中边路约 38 km。发心门王子到熊野本宫大社约 7 km、2–3 小时，附 5 个行程比较、各段难度和行李寄送方式。",
       "/zh-cn/guides/attractions/sagano-romantic-train-tickets":
@@ -1066,6 +1072,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/sagano-romantic-train-tickets",
           "/ko/guides/attractions/kansai-area-pass",
           "/ko/guides/attractions/amanohashidate-ine-day-trip",
+          "/ko/guides/attractions/yufuin-beppu-tour-from-fukuoka",
           "/ko/guides/attractions/kumano-kodo-tour",
         ],
       },
@@ -1311,6 +1318,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "1일권 ¥2,700부터, 간사이 공항 하루카 포함, 신칸센 제외. 간사이 와이드 패스와 ICOCA 비교, 이득인 일정 정리.",
       "/ko/guides/attractions/amanohashidate-ine-day-trip":
         "교토에서 특급 하시다테로 2시간 14분, 편도 ¥4,790이고 고속버스는 ¥3,400~3,900입니다. 이네에는 철도가 없어 버스로 약 1시간 더 가야 하며, 투어는 9~11시간, 이네만 유람선은 ¥1,200입니다.",
+      "/ko/guides/attractions/yufuin-beppu-tour-from-fukuoka":
+        "후쿠오카 출발 유후인 벳푸 투어는 10~10.5시간, 클룩 약 US$44부터입니다. 유후인노모리는 하카타–유후인 2시간 12~21분, 편도 ¥6,130이며 벳푸까지 가는 열차는 하루 1편입니다. 벳푸 지옥 온천 7곳 공통 관람권은 ¥2,400입니다.",
       "/ko/guides/attractions/kumano-kodo-tour":
         "구마노 고도 투어: 오사카 출발 당일 투어는 약 10~12시간 45분, 나카헤치를 이틀간 걸으면 약 38km입니다. 홋신몬오지 → 구마노 혼구 다이샤 약 7km, 2~3시간 코스와 투어 5개 비교, 구간별 난이도, 짐 보내는 방법을 정리했습니다.",
       "/ko/guides/attractions/sagano-romantic-train-tickets":
@@ -1482,6 +1491,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/sagano-romantic-train-tickets",
           "/th/guides/attractions/kansai-area-pass",
           "/th/guides/attractions/amanohashidate-ine-day-trip",
+          "/th/guides/attractions/yufuin-beppu-tour-from-fukuoka",
           "/th/guides/attractions/kumano-kodo-tour",
         ],
       },
@@ -1725,6 +1735,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "เริ่มต้น ¥2,700 ต่อวัน รวม HARUKA จากสนามบินคันไซ ไม่รวมชินคันเซ็น เทียบกับ Kansai Wide Area Pass และ ICOCA และแผนเที่ยวที่คุ้ม",
       "/th/guides/attractions/amanohashidate-ine-day-trip":
         "จากเกียวโตนั่งรถไฟด่วนพิเศษฮาชิดาเตะ 2 ชม. 14 นาที เที่ยวเดียว ¥4,790 หรือรถบัส ¥3,400–3,900 อิเนะไม่มีรถไฟ ต้องต่อรถบัสอีกราว 1 ชม. ทัวร์ใช้เวลา 9–11 ชม. เรือชมอ่าวอิเนะ ¥1,200",
+      "/th/guides/attractions/yufuin-beppu-tour-from-fukuoka":
+        "ทัวร์ยูฟุอิน เบปปุ จากฟุกุโอกะ 10–10.5 ชม. ใน Klook เริ่มราว US$44 รถไฟ Yufuin no Mori ฮากาตะ–ยูฟุอิน 2 ชม. 12–21 นาที เที่ยวเดียว ¥6,130 มีขบวนเดียวต่อวันที่ไปถึงเบปปุ บัตรรวมบ่อนรก 7 แห่ง ¥2,400",
       "/th/guides/attractions/kumano-kodo-tour":
         "คุมาโนะโคโด: ทัวร์ไปเช้าเย็นกลับจากโอซาก้าประมาณ 10–12 ชั่วโมง 45 นาที หรือเดินนากาเฮจิ 2 วันประมาณ 38 กม. ฮตชินมนโอจิถึงศาลเจ้าคุมาโนะฮงงูไทฉะประมาณ 7 กม. 2–3 ชั่วโมง พร้อมเทียบทัวร์ 5 แบบ ความยากแต่ละช่วง และการส่งกระเป๋าล่วงหน้า",
       "/th/guides/attractions/sagano-romantic-train-tickets":

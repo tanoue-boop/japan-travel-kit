@@ -129,7 +129,7 @@ export default function ZhCnSunqPassPage({ updated }: { updated: PageUpdated }) 
           <Link href="/zh-cn/guides/transport/jr-kyushu-rail-pass" style={linkStyle}>JR 九州铁路周游券</Link>。具体路线和天数请参考
           <Link href="/guides/attractions/kyushu-5-day-itinerary" hrefLang="en" style={linkStyle}>九州 5 天行程（英文）</Link>、
           <Link href="/guides/attractions/fukuoka-2-day-itinerary" hrefLang="en" style={linkStyle}>福冈 2 天行程（英文）</Link>和
-          <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" hrefLang="en" style={linkStyle}>由布院和别府一日游指南（英文）</Link>。
+          <Link href="/zh-cn/guides/attractions/yufuin-beppu-tour-from-fukuoka" style={linkStyle}>由布院和别府一日游指南</Link>。
           只在福冈市区和周边玩一天的话，可以比较 <Link href="/guides/transport/fukuoka-tourist-city-pass" hrefLang="en" style={linkStyle}>Fukuoka Tourist City Pass（英文）</Link>（¥2,500，含太宰府 ¥2,800）和<Link href="/guides/transport/dazaifu-yanagawa-pass" hrefLang="en" style={linkStyle}>太宰府柳川观光通票（英文）</Link>（含柳川游船 ¥3,620）。
           大分的<Link href="/guides/attractions/harmonyland-tickets" hrefLang="en" style={linkStyle}>三丽鸥和谐乐园（Harmonyland，英文）</Link>一日通票价格为 ¥3,600 或 ¥4,200；12 月的部分星期三和星期四闭园。
         </p>
@@ -160,7 +160,7 @@ export default function ZhCnSunqPassPage({ updated }: { updated: PageUpdated }) 
         { href: "/zh-cn/guides/transport/jr-kyushu-rail-pass", title: "JR九州铁路周游券 2026：全九州版、北部九州版、南部九州版价格" },
         { href: "/guides/attractions/kyushu-5-day-itinerary", title: "九州 5 天行程（英文）" },
         { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "福冈 2 天行程（英文）" },
-        { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "由布院和别府一日游（英文）" },
+        { href: "/zh-cn/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "福冈出发由布院别府一日游 2026：时长、价格、跟团还是火车" },
       ]}
       banner={{
         title: "搭乘巴士畅游九州",

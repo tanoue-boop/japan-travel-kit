@@ -129,7 +129,7 @@ export default function ZhTwSunqPassPage({ updated }: { updated: PageUpdated }) 
           <Link href="/zh-tw/guides/transport/jr-kyushu-rail-pass" style={linkStyle}>JR 九州鐵路周遊券</Link>。路線與天數請參考
           <Link href="/guides/attractions/kyushu-5-day-itinerary" hrefLang="en" style={linkStyle}>九州 5 天行程（英文）</Link>、
           <Link href="/guides/attractions/fukuoka-2-day-itinerary" hrefLang="en" style={linkStyle}>福岡 2 天行程（英文）</Link>與
-          <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" hrefLang="en" style={linkStyle}>由布院與別府一日遊指南（英文）</Link>。
+          <Link href="/zh-tw/guides/attractions/yufuin-beppu-tour-from-fukuoka" style={linkStyle}>由布院與別府一日遊指南</Link>。
           只在福岡市區與周邊玩一天的話，可比較 <Link href="/guides/transport/fukuoka-tourist-city-pass" hrefLang="en" style={linkStyle}>Fukuoka Tourist City Pass（英文）</Link>（¥2,500，含太宰府 ¥2,800）與<Link href="/guides/transport/dazaifu-yanagawa-pass" hrefLang="en" style={linkStyle}>太宰府柳川觀光套票（英文）</Link>（含柳川遊船 ¥3,620）。
           大分的<Link href="/guides/attractions/harmonyland-tickets" hrefLang="en" style={linkStyle}>三麗鷗和諧樂園（Harmonyland）（英文）</Link>一日入園票的票價為 ¥3,600 或 ¥4,200；12 月的部分星期三及星期四休園。
         </p>
@@ -160,7 +160,7 @@ export default function ZhTwSunqPassPage({ updated }: { updated: PageUpdated }) 
         { href: "/zh-tw/guides/transport/jr-kyushu-rail-pass", title: "JR九州鐵路周遊券 2026：全九州版、北部九州版、南部九州版價格" },
         { href: "/guides/attractions/kyushu-5-day-itinerary", title: "九州 5 天行程（英文）" },
         { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "福岡 2 天行程（英文）" },
-        { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "由布院與別府一日遊（英文）" },
+        { href: "/zh-tw/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "福岡出發由布院別府一日遊 2026：時間、價格與跟團或火車" },
       ]}
       banner={{
         title: "搭巴士遊九州",

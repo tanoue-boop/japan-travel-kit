@@ -942,7 +942,7 @@ export default function ZhTwJrKyushuRailPassPage({ updated }: { updated: PageUpd
           <h2 className={styles.sectionTitle}>去由布院與長崎，該買周遊券還是參加一日遊？</h2>
           <p className={styles.bodyText}>
             如果由布院與別府是唯一一趟從福岡出發的行程，預訂巴士一日遊就能一次走訪兩個小鎮與別府地獄，不需要周遊券。路線比較請看{" "}
-            <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" hrefLang="en" style={linkStyle}>福岡出發由布院、別府一日遊攻略（英文）</Link>
+            <Link href="/zh-tw/guides/attractions/yufuin-beppu-tour-from-fukuoka" style={linkStyle}>福岡出發由布院、別府一日遊攻略</Link>
             。較長的行程，{" "}
             <Link href="/guides/attractions/kyushu-5-day-itinerary" hrefLang="en" style={linkStyle}>九州 5 天行程（英文）</Link>
             逐日試算北部九州版，{" "}
@@ -1005,7 +1005,7 @@ export default function ZhTwJrKyushuRailPassPage({ updated }: { updated: PageUpd
           items={[
             { href: "/guides/attractions/kyushu-5-day-itinerary", title: "九州 5 天行程 2026：搭 JR 遊福岡、別府與長崎（英文）" },
             { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "福岡 2 天行程 2026：太宰府、柳川或由布院（英文）" },
-            { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "福岡出發由布院與別府一日遊 2026：跟團與火車比較（英文）" },
+            { href: "/zh-tw/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "福岡出發由布院別府一日遊 2026：時間、價格與跟團或火車" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab 福岡森林門票 2026：價格與參觀時間（英文）" },
             { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 價格 2026：7、14、21 天費用與是否划算" },
             { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "大阪到廣島新幹線（英文）" },

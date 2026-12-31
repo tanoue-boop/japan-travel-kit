@@ -940,7 +940,7 @@ export default function ZhCnJrKyushuRailPassPage({ updated }: { updated: PageUpd
           <h2 className={styles.sectionTitle}>去由布院和长崎，买周游券还是参加一日游？</h2>
           <p className={styles.bodyText}>
             如果由布院与别府是唯一一趟从福冈出发的行程，预订巴士一日游即可一次游览两座小镇和别府地狱，不需要周游券。路线比较请看{" "}
-            <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" hrefLang="en" style={linkStyle}>福冈出发由布院、别府一日游攻略（英文）</Link>
+            <Link href="/zh-cn/guides/attractions/yufuin-beppu-tour-from-fukuoka" style={linkStyle}>福冈出发由布院、别府一日游攻略</Link>
             。较长的行程，{" "}
             <Link href="/guides/attractions/kyushu-5-day-itinerary" hrefLang="en" style={linkStyle}>九州 5 天行程（英文）</Link>
             逐日计算北部九州版，{" "}
@@ -1003,7 +1003,7 @@ export default function ZhCnJrKyushuRailPassPage({ updated }: { updated: PageUpd
           items={[
             { href: "/guides/attractions/kyushu-5-day-itinerary", title: "九州 5 天行程 2026：坐 JR 游福冈、别府与长崎（英文）" },
             { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "福冈 2 天行程 2026：太宰府、柳川或由布院（英文）" },
-            { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "福冈出发由布院与别府一日游 2026：跟团与火车对比（英文）" },
+            { href: "/zh-cn/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "福冈出发由布院别府一日游 2026：时长、价格、跟团还是火车" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab 福冈森林门票 2026：价格与参观时长（英文）" },
             { href: "/zh-cn/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：7、14、21 天费用与是否划算" },
             { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "大阪到广岛新干线（英文）" },
