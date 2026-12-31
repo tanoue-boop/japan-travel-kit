@@ -352,7 +352,13 @@ export default function OsakaToKyotoPage({ updated }: { updated: PageUpdated }) 
           <h2 className={styles.sectionTitle}>What Is the Cheapest Way from Osaka to Kyoto?</h2>
           <p className={styles.bodyText}>
             <strong>Hankyu, at ¥410 one way.</strong> Limited Express trains leave Osaka-umeda six times an hour and reach
-            Kyoto-kawaramachi in about 43 minutes, stopping at Karasuma on the way; tap an ICOCA or Suica at the gate. On
+            Kyoto-kawaramachi in about 43 minutes, stopping at Karasuma on the way; tap an ICOCA or Suica at the gate.{" "}
+            {/* R02 (31 Dec 2026): link to the ICOCA section of the IC card guide. */}
+            An{" "}
+            <Link href="/guides/transport/ic-cards-japan#icoca" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              ICOCA card
+            </Link>{" "}
+            costs ¥2,000 at JR West stations, including a ¥500 deposit you get back (checked 31 December 2026). On
             weekends and holidays the Kyo-train Garaku runs on the same line at no extra charge (9:32 from Osaka-umeda,
             10:15 at Kyoto-kawaramachi), and the PRiVACE reserved car costs ¥500 on top. Keihan is next at ¥490, and JR at
             ¥580. A Hankyu return is ¥820, so the{" "}

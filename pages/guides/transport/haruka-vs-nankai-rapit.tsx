@@ -390,7 +390,10 @@ export default function HarukaVsNankaiRapitPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>Haruka vs Rapit compared by destination</h2>
           <p className={styles.bodyText}>
             Each station on this list is served directly by only one of the two trains, so the row for your hotel
-            station is the answer.
+            station is the answer. For the subway and buses after that, JR West sells an{" "}
+            {/* R02 (31 Dec 2026): link to the ICOCA section of the IC card guide. */}
+            <Link href="/guides/transport/ic-cards-japan#icoca" style={{ fontWeight: 600 }}>ICOCA card</Link> at the
+            Kansai-airport Station ticket office for ¥2,000 including a ¥500 deposit (checked 31 December 2026).
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

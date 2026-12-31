@@ -140,6 +140,34 @@ import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
  * refund. Neither JR East nor Apple names the foreign card brands accepted for top-up.
  */
 
+/*
+ * ICOCA pass, 31 Dec 2026 (task-jtk-20261231-R02).
+ *
+ * GSC 28 days to 29 Dec: the comparison queries sit on page one ("icoca vs pasmo vs suica vs
+ * toica" 6.6, "toica vs icoca" 4.3), but the ICOCA-only group does not — "icoca card" 29.0,
+ * "icoca" 14.8. The top results (JR West's ICOCA guide, trip.com, Klook's blog, Wikipedia) answer
+ * "what is an ICOCA card" with price, where to buy, top-up limit, refund, Apple Pay and the
+ * ICOCA & HARUKA / KANSAI ONE PASS question. So: one sentence on ICOCA's price and sale points in
+ * the opening, a "What Is an ICOCA Card?" section (id="icoca") with a dated table, and "How much is
+ * an ICOCA card?" in the FAQ in place of the Suica-on-iPhone question (which keeps its body H2).
+ * Title, description, H1 and the comparison tables are unchanged.
+ *
+ * Read on 31 Dec 2026: westjr.co.jp/global/en/howto/icoca/ (visitor design, ¥2,000 incl. ¥500,
+ * Kansai-airport Station Midori-no-madoguchi, foreign passport + Temporary Visitor, 1 per person,
+ * charge up to ¥20,000) and /applepay/ (iPhone 8 / iOS 16.0+, Watch Series 3 / watchOS 8.7.1+,
+ * top-up from Visa, Mastercard, JCB or Amex cards in Wallet, no refund through Wallet);
+ * jr-odekake.net/icoca/purchase/icoca.html (¥2,000 incl. ¥500; some machines ¥1,000–¥10,000; not
+ * by credit card), /icoca/guide/refund.html (balance − ¥220 + ¥500; ¥500 only at ¥220 or less;
+ * no deposit on Mobile / Apple Pay ICOCA; not 0:50–5:00), /icoca/mobileicoca/ (Osaifu-Keitai app);
+ * JR West's 26 Jul 2023 release (ICOCA & HARUKA sales ended 30 Sep 2023); WEST QR HARUKA One-way
+ * Ticket (Kyoto ¥2,700, Osaka ¥1,900, Tennoji ¥1,600, not sold by travel agencies in Japan);
+ * kansaionepass.com (¥3,000 incl. ¥500, new issue ended) and the 23 Dec 2024 joint notice.
+ */
+
+/** The day the ICOCA section's figures were read (R02). */
+const ICOCA_CHECKED_ISO = "2026-12-31";
+const ICOCA_CHECKED = checkedLabel(ICOCA_CHECKED_ISO);
+
 /** The day the figures were last read, ISO for the "Last checked" lines. */
 const LAST_CHECKED_ISO = "2026-12-04";
 const TODAY = checkedLabel(LAST_CHECKED_ISO);
@@ -160,7 +188,80 @@ const SOURCES = {
   welcomeSuicaMobileApp: "https://apps.apple.com/us/app/id6738336566",
   tokyoMetroTap: "https://www.tokyometro.jp/lang_en/news/223896.html",
   stera: "https://www.smbc-card.com/kamei/stera/transit/index.jsp",
+  icocaBuy: "https://www.jr-odekake.net/icoca/purchase/icoca.html",
+  icocaRefund: "https://www.jr-odekake.net/icoca/guide/refund.html",
+  mobileIcoca: "https://www.jr-odekake.net/icoca/mobileicoca/",
+  icocaHarukaEnd: "https://www.westjr.co.jp/global/en/pdf/press_20230726.pdf",
+  harukaOneWay: "https://www.westjr.co.jp/global/en/ticket/westqr/haruka/",
+  kansaiOnePass: "https://kansaionepass.com/index_en.html",
+  kansaiOnePassEnd: "https://www.hanshin.co.jp/press/docs/20241223-toshikotsu-wanpasssyuryo2.pdf",
 } as const;
+
+/**
+ * ICOCA on its own (31 Dec 2026, R02) — the "icoca card" / "icoca" queries. Every row read on
+ * ICOCA_CHECKED_ISO on the source named in it.
+ */
+const icocaRows: { item: string; value: string; source: string; conclusion?: boolean }[] = [
+  {
+    item: "Bottom line",
+    value:
+      "JR West's rechargeable IC card: ¥2,000 including a ¥500 deposit, paid in cash at JR West stations in the ICOCA area; visitors buy the visitor-design card at Kansai-airport Station. It taps on trains, buses and IC-mark shops all over Japan",
+    source: "JR West",
+    conclusion: true,
+  },
+  {
+    item: "Price",
+    value:
+      "¥2,000, of which ¥500 is the deposit, so ¥1,500 to spend. Some ticket machines also sell ¥1,000, ¥3,000, ¥5,000 and ¥10,000 cards, deposit included",
+    source: "JR West ICOCA purchase page",
+  },
+  {
+    item: "Where to buy",
+    value:
+      "Midori-no-madoguchi ticket offices at ICOCA-area stations (most of them) and ticket machines with the ICOCA mark (adult cards only); some other railways sell it too. Not with a credit card",
+    source: "JR West ICOCA purchase page",
+  },
+  {
+    item: "Visitor-design ICOCA",
+    value:
+      "JR Ticket Office (Midori-no-madoguchi) at Kansai-airport Station: ¥2,000 including the ¥500 deposit, 1 per person, for a passport issued outside Japan on Temporary Visitor status",
+    source: "JR West ICOCA (English)",
+  },
+  {
+    item: "Top-up limit",
+    value: "Up to ¥20,000 on the card. Cash top-up at ticket machines, fare-adjustment machines, charge machines and shops",
+    source: "JR West ICOCA (English) and top-up page",
+  },
+  {
+    item: "Refund",
+    value:
+      "Balance less a ¥220 fee, plus the ¥500 deposit, at a JR West station in the ICOCA area; with ¥220 or less on the card, the ¥500 only. Not handled 0:50–5:00",
+    source: "JR West ICOCA refund page",
+  },
+  {
+    item: "iPhone / Apple Watch",
+    value:
+      "ICOCA on Apple Pay: iPhone 8 or later on iOS 16.0+, Apple Watch Series 3 or later on watchOS 8.7.1+. Top up from a Visa, Mastercard, JCB or American Express card in Wallet; no deposit; “cannot be refunded through Apple Wallet”",
+    source: "ICOCA on Apple Pay",
+  },
+  {
+    item: "Android",
+    value: "Mobile ICOCA runs through the Osaifu-Keitai app; JR West's English ICOCA pages cover iPhone only",
+    source: "JR West Mobile ICOCA (Japanese)",
+  },
+  {
+    item: "ICOCA & HARUKA",
+    value:
+      "No longer sold: JR West ended sales on 30 September 2023. The visitor Haruka discount is now the WEST QR HARUKA One-way Ticket (adult, Kansai-airport to Kyoto ¥2,700, Osaka or Shin-Osaka ¥1,900, Tennoji ¥1,600), sold through travel agencies outside Japan; the ICOCA is a separate purchase",
+    source: "JR West release, 26 July 2023; HARUKA One-way Ticket page",
+  },
+  {
+    item: "KANSAI ONE PASS",
+    value:
+      "An ICOCA-type visitor card, ¥3,000 including the ¥500 deposit, Temporary Visitor passports only. New issue has ended and sale points stop as stock runs out (all by the end of March 2027), when the shop and sight perks also end; existing cards keep working as IC cards",
+    source: "kansaionepass.com; joint notice, 23 December 2024",
+  },
+];
 
 /** Klook's Suica listing — the link already in the Quick Answer box, URL unchanged. */
 const SUICA_KLOOK_URL =
@@ -716,6 +817,11 @@ const faqItems = [
     q: "Is there any difference between Suica, PASMO, ICOCA and TOICA?",
     a: `Not in where they work: all four are among the ten IC cards in mutual use since 23 March 2013, so each pays trains, subways, buses and IC-mark shops across Japan. The differences are the issuer and home area — Suica (JR East, Tokyo), PASMO (Tokyo's subway and private railways), ICOCA (JR West, Osaka and Kyoto), TOICA (JR Central, Nagoya) — the start price (PASMO ¥1,000; ICOCA and TOICA ¥2,000; each including a ¥500 deposit) and the visitor versions: Welcome Suica and TOURIST PASMO take no deposit, last 28 days and refund nothing, and TOICA has no visitor version. Checked ${TODAY}.`,
   },
+  /* 31 Dec 2026 (R02): the ICOCA price question in place of "Can I add Suica to iPhone with a foreign card?" (body H2 kept). */
+  {
+    q: "How much is an ICOCA card?",
+    a: `¥2,000, which includes a ¥500 deposit, so ¥1,500 is on the card to spend; some JR West ticket machines also sell ¥1,000, ¥3,000, ¥5,000 and ¥10,000 cards with the deposit included. JR West sells it at Midori-no-madoguchi offices and ICOCA-mark machines in the ICOCA area, for cash only, and sells a visitor-design ICOCA at ¥2,000 at the Kansai-airport Station ticket office to Temporary Visitor passport holders, 1 per person. Top it up to ¥20,000. Handing it back returns the balance less ¥220 plus the ¥500. ICOCA in Apple Wallet has no deposit. Checked ${ICOCA_CHECKED}.`,
+  },
   {
     q: "Can I use ICOCA in Tokyo?",
     a: `Yes. ICOCA is one of the ten mutually usable IC cards, so an ICOCA bought at Kansai Airport taps through JR East, Tokyo Metro, Toei and Tokyo's buses, and a Suica or PASMO works the same way in Osaka and Kyoto. The limits: one journey cannot cross from one IC area into another, so Tokyo to Osaka is a shinkansen ticket rather than a tap, and an ICOCA card is refunded at JR West ticket offices, so hand it back before you leave Kansai if you want the ¥500. Checked ${CHECKED}; ICOCA ${TODAY}.`,
@@ -723,10 +829,6 @@ const faqItems = [
   {
     q: "Which IC card should tourists buy in 2026?",
     a: `On an iPhone, add a Suica, PASMO or ICOCA in Apple Wallet — no plastic, no deposit. With a plastic card and a trip of under four weeks, buy a Welcome Suica (Narita and Haneda Terminal 3 stations, ¥1,000–¥10,000) or a TOURIST PASMO (¥2,000 at Narita, ¥1,000–¥10,000 at Haneda): no deposit, valid 28 days, the leftover balance not refunded. Arriving at Kansai Airport, or coming back to Japan later, buy an ICOCA at ¥2,000 including a ¥500 deposit you get back. PASMO PASSPORT is no longer sold. All of them work on the same national network. Checked ${TODAY}.`,
-  },
-  {
-    q: "Can I add Suica to iPhone with a foreign card?",
-    a: `Yes. An iPhone 7 or later adds a new Suica in Apple Wallet (Add → Transit Card → Suica → Add New Card) with no ¥500 deposit and tops it up from a payment card in Apple Pay, and JR East's Welcome Suica Mobile app for visitors (iOS 17.2 or later, 180 days, no refund) tops up "through the credit card registered to Apple Pay", with no card details entered in the app. Neither JR East nor Apple publishes which foreign card brands are accepted, so bring some yen as a back-up: a plastic Suica can only be topped up with cash. Android phones bought outside Japan generally cannot hold one. Checked ${TODAY}.`,
   },
   {
     q: "Can I get my IC card deposit back?",
@@ -892,7 +994,11 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
               days and refund nothing, while a regular Suica, PASMO, ICOCA or TOICA holds a ¥500 deposit that comes
               back with the balance less a ¥220 fee (ICOCA and TOICA cost ¥2,000 including it).
             </strong>{" "}
-            JR East&apos;s Welcome Suica Mobile app gives iPhone users a 180-day Suica, an Android phone bought outside
+            {/* R02 (31 Dec 2026): the ICOCA price and sale points in one sentence. */}
+            An <a href="#icoca" style={{ color: "var(--accent)", fontWeight: 600 }}>ICOCA card</a> is ¥2,000 in cash
+            (¥1,500 to spend) at JR West ticket offices and ICOCA-mark machines in Kansai, and visitors buy a
+            visitor-design one at the Kansai-airport Station ticket office — checked on JR West&apos;s pages{" "}
+            {ICOCA_CHECKED}. JR East&apos;s Welcome Suica Mobile app gives iPhone users a 180-day Suica, an Android phone bought outside
             Japan is generally not supported, and PASMO PASSPORT is no longer sold. Read on JR East&apos;s,
             PASMO&apos;s, JR West&apos;s and JR Central&apos;s own pages {TODAY}.
           </p>
@@ -1065,6 +1171,84 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
             </Link>
             , place by place.
           </p>
+        </section>
+
+        {/* Q: What is an ICOCA card? (31 Dec 2026, R02 — "icoca card" 29.0, "icoca" 14.8). Internal links point at #icoca. */}
+        <section id="icoca" className={styles.comparisonSection} style={{ scrollMarginTop: "80px" }}>
+          <span className={styles.sectionLabel}>ICOCA</span>
+          <h2 className={styles.sectionTitle}>What Is an ICOCA Card?</h2>
+          <p className={styles.bodyText}>
+            ICOCA is JR West&apos;s rechargeable IC card for Osaka, Kyoto and the rest of Kansai: ¥2,000 including a
+            ¥500 deposit (¥1,500 to spend), bought for cash at JR West ticket offices and ICOCA-mark machines, and
+            usable on trains, buses and IC-mark shops all over Japan. Visitors on a foreign passport buy the
+            visitor-design ICOCA at the Kansai-airport Station ticket office, and an iPhone can carry one in Apple
+            Wallet with no deposit. Checked {ICOCA_CHECKED}.
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>ICOCA</th>
+                    <th>What JR West publishes</th>
+                    <th>Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {icocaRows.map((row) => (
+                    <tr key={row.item} style={row.conclusion ? { fontWeight: 600 } : undefined}>
+                      <td className={styles.tdProvider} style={{ minWidth: "130px" }}>{row.item}</td>
+                      <td style={{ fontSize: "0.84rem", color: "var(--text)", minWidth: "280px" }}>{row.value}</td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text-muted)", minWidth: "140px" }}>{row.source}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: {ICOCA_CHECKED_ISO}.{" "}
+            <a href={SOURCES.icoca} target="_blank" rel="noopener">JR West ICOCA</a>,{" "}
+            <a href={SOURCES.icocaApplePay} target="_blank" rel="noopener">ICOCA on Apple Pay</a>,{" "}
+            <a href={SOURCES.icocaBuy} target="_blank" rel="noopener">ICOCA purchase</a>,{" "}
+            <a href={SOURCES.icocaRefund} target="_blank" rel="noopener">ICOCA refund</a>,{" "}
+            <a href={SOURCES.mobileIcoca} target="_blank" rel="noopener">Mobile ICOCA</a>,{" "}
+            <a href={SOURCES.icocaHarukaEnd} target="_blank" rel="noopener">JR West release of 26 July 2023</a>,{" "}
+            <a href={SOURCES.harukaOneWay} target="_blank" rel="noopener">WEST QR HARUKA One-way Ticket</a>,{" "}
+            <a href={SOURCES.kansaiOnePass} target="_blank" rel="noopener">KANSAI ONE PASS</a> and its{" "}
+            <a href={SOURCES.kansaiOnePassEnd} target="_blank" rel="noopener">sales-end notice</a>.
+          </p>
+          <h3 className={styles.stepTitle} style={{ marginTop: "1.25rem" }}>Is ICOCA &amp; HARUKA still sold?</h3>
+          <p className={styles.bodyText}>
+            No. JR West stopped selling the ICOCA &amp; HARUKA set on 30 September 2023, saying that more customers
+            now hold an ICOCA. Today the two are bought separately: the ICOCA at Kansai-airport Station, and the Haruka
+            as the WEST QR HARUKA One-way Ticket — ¥2,700 to Kyoto, ¥1,900 to Osaka or Shin-Osaka, ¥1,600 to Tennoji
+            for an adult — which JR West sells through travel agencies outside Japan, not at its stations. KANSAI ONE
+            PASS, the ¥3,000 ICOCA-type visitor card, is being run down the same way: no new cards are issued, and the
+            perks end with March 2027. Checked {ICOCA_CHECKED}.
+          </p>
+          <h3 className={styles.stepTitle} style={{ marginTop: "1.25rem" }}>How do I return an ICOCA for a refund?</h3>
+          <ol className={styles.bodyText} style={{ paddingLeft: "1.25rem" }}>
+            <li>
+              Take the card to a JR West station in the ICOCA area — a Midori-no-madoguchi ticket office, or the pink
+              ticket machine for an unregistered ICOCA when the refund is under ¥10,000. Not between 0:50 and 5:00.
+            </li>
+            <li>
+              You get the balance less a ¥220 handling fee, plus the ¥500 deposit: ¥1,000 on the card returns ¥1,280,
+              and ¥220 or less returns the ¥500 only.
+            </li>
+            <li>
+              ICOCA in Apple Wallet took no deposit and cannot be refunded through Wallet, so spend it down instead.
+            </li>
+          </ol>
+          <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Checked {ICOCA_CHECKED} on JR West&apos;s ICOCA refund page.
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", marginTop: "0.75rem" }}>
+            <KlookLink href={jrHarukaUrl} className={styles.verdictBtn} target="_blank" rel="sponsored nofollow noopener">
+              JR Haruka ticket on Klook →
+            </KlookLink>
+          </div>
         </section>
 
         {/* Q: Suica or PASMO */}

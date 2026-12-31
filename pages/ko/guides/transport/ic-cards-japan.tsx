@@ -86,7 +86,76 @@ const SOURCES = {
   welcomeSuicaMobileApp: "https://apps.apple.com/us/app/id6738336566",
   tokyoMetroTap: "https://www.tokyometro.jp/lang_en/news/223896.html",
   stera: "https://www.smbc-card.com/kamei/stera/transit/index.jsp",
+  icocaBuy: "https://www.jr-odekake.net/icoca/purchase/icoca.html",
+  icocaRefund: "https://www.jr-odekake.net/icoca/guide/refund.html",
+  mobileIcoca: "https://www.jr-odekake.net/icoca/mobileicoca/",
+  icocaHarukaEnd: "https://www.westjr.co.jp/global/en/pdf/press_20230726.pdf",
+  harukaOneWay: "https://www.westjr.co.jp/global/en/ticket/westqr/haruka/",
+  kansaiOnePass: "https://kansaionepass.com/index_en.html",
+  kansaiOnePassEnd: "https://www.hanshin.co.jp/press/docs/20241223-toshikotsu-wanpasssyuryo2.pdf",
 } as const;
+
+// R02 (31 Dec 2026): the English page's ICOCA section (id="icoca"), same rows and sources, read 31 Dec 2026.
+const ICOCA_CHECKED_ISO = "2026-12-31";
+const ICOCA_CHECKED = dateLabel(ICOCA_CHECKED_ISO, LOCALE);
+
+const icocaRows: { item: string; value: string; source: string; conclusion?: boolean }[] = [
+  {
+    item: "결론",
+    value:
+      "JR 서일본의 충전식 교통카드. 보증금 ¥500 포함 ¥2,000이며 ICOCA 이용 지역의 JR 서일본 역에서 현금으로 구매. 여행자는 간사이 공항역에서 여행자 디자인 카드를 구매. 일본 전국의 열차, 버스, IC 마크가 있는 매장에서 사용 가능",
+    source: "JR 서일본",
+    conclusion: true,
+  },
+  {
+    item: "가격",
+    value: "¥2,000(보증금 ¥500 포함, 사용 가능 금액 ¥1,500). 일부 발매기에서는 보증금 포함 ¥1,000, ¥3,000, ¥5,000, ¥10,000 카드도 판매",
+    source: "JR 서일본 ICOCA 구매 안내",
+  },
+  {
+    item: "구매처",
+    value: "ICOCA 이용 지역 역의 미도리노마도구치(일부 제외)와 ICOCA 마크가 있는 발매기(성인용만). 일부 다른 철도 회사도 판매. 신용카드로는 구매 불가",
+    source: "JR 서일본 ICOCA 구매 안내",
+  },
+  {
+    item: "여행자 디자인 ICOCA",
+    value: "간사이 공항역 JR 매표소(미도리노마도구치): 보증금 ¥500 포함 ¥2,000, 1인 1장. 일본 이외의 정부가 발행한 여권과 '단기체재' 체류 자격 필요",
+    source: "JR 서일본 ICOCA(영어)",
+  },
+  {
+    item: "충전 한도",
+    value: "카드 잔액 ¥20,000까지. 발매기, 정산기, 충전기, 매장에서 현금으로 충전",
+    source: "JR 서일본 ICOCA(영어)와 충전 안내",
+  },
+  {
+    item: "환불",
+    value: "ICOCA 이용 지역의 JR 서일본 역에서 잔액에서 수수료 ¥220을 뺀 금액과 보증금 ¥500. 잔액이 ¥220 이하이면 ¥500만. 0:50~5:00에는 취급하지 않음",
+    source: "JR 서일본 ICOCA 환불 안내",
+  },
+  {
+    item: "아이폰 / Apple Watch",
+    value:
+      "Apple Pay의 ICOCA: iOS 16.0 이상 아이폰 8 이상, watchOS 8.7.1 이상 Apple Watch Series 3 이상. 지갑 앱에 등록한 Visa, Mastercard, JCB, American Express 카드로 충전, 보증금 없음. 'Apple 지갑으로는 환불할 수 없다'고 안내",
+    source: "Apple Pay의 ICOCA",
+  },
+  {
+    item: "안드로이드",
+    value: "모바일 ICOCA는 오사이후케이타이 앱으로 이용. JR 서일본 영어 페이지는 아이폰만 안내",
+    source: "JR 서일본 모바일 ICOCA(일본어)",
+  },
+  {
+    item: "ICOCA & HARUKA",
+    value:
+      "판매 종료: JR 서일본은 2023년 9월 30일에 판매 종료. 현재 여행자용 하루카 할인은 WEST QR HARUKA 편도 티켓(성인, 간사이 공항~교토 ¥2,700, 오사카·신오사카 ¥1,900, 덴노지 ¥1,600)으로 일본 밖의 여행사를 통해 판매. ICOCA는 따로 구매",
+    source: "JR 서일본 2023년 7월 26일 발표, HARUKA 편도 티켓 페이지",
+  },
+  {
+    item: "KANSAI ONE PASS",
+    value:
+      "ICOCA 계열 여행자용 카드, 보증금 ¥500 포함 ¥3,000, '단기체재' 여권 소지자만. 신규 발행은 끝났고 재고가 없어지는 곳부터 판매 종료(2027년 3월 말까지 모두 종료), 이때 매장·관광시설 혜택도 종료. 이미 산 카드는 계속 교통카드로 사용 가능",
+    source: "kansaionepass.com, 2024년 12월 23일 공동 발표",
+  },
+];
 
 /** The English page's Suica listing (Klook 16917), moved onto the /ko/ path. */
 const SUICA_URL = klookFor(
@@ -440,6 +509,11 @@ const faqItems: FaqItem[] = [
     q: "Suica, PASMO, ICOCA, TOICA는 차이가 있나요?",
     a: `사용할 수 있는 곳은 같습니다. 4장 모두 2013년 3월 23일부터 상호 이용하는 10종의 교통카드에 속하므로, 일본 전국의 열차, 지하철, 버스와 IC 마크가 있는 매장에서 결제할 수 있습니다. 차이는 발행사와 기본 이용 지역(Suica는 JR 동일본·도쿄, PASMO는 도쿄의 지하철과 사철, ICOCA는 JR 서일본·오사카와 교토, TOICA는 JR 도카이·나고야), 처음 살 때의 가격(PASMO ¥1,000, ICOCA와 TOICA ¥2,000, 모두 보증금 ¥500 포함), 그리고 여행자용 카드입니다. Welcome Suica와 TOURIST PASMO는 보증금이 없고 28일 동안 유효하며 환불되지 않습니다. TOICA에는 여행자용 카드가 없습니다. ${TODAY} 확인.`,
   },
+  // R02 (31 Dec 2026): ICOCA price question in place of the Suica-on-iPhone one (body H2 kept), as on the English page.
+  {
+    q: "ICOCA 카드는 얼마인가요?",
+    a: `¥2,000입니다. 보증금 ¥500이 포함되어 있어 사용할 수 있는 금액은 ¥1,500이며, 일부 JR 서일본 발매기에서는 보증금 포함 ¥1,000, ¥3,000, ¥5,000, ¥10,000 카드도 판매합니다. ICOCA 이용 지역의 미도리노마도구치와 ICOCA 마크 발매기에서 현금으로만 살 수 있고, 간사이 공항역 매표소에서는 '단기체재' 여권 소지자에게 여행자 디자인 ICOCA를 1인 1장 ¥2,000에 판매합니다. 충전은 ¥20,000까지 가능하고, 반납하면 잔액에서 ¥220을 뺀 금액과 ¥500을 돌려받습니다. 지갑 앱의 ICOCA는 보증금이 없습니다. ${ICOCA_CHECKED} 확인.`,
+  },
   {
     q: "ICOCA를 도쿄에서 쓸 수 있나요?",
     a: `네. ICOCA는 상호 이용하는 10종의 교통카드 중 하나이므로, 간사이 공항에서 산 ICOCA로 JR 동일본, 도쿄 메트로, 도에이, 도쿄의 버스를 탈 수 있고, Suica나 PASMO도 오사카와 교토에서 같은 방식으로 쓸 수 있습니다. 다만 한 번의 승차로 한 교통카드 이용 지역에서 다른 지역으로 넘어갈 수 없으므로 도쿄에서 오사카까지는 신칸센 승차권을 사야 합니다. 또 ICOCA 카드는 JR 서일본 매표소에서 환불하므로 ¥500을 돌려받으려면 간사이를 떠나기 전에 반납하세요. ${CHECKED} 확인, ICOCA는 ${TODAY} 확인.`,
@@ -447,10 +521,6 @@ const faqItems: FaqItem[] = [
   {
     q: "일본 교통카드 추천: 2026년에 여행자는 어떤 카드를 사야 하나요?",
     a: `아이폰이 있다면 지갑 앱에 Suica, PASMO 또는 ICOCA를 추가하세요. 실물 카드도 보증금도 필요 없습니다. 실물 카드로 4주 미만 여행한다면 Welcome Suica(나리타 공항과 하네다 공항 제3터미널의 역, ¥1,000~¥10,000)나 TOURIST PASMO(나리타 ¥2,000, 하네다 ¥1,000~¥10,000)를 사세요. 보증금이 없고 28일 동안 유효하며 남은 잔액은 환불되지 않습니다. 간사이 공항에 도착하거나 나중에 다시 일본에 올 예정이라면 돌려받을 수 있는 보증금 ¥500을 포함해 ¥2,000인 ICOCA를 사세요. PASMO PASSPORT는 더 이상 판매하지 않습니다. 모든 카드는 같은 전국 네트워크에서 사용할 수 있습니다. ${TODAY} 확인.`,
-  },
-  {
-    q: "해외 발급 카드로 아이폰에 Suica를 추가할 수 있나요?",
-    a: `네. 아이폰 7 이상에서는 지갑 앱(추가 → 교통카드 → Suica → 새 카드 추가)에서 보증금 ¥500 없이 새 Suica를 추가하고, Apple Pay에 등록한 결제 카드로 충전할 수 있습니다. 여행자용 JR 동일본 Welcome Suica Mobile 앱(iOS 17.2 이상, 180일, 환불 없음)도 'Apple Pay에 등록한 신용카드로' 충전하며, 앱에 카드 정보를 입력하지 않습니다. JR 동일본과 Apple 모두 어떤 해외 발급 카드 브랜드를 받는지 공개하지 않으므로 대비용으로 엔화 현금을 조금 준비하세요. 실물 Suica는 현금으로만 충전할 수 있습니다. 일본 외 국가에서 산 안드로이드 기기에는 대부분 등록할 수 없습니다. ${TODAY} 확인.`,
   },
   {
     q: "교통카드 보증금은 돌려받을 수 있나요?",
@@ -573,7 +643,10 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
               유효하며 환불되지 않습니다. 일반 Suica, PASMO, ICOCA, TOICA에는 보증금 ¥500이 들어 있고, 반납하면 보증금과
               함께 잔액에서 수수료 ¥220을 뺀 금액을 돌려받습니다(ICOCA와 TOICA는 보증금 포함 ¥2,000).
             </strong>{" "}
-            JR 동일본의 Welcome Suica Mobile 앱으로 아이폰 사용자는 180일 동안 쓸 수 있는 Suica를 만들 수 있고, 일본
+            {/* R02 (31 Dec 2026): ICOCA price and sale points in one sentence. */}
+            <a href="#icoca" style={linkStyle}>ICOCA 카드</a>는 간사이의 JR 서일본 매표소와 ICOCA 마크 발매기에서 현금
+            ¥2,000(사용 가능 금액 ¥1,500)에 살 수 있고, 여행자는 간사이 공항역 매표소에서 여행자 디자인 ICOCA를 삽니다(JR
+            서일본 공식 페이지에서 {ICOCA_CHECKED} 확인). JR 동일본의 Welcome Suica Mobile 앱으로 아이폰 사용자는 180일 동안 쓸 수 있는 Suica를 만들 수 있고, 일본
             밖에서 산 안드로이드 기기는 대체로 지원하지 않으며, PASMO PASSPORT는 더 이상 판매하지 않습니다. JR 동일본,
             PASMO, JR 서일본, JR 도카이 공식 페이지에서 {TODAY}에 확인했습니다.
           </p>
@@ -800,6 +873,72 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
             </Link>
             에서 장소별로 정리했습니다.
           </p>
+        </section>
+
+        {/* R02 (31 Dec 2026): the English page's "What Is an ICOCA Card?" section (id="icoca"). */}
+        <section id="icoca" className={styles.comparisonSection} style={{ scrollMarginTop: "80px" }}>
+          <span className={styles.sectionLabel}>ICOCA</span>
+          <h2 className={styles.sectionTitle}>ICOCA(이코카) 카드란 무엇인가요?</h2>
+          <p className={styles.bodyText}>
+            ICOCA는 오사카, 교토 등 간사이 지역의 JR 서일본이 발행하는 충전식 교통카드입니다. 보증금 ¥500을 포함해
+            ¥2,000(사용 가능 금액 ¥1,500)이고, JR 서일본 매표소와 ICOCA 마크가 있는 발매기에서 현금으로 사며, 일본 전국의
+            열차, 버스, IC 마크가 있는 매장에서 쓸 수 있습니다. 외국 여권으로 여행하는 사람은 간사이 공항역 매표소에서
+            여행자 디자인 ICOCA를 살 수 있고, 아이폰이라면 보증금 없이 지갑 앱에 ICOCA를 추가할 수 있습니다. {ICOCA_CHECKED}{" "}
+            확인.
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>ICOCA</th>
+                    <th>JR 서일본 등의 공식 안내</th>
+                    <th>출처</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {icocaRows.map((row) => (
+                    <tr key={row.item} style={row.conclusion ? { fontWeight: 600 } : undefined}>
+                      <td className={styles.tdProvider} style={{ minWidth: "130px" }}>{row.item}</td>
+                      <td style={{ ...cell, fontSize: "0.84rem", minWidth: "280px" }}>{row.value}</td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text-muted)", minWidth: "140px" }}>{row.source}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <SourceNote>
+            최종 확인: {ICOCA_CHECKED_ISO}. <Src href={SOURCES.icoca}>JR 서일본 ICOCA</Src>,{" "}
+            <Src href={SOURCES.icocaApplePay}>Apple Pay의 ICOCA</Src>, <Src href={SOURCES.icocaBuy}>ICOCA 구매</Src>,{" "}
+            <Src href={SOURCES.icocaRefund}>ICOCA 환불</Src>, <Src href={SOURCES.mobileIcoca}>모바일 ICOCA</Src>,{" "}
+            <Src href={SOURCES.icocaHarukaEnd}>JR 서일본 2023년 7월 26일 발표</Src>,{" "}
+            <Src href={SOURCES.harukaOneWay}>WEST QR HARUKA 편도 티켓</Src>,{" "}
+            <Src href={SOURCES.kansaiOnePass}>KANSAI ONE PASS</Src>,{" "}
+            <Src href={SOURCES.kansaiOnePassEnd}>판매 종료 공지</Src>.
+          </SourceNote>
+          <h3 className={styles.stepTitle} style={{ marginTop: "1.25rem" }}>ICOCA &amp; HARUKA는 지금도 파나요?</h3>
+          <p className={styles.bodyText}>
+            아니요. JR 서일본은 ICOCA를 가진 사람이 늘었다며 2023년 9월 30일에 ICOCA &amp; HARUKA 세트 판매를
+            끝냈습니다. 지금은 따로 삽니다. ICOCA는 간사이 공항역에서, 하루카는 WEST QR HARUKA 편도 티켓(성인 기준 교토
+            ¥2,700, 오사카·신오사카 ¥1,900, 덴노지 ¥1,600)으로 사며, JR 서일본은 이 티켓을 역이 아니라 일본 밖의 여행사를
+            통해 판매합니다. ICOCA 계열 여행자용 카드인 KANSAI ONE PASS(¥3,000)도 신규 발행이 끝났고, 혜택은 2027년 3월에
+            종료됩니다. {ICOCA_CHECKED} 확인.
+          </p>
+          <h3 className={styles.stepTitle} style={{ marginTop: "1.25rem" }}>ICOCA는 어떻게 환불하나요?</h3>
+          <ol className={styles.bodyText} style={{ paddingLeft: "1.25rem" }}>
+            <li>
+              ICOCA 이용 지역의 JR 서일본 역으로 가져갑니다. 미도리노마도구치, 또는 환불액이 ¥10,000 미만인 무기명
+              ICOCA라면 분홍색 발매기에서도 됩니다. 0:50~5:00에는 취급하지 않습니다.
+            </li>
+            <li>
+              잔액에서 수수료 ¥220을 뺀 금액과 보증금 ¥500을 돌려받습니다. 잔액 ¥1,000이면 ¥1,280, 잔액이 ¥220 이하이면
+              ¥500만 돌려받습니다.
+            </li>
+            <li>지갑 앱의 ICOCA는 보증금이 없고 Apple 지갑으로 환불할 수 없으므로 잔액을 다 쓰세요.</li>
+          </ol>
+          <SourceNote>JR 서일본 ICOCA 환불 안내에서 {ICOCA_CHECKED} 확인.</SourceNote>
+          <Buttons items={[{ label: "클룩에서 JR 하루카 티켓 보기 →", url: HARUKA_URL }]} marginTop="0.75rem" />
         </section>
 
         <section className={styles.bodySection}>

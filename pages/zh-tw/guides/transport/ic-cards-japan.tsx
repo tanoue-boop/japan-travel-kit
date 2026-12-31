@@ -78,7 +78,76 @@ const SOURCES = {
   welcomeSuicaMobileApp: "https://apps.apple.com/us/app/id6738336566",
   tokyoMetroTap: "https://www.tokyometro.jp/lang_en/news/223896.html",
   stera: "https://www.smbc-card.com/kamei/stera/transit/index.jsp",
+  icocaBuy: "https://www.jr-odekake.net/icoca/purchase/icoca.html",
+  icocaRefund: "https://www.jr-odekake.net/icoca/guide/refund.html",
+  mobileIcoca: "https://www.jr-odekake.net/icoca/mobileicoca/",
+  icocaHarukaEnd: "https://www.westjr.co.jp/global/en/pdf/press_20230726.pdf",
+  harukaOneWay: "https://www.westjr.co.jp/global/en/ticket/westqr/haruka/",
+  kansaiOnePass: "https://kansaionepass.com/index_en.html",
+  kansaiOnePassEnd: "https://www.hanshin.co.jp/press/docs/20241223-toshikotsu-wanpasssyuryo2.pdf",
 } as const;
+
+// R02 (31 Dec 2026): the English page's ICOCA section (id="icoca"), same rows and sources, read 31 Dec 2026.
+const ICOCA_CHECKED_ISO = "2026-12-31";
+const ICOCA_CHECKED = dateLabel(ICOCA_CHECKED_ISO, LOCALE);
+
+const icocaRows: { item: string; value: string; source: string; conclusion?: boolean }[] = [
+  {
+    item: "結論",
+    value:
+      "JR 西日本的儲值式交通 IC 卡：¥2,000 含 ¥500 押金，在 ICOCA 區域的 JR 西日本車站以現金購買；觀光客在關西機場站買觀光客設計款。可在全日本的電車、巴士與有 IC 標誌的商店使用",
+    source: "JR 西日本",
+    conclusion: true,
+  },
+  {
+    item: "價格",
+    value: "¥2,000，其中 ¥500 為押金，可用金額 ¥1,500。部分售票機也賣 ¥1,000、¥3,000、¥5,000、¥10,000 的卡（含押金）",
+    source: "JR 西日本 ICOCA 購買說明",
+  },
+  {
+    item: "哪裡買",
+    value: "ICOCA 區域車站的綠色窗口（みどりの窓口，部分除外）與有 ICOCA 標誌的售票機（僅成人卡）；部分其他鐵路公司也有販售。不能用信用卡購買",
+    source: "JR 西日本 ICOCA 購買說明",
+  },
+  {
+    item: "觀光客設計款 ICOCA",
+    value: "關西機場站 JR 售票處（綠色窗口）：¥2,000 含 ¥500 押金，每人 1 張，限持日本以外政府核發護照、以「短期滯在」身分入境者",
+    source: "JR 西日本 ICOCA（英文）",
+  },
+  {
+    item: "儲值上限",
+    value: "卡內餘額最多 ¥20,000。可在售票機、補票機、儲值機與商店以現金儲值",
+    source: "JR 西日本 ICOCA（英文）與儲值說明",
+  },
+  {
+    item: "退卡",
+    value: "在 ICOCA 區域的 JR 西日本車站退還餘額扣除 ¥220 手續費後的金額，加上 ¥500 押金；餘額 ¥220 以下只退 ¥500。0:50～5:00 不受理",
+    source: "JR 西日本 ICOCA 退卡說明",
+  },
+  {
+    item: "iPhone / Apple Watch",
+    value:
+      "Apple Pay 的 ICOCA：iPhone 8 以上、iOS 16.0 以上；Apple Watch Series 3 以上、watchOS 8.7.1 以上。用錢包 App 裡的 Visa、Mastercard、JCB 或 American Express 卡儲值，不收押金；「無法透過 Apple 錢包退款」",
+    source: "Apple Pay 的 ICOCA",
+  },
+  {
+    item: "Android",
+    value: "Mobile ICOCA 透過 Osaifu-Keitai（おサイフケータイ）App 使用；JR 西日本的英文 ICOCA 頁面只說明 iPhone",
+    source: "JR 西日本 Mobile ICOCA（日文）",
+  },
+  {
+    item: "ICOCA & HARUKA",
+    value:
+      "已停售：JR 西日本於 2023 年 9 月 30 日停止販售。現在的觀光客 HARUKA 優惠是 WEST QR HARUKA 單程票（成人，關西機場到京都 ¥2,700、大阪或新大阪 ¥1,900、天王寺 ¥1,600），透過日本以外的旅行社販售；ICOCA 需另外購買",
+    source: "JR 西日本 2023 年 7 月 26 日新聞稿、HARUKA 單程票頁面",
+  },
+  {
+    item: "KANSAI ONE PASS",
+    value:
+      "以 ICOCA 為基礎的觀光客卡，¥3,000 含 ¥500 押金，限「短期滯在」護照持有人。已停止新發行，各售點庫存售完即停售（2027 年 3 月底前全部結束），屆時商店與景點優惠也結束；已購買的卡仍可當交通 IC 卡使用",
+    source: "kansaionepass.com、2024 年 12 月 23 日聯合公告",
+  },
+];
 
 /** The English page's Suica listing (Klook 16917), moved onto the /zh-TW/ path. */
 const SUICA_URL = klookFor(
@@ -432,6 +501,11 @@ const faqItems: FaqItem[] = [
     q: "Suica、PASMO、ICOCA 與 TOICA 有差別嗎？",
     a: `能用的地方沒有差別：4 張都屬於自 2013 年 3 月 23 日起互通的 10 種交通 IC 卡，都能支付日本全國的電車、地下鐵、巴士與有 IC 標誌的商店。差別在於發行公司與主要區域：Suica（JR 東日本，東京）、PASMO（東京的地下鐵與私鐵）、ICOCA（JR 西日本，大阪與京都）、TOICA（JR 東海，名古屋）；新卡售價（PASMO ¥1,000；ICOCA 與 TOICA ¥2,000；都含 ¥500 押金）；以及觀光客專用卡：Welcome Suica 與 TOURIST PASMO 不需押金、28 天有效、不退款，TOICA 沒有觀光客專用卡。${TODAY}確認。`,
   },
+  // R02 (31 Dec 2026): ICOCA price question in place of the Suica-on-iPhone one (body H2 kept), as on the English page.
+  {
+    q: "ICOCA 卡多少錢？",
+    a: `¥2,000，其中含 ¥500 押金，所以可用金額是 ¥1,500；部分 JR 西日本售票機也賣 ¥1,000、¥3,000、¥5,000、¥10,000 的卡（含押金）。在 ICOCA 區域的綠色窗口（みどりの窓口）與有 ICOCA 標誌的售票機只能用現金購買；關西機場站售票處另向持「短期滯在」護照的旅客販售觀光客設計款 ICOCA，每人 1 張，¥2,000。最多可儲值到 ¥20,000，退卡時退還餘額扣除 ¥220 後的金額加上 ¥500。錢包 App 裡的 ICOCA 不收押金。${ICOCA_CHECKED}確認。`,
+  },
   {
     q: "ICOCA 可以在東京使用嗎？",
     a: `可以。ICOCA 是 10 種互通交通 IC 卡之一，在關西機場買的 ICOCA 可以搭 JR 東日本、東京地下鐵、都營與東京的巴士，Suica 或 PASMO 在大阪與京都也一樣可以使用。限制是：一趟行程不能從一個 IC 卡區域跨到另一個區域，所以東京到大阪要買新幹線車票，不能直接刷卡；ICOCA 實體卡要在 JR 西日本售票櫃檯退卡，想拿回 ¥500 的話，請在離開關西前退卡。${CHECKED}確認；ICOCA ${TODAY}確認。`,
@@ -439,10 +513,6 @@ const faqItems: FaqItem[] = [
   {
     q: "2026 年觀光客該買哪一張交通 IC 卡？",
     a: `使用 iPhone 的話，在錢包 App 加入 Suica、PASMO 或 ICOCA，不需要實體卡也不需要押金。要實體卡、旅程不到四週的話，買 Welcome Suica（成田機場與羽田機場第3航廈的車站，¥1,000～¥10,000）或 TOURIST PASMO（成田 ¥2,000、羽田 ¥1,000～¥10,000）：不需押金、28 天有效，剩餘餘額不退。從關西機場入境，或之後還會再來日本，就買 ¥2,000 的 ICOCA，其中 ¥500 押金可退。PASMO PASSPORT 已停售。所有卡都能在全國互通的交通 IC 卡區域使用。${TODAY}確認。`,
-  },
-  {
-    q: "可以用外國信用卡把 Suica 加到 iPhone 嗎？",
-    a: `可以。iPhone 7 以上可在錢包 App（加入 → 交通卡 → Suica → 新增卡片）新增 Suica，不需 ¥500 押金，並用 Apple Pay 裡的付款卡儲值；JR 東日本的觀光客用 Welcome Suica Mobile App（iOS 17.2 以上，180 天，不退款）也是「透過已登錄 Apple Pay 的信用卡」儲值，不用在 App 內輸入卡號。JR 東日本與 Apple 都沒有公布接受哪些外國卡組織，所以請準備一些日圓現金備用：實體 Suica 只能用現金儲值。在日本以外購買的 Android 手機大多無法使用。${TODAY}確認。`,
   },
   {
     q: "交通 IC 卡的押金可以退嗎？",
@@ -547,7 +617,8 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
             <strong>
               兩種觀光客專用卡售價 ¥1,000～¥10,000（TOURIST PASMO 在成田為 ¥2,000），不需押金、28 天有效、不退款；一般的 Suica、PASMO、ICOCA 或 TOICA 含 ¥500 押金，退卡時可取回 ¥500 押金，餘額則扣除 ¥220 手續費後退還（ICOCA 與 TOICA 售價 ¥2,000，含押金）。
             </strong>{" "}
-            JR 東日本的 Welcome Suica Mobile App 讓 iPhone 使用者取得 180 天有效的 Suica；在日本以外購買的 Android 手機大多不支援；PASMO PASSPORT 已停售。以上於{TODAY}在 JR 東日本、PASMO、JR 西日本與 JR 東海的官方網站確認。
+            {/* R02 (31 Dec 2026): ICOCA price and sale points in one sentence. */}
+            <a href="#icoca" style={linkStyle}>ICOCA 卡</a>在關西的 JR 西日本售票處與有 ICOCA 標誌的售票機以現金購買，¥2,000（可用金額 ¥1,500），觀光客則在關西機場站售票處購買觀光客設計款 ICOCA（{ICOCA_CHECKED}於 JR 西日本官網確認）。JR 東日本的 Welcome Suica Mobile App 讓 iPhone 使用者取得 180 天有效的 Suica；在日本以外購買的 Android 手機大多不支援；PASMO PASSPORT 已停售。以上於{TODAY}在 JR 東日本、PASMO、JR 西日本與 JR 東海的官方網站確認。
           </p>
           <p className={styles.bodyText}>
             每一張都能搭日本所有交通 IC 卡區域的電車、地下鐵與巴士，也能在有 IC 標誌的便利商店與自動販賣機付款；唯一的規則是一趟行程不能從一個 IC 卡區域跨到另一個區域。Klook 也有販售在日本取卡的 Suica：
@@ -752,6 +823,59 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
             </Link>
             ，依地點逐一整理。
           </p>
+        </section>
+
+        {/* R02 (31 Dec 2026): the English page's "What Is an ICOCA Card?" section (id="icoca"). */}
+        <section id="icoca" className={styles.comparisonSection} style={{ scrollMarginTop: "80px" }}>
+          <span className={styles.sectionLabel}>ICOCA</span>
+          <h2 className={styles.sectionTitle}>ICOCA 卡是什麼？</h2>
+          <p className={styles.bodyText}>
+            ICOCA 是 JR 西日本發行、以大阪、京都等關西地區為主的儲值式交通 IC 卡：¥2,000 含 ¥500 押金（可用金額 ¥1,500），在 JR 西日本售票處與有 ICOCA 標誌的售票機以現金購買，全日本的電車、巴士與有 IC 標誌的商店都能用。持外國護照的觀光客可在關西機場站售票處買觀光客設計款 ICOCA；iPhone 則能免押金把 ICOCA 加入錢包 App。{ICOCA_CHECKED}確認。
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>ICOCA</th>
+                    <th>JR 西日本等官方說明</th>
+                    <th>出處</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {icocaRows.map((row) => (
+                    <tr key={row.item} style={row.conclusion ? { fontWeight: 600 } : undefined}>
+                      <td className={styles.tdProvider} style={{ minWidth: "130px" }}>{row.item}</td>
+                      <td style={{ ...cell, fontSize: "0.84rem", minWidth: "280px" }}>{row.value}</td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text-muted)", minWidth: "140px" }}>{row.source}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <SourceNote>
+            最後確認：{ICOCA_CHECKED_ISO}。<Src href={SOURCES.icoca}>JR 西日本 ICOCA</Src>、
+            <Src href={SOURCES.icocaApplePay}>Apple Pay 的 ICOCA</Src>、<Src href={SOURCES.icocaBuy}>ICOCA 購買</Src>、
+            <Src href={SOURCES.icocaRefund}>ICOCA 退卡</Src>、<Src href={SOURCES.mobileIcoca}>Mobile ICOCA</Src>、
+            <Src href={SOURCES.icocaHarukaEnd}>JR 西日本 2023 年 7 月 26 日新聞稿</Src>、
+            <Src href={SOURCES.harukaOneWay}>WEST QR HARUKA 單程票</Src>、
+            <Src href={SOURCES.kansaiOnePass}>KANSAI ONE PASS</Src>與其<Src href={SOURCES.kansaiOnePassEnd}>停售公告</Src>。
+          </SourceNote>
+          <h3 className={styles.stepTitle} style={{ marginTop: "1.25rem" }}>ICOCA &amp; HARUKA 還有在賣嗎？</h3>
+          <p className={styles.bodyText}>
+            沒有。JR 西日本以持有 ICOCA 的旅客增加為由，於 2023 年 9 月 30 日停售 ICOCA &amp; HARUKA 套票。現在兩者分開買：ICOCA 在關西機場站買，HARUKA 則買 WEST QR HARUKA 單程票（成人到京都 ¥2,700、到大阪或新大阪 ¥1,900、到天王寺 ¥1,600），JR 西日本透過日本以外的旅行社販售，車站不賣。以 ICOCA 為基礎的觀光客卡 KANSAI ONE PASS（¥3,000）也已停止新發行，優惠於 2027 年 3 月結束。{ICOCA_CHECKED}確認。
+          </p>
+          <h3 className={styles.stepTitle} style={{ marginTop: "1.25rem" }}>ICOCA 怎麼退卡？</h3>
+          <ol className={styles.bodyText} style={{ paddingLeft: "1.25rem" }}>
+            <li>
+              把卡帶到 ICOCA 區域內的 JR 西日本車站：綠色窗口，或退款額未滿 ¥10,000 的無記名 ICOCA 也可用粉紅色售票機。0:50～5:00 不受理。
+            </li>
+            <li>退還餘額扣除 ¥220 手續費後的金額，加上 ¥500 押金：餘額 ¥1,000 退 ¥1,280，餘額 ¥220 以下只退 ¥500。</li>
+            <li>錢包 App 裡的 ICOCA 沒有押金，也無法透過 Apple 錢包退款，請把餘額用完。</li>
+          </ol>
+          <SourceNote>{ICOCA_CHECKED}於 JR 西日本 ICOCA 退卡說明確認。</SourceNote>
+          <Buttons items={[{ label: "在 Klook 查看 JR HARUKA 車票 →", url: HARUKA_URL }]} marginTop="0.75rem" />
         </section>
 
         <section className={styles.bodySection}>

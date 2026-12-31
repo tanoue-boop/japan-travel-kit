@@ -78,7 +78,76 @@ const SOURCES = {
   welcomeSuicaMobileApp: "https://apps.apple.com/us/app/id6738336566",
   tokyoMetroTap: "https://www.tokyometro.jp/lang_en/news/223896.html",
   stera: "https://www.smbc-card.com/kamei/stera/transit/index.jsp",
+  icocaBuy: "https://www.jr-odekake.net/icoca/purchase/icoca.html",
+  icocaRefund: "https://www.jr-odekake.net/icoca/guide/refund.html",
+  mobileIcoca: "https://www.jr-odekake.net/icoca/mobileicoca/",
+  icocaHarukaEnd: "https://www.westjr.co.jp/global/en/pdf/press_20230726.pdf",
+  harukaOneWay: "https://www.westjr.co.jp/global/en/ticket/westqr/haruka/",
+  kansaiOnePass: "https://kansaionepass.com/index_en.html",
+  kansaiOnePassEnd: "https://www.hanshin.co.jp/press/docs/20241223-toshikotsu-wanpasssyuryo2.pdf",
 } as const;
+
+// R02 (31 Dec 2026): the English page's ICOCA section (id="icoca"), same rows and sources, read 31 Dec 2026.
+const ICOCA_CHECKED_ISO = "2026-12-31";
+const ICOCA_CHECKED = dateLabel(ICOCA_CHECKED_ISO, LOCALE);
+
+const icocaRows: { item: string; value: string; source: string; conclusion?: boolean }[] = [
+  {
+    item: "สรุป",
+    value:
+      "บัตร IC แบบเติมเงินของ JR West ราคา ¥2,000 รวมเงินมัดจำ ¥500 ซื้อด้วยเงินสดที่สถานี JR West ในพื้นที่ ICOCA นักท่องเที่ยวซื้อบัตรลายสำหรับนักท่องเที่ยวได้ที่สถานี Kansai-airport ใช้ได้กับรถไฟ รถบัส และร้านที่มีเครื่องหมาย IC ทั่วญี่ปุ่น",
+    source: "JR West",
+    conclusion: true,
+  },
+  {
+    item: "ราคา",
+    value: "¥2,000 ในนี้เป็นเงินมัดจำ ¥500 จึงใช้ได้ ¥1,500 เครื่องขายตั๋วบางเครื่องยังขายบัตร ¥1,000, ¥3,000, ¥5,000 และ ¥10,000 (รวมเงินมัดจำ)",
+    source: "หน้าวิธีซื้อ ICOCA ของ JR West",
+  },
+  {
+    item: "ซื้อที่ไหน",
+    value: "Midori-no-madoguchi (ห้องขายตั๋ว) ของสถานีในพื้นที่ ICOCA (ยกเว้นบางแห่ง) และเครื่องขายตั๋วที่มีเครื่องหมาย ICOCA (บัตรผู้ใหญ่เท่านั้น) บริษัทรถไฟอื่นบางแห่งก็ขาย ซื้อด้วยบัตรเครดิตไม่ได้",
+    source: "หน้าวิธีซื้อ ICOCA ของ JR West",
+  },
+  {
+    item: "ICOCA ลายสำหรับนักท่องเที่ยว",
+    value: "ห้องขายตั๋ว JR (Midori-no-madoguchi) ที่สถานี Kansai-airport ราคา ¥2,000 รวมเงินมัดจำ ¥500 คนละ 1 ใบ สำหรับพาสปอร์ตที่ออกโดยรัฐบาลอื่นที่ไม่ใช่ญี่ปุ่นและเข้าประเทศด้วยสถานะ Temporary Visitor",
+    source: "JR West ICOCA (ภาษาอังกฤษ)",
+  },
+  {
+    item: "เติมเงินสูงสุด",
+    value: "ยอดในบัตรสูงสุด ¥20,000 เติมด้วยเงินสดที่เครื่องขายตั๋ว เครื่องปรับค่าโดยสาร เครื่องเติมเงิน และร้านค้า",
+    source: "JR West ICOCA (ภาษาอังกฤษ) และหน้าการเติมเงิน",
+  },
+  {
+    item: "คืนบัตร",
+    value: "ที่สถานี JR West ในพื้นที่ ICOCA ได้ยอดคงเหลือหักค่าธรรมเนียม ¥220 บวกเงินมัดจำ ¥500 ถ้ายอดคงเหลือ ¥220 หรือน้อยกว่า ได้คืนเฉพาะ ¥500 ไม่รับดำเนินการเวลา 0:50–5:00",
+    source: "หน้าการคืนบัตร ICOCA ของ JR West",
+  },
+  {
+    item: "iPhone / Apple Watch",
+    value:
+      "ICOCA บน Apple Pay: iPhone 8 ขึ้นไปที่ใช้ iOS 16.0 ขึ้นไป, Apple Watch Series 3 ขึ้นไปที่ใช้ watchOS 8.7.1 ขึ้นไป เติมเงินจากบัตร Visa, Mastercard, JCB หรือ American Express ใน Wallet ไม่มีเงินมัดจำ และ “ไม่สามารถขอคืนเงินผ่าน Apple Wallet ได้”",
+    source: "ICOCA บน Apple Pay",
+  },
+  {
+    item: "Android",
+    value: "Mobile ICOCA ใช้ผ่านแอป Osaifu-Keitai หน้า ICOCA ภาษาอังกฤษของ JR West อธิบายเฉพาะ iPhone",
+    source: "JR West Mobile ICOCA (ภาษาญี่ปุ่น)",
+  },
+  {
+    item: "ICOCA & HARUKA",
+    value:
+      "เลิกขายแล้ว: JR West หยุดขายเมื่อ 30 กันยายน 2023 ส่วนลด HARUKA สำหรับนักท่องเที่ยวตอนนี้คือ WEST QR HARUKA One-way Ticket (ผู้ใหญ่ Kansai-airport ถึงเกียวโต ¥2,700, โอซาก้าหรือชินโอซาก้า ¥1,900, เทนโนจิ ¥1,600) ขายผ่านบริษัทนำเที่ยวนอกญี่ปุ่น ส่วน ICOCA ต้องซื้อแยก",
+    source: "ประกาศ JR West 26 กรกฎาคม 2023 และหน้า HARUKA One-way Ticket",
+  },
+  {
+    item: "KANSAI ONE PASS",
+    value:
+      "บัตรนักท่องเที่ยวแบบ ICOCA ราคา ¥3,000 รวมเงินมัดจำ ¥500 เฉพาะผู้ถือพาสปอร์ตสถานะ Temporary Visitor เลิกออกบัตรใหม่แล้ว จุดขายจะหยุดขายเมื่อบัตรหมด (ทั้งหมดภายในสิ้นมีนาคม 2027) และสิทธิพิเศษที่ร้านค้าและสถานที่ท่องเที่ยวก็สิ้นสุดพร้อมกัน บัตรที่ซื้อแล้วยังใช้เป็นบัตร IC ได้ต่อ",
+    source: "kansaionepass.com และประกาศร่วม 23 ธันวาคม 2024",
+  },
+];
 
 /** The English page's Suica listing (Klook 16917), moved onto the /th/ path. */
 const SUICA_URL = klookFor(
@@ -432,6 +501,11 @@ const faqItems: FaqItem[] = [
     q: "Suica, PASMO, ICOCA และ TOICA ต่างกันไหม",
     a: `ไม่แตกต่างกันในด้านพื้นที่และบริการที่รองรับ: บัตรทั้ง 4 ประเภทเป็นส่วนหนึ่งของบัตร IC 10 ประเภทที่รองรับการใช้งานร่วมกันตั้งแต่ 23 มี.ค. 2013 จึงจ่ายค่ารถไฟ รถไฟใต้ดิน รถบัส และร้านค้าที่มีเครื่องหมาย IC ได้ทั่วญี่ปุ่น ความแตกต่างอยู่ที่ผู้ออกบัตรและพื้นที่ให้บริการหลัก ได้แก่ Suica (JR East โตเกียว) PASMO (รถไฟใต้ดินและรถไฟเอกชนในโตเกียว) ICOCA (JR West โอซาก้าและเกียวโต) TOICA (JR Central นาโกย่า) ราคาเริ่มต้น (PASMO ¥1,000 ส่วน ICOCA และ TOICA ¥2,000 ทั้งหมดรวมเงินมัดจำ ¥500) และบัตรสำหรับนักท่องเที่ยว: Welcome Suica และ TOURIST PASMO ไม่มีเงินมัดจำ ใช้ได้ 28 วัน และไม่สามารถขอคืนยอดเงินคงเหลือได้ ส่วน TOICA ไม่มีบัตรสำหรับนักท่องเที่ยว ตรวจสอบข้อมูลเมื่อ ${TODAY}`,
   },
+  // R02 (31 Dec 2026): ICOCA price question in place of the Suica-on-iPhone one (body H2 kept), as on the English page.
+  {
+    q: "บัตร ICOCA ราคาเท่าไร",
+    a: `¥2,000 ซึ่งรวมเงินมัดจำ ¥500 จึงมียอดใช้ได้ ¥1,500 เครื่องขายตั๋วของ JR West บางเครื่องยังขายบัตรราคา ¥1,000, ¥3,000, ¥5,000 และ ¥10,000 (รวมเงินมัดจำ) ซื้อได้ที่ Midori-no-madoguchi และเครื่องขายตั๋วที่มีเครื่องหมาย ICOCA ในพื้นที่ ICOCA ด้วยเงินสดเท่านั้น ส่วนห้องขายตั๋วที่สถานี Kansai-airport ขาย ICOCA ลายสำหรับนักท่องเที่ยวราคา ¥2,000 ให้ผู้ถือพาสปอร์ตที่เข้าญี่ปุ่นด้วยสถานะ Temporary Visitor คนละ 1 ใบ เติมเงินได้สูงสุด ¥20,000 เมื่อคืนบัตรจะได้ยอดคงเหลือหัก ¥220 บวกเงินมัดจำ ¥500 ส่วน ICOCA ในแอป Wallet ไม่มีเงินมัดจำ ตรวจสอบข้อมูลเมื่อ ${ICOCA_CHECKED}`,
+  },
   {
     q: "ใช้ ICOCA ในโตเกียวได้ไหม",
     a: `ได้ ICOCA เป็นหนึ่งในบัตร IC 10 ประเภทที่ใช้ร่วมกันได้ ICOCA ที่ซื้อที่สนามบินคันไซจึงใช้กับ JR East, Tokyo Metro, Toei และรถบัสในโตเกียวได้ และ Suica หรือ PASMO ก็ใช้ในโอซาก้าและเกียวโตได้เช่นกัน ข้อจำกัดคือ ไม่สามารถใช้บัตร IC เดินทางข้ามเขตให้บริการของบัตร IC ในเที่ยวเดียวได้ โตเกียวไปโอซาก้าจึงต้องซื้อตั๋วชินคันเซ็น และบัตร ICOCA ต้องคืนที่เคาน์เตอร์จำหน่ายตั๋ว JR West หากต้องการขอคืนเงินมัดจำ ¥500 ให้คืนบัตรก่อนออกจากคันไซ ตรวจสอบข้อมูลเมื่อ ${CHECKED} และ ICOCA เมื่อ ${TODAY}`,
@@ -439,10 +513,6 @@ const faqItems: FaqItem[] = [
   {
     q: "นักท่องเที่ยวควรซื้อบัตร IC ใบไหนในปี 2026",
     a: `ถ้าใช้ iPhone ให้เพิ่ม Suica, PASMO หรือ ICOCA ในแอป Wallet ไม่จำเป็นต้องมีบัตรแบบกายภาพและไม่มีเงินมัดจำ ถ้าต้องการบัตรแบบกายภาพและเที่ยวไม่ถึง 4 สัปดาห์ ให้ซื้อ Welcome Suica (สถานีสนามบินนาริตะและสถานีรถไฟสนามบินฮาเนดะ อาคารผู้โดยสาร 3 ราคา ¥1,000–¥10,000) หรือ TOURIST PASMO (นาริตะ ¥2,000 ฮาเนดะ ¥1,000–¥10,000) ไม่มีเงินมัดจำ ใช้ได้ 28 วัน และไม่คืนยอดที่เหลือ ถ้าลงที่สนามบินคันไซ หรือจะกลับมาญี่ปุ่นอีก ให้ซื้อ ICOCA ราคา ¥2,000 รวมเงินมัดจำ ¥500 ที่ขอคืนได้ PASMO PASSPORT เลิกขายแล้ว ทุกใบใช้ได้บนเครือข่ายเดียวกันทั่วประเทศ ตรวจสอบข้อมูลเมื่อ ${TODAY}`,
-  },
-  {
-    q: "เพิ่มบัตร Suica บน iPhone โดยใช้บัตรชำระเงินที่ออกในต่างประเทศได้ไหม",
-    a: `ได้ iPhone 7 ขึ้นไปเพิ่ม Suica ใบใหม่ในแอป Wallet ได้ (เพิ่ม → บัตรโดยสาร → Suica → เพิ่มบัตรใหม่) โดยไม่มีเงินมัดจำ ¥500 และเติมเงินจากบัตรที่ลงทะเบียนไว้ใน Apple Pay ส่วนแอป Welcome Suica Mobile ของ JR East สำหรับนักท่องเที่ยว (iOS 17.2 ขึ้นไป 180 วัน ไม่สามารถขอคืนยอดเงินคงเหลือได้) เติมเงิน “ผ่านบัตรเครดิตที่ลงทะเบียนไว้ใน Apple Pay” โดยไม่ต้องกรอกข้อมูลบัตรในแอป ทั้ง JR East และ Apple ไม่ได้ระบุว่ารองรับบัตรที่ออกในต่างประเทศของเครือข่ายใดบ้าง จึงควรพกเงินเยนสำรองไว้บ้าง เพราะ Suica ที่เป็นบัตรแบบกายภาพเติมเงินได้ด้วยเงินสดเท่านั้น โทรศัพท์ Android ที่ซื้อนอกญี่ปุ่นโดยทั่วไปใช้ไม่ได้ ตรวจสอบข้อมูลเมื่อ ${TODAY}`,
   },
   {
     q: "ขอคืนเงินมัดจำบัตร IC ได้ไหม",
@@ -547,6 +617,10 @@ export default function ThIcCardsJapanPage({ updated }: { updated: PageUpdated }
             <strong>
               บัตรสำหรับนักท่องเที่ยวทั้ง 2 ประเภทมีราคา ¥1,000–¥10,000 (TOURIST PASMO ที่นาริตะ ¥2,000) ไม่มีเงินมัดจำ ใช้ได้ 28 วัน และไม่สามารถขอคืนยอดเงินคงเหลือได้ ส่วน Suica, PASMO, ICOCA หรือ TOICA แบบทั่วไปมีเงินมัดจำ ¥500 ซึ่งขอคืนได้พร้อมยอดเงินคงเหลือหลังหักค่าธรรมเนียม ¥220 (ICOCA และ TOICA ราคา ¥2,000 รวมเงินมัดจำ)
             </strong>{" "}
+            {/* R02 (31 Dec 2026): ICOCA price and sale points in one sentence. */}
+            <a href="#icoca" style={linkStyle}>บัตร ICOCA</a> ซื้อด้วยเงินสดได้ที่ห้องขายตั๋วและเครื่องขายตั๋วที่มีเครื่องหมาย ICOCA
+            ของ JR West ในคันไซ ราคา ¥2,000 (ใช้ได้ ¥1,500) ส่วนนักท่องเที่ยวซื้อ ICOCA ลายสำหรับนักท่องเที่ยวได้ที่ห้องขายตั๋วสถานี
+            Kansai-airport (ตรวจสอบจากเว็บไซต์ JR West เมื่อ {ICOCA_CHECKED}){" "}
             แอป Welcome Suica Mobile ของ JR East ให้ผู้ใช้ iPhone ออกบัตร Suica ที่มีอายุการใช้งาน 180 วันได้ โทรศัพท์ Android ที่ซื้อนอกญี่ปุ่นโดยทั่วไปใช้ไม่ได้ และ PASMO PASSPORT เลิกขายแล้ว ตรวจสอบข้อมูลจากเว็บไซต์ของ JR East, PASMO, JR West และ JR Central เมื่อ {TODAY}
           </p>
           <p className={styles.bodyText}>
@@ -751,6 +825,71 @@ export default function ThIcCardsJapanPage({ updated }: { updated: PageUpdated }
             </Link>{" "}
             แยกตามสถานที่
           </p>
+        </section>
+
+        {/* R02 (31 Dec 2026): the English page's "What Is an ICOCA Card?" section (id="icoca"). */}
+        <section id="icoca" className={styles.comparisonSection} style={{ scrollMarginTop: "80px" }}>
+          <span className={styles.sectionLabel}>ICOCA</span>
+          <h2 className={styles.sectionTitle}>บัตร ICOCA คืออะไร</h2>
+          <p className={styles.bodyText}>
+            ICOCA คือบัตร IC แบบเติมเงินของ JR West สำหรับโอซาก้า เกียวโต และพื้นที่คันไซ ราคา ¥2,000 รวมเงินมัดจำ ¥500 (ใช้ได้
+            ¥1,500) ซื้อด้วยเงินสดที่ห้องขายตั๋วและเครื่องขายตั๋วที่มีเครื่องหมาย ICOCA ของ JR West และใช้ได้กับรถไฟ รถบัส
+            และร้านที่มีเครื่องหมาย IC ทั่วญี่ปุ่น นักท่องเที่ยวที่ใช้พาสปอร์ตต่างประเทศซื้อ ICOCA ลายสำหรับนักท่องเที่ยวได้ที่ห้องขายตั๋วสถานี
+            Kansai-airport และผู้ใช้ iPhone เพิ่ม ICOCA ในแอป Wallet ได้โดยไม่มีเงินมัดจำ ตรวจสอบข้อมูลเมื่อ {ICOCA_CHECKED}
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>ICOCA</th>
+                    <th>ข้อมูลทางการจาก JR West และอื่น ๆ</th>
+                    <th>แหล่งที่มา</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {icocaRows.map((row) => (
+                    <tr key={row.item} style={row.conclusion ? { fontWeight: 600 } : undefined}>
+                      <td className={styles.tdProvider} style={{ minWidth: "130px" }}>{row.item}</td>
+                      <td style={{ ...cell, fontSize: "0.84rem", minWidth: "280px" }}>{row.value}</td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text-muted)", minWidth: "140px" }}>{row.source}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <SourceNote>
+            ตรวจสอบล่าสุด: {ICOCA_CHECKED_ISO} <Src href={SOURCES.icoca}>JR West ICOCA</Src>,{" "}
+            <Src href={SOURCES.icocaApplePay}>ICOCA บน Apple Pay</Src>, <Src href={SOURCES.icocaBuy}>วิธีซื้อ ICOCA</Src>,{" "}
+            <Src href={SOURCES.icocaRefund}>การคืนบัตร ICOCA</Src>, <Src href={SOURCES.mobileIcoca}>Mobile ICOCA</Src>,{" "}
+            <Src href={SOURCES.icocaHarukaEnd}>ประกาศ JR West 26 กรกฎาคม 2023</Src>,{" "}
+            <Src href={SOURCES.harukaOneWay}>WEST QR HARUKA One-way Ticket</Src>,{" "}
+            <Src href={SOURCES.kansaiOnePass}>KANSAI ONE PASS</Src> และ{" "}
+            <Src href={SOURCES.kansaiOnePassEnd}>ประกาศหยุดขาย</Src>
+          </SourceNote>
+          <h3 className={styles.stepTitle} style={{ marginTop: "1.25rem" }}>ICOCA &amp; HARUKA ยังขายอยู่ไหม</h3>
+          <p className={styles.bodyText}>
+            ไม่ขายแล้ว JR West หยุดขายชุด ICOCA &amp; HARUKA เมื่อ 30 กันยายน 2023 โดยให้เหตุผลว่าผู้โดยสารมี ICOCA กันมากขึ้น
+            ตอนนี้ต้องซื้อแยกกัน: ICOCA ซื้อที่สถานี Kansai-airport ส่วน HARUKA ซื้อเป็น WEST QR HARUKA One-way Ticket (ผู้ใหญ่
+            ไปเกียวโต ¥2,700, โอซาก้าหรือชินโอซาก้า ¥1,900, เทนโนจิ ¥1,600) ซึ่ง JR West ขายผ่านบริษัทนำเที่ยวนอกญี่ปุ่น
+            ไม่ได้ขายที่สถานี ส่วน KANSAI ONE PASS (¥3,000) บัตรนักท่องเที่ยวแบบ ICOCA ก็เลิกออกบัตรใหม่แล้ว
+            และสิทธิพิเศษจะสิ้นสุดในเดือนมีนาคม 2027 ตรวจสอบข้อมูลเมื่อ {ICOCA_CHECKED}
+          </p>
+          <h3 className={styles.stepTitle} style={{ marginTop: "1.25rem" }}>คืนบัตร ICOCA อย่างไร</h3>
+          <ol className={styles.bodyText} style={{ paddingLeft: "1.25rem" }}>
+            <li>
+              นำบัตรไปที่สถานี JR West ในพื้นที่ ICOCA ได้แก่ Midori-no-madoguchi หรือเครื่องขายตั๋วสีชมพูสำหรับ ICOCA
+              แบบไม่ลงชื่อที่ยอดคืนต่ำกว่า ¥10,000 ไม่รับดำเนินการเวลา 0:50–5:00
+            </li>
+            <li>
+              จะได้ยอดคงเหลือหักค่าธรรมเนียม ¥220 บวกเงินมัดจำ ¥500 เช่น ยอด ¥1,000 ได้คืน ¥1,280 ถ้ายอด ¥220 หรือน้อยกว่า
+              ได้คืนเฉพาะ ¥500
+            </li>
+            <li>ICOCA ในแอป Wallet ไม่มีเงินมัดจำและคืนเงินผ่าน Apple Wallet ไม่ได้ จึงควรใช้ยอดให้หมด</li>
+          </ol>
+          <SourceNote>ตรวจสอบจากหน้าการคืนบัตร ICOCA ของ JR West เมื่อ {ICOCA_CHECKED}</SourceNote>
+          <Buttons items={[{ label: "ดูตั๋ว JR HARUKA บน Klook →", url: HARUKA_URL }]} marginTop="0.75rem" />
         </section>
 
         <section className={styles.bodySection}>

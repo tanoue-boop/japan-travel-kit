@@ -511,7 +511,13 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
             The first HARUKA the next morning is at about 6:30 on weekdays and 6:40 at weekends. If you are thinking
             of the old ICOCA &amp; HARUKA discount, JR West stopped selling it on 30 September 2023
             ({ext(ICOCA_PRESS_URL, "JR West news release")}); the HARUKA One-way Ticket replaced it and is sold
-            outside Japan only, so buy it before you fly.
+            outside Japan only, so buy it before you fly. The{" "}
+            {/* R02 (31 Dec 2026): link to the ICOCA section of the IC card guide. */}
+            <Link href="/guides/transport/ic-cards-japan#icoca" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              ICOCA card
+            </Link>{" "}
+            for Kyoto&apos;s buses and subway is ¥2,000 at the Kansai-airport Station ticket office, ¥500 of it a
+            refundable deposit (checked 31 December 2026).
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>Which one fits your arrival?</h3>
           <SimpleTable head={["If you…", "Take", "Why"]} rows={pickRows.map((r) => [r.you, r.pick, r.why])} />
