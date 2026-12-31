@@ -25,8 +25,13 @@ import { hakubaGoryu47LiftRental, tsugaikeLiftTicketRental } from "../../../lib/
 // Task jtk-20261221-F01 (21 Dec 2026): /en/ and /ja/lift-tickets/ re-read with Playwright, prices unchanged; the
 // Japanese page gives the online early bird as "購入は12月15日まで" and the window 初滑り rate "12/15まで" — both ended.
 // hakuba47.co.jp/ja/news/news-3493/ (21 Dec 2026): Hakuba47, closed for lack of snow, reopens almost fully on 22 Dec.
+// Task jtk-20261231-C01 (31 Dec 2026, CTR): title / description / H1 / answer / FAQ only. hakuba47.co.jp/en/ and
+// /ja/lift-tickets/ and hakubagoryu.jp/ski/pricing/lift-tickets/ (linked from hakubaescal.com) re-read by node fetch:
+// window 1-day 10,000 / child 4,500, online 1-day 9,500 / child 4,300, 3 days online 25,000, early bird "購入は12月15日まで".
+// Previous title: "Hakuba Goryu & 47 Lift Pass 2026-27: Day Pass ¥10,000" (12 Dec). Most impressions are on
+// "hakuba 47 lift pass", so "Hakuba 47" now leads and the price moves to the start of the description.
 const ROUTE = "/guides/attractions/hakuba-goryu-47-lift-ticket";
-const CHECKED = checkedLabel("2026-12-21");
+const CHECKED = checkedLabel("2026-12-31");
 const NIGHT = "https://www.hakubavalley.com/info_en/5844/";
 const OFFICIAL = "https://hakuba47.co.jp/en/lift-tickets/";
 const HOURS = "https://hakuba47.co.jp/en/lift-tickets/";
@@ -41,9 +46,9 @@ export default function HakubaGoryu47LiftTicketPage({ updated }: { updated: Page
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Hakuba Goryu & 47 lift pass"
-      title="Hakuba Goryu & 47 Lift Pass 2026-27: Day Pass ¥10,000"
-      description="Hakuba Goryu & 47 lift pass 2026-27: one ski pass for both areas, day pass ¥10,000 at the window or ¥9,500 online; 3 days online ¥25,000. Early bird ended."
-      h1={<>Hakuba Goryu &amp; 47 Lift Pass 2026-27: <br />Day Pass ¥10,000</>}
+      title="Hakuba 47 & Goryu Lift Pass Prices 2026-27"
+      description="Hakuba 47 & Goryu share one lift pass: 1 day ¥10,000 at the window, ¥9,500 online; child ¥4,500 (2026-27, checked 31 Dec 2026). Early bird has ended."
+      h1={<>Hakuba 47 &amp; Goryu Lift Pass <br />Prices 2026-27</>}
       subtitle="What the common Hakuba47 and Goryu ticket costs now at the window and online, by age, with the multi-day, spring and night-skiing details."
       badges={[`Checked ${CHECKED}`, "¥9,500 online", "Ages 13–22 ¥6,500"]}
       updated={updated}
@@ -51,17 +56,18 @@ export default function HakubaGoryu47LiftTicketPage({ updated }: { updated: Page
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>The shared Hakuba Goryu &amp; Hakuba47 1-day lift pass is ¥10,000 for adults (23–64) at the ticket
-            window or ¥9,500 online</strong>, and one ticket covers both linked areas. The cheapest way to buy now is
-            online: a 3-day ticket is ¥25,000 (about ¥8,330 a day, usable on non-consecutive days); after 10 March 2027
-            the spring day pass is ¥8,500 online. Youth aged 13–22 pay ¥6,500 (window only, with ID), children aged
-            6–12 ¥4,500 and seniors 65–79 ¥9,500. The ¥7,500 online early-bird day pass ended on 15 December 2026.
+            <strong>Hakuba 47 and Goryu share one lift pass: 1 day is ¥10,000 for adults (23–64) at the ticket window
+            or ¥9,500 online, and ¥4,500 for children aged 6–12 (¥4,300 online)</strong> — 2026-27 prices, checked{" "}
+            {CHECKED} on the official sites. The early bird has ended (the ¥7,500 online day pass was sold until 15
+            December 2026), so the cheapest way to buy now is online: a 3-day ticket is ¥25,000 (about ¥8,330 a day,
+            usable on non-consecutive days), and after 10 March 2027 the spring day pass is ¥8,500 online. Youth aged
+            13–22 pay ¥6,500 (window only, with ID) and seniors 65–79 ¥9,500.
           </p>
           <p className={styles.bodyText}>
             All prices include a ¥500 card deposit that machines at the resort refund. After a closure for lack of
             snow, Hakuba47 reopens almost fully on 22 December 2026. Goryu is the Hakuba area with night skiing
             (18:00–21:30 last season, not on the Valley ticket). Klook sells the common lift ticket with a ski or
-            snowboard rental set. Last checked: 21 December 2026 (Hakuba47 official lift ticket page and notice).
+            snowboard rental set. Prices last checked: 31 December 2026 (Hakuba47 and Goryu official lift ticket pages).
           </p>
         </>
       }
@@ -156,12 +162,12 @@ export default function HakubaGoryu47LiftTicketPage({ updated }: { updated: Page
       }
       faq={[
         {
-          q: "How much is a Hakuba Goryu or Hakuba47 lift pass?",
-          a: `The common Hakuba47 and Goryu day pass is ¥10,000 for adults at the window or ¥9,500 online; 3 days online are ¥25,000, and in spring (after 10 March 2027) a day is ¥8,500 online or ¥9,000 at the window. Checked ${CHECKED}.`,
+          q: "How much is a Hakuba 47 & Goryu lift pass?",
+          a: `The shared Hakuba 47 and Goryu day pass is ¥10,000 for adults at the window or ¥9,500 online, and ¥4,500 for children aged 6–12 (¥4,300 online); 3 days online are ¥25,000, and in spring (after 10 March 2027) a day is ¥8,500 online or ¥9,000 at the window. Checked ${CHECKED}.`,
         },
         {
-          q: "Is there still an early-bird Goryu lift pass?",
-          a: `No — the online early-bird day pass (¥7,500 for adults, ¥3,800 for children) ended on 15 December 2026. The cheapest now is buying online: ¥9,500 for one day or ¥25,000 for three days. Checked ${CHECKED}.`,
+          q: "Is there an early bird lift pass for Hakuba 47 and Goryu?",
+          a: `Not any more — the online early-bird day pass (¥7,500 for adults, ¥3,800 for children) was sold only until 15 December 2026. The cheapest way to buy now is online: ¥9,500 for one day, or ¥25,000 for three days (about ¥8,330 a day); from 10 March 2027 the spring day pass is ¥8,500 online. Checked ${CHECKED}.`,
         },
         {
           q: "Is there night skiing at Hakuba Goryu?",

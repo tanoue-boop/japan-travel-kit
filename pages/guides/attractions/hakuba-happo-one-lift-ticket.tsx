@@ -224,7 +224,7 @@ export default function HakubaHappoOneLiftTicketPage({ updated }: { updated: Pag
       ]}
       related={[
         { href: "/guides/attractions/hakuba-ski-tours", title: "Hakuba Ski Tours" },
-        { href: "/guides/attractions/hakuba-goryu-47-lift-ticket", title: "Hakuba Goryu & 47 Lift Pass 2026-27" },
+        { href: "/guides/attractions/hakuba-goryu-47-lift-ticket", title: "Hakuba 47 & Goryu Lift Pass Prices 2026-27" },
         { href: "/guides/attractions/tsugaike-kogen-lift-ticket", title: "Tsugaike Lift Ticket Prices" },
         { href: "/guides/attractions/nozawa-onsen-lift-ticket", title: "Nozawa Onsen Lift Ticket Prices" },
       ]}

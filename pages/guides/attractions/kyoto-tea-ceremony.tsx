@@ -60,6 +60,12 @@ import { hreflangLinks } from "../../../components/Hreflang";
 // ¥4,000, children 6–12 from ¥2,500, kimono +¥6,000; Garden Teahouse private from ¥15,000) and
 // kyoto-uji-kankou.or.jp/taihoan-en.html (usucha ¥1,500, 20–30 min; matcha-making ¥3,600). Unchanged.
 const CHECKED = checkedLabel("2026-12-11");
+// Re-read 31 Dec 2026 (task jtk-20261231-C01, node fetch): teaceremony-kyoto.com/plan-price (shared 45 min ¥3,300,
+// private ¥7,700, kimono +¥3,000), teaceremonykyoto.com (Ju-An ¥4,800 / ¥3,200), tea-kyoto.com/flower-general-information
+// (¥4,000 / ¥5,000 peak, 45 min; "includes a tea ceremony performance, a traditional tea sweet, and the opportunity to
+// make your own bowl of matcha"), mai-ko.com Gion Kiyomizu (price data 7000, about 90 min), kyoto-uji-kankou.or.jp
+// Taihoan (usucha ¥1,500). All unchanged.
+const RECHECKED = checkedLabel("2026-12-31");
 
 const ROUTE = "/guides/attractions/kyoto-tea-ceremony";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
@@ -205,42 +211,38 @@ const bookRows: BookRow[] = [
   },
 ];
 
+// 31 Dec 2026 (C01): five questions, the price question first and one for the GetYourGuide / Klook searches.
+// Dropped from the FAQ (each still has its own section above): Kyoto or Uji, kids, how far ahead to book.
 const faqItems = [
   {
-    q: "Where can I do a tea ceremony in Kyoto?",
-    a: `In Higashiyama, at Camellia's Flower Teahouse on Ninenzaka between Kiyomizu-dera and Gion; in Gion and by Nishiki Market at Maikoya, with a kimono included; near Ryoan-ji and Kinkaku-ji at Camellia's Garden Teahouse, private only; and in Uji, 16 minutes from Kyoto Station by JR, at Taihoan, the city's own tea house. Checked ${CHECKED} on each operator's site.`,
-  },
-  {
     q: "How much is a tea ceremony in Kyoto?",
-    a: `¥3,300 to ¥7,000 per adult for a shared ceremony in Kyoto city: ¥3,300 at Tea Ceremony Koto by Kinkaku-ji, ¥4,000 (¥5,000 in March, April, October, November and New Year) at Camellia on Ninenzaka, ¥4,800 at Ju-An in Jotoku-ji, and about ¥7,000 with a kimono at Maikoya in Gion. Private sessions start at ¥7,700 per person; a bowl of usucha at Taihoan in Uji is ¥1,500. Checked ${CHECKED}.`,
+    a: `¥3,300 to ¥7,000 per adult for a shared ceremony in Kyoto city: ¥3,300 at Tea Ceremony Koto by Kinkaku-ji, ¥4,000 (¥5,000 in March, April, October, November and New Year) at Camellia on Ninenzaka, ¥4,800 at Ju-An in Jotoku-ji, and about ¥7,000 with a kimono at Maikoya in Gion. That buys a 45–60 minute session (about 90 minutes with kimono dressing) with the ceremony performed for you, a traditional sweet and a bowl of matcha you whisk yourself. Private sessions start at ¥7,700 per person; a bowl of usucha at Taihoan in Uji is ¥1,500. Checked ${RECHECKED}.`,
   },
   {
-    q: "Kyoto or Uji for a matcha experience?",
-    a: "Kyoto for the ceremony in a machiya tea room on the way between temples; Uji for the tea itself. Uji is about 16 minutes from Kyoto Station on the JR Nara Line rapid, and its experiences are cheaper and shorter — ¥1,500 at Taihoan, ¥2,200 to grind matcha on a stone mill at Fukujuen — but none includes a kimono and Taihoan closes from 21 December to 9 January.",
+    q: "Can you book a Kyoto tea ceremony on GetYourGuide or Klook?",
+    a: "Yes. Klook sells the Kyoto sessions linked on this page — the Orizuruya kimono ceremony in Gion (1.5 to 2 hours, up to 10 guests), a one-hour Gion ceremony on chairs, a session near Kinkaku-ji with an Urasenke instructor and the Uji walk with a ceremony at Taihoan — priced by date on each listing. GetYourGuide has its own Kyoto tea ceremony list as well. The tea rooms in the price table (Koto, Ju-An, Camellia and Maikoya) also take bookings on their own sites. Whichever you use, read the cancellation line before paying: Camellia refunds in full only up to three days before.",
   },
   {
-    q: "Do I need to wear a kimono for a tea ceremony in Kyoto?",
-    a: `No. Clean socks and clothes you can sit in are enough. If you want one, Maikoya includes it and lets you keep it until 18:00, and Camellia's Flower Teahouse adds a full-day kimono for ¥6,000 with dressing an hour before the ceremony. Camellia's Garden Teahouse and the Uji tea houses do not dress you. Checked ${CHECKED}.`,
-  },
-  {
-    q: "Is a Kyoto tea ceremony OK for kids?",
-    a: "Yes, from the minimum age of each room: Camellia's shared ceremony takes children from 6 (¥2,500, ¥3,000 in peak months), its private rooms from 4, and Maikoya from 7. Under those ages, ask the operator first — Camellia says it cannot host children of 3 and under in the Flower Teahouse.",
+    q: "Where can I do a tea ceremony in Kyoto?",
+    a: `In Higashiyama, at Camellia's Flower Teahouse on Ninenzaka between Kiyomizu-dera and Gion; in Gion and by Nishiki Market at Maikoya, with a kimono included; near Kinkaku-ji at Tea Ceremony Koto and, private only, at Camellia's Garden Teahouse by Ryoan-ji; and in Uji, 16 minutes from Kyoto Station by JR, at Taihoan, the city's own tea house. Checked ${CHECKED} on each operator's site.`,
   },
   {
     q: "How long does a tea ceremony in Kyoto take?",
-    a: "45 to 50 minutes for the ceremony alone at Camellia, about 90 minutes at Maikoya because kimono dressing comes first and the ceremony starts about 30 minutes after your booked time, and 20 to 40 minutes at Taihoan in Uji.",
+    a: "45 to 50 minutes for the ceremony alone at Koto and Camellia, about an hour at Ju-An, about 90 minutes at Maikoya because kimono dressing comes first and the ceremony starts about 30 minutes after your booked time, and 20 to 40 minutes at Taihoan in Uji.",
   },
   {
-    q: "How far ahead should I book a Kyoto tea ceremony?",
-    a: "A few days outside the busy months; earlier for March, April, October, November and New Year, which Camellia prices as its peak. Shared rooms are small — eight guests at Camellia, ten on the Gion kimono listing — and Camellia refunds in full only up to three days before. Taihoan's matcha-making session needs three days' notice.",
+    q: "Do I need to wear a kimono for a tea ceremony in Kyoto?",
+    a: `No. Clean socks and clothes you can sit in are enough. If you want one, Maikoya includes it and lets you keep it until 18:00, Koto adds one for ¥3,000 and Camellia's Flower Teahouse adds a full-day kimono for ¥6,000 with dressing an hour before the ceremony. Camellia's Garden Teahouse and the Uji tea houses do not dress you. Checked ${CHECKED}.`,
   },
 ];
 
 // 11 Dec 2026 (C02): 0% CTR at 10.9 on "how much is a tea ceremony in Kyoto"; the official price range of the
 // shared ceremonies in Kyoto city now leads. Previous title: "Kyoto Tea Ceremony 2026: Prices from ¥1,500 & Where to Book".
-const TITLE = "Kyoto Tea Ceremony 2026: Price ¥3,300–¥7,000 & Best Places";
+// 31 Dec 2026 (C01): still 0% at 9.8 with the price range in the title, so the question type instead — the landing
+// query is "how much is a tea ceremony in kyoto". Previous title: "Kyoto Tea Ceremony 2026: Price ¥3,300–¥7,000 & Best Places".
+const TITLE = "How Much Is a Tea Ceremony in Kyoto? 2026 Prices";
 const DESCRIPTION =
-  "Kyoto tea ceremony price: ¥3,300–¥7,000 for a shared 45–90 min session (Kinkaku-ji, Ninenzaka, Gion), private from ¥7,700, kimono +¥3,000–¥6,000.";
+  "A Kyoto tea ceremony costs ¥3,300–¥7,000 per person for a 45–60 minute session (kimono plans more). Where to book, what is included, checked 31 Dec 2026.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -366,7 +368,7 @@ export default function KyotoTeaCeremonyPage({ updated }: { updated: PageUpdated
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Kyoto Tea Ceremony 2026: <br />Price ¥3,300–¥7,000 &amp; Best Places
+            How Much Is a Tea Ceremony in Kyoto? <br />2026 Prices
           </h1>
           <p className={styles.heroSubtitle}>
             The Kyoto tea rooms that publish their prices, by area — Higashiyama, Gion, the north-west temples and
@@ -412,14 +414,15 @@ export default function KyotoTeaCeremonyPage({ updated }: { updated: PageUpdated
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              <strong>A Kyoto tea ceremony costs ¥3,300 to ¥7,000 per adult</strong> for a shared session of 45 to 90
-              minutes: ¥3,300 at Tea Ceremony Koto by Kinkaku-ji, <strong>¥4,000</strong> at Camellia&apos;s Flower
+              <strong>A Kyoto tea ceremony costs ¥3,300 to ¥7,000 per adult</strong> for a shared session of 45 to 60
+              minutes, or about 90 with kimono dressing. That covers the ceremony performed for you, a traditional
+              sweet and a bowl of matcha you whisk yourself. By room: ¥3,300 at Tea Ceremony Koto by Kinkaku-ji, <strong>¥4,000</strong> at Camellia&apos;s Flower
               Teahouse on Ninenzaka (¥5,000 in March, April, October, November and New Year), ¥4,800 at Ju-An in
               Jotoku-ji, and about ¥7,000 at Maikoya in Gion with a kimono included. Private sessions start at ¥7,700
               per person. Do it in <strong>Higashiyama or Gion</strong> if it fits between Kiyomizu-dera and an evening
               in Gion, near <strong>Kinkaku-ji</strong> for the cheapest shared room or a private one, or in{" "}
               <strong>Uji</strong>, 16 minutes from Kyoto Station, for a ¥1,500 bowl of usucha. Prices from each
-              operator&apos;s site, checked {CHECKED}.
+              operator&apos;s site, checked {RECHECKED}.
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               In Tokyo instead? A session there is ¥3,500 to ¥5,720 for 45 to 90 minutes in Asakusa, Ginza,

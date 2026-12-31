@@ -1209,7 +1209,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/kyoto-tea-ceremony",
     badge: "Experience",
-    title: "Kyoto Tea Ceremony 2026: Price ¥3,300–¥7,000 & Best Places",
+    title: "How Much Is a Tea Ceremony in Kyoto? 2026 Prices",
     desc: "Kyoto tea rooms by area with their official prices: ¥4,000–¥5,000 for 45 minutes near Ninenzaka, ¥1,500 for a bowl at Uji's Taihoan, kimono sessions in Gion — and Kyoto or Uji.",
     group: "experiences",
     city: "kyoto",
@@ -2007,7 +2007,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/hakuba-goryu-47-lift-ticket",
     badge: "Ski",
-    title: "Hakuba Goryu & 47 Lift Pass 2026-27: Day Pass ¥10,000",
+    title: "Hakuba 47 & Goryu Lift Pass Prices 2026-27",
     desc: "One ticket for both areas: ¥10,000 a day for adults at the window or ¥9,500 online (3 days ¥25,000), ¥6,500 for ages 13–22; the early bird ended 15 Dec.",
     group: "daytrips",
     city: "other",

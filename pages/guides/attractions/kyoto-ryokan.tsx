@@ -320,7 +320,7 @@ const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 const relatedGuides = [
   { href: "/guides/attractions/where-to-stay-in-kyoto", title: "Where to Stay in Kyoto (2026): Best Areas, Compared by Line and Travel Time" },
   { href: "/guides/attractions/hakone-ryokan-private-onsen", title: "Hakone Ryokan with Private Onsen 2026: 15 by Area & Budget" },
-  { href: "/guides/attractions/kyoto-tea-ceremony", title: "Kyoto Tea Ceremony 2026: Price ¥3,300–¥7,000 & Best Places" },
+  { href: "/guides/attractions/kyoto-tea-ceremony", title: "How Much Is a Tea Ceremony in Kyoto? 2026 Prices" },
   { href: "/guides/attractions/kyoto-kimono-rental", title: "Kimono Rental Kyoto 2026: 8 Shops, Prices & Kyoto Station" },
   { href: "/guides/attractions/kyoto-3-day-itinerary", title: "Kyoto 3 Day Itinerary" },
   { href: "/guides/attractions/japan-cherry-blossom-season", title: "Japan Cherry Blossom Season 2027: Dates, Best Spots & Tours" },
