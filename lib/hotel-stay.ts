@@ -79,7 +79,7 @@ export const HOTEL_AREAS = {
     station: { en: "Tokyo Station", ko: "도쿄역", "zh-tw": "東京車站", "zh-cn": "东京站", th: "สถานีโตเกียว" },
     feature: {
       en: "Where the shinkansen lines start, plus the Narita Express and the JR Keiyo Line to Maihama.",
-      ko: "신칸센의 출발역이자 나리타 익스프레스, 마이하마행 JR 게이요선이 출발하는 역입니다.",
+      ko: "신칸센과 나리타 익스프레스, 마이하마 방면 JR 게이요선이 출발하는 역입니다.",
       "zh-tw": "新幹線的起點站，成田特快與往舞濱的 JR 京葉線也從這裡發車。",
       "zh-cn": "新干线的起点站，成田特快和去舞滨的 JR 京叶线也从这里发车。",
       th: "สถานีต้นทางของรถไฟชินคันเซ็น และเป็นสถานีของ Narita Express รวมถึงรถไฟสาย JR Keiyo ไปไมฮามะ",
@@ -103,7 +103,7 @@ export const HOTEL_AREAS = {
     station: { en: "Shibuya Station", ko: "시부야역", "zh-tw": "澀谷站", "zh-cn": "涩谷站", th: "สถานีชิบุยะ" },
     feature: {
       en: "SHIBUYA SKY sits on top of Shibuya Scramble Square, directly above the station — a sunset slot is a walk back to the hotel.",
-      ko: "시부야 스카이는 역과 바로 연결된 시부야 스크램블 스퀘어 꼭대기에 있어, 일몰 시간대에 가도 호텔까지 걸어서 돌아갈 수 있습니다.",
+      ko: "시부야 스카이는 시부야역과 바로 연결된 시부야 스크램블 스퀘어 꼭대기에 있어, 일몰 무렵 방문한 뒤에도 호텔까지 걸어서 돌아갈 수 있습니다.",
       "zh-tw": "SHIBUYA SKY 位於與車站直通的澀谷 Scramble Square 頂樓，看完夕陽走路就能回飯店。",
       "zh-cn": "SHIBUYA SKY 位于与车站直通的涩谷 Scramble Square 顶层，看完日落步行就能回酒店。",
       th: "SHIBUYA SKY อยู่บนยอดตึก Shibuya Scramble Square ที่เชื่อมกับสถานีโดยตรง ดูพระอาทิตย์ตกแล้วเดินกลับโรงแรมได้",
