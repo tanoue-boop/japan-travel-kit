@@ -60,7 +60,7 @@ const COPY: Record<Locale, Copy> = {
     days: "{n} days",
   },
   "zh-tw": {
-    eyebrow: "訂完票之後",
+    eyebrow: "完成預訂後",
     title: "出發前先準備好日本 eSIM",
     intro: "出發前掃描 QR Code 完成設定，抵達後馬上就能上網。抵達機場後，就能用手機查詢門票、地圖與電車時刻表。",
     guideEyebrow: "日本行動上網",
