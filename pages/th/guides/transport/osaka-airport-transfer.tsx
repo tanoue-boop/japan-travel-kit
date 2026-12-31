@@ -792,7 +792,7 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
           />
           <p className={styles.bodyText} style={note}>
             JR West, สนามบินคันไซ และ Kansai Airport Transportation ตรวจสอบเมื่อ {CHECKED} เฉพาะรถบัสขาไปสนามบินเท่านั้นที่ต้องจอง เที่ยวแรกและเที่ยวสุดท้าย รถรับส่งแบบร่วมโดยสารไปโรงแรมในเกียวโต และสิ่งที่ควรทำเมื่อเที่ยวบินมาถึงช่วงดึกอยู่ใน{" "}
-            <Link href="/guides/transport/kansai-airport-to-kyoto" hrefLang="en" style={linkStyle}>สนามบินคันไซไปเกียวโต (ภาษาอังกฤษ)</Link>
+            <Link href="/th/guides/transport/kansai-airport-to-kyoto" style={linkStyle}>สนามบินคันไซไปเกียวโต</Link>
           </p>
           <p className={styles.bodyText}>
             จะไปเกียวโตใช่ไหม{" "}

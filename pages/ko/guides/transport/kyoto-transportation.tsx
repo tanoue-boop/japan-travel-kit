@@ -125,7 +125,7 @@ const copy: KyotoTransportationCopy = {
       도쿄에서 오는 신칸센, 간사이 공항에서 오는 하루카, JR 패스가 더 저렴한지 등 교토까지 오는 방법의 요금은{" "}
       <Link href="/guides/transport" hrefLang="en" style={L}>일본 교통 가이드{EN}</Link>에 정리했습니다. 간사이 공항에 도착한다면
       하루카, 교토역행 리무진 버스, 호텔까지 가는 셔틀을{" "}
-      <Link href="/guides/transport/kansai-airport-to-kyoto" hrefLang="en" style={L}>간사이 공항에서 교토 가는 법{EN}</Link>에서
+      <Link href="/ko/guides/transport/kansai-airport-to-kyoto" style={L}>간사이 공항에서 교토 가는 법</Link>에서
       비교했습니다. 이 페이지는 교토 시내에 도착한 뒤 명소별 경로를 다룹니다. ¥1,100짜리 1일권이 자신의 일정에서 더 저렴한지는 승차 횟수별로{" "}
       <Link href="/guides/transport/kyoto-subway-bus-pass" hrefLang="en" style={L}>교토 지하철·버스 1일권, 살 만할까?{EN}</Link>{" "}
       가이드에서 계산했습니다.
@@ -425,7 +425,7 @@ const copy: KyotoTransportationCopy = {
         편도 승차권(WEST QR HARUKA One-way Ticket)으로 ¥2,700입니다({PASS} 확인). 각 경로의 요금과 시간표는{" "}
         <Link href="/ko/guides/transport/tokyo-to-kyoto" style={{ fontWeight: 600 }}>도쿄에서 교토 가는 법</Link>에, 하루카와 리무진 버스,
         셔틀 비교는{" "}
-        <Link href="/guides/transport/kansai-airport-to-kyoto" hrefLang="en" style={{ fontWeight: 600 }}>간사이 공항에서 교토 가는 법{EN}</Link>
+        <Link href="/ko/guides/transport/kansai-airport-to-kyoto" style={{ fontWeight: 600 }}>간사이 공항에서 교토 가는 법</Link>
         에, 이타미 공항은{" "}
         <Link href="/ko/guides/transport/osaka-airport-transfer" style={{ fontWeight: 600 }}>간사이 공항에서 오사카 가는 법</Link>에
         있습니다.

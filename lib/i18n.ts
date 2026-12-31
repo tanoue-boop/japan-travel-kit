@@ -1902,6 +1902,27 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ทัวร์ยูฟุอิน เบปปุ 1 วัน จากฟุกุโอกะ 2026",
     thLabel: "ทัวร์ยูฟุอิน เบปปุ จากฟุกุโอกะ",
   },
+  // Added 2027-01-01 (task jtk-20270101-TR02): Kansai Airport to Kyoto (Klook HARUKA and Kyoto→Shin-Osaka
+  // bookings on 31 Dec; the main arrival route from Korea, Taiwan and Thailand; no edition yet), next to each
+  // language's osaka-airport-transfer and haruka-vs-nankai-rapit. Titles lead with each market's phrasing,
+  // checked 31 Dec 2026: 간사이 공항에서 교토 가는 법 (trvlogue.com/ko, kr.trip.com, triptojapan.com/ko),
+  // 關西機場到京都 (money101.com.tw, funliday.com, Klook zh-TW blog), 关西机场到京都 (livejapan.com/zh-cn,
+  // ekitan.com/zh-cn) and สนามบินคันไซไปเกียวโต (trvlogue.com/th).
+  {
+    en: "/guides/transport/kansai-airport-to-kyoto",
+    zhTw: "/zh-tw/guides/transport/kansai-airport-to-kyoto",
+    zhTitle: "關西機場到京都交通 2026：HARUKA、利木津巴士比較",
+    zhLabel: "關西機場到京都",
+    zhCn: "/zh-cn/guides/transport/kansai-airport-to-kyoto",
+    zhCnTitle: "关西机场到京都怎么去 2026：HARUKA 与利木津巴士比较",
+    zhCnLabel: "关西机场到京都",
+    ko: "/ko/guides/transport/kansai-airport-to-kyoto",
+    koTitle: "간사이 공항에서 교토 가는 법 2026: 하루카·리무진 버스",
+    koLabel: "간사이 공항에서 교토 가는 법",
+    th: "/th/guides/transport/kansai-airport-to-kyoto",
+    thTitle: "สนามบินคันไซไปเกียวโต 2026: HARUKA หรือรถบัส",
+    thLabel: "สนามบินคันไซไปเกียวโต",
+  },
   // Added 2026-12-31 (task jtk-20261231-TR03): Wise card in Japan (English page 1,504 GSC impressions and
   // 6 clicks in 28 days, the most-shown untranslated page). Titles lead with each market's question,
   // checked 30 Dec 2026: 와이즈 카드 일본 / 세븐일레븐 ATM 수수료 (card-gorilla, okinawaobaksa, myrealtrip),

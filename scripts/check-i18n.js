@@ -945,6 +945,15 @@ const SEARCH_TERMS = {
     ko: "유후인 벳푸 투어",
     th: "ทัวร์ยูฟุอิน เบปปุ",
   },
+  // Added 2027-01-01 (TR02): Kansai Airport to Kyoto, checked 31 Dec 2026 — 간사이 공항에서 교토 (trvlogue.com/ko,
+  // kr.trip.com), 關西機場到京都 (money101.com.tw, funliday.com), 关西机场到京都 (livejapan.com/zh-cn,
+  // ekitan.com/zh-cn), สนามบินคันไซไปเกียวโต (trvlogue.com/th).
+  "/guides/transport/kansai-airport-to-kyoto": {
+    "zh-tw": "關西機場到京都",
+    "zh-cn": "关西机场到京都",
+    ko: "간사이 공항에서 교토",
+    th: "สนามบินคันไซไปเกียวโต",
+  },
   "/guides/attractions/samurai-ninja-experience-tokyo": {
     "zh-tw": "東京武士體驗",
     "zh-cn": "东京武士体验",

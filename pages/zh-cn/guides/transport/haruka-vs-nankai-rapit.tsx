@@ -272,7 +272,7 @@ export default function ZhCnHarukaVsNankaiRapitPage({ updated }: { updated: Page
               </div>
             </div>
             <p className={styles.bodyText} style={{ fontSize: "0.85rem", marginTop: "0.75rem" }}>
-              ¥1,210 的 JR 关西机场快速、利木津巴士、专车和伊丹机场，请看<Link href="/zh-cn/guides/transport/osaka-airport-transfer" style={{ fontWeight: 600 }}>关西机场到大阪市区交通攻略</Link>中的比较；末班列车之后到达、0:15 的深夜巴士，以及<Link href="/zh-cn/guides/transport/osaka-airport-transfer#by-destination" style={{ fontWeight: 600 }}>关西机场到大阪</Link>的专车也在同一页。直接去京都的话，HARUKA、利木津巴士和拼车接送的比较请看<Link href="/guides/transport/kansai-airport-to-kyoto" style={{ fontWeight: 600 }}>关西机场到京都（英文）</Link>。
+              ¥1,210 的 JR 关西机场快速、利木津巴士、专车和伊丹机场，请看<Link href="/zh-cn/guides/transport/osaka-airport-transfer" style={{ fontWeight: 600 }}>关西机场到大阪市区交通攻略</Link>中的比较；末班列车之后到达、0:15 的深夜巴士，以及<Link href="/zh-cn/guides/transport/osaka-airport-transfer#by-destination" style={{ fontWeight: 600 }}>关西机场到大阪</Link>的专车也在同一页。直接去京都的话，HARUKA、利木津巴士和拼车接送的比较请看<Link href="/zh-cn/guides/transport/kansai-airport-to-kyoto" style={{ fontWeight: 600 }}>关西机场到京都</Link>。
             </p>
           </div>
         </div>

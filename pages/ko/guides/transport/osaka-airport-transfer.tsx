@@ -802,7 +802,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           />
           <p className={styles.bodyText} style={note}>
             JR 서일본, 간사이 공항, 간사이 공항 교통 기준, {CHECKED} 확인. 예약이 필요한 버스는 공항행 버스뿐입니다. 첫차와 막차, 교토 시내 호텔까지 운행하는 합승 셔틀, 늦게 도착했을 때의 방법은{" "}
-            <Link href="/guides/transport/kansai-airport-to-kyoto" hrefLang="en" style={linkStyle}>간사이 공항에서 교토 가는 법(영어)</Link>에 정리했습니다.
+            <Link href="/ko/guides/transport/kansai-airport-to-kyoto" style={linkStyle}>간사이 공항에서 교토 가는 법</Link>에 정리했습니다.
           </p>
           <p className={styles.bodyText}>
             교토로 가나요? JR 서일본의 1일권{" "}

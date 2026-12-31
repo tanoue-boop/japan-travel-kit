@@ -113,7 +113,7 @@ const copy: KyotoTransportationCopy = {
       วิธีเดินทางมายังเกียวโต: ข้อมูลค่าโดยสารชินคันเซ็นจากโตเกียว รถไฟ Haruka จากสนามบินคันไซ และความคุ้มค่าของ JR Pass ดูได้ใน{" "}
       <Link href="/guides/transport" hrefLang="en" style={L}>คู่มือการเดินทางในญี่ปุ่น{EN}</Link>{" "}
       ถ้าลงที่สนามบินคันไซ การเปรียบเทียบ HARUKA รถบัสลีมูซีนไปสถานีเกียวโต และบริการรถรับส่งแบบร่วมกับผู้โดยสารอื่นไปยังโรงแรมอยู่ใน{" "}
-      <Link href="/guides/transport/kansai-airport-to-kyoto" hrefLang="en" style={L}>สนามบินคันไซไปเกียวโต{EN}</Link>{" "}
+      <Link href="/th/guides/transport/kansai-airport-to-kyoto" style={L}>สนามบินคันไซไปเกียวโต</Link>{" "}
       หน้านี้แนะนำเส้นทางไปยังสถานที่ต่าง ๆ หลังเดินทางถึงตัวเมืองเกียวโตแล้ว ส่วนบัตร 1 วันราคา ¥1,100 คุ้มค่ากับแผนการเดินทางของคุณหรือไม่ คำนวณทีละเที่ยวไว้ในคู่มือ{" "}
       <Link href="/guides/transport/kyoto-subway-bus-pass" hrefLang="en" style={L}>บัตรรถไฟใต้ดินและรถบัสเกียวโต คุ้มไหม?{EN}</Link>
     </>
@@ -377,7 +377,7 @@ const copy: KyotoTransportationCopy = {
         จากโตเกียวนั่งชินคันเซ็น Nozomi ประมาณ 2 ชั่วโมง 15 นาที และจากสนามบินคันไซนั่ง JR HARUKA ไปสถานีเกียวโตประมาณ 75 นาที ค่าโดยสาร ¥2,700 เมื่อใช้ตั๋ว WEST QR HARUKA One-way Ticket ของ JR West (ตรวจสอบเมื่อ {PASS}) ค่าโดยสารและตารางเวลาของแต่ละเส้นทางอยู่ใน{" "}
         <Link href="/th/guides/transport/tokyo-to-kyoto" style={{ fontWeight: 600 }}>โตเกียวไปเกียวโต</Link>{" "}
         ข้อมูลเปรียบเทียบ HARUKA กับรถบัสลีมูซีนและรถรับส่งดูได้ใน{" "}
-        <Link href="/guides/transport/kansai-airport-to-kyoto" hrefLang="en" style={{ fontWeight: 600 }}>สนามบินคันไซไปเกียวโต{EN}</Link>{" "}
+        <Link href="/th/guides/transport/kansai-airport-to-kyoto" style={{ fontWeight: 600 }}>สนามบินคันไซไปเกียวโต</Link>{" "}
         ส่วนการเดินทางจากสนามบินอิตามิ ดูได้ใน{" "}
         <Link href="/th/guides/transport/osaka-airport-transfer" style={{ fontWeight: 600 }}>คู่มือเดินทางจากสนามบินโอซาก้า</Link>
       </>

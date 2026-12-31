@@ -22,6 +22,7 @@ import {
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import JwPocketWifiLine from "../../../components/JwPocketWifiLine";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Kansai Airport to Kyoto, added 23 Nov 2026 (task-jtk-20261123-02).
@@ -243,6 +244,7 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={URL} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={URL} />

@@ -227,6 +227,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/new-chitose-airport-to-sapporo",
           "/zh-tw/guides/transport/osaka-airport-transfer",
           "/zh-tw/guides/transport/haruka-vs-nankai-rapit",
+          "/zh-tw/guides/transport/kansai-airport-to-kyoto",
           "/zh-tw/guides/transport/skyliner-vs-nex",
           "/zh-tw/guides/transport/tokyo-transportation",
           "/zh-tw/guides/transport/sapporo-to-niseko-transfer",
@@ -418,6 +419,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "到難波搭南海 Rapi:t 最快 34 分鐘 ¥1,410，到梅田搭 JR 快速 ¥1,210 或 HARUKA ¥1,900，利木津巴士 ¥1,400、伊丹機場 ¥650，以及深夜抵達的交通方式。",
       "/zh-tw/guides/transport/haruka-vs-nankai-rapit":
         "HARUKA 與南海 Rapi:t 比較：去京都搭 HARUKA（¥2,700，約 75 分鐘），去難波搭 Rapi:t（¥1,410，最快 34 分鐘）；天王寺 ¥1,600，大阪與新大阪 ¥1,900。JR Pass 只能搭 HARUKA，HARUKA 單程票須在出發前購買。",
+      "/zh-tw/guides/transport/kansai-airport-to-kyoto":
+        "關西機場到京都：HARUKA 約 75 分鐘 ¥2,700，最快也最便宜；利木津巴士約 1 小時 25–30 分鐘 ¥2,800，末班 23:20；八坂共乘接駁每人 ¥4,300。附末班車後的選擇與 ICOCA & HARUKA 停售說明。",
       "/zh-tw/guides/transport/skyliner-vs-nex":
         "Skyliner vs 成田特快（N'EX）比較：到上野搭京成 Skyliner（¥2,580，41 分鐘，線上 ¥2,310），到東京車站、新宿、澀谷、橫濱搭 N'EX（東京 ¥3,140、53 分鐘，新宿 ¥3,330）。JR Pass 只能搭 N'EX，來回 ¥4,500 與 ¥5,200 比較。",
       "/zh-tw/guides/transport/tokyo-transportation":
@@ -656,6 +659,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/new-chitose-airport-to-sapporo",
           "/zh-cn/guides/transport/osaka-airport-transfer",
           "/zh-cn/guides/transport/haruka-vs-nankai-rapit",
+          "/zh-cn/guides/transport/kansai-airport-to-kyoto",
           "/zh-cn/guides/transport/skyliner-vs-nex",
           "/zh-cn/guides/transport/tokyo-transportation",
           "/zh-cn/guides/transport/sapporo-to-niseko-transfer",
@@ -847,6 +851,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "到难波乘南海 Rapi:t 最快 34 分钟 ¥1,410，到梅田乘 JR 快速 ¥1,210 或 HARUKA ¥1,900，利木津巴士 ¥1,400、伊丹机场 ¥650，以及深夜抵达的交通方式。",
       "/zh-cn/guides/transport/haruka-vs-nankai-rapit":
         "HARUKA 与南海 Rapi:t 比较：去京都乘 HARUKA（¥2,700，约 75 分钟），去难波乘 Rapi:t（¥1,410，最快 34 分钟）；天王寺 ¥1,600，大阪与新大阪 ¥1,900。JR Pass 只能乘 HARUKA，HARUKA 单程票须在出发前购买。",
+      "/zh-cn/guides/transport/kansai-airport-to-kyoto":
+        "关西机场到京都：HARUKA 约 75 分钟 ¥2,700，最快也最便宜；利木津巴士约 1 小时 25–30 分钟 ¥2,800，末班 23:20；八坂拼车接送每人 ¥4,300。附末班车之后的选择与 ICOCA & HARUKA 停售说明。",
       "/zh-cn/guides/transport/skyliner-vs-nex":
         "Skyliner 和成田特快（N'EX）比较：去上野乘京成 Skyliner（¥2,580，41 分钟，网上 ¥2,310），去东京站、新宿、涩谷、横滨乘 N'EX（东京 ¥3,140、53 分钟，新宿 ¥3,330）。JR Pass 只能乘坐 N'EX，往返 ¥4,500 与 ¥5,200 比较。",
       "/zh-cn/guides/transport/tokyo-transportation":
@@ -1104,6 +1110,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/tokyo-airport-transfer",
           "/ko/guides/transport/osaka-airport-transfer",
           "/ko/guides/transport/haruka-vs-nankai-rapit",
+          "/ko/guides/transport/kansai-airport-to-kyoto",
           "/ko/guides/transport/skyliner-vs-nex",
           "/ko/guides/transport/tokyo-transportation",
           "/ko/guides/transport/sapporo-to-niseko-transfer",
@@ -1178,6 +1185,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "난바는 라피트 최단 34분 ¥1,410, 우메다는 JR 쾌속 ¥1,210 또는 하루카 ¥1,900. 리무진 버스 ¥1,400, 이타미 공항 ¥650, 자정 이후에 도착할 때의 이동 방법도 정리했습니다.",
       "/ko/guides/transport/haruka-vs-nankai-rapit":
         "교토는 하루카(¥2,700, 약 75분), 난바는 라피트(¥1,410, 최단 34분). 덴노지 ¥1,600, 오사카역과 신오사카 ¥1,900, JR 패스는 하루카만 이용 가능하며 HARUKA 편도 티켓은 출국 전에 구매해야 합니다.",
+      "/ko/guides/transport/kansai-airport-to-kyoto":
+        "하루카는 약 75분 ¥2,700으로 가장 빠르고 저렴하며, 리무진 버스는 약 1시간 25~30분 ¥2,800으로 23:20까지 운행합니다. 야사카 합승 셔틀은 1인 ¥4,300이며, 막차 이후 이동 방법과 ICOCA & HARUKA 판매 종료도 정리했습니다.",
       "/ko/guides/transport/skyliner-vs-nex":
         "우에노는 스카이라이너(¥2,580, 41분, 온라인 ¥2,310), 도쿄역, 신주쿠, 시부야, 요코하마는 N'EX(도쿄 ¥3,140, 53분, 신주쿠 ¥3,330). JR 패스는 N'EX만 이용 가능하며 왕복 ¥4,500과 ¥5,200도 비교했습니다.",
       "/ko/guides/transport/tokyo-transportation":
@@ -1523,6 +1532,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/tokyo-airport-transfer",
           "/th/guides/transport/osaka-airport-transfer",
           "/th/guides/transport/haruka-vs-nankai-rapit",
+          "/th/guides/transport/kansai-airport-to-kyoto",
           "/th/guides/transport/skyliner-vs-nex",
           "/th/guides/transport/tokyo-transportation",
           "/th/guides/transport/sapporo-to-niseko-transfer",
@@ -1597,6 +1607,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "รถไฟ Rapi:t ไปนัมบะเร็วสุด 34 นาที ¥1,410 ไปอุเมดะด้วย JR Rapid ¥1,210 หรือรถไฟ Haruka ¥1,900 รถบัสลีมูซีน ¥1,400 สนามบินอิตามิ ¥650 และวิธีเดินทางเมื่อถึงหลังเที่ยงคืน",
       "/th/guides/transport/haruka-vs-nankai-rapit":
         "ไปเกียวโตนั่ง HARUKA (¥2,700 ประมาณ 75 นาที) ไปนัมบะนั่ง Rapi:t (¥1,410 เร็วสุด 34 นาที) เทนโนจิ ¥1,600 โอซาก้าและชินโอซาก้า ¥1,900 JR Pass ใช้ได้เฉพาะ HARUKA และ HARUKA One-way Ticket ต้องซื้อก่อนเดินทาง",
+      "/th/guides/transport/kansai-airport-to-kyoto":
+        "HARUKA ประมาณ 75 นาที ¥2,700 เร็วและถูกที่สุด รถบัสลีมูซีนประมาณ 1 ชม. 25–30 นาที ¥2,800 เที่ยวสุดท้าย 23:20 รถรับส่ง Yasaka คนละ ¥4,300 พร้อมวิธีเดินทางหลังขบวนสุดท้าย และ ICOCA & HARUKA ที่เลิกขายแล้ว",
       "/th/guides/transport/skyliner-vs-nex":
         "ไปอุเอโนะนั่ง Skyliner (¥2,580 41 นาที ออนไลน์ ¥2,310) ไปสถานีโตเกียว ชินจูกุ ชิบุยะ โยโกฮาม่านั่ง N'EX (โตเกียว ¥3,140 53 นาที ชินจูกุ ¥3,330) JR Pass ใช้ได้เฉพาะ N'EX และเทียบตั๋วไป-กลับ ¥4,500 กับ ¥5,200",
       "/th/guides/transport/tokyo-transportation":

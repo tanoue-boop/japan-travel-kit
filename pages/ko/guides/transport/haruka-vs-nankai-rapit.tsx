@@ -280,7 +280,7 @@ export default function KoHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
               비교합니다. 막차 이후 도착, 0:15 심야 버스,{" "}
               <Link href="/ko/guides/transport/osaka-airport-transfer#by-destination" style={{ fontWeight: 600 }}>간사이 공항에서 오사카</Link>까지
               가는 전용 차량도 같은 페이지에 있습니다. 교토로 바로 간다면 하루카, 리무진 버스, 합승 셔틀을{" "}
-              <Link href="/guides/transport/kansai-airport-to-kyoto" style={{ fontWeight: 600 }}>간사이 공항에서 교토 가는 법(영어)</Link>에서
+              <Link href="/ko/guides/transport/kansai-airport-to-kyoto" style={{ fontWeight: 600 }}>간사이 공항에서 교토 가는 법</Link>에서
               비교하세요.
             </p>
           </div>

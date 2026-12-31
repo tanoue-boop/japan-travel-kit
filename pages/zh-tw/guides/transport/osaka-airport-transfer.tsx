@@ -798,7 +798,7 @@ export default function ZhTwOsakaAirportTransferPage({ updated }: { updated: Pag
           />
           <p className={styles.bodyText} style={note}>
             JR 西日本、關西機場與關西空港交通，{CHECKED}確認。只有往機場方向的巴士需要預約。首班與末班時刻、送到京都飯店的共乘接駁，以及深夜抵達時的方法，請看{" "}
-            <Link href="/guides/transport/kansai-airport-to-kyoto" hrefLang="en" style={linkStyle}>關西機場到京都（英文）</Link>。
+            <Link href="/zh-tw/guides/transport/kansai-airport-to-kyoto" style={linkStyle}>關西機場到京都</Link>。
           </p>
           <p className={styles.bodyText}>
             要去京都嗎？JR 西日本的 1 日券{" "}

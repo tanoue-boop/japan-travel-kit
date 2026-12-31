@@ -277,7 +277,7 @@ export default function ThHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
               ส่วนกรณีเครื่องลงหลังรถไฟเที่ยวสุดท้าย รถบัสเวลา 0:15 และรถส่วนตัว{" "}
               <Link href="/th/guides/transport/osaka-airport-transfer#by-destination" style={{ fontWeight: 600 }}>จากสนามบินคันไซไปโอซาก้า</Link>{" "}
               ก็อยู่ในหน้าเดียวกัน ถ้าจะไปเกียวโตเลย ดูการเทียบ HARUKA รถบัสลีมูซีน และรถรับส่งแบบรวมได้ที่{" "}
-              <Link href="/guides/transport/kansai-airport-to-kyoto" style={{ fontWeight: 600 }}>สนามบินคันไซไปเกียวโต (ภาษาอังกฤษ)</Link>
+              <Link href="/th/guides/transport/kansai-airport-to-kyoto" style={{ fontWeight: 600 }}>สนามบินคันไซไปเกียวโต</Link>
             </p>
           </div>
         </div>

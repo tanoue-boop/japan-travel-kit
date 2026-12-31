@@ -115,7 +115,7 @@ const copy: KyotoTransportationCopy = {
       如何前往京都，包括从东京坐新干线、从关西机场坐 HARUKA，以及 JR Pass 是否划算，票价整理在
       <Link href="/guides/transport" hrefLang="en" style={L}>日本交通指南{EN}</Link>
       。从关西机场入境时，HARUKA、去京都站的机场大巴和直达酒店的拼车接送服务，交通方式对比请参阅
-      <Link href="/guides/transport/kansai-airport-to-kyoto" hrefLang="en" style={L}>《从关西机场到京都》{EN}</Link>
+      <Link href="/zh-cn/guides/transport/kansai-airport-to-kyoto" style={L}>《从关西机场到京都》</Link>
       。本页介绍到达京都市区后去各景点的路线；¥1,100 的一日券是否划算取决于当天的乘车次数，逐次费用对比请参阅
       <Link href="/guides/transport/kyoto-subway-bus-pass" hrefLang="en" style={L}>京都地铁巴士一日券划算吗？{EN}</Link>
       。
@@ -388,7 +388,7 @@ const copy: KyotoTransportationCopy = {
         从东京坐新干线希望号约 2 小时 15 分钟；从关西机场坐 JR HARUKA 到京都站约 75 分钟，用 JR 西日本的 WEST QR HARUKA 单程车票为 ¥2,700（{PASS} 确认）。各路线的票价和时刻表请看
         <Link href="/zh-cn/guides/transport/tokyo-to-kyoto" style={{ fontWeight: 600 }}>东京到京都</Link>
         ，HARUKA 与机场大巴、接送车的比较请看
-        <Link href="/guides/transport/kansai-airport-to-kyoto" hrefLang="en" style={{ fontWeight: 600 }}>关西机场到京都{EN}</Link>
+        <Link href="/zh-cn/guides/transport/kansai-airport-to-kyoto" style={{ fontWeight: 600 }}>关西机场到京都</Link>
         ，伊丹机场请看
         <Link href="/zh-cn/guides/transport/osaka-airport-transfer" style={{ fontWeight: 600 }}>关西机场到大阪市区交通</Link>
         。
