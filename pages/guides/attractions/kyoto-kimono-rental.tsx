@@ -25,7 +25,9 @@ import {
 } from "../../../lib/klook-links";
 import Stay22Map from "../../../components/Stay22Map";
 import { STAY22_KYOTO_MAPS } from "../../../lib/stay22";
-import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { EsimCtaBottom } from "../../../components/EsimCta";
+import { GygCompareButton } from "../../../components/GygCompare";
+import { gygKyotoKimono } from "../../../lib/gyg-links";
 
 /**
  * Kyoto kimono rental — the city-specific guide, sitting under the nationwide
@@ -106,6 +108,31 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  *   okamoto, wargo, VASARA, Yumeyakata unchanged from 1 Dec (Yumeyakata's page still shows the
  *   expired "until August 31, 2026" campaign, so ¥5,280 stays the figure).
  *
+ * 31 Dec 2026 (Rank R01): "kimono rental kyoto" / "kyoto kimono rental", plus the
+ * Arashiyama, Kyoto Station, same-day and cheap long tail. Title, meta and H1 untouched.
+ * Area table gained walking time from the station and a men / couple / kids column; new
+ * same-day H2 and table; Kyoto Station H2 reworded. All re-read on each shop's site on 31 Dec:
+ *   waraku-kimono.jp        Set Plan without hair ¥1,980 + tax (¥2,178); All-Inclusive with hair
+ *                           ¥3,680 + tax on the plan page (the kyoto-en overview shows ¥3,980 + tax);
+ *                           Men's ¥4,048; Couple ¥7,150; Station store 1 min, Arashiyama 5 min
+ *                           from Randen Arashiyama; same-day reception, walk-ins not guaranteed at peaks.
+ *   kyotokimonorental.com   same-day walk-ins welcome, same-day online booking, free cancellation
+ *                           to 2 days before; Couple ¥7,700 online; men's and children's (80–125 cm).
+ *   vasara-h.co.jp          Kyoto Station Front Store 3 min from JR Central Exit, 7:00–18:00, last
+ *                           dressing 17:00; online booking up to 30 min before; Men's ¥6,930,
+ *                           Children's ¥5,060, Couple ¥10,208 online.
+ *   okamoto-kimono-en.com   same-day visits by phone or online; free cancellation to 13:00 the day
+ *                           before; Men's ¥3,980 + tax, Children's from ¥3,980 + tax, Couples
+ *                           ¥6,960 + tax; Arashiyama Shop 4 min from Randen Arashiyama.
+ *   kyokomachi-kimono.com   walk-ins yes (may wait), online price if booked by the day before;
+ *                           Men's ¥4,400, Kids ¥4,400, Couple ¥8,500 online.
+ *   ewha-yifu.com           same-day phone reservations; Men's ¥6,500; Arashiyama 3 min from Randen.
+ *   aiwafuku.com            "same-day booking OK" on the store pages; last return 17:30; Kyoto Ekimae
+ *                           1 min, Arashiyama Togetsukyo 3 min from Randen; Male ¥5,500, Kids ¥4,500,
+ *                           Couple ¥8,500.
+ *   en-kyoto.yumeyakata.com Couple ¥8,000, Men ¥4,180, Kids ¥4,180 (home page); next-day return
+ *                           ¥550 for 9:00–11:59 bookings, free for 12:00–16:00 bookings.
+ *
  * One judgement call: Kiyomizu-dera's regular admission is published at ¥400 in
  * some Kyoto City pages and ¥500 in others, so no Kiyomizu-dera fee is stated
  * here at all — only the gate times, which the temple's own site publishes
@@ -117,128 +144,229 @@ const CHECKED_ISO = "2026-10-23";
 const CHECKED = checkedLabel(CHECKED_ISO);
 
 /** The shop price table was read from each shop's official English site on this date. */
-const SHOPS_CHECKED_ISO = "2026-12-15";
+const SHOPS_CHECKED_ISO = "2026-12-31";
 
 type AreaPriceRow = {
   area: string;
   shop: string;
+  walk: string;
   online: string;
   hair: string;
-  sameDay: string;
-  nextDay: string;
+  ret: string;
+  family: string;
   url?: string;
   verdict?: boolean;
 };
 
-/** Shop × area, read on each shop's own site on 15 Dec 2026. Conclusion row first. */
+/** Shop × area, read on each shop's own site on 31 Dec 2026. Conclusion row first. */
 const areaPriceRows: AreaPriceRow[] = [
   {
     area: "Verdict",
-    shop: "First time: wargo. By Kyoto Station: wargo (Kyoto Tower, 2 min). Kiyomizu: Okamoto or Kyokomachi. Arashiyama: Waraku",
-    online: "From ¥2,980 + tax (Okamoto); ¥3,300 online at wargo",
-    hair: "From ¥3,300 online (wargo, hair included)",
-    sameDay: "17:30 at most shops; 17:50 Okamoto, 18:00 Kyokomachi",
-    nextDay: "¥550–¥2,310 extra",
+    shop: "Cheapest: Waraku. With hair: wargo. Kyoto Station: Waraku or Aiwafuku (1 min). Kiyomizu: Okamoto. Arashiyama: Aiwafuku (3 min) or Waraku",
+    walk: "1–7 min from Kyoto Station; 3–5 min from Randen Arashiyama",
+    online: "From ¥1,980 + tax (¥2,178) without hair (Waraku)",
+    hair: "From ¥3,300 online (wargo)",
+    ret: "17:30 at most shops; 17:50 Okamoto, 18:00 Kyokomachi",
+    family: "Men's plans at all eight; couple plans from ¥7,150 for two (Waraku)",
     verdict: true,
   },
   {
     area: "Kyoto Station",
-    shop: "wargo Kyoto Station (Kyoto Tower 3F, 2 min)",
-    online: "¥3,300 online (¥4,400 walk-in)",
+    shop: "Waraku Kyoto Station Store",
+    walk: "1 min from Kyoto Station",
+    online: "¥1,980 + tax (¥2,178), no hair",
+    hair: "¥3,680 + tax (¥4,048)",
+    ret: "17:30; next day +¥1,100",
+    family: "Men ¥4,048 · couple ¥7,150",
+    url: "https://waraku-kimono.jp/en/store-info/kyoto/ekimae/",
+  },
+  {
+    area: "Kyoto Station",
+    shop: "Aiwafuku Kyoto Ekimae",
+    walk: "1 min from JR and subway Kyoto",
+    online: "¥5,500",
+    hair: "¥5,500 (easy hair set included)",
+    ret: "17:30; next day +¥1,100",
+    family: "Men ¥5,500 · couple ¥8,500 · kids ¥4,500",
+    url: "https://aiwafuku.com/shop/kyotoekimae",
+  },
+  {
+    area: "Kyoto Station",
+    shop: "wargo Kyoto Station (Kyoto Tower 3F)",
+    walk: "2 min",
+    online: "¥3,300 online (¥4,400 in store)",
     hair: "¥3,300 (simple hair set included)",
-    sameDay: "17:30 (last dressing 15:30)",
-    nextDay: "+¥1,100, back by 15:00",
+    ret: "17:30 (last dressing 15:30); next day +¥1,100 by 15:00",
+    family: "Men's and kids' (80–125 cm) · couple ¥7,700 online",
     url: "https://kyotokimonorental.com/en/shop/5",
   },
   {
     area: "Kyoto Station",
-    shop: "VASARA Kyoto Station Store",
+    shop: "VASARA Kyoto Station Front Store",
+    walk: "3 min from the JR Central Exit",
     online: "¥3,400 online",
     hair: "¥3,400 (standard hair set free)",
-    sameDay: "17:30",
-    nextDay: "+¥2,310",
-    url: "https://vasara-h.co.jp/plan/shop_plan_index.html?id=20",
+    ret: "17:30 (opens 7:00, last dressing 17:00); next day +¥2,310",
+    family: "Men ¥6,930 · couple ¥10,208 · kids ¥5,060 (online)",
+    url: "https://en.vasara-h.co.jp/shop/detail.html?id=20",
   },
   {
     area: "Kyoto Station",
-    shop: "Rikawafuku Kyoto Station (7 min, Central Exit)",
+    shop: "Rikawafuku Kyoto Station Front Store",
+    walk: "7 min (Central Exit)",
     online: "¥4,500",
     hair: "¥6,500 (Hair Set Plan)",
-    sameDay: "17:30",
-    nextDay: "Not stated on the plan page",
+    ret: "17:30 (last dressing 15:30)",
+    family: "Men ¥6,500 · couple, children's and family plans",
     url: "https://ewha-yifu.com/en/shops/kyoto-area/ekimae/",
   },
   {
     area: "Gion & Kiyomizu",
     shop: "Okamoto (Main, Kiyomizu, Kiyomizu-Higashiyama, Yasaka Jinja and Gion shops)",
+    walk: "Kiyomizu Shop 1 min to the temple; Gion Shop 1 min to Kodai-ji",
     online: "¥2,980 + tax",
     hair: "Hair from ¥500 + tax",
-    sameDay: "17:50",
-    nextDay: "+¥1,000, back by 17:00 (¥10,000 cash deposit)",
-    url: "https://www.okamoto-kimono-en.com/kimono/setPlan.html",
+    ret: "17:50; next day +¥1,000 by 17:00",
+    family: "Men ¥3,980 + tax · couple ¥6,960 + tax · kids from ¥3,980 + tax",
+    url: "https://www.okamoto-kimono-en.com/",
   },
   {
     area: "Gion & Kiyomizu",
-    shop: "Kyokomachi (Kiyomizu-michi bus stop, 8 min to Kiyomizu-dera)",
+    shop: "Kyokomachi",
+    walk: "By the Kiyomizu-michi bus stop; 8 min to Kiyomizu-dera",
     online: "¥4,400 online (¥5,500 walk-in)",
     hair: "¥5,500 online",
-    sameDay: "18:00",
-    nextDay: "+¥1,100, back by 16:00 (¥10,000 deposit)",
+    ret: "18:00; next day +¥1,100 by 16:00",
+    family: "Men ¥4,400 · couple ¥8,500 · kids ¥4,400 (online)",
     url: "https://www.kyokomachi-kimono.com/e/plan/",
   },
   {
     area: "Gion & Kiyomizu",
-    shop: "Waraku Gion (1 min from Gion-Shijo) and Kiyomizu",
-    online: "¥3,680 + tax (¥4,048)",
-    hair: "¥4,048 (hair included)",
-    sameDay: "17:30 (last reception 16:00)",
-    nextDay: "Not stated on the plan page",
+    shop: "Waraku Gion and Kiyomizu",
+    walk: "Gion 1 min from Gion-Shijo; Kiyomizu 5 min from Kiyomizu-michi bus stop",
+    online: "¥1,980 + tax (¥2,178), no hair",
+    hair: "¥3,680 + tax (¥4,048)",
+    ret: "17:30; next day +¥1,100",
+    family: "Men ¥4,048 · couple ¥7,150",
     url: "https://waraku-kimono.jp/en/kyoto-en",
   },
   {
     area: "Gion & Kiyomizu",
-    shop: "wargo Gion (1 min from Gion-Shijo)",
-    online: "¥3,300 online (¥4,400 walk-in)",
+    shop: "wargo Gion",
+    walk: "1 min from Gion-Shijo (Keihan)",
+    online: "¥3,300 online (¥4,400 in store)",
     hair: "¥3,300 (simple hair set included)",
-    sameDay: "17:30 (last dressing 15:30)",
-    nextDay: "+¥1,100, back by 15:00",
+    ret: "17:30 (last dressing 15:30); next day +¥1,100 by 15:00",
+    family: "Men's and kids' · couple ¥7,700 online",
     url: "https://kyotokimonorental.com/en/shop",
   },
   {
     area: "Arashiyama",
-    shop: "Waraku Arashiyama",
-    online: "¥3,680 + tax (¥4,048)",
-    hair: "¥4,048 (hair included)",
-    sameDay: "17:30",
-    nextDay: "Not stated on the plan page",
-    url: "https://waraku-kimono.jp/en/?p=5899",
-  },
-  {
-    area: "Arashiyama",
-    shop: "Okamoto Arashiyama Shop",
-    online: "¥2,980 + tax",
-    hair: "Hair from ¥500 + tax",
-    sameDay: "17:50 (¥1,500 to return at another Okamoto shop)",
-    nextDay: "+¥1,000, back by 17:00",
-    url: "https://www.okamoto-kimono-en.com/returnplan/",
+    shop: "Aiwafuku Arashiyama Togetsukyo",
+    walk: "3 min from Randen Arashiyama; 5 min from JR Saga-Arashiyama",
+    online: "¥5,500",
+    hair: "¥5,500 (easy hair set included)",
+    ret: "17:30; next day +¥1,100",
+    family: "Men ¥5,500 · couple ¥8,500 · kids ¥4,500",
+    url: "https://aiwafuku.com/shop/arashiyama",
   },
   {
     area: "Arashiyama",
     shop: "Rikawafuku Arashiyama",
+    walk: "3 min from Randen Arashiyama; 6 min from JR Saga-Arashiyama",
     online: "¥4,500",
     hair: "¥6,500 (Hair Set Plan)",
-    sameDay: "17:30",
-    nextDay: "Not stated on the plan page",
-    url: "https://ewha-yifu.com/en/shops/kyoto-area/planlist-kyoto/kyoto-basic-plan/",
+    ret: "17:30 (last dressing 15:30)",
+    family: "Men ¥6,500 · couple, children's and family plans",
+    url: "https://ewha-yifu.com/en/shops/kyoto-area/arashiyama/",
   },
   {
     area: "Arashiyama",
-    shop: "Aiwafuku Arashiyama Togetsukyo",
-    online: "¥5,500",
-    hair: "¥5,500 (easy hair set included)",
-    sameDay: "Not stated on the plan page",
-    nextDay: "+¥1,100, back before 15:00 (¥5,000 cash deposit)",
-    url: "https://aiwafuku.com/en-kimono-rental-kyoto/",
+    shop: "Okamoto Arashiyama Shop",
+    walk: "4 min from Randen Arashiyama; 7 min from JR Saga-Arashiyama",
+    online: "¥2,980 + tax",
+    hair: "Hair from ¥500 + tax",
+    ret: "17:50 (¥1,500 to return at another Okamoto shop); next day +¥1,000",
+    family: "Men ¥3,980 + tax · couple ¥6,960 + tax · kids from ¥3,980 + tax",
+    url: "https://www.okamoto-kimono-en.com/returnplan/",
+  },
+  {
+    area: "Arashiyama",
+    shop: "Waraku Arashiyama",
+    walk: "5 min from Randen Arashiyama; 6 min from JR Saga-Arashiyama",
+    online: "¥1,980 + tax (¥2,178), no hair",
+    hair: "¥3,680 + tax (¥4,048)",
+    ret: "17:30; next day +¥1,100",
+    family: "Men ¥4,048 · couple ¥7,150",
+    url: "https://waraku-kimono.jp/en/store-info/kyoto/arashiyama/",
+  },
+];
+
+type SameDayRow = {
+  shop: string;
+  walkIn: string;
+  sameDayBooking: string;
+  cancel: string;
+  url: string;
+};
+
+/** Walk-in and same-day booking rules, each from the shop's own site on 31 Dec 2026. */
+const sameDayRows: SameDayRow[] = [
+  {
+    shop: "wargo",
+    walkIn: "Yes — \"same-day walk-ins welcome\"",
+    sameDayBooking: "Online 24 hours, including the same day",
+    cancel: "Free up to 2 days before",
+    url: "https://kyotokimonorental.com/en/shop/5",
+  },
+  {
+    shop: "Waraku",
+    walkIn: "Yes, but may be refused at peak times (fireworks, March, Golden Week)",
+    sameDayBooking: "Same-day reception at all four Kyoto stores",
+    cancel: "See the booking page",
+    url: "https://waraku-kimono.jp/en/kyoto-en",
+  },
+  {
+    shop: "Kyokomachi",
+    walkIn: "Yes, with a possible wait",
+    sameDayBooking: "Online 24 hours; the ¥4,400 online price needs booking by the day before",
+    cancel: "Free until the day before (up to 9 people)",
+    url: "https://www.kyokomachi-kimono.com/e/faq/",
+  },
+  {
+    shop: "VASARA",
+    walkIn: "Possible; booked guests go first",
+    sameDayBooking: "Online up to 30 min before; by phone after that",
+    cancel: "See the FAQ",
+    url: "https://en.vasara-h.co.jp/faq",
+  },
+  {
+    shop: "Okamoto",
+    walkIn: "Depends on bookings — call first",
+    sameDayBooking: "Online, same day",
+    cancel: "Free until 13:00 the day before",
+    url: "https://www.okamoto-kimono-en.com/faq/",
+  },
+  {
+    shop: "Aiwafuku",
+    walkIn: "Not stated",
+    sameDayBooking: "\"Same-day booking OK\" on each store page",
+    cancel: "See the booking page",
+    url: "https://aiwafuku.com/shop/kyotoekimae",
+  },
+  {
+    shop: "Rikawafuku",
+    walkIn: "Not stated",
+    sameDayBooking: "By phone on the day",
+    cancel: "Free until the day before",
+    url: "https://ewha-yifu.com/en/shops/kyoto-area/ekimae/",
+  },
+  {
+    shop: "Yumeyakata",
+    walkIn: "Not stated",
+    sameDayBooking: "Online booking (advance discounts)",
+    cancel: "Free until the day before; 100% on the day",
+    url: "https://en-kyoto.yumeyakata.com/",
   },
 ];
 
@@ -258,8 +386,8 @@ const shopRows: ShopRow[] = [
   {
     shop: "Verdict",
     area: "Kiyomizu & Gion: Okamoto. Kyoto Station: wargo. Arashiyama: Waraku or Okamoto",
-    basic: "Cheapest: Okamoto ¥2,980 + tax. Cheapest with hair: wargo ¥3,300 online",
-    hair: "Included at wargo, VASARA, Waraku and Aiwafuku",
+    basic: "Cheapest: Waraku Set Plan ¥1,980 + tax (no hair). Cheapest with hair: wargo ¥3,300 online",
+    hair: "Included at wargo, VASARA, Aiwafuku and Waraku's All-Inclusive",
     english: "Staff stated: Kyokomachi; all 8 book in English",
     ret: "17:30 at five; Okamoto 17:50; Kyokomachi 18:00",
     book: "Klook for Aiwafuku; the others on their own sites",
@@ -301,7 +429,7 @@ const shopRows: ShopRow[] = [
     area: "Kiyomizu (by the Kiyomizu-michi bus stop, 8 min walk to the temple)",
     basic: "Kyokomachi Plan ¥4,400 online (¥5,500 walk-in)",
     hair: "+¥1,100 (¥5,500 with hair online)",
-    english: "English- and Chinese-speaking staff always available",
+    english: "English- and Chinese-speaking staff stated",
     ret: "18:00. Next day by 16:00 +¥1,100 (¥10,000 deposit)",
     book: "Official",
     url: "https://www.kyokomachi-kimono.com/e/plan/",
@@ -309,8 +437,8 @@ const shopRows: ShopRow[] = [
   {
     shop: "Waraku",
     area: "Gion (1 min from Gion-Shijo), Kiyomizu, Arashiyama, Kyoto Station",
-    basic: "All-Inclusive ¥3,680 + tax (¥4,048)",
-    hair: "Included",
+    basic: "Set Plan ¥1,980 + tax (¥2,178); All-Inclusive ¥3,680 + tax (¥4,048)",
+    hair: "Included in All-Inclusive; not in the Set Plan",
     english: "English site and booking; cash only",
     ret: "17:30",
     book: "Official",
@@ -332,7 +460,7 @@ const shopRows: ShopRow[] = [
     basic: "Standard Plan ¥5,280",
     hair: "From ¥1,650; ornaments from ¥770",
     english: "English site and booking",
-    ret: "17:30. Next day 9:00–17:00 ¥550 (¥1,100 regular)",
+    ret: "17:30. Next day by 17:00: ¥550 for 9:00–11:59 bookings, free for 12:00–16:00 (¥1,100 regular)",
     book: "Official (also on Klook)",
     url: "https://www.en-kyoto.yumeyakata.com/kimono-rental-plan/kimono/",
   },
@@ -342,7 +470,7 @@ const shopRows: ShopRow[] = [
     basic: "Women's one-day plan ¥5,500",
     hair: "Easy hair set included",
     english: "English- and Chinese-speaking staff daily (Klook listing)",
-    ret: "Next day before 15:00 +¥1,100",
+    ret: "17:30. Next day +¥1,100",
     book: "Klook",
     url: "https://aiwafuku.com/en-kimono-rental-kyoto/",
   },
@@ -488,7 +616,7 @@ const steps = [
   },
   {
     title: "Book ahead — weeks ahead in the two peak seasons",
-    desc: "Kyoto's cherry fortnight (late March into mid-April) and the autumn colour weeks (roughly mid-November into early December) are when the slots, and the best designs, go first. Outside those, a week is usually comfortable and a weekday can be same-day. A dressing appointment is a fixed slot with a stylist, so there is no walking in and waiting.",
+    desc: "Kyoto's cherry fortnight (late March into mid-April) and the autumn colour weeks (roughly mid-November into early December) are when the slots, and the best designs, go first. Outside those, a week is usually comfortable, and wargo and Kyokomachi take walk-ins — but a booked slot goes first, and booking online by the day before is cheaper at wargo, VASARA and Kyokomachi.",
   },
   {
     title: "Take the earliest dressing slot you can stand",
@@ -507,23 +635,23 @@ const steps = [
 const faqItems = [
   {
     q: "How much is kimono rental in Kyoto?",
-    a: "A basic women's kimono plan costs ¥2,980 plus tax to ¥5,500 at eight Kyoto shops, read on each shop's own site on 15 Dec 2026. Okamoto's Set Plan is ¥2,980 plus tax, wargo is ¥3,300 online with hair included, VASARA is ¥3,400 online with a free standard hair set, Waraku's All-Inclusive Plan with hair is ¥3,680 plus tax, Kyokomachi's plan is ¥4,400 online, Rikawafuku's Basic Plan is ¥4,500, Yumeyakata's Standard Plan is ¥5,280 and Aiwafuku's one-day plan with a hair set is ¥5,500.",
+    a: "From ¥1,980 plus tax (¥2,178) without hair at Waraku, and from ¥3,300 booked online with a hair set at wargo, read on each shop's own site on 31 Dec 2026. The other basic women's plans: Okamoto ¥2,980 plus tax, VASARA ¥3,400 online with a free standard hair set, Waraku's All-Inclusive Plan with hair ¥3,680 plus tax, Kyokomachi ¥4,400 online, Rikawafuku ¥4,500, Yumeyakata ¥5,280 and Aiwafuku ¥5,500 with a hair set. Couple plans start at ¥7,150 for two (Waraku).",
   },
   {
-    q: "Is there kimono rental near Kyoto Station?",
-    a: "Yes, five of the eight shops have a Kyoto Station store. wargo is the closest, on the 3rd floor of Kyoto Tower 2 minutes from the station, at ¥3,300 online with hair styling and last dressing at 15:30. VASARA's Kyoto Station Store is ¥3,400 online, Aiwafuku's Kyoto Ekimae store is 1 minute from JR Kyoto at ¥5,500, Rikawafuku's Kyoto Station store is 7 minutes from the Central Exit at ¥4,500, and Waraku has a Kyoto Station store too.",
+    q: "Where can you rent a kimono near Kyoto Station?",
+    a: "Five of the eight shops have a Kyoto Station store. Waraku and Aiwafuku are 1 minute from the station (Waraku from ¥1,980 plus tax without hair, Aiwafuku ¥5,500 with hair), wargo is 2 minutes away on the 3rd floor of Kyoto Tower at ¥3,300 online with hair, VASARA is 3 minutes from the JR Central Exit at ¥3,400 online and opens at 7:00, and Rikawafuku is 7 minutes from the Central Exit at ¥4,500. All five take the kimono back by 17:30. Read on 31 Dec 2026.",
   },
   {
-    q: "Where can I rent a kimono in Arashiyama or near Kiyomizu-dera?",
-    a: "In Arashiyama, Waraku (¥3,680 plus tax with hair), Okamoto (¥2,980 plus tax), Rikawafuku (¥4,500) and Aiwafuku's Togetsukyo store (¥5,500 with hair) all have shops. Near Kiyomizu-dera, Okamoto has three shops on the slopes, Kyokomachi is 8 minutes' walk from the temple at ¥4,400 online with returns until 18:00, and Waraku, Rikawafuku and Aiwafuku have Kiyomizu stores. Read on each shop's site on 15 Dec 2026.",
+    q: "Can you rent a kimono in Kyoto on the same day?",
+    a: "Yes. wargo welcomes same-day walk-ins and takes same-day bookings online, Kyokomachi accepts walk-ins with a possible wait, VASARA takes online bookings up to 30 minutes before, Okamoto takes same-day bookings online or by phone, Aiwafuku accepts same-day bookings and Waraku runs same-day reception, though it may not take walk-ins at peak times. Booking online by the day before is cheaper at wargo, VASARA and Kyokomachi. Read on each shop's site on 31 Dec 2026.",
+  },
+  {
+    q: "Where can I rent a kimono in Arashiyama?",
+    a: "Four of the eight shops have an Arashiyama store: Aiwafuku Togetsukyo (3 minutes from Randen Arashiyama, ¥5,500 with hair), Rikawafuku (3 minutes, ¥4,500), Okamoto (4 minutes, ¥2,980 plus tax) and Waraku (5 minutes, from ¥1,980 plus tax without hair or ¥3,680 plus tax with hair). All four are 5 to 7 minutes from JR Saga-Arashiyama. Returns are by 17:30, or 17:50 at Okamoto. Read on 31 Dec 2026.",
   },
   {
     q: "What time do you have to return a rental kimono in Kyoto?",
-    a: "Usually by 17:30 on the same day: wargo, VASARA, Waraku, Rikawafuku and Yumeyakata all set 17:30, Okamoto allows until 17:50 and Kyokomachi until 18:00. Next-day return costs extra: ¥1,000 at Okamoto (by 17:00), ¥1,100 at wargo (by 15:00), Kyokomachi (by 16:00) and Aiwafuku (before 15:00), ¥550 at Yumeyakata and ¥2,310 at VASARA. Prices read on 15 Dec 2026.",
-  },
-  {
-    q: "How long does kimono rental take, and do I need to book?",
-    a: "Allow about 45 to 90 minutes from arriving at the shop to walking out dressed: wargo gives 45 to 90 minutes, Rikawafuku 45 to 70 and Waraku about 45 minutes off-peak and 1 to 1.5 hours on average. Booking is not always required, since wargo welcomes walk-ins, but online booking is cheaper at wargo, VASARA and Kyokomachi and secures a slot in the cherry-blossom and autumn-leaf seasons.",
+    a: "Usually by 17:30 on the same day: wargo, VASARA, Waraku, Rikawafuku, Aiwafuku and Yumeyakata all set 17:30, Okamoto allows until 17:50 and Kyokomachi until 18:00. Next-day return costs extra: ¥1,000 at Okamoto (by 17:00), ¥1,100 at wargo (by 15:00), Kyokomachi (by 16:00), Waraku and Aiwafuku, ¥2,310 at VASARA, and ¥550 or nothing at Yumeyakata depending on the booking time. Read on 31 Dec 2026.",
   },
 ];
 
@@ -658,16 +786,16 @@ export default function KyotoKimonoRentalPage({ updated }: { updated: PageUpdate
           <div className={styles.verdictBody}>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Basic plan</p>
-                <p className={styles.verdictStatValue}>¥2,980 + tax to ¥5,500</p>
+                <p className={styles.verdictStatLabel}>Cheapest plan</p>
+                <p className={styles.verdictStatValue}>¥1,980 + tax (¥2,178), no hair</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Near Kyoto Station</p>
-                <p className={styles.verdictStatValue}>wargo, Kyoto Tower, 2 min</p>
+                <p className={styles.verdictStatLabel}>With a hair set</p>
+                <p className={styles.verdictStatValue}>From ¥3,300 online (wargo)</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Dressing time</p>
-                <p className={styles.verdictStatValue}>About 45–90 min</p>
+                <p className={styles.verdictStatLabel}>Time in the shop</p>
+                <p className={styles.verdictStatValue}>45 min to 2 hours</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Return by</p>
@@ -675,51 +803,46 @@ export default function KyotoKimonoRentalPage({ updated }: { updated: PageUpdate
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>Kimono rental in Kyoto costs from ¥3,300 booked online with a hair set
-              included</strong> (wargo, by Kyoto Station and in Gion), from ¥2,980 plus tax
-              without hair (Okamoto), and up to ¥5,500 for a basic women&apos;s plan at the
-              eight shops below. The kimono goes back <strong>by 17:30 the same day</strong> at
-              most shops (Okamoto 17:50, Kyokomachi 18:00), and dressing takes about{" "}
-              <strong>45 to 90 minutes</strong>. Five have a store by Kyoto Station, the closest
-              being wargo in Kyoto Tower, 2 minutes away. Prices read on each shop&apos;s own
-              site on 15 Dec 2026.
+              <strong>Kimono rental in Kyoto costs from ¥1,980 plus tax (¥2,178) without hair</strong>{" "}
+              (Waraku&apos;s Set Plan, at Kyoto Station, Gion, Kiyomizu and Arashiyama) and{" "}
+              <strong>from ¥3,300 booked online with a hair set</strong> (wargo, 2 minutes from
+              Kyoto Station and 1 minute from Gion-Shijo). Allow 45 minutes to 2 hours in the shop
+              (Waraku 45–75 minutes, Okamoto 1–1.5 hours, VASARA 1.5–2 hours), and the kimono goes
+              back <strong>by 17:30 the same day</strong> at most shops (Okamoto 17:50, Kyokomachi
+              18:00). Prices read on each shop&apos;s own site on 31 Dec 2026.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={kyotoKimonoAiwafukuGion.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-                Check Gion kimono rental on Klook →
-              </KlookLink>
-              <KlookLink href={kyotoKimonoYumeyakata.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-                The listing with next-day return →
+                Check Kyoto kimono rental on Klook →
               </KlookLink>
             </div>
           </div>
         </div>
-
-        <EsimCtaTop />
 
         {/* Intro */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Overview</span>
           <h2 className={styles.sectionTitle}>How Much Is Kimono Rental in Kyoto?</h2>
           <p className={styles.bodyText}>
-            Kimono rental in Kyoto costs <strong>from ¥3,300 booked online, with a hair set
-            included</strong> (wargo, 2 minutes from Kyoto Station and 1 minute from
-            Gion-Shijo), or from ¥2,980 plus tax without hair at Okamoto by Kiyomizu-dera, read
-            on each shop&apos;s own site on 15 Dec 2026. The kimono goes back{" "}
+            The cheapest kimono rental in Kyoto is <strong>Waraku&apos;s Set Plan at ¥1,980 plus
+            tax (¥2,178) without hair</strong>, then Okamoto&apos;s Set Plan at ¥2,980 plus tax.
+            With a hair set, the cheapest is <strong>wargo at ¥3,300 booked online</strong>, then
+            VASARA at ¥3,400 online and Waraku&apos;s All-Inclusive Plan at ¥3,680 plus tax
+            (¥4,048). Read on each shop&apos;s own site on 31 Dec 2026. The kimono goes back{" "}
             <strong>by 17:30 the same day</strong> at most shops — Okamoto 17:50, Kyokomachi
-            18:00 — and keeping it overnight costs ¥550 to ¥2,310 extra.
+            18:00 — and keeping it overnight costs nothing to ¥2,310 extra.
           </p>
           <p className={styles.bodyText}>
             The rest of the price is the hair set and the area. Hair is included at wargo,
-            VASARA (standard set), Waraku and Aiwafuku, ¥500 plus tax at Okamoto, ¥1,100 at
-            Kyokomachi, from ¥1,650 at Yumeyakata and a separate ¥6,500 plan at Rikawafuku.
-            Booking online is cheaper at wargo, VASARA and Kyokomachi. The table below sorts
-            the shops by where you want to walk: Kyoto Station, Gion and Kiyomizu, or
-            Arashiyama.
+            VASARA (standard set), Aiwafuku and in Waraku&apos;s All-Inclusive Plan, ¥500 plus
+            tax at Okamoto, ¥1,100 at Kyokomachi, from ¥1,650 at Yumeyakata and a separate
+            ¥6,500 plan at Rikawafuku. Booking online is cheaper at wargo, VASARA and
+            Kyokomachi. The table below sorts the shops by where you want to walk: Kyoto
+            Station, Gion and Kiyomizu, or Arashiyama.
           </p>
         </section>
 
-        {/* R06 (15 Dec): shop × area table, conclusion row first. */}
+        {/* R06 (15 Dec), R01 (31 Dec): shop × area table, conclusion row first. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>By area</span>
           <h2 className={styles.sectionTitle}>
@@ -727,16 +850,17 @@ export default function KyotoKimonoRentalPage({ updated }: { updated: PageUpdate
           </h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             For a first rental, book wargo: ¥3,300 online with the hair set, at Kyoto Station
-            or in Gion. In Arashiyama, Waraku includes hair at ¥3,680 plus tax; by
-            Kiyomizu-dera, Okamoto is the cheapest and Kyokomachi takes returns latest, at
-            18:00.
+            or in Gion. For the lowest price, Waraku&apos;s ¥1,980-plus-tax Set Plan runs at all
+            four of its Kyoto stores. In Arashiyama, Aiwafuku is the closest to Randen
+            Arashiyama (3 minutes); by Kiyomizu-dera, Okamoto is the cheapest and Kyokomachi
+            takes returns latest, at 18:00. All eight shops rent men&apos;s kimono.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Area", "Shop", "Cheapest online plan", "With hair set", "Same-day return", "Next-day return"].map((h) => (
+                    {["Area", "Shop", "Walk from the station", "Cheapest plan", "With hair set", "Return (same day; next day)", "Men · couple · kids"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -754,8 +878,8 @@ export default function KyotoKimonoRentalPage({ updated }: { updated: PageUpdate
                           <strong>{row.shop}</strong>
                         )}
                       </td>
-                      {[row.online, row.hair, row.sameDay, row.nextDay].map((cell, i) => (
-                        <td key={i} className={i === 0 ? styles.tdPrice : undefined} style={{ fontSize: "0.84rem" }}>
+                      {[row.walk, row.online, row.hair, row.ret, row.family].map((cell, i) => (
+                        <td key={i} className={i === 1 ? styles.tdPrice : undefined} style={{ fontSize: "0.84rem" }}>
                           {row.verdict ? <strong>{cell}</strong> : cell}
                         </td>
                       ))}
@@ -770,9 +894,16 @@ export default function KyotoKimonoRentalPage({ updated }: { updated: PageUpdate
             <a href="https://en.vasara-h.co.jp/plan3/hair.html" target="_blank" rel="noopener noreferrer">VASARA hair sets</a>,{" "}
             <a href="https://www.kyokomachi-kimono.com/e/faq/" target="_blank" rel="noopener noreferrer">Kyokomachi FAQ</a>,{" "}
             <a href="https://waraku-kimono.jp/en/faq/" target="_blank" rel="noopener noreferrer">Waraku FAQ</a> and{" "}
-            <a href="https://ewha-yifu.com/en/shops/kyoto-area/planlist-kyoto/kyoto-basic-plan/" target="_blank" rel="noopener noreferrer">Rikawafuku Basic Plan</a>.
+            <a href="https://ewha-yifu.com/en/shops/kyoto-area/planlist-kyoto/kyoto-basic-plan/" target="_blank" rel="noopener noreferrer">Rikawafuku Basic Plan</a>,{" "}
+            <a href="https://waraku-kimono.jp/en/store-info/kyoto/plan-kyoto/kyoto-kimono-set-plan/" target="_blank" rel="noopener noreferrer">Waraku Set Plan</a>,{" "}
+            <a href="https://www.okamoto-kimono-en.com/kimono/couple.html" target="_blank" rel="noopener noreferrer">Okamoto Couples Plan</a>{" "}
+            and{" "}
+            <a href="https://vasara-h.co.jp/plan/shop_plan_index.html?id=20" target="_blank" rel="noopener noreferrer">VASARA Kyoto Station plans</a>.
             Okamoto and Waraku list prices before tax; the others include tax. &quot;Online&quot;
-            is the price paid when booking on the shop&apos;s own site.
+            is the price paid when booking on the shop&apos;s own site. Couple prices are for
+            two people. Waraku&apos;s plan page shows ¥3,680 plus tax for the All-Inclusive Plan
+            while its Kyoto overview page shows ¥3,980 plus tax, so check the figure at
+            checkout. Walking times are as each shop states them.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
             <KlookLink href={kyotoKimonoAiwafukuKiyomizu.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -875,6 +1006,7 @@ export default function KyotoKimonoRentalPage({ updated }: { updated: PageUpdate
             <KlookLink href={kyotoKimonoOokiniArashiyama.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Arashiyama shop on Klook →
             </KlookLink>
+            <GygCompareButton slug="kyoto-kimono-rental" listing={gygKyotoKimono} label="Kyoto kimono rental on GetYourGuide →" />
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>Book for the same day:</strong> a kimono morning leaves the afternoon for a
@@ -907,29 +1039,32 @@ export default function KyotoKimonoRentalPage({ updated }: { updated: PageUpdate
         {/* Kyoto Station */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Kyoto Station</span>
-          <h2 className={styles.sectionTitle}>Is There Kimono Rental Near Kyoto Station?</h2>
+          <h2 className={styles.sectionTitle}>Where Can You Rent a Kimono Near Kyoto Station?</h2>
           <p className={styles.bodyText}>
-            <strong>Yes — five of the eight shops have a Kyoto Station store, and wargo&apos;s is
-            the closest</strong>: on the 3rd floor of Kyoto Tower, 2 minutes on foot from the
-            station, open 10:00 to 17:30 with last dressing at 15:30, from ¥3,300 online with
-            hair styling included. <strong>VASARA&apos;s Kyoto Station Store</strong> is ¥3,400
-            online with a free standard hair set, <strong>Aiwafuku Kyoto Ekimae</strong> is 1
-            minute from JR Kyoto at ¥5,500 with a hair set, <strong>Rikawafuku Kyoto
-            Station</strong> is 7 minutes on foot from the Central Exit at ¥4,500, and Waraku
-            runs a station store too. <strong>Yumeyakata&apos;s Gojo Shop</strong> is one subway
-            stop north, 3 minutes from Gojo Station on the Karasuma line.
+            <strong>Five of the eight shops have a Kyoto Station store, and Waraku and Aiwafuku
+            are the closest, 1 minute on foot.</strong> Waraku&apos;s Kyoto Station Store has the
+            cheapest plan in the city, ¥1,980 plus tax (¥2,178) without hair or ¥3,680 plus tax
+            with it; Aiwafuku Kyoto Ekimae is ¥5,500 with a hair set. <strong>wargo</strong> is 2
+            minutes away on the 3rd floor of Kyoto Tower, from ¥3,300 online with hair styling
+            and last dressing at 15:30. <strong>VASARA&apos;s Kyoto Station Front Store</strong> is
+            3 minutes from the JR Central Exit, ¥3,400 online with a free standard hair set, and
+            opens at 7:00 with dressing until 17:00 — the earliest and latest slots of the five.{" "}
+            <strong>Rikawafuku</strong> is 7 minutes from the Central Exit at ¥4,500. All five
+            take the kimono back by 17:30, and <strong>Yumeyakata&apos;s Gojo Shop</strong> is one
+            subway stop north, 3 minutes from Gojo Station on the Karasuma line.
           </p>
           <p className={styles.bodyText}>
             A station shop suits a day that starts and ends on a train, but Higashiyama is
             still a bus or taxi ride away in the outfit. If the walk is the point, dress in
             Kiyomizu or Gion instead; Okamoto has no station shop, and its nearest to JR is the
             Fushimi Inari Shop by JR Inari Station. Last checked: {SHOPS_CHECKED_ISO}, from{" "}
+            <a href="https://waraku-kimono.jp/en/store-info/kyoto/ekimae/" target="_blank" rel="noopener noreferrer">waraku-kimono.jp</a>,{" "}
+            <a href="https://aiwafuku.com/shop/kyotoekimae" target="_blank" rel="noopener noreferrer">aiwafuku.com</a>,{" "}
             <a href="https://kyotokimonorental.com/en/shop/5" target="_blank" rel="noopener noreferrer">kyotokimonorental.com</a>,{" "}
-            <a href="https://vasara-h.co.jp/plan/shop_plan_index.html?id=20" target="_blank" rel="noopener noreferrer">vasara-h.co.jp</a>,{" "}
-            <a href="https://ewha-yifu.com/en/shops/kyoto-area/ekimae/" target="_blank" rel="noopener noreferrer">ewha-yifu.com</a>,{" "}
-            <a href="https://waraku-kimono.jp/en/kyoto-en" target="_blank" rel="noopener noreferrer">waraku-kimono.jp</a>{" "}
+            <a href="https://en.vasara-h.co.jp/shop/detail.html?id=20" target="_blank" rel="noopener noreferrer">en.vasara-h.co.jp</a>,{" "}
+            <a href="https://ewha-yifu.com/en/shops/kyoto-area/ekimae/" target="_blank" rel="noopener noreferrer">ewha-yifu.com</a>{" "}
             and{" "}
-            <a href="https://www.en-kyoto.yumeyakata.com/" target="_blank" rel="noopener noreferrer">en-kyoto.yumeyakata.com</a>.
+            <a href="https://en-kyoto.yumeyakata.com/" target="_blank" rel="noopener noreferrer">en-kyoto.yumeyakata.com</a>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
             <KlookLink href={kyotoKimonoAiwafukuStation.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -941,16 +1076,63 @@ export default function KyotoKimonoRentalPage({ updated }: { updated: PageUpdate
           </div>
         </section>
 
+        {/* R01 (31 Dec): same day / walk-in */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Same day</span>
+          <h2 className={styles.sectionTitle}>Can You Rent a Kimono in Kyoto on the Same Day?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            <strong>Yes — wargo says same-day walk-ins are welcome, and Kyokomachi takes
+            walk-ins with a possible wait.</strong> VASARA takes online bookings up to 30 minutes
+            before the slot, Okamoto takes same-day bookings online or by phone, and Aiwafuku and
+            Waraku accept same-day bookings, though Waraku warns it may turn walk-ins away at
+            peak times. A walk-in usually pays more: Kyokomachi&apos;s ¥4,400 price needs an
+            online booking by the day before (¥5,500 walking in), and wargo is ¥3,300 online
+            against ¥4,400 in the store.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Shop", "Walk in without a booking", "Book for the same day", "Free cancellation"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sameDayRows.map((row) => (
+                    <tr key={row.shop}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.86rem" }}>
+                        <a href={row.url} target="_blank" rel="noopener noreferrer">{row.shop}</a>
+                      </td>
+                      <td style={{ fontSize: "0.84rem" }}>{row.walkIn}</td>
+                      <td style={{ fontSize: "0.84rem" }}>{row.sameDayBooking}</td>
+                      <td style={{ fontSize: "0.84rem" }}>{row.cancel}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {SHOPS_CHECKED_ISO}, on each shop&apos;s own site (linked in the table).
+            &quot;Not stated&quot; means the shop&apos;s English pages do not say either way. The
+            last dressing slot is 15:30 at wargo and Rikawafuku and 17:00 at VASARA, so a
+            same-day walk-in after lunch still leaves only a few hours before the 17:30 return.
+          </p>
+        </section>
+
         {/* R06 (15 Dec): Arashiyama */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Arashiyama</span>
           <h2 className={styles.sectionTitle}>Where Can I Rent a Kimono in Arashiyama?</h2>
           <p className={styles.bodyText}>
-            <strong>Four of the eight shops have an Arashiyama store: Waraku, Okamoto,
-            Rikawafuku and Aiwafuku (Togetsukyo).</strong> Waraku is the one with hair included,
-            at ¥3,680 plus tax (¥4,048) and back by 17:30; Okamoto&apos;s Set Plan is ¥2,980
-            plus tax with hair from ¥500 plus tax and returns until 17:50, Rikawafuku&apos;s
-            Basic Plan is ¥4,500, and Aiwafuku&apos;s plan is ¥5,500 with an easy hair set.
+            <strong>Four of the eight shops have an Arashiyama store, all 3 to 5 minutes from
+            Randen Arashiyama Station:</strong> Aiwafuku Togetsukyo (3 minutes; 5 from JR
+            Saga-Arashiyama) at ¥5,500 with an easy hair set, Rikawafuku (3 minutes) at ¥4,500,
+            Okamoto (4 minutes) at ¥2,980 plus tax with hair from ¥500 plus tax and returns
+            until 17:50, and Waraku (5 minutes) from ¥1,980 plus tax without hair or ¥3,680 plus
+            tax (¥4,048) with it. The other three take the kimono back by 17:30.
           </p>
           <p className={styles.bodyText}>
             Dress in Arashiyama only if the whole day is there: the bamboo grove, Togetsukyo
@@ -1014,8 +1196,8 @@ export default function KyotoKimonoRentalPage({ updated }: { updated: PageUpdate
           <span className={styles.sectionLabel}>English</span>
           <h2 className={styles.sectionTitle}>Which Kimono Rental in Kyoto Has English-Speaking Staff?</h2>
           <p className={styles.bodyText}>
-            <strong>Kyokomachi states on its own site that English- and Chinese-speaking staff
-            are always available</strong>, at a shop right by the Kiyomizu-michi bus stop and
+            <strong>Kyokomachi states on its own site that it has English- and Chinese-speaking
+            staff</strong>, at a shop right by the Kiyomizu-michi bus stop and
             about 8 minutes on foot from Kiyomizu-dera, with the Kyokomachi Plan at ¥4,400 online
             and a same-day return as late as 18:00. Aiwafuku&apos;s Kiyomizu / Yasaka Pagoda store
             lists English- and Chinese-speaking staff daily on its Klook page.
@@ -1143,23 +1325,23 @@ export default function KyotoKimonoRentalPage({ updated }: { updated: PageUpdate
           <span className={styles.sectionLabel}>The deadline</span>
           <h2 className={styles.sectionTitle}>What Time Do You Have to Return a Rental Kimono?</h2>
           <p className={styles.bodyText}>
-            <strong>By 17:30 the same day at five of the eight shops</strong> — wargo, VASARA,
-            Waraku, Rikawafuku and Yumeyakata — with Okamoto open for returns until 17:50 and
-            Kyokomachi until 18:00. Keeping it overnight costs extra: Okamoto charges ¥1,000 for
-            return by 17:00 the next day (ID and a ¥10,000 cash deposit), or hotel return from
-            ¥1,500 before tax with the kimono left at a Kyoto City hotel&apos;s front desk by
-            9:00. wargo charges ¥1,100 for return by 15:00 the next day, or ¥2,750 to send it
-            back from a convenience store; Kyokomachi ¥1,100 for return by 16:00; Aiwafuku
-            ¥1,100 for return before 15:00 with a ¥5,000 cash deposit; VASARA ¥2,310; and
-            Yumeyakata ¥550 on its current campaign (¥1,100 regular) for return between 9:00 and
-            17:00. Last checked: {SHOPS_CHECKED_ISO}, from{" "}
+            <strong>By 17:30 the same day at six of the eight shops</strong> — wargo, VASARA,
+            Waraku, Rikawafuku, Aiwafuku and Yumeyakata — with Okamoto open for returns until
+            17:50 and Kyokomachi until 18:00. Keeping it overnight costs extra: Okamoto charges
+            ¥1,000 for return by 17:00 the next day (ID and a ¥10,000 cash deposit), or hotel
+            return from ¥1,500 before tax. wargo charges ¥1,100 for return by 15:00 the next
+            day; Kyokomachi ¥1,100 for return by 16:00; Waraku and Aiwafuku ¥1,100; VASARA
+            ¥2,310; and Yumeyakata ¥550 for bookings between 9:00 and 11:59 or nothing for
+            bookings between 12:00 and 16:00 (¥1,100 regular), for return by 17:00 the next day.
+            Last checked: {SHOPS_CHECKED_ISO}, from{" "}
             <a href="https://www.okamoto-kimono-en.com/returnplan/" target="_blank" rel="noopener noreferrer">okamoto-kimono-en.com</a>,{" "}
             <a href="https://kyotokimonorental.com/en/shop/5" target="_blank" rel="noopener noreferrer">kyotokimonorental.com</a>,{" "}
             <a href="https://www.kyokomachi-kimono.com/e/faq/" target="_blank" rel="noopener noreferrer">kyokomachi-kimono.com</a>,{" "}
-            <a href="https://aiwafuku.com/en-kimono-rental-kyoto/" target="_blank" rel="noopener noreferrer">aiwafuku.com</a>,{" "}
-            <a href="https://en.vasara-h.co.jp/faq" target="_blank" rel="noopener noreferrer">en.vasara-h.co.jp</a>{" "}
+            <a href="https://aiwafuku.com/shop/kyotoekimae" target="_blank" rel="noopener noreferrer">aiwafuku.com</a>,{" "}
+            <a href="https://waraku-kimono.jp/en/store-info/kyoto/plan-kyoto/kyoto-kimono-mens-plan/" target="_blank" rel="noopener noreferrer">waraku-kimono.jp</a>,{" "}
+            <a href="https://vasara-h.co.jp/plan/shop_plan_index.html?id=20" target="_blank" rel="noopener noreferrer">vasara-h.co.jp</a>{" "}
             and{" "}
-            <a href="https://www.en-kyoto.yumeyakata.com/kimono-rental-plan/kimono/" target="_blank" rel="noopener noreferrer">en-kyoto.yumeyakata.com</a>.
+            <a href="https://www.en-kyoto.yumeyakata.com/return/" target="_blank" rel="noopener noreferrer">en-kyoto.yumeyakata.com</a>.
           </p>
           <p className={styles.bodyText}>
             <strong>Same day, and typically by 17:30.</strong> The Yumeyakata listing is the one
@@ -1283,7 +1465,7 @@ export default function KyotoKimonoRentalPage({ updated }: { updated: PageUpdate
             as separate summer plans. For the cold, Okamoto&apos;s Set Plan adds a scarf in
             autumn and winter, and Yumeyakata rents boots instead of zori for ¥1,650 (¥3,300 in
             March). With returns at 17:30, a morning slot leaves the most
-            daylight. Last checked: {SHOPS_CHECKED_ISO}, on each shop&apos;s own site.
+            daylight. Last checked: 2026-12-15, on each shop&apos;s own site.
           </p>
           <h3 className={styles.stepTitle} style={{ marginTop: "1.25rem" }}>When does Kyoto kimono rental sell out?</h3>
           <p className={styles.bodyText}>

@@ -544,6 +544,9 @@ export default function KyotoMaikoDinnerPage({ updated }: { updated: PageUpdated
             tatami rooms mean shoes off, and dress for the weather on the walk-plus-dinner formats, which
             spend 1.5 to 2 hours outside first. To dine in kimono, the private listing includes the kimono
             day; for a rental on your own, see our <Link href="/guides/attractions/kyoto-kimono-rental">Kyoto kimono rental guide</Link>.
+            Most Kyoto shops want the kimono back by 17:30, so an evening dinner in one means the paid next-day
+            return listed for each shop in our{" "}
+            <Link href="/guides/attractions/kyoto-kimono-rental">kimono rental in Kyoto</Link> table.
           </p>
           <p className={styles.bodyText}>
             <strong>Children:</strong> the 3.5-hour Gion restaurant dinner accepts ages 15 and over only, and

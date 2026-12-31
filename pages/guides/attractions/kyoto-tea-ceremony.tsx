@@ -545,7 +545,10 @@ export default function KyotoTeaCeremonyPage({ updated }: { updated: PageUpdated
             first — the <Link href="/guides/attractions/kyoto-kimono-rental">Kyoto kimono rental</Link> guide compares shops
             and return times, and{" "}
             <Link href="/guides/attractions/kimono-rental-japan">kimono rental in Japan</Link> sets Kyoto against
-            Tokyo, Kamakura, Osaka and Kanazawa if the ceremony is elsewhere on your route.
+            Tokyo, Kamakura, Osaka and Kanazawa if the ceremony is elsewhere on your route. Deciding on the day is
+            possible too: the same-day table in our{" "}
+            <Link href="/guides/attractions/kyoto-kimono-rental">kimono rental in Kyoto</Link> guide shows which shops
+            take walk-ins.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kyotoKimonoAiwafukuGion.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

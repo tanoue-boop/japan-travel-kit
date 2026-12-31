@@ -513,7 +513,9 @@ export default function WhereToStayInKyotoPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText}>
             Renting a kimono for the day works from either base: five{" "}
             <Link href="/guides/attractions/kyoto-kimono-rental">Kyoto kimono rental</Link> shops have a Kyoto Station store, and
-            most of the rest are in Gion and Kiyomizu.
+            most of the rest are in Gion and Kiyomizu. The area table in our{" "}
+            <Link href="/guides/attractions/kyoto-kimono-rental">kimono rental in Kyoto</Link> guide gives the walk from
+            Kyoto Station and Randen Arashiyama for each shop.
           </p>
           <p className={styles.bodyText}>
             Want a ryokan rather than a hotel, with a tatami room, dinner and breakfast? Our{" "}
