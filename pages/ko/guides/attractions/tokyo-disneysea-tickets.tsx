@@ -301,8 +301,8 @@ export default function KoTokyoDisneySeaTicketsPage({ updated }: { updated: Page
               도쿄 디즈니랜드·디즈니씨 티켓
             </Link>{" "}
             가이드에, 조기 입장에 유리한 숙소는{" "}
-            <Link href="/guides/attractions/tokyo-disney-hotels" hrefLang="en" style={linkStyle}>
-              도쿄 디즈니 호텔(영어)
+            <Link href="/ko/guides/attractions/tokyo-disney-hotels" style={linkStyle}>
+              도쿄 디즈니 호텔
             </Link>
             에 정리했습니다.
           </p>
@@ -347,7 +347,7 @@ export default function KoTokyoDisneySeaTicketsPage({ updated }: { updated: Page
               footnote={
                 <>
                   디즈니 호텔, 오피셜 호텔, 도쿄 디즈니씨에 일찍 입장할 수 있는 호텔은{" "}
-                  <Link href="/guides/attractions/tokyo-disney-hotels" hrefLang="en">도쿄 디즈니 호텔(영어)</Link>에서 비교합니다.
+                  <Link href="/ko/guides/attractions/tokyo-disney-hotels">도쿄 디즈니 호텔</Link>에서 비교합니다.
                 </>
               }
             />
@@ -468,7 +468,7 @@ export default function KoTokyoDisneySeaTicketsPage({ updated }: { updated: Page
         <Related
           items={[
             { href: "/ko/guides/attractions/tokyo-disney-tickets", title: "도쿄 디즈니랜드·디즈니씨 티켓 2026 가격·예약 방법" },
-            { href: "/guides/attractions/tokyo-disney-hotels", title: "도쿄 디즈니 호텔 2026: 디즈니·오피셜·파트너 호텔 16곳(영어)" },
+            { href: "/ko/guides/attractions/tokyo-disney-hotels", title: "도쿄 디즈니 호텔 2026: 디즈니·오피셜·파트너 호텔 16곳" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "도쿄 3일 여행 일정(영어)" },
             { href: "/guides/attractions/tokyo-itinerary-with-kids", title: "아이와 함께하는 도쿄 여행 일정(영어)" },
             { href: "/ko/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 티켓 가격표" },

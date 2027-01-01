@@ -31,6 +31,7 @@ import { tripcomHotelListUrl } from "../../../lib/tripcom-links";
 import { agodaCityUrl } from "../../../lib/agoda-links";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Where to sleep for a Tokyo Disney day. Added 12 Nov 2026 (task-jtk-20261112-02) as the
@@ -428,6 +429,7 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={URL} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={URL} />

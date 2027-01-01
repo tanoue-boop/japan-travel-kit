@@ -813,8 +813,8 @@ export default function ThTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
         {/* Added 12 Nov 2026: link to the English hotel guide (no translation yet). */}
         <p className={styles.bodyText}>
           ถ้ากำลังเลือกโรงแรม{" "}
-          <Link href="/guides/attractions/tokyo-disney-hotels" style={{ color: "var(--red)", fontWeight: 600 }}>
-            คู่มือโรงแรมโตเกียวดิสนีย์ (ภาษาอังกฤษ)
+          <Link href="/th/guides/attractions/tokyo-disney-hotels" style={{ color: "var(--red)", fontWeight: 600 }}>
+            คู่มือโรงแรมโตเกียวดิสนีย์
           </Link>
            เปรียบเทียบโรงแรมดิสนีย์ โรงแรมออฟฟิเชียล และโรงแรมพาร์ตเนอร์ ทั้งวิธีไปสวนสนุก สิทธิ์ Happy Entry และวันที่เปิดจองห้อง (โรงแรมดิสนีย์เปิดจองล่วงหน้า 4 เดือน)
         </p>

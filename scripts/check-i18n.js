@@ -966,6 +966,15 @@ const SEARCH_TERMS = {
   // Added 2027-01-02 (TR01): Osaka to Kyoto, checked 1 Jan 2027 — 오사카에서 교토 (tsunagujapan.com/ko,
   // enjoy-osaka-kyoto-kobe.com/ko, trvlogue.com/ko), 大阪到京都 (vocus.cc, funtime.com.tw; triptojapan.com/zh,
   // todolist-japan.com/zh), โอซาก้าไปเกียวโต (trvlogue.com/th, gltjp.com/th).
+  // Tokyo Disney hotels (2 Jan 2027, TR02): 도쿄 디즈니 호텔 (fun-japan.jp/ko, Naver / Google Korea),
+  // 東京迪士尼飯店 (vivianexplore.tw, fun-japan.jp/tw), 东京迪士尼酒店 (Singapore / Malaysia wording),
+  // โรงแรมโตเกียวดิสนีย์ (fun-japan.jp/th).
+  "/guides/attractions/tokyo-disney-hotels": {
+    "zh-tw": "東京迪士尼飯店",
+    "zh-cn": "东京迪士尼酒店",
+    ko: "도쿄 디즈니 호텔",
+    th: "โรงแรมโตเกียวดิสนีย์",
+  },
   "/guides/transport/osaka-to-kyoto": {
     "zh-tw": "大阪到京都",
     "zh-cn": "大阪到京都",

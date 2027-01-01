@@ -108,6 +108,7 @@ const groups: ZhHubGroup[] = [
     routes: [
       "/zh-tw/guides/attractions/tokyo-disney-tickets",
       "/zh-tw/guides/attractions/tokyo-disneysea-tickets",
+      "/zh-tw/guides/attractions/tokyo-disney-hotels",
       "/zh-tw/guides/attractions/usj-tickets-express-pass",
       "/zh-tw/guides/attractions/tokyo-joypolis-tickets",
       "/zh-tw/guides/attractions/sanrio-puroland-tickets",
@@ -292,6 +293,8 @@ const BLURBS: Record<string, string> = {
     "東京迪士尼海洋門票 2026：成人一日護照依日期 ¥8,900–¥12,400（12 月 ¥10,900–¥12,400，2027 年 1 月 6–8 日 ¥8,900 最便宜），青少年 ¥7,400–¥10,200、兒童 ¥5,300–¥5,900。2 個月前日本時間 14:00 開賣、入口不售票；夢幻泉鄉不需另外買票，地心探險之旅 2027 年 1 月 8 日至 3 月 8 日暫停開放。",
   "/zh-tw/guides/attractions/tokyo-disney-tickets":
     "成人一日護照 ¥8,900–¥12,400、兒童（4–11 歲）¥5,300 起，沒有敬老票。星光票（After 3／After 5 護照）怎麼買、DPA 入園後另購，以及官網不接受海外信用卡時的購票方式。",
+  "/zh-tw/guides/attractions/tokyo-disney-hotels":
+    "東京迪士尼飯店 2026：官網列出 25 間（迪士尼飯店 6、公認飯店 6、好夥伴飯店 4、好鄰居飯店 9），只有迪士尼飯店享有歡樂入園。最近的 16 間逐一比較前往園區方式、羽田與成田利木津巴士停靠站，以及 4 個月前日本時間 11:00 開放訂房與訂金 ¥30,000。",
   "/zh-tw/guides/attractions/usj-tickets-express-pass":
     "現在都必須在線上購票，超級任天堂世界需要指定時間入園。Studio Pass 的分級、快速通關 4／7／8 怎麼挑。",
   "/zh-tw/guides/attractions/mt-fuji-day-tour-from-tokyo":

@@ -107,6 +107,7 @@ const groups: CnHubGroup[] = [
     routes: [
       "/zh-cn/guides/attractions/tokyo-disney-tickets",
       "/zh-cn/guides/attractions/tokyo-disneysea-tickets",
+      "/zh-cn/guides/attractions/tokyo-disney-hotels",
       "/zh-cn/guides/attractions/usj-tickets-express-pass",
       "/zh-cn/guides/attractions/tokyo-joypolis-tickets",
       "/zh-cn/guides/attractions/sanrio-puroland-tickets",
@@ -289,6 +290,8 @@ const BLURBS: Record<string, string> = {
     "东京迪士尼海洋门票 2026：成人一日护照按日期 ¥8,900–¥12,400（12 月 ¥10,900–¥12,400，2027 年 1 月 6–8 日 ¥8,900 最便宜），青少年 ¥7,400–¥10,200、儿童 ¥5,300–¥5,900。提前 2 个月日本时间 14:00 开售、入口不售票；梦幻泉乡不需要另外买票，地心探险之旅 2027 年 1 月 8 日至 3 月 8 日暂停开放。",
   "/zh-cn/guides/attractions/tokyo-disney-tickets":
     "每张票都指定日期、不在现场售票。如何购票（包括官网无法使用境外信用卡付款时），以及乐园与海洋怎么选。",
+  "/zh-cn/guides/attractions/tokyo-disney-hotels":
+    "东京迪士尼酒店 2026：官网列出 25 家（迪士尼酒店 6、公认酒店 6、好伙伴酒店 4、好邻居酒店 9），只有迪士尼酒店享有欢乐优先入园。最近的 16 家逐一比较前往园区的方式、羽田与成田利木津巴士停靠站，以及提前 4 个月日本时间 11:00 开放订房与订金 ¥30,000。",
   "/zh-cn/guides/attractions/usj-tickets-express-pass":
     "现在一律网上购票，超级任天堂世界需要在指定时段入场。Studio Pass 的不同票种，以及快速通行证 4／7／8 该如何选择。",
   "/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo":

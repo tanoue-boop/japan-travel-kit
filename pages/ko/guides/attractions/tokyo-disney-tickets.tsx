@@ -624,7 +624,7 @@ export default function KoTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
               footnote={
                 <>
                   호텔 종류(디즈니 호텔·오피셜 호텔·파트너 호텔)와 예약 시작 시기는{" "}
-                  <Link href="/guides/attractions/tokyo-disney-hotels">도쿄 디즈니 호텔 가이드(영어)</Link>, 공항 버스 요금과
+                  <Link href="/ko/guides/attractions/tokyo-disney-hotels">도쿄 디즈니 호텔 가이드</Link>, 공항 버스 요금과
                   정류장은{" "}
                   <Link href="/guides/transport/tokyo-airport-limousine-bus">도쿄 공항 리무진 버스 가이드(영어)</Link>에서
                   비교합니다.
@@ -927,8 +927,8 @@ export default function KoTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
         />
         <p className={styles.bodyText}>
           호텔 자체를 고르고 있다면{" "}
-          <Link href="/guides/attractions/tokyo-disney-hotels" style={{ color: "var(--red)", fontWeight: 600 }}>
-            도쿄 디즈니 호텔 가이드(영어)
+          <Link href="/ko/guides/attractions/tokyo-disney-hotels" style={{ color: "var(--red)", fontWeight: 600 }}>
+            도쿄 디즈니 호텔 가이드
           </Link>
           에서 디즈니 호텔, 오피셜 호텔, 파트너 호텔을 파크까지 가는 방법, 해피 엔트리, 예약 시작 시기(디즈니 호텔은 4개월 전)로 비교합니다.
         </p>

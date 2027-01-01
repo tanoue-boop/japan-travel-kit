@@ -181,6 +181,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/zh-tw/guides/attractions/tokyo-disney-tickets",
           "/zh-tw/guides/attractions/tokyo-disneysea-tickets",
+          "/zh-tw/guides/attractions/tokyo-disney-hotels",
           "/zh-tw/guides/attractions/usj-tickets-express-pass",
           "/zh-tw/guides/attractions/tokyo-joypolis-tickets",
           "/zh-tw/guides/attractions/sanrio-puroland-tickets",
@@ -371,6 +372,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "東京迪士尼海洋成人一日護照依日期 ¥8,900–¥12,400，2 個月前日本時間 14:00 開賣。夢幻泉鄉不需另外買票，最便宜是 2027 年 1 月 6–8 日。",
       "/zh-tw/guides/attractions/tokyo-disney-tickets":
         "每張票都指定日期、門口完全不賣票。怎麼買，以及樂園與海洋怎麼選。",
+      "/zh-tw/guides/attractions/tokyo-disney-hotels":
+        "東京迪士尼周邊 25 間飯店：只有 6 間迪士尼飯店享有歡樂入園（樂園提早 15 分鐘），公認飯店在度假區內，好夥伴飯店在新浦安（接駁約 15 分鐘）。附羽田、成田利木津巴士停靠站與 4 個月前 11:00 開放訂房。",
       "/zh-tw/guides/attractions/usj-tickets-express-pass":
         "一律線上購票，超級任天堂世界需要指定入場時段。快速通關 4／7／8 怎麼挑。",
       "/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets":
@@ -619,6 +622,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/zh-cn/guides/attractions/tokyo-disney-tickets",
           "/zh-cn/guides/attractions/tokyo-disneysea-tickets",
+          "/zh-cn/guides/attractions/tokyo-disney-hotels",
           "/zh-cn/guides/attractions/usj-tickets-express-pass",
           "/zh-cn/guides/attractions/tokyo-joypolis-tickets",
           "/zh-cn/guides/attractions/sanrio-puroland-tickets",
@@ -809,6 +813,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "东京迪士尼海洋成人一日护照按日期 ¥8,900–¥12,400，提前 2 个月日本时间 14:00 开售。梦幻泉乡不需要另外买票，最便宜是 2027 年 1 月 6–8 日。",
       "/zh-cn/guides/attractions/tokyo-disney-tickets":
         "门票均需指定入园日期，园区入口不设现场售票。怎么买，以及迪士尼乐园与迪士尼海洋怎么选。",
+      "/zh-cn/guides/attractions/tokyo-disney-hotels":
+        "东京迪士尼周边 25 家酒店：只有 6 家迪士尼酒店享有欢乐优先入园（乐园提前 15 分钟），公认酒店在度假区内，好伙伴酒店在新浦安（接驳约 15 分钟）。附羽田、成田利木津巴士停靠站与提前 4 个月 11:00 开放订房。",
       "/zh-cn/guides/attractions/usj-tickets-express-pass":
         "一律在线购票，超级任天堂世界需要指定入园时间。快速通行证 4／7／8 怎么挑。",
       "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets":
@@ -1073,6 +1079,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/ko/guides/attractions/tokyo-disney-tickets",
           "/ko/guides/attractions/tokyo-disneysea-tickets",
+          "/ko/guides/attractions/tokyo-disney-hotels",
           "/ko/guides/attractions/usj-tickets-express-pass",
           "/ko/guides/attractions/tokyo-joypolis-tickets",
           "/ko/guides/attractions/sanrio-puroland-tickets",
@@ -1325,6 +1332,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "도쿄 디즈니씨 어른 1데이 패스포트는 날짜별 ¥8,900~12,400, 2개월 전 일본 시간 14:00 판매 시작. 판타지 스프링스는 별도 티켓이 필요 없고, 가장 저렴한 날은 2027년 1월 6~8일입니다.",
       "/ko/guides/attractions/tokyo-disney-tickets":
         "디즈니랜드·디즈니씨 입장권 가격과 예약 방법. 날짜 지정, 현장 판매 없음, 2개월 전 예약 시작.",
+      "/ko/guides/attractions/tokyo-disney-hotels":
+        "리조트 주변 호텔 25곳 중 해피 엔트리(디즈니랜드 15분 먼저 입장)는 디즈니호텔 6곳만 가능합니다. 오피셜호텔은 리조트 안, 파트너호텔은 신우라야스(셔틀 약 15분)에 있으며, 하네다·나리타 리무진 버스 정류장과 4개월 전 11:00 예약 시작도 정리했습니다.",
       "/ko/guides/attractions/usj-tickets-express-pass":
         "입장권은 온라인으로만 판매하며, 슈퍼 닌텐도 월드는 입장 시간이 지정됩니다.익스프레스 패스 4·7·8 선택법.",
       "/ko/guides/attractions/warner-bros-studio-tour-tokyo-tickets":
@@ -1501,6 +1510,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/th/guides/attractions/tokyo-disney-tickets",
           "/th/guides/attractions/tokyo-disneysea-tickets",
+          "/th/guides/attractions/tokyo-disney-hotels",
           "/th/guides/attractions/usj-tickets-express-pass",
           "/th/guides/attractions/tokyo-joypolis-tickets",
           "/th/guides/attractions/sanrio-puroland-tickets",
@@ -1751,6 +1761,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "1-Day Passport ของ Tokyo DisneySea ผู้ใหญ่ ¥8,900–¥12,400 ตามวัน เปิดขายล่วงหน้า 2 เดือนเวลา 14:00 น. ตามเวลาญี่ปุ่น Fantasy Springs ไม่ต้องซื้อตั๋วเพิ่ม วันที่ถูกที่สุดคือ 6–8 ม.ค. 2027",
       "/th/guides/attractions/tokyo-disney-tickets":
         "บัตรทุกใบระบุวัน และไม่มีขายที่ประตู วิธีซื้อ และเลือกระหว่างแลนด์กับซี",
+      "/th/guides/attractions/tokyo-disney-hotels":
+        "โรงแรมรอบรีสอร์ต 25 แห่ง มีเพียงโรงแรมดิสนีย์ 6 แห่งที่ได้ Happy Entry (เข้าดิสนีย์แลนด์ก่อน 15 นาที) Official Hotel อยู่ในรีสอร์ต Partner Hotel อยู่ที่ชินอุรายาสุ (รถรับส่งประมาณ 15 นาที) พร้อมจุดจอดรถบัสลีมูซีนจากฮาเนดะและนาริตะ และการจองที่เปิดล่วงหน้า 4 เดือนเวลา 11:00 น.",
       "/th/guides/attractions/usj-tickets-express-pass":
         "ขายออนไลน์ทั้งหมด Super Nintendo World ต้องระบุเวลาเข้า และเลือก Express Pass 4／7／8",
       "/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets":

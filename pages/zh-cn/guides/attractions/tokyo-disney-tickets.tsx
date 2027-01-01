@@ -785,8 +785,8 @@ export default function CnTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
         {/* Added 12 Nov 2026: link to the English hotel guide (no translation yet). */}
         <p className={styles.bodyText}>
           正在挑选饭店的话，
-          <Link href="/guides/attractions/tokyo-disney-hotels" style={{ color: "var(--red)", fontWeight: 600 }}>
-            东京迪士尼饭店指南（英文）
+          <Link href="/zh-cn/guides/attractions/tokyo-disney-hotels" style={{ color: "var(--red)", fontWeight: 600 }}>
+            东京迪士尼饭店指南
           </Link>
           比较了迪士尼饭店、官方饭店和合作饭店前往园区的方式、“欢乐入园”，以及开放预订的时间（迪士尼饭店为 4 个月前）。
         </p>

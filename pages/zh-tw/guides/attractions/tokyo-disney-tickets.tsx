@@ -626,7 +626,7 @@ export default function ZhTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
               footnote={
                 <>
                   迪士尼飯店、官方飯店與各自開放訂房的時間，請看{" "}
-                  <Link href="/guides/attractions/tokyo-disney-hotels">東京迪士尼飯店指南（英文）</Link>。
+                  <Link href="/zh-tw/guides/attractions/tokyo-disney-hotels">東京迪士尼飯店指南</Link>。
                 </>
               }
             />
@@ -858,8 +858,8 @@ export default function ZhTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
         </div>
         <p className={styles.bodyText}>
           正在挑飯店的話，
-          <Link href="/guides/attractions/tokyo-disney-hotels" style={{ color: "var(--red)", fontWeight: 600 }}>
-            東京迪士尼飯店指南（英文）
+          <Link href="/zh-tw/guides/attractions/tokyo-disney-hotels" style={{ color: "var(--red)", fontWeight: 600 }}>
+            東京迪士尼飯店指南
           </Link>
           比較了迪士尼飯店、官方飯店和合作飯店前往園區的方式、「歡樂入園」，以及開放訂房的時間（迪士尼飯店為 4 個月前）。
         </p>

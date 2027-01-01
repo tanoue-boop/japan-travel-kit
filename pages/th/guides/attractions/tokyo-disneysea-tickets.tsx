@@ -301,8 +301,8 @@ export default function ThTokyoDisneySeaTicketsPage({ updated }: { updated: Page
               ตั๋วดิสนีย์แลนด์โตเกียว
             </Link>{" "}
             ส่วนที่พักสำหรับเข้าสวนแต่เช้าอยู่ใน{" "}
-            <Link href="/guides/attractions/tokyo-disney-hotels" hrefLang="en" style={linkStyle}>
-              โรงแรมโตเกียวดิสนีย์ (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/tokyo-disney-hotels" style={linkStyle}>
+              โรงแรมโตเกียวดิสนีย์
             </Link>
           </p>
         </section>
@@ -346,7 +346,7 @@ export default function ThTokyoDisneySeaTicketsPage({ updated }: { updated: Page
               footnote={
                 <>
                   Disney Hotels, Official Hotels และโรงแรมที่ให้สิทธิ์เข้า Tokyo DisneySea ก่อนเวลาเปิดปกติ เปรียบเทียบไว้ใน{" "}
-                  <Link href="/guides/attractions/tokyo-disney-hotels" hrefLang="en">โรงแรมโตเกียวดิสนีย์ (ภาษาอังกฤษ)</Link>
+                  <Link href="/th/guides/attractions/tokyo-disney-hotels">โรงแรมโตเกียวดิสนีย์</Link>
                 </>
               }
             />
@@ -466,7 +466,7 @@ export default function ThTokyoDisneySeaTicketsPage({ updated }: { updated: Page
         <Related
           items={[
             { href: "/th/guides/attractions/tokyo-disney-tickets", title: "ตั๋วดิสนีย์แลนด์โตเกียว (2026): บัตรระบุวัน และเลือกแลนด์หรือซี" },
-            { href: "/guides/attractions/tokyo-disney-hotels", title: "โรงแรมโตเกียวดิสนีย์ 2026: 16 แห่ง Disney, Official และ Partner (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/tokyo-disney-hotels", title: "โรงแรมโตเกียวดิสนีย์ 2026: เทียบ 16 แห่ง" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "แผนเที่ยวโตเกียว 3 วัน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-itinerary-with-kids", title: "แผนเที่ยวโตเกียวกับเด็ก (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น" },

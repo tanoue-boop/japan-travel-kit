@@ -1943,6 +1943,27 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "สนามบินคันไซไปเกียวโต 2026: HARUKA หรือรถบัส",
     thLabel: "สนามบินคันไซไปเกียวโต",
   },
+  // Added 2027-01-02 (task jtk-20270102-TR02): Tokyo Disney hotels (Klook Tokyo Disney Resort booking on 31 Dec;
+  // 593 GSC impressions in 28 days, the top untranslated page), next to each language's tokyo-disney-tickets and
+  // tokyo-disneysea-tickets. Titles lead with each market's phrasing, checked 2 Jan 2027: 도쿄 디즈니 호텔
+  // (fun-japan.jp/ko, Naver / Google Korea), 東京迪士尼飯店 (vivianexplore.tw, fun-japan.jp/tw, trvlogue.com/zh-Hant),
+  // 东京迪士尼酒店 (the Singapore / Malaysia word; fun-japan.jp/hk) and โรงแรมโตเกียวดิสนีย์ (fun-japan.jp/th).
+  // Category and hotel names follow the resort's own kr / tc / sc sites.
+  {
+    en: "/guides/attractions/tokyo-disney-hotels",
+    zhTw: "/zh-tw/guides/attractions/tokyo-disney-hotels",
+    zhTitle: "東京迪士尼飯店 2026：迪士尼、公認、好夥伴飯店 16 間",
+    zhLabel: "東京迪士尼飯店",
+    zhCn: "/zh-cn/guides/attractions/tokyo-disney-hotels",
+    zhCnTitle: "东京迪士尼酒店 2026：迪士尼、公认、好伙伴酒店 16 家",
+    zhCnLabel: "东京迪士尼酒店",
+    ko: "/ko/guides/attractions/tokyo-disney-hotels",
+    koTitle: "도쿄 디즈니 호텔 2026: 디즈니·오피셜·파트너 호텔 16곳",
+    koLabel: "도쿄 디즈니 호텔",
+    th: "/th/guides/attractions/tokyo-disney-hotels",
+    thTitle: "โรงแรมโตเกียวดิสนีย์ 2026: เทียบ 16 แห่ง",
+    thLabel: "โรงแรมโตเกียวดิสนีย์",
+  },
   // Added 2027-01-02 (task jtk-20270102-TR01): Osaka to Kyoto (Klook Kyoto→Shin-Osaka booking on 31 Dec;
   // the standard leg for Korean, Taiwanese, Hong Kong and Thai visitors; no edition yet), next to each
   // language's kansai-airport-to-kyoto and kansai-area-pass. Titles lead with each market's phrasing,

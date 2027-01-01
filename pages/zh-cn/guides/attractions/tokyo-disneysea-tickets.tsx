@@ -302,8 +302,8 @@ export default function ZhCnTokyoDisneySeaTicketsPage({ updated }: { updated: Pa
               东京迪士尼门票
             </Link>
             ，想早点入园的住宿选择请看{" "}
-            <Link href="/guides/attractions/tokyo-disney-hotels" hrefLang="en" style={linkStyle}>
-              东京迪士尼酒店（英文）
+            <Link href="/zh-cn/guides/attractions/tokyo-disney-hotels" style={linkStyle}>
+              东京迪士尼酒店
             </Link>
             。
           </p>
@@ -348,7 +348,7 @@ export default function ZhCnTokyoDisneySeaTicketsPage({ updated }: { updated: Pa
               footnote={
                 <>
                   迪士尼酒店、官方酒店，以及哪些酒店可以提前进入东京迪士尼海洋，请看{" "}
-                  <Link href="/guides/attractions/tokyo-disney-hotels" hrefLang="en">东京迪士尼酒店（英文）</Link>的比较。
+                  <Link href="/zh-cn/guides/attractions/tokyo-disney-hotels">东京迪士尼酒店</Link>的比较。
                 </>
               }
             />
@@ -471,7 +471,7 @@ export default function ZhCnTokyoDisneySeaTicketsPage({ updated }: { updated: Pa
         <Related
           items={[
             { href: "/zh-cn/guides/attractions/tokyo-disney-tickets", title: "东京迪士尼门票（2026）：迪士尼乐园与迪士尼海洋怎么选、怎么买" },
-            { href: "/guides/attractions/tokyo-disney-hotels", title: "东京迪士尼酒店 2026：16 家迪士尼、官方与合作酒店（英文）" },
+            { href: "/zh-cn/guides/attractions/tokyo-disney-hotels", title: "东京迪士尼酒店 2026：迪士尼、公认、好伙伴酒店 16 家" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "东京三天行程（英文）" },
             { href: "/guides/attractions/tokyo-itinerary-with-kids", title: "东京亲子行程（英文）" },
             { href: "/zh-cn/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格一览" },
