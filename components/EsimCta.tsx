@@ -146,7 +146,7 @@ const COPY: Record<Locale, Copy> = {
   "zh-tw": {
     topLabel: "日本行動上網",
     topLine: "首選 Simbye：{plan} {price} 起，輸入折扣碼 {code} 可享 {percent}% 折扣，折扣後價格為 {discounted}。",
-    topLowest: "這是我們查詢過的方案中價格最低的方案。",
+    topLowest: "這是我們查詢過的所有方案中最便宜的選擇。",
     networks: "Simbye 公布的日本電信網路：{networks}。",
     others: "其他選擇：",
     bottomHeading: "出發前的準備：日本行動上網",
@@ -161,7 +161,7 @@ const COPY: Record<Locale, Copy> = {
     orderLowest: "在我們確認過的方案中，Simbye 的價格最低",
     orderNetworks: "Simbye 標示涵蓋日本四家電信線路",
     insuranceName: "旅遊保險",
-    insuranceText: "SafetyWing Nomad Insurance 採訂閱制，無論出發前或旅途中皆可投保，兩種方案都沒有自負額。",
+    insuranceText: "SafetyWing Nomad Insurance 採訂閱制，無論是在出發前或旅途中，皆可投保，兩種方案都沒有自負額。",
     insuranceSki: "在正式開放的雪道上配戴安全帽進行雙板或單板滑雪，屬於保障範圍；在正式雪道以外的區域滑雪（off-piste）不在保障範圍內。",
     insuranceCta: "查看 SafetyWing 報價 →",
     insuranceMore: { href: "/zh-tw/guides/money/best-travel-insurance-japan", label: "比較保險公司" },

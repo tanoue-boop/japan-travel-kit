@@ -44,13 +44,13 @@ const COPY: Record<Locale, Copy> = {
   },
   "zh-tw": {
     lead: "購買方案：",
-    simbye: (c, p) => `Simbye：結帳時輸入折扣碼 ${c}，所有 eSIM 方案皆享 ${p}% 折扣。`,
+    simbye: (c, p) => `Simbye：結帳時輸入折扣碼 ${c}，所有 eSIM 方案皆可享有 ${p}% 折扣。`,
     simbyeCta: "使用折扣碼購買 Simbye →",
     klook: "Klook eSIM：可與其他 Klook 訂單一起管理，可在 Klook 選擇使用天數及流量方案。",
     klookCta: "查看 Klook eSIM →",
-    jw: (p) => `Japan Wireless eSIM：KDDI 5G 吃到飽，7 天 ${p}。`,
+    jw: (p) => `Japan Wireless eSIM：KDDI 5G 網路吃到飽，7 天 ${p}。`,
     jwCta: "查看 Japan Wireless eSIM →",
-    note: "以上為聯盟連結，您無須因此支付額外費用，我們可能獲得分潤。",
+    note: "以上為聯盟行銷連結，您無須因此支付額外費用，我們可能獲得分潤。",
   },
   "zh-cn": {
     lead: "购买套餐：",

@@ -64,7 +64,7 @@ const COPY: Record<Locale, Copy> = {
   },
   "zh-tw": {
     lead: "抵達日本後即可使用：",
-    jw: (p) => `Japan Wireless eSIM — KDDI 5G 吃到飽 7 天 ${p}；購買後立即收到 QR Code，抵達日本即可連線，無須身分驗證。`,
+    jw: (p) => `Japan Wireless eSIM — KDDI 5G 網路吃到飽，7 天 ${p}；購買後立即收到 QR Code，抵達日本即可連線，無須身分驗證。`,
     jwLink: "查看 Japan Wireless eSIM →",
     at: (h, n) => `Airport Taxi — 東京 23 區依目的地採固定費率收費，羽田 ${h} 起、成田 ${n} 起（含高速公路費）；前一天 18:00（日本時間）前免費取消。`,
     fromNarita: "成田出發 →",
