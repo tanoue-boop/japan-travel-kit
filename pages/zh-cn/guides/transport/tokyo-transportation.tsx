@@ -259,8 +259,8 @@ const copy: TokyoTransportationCopy = {
           日本交通卡 Suica 和 PASMO 攻略
         </Link>
         。非接触式 Visa 或 Mastercard 也能通过东京Metro 和都营的闸机，但不能通过 JR 东日本的闸机；各场所的答案请看
-        <Link href="/guides/money/contactless-payment-japan" hrefLang="en" style={linkStyle}>
-          日本可以用非接触式支付吗（英文）
+        <Link href="/zh-cn/guides/money/contactless-payment-japan" style={linkStyle}>
+          日本可以用非接触式支付吗
         </Link>
         。
       </>

@@ -376,7 +376,7 @@ const copy: WiseCardCopy = {
         实体 Suica 卡不行：JR 东日本表示 Suica 充值“只能使用现金”，Suica“无法使用信用卡充值”。iPhone 上的 Welcome Suica App 是例外：Wise 官方的
         <a href={WISE_SUICA_GUIDE_URL} {...X} style={LA}>Suica 使用指南</a>介绍了如何将 Wise 卡添加到 Apple 钱包，然后在 App 中点击“Top Up with Apple Pay”完成充值。{D.last}确认。押金、退款和充值方式请看本站的{" "}
         <Link href="/zh-cn/guides/transport/ic-cards-japan" style={LA}>日本交通 IC 卡</Link>攻略；哪些闸机支持直接刷银行卡进出站，请看{" "}
-        <Link href="/guides/money/contactless-payment-japan" hrefLang="en" style={LA}>日本非接触式支付指南{EN}</Link>。
+        <Link href="/zh-cn/guides/money/contactless-payment-japan" style={LA}>日本非接触式支付指南</Link>。
       </>
     ),
   },

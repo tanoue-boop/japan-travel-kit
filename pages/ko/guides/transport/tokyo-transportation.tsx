@@ -289,8 +289,8 @@ const copy: TokyoTransportationCopy = {
         </Link>
         에서 비교했습니다. 비접촉식 Visa나 Mastercard로도 도쿄 메트로와 도에이 개찰구는 통과할 수 있지만 JR 동일본 개찰구는
         통과할 수 없습니다. 교통수단별 이용 가능 여부는{" "}
-        <Link href="/guides/money/contactless-payment-japan" hrefLang="en" style={linkStyle}>
-          일본에서 비접촉식 카드를 쓸 수 있을까(영어)
+        <Link href="/ko/guides/money/contactless-payment-japan" style={linkStyle}>
+          일본에서 비접촉식 카드를 쓸 수 있을까
         </Link>
         에 있습니다.
       </>

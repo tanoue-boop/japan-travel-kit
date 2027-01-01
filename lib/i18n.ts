@@ -1943,6 +1943,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "สนามบินคันไซไปเกียวโต 2026: HARUKA หรือรถบัส",
     thLabel: "สนามบินคันไซไปเกียวโต",
   },
+  // Added 2027-01-02 (task jtk-20270102-TR03): Contactless payment in Japan (English page 1,128 GSC impressions
+  // in 28 days, the most-shown untranslated page), next to each language's ic-cards-japan and wise-card-japan.
+  // Titles lead with each market's phrasing, checked 2 Jan 2027: 일본 신용카드 터치결제 (fun-japan.jp/ko, card-gorilla),
+  // 信用卡感應支付 (fun-japan.jp/tw and /hk), 非接触式支付 (the zh-cn ic-cards-japan term; not 闪付) and
+  // จ่ายแบบแตะบัตร (fun-japan.jp/th, japan.travel/th).
+  {
+    en: "/guides/money/contactless-payment-japan",
+    zhTw: "/zh-tw/guides/money/contactless-payment-japan",
+    zhTitle: "日本信用卡感應支付可以用嗎？2026 地鐵、JR、超商",
+    zhLabel: "日本信用卡感應支付",
+    zhCn: "/zh-cn/guides/money/contactless-payment-japan",
+    zhCnTitle: "日本能用信用卡非接触式支付吗？2026 地铁、JR、便利店",
+    zhCnLabel: "日本信用卡非接触式支付",
+    ko: "/ko/guides/money/contactless-payment-japan",
+    koTitle: "일본 신용카드 터치결제 2026: 지하철·JR·편의점",
+    koLabel: "일본 신용카드 터치결제",
+    th: "/th/guides/money/contactless-payment-japan",
+    thTitle: "จ่ายแบบแตะบัตรญี่ปุ่น 2026: รถไฟ JR ร้านค้า",
+    thLabel: "จ่ายแบบแตะบัตรในญี่ปุ่น",
+  },
   // Added 2027-01-02 (task jtk-20270102-TR02): Tokyo Disney hotels (Klook Tokyo Disney Resort booking on 31 Dec;
   // 593 GSC impressions in 28 days, the top untranslated page), next to each language's tokyo-disney-tickets and
   // tokyo-disneysea-tickets. Titles lead with each market's phrasing, checked 2 Jan 2027: 도쿄 디즈니 호텔

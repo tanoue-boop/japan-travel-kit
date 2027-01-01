@@ -463,7 +463,7 @@ const copy: TravelCardCopy = {
       </>,
       <>
         <strong>計算範例（數字僅供說明，並非實際匯率）：</strong>一筆 ¥10,000 的帳單。按日圓按鈕會收 ¥10,000，由您的卡片以自己的匯率換算：Wise 是市場中間匯率，Monzo 或 Starling 是 Mastercard 匯率。本國貨幣按鈕則顯示一個固定金額，例如以美元或英鎊計 70.00，用的是刷卡機業者選定的匯率。如果您的卡片 App 會把同樣的 ¥10,000 換算成 67.00，相差的 3.00（約 4.5%）就是接受換匯的成本。在收銀台看不到卡片換算的金額，所以規則每次都一樣：按日圓按鈕。在感應支付的刷卡機上感應卡片時也一樣，可以感應付款的地方（包括電車）請看{" "}
-        <Link href="/guides/money/contactless-payment-japan" hrefLang="en" style={L}>日本的感應支付（英文）</Link>。
+        <Link href="/zh-tw/guides/money/contactless-payment-japan" style={L}>日本的感應支付</Link>。
       </>,
       <>
         從 2026 年 11 月 1 日起，購物時以日圓結帳更加重要，因為{" "}
@@ -529,7 +529,7 @@ const copy: TravelCardCopy = {
     { href: "/guides/money/atms-in-japan", title: "日本 ATM：外國卡與手續費 2026（英文）" },
     { href: "/zh-tw/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 差別與推薦" },
     { href: "/guides/money", title: "日本金錢與付款指南一覽（英文）" },
-    { href: "/guides/money/contactless-payment-japan", title: "日本的感應支付：地鐵、JR 與商店（英文）" },
+    { href: "/zh-tw/guides/money/contactless-payment-japan", title: "日本信用卡感應支付可以用嗎？2026 地鐵、JR、超商" },
   ],
 };
 

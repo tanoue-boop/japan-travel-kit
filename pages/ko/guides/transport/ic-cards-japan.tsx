@@ -868,8 +868,8 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
             전자화폐를 안내하고, 여러 전자화폐를 받는 코카콜라 자동판매기는 10종 카드를 모두 안내하며, 도쿄의 km 택시도 10종의 IC
             브랜드를 안내합니다. 다만 코카콜라는 받는 카드가 기기마다 다르다고 분명히 밝히고 있습니다. 신용카드로 같은
             결제를 할 수 있는 곳과 없는 곳은{" "}
-            <Link href="/guides/money/contactless-payment-japan" style={linkStyle}>
-              일본 비접촉식 결제 가이드(영어)
+            <Link href="/ko/guides/money/contactless-payment-japan" style={linkStyle}>
+              일본 비접촉식 결제 가이드
             </Link>
             에서 장소별로 정리했습니다.
           </p>
@@ -1314,8 +1314,8 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
             25일부터 54개 노선, 729개 역), 오사카 메트로, 난카이, 후쿠오카 시영 지하철의 개찰구를 통과할 수 있습니다. 하지만
             JR 동일본은 두 공식 목록 어디에도 없으므로 야마노테선과 나리타 익스프레스에는 여전히 교통카드나 승차권이
             필요합니다. 매장, 음식점, 호텔 결제는{" "}
-            <Link href="/guides/money/contactless-payment-japan" style={linkStyle}>
-              비접촉식 결제 가이드(영어)
+            <Link href="/ko/guides/money/contactless-payment-japan" style={linkStyle}>
+              비접촉식 결제 가이드
             </Link>
             를 보세요. 이 표는 개찰구만 다룹니다.
           </p>
@@ -1383,7 +1383,7 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
 
         <Related
           items={[
-            { href: "/guides/money/contactless-payment-japan", title: "일본에서 비접촉식 결제 카드를 쓸 수 있을까? 지하철, JR, 매장(영어)" },
+            { href: "/ko/guides/money/contactless-payment-japan", title: "일본 신용카드 터치결제 2026: 지하철·JR·편의점" },
             { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통비 2026: 하루 얼마? 지하철 180엔~·패스 비교" },
             { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24/48/72시간 가격 ¥1,000~" },
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: ¥820 vs 주유패스" },

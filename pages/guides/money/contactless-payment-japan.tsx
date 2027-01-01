@@ -10,6 +10,7 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import { wiseLink, WISE_CARD_URL, WISE_REL, WISE_VERIFIED } from "../../../lib/wise-links";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 // Klook's Suica listing — the purchase that was already on this page, URL unchanged.
 const SUICA_URL =
@@ -309,6 +310,7 @@ export default function ContactlessPaymentJapanPage({ updated }: { updated: Page
         <meta name="description" content={PAGE_DESCRIPTION} />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href={canonicalUrl} />
+        {hreflangLinks("/guides/money/contactless-payment-japan")}
         <meta property="og:title" content={PAGE_TITLE} />
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:description" content={PAGE_DESCRIPTION} />

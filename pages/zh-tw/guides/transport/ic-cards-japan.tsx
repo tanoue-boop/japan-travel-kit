@@ -818,8 +818,8 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
           </p>
           <p className={styles.bodyText}>
             出了車站，有 IC 標誌的商店也能付款。7-Eleven 將交通 IC 卡電子錢包與信用卡、條碼支付並列；可口可樂的多元支付販賣機列出全部 10 種卡；東京的 km 計程車也列出 10 種 IC 卡，不過可口可樂明確說明每台機器接受的卡不同。信用卡在哪些地方能做到同樣的事、哪些地方不行，請看{" "}
-            <Link href="/guides/money/contactless-payment-japan" style={linkStyle}>
-              日本感應支付指南（英文）
+            <Link href="/zh-tw/guides/money/contactless-payment-japan" style={linkStyle}>
+              日本感應支付指南
             </Link>
             ，依地點逐一整理。
           </p>
@@ -1175,8 +1175,8 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
           <h2 className={styles.sectionTitle}>Visa 卡可以感應支付，還需要交通 IC 卡嗎？</h2>
           <p className={styles.bodyText}>
             至少在東京需要。感應式 Visa 卡現在可以通過東京地下鐵、都營與另外 9 家關東鐵路（2026 年 3 月 25 日起共 54 條路線、729 個車站），以及大阪地下鐵、南海與福岡市地下鐵的驗票閘門，但 JR 東日本不在任何一份官方名單內，所以山手線與成田特快仍需要交通 IC 卡或車票。在商店、餐廳與飯店付款，請看{" "}
-            <Link href="/guides/money/contactless-payment-japan" style={linkStyle}>
-              感應支付指南（英文）
+            <Link href="/zh-tw/guides/money/contactless-payment-japan" style={linkStyle}>
+              感應支付指南
             </Link>
             ；這張表只談驗票閘門。
           </p>
@@ -1233,7 +1233,7 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
 
         <Related
           items={[
-            { href: "/guides/money/contactless-payment-japan", title: "日本可以用感應式信用卡嗎？地鐵、JR 與商店（英文）" },
+            { href: "/zh-tw/guides/money/contactless-payment-japan", title: "日本信用卡感應支付可以用嗎？2026 地鐵、JR、超商" },
             { href: "/zh-tw/guides/transport/tokyo-transportation", title: "東京交通攻略 2026：地鐵、JR、交通卡與東京地鐵券，每天交通費比較" },
             { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24/48/72小時價格 ¥1,000起" },
             { href: "/zh-tw/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：¥820 划算嗎？vs 大阪周遊卡" },

@@ -512,7 +512,7 @@ const copy: TravelCardCopy = {
         ซึ่งแปลงที่อัตราที่ผู้ให้บริการเครื่องเลือก ถ้าแอปบัตรของคุณจะแปลง ¥10,000 เดียวกันเป็น 67.00 ส่วนต่าง 3.00 หรือประมาณ 4.5% คือต้นทุนของการยอมรับการแปลง
         คุณมองไม่เห็นตัวเลขของบัตรที่จุดชำระเงิน กฎจึงเหมือนเดิมทุกครั้ง คือเลือกตัวเลือกเงินเยน การแตะบัตรที่เครื่องชำระเงินแบบไร้สัมผัสก็เช่นกัน ดูว่าแตะจ่ายได้ที่ไหนบ้าง
         รวมถึงรถไฟ ที่{" "}
-        <Link href="/guides/money/contactless-payment-japan" hrefLang="en" style={L}>แตะบัตรจ่ายในญี่ปุ่น (ภาษาอังกฤษ)</Link>
+        <Link href="/th/guides/money/contactless-payment-japan" style={L}>แตะบัตรจ่ายในญี่ปุ่น</Link>
       </>,
       <>
         ตั้งแต่ 1 พฤศจิกายน 2026 การจ่ายเป็นเงินเยนยิ่งสำคัญในวันช้อปปิ้ง เพราะ{" "}
@@ -580,7 +580,7 @@ const copy: TravelCardCopy = {
     { href: "/guides/money/atms-in-japan", title: "ATM ในญี่ปุ่น: บัตรที่ออกในต่างประเทศและค่าธรรมเนียม 2026 (ภาษาอังกฤษ)" },
     { href: "/th/guides/transport/ic-cards-japan", title: "บัตร Suica PASMO ICOCA TOICA ต่างกันยังไง: บัตร IC ญี่ปุ่น 2026" },
     { href: "/guides/money", title: "คู่มือเงินและการชำระเงินในญี่ปุ่นทั้งหมด (ภาษาอังกฤษ)" },
-    { href: "/guides/money/contactless-payment-japan", title: "แตะบัตรจ่ายในญี่ปุ่น: รถไฟใต้ดิน JR และร้านค้า (ภาษาอังกฤษ)" },
+    { href: "/th/guides/money/contactless-payment-japan", title: "จ่ายแบบแตะบัตรญี่ปุ่น 2026: รถไฟ JR ร้านค้า" },
   ],
 };
 

@@ -498,7 +498,7 @@ const copy: TravelCardCopy = {
       <>
         <strong>계산 예시(설명용 숫자이며 실제 환율이 아닙니다):</strong> ¥10,000 결제. 엔화 버튼을 누르면 ¥10,000이 청구되고 카드에 적용되는 환율로 결제 금액이 환산됩니다. Wise는 매매기준율, Monzo와 Starling은 Mastercard 환율입니다. 자국 통화 버튼에는 단말기 운영사가 고른 환율로 환산된 고정 금액, 예를 들어 달러나 파운드로 70.00이 표시됩니다. 카드 앱에서 같은 ¥10,000을 환산한 금액이 67.00이라면 그 차이 3.00, 약 4.5%가 자국 통화 결제(DCC)를 선택했을 때의 추가 비용입니다. 계산대에서는 카드 환율로 환산한 금액을 확인할 수 없으므로 규칙은 늘 같습니다. 엔화 버튼을
         누르세요. 비접촉식 결제 단말기에 카드를 댈 때도 마찬가지입니다. 열차를 포함해 비접촉 결제를 이용할 수 있는 곳은{" "}
-        <Link href="/guides/money/contactless-payment-japan" hrefLang="en" style={L}>일본의 비접촉식 결제(영어)</Link>를 보세요.
+        <Link href="/ko/guides/money/contactless-payment-japan" style={L}>일본의 비접촉식 결제</Link>를 보세요.
       </>,
       <>
         2026년 11월 1일부터는 쇼핑하는 날 엔화 결제가 더 중요합니다.{" "}
@@ -565,7 +565,7 @@ const copy: TravelCardCopy = {
     { href: "/guides/money/atms-in-japan", title: "일본 ATM: 해외 발급 카드와 수수료 2026(영어)" },
     { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 추천 2026: 스이카·파스모·이코카" },
     { href: "/guides/money", title: "일본 화폐·결제 가이드 전체(영어)" },
-    { href: "/guides/money/contactless-payment-japan", title: "일본의 비접촉식 결제: 지하철, JR, 매장(영어)" },
+    { href: "/ko/guides/money/contactless-payment-japan", title: "일본 신용카드 터치결제 2026: 지하철·JR·편의점" },
   ],
 };
 

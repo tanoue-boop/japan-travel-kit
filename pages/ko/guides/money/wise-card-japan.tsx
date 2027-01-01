@@ -410,7 +410,7 @@ const copy: WiseCardCopy = {
         <a href={WISE_SUICA_GUIDE_URL} {...X} style={LA}>Suica 가이드</a>는 Wise 카드를 Apple 지갑에 추가한 뒤 앱에서 &ldquo;Apple Pay로
         충전&rdquo;을 누르는 과정을 설명합니다. {D.last} 확인. 보증금, 환불, 충전 방법은{" "}
         <Link href="/ko/guides/transport/ic-cards-japan" style={LA}>일본 교통카드</Link> 가이드에, 일반 카드를 갖다 대면 열리는 개찰구는{" "}
-        <Link href="/guides/money/contactless-payment-japan" hrefLang="en" style={LA}>일본 비접촉식 결제 가이드{EN}</Link>에 정리했습니다.
+        <Link href="/ko/guides/money/contactless-payment-japan" style={LA}>일본 비접촉식 결제 가이드</Link>에 정리했습니다.
       </>
     ),
   },

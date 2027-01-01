@@ -820,8 +820,8 @@ export default function ThIcCardsJapanPage({ updated }: { updated: PageUpdated }
           </p>
           <p className={styles.bodyText}>
             นอกจากใช้ชำระค่าโดยสารแล้ว ยังใช้บัตรชำระเงินที่ร้านค้าที่มีเครื่องหมาย IC ได้ด้วย 7-Eleven ระบุการชำระเงินด้วยบัตร IC ควบคู่กับบัตรเครดิตและการสแกนจ่าย ตู้จำหน่ายเครื่องดื่มอัตโนมัติแบบ multi-money ของ Coca-Cola ระบุว่ารองรับบัตรทั้ง 10 ประเภท และ km Taxi ในโตเกียวก็ระบุบัตร IC 10 แบรนด์ แต่ Coca-Cola ระบุชัดว่าแต่ละเครื่องรับบัตรต่างกัน บัตรเครดิตใช้แทนได้ที่ไหนและที่ไหนใช้ไม่ได้ ดูได้ในคู่มือ{" "}
-            <Link href="/guides/money/contactless-payment-japan" style={linkStyle}>
-              การแตะบัตรจ่ายเงินในญี่ปุ่น (ภาษาอังกฤษ)
+            <Link href="/th/guides/money/contactless-payment-japan" style={linkStyle}>
+              การแตะบัตรจ่ายเงินในญี่ปุ่น
             </Link>{" "}
             แยกตามสถานที่
           </p>
@@ -1189,8 +1189,8 @@ export default function ThIcCardsJapanPage({ updated }: { updated: PageUpdated }
           <h2 className={styles.sectionTitle}>เมื่อใช้บัตร Visa แบบแตะจ่ายได้แล้ว ยังจำเป็นต้องมีบัตร IC ไหม</h2>
           <p className={styles.bodyText}>
             ต้องมี อย่างน้อยในโตเกียว ตอนนี้สามารถใช้บัตร Visa แบบไร้สัมผัสแตะผ่านประตูตรวจตั๋วของ Tokyo Metro, Toei และผู้ให้บริการรถไฟในภูมิภาคคันโตอีก 9 ราย (54 สาย 729 สถานี ตั้งแต่ 25 มี.ค. 2026) รวมถึง Osaka Metro, Nankai และรถไฟใต้ดินเมืองฟุกุโอกะได้ แต่ JR East ไม่ปรากฏในรายชื่อผู้ให้บริการอย่างเป็นทางการทั้งสองรายการ รถไฟสายยามาโนเตะ (Yamanote Line) และ Narita Express จึงยังต้องใช้บัตร IC หรือตั๋ว การจ่ายเงินในร้านค้า ร้านอาหาร และโรงแรม ดูที่{" "}
-            <Link href="/guides/money/contactless-payment-japan" style={linkStyle}>
-              คู่มือการแตะบัตรจ่ายเงิน (ภาษาอังกฤษ)
+            <Link href="/th/guides/money/contactless-payment-japan" style={linkStyle}>
+              คู่มือการแตะบัตรจ่ายเงิน
             </Link>{" "}
             ตารางนี้เปรียบเทียบการใช้บัตรที่ประตูตรวจตั๋วเท่านั้น
           </p>
@@ -1247,7 +1247,7 @@ export default function ThIcCardsJapanPage({ updated }: { updated: PageUpdated }
 
         <Related
           items={[
-            { href: "/guides/money/contactless-payment-japan", title: "แตะบัตรจ่ายเงินในญี่ปุ่นได้ไหม: รถไฟใต้ดิน JR และร้านค้า (ภาษาอังกฤษ)" },
+            { href: "/th/guides/money/contactless-payment-japan", title: "จ่ายแบบแตะบัตรญี่ปุ่น 2026: รถไฟ JR ร้านค้า" },
             { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },
             { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: พาส 24/48/72 ชม. ราคา ¥1,000–¥2,000" },
             { href: "/th/guides/transport/osaka-metro-pass", title: "ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },

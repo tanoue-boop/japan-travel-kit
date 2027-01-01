@@ -268,7 +268,7 @@ const copy: YenCopy = {
     para: (
       <>
         不能。银行卡“在全国普遍可以使用”（JNTO），但寺院门票、小餐厅、路边摊、投币式储物柜、地方公交车与乡村的店家仍要求现金或 IC 卡。JNTO 自己的建议是“随时带一些现金”。下面一览哪里需要现金、哪里刷卡就够；哪些检票口与商店可以非接触式支付，见
-        <Link href="/guides/money/contactless-payment-japan" hrefLang="en" style={L}>日本非接触式支付（英文）</Link>：
+        <Link href="/zh-cn/guides/money/contactless-payment-japan" style={L}>日本非接触式支付</Link>：
       </>
     ),
     glanceHeaders: ["场景", "现金", "银行卡或 IC 卡"],

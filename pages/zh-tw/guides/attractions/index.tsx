@@ -201,6 +201,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/money/currency-exchange-japan",
       "/zh-tw/guides/money/wise-vs-revolut-japan",
       "/zh-tw/guides/money/wise-card-japan",
+      "/zh-tw/guides/money/contactless-payment-japan",
       "/zh-tw/guides/money/best-travel-card-japan",
       "/zh-tw/guides/money/how-much-yen-to-bring-japan",
     ],
@@ -419,6 +420,8 @@ const BLURBS: Record<string, string> = {
     "Wise vs Revolut 日本旅遊比較：刷卡與週末消費選 Wise（中間匯率、換匯手續費 0.24% 起，未列出週末加收費用）；常領現金選 Revolut（超過免費額度收 2%，英國 Wise 卡為 2.69%）。ATM 每月免費額度 Wise 250 GBP、Revolut Standard £200 或 5 次，日本帳戶皆為 ¥25,000；另列 7-Eleven ATM 與 Apple Pay。",
   "/zh-tw/guides/money/wise-card-japan":
     "Wise 卡在日本好用嗎：7-Eleven（Seven 銀行）ATM 每次最多提領 ¥100,000，日本郵政銀行 ATM ¥50,000（另收每次 ¥220）。每月 250 GBP、EUR 或 USD（澳洲 400 AUD）以內免費，之後收 2.69%；刷卡以中間匯率換匯約 0.4%，日幣餘額付款免費。實體 Suica 只能用現金儲值。",
+  "/zh-tw/guides/money/contactless-payment-japan":
+    "日本信用卡感應支付：超商與大型連鎖店可用感應式 Visa、Mastercard、JCB、Amex；2026 年 3 月 25 日起，關東 11 家鐵路 729 個車站（含東京地下鐵全線與都營）的驗票閘門可直接感應信用卡，JR 東日本不行。東京地下鐵售票機不能用信用卡買一般車票；寺廟、路邊攤與公車仍需日圓或交通 IC 卡。",
   "/zh-tw/guides/money/best-travel-card-japan":
     "日本旅遊信用卡推薦：多數旅客選 Wise，以中間匯率換匯，ATM 每月免費提領澳洲 400 AUD、英國 250 GBP、美國 250 USD；英國選 Starling（海外刷卡與提領不收自家手續費），美國再加一張免國外交易服務費的信用卡。另列日本 ATM 手續費（日本郵政銀行每次 ¥220）與以日圓結帳的理由。",
   "/zh-tw/guides/money/how-much-yen-to-bring-japan":

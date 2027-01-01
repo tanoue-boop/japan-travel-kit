@@ -311,7 +311,7 @@ const copy: YenCopy = {
         아니요. 카드는 &ldquo;전국에서 대체로 사용할 수 있지만&rdquo;(JNTO), 사찰 입장료, 작은 식당, 노점, 코인 로커, 지역 버스, 지방
         업소는 아직 현금이나 IC 카드를 요구합니다. JNTO는 &ldquo;항상 현금을 어느 정도 가지고 다니라&rdquo;고 안내합니다. 현금이 필요한
         곳과 카드로 충분한 곳을 한눈에 정리했으며, 어떤 개찰구와 매장에서 카드를 대서 결제할 수 있는지는{" "}
-        <Link href="/guides/money/contactless-payment-japan" hrefLang="en" style={L}>일본의 비접촉식 결제(영어)</Link>를 보세요.
+        <Link href="/ko/guides/money/contactless-payment-japan" style={L}>일본의 비접촉식 결제</Link>를 보세요.
       </>
     ),
     glanceHeaders: ["상황", "현금", "카드 또는 IC 카드"],

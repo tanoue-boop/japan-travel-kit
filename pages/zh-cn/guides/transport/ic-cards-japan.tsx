@@ -880,8 +880,8 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
           </p>
           <p className={styles.bodyText}>
             出了车站，有 IC 标志的商店也能付款。7-Eleven 把交通卡电子钱包与信用卡、扫码支付并列；可口可乐的多元支付售货机列出全部 10 种卡；东京的 km 出租车也列出 10 种 IC 卡，不过可口可乐明确说明每台机器接受的卡不同。银行卡在哪些地方能做到同样的事、哪些地方不行，请看{" "}
-            <Link href="/guides/money/contactless-payment-japan" style={linkStyle}>
-              日本非接触式支付指南（英文）
+            <Link href="/zh-cn/guides/money/contactless-payment-japan" style={linkStyle}>
+              日本非接触式支付指南
             </Link>
             ，按地点逐一整理。
           </p>
@@ -1233,8 +1233,8 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
           <h2 className={styles.sectionTitle}>Visa 卡支持非接触式支付的话，还需要交通卡吗？</h2>
           <p className={styles.bodyText}>
             至少在东京需要。支持非接触式支付的 Visa 卡现在可以通过东京地铁、都营与另外 9 家关东铁路（2026 年 3 月 25 日起共 54 条线路、729 个车站），以及大阪地铁、南海与福冈市地铁的闸机，但 JR 东日本不在任何一份官方名单内，所以山手线与成田特快仍需要交通卡或车票。在商店、餐厅与酒店付款，请看{" "}
-            <Link href="/guides/money/contactless-payment-japan" style={linkStyle}>
-              非接触式支付指南（英文）
+            <Link href="/zh-cn/guides/money/contactless-payment-japan" style={linkStyle}>
+              非接触式支付指南
             </Link>
             ；这张表只谈闸机。
           </p>
@@ -1291,7 +1291,7 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
 
         <Related
           items={[
-            { href: "/guides/money/contactless-payment-japan", title: "日本可以使用非接触式支付银行卡吗？地铁、JR 与商店（英文）" },
+            { href: "/zh-cn/guides/money/contactless-payment-japan", title: "日本能用信用卡非接触式支付吗？2026 地铁、JR、便利店" },
             { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },
             { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24/48/72小时价格 ¥1,000起" },
             { href: "/zh-cn/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：¥820 划算吗？vs 大阪周游卡" },

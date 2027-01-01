@@ -268,7 +268,7 @@ const copy: YenCopy = {
     para: (
       <>
         不行。信用卡「在全國普遍可以使用」（JNTO），但寺院門票、小餐廳、路邊攤、投幣式置物櫃、地方公車與鄉下的店家仍要求現金或 IC 卡。JNTO 自己的建議是「隨時帶一些現金」。以下一覽哪裡需要現金、哪裡刷卡就夠；哪些驗票閘門與店家可以感應付款，請見
-        <Link href="/guides/money/contactless-payment-japan" hrefLang="en" style={L}>日本感應支付（英文）</Link>：
+        <Link href="/zh-tw/guides/money/contactless-payment-japan" style={L}>日本感應支付</Link>：
       </>
     ),
     glanceHeaders: ["情境", "現金", "信用卡或 IC 卡"],

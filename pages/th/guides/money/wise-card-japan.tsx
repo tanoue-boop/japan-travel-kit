@@ -411,7 +411,7 @@ const copy: WiseCardCopy = {
         <a href={WISE_SUICA_GUIDE_URL} {...X} style={LA}>คู่มือ Suica</a> ของ Wise อธิบายขั้นตอนเพิ่มบัตร Wise ใน Apple Wallet แล้วแตะ &ldquo;Top Up
         with Apple Pay&rdquo; ในแอป ตรวจสอบเมื่อ {D.last} เงินมัดจำ การคืนเงิน และวิธีเติมเงินอยู่ใน{" "}
         <Link href="/th/guides/transport/ic-cards-japan" style={LA}>คู่มือบัตร IC ญี่ปุ่น</Link> ส่วนประตูตรวจตั๋วที่ผ่านได้ด้วยการแตะบัตรแบบไร้สัมผัสอยู่ใน{" "}
-        <Link href="/guides/money/contactless-payment-japan" hrefLang="en" style={LA}>คู่มือการจ่ายแบบไร้สัมผัสในญี่ปุ่น{EN}</Link>
+        <Link href="/th/guides/money/contactless-payment-japan" style={LA}>คู่มือการจ่ายแบบไร้สัมผัสในญี่ปุ่น</Link>
       </>
     ),
   },

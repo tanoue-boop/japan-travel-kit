@@ -263,8 +263,8 @@ const copy: TokyoTransportationCopy = {
           日本交通卡 Suica vs PASMO 攻略
         </Link>
         。感應式 Visa 或 Mastercard 也能通過東京Metro 和都營的驗票閘門，但不能通過 JR 東日本的閘門；各類場所是否能用感應付款，請看
-        <Link href="/guides/money/contactless-payment-japan" hrefLang="en" style={linkStyle}>
-          日本可以用感應式信用卡嗎（英文）
+        <Link href="/zh-tw/guides/money/contactless-payment-japan" style={linkStyle}>
+          日本可以用感應式信用卡嗎
         </Link>
         。
       </>

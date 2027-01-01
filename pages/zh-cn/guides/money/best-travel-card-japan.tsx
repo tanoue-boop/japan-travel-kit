@@ -462,7 +462,7 @@ const copy: TravelCardCopy = {
       </>,
       <>
         <strong>计算示例（数字仅作说明，并非实际汇率）：</strong>一笔 ¥10,000 的账单。选择日元结算，交易金额即为 ¥10,000，由你的卡按自己的汇率换算：Wise 是市场中间汇率，Monzo 或 Starling 是 Mastercard 汇率。本国货币按钮则显示一个固定金额，例如以美元或英镑计 70.00，用的是刷卡机运营商选定的汇率。如果你的卡 App 会把同样的 ¥10,000 换算成 67.00，相差的 3.00（约 4.5%）就是接受换汇的成本。在收银台看不到卡换算的金额，所以规则每次都一样：按日元按钮。在非接触式支付的刷卡机上感应刷卡时也一样，可以使用非接触式支付的地方（包括电车）请看{" "}
-        <Link href="/guides/money/contactless-payment-japan" hrefLang="en" style={L}>日本的非接触式支付（英文）</Link>。
+        <Link href="/zh-cn/guides/money/contactless-payment-japan" style={L}>日本的非接触式支付</Link>。
       </>,
       <>
         从 2026 年 11 月 1 日起，购物时用日元结账更加重要，因为{" "}
@@ -528,7 +528,7 @@ const copy: TravelCardCopy = {
     { href: "/guides/money/atms-in-japan", title: "日本 ATM：外国卡与手续费 2026（英文）" },
     { href: "/zh-cn/guides/transport/ic-cards-japan", title: "ICOCA 退卡手续费 ¥220？关西机场怎么退｜日本交通卡 2026" },
     { href: "/guides/money", title: "日本货币与付款指南一览（英文）" },
-    { href: "/guides/money/contactless-payment-japan", title: "日本的非接触式支付：地铁、JR 与商店（英文）" },
+    { href: "/zh-cn/guides/money/contactless-payment-japan", title: "日本能用信用卡非接触式支付吗？2026 地铁、JR、便利店" },
   ],
 };
 

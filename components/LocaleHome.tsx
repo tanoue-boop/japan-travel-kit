@@ -278,6 +278,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/money/currency-exchange-japan",
           "/zh-tw/guides/money/wise-vs-revolut-japan",
           "/zh-tw/guides/money/wise-card-japan",
+          "/zh-tw/guides/money/contactless-payment-japan",
           "/zh-tw/guides/money/best-travel-card-japan",
           "/zh-tw/guides/money/how-much-yen-to-bring-japan",
         ],
@@ -510,6 +511,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Wise vs Revolut 日本旅遊比較：刷卡與週末消費選 Wise（中間匯率、換匯手續費 0.24% 起，未列出週末加收費用）；常領現金選 Revolut（超過免費額度收 2%，英國 Wise 卡為 2.69%）。ATM 每月免費額度 Wise 250 GBP、Revolut Standard £200 或 5 次，日本帳戶皆為 ¥25,000；另列 7-Eleven ATM 與 Apple Pay。",
       "/zh-tw/guides/money/wise-card-japan":
         "Wise 卡在日本好用嗎：7-Eleven（Seven 銀行）ATM 每次最多提領 ¥100,000，日本郵政銀行 ATM ¥50,000（另收每次 ¥220）。每月 250 GBP、EUR 或 USD（澳洲 400 AUD）以內免費，之後收 2.69%；刷卡以中間匯率換匯約 0.4%，日幣餘額付款免費。實體 Suica 只能用現金儲值。",
+      "/zh-tw/guides/money/contactless-payment-japan":
+        "日本信用卡感應支付：超商與大型連鎖店可用感應式 Visa、Mastercard、JCB、Amex；2026 年 3 月 25 日起，關東 11 家鐵路 729 個車站（含東京地下鐵全線與都營）的驗票閘門可直接感應信用卡，JR 東日本不行。東京地下鐵售票機不能用信用卡買一般車票；寺廟、路邊攤與公車仍需日圓或交通 IC 卡。",
       "/zh-tw/guides/money/best-travel-card-japan":
         "日本旅遊信用卡推薦：多數旅客選 Wise，以中間匯率換匯，ATM 每月免費提領澳洲 400 AUD、英國 250 GBP、美國 250 USD；英國選 Starling（海外刷卡與提領不收自家手續費），美國再加一張免國外交易服務費的信用卡。另列日本 ATM 手續費（日本郵政銀行每次 ¥220）與以日圓結帳的理由。",
       "/zh-tw/guides/money/how-much-yen-to-bring-japan":
@@ -719,6 +722,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/money/currency-exchange-japan",
           "/zh-cn/guides/money/wise-vs-revolut-japan",
           "/zh-cn/guides/money/wise-card-japan",
+          "/zh-cn/guides/money/contactless-payment-japan",
           "/zh-cn/guides/money/best-travel-card-japan",
           "/zh-cn/guides/money/how-much-yen-to-bring-japan",
         ],
@@ -951,6 +955,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Wise 和 Revolut 哪个好：刷卡和周末消费选 Wise（中间汇率、换汇手续费 0.24% 起，没有列出周末加收费用）；经常取现选 Revolut（超出免费额度收 2%，英国 Wise 卡为 2.69%）。ATM 每月免费额度 Wise 250 GBP、Revolut Standard £200 或 5 次，日本账户都是 ¥25,000；另列 7-Eleven ATM 和 Apple Pay。",
       "/zh-cn/guides/money/wise-card-japan":
         "Wise 卡在日本能用吗：7-Eleven（Seven 银行）ATM 每次最多取现 ¥100,000，日本邮储银行 ATM ¥50,000（另收每次 ¥220）。每月 250 GBP、EUR 或 USD（澳大利亚 400 AUD）以内免费，之后收 2.69%；刷卡按中间汇率换汇约 0.4%，日元余额付款免费。实体 Suica 只能用现金充值。",
+      "/zh-cn/guides/money/contactless-payment-japan":
+        "日本信用卡非接触式支付：便利店和大型连锁店可用非接触式 Visa、Mastercard、JCB、Amex；2026 年 3 月 25 日起，关东 11 家铁路 729 个车站（含东京地铁全线和都营）的闸机可以直接拍卡，JR 东日本不行。东京地铁售票机不能用信用卡买普通车票；寺庙、路边摊和公交车仍需日元或交通卡。",
       "/zh-cn/guides/money/best-travel-card-japan":
         "日本旅游银行卡推荐：多数游客选 Wise，按中间汇率换汇，ATM 每月免费取现澳大利亚 400 AUD、英国 250 GBP、美国 250 USD；英国选 Starling（境外消费和取现不收自家手续费），美国再加一张免境外交易手续费的信用卡。另列新加坡、马来西亚账户的额度和日本 ATM 手续费（日本邮政银行每次 ¥220）。",
       "/zh-cn/guides/money/how-much-yen-to-bring-japan":
@@ -1124,6 +1130,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/money/currency-exchange-japan",
           "/ko/guides/money/wise-vs-revolut-japan",
           "/ko/guides/money/wise-card-japan",
+          "/ko/guides/money/contactless-payment-japan",
           "/ko/guides/money/best-travel-card-japan",
           "/ko/guides/money/how-much-yen-to-bring-japan",
           "/ko/guides/transport/new-chitose-airport-to-sapporo",
@@ -1392,6 +1399,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "와이즈 레볼루트 비교: 카드 결제와 주말 결제는 Wise(중간 환율, 환전 수수료 0.24%부터, 주말 추가 수수료 기재 없음), 현금 인출이 많으면 Revolut(무료 한도 초과 시 2%, 영국 Wise 카드는 2.69%)이 낫습니다. 월 무료 ATM 한도는 Wise 250 GBP, Revolut Standard £200 또는 5회이며 일본 계좌는 둘 다 ¥25,000입니다. 세븐일레븐 ATM과 Apple Pay도 정리했습니다.",
       "/ko/guides/money/wise-card-japan":
         "와이즈 카드 일본: 세븐일레븐(세븐은행) ATM에서 1회 ¥100,000, 유초은행 ATM에서 ¥50,000(1회 ¥220 별도)까지 출금할 수 있습니다. 월 250 GBP, EUR 또는 USD(호주 400 AUD)까지 무료, 이후 2.69%이며 카드 결제는 중간 환율에 약 0.4%, 엔화 잔액 결제는 무료입니다. 실물 Suica는 현금으로만 충전할 수 있습니다.",
+      "/ko/guides/money/contactless-payment-japan":
+        "일본 신용카드 터치결제: 편의점과 대형 체인점은 비접촉식 Visa·Mastercard·JCB·Amex를 받고, 2026년 3월 25일부터 도쿄 메트로 전 노선과 도에이를 포함한 간토 11개 철도 729개 역의 개찰구도 카드로 통과할 수 있습니다. JR 동일본 개찰구는 안 되고, 도쿄 메트로 발매기에서는 신용카드로 일반 승차권을 살 수 없습니다. 사찰·노점·버스는 엔화나 교통카드가 필요합니다.",
       "/ko/guides/money/best-travel-card-japan":
         "일본 여행 카드 추천: 대부분은 Wise로, 중간 환율에 ATM 현금 인출이 호주 월 400 AUD, 영국 250 GBP, 미국 250 USD까지 무료입니다. 영국은 Starling(해외 결제·인출 자체 수수료 없음), 미국은 해외 결제 수수료 없는 신용카드를 더합니다. 일본 ATM 수수료(유초은행 1회 ¥220)와 엔화로 결제해야 하는 이유도 정리했습니다.",
       "/ko/guides/money/how-much-yen-to-bring-japan":
@@ -1555,6 +1564,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/money/currency-exchange-japan",
           "/th/guides/money/wise-vs-revolut-japan",
           "/th/guides/money/wise-card-japan",
+          "/th/guides/money/contactless-payment-japan",
           "/th/guides/money/best-travel-card-japan",
           "/th/guides/money/how-much-yen-to-bring-japan",
           "/th/guides/transport/new-chitose-airport-to-sapporo",
@@ -1819,6 +1829,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Wise กับ Revolut ญี่ปุ่น: รูดบัตรและใช้จ่ายช่วงสุดสัปดาห์ใช้ Wise (อัตรากลาง ค่าธรรมเนียมแลกเงินเริ่มต้น 0.24% ไม่ได้ระบุค่าธรรมเนียมเพิ่มสุดสัปดาห์) กดเงินสดเยอะใช้ Revolut (เกินโควต้าเก็บ 2% เทียบกับ 2.69% ของบัตร Wise จากอังกฤษ) โควต้ากด ATM ฟรีต่อเดือน Wise 250 GBP, Revolut Standard £200 หรือ 5 ครั้ง บัญชีญี่ปุ่น ¥25,000 ทั้งคู่ พร้อมตู้ ATM 7-Eleven และ Apple Pay",
       "/th/guides/money/wise-card-japan":
         "บัตร Wise ใช้ที่ญี่ปุ่นได้ไหม: กดเงินที่ตู้ ATM 7-Eleven (Seven Bank) ได้ครั้งละ ¥100,000 และ Japan Post Bank ¥50,000 (เก็บเพิ่ม ¥220 ต่อครั้ง) ฟรีเดือนละ 250 GBP, EUR หรือ USD (ออสเตรเลีย 400 AUD) เกินแล้ว 2.69% รูดบัตรแลกที่อัตรากลางประมาณ 0.4% จ่ายจากยอดเงินเยนฟรี Suica แบบการ์ดเติมเงินได้ด้วยเงินสดเท่านั้น",
+      "/th/guides/money/contactless-payment-japan":
+        "จ่ายแบบแตะบัตรในญี่ปุ่น: ร้านสะดวกซื้อและร้านเครือใหญ่รับ Visa, Mastercard, JCB, Amex แบบแตะจ่าย ตั้งแต่ 25 มีนาคม 2026 ใช้บัตรผ่านประตูตรวจตั๋วได้ที่ 729 สถานีของรถไฟ 11 รายในคันโต รวมทุกสายของ Tokyo Metro และ Toei แต่ประตู JR East ใช้ไม่ได้ เครื่องขายตั๋ว Tokyo Metro ไม่ขายตั๋วธรรมดาด้วยบัตรเครดิต วัด แผงลอย และรถบัสยังต้องใช้เงินเยนหรือบัตร IC",
       "/th/guides/money/best-travel-card-japan":
         "บัตรเที่ยวญี่ปุ่น บัตรไหนดี: ส่วนใหญ่ใช้ Wise ซึ่งแลกเงินที่อัตรากลางและกด ATM ฟรีเดือนละ 400 AUD (ออสเตรเลีย) 250 GBP (อังกฤษ) หรือ 250 USD (อเมริกา) จากอังกฤษใช้ Starling จากอเมริกาเพิ่มบัตรเครดิตที่ไม่มีค่าธรรมเนียมธุรกรรมต่างประเทศ พร้อมค่าธรรมเนียม ATM ญี่ปุ่น (Japan Post Bank ¥220 ต่อครั้ง) และเหตุผลที่ควรจ่ายเป็นเงินเยน",
       "/th/guides/money/how-much-yen-to-bring-japan":

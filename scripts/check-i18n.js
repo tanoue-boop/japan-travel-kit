@@ -969,6 +969,15 @@ const SEARCH_TERMS = {
   // Tokyo Disney hotels (2 Jan 2027, TR02): 도쿄 디즈니 호텔 (fun-japan.jp/ko, Naver / Google Korea),
   // 東京迪士尼飯店 (vivianexplore.tw, fun-japan.jp/tw), 东京迪士尼酒店 (Singapore / Malaysia wording),
   // โรงแรมโตเกียวดิสนีย์ (fun-japan.jp/th).
+  // Contactless payment (2 Jan 2027, TR03): 일본 신용카드 터치결제 (fun-japan.jp/ko, card-gorilla),
+  // 信用卡感應支付 (fun-japan.jp/tw and /hk), 非接触式支付 (zh-cn ic-cards-japan term, not 闪付),
+  // จ่ายแบบแตะบัตร (fun-japan.jp/th, japan.travel/th).
+  "/guides/money/contactless-payment-japan": {
+    "zh-tw": "信用卡感應支付",
+    "zh-cn": "非接触式支付",
+    ko: "신용카드 터치결제",
+    th: "จ่ายแบบแตะบัตร",
+  },
   "/guides/attractions/tokyo-disney-hotels": {
     "zh-tw": "東京迪士尼飯店",
     "zh-cn": "东京迪士尼酒店",
