@@ -302,6 +302,7 @@ const copy: KansaiAirportKyotoCopy = {
     { href: "/th/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA กับ Rapi:t 2026: รถไฟจากสนามบินคันไซไปเกียวโต นัมบะ ราคาและเวลา" },
     { href: "/th/guides/transport/osaka-airport-transfer", title: "สนามบินคันไซ ไปโอซาก้า 2026: Rapi:t ไปนัมบะ Haruka และรถบัสลีมูซีน" },
     { href: "/th/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต 2026: รถบัส รถไฟใต้ดิน" },
+    { href: "/th/guides/transport/osaka-to-kyoto", title: "โอซาก้าไปเกียวโต 2026: JR ฮันคิว เคฮัน" },
     { href: "/guides/attractions/where-to-stay-in-kyoto", title: "พักที่ไหนในเกียวโต (ภาษาอังกฤษ)" },
     { href: "/guides/transport/japan-luggage-delivery", title: "บริการส่งกระเป๋าในญี่ปุ่น (ภาษาอังกฤษ)" },
     { href: "/th/guides/attractions/kansai-area-pass", title: "JR Kansai Area Pass 2026: ราคา" },

@@ -382,6 +382,7 @@ const copy: KansaiAirportKyotoCopy = {
     { href: "/ko/guides/transport/haruka-vs-nankai-rapit", title: "하루카 라피트 비교 2026: 간사이 공항에서 교토, 난바 요금과 소요 시간" },
     { href: "/ko/guides/transport/osaka-airport-transfer", title: "간사이 공항에서 오사카 가는 법 2026: 라피트, 하루카, 리무진 버스" },
     { href: "/ko/guides/transport/kyoto-transportation", title: "교토 교통 완벽 정리 2026: 버스·지하철 요금과 교통패스" },
+    { href: "/ko/guides/transport/osaka-to-kyoto", title: "오사카에서 교토 가는 법 2026: 한큐·JR·게이한 비교" },
     { href: "/guides/attractions/where-to-stay-in-kyoto", title: "교토 숙소 위치(영어)" },
     { href: "/guides/transport/japan-luggage-delivery", title: "일본 수하물 배송(영어)" },
     { href: "/ko/guides/attractions/kansai-area-pass", title: "JR 간사이 패스 2026: 가격, 하루카, 와이드 패스 비교" },

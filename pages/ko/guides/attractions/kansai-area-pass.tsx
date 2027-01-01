@@ -1297,6 +1297,7 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             { href: "/ko/guides/transport/haruka-vs-nankai-rapit", title: "하루카 라피트 비교 2026: 간사이 공항에서 교토, 난바 요금과 소요 시간" },
             { href: "/ko/guides/transport/osaka-airport-transfer", title: "간사이 공항에서 오사카 가는 법 2026: 라피트, 하루카, 리무진 버스" },
             { href: "/ko/guides/transport/kyoto-transportation", title: "교토 교통 완벽 정리 2026: 버스·지하철 요금과 교통패스" },
+            { href: "/ko/guides/transport/osaka-to-kyoto", title: "오사카에서 교토 가는 법 2026: 한큐·JR·게이한 비교" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, IC 카드(영어)" },
             { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 살 만한지, 구매 방법" },
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },

@@ -905,6 +905,7 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
             { href: "/zh-tw/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA vs 南海 Rapi:t 比較 2026：去難波搭哪個？" },
             { href: "/zh-tw/guides/transport/osaka-airport-transfer", title: "關西機場到大阪市區交通 2026：南海 Rapi:t、HARUKA、利木津巴士" },
             { href: "/zh-tw/guides/transport/kyoto-transportation", title: "京都交通攻略 2026：公車、地鐵票價與一日券整理" },
+            { href: "/zh-tw/guides/transport/osaka-to-kyoto", title: "大阪到京都交通 2026：阪急、JR、京阪怎麼選" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地鐵、電車與 IC 卡（英文）" },
             { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：價格、是否划算與購買方式" },
             { href: "/zh-tw/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算" },

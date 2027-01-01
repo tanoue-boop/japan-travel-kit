@@ -225,7 +225,7 @@ const copy: KyotoTransportationCopy = {
       <>
         마지막 확인: {RE}(교토시 교통국 관련 항목). 확인한 공식 출처에는 이 구간들의 JR과 한큐 요금이 나와 있지 않아 싣지 않았습니다. 출발 전에
         교통 운영사의 요금 조회 서비스를 이용하세요. 택시와 대여 자전거도 같은 이유로 표에 포함하지 않았습니다. JR, 한큐, 게이한, 신칸센 등 도시 간 열차와 요금은{" "}
-        <Link href="/guides/transport/osaka-to-kyoto" hrefLang="en">오사카에서 교토 가는 법{EN}</Link>에 있습니다.
+        <Link href="/ko/guides/transport/osaka-to-kyoto">오사카에서 교토 가는 법</Link>에 있습니다.
       </>
     ),
     carH3: "교토는 차 없이 다니기 쉬울까?",

@@ -963,6 +963,15 @@ const SEARCH_TERMS = {
     ko: "간사이 공항에서 교토",
     th: "สนามบินคันไซไปเกียวโต",
   },
+  // Added 2027-01-02 (TR01): Osaka to Kyoto, checked 1 Jan 2027 — 오사카에서 교토 (tsunagujapan.com/ko,
+  // enjoy-osaka-kyoto-kobe.com/ko, trvlogue.com/ko), 大阪到京都 (vocus.cc, funtime.com.tw; triptojapan.com/zh,
+  // todolist-japan.com/zh), โอซาก้าไปเกียวโต (trvlogue.com/th, gltjp.com/th).
+  "/guides/transport/osaka-to-kyoto": {
+    "zh-tw": "大阪到京都",
+    "zh-cn": "大阪到京都",
+    ko: "오사카에서 교토",
+    th: "โอซาก้าไปเกียวโต",
+  },
   "/guides/attractions/samurai-ninja-experience-tokyo": {
     "zh-tw": "東京武士體驗",
     "zh-cn": "东京武士体验",

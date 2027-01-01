@@ -13,6 +13,7 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import { jrKansaiAreaPass3276, kyotoNaraArashiyamaTour } from "../../../lib/klook-links";
 import { kansaiRailwayPass, osakaToKyotoSameDayCards, osakaToKyotoTripPrep } from "../../../lib/klook-links-p1202";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Osaka to Kyoto, added 2 Dec 2026 (task-jtk-20261202-02).
@@ -171,6 +172,7 @@ export default function OsakaToKyotoPage({ updated }: { updated: PageUpdated }) 
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={URL} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={URL} />

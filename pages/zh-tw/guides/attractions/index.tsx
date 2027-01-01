@@ -166,6 +166,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen",
       "/zh-tw/guides/transport/tokyo-to-kyoto",
       "/zh-tw/guides/transport/kyoto-transportation",
+      "/zh-tw/guides/transport/osaka-to-kyoto",
       "/zh-tw/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
       "/zh-tw/guides/transport/smartex-guide",
       "/zh-tw/guides/transport/how-to-book-shinkansen-tickets-online",
@@ -351,6 +352,8 @@ const BLURBS: Record<string, string> = {
     "東京到京都新幹線：希望號約 2 小時 15 分、smartEX 指定席 ¥13,970，夜行巴士 ¥2,500 起。JR Pass 只走一趟來回不划算，看富士山坐右側 E 座，以及抵達京都前該預訂什麼。",
   "/zh-tw/guides/transport/kyoto-transportation":
     "京都交通攻略：市公車均一票價 ¥230、地鐵 ¥220–¥360，地鐵巴士一日券 ¥1,100 搭到第 5 趟起划算。從京都車站到伏見稻荷搭 JR 5 分鐘，清水寺週末與國定假日搭 EX 巴士 12 分鐘，金閣寺搭地鐵再轉公車；可付現金或 ICOCA。",
+  "/zh-tw/guides/transport/osaka-to-kyoto":
+    "大阪到京都四種直達電車：阪急 ¥410 約 43 分鐘最便宜，JR 新快速 ¥580 約 29 分鐘，京阪 ¥490 直達祇園四條，新幹線 13–15 分鐘。JR Pass 可搭 JR、不能搭阪急與京阪，以及京都該在哪一站下車。",
   "/zh-tw/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking":
     "東京到京都新幹線購票：smartEX 希望號指定席 ¥13,970，Japan Bullet Train 英文購票 ¥16,550 起。乘車日 1 個月前 10:00 開賣，每天 154 班，用 QR 碼通過東京與京都的驗票閘門。",
   "/zh-tw/guides/transport/smartex-guide":

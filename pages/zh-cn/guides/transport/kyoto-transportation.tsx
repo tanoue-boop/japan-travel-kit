@@ -206,7 +206,7 @@ const copy: KyotoTransportationCopy = {
     note: (
       <>
         最后确认：{RE}（京都市交通局公布的各项票价）。本站查阅的官方资料未列出这些区间的 JR 和阪急票价，因此本文未列出。出发前请使用运营方的票价查询。出租车和自行车租赁也因同样原因未列入。城际铁路交通，包括 JR、阪急、京阪和新干线及其票价，请看
-        <Link href="/guides/transport/osaka-to-kyoto" hrefLang="en">大阪到京都{EN}</Link>
+        <Link href="/zh-cn/guides/transport/osaka-to-kyoto">大阪到京都</Link>
         。
       </>
     ),

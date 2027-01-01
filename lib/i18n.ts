@@ -1943,6 +1943,27 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "สนามบินคันไซไปเกียวโต 2026: HARUKA หรือรถบัส",
     thLabel: "สนามบินคันไซไปเกียวโต",
   },
+  // Added 2027-01-02 (task jtk-20270102-TR01): Osaka to Kyoto (Klook Kyoto→Shin-Osaka booking on 31 Dec;
+  // the standard leg for Korean, Taiwanese, Hong Kong and Thai visitors; no edition yet), next to each
+  // language's kansai-airport-to-kyoto and kansai-area-pass. Titles lead with each market's phrasing,
+  // checked 1 Jan 2027: 오사카에서 교토 가는 법 (tsunagujapan.com/ko, enjoy-osaka-kyoto-kobe.com/ko,
+  // trvlogue.com/ko), 大阪到京都交通 (vocus.cc, funtime.com.tw, gltjp.com/zh-hant), 大阪到京都怎么去
+  // (triptojapan.com/zh, todolist-japan.com/zh) and โอซาก้าไปเกียวโต (trvlogue.com/th, gltjp.com/th).
+  {
+    en: "/guides/transport/osaka-to-kyoto",
+    zhTw: "/zh-tw/guides/transport/osaka-to-kyoto",
+    zhTitle: "大阪到京都交通 2026：阪急、JR、京阪怎麼選",
+    zhLabel: "大阪到京都交通",
+    zhCn: "/zh-cn/guides/transport/osaka-to-kyoto",
+    zhCnTitle: "大阪到京都怎么去 2026：阪急、JR、京阪比较",
+    zhCnLabel: "大阪到京都怎么去",
+    ko: "/ko/guides/transport/osaka-to-kyoto",
+    koTitle: "오사카에서 교토 가는 법 2026: 한큐·JR·게이한 비교",
+    koLabel: "오사카에서 교토 가는 법",
+    th: "/th/guides/transport/osaka-to-kyoto",
+    thTitle: "โอซาก้าไปเกียวโต 2026: JR ฮันคิว เคฮัน",
+    thLabel: "โอซาก้าไปเกียวโต",
+  },
   // Added 2026-12-31 (task jtk-20261231-TR03): Wise card in Japan (English page 1,504 GSC impressions and
   // 6 clicks in 28 days, the most-shown untranslated page). Titles lead with each market's question,
   // checked 30 Dec 2026: 와이즈 카드 일본 / 세븐일레븐 ATM 수수료 (card-gorilla, okinawaobaksa, myrealtrip),

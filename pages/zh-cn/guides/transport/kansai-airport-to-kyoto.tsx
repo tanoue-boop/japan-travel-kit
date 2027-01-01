@@ -348,6 +348,7 @@ const copy: KansaiAirportKyotoCopy = {
     { href: "/zh-cn/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA 和南海 Rapi:t 哪个好？关西机场到京都、难波票价与时间（2026）" },
     { href: "/zh-cn/guides/transport/osaka-airport-transfer", title: "关西机场到大阪市区交通 2026：南海 Rapi:t、HARUKA、利木津巴士" },
     { href: "/zh-cn/guides/transport/kyoto-transportation", title: "京都交通攻略 2026：公交、地铁票价与一日券整理" },
+    { href: "/zh-cn/guides/transport/osaka-to-kyoto", title: "大阪到京都怎么去 2026：阪急、JR、京阪比较" },
     { href: "/guides/attractions/where-to-stay-in-kyoto", title: "京都住宿区域（英文）" },
     { href: "/guides/transport/japan-luggage-delivery", title: "日本行李寄送（英文）" },
     { href: "/zh-cn/guides/attractions/kansai-area-pass", title: "JR关西地区铁路周游券 2026：价格与关西广域比较" },
