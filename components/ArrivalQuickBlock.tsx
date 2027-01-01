@@ -54,7 +54,7 @@ const COPY: Record<Locale, Copy> = {
   ko: {
     lead: "도착 직후 필요한 서비스:",
     jw: (p) =>
-      `Japan Wireless eSIM — KDDI 5G 무제한 7일 ${p}. 구매 직후 QR 코드를 받고 일본 도착 시 바로 연결되며 별도의 신분 확인 절차가 필요 없습니다.`,
+      `Japan Wireless eSIM — KDDI 5G 무제한 7일 ${p}. 구매 직후 QR 코드를 받고 일본 도착 시 바로 연결되며 별도의 본인 확인 절차가 필요 없습니다.`,
     jwLink: "Japan Wireless eSIM 보기 →",
     at: (h, n) =>
       `Airport Taxi — 도쿄 23구까지 지역별 정액 요금 적용, 하네다 ${h}~·나리타 ${n}~(고속도로 통행료 포함). 전날 18:00(일본 시간)까지 무료 취소.`,
