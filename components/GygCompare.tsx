@@ -12,7 +12,7 @@ import type { Locale } from "../lib/i18n";
 const COPY: Record<Locale, { label: string; cta: string }> = {
   en: { label: "Also sold elsewhere", cta: "Compare on GetYourGuide →" },
   "zh-tw": { label: "其他購買管道", cta: "到 GetYourGuide 比較 →" },
-  "zh-cn": { label: "其他购买渠道", cta: "到 GetYourGuide 比较 →" },
+  "zh-cn": { label: "其他购买渠道", cta: "在 GetYourGuide 比较行程 →" },
   ko: { label: "다른 판매처", cta: "GetYourGuide에서 비교 →" },
   th: { label: "ช่องทางจองอื่น ๆ", cta: "เทียบราคาบน GetYourGuide →" },
 };
