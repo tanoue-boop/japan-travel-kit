@@ -206,7 +206,7 @@ const COPY: Record<Locale, Copy> = {
     topLowest: "เป็นแพ็กเกจราคาถูกที่สุดในบรรดาแพ็กเกจที่เราตรวจสอบ",
     networks: "เครือข่ายในญี่ปุ่นที่ Simbye ระบุว่ารองรับ ได้แก่ {networks}",
     others: "ตัวเลือกอื่น:",
-    bottomHeading: "สิ่งที่ต้องเตรียมก่อนออกเดินทาง: อินเทอร์เน็ตมือถือ",
+    bottomHeading: "เตรียมอินเทอร์เน็ตมือถือให้พร้อมก่อนออกเดินทาง",
     bottomIntro: "สแกน QR Code เพื่อติดตั้ง eSIM ก่อนออกเดินทาง แล้วเริ่มใช้งานได้ทันทีเมื่อเดินทางถึงญี่ปุ่น ต่อไปนี้คือ 4 ตัวเลือกที่เราแนะนำ เรียงตามลำดับ พร้อมเหตุผลประกอบ",
     klookLead: "สามารถซื้อและจัดการ eSIM ผ่านบัญชี Klook เดียวกับที่ใช้จองบริการอื่น ๆ ได้",
     simbyeFrom: "ราคาเริ่มต้น {price} ({plan})",
@@ -219,16 +219,17 @@ const COPY: Record<Locale, Copy> = {
     orderLowest: "Simbye มีแพ็กเกจราคาถูกที่สุดในบรรดาแพ็กเกจที่เราตรวจสอบ",
     orderNetworks: "Simbye ระบุว่าใช้ได้กับเครือข่ายญี่ปุ่นทั้งสี่ราย",
     insuranceName: "ประกันการเดินทาง",
-    insuranceText: "SafetyWing Nomad Insurance เป็นประกันภัยแบบสมัครสมาชิก เริ่มความคุ้มครองได้ทั้งก่อนออกเดินทางและระหว่างเดินทาง และแผนประกันทั้งสองแบบไม่มีค่าเสียหายส่วนแรก",
+    insuranceText: "SafetyWing Nomad Insurance เป็นประกันการเดินทางแบบสมัครสมาชิก สามารถเริ่มรับความคุ้มครองได้ทั้งก่อนออกเดินทางและระหว่างการเดินทาง และแผนประกันทั้งสองแบบไม่มีค่าเสียหายส่วนแรก",
     insuranceSki: "คุ้มครองการเล่นสกีและสโนว์บอร์ดบนเส้นทางสกีที่กำหนด โดยผู้เล่นต้องสวมหมวกกันน็อก ไม่คุ้มครองการเล่นสกีหรือสโนว์บอร์ดนอกเส้นทางที่กำหนด (off-piste)",
     insuranceCta: "ดูราคาเบี้ยประกันของ SafetyWing →",
     insuranceMore: { href: "/th/guides/money/best-travel-insurance-japan", label: "เปรียบเทียบบริษัทประกันภัย" },
-    note: "ลิงก์เหล่านี้เป็นลิงก์พันธมิตร เราอาจได้รับค่าคอมมิชชันโดยที่คุณไม่ต้องจ่ายเพิ่ม โปรดตรวจสอบแพ็กเกจและเงื่อนไขบนเว็บไซต์ของผู้ให้บริการก่อนซื้อ",
+    note: "ลิงก์เหล่านี้เป็นลิงก์พันธมิตร เราอาจได้รับค่าคอมมิชชันโดยไม่มีค่าใช้จ่ายเพิ่มเติมสำหรับคุณ โปรดตรวจสอบแพ็กเกจและเงื่อนไขบนเว็บไซต์ของผู้ให้บริการก่อนซื้อ",
     swNote: "ตรวจสอบเงื่อนไข SafetyWing เมื่อ {swdate}",
     days: "{n} วัน",
     sep: ": ",
     iphoneSep: " ",
-    numberWhy: "มีเฉพาะในแพ็กเกจ Voice + Data และต้องยืนยันตัวตนด้วยตนเองเมื่ออยู่ในญี่ปุ่น",
+    numberLead: "มีหมายเลขโทรศัพท์ญี่ปุ่น",
+    numberWhy: "ให้เฉพาะในแพ็กเกจ Voice + Data และต้องยืนยันตัวตนด้วยตนเองเมื่ออยู่ในญี่ปุ่น",
   },
 };
 
@@ -400,11 +401,7 @@ export function EsimCtaBottom({ insurance }: { insurance?: boolean }) {
             <p className={styles.name}>4. Sakura Mobile</p>
             <p className={styles.text}>
               {fromLine(sakura)}
-              {locale === "th" ? (
-                <>
-                  <strong>{picks.rows.number.need}</strong>{copy.numberWhy ?? picks.rows.number.why}
-                </>
-              ) : copy.numberLead ? (
+              {copy.numberLead ? (
                 <>
                   <strong>{copy.numberLead}</strong>{copy.numberWhy ? "" : " "}{copy.numberWhy ?? picks.rows.number.why}
                 </>

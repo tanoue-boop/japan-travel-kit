@@ -273,11 +273,11 @@ const COPY: Record<Locale, Copy> = {
     desc: "ข้อมูลเที่ยวญี่ปุ่นที่เป็นประโยชน์สำหรับนักท่องเที่ยวต่างชาติ เพื่อช่วยให้คุณเตรียมตัวก่อนออกเดินทาง",
     followLabel: "ติดตามเรา",
     rights: "All rights reserved.",
-    affiliate: "เว็บไซต์นี้มีลิงก์พันธมิตร หากคุณจองผ่านลิงก์ เราอาจได้รับค่าตอบแทน โดยราคาที่คุณจ่ายไม่เพิ่มขึ้น",
+    affiliate: "เว็บไซต์นี้มีลิงก์พันธมิตร หากคุณจองผ่านลิงก์ เราอาจได้รับค่าตอบแทน โดยไม่มีค่าใช้จ่ายเพิ่มเติมสำหรับคุณ",
     homeHref: LOCALE_HOME.th,
     langLabel: "ภาษา",
     cols: thCols,
-    updatedLabel: (d) => `อัปเดต ${monthLabel(isoMonth(d), "th")}`,
+    updatedLabel: (d) => `อัปเดตล่าสุด: ${monthLabel(isoMonth(d), "th")}`,
   },
 };
 
