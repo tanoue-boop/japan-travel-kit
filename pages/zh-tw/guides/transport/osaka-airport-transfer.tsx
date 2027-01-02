@@ -582,7 +582,7 @@ export default function ZhTwOsakaAirportTransferPage({ updated }: { updated: Pag
           </p>
           <p className={styles.bodyText}>
             JR 快速停靠站多，列車從日根野及天王寺站起會變得較為擁擠，帶大型行李箱時搭 HARUKA 或巴士比較輕鬆。抵達市區後，{" "}
-            <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={linkStyle}>大阪交通攻略（英文）</Link>介紹了地鐵與一日券。
+            <Link href="/zh-tw/guides/transport/osaka-transportation" style={linkStyle}>大阪交通攻略</Link>介紹了地鐵與一日券。
           </p>
         </section>
 

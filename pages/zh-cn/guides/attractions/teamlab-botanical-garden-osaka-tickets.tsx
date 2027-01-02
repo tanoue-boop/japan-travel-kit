@@ -506,8 +506,8 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
           </p>
           <p className={styles.bodyText}>
             搭乘御堂筋线前往植物园，夜间往返十分方便：难波、心斋桥、梅田都在这条线上，去程和回程都只需一趟车、不用换乘，夜里回程也很方便。
-            <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={linkStyle}>
-              大阪交通攻略（英文）
+            <Link href="/zh-cn/guides/transport/osaka-transportation" style={linkStyle}>
+              大阪交通攻略
             </Link>
             介绍了线路和 IC 卡票价，
             <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>
@@ -565,7 +565,7 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪两天行程（2026）：逐日安排与要订的项目（英文）" },
             { href: "/zh-cn/guides/attractions/osaka-attractions-pass", title: "大阪周游卡 2026：价格、免费景点与是否划算" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "大阪住宿 2026：难波、梅田、环球影城区域对比（英文）" },
-            { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地铁、电车与 IC 卡（英文）" },
+            { href: "/zh-cn/guides/transport/osaka-transportation", title: "大阪交通攻略 2026：地铁票价、一日券与 ICOCA" },
             { href: "/zh-cn/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格 2026：官方票价与购票规则" },
             { href: "/zh-cn/guides/attractions", title: "更多日本景点 →" },
           ]}

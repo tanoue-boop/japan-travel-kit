@@ -231,6 +231,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/haruka-vs-nankai-rapit",
           "/zh-tw/guides/transport/kansai-airport-to-kyoto",
           "/zh-tw/guides/transport/osaka-to-kyoto",
+          "/zh-tw/guides/transport/osaka-transportation",
           "/zh-tw/guides/transport/skyliner-vs-nex",
           "/zh-tw/guides/transport/tokyo-transportation",
           "/zh-tw/guides/transport/sapporo-to-niseko-transfer",
@@ -431,6 +432,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "關西機場到京都：HARUKA 約 75 分鐘 ¥2,700，最快也最便宜；利木津巴士約 1 小時 25–30 分鐘 ¥2,800，末班 23:20；八坂共乘接駁每人 ¥4,300。附末班車後的選擇與 ICOCA & HARUKA 停售說明。",
       "/zh-tw/guides/transport/osaka-to-kyoto":
         "大阪到京都四種直達電車比較：阪急 ¥410 約 43 分鐘最便宜，JR 新快速 ¥580 約 29 分鐘，京阪 ¥490 直達祇園四條，新幹線 13–15 分鐘。附 JR Pass 可否使用、京都下車車站與一日遊出發時間。",
+      "/zh-tw/guides/transport/osaka-transportation":
+        "大阪市區交通：地鐵單次 ¥190–¥390，梅田到難波 ¥240；一日券 Enjoy Eco Card 平日 ¥820、週末 ¥620，搭 4 次（週末 3 次）以上就划算。附 ICOCA 與 Suica、御堂筋線與主要景點怎麼搭。",
       "/zh-tw/guides/transport/skyliner-vs-nex":
         "Skyliner vs 成田特快（N'EX）比較：到上野搭京成 Skyliner（¥2,580，41 分鐘，線上 ¥2,310），到東京車站、新宿、澀谷、橫濱搭 N'EX（東京 ¥3,140、53 分鐘，新宿 ¥3,330）。JR Pass 只能搭 N'EX，來回 ¥4,500 與 ¥5,200 比較。",
       "/zh-tw/guides/transport/tokyo-transportation":
@@ -675,6 +678,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/haruka-vs-nankai-rapit",
           "/zh-cn/guides/transport/kansai-airport-to-kyoto",
           "/zh-cn/guides/transport/osaka-to-kyoto",
+          "/zh-cn/guides/transport/osaka-transportation",
           "/zh-cn/guides/transport/skyliner-vs-nex",
           "/zh-cn/guides/transport/tokyo-transportation",
           "/zh-cn/guides/transport/sapporo-to-niseko-transfer",
@@ -875,6 +879,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "关西机场到京都：HARUKA 约 75 分钟 ¥2,700，最快也最便宜；利木津巴士约 1 小时 25–30 分钟 ¥2,800，末班 23:20；八坂拼车接送每人 ¥4,300。附末班车之后的选择与 ICOCA & HARUKA 停售说明。",
       "/zh-cn/guides/transport/osaka-to-kyoto":
         "大阪到京都四种直达电车比较：阪急 ¥410 约 43 分钟最便宜，JR 新快速 ¥580 约 29 分钟，京阪 ¥490 直达祇园四条，新干线 13–15 分钟。附 JR Pass 能否使用、京都下车车站与一日游出发时间。",
+      "/zh-cn/guides/transport/osaka-transportation":
+        "大阪市内交通：地铁单次 ¥190–¥390，梅田到难波 ¥240；一日券 Enjoy Eco Card 平日 ¥820、周末 ¥620，乘 4 次（周末 3 次）以上就划算。附 ICOCA 与 Suica、御堂筋线与主要景点怎么坐。",
       "/zh-cn/guides/transport/skyliner-vs-nex":
         "Skyliner 和成田特快（N'EX）比较：去上野乘京成 Skyliner（¥2,580，41 分钟，网上 ¥2,310），去东京站、新宿、涩谷、横滨乘 N'EX（东京 ¥3,140、53 分钟，新宿 ¥3,330）。JR Pass 只能乘坐 N'EX，往返 ¥4,500 与 ¥5,200 比较。",
       "/zh-cn/guides/transport/tokyo-transportation":
@@ -1139,6 +1145,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/haruka-vs-nankai-rapit",
           "/ko/guides/transport/kansai-airport-to-kyoto",
           "/ko/guides/transport/osaka-to-kyoto",
+          "/ko/guides/transport/osaka-transportation",
           "/ko/guides/transport/skyliner-vs-nex",
           "/ko/guides/transport/tokyo-transportation",
           "/ko/guides/transport/sapporo-to-niseko-transfer",
@@ -1217,6 +1224,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "하루카는 약 75분 ¥2,700으로 가장 빠르고 저렴하며, 리무진 버스는 약 1시간 25~30분 ¥2,800으로 23:20까지 운행합니다. 야사카 합승 셔틀은 1인 ¥4,300이며, 막차 이후 이동 방법과 ICOCA & HARUKA 판매 종료도 정리했습니다.",
       "/ko/guides/transport/osaka-to-kyoto":
         "환승 없는 직통 열차 네 가지 비교: 한큐 ¥410(약 43분)이 가장 저렴하고, JR 신쾌속 ¥580(약 29분), 기온시조까지 게이한 ¥490, 신칸센 13~15분. JR 패스 사용 여부, 교토 도착역, 당일치기 출발 시각도 정리했습니다.",
+      "/ko/guides/transport/osaka-transportation":
+        "지하철 1회 ¥190~¥390, 우메다~난바 ¥240. 엔조이 에코 카드는 평일 ¥820, 주말 ¥620으로 4회(주말 3회) 이상 타면 더 저렴합니다. ICOCA와 Suica, 미도스지선, 주요 관광지 가는 법도 정리했습니다.",
       "/ko/guides/transport/skyliner-vs-nex":
         "우에노는 스카이라이너(¥2,580, 41분, 온라인 ¥2,310), 도쿄역, 신주쿠, 시부야, 요코하마는 N'EX(도쿄 ¥3,140, 53분, 신주쿠 ¥3,330). JR 패스는 N'EX만 이용 가능하며 왕복 ¥4,500과 ¥5,200도 비교했습니다.",
       "/ko/guides/transport/tokyo-transportation":
@@ -1573,6 +1582,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/haruka-vs-nankai-rapit",
           "/th/guides/transport/kansai-airport-to-kyoto",
           "/th/guides/transport/osaka-to-kyoto",
+          "/th/guides/transport/osaka-transportation",
           "/th/guides/transport/skyliner-vs-nex",
           "/th/guides/transport/tokyo-transportation",
           "/th/guides/transport/sapporo-to-niseko-transfer",
@@ -1651,6 +1661,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "HARUKA ประมาณ 75 นาที ¥2,700 เร็วและถูกที่สุด รถบัสลีมูซีนประมาณ 1 ชม. 25–30 นาที ¥2,800 เที่ยวสุดท้าย 23:20 รถรับส่ง Yasaka คนละ ¥4,300 พร้อมวิธีเดินทางหลังขบวนสุดท้าย และ ICOCA & HARUKA ที่เลิกขายแล้ว",
       "/th/guides/transport/osaka-to-kyoto":
         "เทียบรถไฟสายตรง 4 สาย ฮันคิว ¥410 ประมาณ 43 นาทีถูกที่สุด รถไฟเร็วพิเศษ JR ¥580 ประมาณ 29 นาที เคฮัน ¥490 ถึงกิออนชิโจ ชินคันเซ็น 13–15 นาที พร้อมเรื่อง JR Pass สถานีที่ควรลงในเกียวโต และเวลาออกเดินทางแบบไปเช้าเย็นกลับ",
+      "/th/guides/transport/osaka-transportation":
+        "รถไฟใต้ดินเที่ยวละ ¥190–¥390 อุเมดะ–นัมบะ ¥240 Enjoy Eco Card วันธรรมดา ¥820 เสาร์-อาทิตย์ ¥620 คุ้มเมื่อนั่งตั้งแต่ 4 เที่ยว (วันหยุด 3 เที่ยว) พร้อม ICOCA กับ Suica สายมิโดสุจิ และวิธีไปสถานที่ท่องเที่ยวหลัก",
       "/th/guides/transport/skyliner-vs-nex":
         "ไปอุเอโนะนั่ง Skyliner (¥2,580 41 นาที ออนไลน์ ¥2,310) ไปสถานีโตเกียว ชินจูกุ ชิบุยะ โยโกฮาม่านั่ง N'EX (โตเกียว ¥3,140 53 นาที ชินจูกุ ¥3,330) JR Pass ใช้ได้เฉพาะ N'EX และเทียบตั๋วไป-กลับ ¥4,500 กับ ¥5,200",
       "/th/guides/transport/tokyo-transportation":

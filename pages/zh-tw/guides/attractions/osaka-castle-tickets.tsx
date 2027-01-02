@@ -711,8 +711,8 @@ export default function ZhTwOsakaCastleTicketsPage({ updated }: { updated: PageU
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             市區公車停靠大阪城大手前與馬場町，河川觀光船則停靠園區北側的大阪城港。車站與出口於{CHECKED}取自
             osakacastle.net，步行時間於同一天取自大阪官方觀光網站。
-            <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={linkStyle}>
-              大阪交通攻略（英文）
+            <Link href="/zh-tw/guides/transport/osaka-transportation" style={linkStyle}>
+              大阪交通攻略
             </Link>
             介紹中央線與谷町線在大阪地鐵路網中的位置，
             <Link href="/zh-tw/guides/transport/osaka-metro-pass" style={linkStyle}>
@@ -779,7 +779,7 @@ export default function ZhTwOsakaCastleTicketsPage({ updated }: { updated: PageU
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪景點攻略（2026）：周遊卡划算與不划算的地方（英文）" },
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "海遊館門票（2026）：票價、開放時間與入場時段（英文）" },
             { href: "/zh-tw/guides/attractions/usj-tickets-express-pass", title: "環球影城快速通關 2026：種類、價錢、購買方式" },
-            { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地鐵、電車與 IC 卡（英文）" },
+            { href: "/zh-tw/guides/transport/osaka-transportation", title: "大阪交通攻略 2026：地鐵票價、一日券與 ICOCA" },
             { href: "/zh-tw/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/zh-tw/guides/attractions/japan-attraction-ticket-prices", title: "日本景點門票價格 2026：官方票價與購票規則" },
             { href: "/zh-tw/guides/attractions", title: "更多日本景點門票攻略 →" },

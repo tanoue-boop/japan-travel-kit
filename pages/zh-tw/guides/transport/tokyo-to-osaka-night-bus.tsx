@@ -566,7 +566,7 @@ export default function ZhTwTokyoToOsakaNightBusPage({ updated }: { updated: Pag
           <h2 className={styles.sectionTitle}>東京到大阪夜行巴士從哪裡出發？</h2>
           <p className={styles.bodyText}>
             <strong>主要是 Busta 新宿與東京車站。</strong>JR 的 Dream 號從東京車站八重洲南口，以及新宿車站新南口的高速巴士總站 Busta 新宿出發；WILLER EXPRESS 在新宿車站、池袋與東京迪士尼樂園、迪士尼海洋的站牌上車；部分低價巴士使用東京八重洲巴士總站。在大阪，JR 巴士抵達大阪車站 JR 高速巴士總站，WILLER 的巴士抵達其自營的梅田巴士總站，其他巴士則抵達難波。從下車地點到飯店的交通方式請見
-            <Link href="/guides/transport/osaka-transportation" style={linkStyle}>大阪交通指南（英文）</Link>。若要前往京都，其中許多巴士也會先停靠京都車站，請見
+            <Link href="/zh-tw/guides/transport/osaka-transportation" style={linkStyle}>大阪交通指南</Link>。若要前往京都，其中許多巴士也會先停靠京都車站，請見
             <Link href="/zh-tw/guides/transport/tokyo-to-kyoto" style={linkStyle}>東京到京都交通</Link>；從京都回東京的夜行巴士與新幹線比較，請見
             <Link href="/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>京都到東京新幹線</Link>。
           </p>
@@ -653,7 +653,7 @@ export default function ZhTwTokyoToOsakaNightBusPage({ updated }: { updated: Pag
           items={[
             { href: "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen", title: "東京到大阪新幹線票價、時間 2026：¥14,720、約 2 小時 27 分" },
             { href: "/zh-tw/guides/transport/tokyo-to-kyoto", title: "東京到京都新幹線 2026：票價、車程時間與最便宜的方式" },
-            { href: "/guides/transport/osaka-transportation", title: "大阪交通 2026：地鐵、JR 列車與 IC 卡（英文）" },
+            { href: "/zh-tw/guides/transport/osaka-transportation", title: "大阪交通攻略 2026：地鐵票價、一日券與 ICOCA" },
             { href: "/guides/transport/japan-luggage-delivery", title: "日本行李配送 2026：宅急便價格與截止時間（英文）" },
             { href: "/guides/transport/shinkansen-guide", title: "新幹線指南 2026：車票、周遊卡與新手須知（英文）" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "大阪住宿區域 2026：難波、梅田、新大阪比較（英文）" },

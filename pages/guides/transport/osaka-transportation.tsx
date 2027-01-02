@@ -7,6 +7,7 @@ import { osakaStayAreas } from "../../../lib/klook-links";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 const attractionRoutes = [
   { dest: "Dotonbori",        from: "Namba",         line: "Walk",             time: "5 min",  price: "Free" },
@@ -148,6 +149,7 @@ export default function OsakaTransportationPage({ updated }: { updated: PageUpda
         <meta name="description" content={DESCRIPTION} />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/transport/osaka-transportation" />
+        {hreflangLinks("/guides/transport/osaka-transportation")}
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/transport/osaka-transportation" />
         <meta property="og:description" content={DESCRIPTION} />

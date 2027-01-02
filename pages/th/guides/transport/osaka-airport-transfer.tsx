@@ -576,7 +576,7 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
           </p>
           <p className={styles.bodyText}>
             JR Rapid จอดหลายสถานี และเริ่มมีผู้โดยสารหนาแน่นตั้งแต่สถานีฮิเนโนะและเทนโนจิ หากมีกระเป๋าใบใหญ่ Haruka หรือรถบัสจะสะดวกกว่า เมื่อเดินทางถึงตัวเมืองแล้ว{" "}
-            <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={linkStyle}>คู่มือการเดินทางในโอซาก้า (ภาษาอังกฤษ)</Link> อธิบายรถไฟใต้ดินและพาสรายวัน
+            <Link href="/th/guides/transport/osaka-transportation" style={linkStyle}>คู่มือการเดินทางในโอซาก้า</Link> อธิบายรถไฟใต้ดินและพาสรายวัน
           </p>
         </section>
 

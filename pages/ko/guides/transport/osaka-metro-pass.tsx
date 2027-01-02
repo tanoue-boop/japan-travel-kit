@@ -519,8 +519,8 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
               엔조이 에코 카드, 30h 패스, 오사카 주유패스의 가격은 {PRICE_CHECKED}에 subway.osakametro.co.jp와
               osaka-amazing-pass.com에서, 그 밖의 조건은 {CHECKED}에 확인했습니다. 이 페이지에서는 자신에게 맞는 패스를
               고르는 방법을 안내합니다. 노선, 주요 역, IC 카드에 대한 자세한 정보는{" "}
-              <Link href="/guides/transport/osaka-transportation" style={{ fontWeight: 600 }}>
-                오사카 교통 가이드(영어)
+              <Link href="/ko/guides/transport/osaka-transportation" style={{ fontWeight: 600 }}>
+                오사카 교통 가이드
               </Link>
               를 보세요.
             </p>
@@ -1001,7 +1001,7 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
           items={[
             { href: "/ko/guides/attractions/osaka-castle-tickets", title: "오사카성 천수각 입장료 2026: 시간, 주유패스" },
             { href: "/ko/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이 빌딩 전망대 입장권 가격 2026: ¥2,000" },
-            { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, IC 카드(영어)" },
+            { href: "/ko/guides/transport/osaka-transportation", title: "오사카 교통 2026: 지하철 요금·1일권·ICOCA 총정리" },
             { href: "/ko/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 혜택 2026: 가격·무료 시설·본전 계산" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "오사카 2일 일정(2026): 일차별 코스와 예약할 것(영어)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "오사카·교토 3일 일정(2026): 일차별 코스와 예약(영어)" },

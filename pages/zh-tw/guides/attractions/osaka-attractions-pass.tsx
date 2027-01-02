@@ -700,7 +700,7 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
             { href: "/zh-tw/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪景點總整理（2026）：哪些景點適合使用周遊卡？（英文）" },
             { href: "/guides/attractions/nara-day-trip", title: "奈良一日遊（2026）：從大阪或京都出發，東大寺門票（英文）" },
-            { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地鐵、IC 卡與周遊券（英文）" },
+            { href: "/zh-tw/guides/transport/osaka-transportation", title: "大阪交通攻略 2026：地鐵票價、一日券與 ICOCA" },
           ]}
         />
 

@@ -260,7 +260,7 @@ const copy: OsakaKyotoCopy = {
         的車站，2026 年 12 月 30 日至 2027 年 2 月 28 日停駛），主要的市區公車也從這裡出發。阪急的終點是四條通地下的京都河原町，步行不遠即可到錦市場與先斗町。京阪沿鴨川東岸北上到祇園四條與三條，適合去祇園、八坂神社，以及步行前往清水寺；從祇園四條搭京阪到伏見稻荷為 ¥240。從各車站到各景點的路線請看
         <Link href="/zh-tw/guides/transport/kyoto-transportation" style={L}>京都交通攻略</Link>
         ；從大阪的飯店到這些路線的方式請看
-        <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={L}>大阪交通攻略（英文）</Link>
+        <Link href="/zh-tw/guides/transport/osaka-transportation" style={L}>大阪交通攻略</Link>
         。
       </>
     ),
@@ -321,7 +321,7 @@ const copy: OsakaKyotoCopy = {
   related: [
     { href: "/zh-tw/guides/attractions/kansai-area-pass", title: "JR關西地區鐵路周遊券 2026：價格與關西廣域比較" },
     { href: "/zh-tw/guides/transport/kyoto-transportation", title: "京都交通攻略 2026：公車、地鐵票價與一日券整理" },
-    { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（英文）" },
+    { href: "/zh-tw/guides/transport/osaka-transportation", title: "大阪交通攻略 2026：地鐵票價、一日券與 ICOCA" },
     { href: "/guides/attractions/kyoto-1-day-itinerary", title: "京都一日遊行程（英文）" },
     { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "大阪京都三天行程（英文）" },
     { href: "/guides/attractions/kansai-5-day-itinerary", title: "關西五天行程：大阪、京都、奈良、神戶（英文）" },

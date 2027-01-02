@@ -865,8 +865,8 @@ export default function ZhTwOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
           <h2 className={styles.sectionTitle}>怎麼去海遊館？</h2>
           <p className={styles.bodyText}>
             搭大阪地鐵<strong>中央線到大阪港站</strong>，水族館稱這一站為「大阪港駅（海遊館前）」，意思是「海遊館前的大阪港站」，從<strong> 1 號出口步行約 5 分鐘</strong>。幾乎所有遊客都走這條路線；中央線穿過市中心，從本町站可直達，其他市中心車站大多轉一次車即可。
-            <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={linkStyle}>
-              大阪交通攻略（英文）
+            <Link href="/zh-tw/guides/transport/osaka-transportation" style={linkStyle}>
+              大阪交通攻略
             </Link>
             介紹中央線與其他路線的轉乘方式，
             <Link href="/zh-tw/guides/transport/osaka-metro-pass" style={linkStyle}>
@@ -965,7 +965,7 @@ export default function ZhTwOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
             { href: "/guides/attractions/osaka-attractions-pass", title: "大阪周遊卡 2026：¥3,500 值得買嗎？附一日行程（英文）" },
             { href: "/zh-tw/guides/attractions/usj-tickets-express-pass", title: "環球影城快速通關 2026：種類、價錢、購買方式" },
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪必去景點（2026）：哪些景點適合使用大阪周遊卡（英文）" },
-            { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地鐵、電車與 IC 卡（英文）" },
+            { href: "/zh-tw/guides/transport/osaka-transportation", title: "大阪交通攻略 2026：地鐵票價、一日券與 ICOCA" },
             { href: "/zh-tw/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/zh-tw/guides/attractions/japan-attraction-ticket-prices", title: "日本景點門票價格 2026：官方票價與預約規定" },
             { href: "/zh-tw/guides/attractions", title: "更多日本景點門票攻略 →" },

@@ -508,7 +508,7 @@ export default function KoDotonboriRiverCruisePage({ updated }: { updated: PageU
             <strong>닛폰바시</strong>역에서 걸어서 5~10분이지만, 세 역 모두 글리코 간판이 있는 남쪽 강변과
             가까우므로 에비스바시나 다자에몬바시에서 건너야 배에 닿습니다. 미도스지선이 난바와 우메다,
             덴노지를 어떻게 잇는지는{" "}
-            <Link href="/guides/transport/osaka-transportation">오사카 시내 교통 가이드(영어)</Link>에
+            <Link href="/ko/guides/transport/osaka-transportation">오사카 시내 교통 가이드</Link>에
             있습니다. 위치와 도보 시간 확인일 {CHECKED}.
           </p>
 
@@ -708,7 +708,7 @@ export default function KoDotonboriRiverCruisePage({ updated }: { updated: PageU
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "가이유칸 티켓(2026): 요금, 운영 시간, 입장 시간대(영어)" },
             { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버셜 스튜디오 재팬 익스프레스 패스 2026 가격·종류" },
             { href: "/guides/attractions/tokyo-bay-cruise", title: "도쿄만 크루즈(2026): 야카타부네 vs 심포니, 시간과 요금(영어)" },
-            { href: "/guides/transport/osaka-transportation", title: "오사카 시내 교통(2026): 지하철, 전철, IC 카드 정리(영어)" },
+            { href: "/ko/guides/transport/osaka-transportation", title: "오사카 교통 2026: 지하철 요금·1일권·ICOCA 총정리" },
             { href: "/ko/guides/attractions/japan-attraction-ticket-prices", title: "일본 명소 티켓 가격 2026: 공식 요금과 예약 규칙" },
             { href: "/guides/attractions", title: "일본에서 할 일 더 보기(영어) →" },
           ]}

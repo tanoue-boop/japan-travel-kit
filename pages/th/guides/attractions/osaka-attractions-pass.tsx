@@ -803,7 +803,7 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
             { href: "/th/guides/transport/osaka-metro-pass", title: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },
             { href: "/guides/attractions/things-to-do-osaka", title: "เที่ยวโอซาก้า (2026): ที่ไหนใช้พาสคุ้ม ที่ไหนไม่คุ้ม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/nara-day-trip", title: "ทริปนารา 1 วัน (2026): จากโอซาก้าหรือเกียวโต และค่าเข้าวัดโทไดจิ (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน บัตร IC และพาส (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า 2026: รถไฟใต้ดิน" },
           ]}
         />
 

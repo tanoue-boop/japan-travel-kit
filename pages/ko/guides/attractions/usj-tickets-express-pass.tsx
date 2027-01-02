@@ -1158,8 +1158,8 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
               오사카 공항 교통 가이드
             </Link>
             (하루카와 난카이 라피트 비교 포함)와 1일권 정보를 다룬{" "}
-            <Link href="/guides/transport/osaka-transportation" style={linkStyle}>
-              오사카 시내 교통 가이드(영어)
+            <Link href="/ko/guides/transport/osaka-transportation" style={linkStyle}>
+              오사카 시내 교통 가이드
             </Link>
             , 위의 JR 패스를 자세히 다룬{" "}
             <Link href="/guides/attractions/kansai-area-pass" style={linkStyle}>
@@ -1224,7 +1224,7 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "오사카 출발 교토·나라 당일 투어(2026): 어떤 일정을 예약할까(영어)" },
             { href: "/ko/guides/transport/osaka-airport-transfer", title: "간사이 공항에서 오사카 가는 법 2026: 라피트, 하루카, 리무진 버스" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "오사카 2일 일정(2026): 날짜별 동선과 예약할 것(영어)" },
-            { href: "/guides/transport/osaka-transportation", title: "오사카 시내 교통(2026): 지하철, 전철, IC 카드 정리(영어)" },
+            { href: "/ko/guides/transport/osaka-transportation", title: "오사카 교통 2026: 지하철 요금·1일권·ICOCA 총정리" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어)" },
             { href: "/ko/guides/attractions/tokyo-disney-tickets", title: "도쿄 디즈니랜드 티켓(2026): 날짜 지정 예매와 랜드·씨 선택" },
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },

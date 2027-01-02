@@ -1048,7 +1048,7 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
             { href: "/guides/attractions/things-to-do-osaka", title: "오사카에서 즐길 거리(2026): 주유패스가 이득인 곳과 아닌 곳(영어)" },
             { href: "/guides/attractions/nara-day-trip", title: "나라 당일치기(2026): 오사카, 교토 출발과 도다이지 입장료(영어)" },
-            { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, IC 카드, 패스(영어)" },
+            { href: "/ko/guides/transport/osaka-transportation", title: "오사카 교통 2026: 지하철 요금·1일권·ICOCA 총정리" },
           ]}
         />
 

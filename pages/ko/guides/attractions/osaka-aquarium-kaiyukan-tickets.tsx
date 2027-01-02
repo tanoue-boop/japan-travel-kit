@@ -940,8 +940,8 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
             ‘오사카코역(가이유칸 앞)’으로 안내하며, <strong>1번 출구에서 걸어서 약 5분</strong>입니다. 거의 모든 방문객이 이 경로를
             이용합니다. 주오선은 시내 중심을 지나므로 혼마치역에서 환승 없이 갈 수 있고, 도심의 다른 주요 역에서도 대부분 한 번만
             환승하면 됩니다.{" "}
-            <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={linkStyle}>
-              오사카 교통 가이드(영어)
+            <Link href="/ko/guides/transport/osaka-transportation" style={linkStyle}>
+              오사카 교통 가이드
             </Link>
             에서 주오선이 다른 노선과 어떻게 이어지는지 설명했고,{" "}
             <Link href="/ko/guides/transport/osaka-metro-pass" style={linkStyle}>
@@ -1051,7 +1051,7 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
             { href: "/ko/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 혜택 2026: 가격·무료 시설·본전 계산" },
             { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버설 스튜디오 재팬 입장권과 익스프레스 패스(2026)" },
             { href: "/guides/attractions/things-to-do-osaka", title: "오사카에서 즐길 거리(2026): 패스가 이득인 곳과 아닌 곳(영어)" },
-            { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, 교통카드(영어)" },
+            { href: "/ko/guides/transport/osaka-transportation", title: "오사카 교통 2026: 지하철 요금·1일권·ICOCA 총정리" },
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
             { href: "/ko/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어) →" },

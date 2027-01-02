@@ -590,8 +590,8 @@ export default function ZhCnUmedaSkyBuildingTicketsPage({ updated }: { updated: 
           </p>
           <p className={styles.bodyText}>
             梅田是御堂筋线北部的交通枢纽，从大阪市内任何地方先到大阪站都很容易。
-            <Link href="/guides/transport/osaka-transportation" style={linkStyle}>
-              大阪交通攻略（英文）
+            <Link href="/zh-cn/guides/transport/osaka-transportation" style={linkStyle}>
+              大阪交通攻略
             </Link>
             说明御堂筋线如何连接梅田、难波和天王寺；
             <Link href="/zh-cn/guides/transport/osaka-metro-pass" style={linkStyle}>
@@ -705,7 +705,7 @@ export default function ZhCnUmedaSkyBuildingTicketsPage({ updated }: { updated: 
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "大阪京都 3 天行程（2026）：每日安排与预订（英文）" },
             { href: "/guides/attractions/osaka-food-tour", title: "大阪美食之旅（2026）：行程推荐及特色美食（英文）" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "大阪住宿区域 2026：难波、梅田、USJ 比较（英文）" },
-            { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地铁、电车与交通卡（英文）" },
+            { href: "/zh-cn/guides/transport/osaka-transportation", title: "大阪交通攻略 2026：地铁票价、一日券与 ICOCA" },
             { href: "/zh-cn/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/zh-cn/guides/attractions/tokyo-observation-decks", title: "东京观景台推荐 2026：涩谷SKY、晴空塔、东京塔比较" },
             { href: "/zh-cn/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格 2026：官方票价与预约规则" },

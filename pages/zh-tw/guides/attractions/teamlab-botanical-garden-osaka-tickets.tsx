@@ -509,8 +509,8 @@ export default function ZhTwTeamlabBotanicalGardenOsakaPage({ updated }: { updat
           </p>
           <p className={styles.bodyText}>
             搭乘御堂筋線往返，夜間行程也很方便：難波、心齋橋、梅田都在這條線上，去程與回程皆可直達，不用轉車，夜間回程也很方便。
-            <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={linkStyle}>
-              大阪交通攻略（英文）
+            <Link href="/zh-tw/guides/transport/osaka-transportation" style={linkStyle}>
+              大阪交通攻略
             </Link>
             說明路線與 IC 卡票價，
             <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>
@@ -568,7 +568,7 @@ export default function ZhTwTeamlabBotanicalGardenOsakaPage({ updated }: { updat
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪兩日遊（2026）：每日行程與須預訂的項目（英文）" },
             { href: "/zh-tw/guides/attractions/osaka-attractions-pass", title: "大阪周遊卡 2026：價格、免費景點與是否划算" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "大阪住宿 2026：難波、梅田、環球影城區域比較（英文）" },
-            { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地鐵、電車與 IC 卡（英文）" },
+            { href: "/zh-tw/guides/transport/osaka-transportation", title: "大阪交通攻略 2026：地鐵票價、一日券與 ICOCA" },
             { href: "/zh-tw/guides/attractions/japan-attraction-ticket-prices", title: "日本景點門票價格 2026：官方票價與購票規則" },
             { href: "/zh-tw/guides/attractions", title: "更多日本景點 →" },
           ]}

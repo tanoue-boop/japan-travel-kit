@@ -579,7 +579,7 @@ export default function ThTokyoToOsakaNightBusPage({ updated }: { updated: PageU
             <strong>ส่วนใหญ่ออกจาก Busta Shinjuku และสถานีโตเกียว</strong> รถ Dream ของ JR ออกจากทางออกยาเอสุใต้ของสถานีโตเกียว และจากสถานีขนส่งบัสตะชินจูกุ
             (Busta Shinjuku) สถานีขนส่งรถบัสทางด่วนที่ทางออกใหม่ฝั่งใต้ของสถานีชินจูกุ WILLER EXPRESS รับผู้โดยสารที่สถานีชินจูกุ อิเคะบุคุโระ
             และจุดขึ้นรถโตเกียวดิสนีย์แลนด์และดิสนีย์ซี รถบัสราคาประหยัดบางบริษัทใช้ Bus Terminal Tokyo Yaesu ที่โอซาก้า รถ JR จอดที่สถานีขนส่งรถบัสทางไกล JR ที่สถานีโอซาก้า WILLER จอดที่สถานีขนส่งของบริษัทในย่านอุเมดะ และรถบัสของบริษัทอื่นจอดที่นัมบะ วิธีเดินทางจากจุดลงรถไปโรงแรมอยู่ใน{" "}
-            <Link href="/guides/transport/osaka-transportation" style={linkStyle}>คู่มือการเดินทางในโอซาก้า (ภาษาอังกฤษ)</Link> ถ้าจะไปเกียวโต
+            <Link href="/th/guides/transport/osaka-transportation" style={linkStyle}>คู่มือการเดินทางในโอซาก้า</Link> ถ้าจะไปเกียวโต
             รถหลายเที่ยวจอดที่สถานีเกียวโตก่อน ดู{" "}
             <Link href="/th/guides/transport/tokyo-to-kyoto" style={linkStyle}>โตเกียวไปเกียวโต</Link>
           </p>
@@ -669,7 +669,7 @@ export default function ThTokyoToOsakaNightBusPage({ updated }: { updated: PageU
           items={[
             { href: "/th/guides/transport/tokyo-to-osaka-shinkansen", title: "ชินคันเซ็น โตเกียว โอซาก้า 2026: ราคา" },
             { href: "/th/guides/transport/tokyo-to-kyoto", title: "ชินคันเซ็น โตเกียว เกียวโต 2026: ราคา" },
-            { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า 2026: รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า 2026: รถไฟใต้ดิน" },
             { href: "/guides/transport/japan-luggage-delivery", title: "บริการส่งกระเป๋าในญี่ปุ่น 2026: ราคา TA-Q-BIN และเวลาปิดรับ (ภาษาอังกฤษ)" },
             { href: "/guides/transport/shinkansen-guide", title: "คู่มือชินคันเซ็น 2026: ตั๋ว พาส และเคล็ดลับสำหรับมือใหม่ (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "พักย่านไหนในโอซาก้า 2026: นัมบะ อุเมดะ ชินโอซาก้า (ภาษาอังกฤษ)" },

@@ -1984,6 +1984,27 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "โรงแรมโตเกียวดิสนีย์ 2026: เทียบ 16 แห่ง",
     thLabel: "โรงแรมโตเกียวดิสนีย์",
   },
+  // Added 2027-01-03 (task jtk-20270103-TR01): Getting around Osaka (Klook Osaka Metro pass booking from
+  // Korea on 30 Dec and an Umeda Sky Building booking on 2 Jan; the standard city-transport search for Korean,
+  // Taiwanese, Hong Kong and Thai visitors; no edition yet), paired with osaka-to-kyoto. Titles lead with each
+  // market's phrasing, checked 2 Jan 2027: 오사카 교통 (japannook.com/ko, tripstore.kr, fun-japan.jp/ko),
+  // 大阪交通攻略 (bring-you.info, livejapan.com/zh-tw, hk01.com; bring-you.info/zh-hans, gltjp.com/zh-hans)
+  // and การเดินทางในโอซาก้า (osaka-info.jp/th, fun-japan.jp/th).
+  {
+    en: "/guides/transport/osaka-transportation",
+    zhTw: "/zh-tw/guides/transport/osaka-transportation",
+    zhTitle: "大阪交通攻略 2026：地鐵票價、一日券與 ICOCA",
+    zhLabel: "大阪交通攻略",
+    zhCn: "/zh-cn/guides/transport/osaka-transportation",
+    zhCnTitle: "大阪交通攻略 2026：地铁票价、一日券与 ICOCA",
+    zhCnLabel: "大阪交通攻略",
+    ko: "/ko/guides/transport/osaka-transportation",
+    koTitle: "오사카 교통 2026: 지하철 요금·1일권·ICOCA 총정리",
+    koLabel: "오사카 교통",
+    th: "/th/guides/transport/osaka-transportation",
+    thTitle: "การเดินทางในโอซาก้า 2026: รถไฟใต้ดิน",
+    thLabel: "การเดินทางในโอซาก้า",
+  },
   // Added 2027-01-02 (task jtk-20270102-TR01): Osaka to Kyoto (Klook Kyoto→Shin-Osaka booking on 31 Dec;
   // the standard leg for Korean, Taiwanese, Hong Kong and Thai visitors; no edition yet), next to each
   // language's kansai-airport-to-kyoto and kansai-area-pass. Titles lead with each market's phrasing,

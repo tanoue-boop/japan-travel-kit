@@ -507,8 +507,8 @@ export default function KoTeamlabBotanicalGardenOsakaPage({ updated }: { updated
           </p>
           <p className={styles.bodyText}>
             미도스지선을 이용하면 저녁에도 편하게 이동할 수 있습니다. 난바, 신사이바시, 우메다가 모두 이 노선에 있어서, 오가는 길 모두 갈아타지 않고 열차 한 번으로 이동할 수 있습니다.{" "}
-            <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={linkStyle}>
-              오사카 교통 가이드(영어)
+            <Link href="/ko/guides/transport/osaka-transportation" style={linkStyle}>
+              오사카 교통 가이드
             </Link>
             에서 노선과 교통카드 요금을,{" "}
             <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>
@@ -566,7 +566,7 @@ export default function KoTeamlabBotanicalGardenOsakaPage({ updated }: { updated
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "오사카 2일 일정(2026): 날짜별 코스와 예약할 것(영어)" },
             { href: "/ko/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 혜택 2026: 가격·무료 시설·본전 계산" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "오사카 숙소 2026: 난바, 우메다, USJ 지역 비교(영어)" },
-            { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, 교통카드(영어)" },
+            { href: "/ko/guides/transport/osaka-transportation", title: "오사카 교통 2026: 지하철 요금·1일권·ICOCA 총정리" },
             { href: "/ko/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어) →" },
           ]}

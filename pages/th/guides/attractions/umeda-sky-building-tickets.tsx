@@ -590,8 +590,8 @@ export default function ThUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
           </p>
           <p className={styles.bodyText}>
             อุเมดะเป็นจุดเชื่อมต่อสำคัญทางตอนเหนือของรถไฟใต้ดินสายมิโดสึจิ (Midosuji Line) การเดินทางมาถึงสถานีโอซาก้าจากทุกที่ในเมืองจึงทำได้ง่าย{" "}
-            <Link href="/guides/transport/osaka-transportation" style={linkStyle}>
-              คู่มือการเดินทางในโอซาก้า (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/osaka-transportation" style={linkStyle}>
+              คู่มือการเดินทางในโอซาก้า
             </Link>{" "}
             อธิบายว่าสายมิโดสึจิเชื่อมอุเมดะกับนัมบะและเทนโนจิอย่างไร{" "}
             <Link href="/th/guides/transport/osaka-metro-pass" style={linkStyle}>
@@ -704,7 +704,7 @@ export default function ThUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "แผนเที่ยวโอซาก้าและเกียวโต 3 วัน (2026): รายวันและการจอง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/osaka-food-tour", title: "ทัวร์อาหารโอซาก้า (2026): ควรจองแบบไหนและได้กินอะไร (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "ที่พักในโอซาก้า 2026: เทียบนัมบะ อุเมดะ และ USJ (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า 2026: รถไฟใต้ดิน" },
             { href: "/th/guides/transport/osaka-metro-pass", title: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },
             { href: "/th/guides/attractions/tokyo-observation-decks", title: "จุดชมวิวโตเกียว 2026: Shibuya Sky vs Skytree vs Tokyo Tower" },
             { href: "/th/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาจากเว็บไซต์ทางการและเงื่อนไขการจอง" },

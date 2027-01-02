@@ -167,6 +167,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/transport/tokyo-to-kyoto",
       "/zh-cn/guides/transport/kyoto-transportation",
       "/zh-cn/guides/transport/osaka-to-kyoto",
+      "/zh-cn/guides/transport/osaka-transportation",
       "/zh-cn/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
       "/zh-cn/guides/transport/smartex-guide",
       "/zh-cn/guides/transport/how-to-book-shinkansen-tickets-online",
@@ -355,6 +356,8 @@ const BLURBS: Record<string, string> = {
     "京都交通攻略：市营公交车统一票价 ¥230，地铁 ¥220–¥360，地铁巴士一日券 ¥1,100 坐到第 5 次起划算。从京都站到伏见稻荷坐 JR 5 分钟，清水寺周末和节假日坐 EX 巴士 12 分钟，金阁寺坐地铁再换公交车；可付现金或 ICOCA。",
   "/zh-cn/guides/transport/osaka-to-kyoto":
     "大阪到京都四种直达电车：阪急 ¥410 约 43 分钟最便宜，JR 新快速 ¥580 约 29 分钟，京阪 ¥490 直达祇园四条，新干线 13–15 分钟。JR Pass 可乘 JR、不能乘阪急和京阪，以及到京都应在哪一站下车。",
+  "/zh-cn/guides/transport/osaka-transportation":
+    "大阪市内交通：地铁单次 ¥190–¥390，一日券 Enjoy Eco Card 平日 ¥820、周末 ¥620，乘 4 次以上就划算；只乘 2–3 次就用 ICOCA 或 Suica。附御堂筋线、主要景点怎么坐与关西机场到市区。",
   "/zh-cn/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking":
     "东京到京都新干线订票：smartEX 希望号指定席 ¥13,970，Japan Bullet Train 英文订票 ¥16,550 起。乘车日 1 个月前 10:00 开售，每天 154 班，用二维码通过东京和京都的检票口。",
   "/zh-cn/guides/transport/smartex-guide":

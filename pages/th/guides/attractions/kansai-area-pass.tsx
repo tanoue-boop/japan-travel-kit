@@ -657,7 +657,7 @@ export default function ThKansaiAreaPassPage({ updated }: { updated: PageUpdated
           </p>
           <Table head={["บริการ", "ใช้พาสได้ไหม", "รายละเอียดการใช้งาน"]} lead={{ label: "สรุป", text: lineLead }} rows={lineRows.map((r) => [r.service, r.allowed, r.note])} />
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {CHECKED_ISO} — แหล่งข้อมูลทางการ: <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR West, WEST QR Kansai Area Pass</a> (ตารางการใช้กับขบวนรถ) การเดินทางในเมืองที่พาสไม่รวมอยู่ใน <Link href="/guides/transport/osaka-transportation" style={linkStyle}>คู่มือการเดินทางในโอซาก้า</Link> และ <Link href="/th/guides/transport/kyoto-transportation" style={linkStyle}>คู่มือการเดินทางในเกียวโต</Link> คู่มือทั้งสองฉบับมีข้อมูลรถไฟใต้ดิน รถบัส และตัวเลือก <Link href="/th/guides/transport/ic-cards-japan" style={linkStyle}>บัตร IC (ภาษาอังกฤษ)</Link> ที่คุณยังต้องใช้เพิ่ม
+            ตรวจสอบล่าสุด: {CHECKED_ISO} — แหล่งข้อมูลทางการ: <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR West, WEST QR Kansai Area Pass</a> (ตารางการใช้กับขบวนรถ) การเดินทางในเมืองที่พาสไม่รวมอยู่ใน <Link href="/th/guides/transport/osaka-transportation" style={linkStyle}>คู่มือการเดินทางในโอซาก้า</Link> และ <Link href="/th/guides/transport/kyoto-transportation" style={linkStyle}>คู่มือการเดินทางในเกียวโต</Link> คู่มือทั้งสองฉบับมีข้อมูลรถไฟใต้ดิน รถบัส และตัวเลือก <Link href="/th/guides/transport/ic-cards-japan" style={linkStyle}>บัตร IC (ภาษาอังกฤษ)</Link> ที่คุณยังต้องใช้เพิ่ม
           </p>
         </section>
 
@@ -855,7 +855,7 @@ export default function ThKansaiAreaPassPage({ updated }: { updated: PageUpdated
             { href: "/th/guides/transport/osaka-airport-transfer", title: "สนามบินคันไซ ไปโอซาก้า 2026: Rapi:t ไปนัมบะ Haruka และรถบัสลีมูซีน" },
             { href: "/th/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต 2026: รถบัส รถไฟใต้ดิน" },
             { href: "/th/guides/transport/osaka-to-kyoto", title: "โอซาก้าไปเกียวโต 2026: JR ฮันคิว เคฮัน" },
-            { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า 2026: รถไฟใต้ดิน" },
             { href: "/th/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ" },
             { href: "/th/guides/transport/osaka-metro-pass", title: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },
             { href: "/guides/attractions/osaka-attractions-pass", title: "Osaka Amazing Pass 2026: ¥3,500 คุ้มไหม และแผน 1 วัน (ภาษาอังกฤษ)" },

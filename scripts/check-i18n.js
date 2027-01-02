@@ -990,6 +990,15 @@ const SEARCH_TERMS = {
     ko: "오사카에서 교토",
     th: "โอซาก้าไปเกียวโต",
   },
+  // Added 2027-01-03 (TR01): getting around Osaka, checked 2 Jan 2027 — 오사카 교통 (japannook.com/ko,
+  // tripstore.kr, fun-japan.jp/ko), 大阪交通攻略 (bring-you.info, livejapan.com/zh-tw, hk01.com;
+  // bring-you.info/zh-hans, gltjp.com/zh-hans), การเดินทางในโอซาก้า (osaka-info.jp/th, fun-japan.jp/th).
+  "/guides/transport/osaka-transportation": {
+    "zh-tw": "大阪交通攻略",
+    "zh-cn": "大阪交通攻略",
+    ko: "오사카 교통",
+    th: "การเดินทางในโอซาก้า",
+  },
   "/guides/attractions/samurai-ninja-experience-tokyo": {
     "zh-tw": "東京武士體驗",
     "zh-cn": "东京武士体验",

@@ -529,7 +529,7 @@ export default function CnDotonboriRiverCruisePage({ updated }: { updated: PageU
             <strong>难波</strong>、<strong>心斋桥</strong>或<strong>日本桥</strong>站步行 5 到 10 分钟，
             但从这三个车站出来，都会到达格力高广告牌所在的南岸，所以要从戎桥或太左卫门桥过河才能到达登船处。御堂筋线如何
             连接难波与梅田、天王寺，请见我们的{" "}
-            <Link href="/guides/transport/osaka-transportation" style={linkStyle}>大阪交通攻略（英文）</Link>。
+            <Link href="/zh-cn/guides/transport/osaka-transportation" style={linkStyle}>大阪交通攻略</Link>。
             位置与步行时间核查日 {CHECKED}。
           </p>
 
@@ -723,7 +723,7 @@ export default function CnDotonboriRiverCruisePage({ updated }: { updated: PageU
             { href: "/guides/attractions/osaka-castle-tickets", title: "大阪城门票（2026）：票价、开放时间与通票涵盖范围（英文）" },
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "大阪海游馆门票（2026）：票价、开放时间与入场时段（英文）" },
             { href: "/guides/attractions/tokyo-bay-cruise", title: "东京湾游船（2026）：屋形船与 Symphony 比较、时间与票价（英文）" },
-            { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地铁、电车与 IC 卡（英文）" },
+            { href: "/zh-cn/guides/transport/osaka-transportation", title: "大阪交通攻略 2026：地铁票价、一日券与 ICOCA" },
             { href: "/zh-cn/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格总表（2026）：官方票价与预约规则" },
             { href: "/zh-cn/guides/attractions", title: "日本景点门票攻略（2026）：官方票价、预约方式与一日游 →" },
           ]}

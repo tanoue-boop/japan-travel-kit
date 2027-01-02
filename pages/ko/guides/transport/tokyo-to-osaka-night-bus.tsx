@@ -579,7 +579,7 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
             <strong>주로 바스타 신주쿠와 도쿄역입니다.</strong> JR 드림호는 도쿄역 야에스 남쪽 출구와 신주쿠역 신남쪽 출구의 고속버스
             터미널인 바스타 신주쿠에서 출발합니다. 윌러 익스프레스는 신주쿠역, 이케부쿠로, 도쿄 디즈니랜드·디즈니씨 정류장에서 탈 수
             있고, 일부 저가 버스는 버스터미널 도쿄 야에스를 이용합니다. 오사카에서 JR 버스는 오사카역 JR 고속버스 터미널, 윌러는 우메다에 있는 전용 버스터미널, 그 밖의 버스는 난바에 도착합니다. 도착지에서 호텔까지 이동하는 방법은{" "}
-            <Link href="/guides/transport/osaka-transportation" style={linkStyle}>오사카 교통 가이드(영어)</Link>에 있습니다. 교토로 간다면
+            <Link href="/ko/guides/transport/osaka-transportation" style={linkStyle}>오사카 교통 가이드</Link>에 있습니다. 교토로 간다면
             오사카행 버스 중 상당수가 교토역에 먼저 정차합니다.{" "}
             <Link href="/ko/guides/transport/tokyo-to-kyoto" style={linkStyle}>도쿄에서 교토 가는 법</Link>을 참고하세요.
           </p>
@@ -669,7 +669,7 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
           items={[
             { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", title: "도쿄 오사카 신칸센 요금·가격 2026: 14,720엔·2시간 27분" },
             { href: "/ko/guides/transport/tokyo-to-kyoto", title: "도쿄 교토 신칸센 2026: 가격, 소요 시간, 가장 싼 방법" },
-            { href: "/guides/transport/osaka-transportation", title: "오사카 교통 2026: 지하철, 열차, IC 카드(영어)" },
+            { href: "/ko/guides/transport/osaka-transportation", title: "오사카 교통 2026: 지하철 요금·1일권·ICOCA 총정리" },
             { href: "/guides/transport/japan-luggage-delivery", title: "일본 수하물 배송 2026: 다큐빈 요금과 마감 시간(영어)" },
             { href: "/guides/transport/shinkansen-guide", title: "신칸센 가이드 2026: 티켓, 패스, 처음 타는 사람을 위한 팁(영어)" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "오사카 숙소 지역 2026: 난바, 우메다, 신오사카 비교(영어)" },

@@ -507,8 +507,8 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
             <p className={styles.bodyText} style={{ fontSize: "0.85rem", marginTop: "0.75rem" }}>
               Enjoy Eco Card、30h Pass 與大阪周遊卡的票價於{PRICE_CHECKED}在 subway.osakametro.co.jp 與 osaka-amazing-pass.com
               查核，其他條件於{CHECKED}查核。本頁介紹如何選擇乘車券；地鐵路線、主要車站及 IC 卡的使用方式，請見
-              <Link href="/guides/transport/osaka-transportation" style={{ fontWeight: 600 }}>
-                大阪交通指南（英文）
+              <Link href="/zh-tw/guides/transport/osaka-transportation" style={{ fontWeight: 600 }}>
+                大阪交通指南
               </Link>
               。
             </p>
@@ -932,7 +932,7 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
           items={[
             { href: "/zh-tw/guides/attractions/osaka-castle-tickets", title: "大阪城天守閣門票 2026：票價、開放時間與御座船" },
             { href: "/zh-tw/guides/attractions/umeda-sky-building-tickets", title: "梅田藍天大廈空中庭園門票 2026：¥2,000・營業時間" },
-            { href: "/guides/transport/osaka-transportation", title: "大阪交通指南（2026）：地鐵、電車與 IC 卡（英文）" },
+            { href: "/zh-tw/guides/transport/osaka-transportation", title: "大阪交通攻略 2026：地鐵票價、一日券與 ICOCA" },
             { href: "/zh-tw/guides/attractions/osaka-attractions-pass", title: "大阪周遊卡 2026：價格、免費景點與是否划算" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪兩天行程（2026）：每日路線與預訂（英文）" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "大阪京都三天行程（2026）：每日路線與預訂（英文）" },

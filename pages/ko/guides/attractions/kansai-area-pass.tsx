@@ -948,8 +948,8 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             최종 확인: {R19_ISO} — 공식 출처:{" "}
             <a href={KR_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 서일본, WEST QR간사이 패스(한국어)</a>
             (이용 열차/좌석 타입 표). 패스로 이용할 수 없는 시내 교통수단은{" "}
-            <Link href="/guides/transport/osaka-transportation" style={linkStyle}>
-              오사카 교통 가이드(영어)
+            <Link href="/ko/guides/transport/osaka-transportation" style={linkStyle}>
+              오사카 교통 가이드
             </Link>
             와{" "}
             <Link href="/ko/guides/transport/kyoto-transportation" style={linkStyle}>
@@ -1298,7 +1298,7 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             { href: "/ko/guides/transport/osaka-airport-transfer", title: "간사이 공항에서 오사카 가는 법 2026: 라피트, 하루카, 리무진 버스" },
             { href: "/ko/guides/transport/kyoto-transportation", title: "교토 교통 완벽 정리 2026: 버스·지하철 요금과 교통패스" },
             { href: "/ko/guides/transport/osaka-to-kyoto", title: "오사카에서 교토 가는 법 2026: 한큐·JR·게이한 비교" },
-            { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, IC 카드(영어)" },
+            { href: "/ko/guides/transport/osaka-transportation", title: "오사카 교통 2026: 지하철 요금·1일권·ICOCA 총정리" },
             { href: "/ko/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 살 만한지, 구매 방법" },
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
             { href: "/ko/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 혜택 2026: 가격·무료 시설·본전 계산" },

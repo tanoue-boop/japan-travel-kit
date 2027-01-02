@@ -757,8 +757,8 @@ export default function KoOsakaCastleTicketsPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             시내버스는 오사카조 오테마에와 바바초 정류장에 정차하고, 수상버스는 북쪽의 오사카조코 선착장에 정차합니다. 역과
             출구는 {CHECKED}에 osakacastle.net에서, 도보 시간은 같은 날 오사카 공식 관광 사이트에서 확인했습니다.{" "}
-            <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={linkStyle}>
-              오사카 교통 가이드(영어)
+            <Link href="/ko/guides/transport/osaka-transportation" style={linkStyle}>
+              오사카 교통 가이드
             </Link>
             에서 주오선과 다니마치선의 연결과 환승 방법을 설명했고, 주유패스를 사지 않는다면{" "}
             <Link href="/ko/guides/transport/osaka-metro-pass" style={linkStyle}>
@@ -838,7 +838,7 @@ export default function KoOsakaCastleTicketsPage({ updated }: { updated: PageUpd
             { href: "/guides/attractions/things-to-do-osaka", title: "오사카에서 즐길 거리(2026): 패스가 이득인 곳과 아닌 곳(영어)" },
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "가이유칸 입장권(2026): 요금, 운영 시간, 입장 시간대(영어)" },
             { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버설 스튜디오 재팬 입장권과 익스프레스 패스(2026)" },
-            { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, 교통카드(영어)" },
+            { href: "/ko/guides/transport/osaka-transportation", title: "오사카 교통 2026: 지하철 요금·1일권·ICOCA 총정리" },
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
             { href: "/ko/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어) →" },

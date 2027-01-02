@@ -536,7 +536,7 @@ export default function ThDotonboriRiverCruisePage({ updated }: { updated: PageU
             ตรงหน้าทุ่นลอยพอดี เดินจากสถานี <strong>นัมบะ</strong> <strong>ชินไซบาชิ</strong> หรือ{" "}
             <strong>นิปปงบาชิ</strong> 5 ถึง 10 นาที ทั้งสามสถานีอยู่ฝั่งใต้ที่มีป้ายกูลิโกะ
             จึงต้องข้ามที่เอบิสึบาชิหรือทาซาเอมงบาชิเพื่อไปถึงเรือ{" "}
-            <Link href="/guides/transport/osaka-transportation">คู่มือการเดินทางในโอซาก้า (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/transport/osaka-transportation">คู่มือการเดินทางในโอซาก้า</Link>{" "}
             อธิบายว่าสาย Midosuji เชื่อมนัมบะกับอูเมดะและเทนโนจิอย่างไร ตำแหน่งและเวลาเดินอ่านเมื่อ {CHECKED}
           </p>
 
@@ -738,7 +738,7 @@ export default function ThDotonboriRiverCruisePage({ updated }: { updated: PageU
             { href: "/guides/attractions/osaka-castle-tickets", title: "ตั๋วปราสาทโอซาก้า (2026): ราคา เวลาเปิด และสิ่งที่บัตรพาสครอบคลุม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "ตั๋วพิพิธภัณฑ์สัตว์น้ำไคยูคัง (2026): ราคา เวลาเปิด และรอบเข้าชม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-bay-cruise", title: "ล่องเรืออ่าวโตเกียว (2026): ยากาตะบุเนะ vs Symphony เวลาและราคา (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า 2026: รถไฟใต้ดิน" },
             { href: "/th/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น 2026: ราคาทางการและกฎการจอง" },
             { href: "/guides/attractions", title: "ที่เที่ยวอื่น ๆ ในญี่ปุ่น (ภาษาอังกฤษ) →" },
           ]}

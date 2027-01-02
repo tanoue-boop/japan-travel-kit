@@ -504,8 +504,8 @@ export default function ThOsakaMetroPassPage({ updated }: { updated: PageUpdated
             <p className={styles.bodyText} style={{ fontSize: "0.85rem", marginTop: "0.75rem" }}>
               ราคา Enjoy Eco Card, 30h Pass และ Osaka Amazing Pass ตรวจสอบเมื่อ {PRICE_CHECKED} ที่ subway.osakametro.co.jp และ
               osaka-amazing-pass.com เงื่อนไขอื่นตรวจสอบเมื่อ {CHECKED} คู่มือนี้ช่วยเลือกตั๋ว ส่วนข้อมูลเส้นทาง สถานีหลัก และบัตร IC ดูได้ที่{" "}
-              <Link href="/guides/transport/osaka-transportation" style={{ fontWeight: 600 }}>
-                คู่มือการเดินทางในโอซาก้า (ภาษาอังกฤษ)
+              <Link href="/th/guides/transport/osaka-transportation" style={{ fontWeight: 600 }}>
+                คู่มือการเดินทางในโอซาก้า
               </Link>
             </p>
           </div>
@@ -937,7 +937,7 @@ export default function ThOsakaMetroPassPage({ updated }: { updated: PageUpdated
           items={[
             { href: "/th/guides/attractions/osaka-castle-tickets", title: "ตั๋วปราสาทโอซาก้า 2026: ราคาและเวลาเปิดทำการ" },
             { href: "/th/guides/attractions/umeda-sky-building-tickets", title: "Umeda Sky Building ค่าเข้า 2026: ¥2,000・เวลาเปิด" },
-            { href: "/guides/transport/osaka-transportation", title: "คู่มือการเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า 2026: รถไฟใต้ดิน" },
             { href: "/th/guides/attractions/osaka-attractions-pass", title: "Osaka Amazing Pass 2026: ราคา ที่เที่ยวฟรี คุ้มไหม" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "เที่ยวโอซาก้า 2 วัน (2026): แผนเที่ยวแต่ละวันและสิ่งที่ควรจอง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "เที่ยวโอซาก้า–เกียวโต 3 วัน (2026): แผนเที่ยวแต่ละวันและการจอง (ภาษาอังกฤษ)" },

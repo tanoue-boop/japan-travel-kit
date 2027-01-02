@@ -1427,8 +1427,8 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
               ไกด์เดินทางจากสนามบินโอซาก้า
             </Link>{" "}
             (รวมการเทียบ HARUKA กับ Nankai Rapi:t) และ{" "}
-            <Link href="/guides/transport/osaka-transportation" style={linkStyle}>
-              ไกด์เดินทางในเมืองโอซาก้า (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/osaka-transportation" style={linkStyle}>
+              ไกด์เดินทางในเมืองโอซาก้า
             </Link>{" "}
             สำหรับตัวเลือกพาสรายวัน หรือ{" "}
             <Link href="/guides/attractions/kansai-area-pass" style={linkStyle}>
@@ -1477,7 +1477,7 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "ทัวร์วันเดียวเกียวโตและนาราจากโอซาก้า (2026): ควรจองแผนไหน (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/osaka-airport-transfer", title: "สนามบินคันไซ ไปโอซาก้า 2026: Rapi:t ไปนัมบะ Haruka และรถบัสลีมูซีน" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "แผนเที่ยวโอซาก้า 2 วัน (2026): แผนเที่ยวรายวันและสิ่งที่ควรจอง (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/osaka-transportation", title: "เดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า 2026: รถไฟใต้ดิน" },
             { href: "/guides/attractions", title: "สิ่งที่น่าทำอื่น ๆ ในญี่ปุ่น (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/tokyo-disney-tickets", title: "ตั๋วดิสนีย์แลนด์โตเกียว (2026): บัตรระบุวัน และเลือกระหว่าง Tokyo Disneyland กับ Tokyo DisneySea" },
             { href: "/th/guides/transport/osaka-metro-pass", title: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },

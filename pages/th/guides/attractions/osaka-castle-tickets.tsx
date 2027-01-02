@@ -697,8 +697,8 @@ export default function ThOsakaCastleTicketsPage({ updated }: { updated: PageUpd
           <Table head={["สถานี", "เดินไปหอคอยหลัก", "รายละเอียดเส้นทางเข้า"]} rows={accessRows.map((r) => [r.station, r.walk, r.note])} />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             รถบัสประจำทางในเมืองจอดที่ป้าย Osakajo Otemae และ Babacho และเรือโดยสารในแม่น้ำจอดที่ท่า Osakajo-ko ทางฝั่งเหนือ ข้อมูลสถานีและทางออกอ้างอิงจากเว็บไซต์ osakacastle.net ตรวจสอบเมื่อ {CHECKED} เวลาเดินจากเว็บไซต์ท่องเที่ยวทางการของโอซาก้าในวันเดียวกัน{" "}
-            <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={linkStyle}>
-              คู่มือการเดินทางในโอซาก้า (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/osaka-transportation" style={linkStyle}>
+              คู่มือการเดินทางในโอซาก้า
             </Link>{" "}
             อธิบายว่าสาย Chuo และสาย Tanimachi เชื่อมกับเส้นทางอื่นอย่างไร และ{" "}
             <Link href="/th/guides/transport/osaka-metro-pass" style={linkStyle}>
@@ -765,7 +765,7 @@ export default function ThOsakaCastleTicketsPage({ updated }: { updated: PageUpd
             { href: "/guides/attractions/things-to-do-osaka", title: "สิ่งที่น่าทำในโอซาก้า (2026): ใช้บัตรพาสเที่ยวที่ไหนคุ้ม และที่ไหนไม่คุ้ม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "ตั๋ว Kaiyukan (2026): ราคา เวลาเปิด และรอบเข้าชม (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/usj-tickets-express-pass", title: "บัตร USJ และ Express Pass USJ (2026): ควรซื้อแบบไหน" },
-            { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า 2026: รถไฟใต้ดิน" },
             { href: "/th/guides/transport/osaka-metro-pass", title: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },
             { href: "/th/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาทางการและกฎการจอง" },
             { href: "/guides/attractions", title: "สิ่งที่น่าทำในญี่ปุ่นเพิ่มเติม (ภาษาอังกฤษ) →" },

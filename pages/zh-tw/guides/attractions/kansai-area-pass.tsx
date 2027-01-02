@@ -710,7 +710,7 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
             rows={lineRows.map((r) => [r.service, r.allowed, r.note])}
           />
           <p className={styles.bodyText} style={noteStyle}>
-            最後確認：{CHECKED_ISO}。官方來源：<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 西日本，WEST QR 關西地區鐵路周遊券</a>（可搭乘列車一覽）。周遊券不含的市區交通，請看 <Link href="/guides/transport/osaka-transportation" style={linkStyle}>大阪交通攻略</Link>與 <Link href="/zh-tw/guides/transport/kyoto-transportation" style={linkStyle}>京都交通攻略</Link>，兩篇攻略都整理了須另外付費的地鐵、公車與 <Link href="/zh-tw/guides/transport/ic-cards-japan" style={linkStyle}>IC 卡（英文）</Link>選擇。
+            最後確認：{CHECKED_ISO}。官方來源：<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 西日本，WEST QR 關西地區鐵路周遊券</a>（可搭乘列車一覽）。周遊券不含的市區交通，請看 <Link href="/zh-tw/guides/transport/osaka-transportation" style={linkStyle}>大阪交通攻略</Link>與 <Link href="/zh-tw/guides/transport/kyoto-transportation" style={linkStyle}>京都交通攻略</Link>，兩篇攻略都整理了須另外付費的地鐵、公車與 <Link href="/zh-tw/guides/transport/ic-cards-japan" style={linkStyle}>IC 卡（英文）</Link>選擇。
           </p>
         </section>
 
@@ -906,7 +906,7 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
             { href: "/zh-tw/guides/transport/osaka-airport-transfer", title: "關西機場到大阪市區交通 2026：南海 Rapi:t、HARUKA、利木津巴士" },
             { href: "/zh-tw/guides/transport/kyoto-transportation", title: "京都交通攻略 2026：公車、地鐵票價與一日券整理" },
             { href: "/zh-tw/guides/transport/osaka-to-kyoto", title: "大阪到京都交通 2026：阪急、JR、京阪怎麼選" },
-            { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地鐵、電車與 IC 卡（英文）" },
+            { href: "/zh-tw/guides/transport/osaka-transportation", title: "大阪交通攻略 2026：地鐵票價、一日券與 ICOCA" },
             { href: "/zh-tw/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：價格、是否划算與購買方式" },
             { href: "/zh-tw/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/guides/attractions/osaka-attractions-pass", title: "大阪周遊卡 2026：¥3,500 是否划算？一日行程推薦（英文）" },

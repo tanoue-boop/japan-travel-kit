@@ -1262,8 +1262,8 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
               大阪機場交通指南
             </Link>
             （含 HARUKA 與南海 Rapi:t 比較）、{" "}
-            <Link href="/guides/transport/osaka-transportation" style={linkStyle}>
-              大阪市區交通指南（英文）
+            <Link href="/zh-tw/guides/transport/osaka-transportation" style={linkStyle}>
+              大阪市區交通指南
             </Link>{" "}
             的一日券選擇，或{" "}
             <Link href="/guides/attractions/kansai-area-pass" style={linkStyle}>
@@ -1311,7 +1311,7 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "大阪出發京都奈良一日遊（2026）：該訂哪個行程（英文）" },
             { href: "/zh-tw/guides/transport/osaka-airport-transfer", title: "關西機場到大阪市區交通 2026：南海 Rapi:t、HARUKA、利木津巴士" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪兩天行程（2026）：每日安排與要預訂的項目（英文）" },
-            { href: "/guides/transport/osaka-transportation", title: "大阪市區交通（2026）：地鐵、電車與 IC 卡（英文）" },
+            { href: "/zh-tw/guides/transport/osaka-transportation", title: "大阪交通攻略 2026：地鐵票價、一日券與 ICOCA" },
             { href: "/zh-tw/guides/attractions", title: "日本景點門票攻略（2026）：官方票價、預約方式與一日遊 →" },
             { href: "/zh-tw/guides/attractions/tokyo-disney-tickets", title: "東京迪士尼門票（2026）：樂園與海洋怎麼買、怎麼選" },
             { href: "/zh-tw/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算" },

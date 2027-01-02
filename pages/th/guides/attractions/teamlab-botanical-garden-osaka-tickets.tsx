@@ -506,8 +506,8 @@ export default function ThTeamlabBotanicalGardenOsakaPage({ updated }: { updated
           </p>
           <p className={styles.bodyText}>
             รถไฟสาย Midosuji ช่วยให้เดินทางช่วงค่ำได้สะดวก นัมบะ ชินไซบาชิ และอูเมดะอยู่บนสายนี้ทั้งหมด ทั้งขาไปและขากลับจึงเดินทางได้โดยไม่ต้องเปลี่ยนขบวนในช่วงค่ำ{" "}
-            <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={linkStyle}>
-              คู่มือการเดินทางในโอซาก้า (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/osaka-transportation" style={linkStyle}>
+              คู่มือการเดินทางในโอซาก้า
             </Link>{" "}
             อธิบายสายนี้และค่าโดยสารด้วยบัตร IC และ{" "}
             <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>
@@ -570,7 +570,7 @@ export default function ThTeamlabBotanicalGardenOsakaPage({ updated }: { updated
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "แผนเที่ยวโอซาก้า 2 วัน (2026): รายวันและสิ่งที่ควรจอง (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/osaka-attractions-pass", title: "Osaka Amazing Pass 2026: ราคา ที่เที่ยวฟรี คุ้มไหม" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "ที่พักโอซาก้า 2026: เทียบนัมบะ อูเมดะ และย่าน USJ (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า 2026: รถไฟใต้ดิน" },
             { href: "/th/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาอย่างเป็นทางการและเงื่อนไขการจอง" },
             { href: "/guides/attractions", title: "ดูสถานที่เที่ยวอื่นในญี่ปุ่น → (ภาษาอังกฤษ)" },
           ]}

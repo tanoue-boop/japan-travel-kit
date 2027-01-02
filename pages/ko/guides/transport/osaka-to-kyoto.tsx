@@ -293,8 +293,8 @@ const copy: OsakaKyotoCopy = {
           교토 교통 완벽 정리
         </Link>
         에, 오사카의 호텔에서 이 노선들까지 가는 방법은{" "}
-        <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={L}>
-          오사카 교통(영어)
+        <Link href="/ko/guides/transport/osaka-transportation" style={L}>
+          오사카 교통
         </Link>
         에 정리했습니다.
       </>
@@ -365,7 +365,7 @@ const copy: OsakaKyotoCopy = {
   related: [
     { href: "/ko/guides/attractions/kansai-area-pass", title: "JR 간사이 패스 2026: 가격, 하루카, 와이드 패스 비교" },
     { href: "/ko/guides/transport/kyoto-transportation", title: "교토 교통 완벽 정리 2026: 버스·지하철 요금과 교통패스" },
-    { href: "/guides/transport/osaka-transportation", title: "오사카 교통(영어)" },
+    { href: "/ko/guides/transport/osaka-transportation", title: "오사카 교통 2026: 지하철 요금·1일권·ICOCA 총정리" },
     { href: "/guides/attractions/kyoto-1-day-itinerary", title: "교토 1일 일정(영어)" },
     { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "오사카·교토 3일 일정(영어)" },
     { href: "/guides/attractions/kansai-5-day-itinerary", title: "간사이 5일 일정: 오사카, 교토, 나라, 고베(영어)" },

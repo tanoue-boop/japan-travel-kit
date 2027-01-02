@@ -511,7 +511,7 @@ export default function ZhDotonboriRiverCruisePage({ updated }: { updated: PageU
             <strong>難波</strong>、<strong>心齋橋</strong>或<strong>日本橋</strong>站走 5 到 10 分鐘，
             但從這三站出來，都會先到有固力果招牌的南岸，所以要從戎橋或太左衛門橋過河才到得了船邊。御堂筋線如何
             連接難波與梅田、天王寺，請見我們的{" "}
-            <Link href="/guides/transport/osaka-transportation" style={linkStyle}>大阪交通攻略（英文）</Link>。
+            <Link href="/zh-tw/guides/transport/osaka-transportation" style={linkStyle}>大阪交通攻略</Link>。
             位置與步行時間查核日 {CHECKED}。
           </p>
 
@@ -706,7 +706,7 @@ export default function ZhDotonboriRiverCruisePage({ updated }: { updated: PageU
             { href: "/guides/attractions/osaka-castle-tickets", title: "大阪城門票（2026）：票價、營業時間與周遊卡涵蓋範圍（英文）" },
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "大阪海遊館門票（2026）：票價、營業時間與入場時段（英文）" },
             { href: "/guides/attractions/tokyo-bay-cruise", title: "東京灣遊船（2026）：屋形船與 Symphony 比較、時間與票價（英文）" },
-            { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地鐵、電車與 IC 卡（英文）" },
+            { href: "/zh-tw/guides/transport/osaka-transportation", title: "大阪交通攻略 2026：地鐵票價、一日券與 ICOCA" },
             { href: "/zh-tw/guides/attractions/japan-attraction-ticket-prices", title: "日本景點門票價格總表（2026）：官方票價與預約規則" },
             { href: "/zh-tw/guides/attractions", title: "日本景點門票攻略（2026）：官方票價、預約方式與一日遊 →" },
           ]}

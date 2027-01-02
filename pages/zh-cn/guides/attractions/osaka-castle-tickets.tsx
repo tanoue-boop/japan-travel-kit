@@ -666,8 +666,8 @@ export default function ZhCnOsakaCastleTicketsPage({ updated }: { updated: PageU
           <Table head={["车站", "步行到天守阁", "沿途情况"]} rows={accessRows.map((r) => [r.station, r.walk, r.note])} />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             市营巴士停靠大阪城大手前站和马场町站，河上游船停靠北侧的大阪城港。车站与出口于{CHECKED}在 osakacastle.net 核查，步行时间来自同一天的大阪官方观光网站。{" "}
-            <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={linkStyle}>
-              大阪交通攻略（英文）
+            <Link href="/zh-cn/guides/transport/osaka-transportation" style={linkStyle}>
+              大阪交通攻略
             </Link>
             介绍了中央线和谷町线在大阪地铁网络中的位置；如果不买周游卡，{" "}
             <Link href="/zh-cn/guides/transport/osaka-metro-pass" style={linkStyle}>
@@ -734,7 +734,7 @@ export default function ZhCnOsakaCastleTicketsPage({ updated }: { updated: PageU
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪景点攻略（2026）：哪些景点用周游卡更划算（英文）" },
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "海游馆门票（2026）：票价、开放时间与入场时段（英文）" },
             { href: "/zh-cn/guides/attractions/usj-tickets-express-pass", title: "日本环球影城门票与快速通行证（2026）：该买哪一种" },
-            { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地铁、电车与交通卡（英文）" },
+            { href: "/zh-cn/guides/transport/osaka-transportation", title: "大阪交通攻略 2026：地铁票价、一日券与 ICOCA" },
             { href: "/zh-cn/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/zh-cn/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格 2026：官方票价与预约规则" },
             { href: "/zh-cn/guides/attractions", title: "更多日本景点门票攻略 →" },

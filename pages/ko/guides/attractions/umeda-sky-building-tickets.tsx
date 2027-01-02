@@ -661,8 +661,8 @@ export default function KoUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
           </p>
           <p className={styles.bodyText}>
             우메다는 미도스지선 북부의 주요 교통 거점이라, 오사카 시내 어디에서든 오사카역까지 가기는 쉽습니다.{" "}
-            <Link href="/guides/transport/osaka-transportation" style={linkStyle}>
-              오사카 교통 가이드(영어)
+            <Link href="/ko/guides/transport/osaka-transportation" style={linkStyle}>
+              오사카 교통 가이드
             </Link>
             에서 미도스지선이 우메다, 난바, 덴노지를 어떻게 잇는지 설명했고,{" "}
             <Link href="/ko/guides/transport/osaka-metro-pass" style={linkStyle}>
@@ -800,7 +800,7 @@ export default function KoUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "오사카·교토 3일 일정(2026): 일차별 코스와 예약(영어)" },
             { href: "/guides/attractions/osaka-food-tour", title: "오사카 푸드 투어(2026): 투어별 추천 음식(영어)" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "오사카 숙소 지역 2026: 난바, 우메다, USJ 비교(영어)" },
-            { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, 교통카드(영어)" },
+            { href: "/ko/guides/transport/osaka-transportation", title: "오사카 교통 2026: 지하철 요금·1일권·ICOCA 총정리" },
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
             { href: "/ko/guides/attractions/tokyo-observation-decks", title: "도쿄 전망대 추천 2026: 시부야 스카이 vs 스카이트리 vs 도쿄 타워" },
             { href: "/ko/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙" },

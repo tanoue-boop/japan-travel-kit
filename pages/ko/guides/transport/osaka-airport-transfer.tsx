@@ -582,7 +582,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           </p>
           <p className={styles.bodyText}>
             JR 쾌속은 정차역이 많고 히네노와 덴노지부터 혼잡해지므로, 큰 캐리어가 있다면 하루카나 버스가 편합니다. 시내에 도착한 뒤에는{" "}
-            <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={linkStyle}>오사카 교통 가이드(영어)</Link>에서 지하철과 1일권을 확인하세요.
+            <Link href="/ko/guides/transport/osaka-transportation" style={linkStyle}>오사카 교통 가이드</Link>에서 지하철과 1일권을 확인하세요.
           </p>
         </section>
 

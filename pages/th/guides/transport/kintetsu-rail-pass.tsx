@@ -759,7 +759,7 @@ export default function ThKintetsuRailPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/transport/kansai-thru-pass", title: "Kansai Thru Pass 2026: เลิกขายแล้ว และพาสที่มาแทน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "แผนเที่ยวโอซาก้า 2 วัน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "แผนเที่ยวโอซาก้าและเกียวโต 3 วัน (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/osaka-transportation", title: "คู่มือการเดินทางในโอซาก้า (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า 2026: รถไฟใต้ดิน" },
             { href: "/th/guides/transport/hokuriku-arch-pass", title: "Hokuriku Arch Pass ราคา 2026: ¥35,000 7 วัน" },
             { href: "/guides/transport", title: "คู่มือการเดินทางอื่น ๆ (ภาษาอังกฤษ)" },
           ]}

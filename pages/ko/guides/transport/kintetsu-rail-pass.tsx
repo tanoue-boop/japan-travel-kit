@@ -765,7 +765,7 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/transport/kansai-thru-pass", title: "간사이 스루 패스 2026: 판매 종료와 대체 패스(영어)" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "오사카 2일 여행 일정(영어)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "오사카, 교토 3일 여행 일정(영어)" },
-            { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(영어)" },
+            { href: "/ko/guides/transport/osaka-transportation", title: "오사카 교통 2026: 지하철 요금·1일권·ICOCA 총정리" },
             { href: "/ko/guides/transport/hokuriku-arch-pass", title: "호쿠리쿠 아치패스 2026: ¥35,000 인상 후에도 살 만할까" },
             { href: "/guides/transport", title: "일본 교통 가이드 더 보기(영어)" },
           ]}

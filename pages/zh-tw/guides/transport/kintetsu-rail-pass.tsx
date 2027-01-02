@@ -762,7 +762,7 @@ export default function ZhTwKintetsuRailPassPage({ updated }: { updated: PageUpd
             { href: "/guides/transport/kansai-thru-pass", title: "關西周遊卡 2026：已停售與替代票券（英文）" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪 2 天行程（英文）" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "大阪京都 3 天行程（英文）" },
-            { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（英文）" },
+            { href: "/zh-tw/guides/transport/osaka-transportation", title: "大阪交通攻略 2026：地鐵票價、一日券與 ICOCA" },
             { href: "/zh-tw/guides/transport/hokuriku-arch-pass", title: "北陸拱型鐵路周遊券 2026：漲價至 ¥35,000 還值得買嗎" },
             { href: "/guides/transport", title: "更多交通攻略（英文）" },
           ]}
