@@ -969,6 +969,15 @@ const SEARCH_TERMS = {
   // Tokyo Disney hotels (2 Jan 2027, TR02): 도쿄 디즈니 호텔 (fun-japan.jp/ko, Naver / Google Korea),
   // 東京迪士尼飯店 (vivianexplore.tw, fun-japan.jp/tw), 东京迪士尼酒店 (Singapore / Malaysia wording),
   // โรงแรมโตเกียวดิสนีย์ (fun-japan.jp/th).
+  // Sapporo Teine lift ticket (3 Jan 2027, TR03): 삿포로 테이네 (japan.travel/ko, todolist-japan.com/ko),
+  // 札幌手稻滑雪場 (livejapan.com/zh-tw, fun-japan.jp/tw), 札幌手稻滑雪场 (Singapore / Malaysia wording),
+  // ซัปโปโร เทเนะ (japan.travel/th).
+  "/guides/attractions/sapporo-teine-lift-ticket": {
+    "zh-tw": "札幌手稻滑雪場",
+    "zh-cn": "札幌手稻滑雪场",
+    ko: "삿포로 테이네",
+    th: "ซัปโปโร เทเนะ",
+  },
   // ATMs in Japan (3 Jan 2027, TR02): 일본 ATM 출금 (ana.co.jp/ko, livejapan.com/ko), 日本 ATM 提款
   // (ana.co.jp/zh/tw, livejapan.com/zh-tw), 日本 ATM 取现 (livejapan.com/zh-cn), ถอนเงินที่ญี่ปุ่น (ana.co.jp/th).
   "/guides/money/atms-in-japan": {

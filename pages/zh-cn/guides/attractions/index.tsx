@@ -88,6 +88,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/hiroshima-peace-memorial-tours",
       "/zh-cn/guides/attractions/niseko-lift-ticket",
       "/zh-cn/guides/attractions/furano-lift-ticket",
+      "/zh-cn/guides/attractions/sapporo-teine-lift-ticket",
       "/zh-cn/guides/attractions/tomamu-ice-village",
       "/zh-cn/guides/attractions/zao-snow-monsters-tour",
       "/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket",
@@ -231,6 +232,8 @@ const BLURBS: Record<string, string> = {
     "东京哈利波特影城（华纳兄弟东京影城）：成人 ¥6,600–¥7,300、青少年 ¥5,500–¥6,000、儿童 ¥4,000–¥4,400，价格随日期变化，须指定日期和入场时段、不可退款。官网与 Klook 比较、导览与下午茶套票、售罄情况，以及从新宿乘都营大江户线 20 分钟到丰岛园站。",
   "/zh-cn/guides/attractions/niseko-lift-ticket":
     "二世谷缆车票 2026-27：Niseko United 全山通票 All Mountain Pass 成人一日票旺季 ¥13,500、常规季 ¥12,600，Hirafu＋Hanazono 缆车票 ¥12,500、Annupuri 单区 ¥7,800；4～12 岁旺季 ¥8,100。在线购票约便宜 5%（首次加 ¥500 IC 卡），一日票含夜间滑雪，以及各区开放到 2027 年 4～5 月。",
+  "/zh-cn/guides/attractions/sapporo-teine-lift-ticket":
+    "札幌手稻滑雪场缆车票价格 2026-27：常规雪季（12 月 19 日至 3 月 7 日）成人一日票售票处 ¥9,800、网上购票 ¥8,800，65 岁以上和 13–18 岁 ¥8,500，4–12 岁 ¥6,500，3 岁及以下免费；5 小时票 ¥7,600、夜场票 16:00–20:00 ¥3,900（网上 ¥2,900）、25 小时票网上 ¥28,500。网上购票的二维码在高地或奥林匹亚滑雪中心换成 IC 卡，以及札幌市区出发的巴士 + 缆车票套餐。",
   "/zh-cn/guides/attractions/furano-lift-ticket":
     "富良野滑雪场缆车票 2026-27：成人一日票常规季（12 月 5 日至 3 月 22 日）¥9,000，雪季初期和春季 ¥7,500，60 岁及以上便宜 ¥500，小学生及以下儿童免费。4 小时票 ¥8,200、夜场票 ¥3,100／¥3,900，SEIBU PRINCE CLUB 会员 ¥7,500，以及含缆车票的札幌出发滑雪巴士。",
   "/zh-cn/guides/attractions/tomamu-ice-village":

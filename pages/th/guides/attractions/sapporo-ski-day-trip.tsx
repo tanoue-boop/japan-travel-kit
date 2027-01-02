@@ -438,7 +438,7 @@ export default function SapporoSkiDayTripThPage({ updated }: { updated: PageUpda
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            ราคาบัตรลิฟต์สกี 2026-27: <Link href="/guides/attractions/sapporo-teine-lift-ticket" hrefLang="en" style={redLink}>ซัปโปโร เทเนะ (ภาษาอังกฤษ)</Link> ¥8,800 ออนไลน์ <Link href="/guides/attractions/sapporo-kokusai-lift-ticket" hrefLang="en" style={redLink}>บัตรลิฟต์สกีซัปโปโรโคคุไซ (ภาษาอังกฤษ)</Link> ¥6,700 ออนไลน์ <Link href="/guides/attractions/kiroro-lift-ticket" hrefLang="en" style={redLink}>บัตรลิฟต์สกีคิโรโระ (ภาษาอังกฤษ)</Link> ¥9,200 และ <Link href="/guides/attractions/rusutsu-lift-ticket" hrefLang="en" style={redLink}>รุสุทสึ (ภาษาอังกฤษ)</Link> ¥13,200 ออนไลน์ สำหรับผู้ใหญ่ 1 คน 1 วันในช่วงฤดูสกีปกติ
+            ราคาบัตรลิฟต์สกี 2026-27: <Link href="/th/guides/attractions/sapporo-teine-lift-ticket" style={redLink}>ซัปโปโร เทเนะ</Link> ¥8,800 ออนไลน์ <Link href="/guides/attractions/sapporo-kokusai-lift-ticket" hrefLang="en" style={redLink}>บัตรลิฟต์สกีซัปโปโรโคคุไซ (ภาษาอังกฤษ)</Link> ¥6,700 ออนไลน์ <Link href="/guides/attractions/kiroro-lift-ticket" hrefLang="en" style={redLink}>บัตรลิฟต์สกีคิโรโระ (ภาษาอังกฤษ)</Link> ¥9,200 และ <Link href="/guides/attractions/rusutsu-lift-ticket" hrefLang="en" style={redLink}>รุสุทสึ (ภาษาอังกฤษ)</Link> ¥13,200 ออนไลน์ สำหรับผู้ใหญ่ 1 คน 1 วันในช่วงฤดูสกีปกติ
           </p>
         </section>
         <EsimCtaBottom />

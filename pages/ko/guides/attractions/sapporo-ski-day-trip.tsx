@@ -440,7 +440,7 @@ export default function SapporoSkiDayTripKoPage({ updated }: { updated: PageUpda
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            2026-27 리프트권 가격: <Link href="/guides/attractions/sapporo-teine-lift-ticket" hrefLang="en" style={redLink}>삿포로 테이네(영어)</Link> 온라인 ¥8,800, <Link href="/guides/attractions/sapporo-kokusai-lift-ticket" hrefLang="en" style={redLink}>삿포로 국제 스키장 리프트권(영어)</Link> 온라인 ¥6,700, <Link href="/guides/attractions/kiroro-lift-ticket" hrefLang="en" style={redLink}>키로로 리프트권(영어)</Link> ¥9,200, <Link href="/guides/attractions/rusutsu-lift-ticket" hrefLang="en" style={redLink}>루스츠(영어)</Link> 온라인 ¥13,200이며, 모두 정규 시즌 성인 1일 기준입니다.
+            2026-27 리프트권 가격: <Link href="/ko/guides/attractions/sapporo-teine-lift-ticket" style={redLink}>삿포로 테이네</Link> 온라인 ¥8,800, <Link href="/guides/attractions/sapporo-kokusai-lift-ticket" hrefLang="en" style={redLink}>삿포로 국제 스키장 리프트권(영어)</Link> 온라인 ¥6,700, <Link href="/guides/attractions/kiroro-lift-ticket" hrefLang="en" style={redLink}>키로로 리프트권(영어)</Link> ¥9,200, <Link href="/guides/attractions/rusutsu-lift-ticket" hrefLang="en" style={redLink}>루스츠(영어)</Link> 온라인 ¥13,200이며, 모두 정규 시즌 성인 1일 기준입니다.
           </p>
         </section>
         <EsimCtaBottom />

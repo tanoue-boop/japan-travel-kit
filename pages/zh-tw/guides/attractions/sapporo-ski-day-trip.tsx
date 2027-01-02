@@ -438,7 +438,7 @@ export default function SapporoSkiDayTripZhTwPage({ updated }: { updated: PageUp
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            2026-27 纜車票價格：<Link href="/guides/attractions/sapporo-teine-lift-ticket" hrefLang="en" style={redLink}>札幌手稻（英文）</Link>線上 ¥8,800，<Link href="/guides/attractions/sapporo-kokusai-lift-ticket" hrefLang="en" style={redLink}>札幌國際滑雪場纜車票（英文）</Link>線上 ¥6,700，<Link href="/guides/attractions/kiroro-lift-ticket" hrefLang="en" style={redLink}>喜樂樂纜車票（英文）</Link>¥9,200，<Link href="/guides/attractions/rusutsu-lift-ticket" hrefLang="en" style={redLink}>留壽都（英文）</Link>線上 ¥13,200，皆為主要雪季成人 1 日的價格。
+            2026-27 纜車票價格：<Link href="/zh-tw/guides/attractions/sapporo-teine-lift-ticket" style={redLink}>札幌手稻</Link>線上 ¥8,800，<Link href="/guides/attractions/sapporo-kokusai-lift-ticket" hrefLang="en" style={redLink}>札幌國際滑雪場纜車票（英文）</Link>線上 ¥6,700，<Link href="/guides/attractions/kiroro-lift-ticket" hrefLang="en" style={redLink}>喜樂樂纜車票（英文）</Link>¥9,200，<Link href="/guides/attractions/rusutsu-lift-ticket" hrefLang="en" style={redLink}>留壽都（英文）</Link>線上 ¥13,200，皆為主要雪季成人 1 日的價格。
           </p>
         </section>
         <EsimCtaBottom />

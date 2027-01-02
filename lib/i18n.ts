@@ -1984,6 +1984,27 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "โรงแรมโตเกียวดิสนีย์ 2026: เทียบ 16 แห่ง",
     thLabel: "โรงแรมโตเกียวดิสนีย์",
   },
+  // Added 2027-01-03 (task jtk-20270103-TR03): Sapporo Teine lift ticket (404 GSC impressions in 28 days, no
+  // edition yet; the ski resort inside Sapporo city for January-February and the Snow Festival), next to each
+  // language's sapporo-ski-day-trip, furano-lift-ticket and niseko-lift-ticket. Titles lead with each market's
+  // name, checked 3 Jan 2027: 삿포로 테이네 스키장 (japan.travel/ko, todolist-japan.com/ko), 札幌手稻滑雪場
+  // (livejapan.com/zh-tw, fun-japan.jp/tw and /hk), 札幌手稻滑雪场 (Singapore / Malaysia wording) and
+  // ซัปโปโร เทเนะ (japan.travel/th "เทเนะ"), with 리프트권 / 纜車票 / 缆车票 / บัตรลิฟต์สกี as on the furano editions.
+  {
+    en: "/guides/attractions/sapporo-teine-lift-ticket",
+    zhTw: "/zh-tw/guides/attractions/sapporo-teine-lift-ticket",
+    zhTitle: "札幌手稻滑雪場纜車票價格 2026-27：一日票與夜間票",
+    zhLabel: "札幌手稻滑雪場纜車票",
+    zhCn: "/zh-cn/guides/attractions/sapporo-teine-lift-ticket",
+    zhCnTitle: "札幌手稻滑雪场缆车票价格 2026-27：一日票与夜场票",
+    zhCnLabel: "札幌手稻滑雪场缆车票",
+    ko: "/ko/guides/attractions/sapporo-teine-lift-ticket",
+    koTitle: "삿포로 테이네 스키장 리프트권 가격 2026-27: 야간권",
+    koLabel: "삿포로 테이네 리프트권",
+    th: "/th/guides/attractions/sapporo-teine-lift-ticket",
+    thTitle: "ซัปโปโร เทเนะ บัตรลิฟต์สกี 2026-27: ราคา",
+    thLabel: "บัตรลิฟต์สกีซัปโปโร เทเนะ",
+  },
   // Added 2027-01-03 (task jtk-20270103-TR02): ATMs in Japan (837 GSC impressions in 28 days, the most-shown
   // untranslated page), next to each language's contactless-payment-japan, wise-card-japan and
   // how-much-yen-to-bring-japan. Titles lead with each market's phrasing, checked 3 Jan 2027: 일본 ATM 출금

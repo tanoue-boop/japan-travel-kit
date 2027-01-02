@@ -578,6 +578,7 @@ A trial edition of 36 guides in Taiwanese Traditional Chinese, under /zh-tw/, wi
 - [日本信用卡感應支付可以用嗎？2026 地鐵、JR、超商](https://www.japan-travel-kit.com/zh-tw/guides/money/contactless-payment-japan): 繁體中文 version of https://www.japan-travel-kit.com/guides/money/contactless-payment-japan
 - [日本 ATM 提款 2026：7-11、郵局手續費與上限](https://www.japan-travel-kit.com/zh-tw/guides/money/atms-in-japan): 繁體中文 version of https://www.japan-travel-kit.com/guides/money/atms-in-japan
 - [東京迪士尼飯店 2026：迪士尼、公認、好夥伴飯店 16 間](https://www.japan-travel-kit.com/zh-tw/guides/attractions/tokyo-disney-hotels): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-disney-hotels
+- [札幌手稻滑雪場纜車票價格 2026-27：一日票與夜間票](https://www.japan-travel-kit.com/zh-tw/guides/attractions/sapporo-teine-lift-ticket): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/sapporo-teine-lift-ticket
 - [大阪到京都交通 2026：阪急、JR、京阪怎麼選](https://www.japan-travel-kit.com/zh-tw/guides/transport/osaka-to-kyoto): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/osaka-to-kyoto
 - [大阪交通攻略 2026：地鐵票價、一日券與 ICOCA](https://www.japan-travel-kit.com/zh-tw/guides/transport/osaka-transportation): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/osaka-transportation
 - [東京武士體驗 2026：忍者體驗價格、時間與怎麼選](https://www.japan-travel-kit.com/zh-tw/guides/attractions/samurai-ninja-experience-tokyo): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/samurai-ninja-experience-tokyo
@@ -710,6 +711,7 @@ The same 36 guides in Simplified Chinese, under /zh-cn/, with its own entry page
 - [日本能用信用卡非接触式支付吗？2026 地铁、JR、便利店](https://www.japan-travel-kit.com/zh-cn/guides/money/contactless-payment-japan): 简体中文 version of https://www.japan-travel-kit.com/guides/money/contactless-payment-japan
 - [日本 ATM 取现 2026：7-11、邮储银行手续费与限额](https://www.japan-travel-kit.com/zh-cn/guides/money/atms-in-japan): 简体中文 version of https://www.japan-travel-kit.com/guides/money/atms-in-japan
 - [东京迪士尼酒店 2026：迪士尼、公认、好伙伴酒店 16 家](https://www.japan-travel-kit.com/zh-cn/guides/attractions/tokyo-disney-hotels): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-disney-hotels
+- [札幌手稻滑雪场缆车票价格 2026-27：一日票与夜场票](https://www.japan-travel-kit.com/zh-cn/guides/attractions/sapporo-teine-lift-ticket): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/sapporo-teine-lift-ticket
 - [大阪到京都怎么去 2026：阪急、JR、京阪比较](https://www.japan-travel-kit.com/zh-cn/guides/transport/osaka-to-kyoto): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/osaka-to-kyoto
 - [大阪交通攻略 2026：地铁票价、一日券与 ICOCA](https://www.japan-travel-kit.com/zh-cn/guides/transport/osaka-transportation): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/osaka-transportation
 - [东京武士体验 2026：忍者体验价格、时长与怎么选](https://www.japan-travel-kit.com/zh-cn/guides/attractions/samurai-ninja-experience-tokyo): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/samurai-ninja-experience-tokyo
@@ -843,6 +845,7 @@ A trial edition of 32 guides in Korean, under /ko/ (hreflang ko-KR), with its ow
 - [일본 신용카드 터치결제 2026: 지하철·JR·편의점](https://www.japan-travel-kit.com/ko/guides/money/contactless-payment-japan): 한국어 version of https://www.japan-travel-kit.com/guides/money/contactless-payment-japan
 - [일본 ATM 출금 2026: 세븐은행·유초은행 수수료·한도](https://www.japan-travel-kit.com/ko/guides/money/atms-in-japan): 한국어 version of https://www.japan-travel-kit.com/guides/money/atms-in-japan
 - [도쿄 디즈니 호텔 2026: 디즈니·오피셜·파트너 호텔 16곳](https://www.japan-travel-kit.com/ko/guides/attractions/tokyo-disney-hotels): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-disney-hotels
+- [삿포로 테이네 스키장 리프트권 가격 2026-27: 야간권](https://www.japan-travel-kit.com/ko/guides/attractions/sapporo-teine-lift-ticket): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/sapporo-teine-lift-ticket
 - [오사카에서 교토 가는 법 2026: 한큐·JR·게이한 비교](https://www.japan-travel-kit.com/ko/guides/transport/osaka-to-kyoto): 한국어 version of https://www.japan-travel-kit.com/guides/transport/osaka-to-kyoto
 - [오사카 교통 2026: 지하철 요금·1일권·ICOCA 총정리](https://www.japan-travel-kit.com/ko/guides/transport/osaka-transportation): 한국어 version of https://www.japan-travel-kit.com/guides/transport/osaka-transportation
 - [도쿄 사무라이 체험 2026: 닌자 체험 가격과 예약](https://www.japan-travel-kit.com/ko/guides/attractions/samurai-ninja-experience-tokyo): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/samurai-ninja-experience-tokyo
@@ -972,6 +975,7 @@ The same 32 guides in Thai, under /th/ (hreflang th-TH), with its own entry page
 - [จ่ายแบบแตะบัตรญี่ปุ่น 2026: รถไฟ JR ร้านค้า](https://www.japan-travel-kit.com/th/guides/money/contactless-payment-japan): ไทย version of https://www.japan-travel-kit.com/guides/money/contactless-payment-japan
 - [ถอนเงินที่ญี่ปุ่น ATM 2026: ค่าธรรมเนียม](https://www.japan-travel-kit.com/th/guides/money/atms-in-japan): ไทย version of https://www.japan-travel-kit.com/guides/money/atms-in-japan
 - [โรงแรมโตเกียวดิสนีย์ 2026: เทียบ 16 แห่ง](https://www.japan-travel-kit.com/th/guides/attractions/tokyo-disney-hotels): ไทย version of https://www.japan-travel-kit.com/guides/attractions/tokyo-disney-hotels
+- [ซัปโปโร เทเนะ บัตรลิฟต์สกี 2026-27: ราคา](https://www.japan-travel-kit.com/th/guides/attractions/sapporo-teine-lift-ticket): ไทย version of https://www.japan-travel-kit.com/guides/attractions/sapporo-teine-lift-ticket
 - [โอซาก้าไปเกียวโต 2026: JR ฮันคิว เคฮัน](https://www.japan-travel-kit.com/th/guides/transport/osaka-to-kyoto): ไทย version of https://www.japan-travel-kit.com/guides/transport/osaka-to-kyoto
 - [การเดินทางในโอซาก้า 2026: รถไฟใต้ดิน](https://www.japan-travel-kit.com/th/guides/transport/osaka-transportation): ไทย version of https://www.japan-travel-kit.com/guides/transport/osaka-transportation
 - [ประสบการณ์ซามูไร โตเกียว 2026: นินจา ราคา และควรจองแบบไหน](https://www.japan-travel-kit.com/th/guides/attractions/samurai-ninja-experience-tokyo): ไทย version of https://www.japan-travel-kit.com/guides/attractions/samurai-ninja-experience-tokyo

@@ -132,6 +132,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/niseko-ski-tours",
           "/zh-tw/guides/attractions/niseko-lift-ticket",
           "/zh-tw/guides/attractions/furano-lift-ticket",
+          "/zh-tw/guides/attractions/sapporo-teine-lift-ticket",
           "/zh-tw/guides/attractions/tomamu-ice-village",
           "/zh-tw/guides/attractions/zao-snow-monsters-tour",
           "/zh-tw/guides/attractions/hokkaido-7-day-itinerary",
@@ -303,6 +304,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "新千歲機場接送、教練課、四大雪場怎麼選，以及從札幌出發的滑雪行程。",
       "/zh-tw/guides/attractions/niseko-lift-ticket":
         "Niseko United 全山通用 All Mountain Pass 旺季一日 ¥13,500、一般季 ¥12,600，Hirafu＋Hanazono 纜車票 ¥12,500。兒童票、夜間滑雪與線上購票。",
+      "/zh-tw/guides/attractions/sapporo-teine-lift-ticket":
+        "札幌市內的手稻滑雪場纜車票 2026-27：12 月 19 日至 3 月 7 日成人一日票售票櫃檯 ¥9,800、線上 ¥8,800，65 歲以上與 13–18 歲 ¥8,500，4–12 歲 ¥6,500，3 歲以下免費。夜間票 16:00–20:00 ¥3,900（線上 ¥2,900），以及札幌市區出發的巴士＋纜車票套票。",
       "/zh-tw/guides/attractions/furano-lift-ticket":
         "富良野滑雪場纜車票 2026-27：成人一日票一般季（12 月 5 日至 3 月 22 日）¥9,000，雪季初期與春季 ¥7,500，60 歲以上便宜 ¥500，小學生以下兒童免費。4 小時票 ¥8,200、夜間票 ¥3,100／¥3,900，SEIBU PRINCE CLUB 會員 ¥7,500，以及含纜車票的札幌出發滑雪巴士。",
       "/zh-tw/guides/attractions/tomamu-ice-village":
@@ -582,6 +585,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/niseko-ski-tours",
           "/zh-cn/guides/attractions/niseko-lift-ticket",
           "/zh-cn/guides/attractions/furano-lift-ticket",
+          "/zh-cn/guides/attractions/sapporo-teine-lift-ticket",
           "/zh-cn/guides/attractions/tomamu-ice-village",
           "/zh-cn/guides/attractions/zao-snow-monsters-tour",
           "/zh-cn/guides/attractions/hokkaido-7-day-itinerary",
@@ -753,6 +757,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "新千岁机场接送、滑雪课程、4 大雪场怎么选，以及从札幌出发的滑雪行程。",
       "/zh-cn/guides/attractions/niseko-lift-ticket":
         "Niseko United 全山通票 All Mountain Pass 旺季一日 ¥13,500、常规季 ¥12,600，Hirafu＋Hanazono 缆车票 ¥12,500。儿童票、夜间滑雪与在线购票。",
+      "/zh-cn/guides/attractions/sapporo-teine-lift-ticket":
+        "札幌市内的手稻滑雪场缆车票 2026-27：12 月 19 日至 3 月 7 日成人一日票售票处 ¥9,800、网上购票 ¥8,800，65 岁以上和 13–18 岁 ¥8,500，4–12 岁 ¥6,500，3 岁及以下免费。夜场票 16:00–20:00 ¥3,900（网上 ¥2,900），以及札幌市区出发的巴士 + 缆车票套餐。",
       "/zh-cn/guides/attractions/furano-lift-ticket":
         "富良野滑雪场缆车票 2026-27：成人一日票常规季（12 月 5 日至 3 月 22 日）¥9,000，雪季初期和春季 ¥7,500，60 岁及以上便宜 ¥500，小学生及以下儿童免费。4 小时票 ¥8,200、夜场票 ¥3,100／¥3,900，SEIBU PRINCE CLUB 会员 ¥7,500，以及含缆车票的札幌出发滑雪巴士。",
       "/zh-cn/guides/attractions/tomamu-ice-village":
@@ -1039,6 +1045,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/niseko-ski-tours",
           "/ko/guides/attractions/niseko-lift-ticket",
           "/ko/guides/attractions/furano-lift-ticket",
+          "/ko/guides/attractions/sapporo-teine-lift-ticket",
           "/ko/guides/attractions/tomamu-ice-village",
           "/ko/guides/attractions/zao-snow-monsters-tour",
           "/ko/guides/attractions/hokkaido-7-day-itinerary",
@@ -1203,6 +1210,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "신치토세 공항 셔틀, 스키 강습, 4개 스키장 선택, 삿포로 출발 스키 투어.",
       "/ko/guides/attractions/niseko-lift-ticket":
         "니세코 유나이티드 올 마운틴 패스는 성수기 1일 ¥13,500, 평상시 ¥12,600이고, 히라후·하나조노 리프트권은 ¥12,500입니다. 어린이 요금, 야간 스키, 온라인 예매.",
+      "/ko/guides/attractions/sapporo-teine-lift-ticket":
+        "삿포로시 안에 있는 테이네 스키장의 2026-27 성인 1일권은 12월 19일~3월 7일 현장 매표소 ¥9,800, 온라인 ¥8,800이고, 65세 이상·13~18세는 ¥8,500, 4~12세는 ¥6,500, 3세 이하는 무료입니다. 16:00~20:00 야간권 ¥3,900(온라인 ¥2,900)과 삿포로 시내 출발 버스·리프트권 패키지도 정리했습니다.",
       "/ko/guides/attractions/furano-lift-ticket":
         "후라노 스키장 성인 1일권은 일반 시즌(12월 5일~3월 22일) ¥9,000, 시즌 초와 봄 ¥7,500이며 60세 이상은 ¥500 저렴하고 초등학생 이하 어린이는 무료입니다. 4시간권 ¥8,200, 야간권 ¥3,100/¥3,900, SEIBU PRINCE CLUB 회원 ¥7,500, 리프트권이 포함된 삿포로 출발 스키 버스도 정리했습니다.",
       "/ko/guides/attractions/tomamu-ice-village":
@@ -1481,6 +1490,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/niseko-ski-tours",
           "/th/guides/attractions/niseko-lift-ticket",
           "/th/guides/attractions/furano-lift-ticket",
+          "/th/guides/attractions/sapporo-teine-lift-ticket",
           "/th/guides/attractions/tomamu-ice-village",
           "/th/guides/attractions/zao-snow-monsters-tour",
           "/th/guides/attractions/hokkaido-7-day-itinerary",
@@ -1643,6 +1653,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "รถรับส่งสนามบินชิโตเสะ คลาสสกี การเลือกสี่พื้นที่ และทัวร์สกีจากซัปโปโร",
       "/th/guides/attractions/niseko-lift-ticket":
         "Niseko United All Mountain Pass วันละ ¥13,500 ช่วงไฮซีซัน ¥12,600 ช่วงปกติ บัตร Hirafu + Hanazono ¥12,500 พร้อมราคาเด็ก สกีกลางคืน และการซื้อออนไลน์",
+      "/th/guides/attractions/sapporo-teine-lift-ticket":
+        "บัตรลิฟต์สกีซัปโปโร เทเนะ ลานสกีในเมืองซัปโปโร 2026-27 ผู้ใหญ่วันละ ¥9,800 ที่เคาน์เตอร์ หรือ ¥8,800 ออนไลน์ (19 ธ.ค.–7 มี.ค.) 65 ปีขึ้นไปและ 13–18 ปี ¥8,500 เด็ก 4–12 ปี ¥6,500 อายุ 3 ปีหรือต่ำกว่าฟรี บัตรกลางคืน 16:00–20:00 ¥3,900 (ออนไลน์ ¥2,900) และแพ็กเกจรถบัสพร้อมบัตรลิฟต์สกีจากใจกลางซัปโปโร",
       "/th/guides/attractions/furano-lift-ticket":
         "บัตรลิฟต์สกีฟูราโนะ ผู้ใหญ่วันละ ¥9,000 ช่วงฤดูกาลปกติ (5 ธ.ค.–22 มี.ค.) ต้นฤดูกาลและฤดูใบไม้ผลิ ¥7,500 อายุ 60 ปีขึ้นไปจ่ายน้อยกว่า ¥500 เด็กไม่เกินชั้นประถมฟรี บัตร 4 ชั่วโมง ¥8,200 กลางคืน ¥3,100/¥3,900 สมาชิก SEIBU PRINCE CLUB ¥7,500 และรถบัสสกีจากซัปโปโรพร้อมบัตรลิฟต์สกี",
       "/th/guides/attractions/tomamu-ice-village":
