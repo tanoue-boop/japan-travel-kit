@@ -171,7 +171,7 @@ const copy: CurrencyExchangeCopy = {
         <a href={WISE_URL} target="_blank" rel={WISE_REL}>บัตร Wise</a> ตัวเลขของ Revolut มาจาก{" "}
         <Link href="/guides/money/revolut-card-japan" hrefLang="en" style={L}>คู่มือบัตร Revolut ในญี่ปุ่น{EN}</Link> ({REV}) ตู้ ATM ที่รองรับบัตรต่างประเทศมีที่ไหนบ้าง
         ดูได้ใน{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>คู่มือ ATM ในญี่ปุ่น{EN}</Link> ส่วนควรพกบัตรไหน ดูได้ใน{" "}
+        <Link href="/th/guides/money/atms-in-japan" style={L}>คู่มือ ATM ในญี่ปุ่น</Link> ส่วนควรพกบัตรไหน ดูได้ใน{" "}
         <Link href="/th/guides/money/best-travel-card-japan" style={L}>บัตรเที่ยวญี่ปุ่น บัตรไหนดี</Link>
       </>
     ),
@@ -358,7 +358,7 @@ const copy: CurrencyExchangeCopy = {
     { href: "/th/guides/money/how-much-yen-to-bring-japan", title: "เที่ยวญี่ปุ่น แลกเงินเยนเท่าไหร่ วันละ ¥3,000–¥5,000" },
     { href: "/guides/money/cash-vs-card-japan", title: `เงินสดหรือบัตรในญี่ปุ่น 2026: ที่ไหนใช้บัตรได้ ที่ไหนต้องใช้เงินเยน${EN}` },
     { href: "/th/guides/money/best-travel-card-japan", title: "เที่ยวญี่ปุ่นใช้บัตรไหนดี 2026: ออสเตรเลีย สหราชอาณาจักร สหรัฐอเมริกา" },
-    { href: "/guides/money/atms-in-japan", title: `ATM ในญี่ปุ่น: บัตรต่างประเทศและค่าธรรมเนียม 2026${EN}` },
+    { href: "/th/guides/money/atms-in-japan", title: "ถอนเงินที่ญี่ปุ่น ATM 2026: ค่าธรรมเนียม" },
     { href: "/guides/money/tokyo-trip-cost", title: `ค่าใช้จ่ายเที่ยวโตเกียว 2026: ต่อวัน 5 วัน และ 7 วัน${EN}` },
     { href: "/guides/money", title: `คู่มือเงินและการชำระเงินในญี่ปุ่นทั้งหมด${EN}` },
   ],

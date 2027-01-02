@@ -8,6 +8,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { wiseLink, WISE_REL, WISE_CARD_URL } from "../../../lib/wise-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 const WISE_CARD_CTA = wiseLink("atms-in-japan", WISE_CARD_URL);
 
@@ -268,6 +269,7 @@ export default function AtmsInJapanPage({ updated }: { updated: PageUpdated }) {
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/money/atms-in-japan" />
+        {hreflangLinks("/guides/money/atms-in-japan")}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/money/atms-in-japan" />

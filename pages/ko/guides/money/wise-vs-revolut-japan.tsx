@@ -235,7 +235,7 @@ const copy: WiseVsRevolutCopy = {
       <>
         ATM 자체 수수료는 두 카드 모두 별도이므로, 어느 카드든 여러 번 나누기보다 한 번에 많은 금액을 인출하는 편이 유리합니다. 인출 1회 한도는 세븐은행이
         ¥100,000(마그네틱 띠로 인식하면 ¥30,000), 유초은행이 ¥50,000입니다. 해외 발급 카드를 이용할 수 있는 ATM 네트워크는{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>일본 ATM 가이드{EN}</Link>에서, 무료 한도에 맞춰 인출 금액을 정하는
+        <Link href="/ko/guides/money/atms-in-japan" style={L}>일본 ATM 가이드</Link>에서, 무료 한도에 맞춰 인출 금액을 정하는
         방법은 <Link href="/ko/guides/money/how-much-yen-to-bring-japan" style={L}>일본 여행 엔화 환전 얼마</Link> 가이드에서 확인할 수 있습니다. 미국, 호주,
         일본에서 발급한 Wise 카드의 무료 한도는{" "}
         <Link href="/ko/guides/money/wise-card-japan" style={L}>일본에서 Wise 카드</Link> 가이드를 보세요.
@@ -363,7 +363,7 @@ const copy: WiseVsRevolutCopy = {
     { href: "/ko/guides/money/wise-card-japan", title: "와이즈 카드 일본 2026: 세븐일레븐 ATM 수수료·무료 한도" },
     { href: "/guides/money/revolut-card-japan", title: `일본에서 Revolut을 쓸 수 있을까? 수수료와 ATM 2026${EN}` },
     { href: "/ko/guides/money/best-travel-card-japan", title: "일본 여행 카드 추천 2026: 호주·영국·미국별 정리" },
-    { href: "/guides/money/atms-in-japan", title: `일본 ATM: 해외 발급 카드와 수수료 2026${EN}` },
+    { href: "/ko/guides/money/atms-in-japan", title: "일본 ATM 출금 2026: 세븐은행·유초은행 수수료·한도" },
     { href: "/ko/guides/money/how-much-yen-to-bring-japan", title: "일본 여행 엔화 환전 얼마? 현금 하루 ¥3,000~¥5,000" },
     { href: "/guides/money/cash-vs-card-japan", title: `일본 현금 vs 카드 2026: 카드를 쓸 수 있는 곳과 현금이 필요한 곳${EN}` },
     { href: "/ko/guides/money/currency-exchange-japan", title: "일본 환전 어디서? 공항 환전소 vs ATM 수수료 2026" },

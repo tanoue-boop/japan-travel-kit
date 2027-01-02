@@ -969,6 +969,14 @@ const SEARCH_TERMS = {
   // Tokyo Disney hotels (2 Jan 2027, TR02): 도쿄 디즈니 호텔 (fun-japan.jp/ko, Naver / Google Korea),
   // 東京迪士尼飯店 (vivianexplore.tw, fun-japan.jp/tw), 东京迪士尼酒店 (Singapore / Malaysia wording),
   // โรงแรมโตเกียวดิสนีย์ (fun-japan.jp/th).
+  // ATMs in Japan (3 Jan 2027, TR02): 일본 ATM 출금 (ana.co.jp/ko, livejapan.com/ko), 日本 ATM 提款
+  // (ana.co.jp/zh/tw, livejapan.com/zh-tw), 日本 ATM 取现 (livejapan.com/zh-cn), ถอนเงินที่ญี่ปุ่น (ana.co.jp/th).
+  "/guides/money/atms-in-japan": {
+    "zh-tw": "日本 ATM 提款",
+    "zh-cn": "日本 ATM 取现",
+    ko: "일본 ATM 출금",
+    th: "ถอนเงินที่ญี่ปุ่น",
+  },
   // Contactless payment (2 Jan 2027, TR03): 일본 신용카드 터치결제 (fun-japan.jp/ko, card-gorilla),
   // 信用卡感應支付 (fun-japan.jp/tw and /hk), 非接触式支付 (zh-cn ic-cards-japan term, not 闪付),
   // จ่ายแบบแตะบัตร (fun-japan.jp/th, japan.travel/th).

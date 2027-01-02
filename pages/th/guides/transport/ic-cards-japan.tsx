@@ -637,8 +637,8 @@ export default function ThIcCardsJapanPage({ updated }: { updated: PageUpdated }
               คู่มือบัตรเที่ยวญี่ปุ่น บัตรไหนดี
             </Link>{" "}
             หากต้องการถอนเงินสดสำหรับเติมเงินที่เครื่องจำหน่ายตั๋ว โปรดดู{" "}
-            <Link href="/guides/money/atms-in-japan" style={linkStyle}>
-              ATM ในญี่ปุ่นที่รับบัตรต่างประเทศ (ภาษาอังกฤษ)
+            <Link href="/th/guides/money/atms-in-japan" style={linkStyle}>
+              ATM ในญี่ปุ่นที่รับบัตรต่างประเทศ
             </Link>
           </p>
         </section>

@@ -446,7 +446,7 @@ const copy: TravelCardCopy = {
     note: (
       <>
         sevenbank.co.jp 與 jp-bank.japanpost.jp 的海外發行卡頁面，於{CHK}確認。AEON 購物中心內的永旺銀行（AEON Bank）ATM 是第三個網路，未列入本表。機台位置請看{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>日本 ATM 指南（英文）</Link>；ATM 提領與機場、市區兌換處的比較請看{" "}
+        <Link href="/zh-tw/guides/money/atms-in-japan" style={L}>日本 ATM 指南</Link>；ATM 提領與機場、市區兌換處的比較請看{" "}
         <Link href="/zh-tw/guides/money/currency-exchange-japan" style={L}>日本換匯</Link>。
       </>
     ),
@@ -526,7 +526,7 @@ const copy: TravelCardCopy = {
     { href: "/zh-tw/guides/money/best-travel-insurance-japan", title: "日本旅遊保險推薦 2026：價格與保障比較" },
     { href: "/zh-tw/guides/money/wise-card-japan", title: "Wise 卡在日本好用嗎？2026 7-Eleven ATM 提款手續費與免費額度" },
     { href: "/guides/money/cash-vs-card-japan", title: "日本現金與刷卡 2026（英文）" },
-    { href: "/guides/money/atms-in-japan", title: "日本 ATM：外國卡與手續費 2026（英文）" },
+    { href: "/zh-tw/guides/money/atms-in-japan", title: "日本 ATM 提款 2026：7-11、郵局手續費與上限" },
     { href: "/zh-tw/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 差別與推薦" },
     { href: "/guides/money", title: "日本金錢與付款指南一覽（英文）" },
     { href: "/zh-tw/guides/money/contactless-payment-japan", title: "日本信用卡感應支付可以用嗎？2026 地鐵、JR、超商" },

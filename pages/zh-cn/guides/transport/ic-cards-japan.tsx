@@ -649,8 +649,8 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
               日本旅游银行卡推荐
             </Link>
             ；在售票机充值所需的现金，请看{" "}
-            <Link href="/guides/money/atms-in-japan" style={linkStyle}>
-              日本可用境外银行卡取现的 ATM（英文）
+            <Link href="/zh-cn/guides/money/atms-in-japan" style={linkStyle}>
+              日本可用境外银行卡取现的 ATM
             </Link>
             。
           </p>

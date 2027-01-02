@@ -478,7 +478,7 @@ const copy: TravelCardCopy = {
       <>
         sevenbank.co.jp와 jp-bank.japanpost.jp의 해외 발급 카드 페이지, {CHK} 확인. 이온몰 안의 이온은행 ATM은 세 번째 네트워크이며 이
         표에는 넣지 않았습니다. ATM 위치는{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>일본 ATM 가이드(영어)</Link>를, ATM 인출과 공항·시내 환전소의
+        <Link href="/ko/guides/money/atms-in-japan" style={L}>일본 ATM 가이드</Link>를, ATM 인출과 공항·시내 환전소의
         비교는{" "}
         <Link href="/ko/guides/money/currency-exchange-japan" style={L}>일본 환전 가이드</Link>를 보세요.
       </>
@@ -562,7 +562,7 @@ const copy: TravelCardCopy = {
     { href: "/ko/guides/money/best-travel-insurance-japan", title: "일본 여행자 보험 추천 2026: 가격·보장 비교" },
     { href: "/ko/guides/money/wise-card-japan", title: "와이즈 카드 일본 2026: 세븐일레븐 ATM 수수료·무료 한도" },
     { href: "/guides/money/cash-vs-card-japan", title: "일본 현금 vs 카드 2026(영어)" },
-    { href: "/guides/money/atms-in-japan", title: "일본 ATM: 해외 발급 카드와 수수료 2026(영어)" },
+    { href: "/ko/guides/money/atms-in-japan", title: "일본 ATM 출금 2026: 세븐은행·유초은행 수수료·한도" },
     { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 추천 2026: 스이카·파스모·이코카" },
     { href: "/guides/money", title: "일본 화폐·결제 가이드 전체(영어)" },
     { href: "/ko/guides/money/contactless-payment-japan", title: "일본 신용카드 터치결제 2026: 지하철·JR·편의점" },

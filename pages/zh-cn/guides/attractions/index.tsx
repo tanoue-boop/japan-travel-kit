@@ -202,6 +202,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/money/wise-vs-revolut-japan",
       "/zh-cn/guides/money/wise-card-japan",
       "/zh-cn/guides/money/contactless-payment-japan",
+      "/zh-cn/guides/money/atms-in-japan",
       "/zh-cn/guides/money/best-travel-card-japan",
       "/zh-cn/guides/money/how-much-yen-to-bring-japan",
     ],
@@ -422,6 +423,8 @@ const BLURBS: Record<string, string> = {
     "Wise 卡在日本能用吗：7-Eleven（Seven 银行）ATM 每次最多取现 ¥100,000，日本邮储银行 ATM ¥50,000（另收每次 ¥220）。每月 250 GBP、EUR 或 USD（澳大利亚 400 AUD）以内免费，之后收 2.69%；刷卡按中间汇率换汇约 0.4%，日元余额付款免费。实体 Suica 只能用现金充值。",
   "/zh-cn/guides/money/contactless-payment-japan":
     "日本信用卡非接触式支付：便利店和大型连锁店可用非接触式 Visa、Mastercard、JCB、Amex；2026 年 3 月 25 日起，关东 11 家铁路 729 个车站（含东京地铁全线和都营）的闸机可以直接拍卡，JR 东日本不行。东京地铁售票机不能用信用卡买普通车票；寺庙、路边摊和公交车仍需日元或交通卡。",
+  "/zh-cn/guides/money/atms-in-japan":
+    "日本 ATM 取现：境外卡可在 Seven 银行（7-Eleven）、日本邮储银行（邮局）、AEON 银行、Lawson 银行和 E-net（全家）的 ATM 取现。每次限额 Seven 银行 ¥100,000，日本邮储银行、AEON 银行和 Lawson 银行 ¥50,000；手续费日本邮储银行 ¥220，AEON 银行 2026 年 12 月 16 日起 ¥880，Seven 银行、Lawson 银行和 E-net 没有公布金额，确认前显示在屏幕上。",
   "/zh-cn/guides/money/best-travel-card-japan":
     "日本旅游银行卡推荐：多数游客选 Wise，按中间汇率换汇，ATM 每月免费取现澳大利亚 400 AUD、英国 250 GBP、美国 250 USD；英国选 Starling（境外消费和取现不收自家手续费），美国再加一张免境外交易手续费的信用卡。另列新加坡、马来西亚账户的额度和日本 ATM 手续费（日本邮政银行每次 ¥220）。",
   "/zh-cn/guides/money/how-much-yen-to-bring-japan":

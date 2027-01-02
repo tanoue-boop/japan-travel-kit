@@ -1984,6 +1984,27 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "โรงแรมโตเกียวดิสนีย์ 2026: เทียบ 16 แห่ง",
     thLabel: "โรงแรมโตเกียวดิสนีย์",
   },
+  // Added 2027-01-03 (task jtk-20270103-TR02): ATMs in Japan (837 GSC impressions in 28 days, the most-shown
+  // untranslated page), next to each language's contactless-payment-japan, wise-card-japan and
+  // how-much-yen-to-bring-japan. Titles lead with each market's phrasing, checked 3 Jan 2027: 일본 ATM 출금
+  // (ana.co.jp/ko "출금", livejapan.com/ko, myrealtrip 세븐일레븐 ATM 출금), 日本 ATM 提款 (ana.co.jp/zh/tw
+  // 提領, livejapan.com/zh-tw 提款; 7-11 and 郵局 as Taiwanese readers say them), 日本 ATM 取现
+  // (ana.co.jp/zh/cn, livejapan.com/zh-cn 取现) and ถอนเงินที่ญี่ปุ่น (ana.co.jp/th "ถอนเงิน").
+  {
+    en: "/guides/money/atms-in-japan",
+    zhTw: "/zh-tw/guides/money/atms-in-japan",
+    zhTitle: "日本 ATM 提款 2026：7-11、郵局手續費與上限",
+    zhLabel: "日本 ATM 提款",
+    zhCn: "/zh-cn/guides/money/atms-in-japan",
+    zhCnTitle: "日本 ATM 取现 2026：7-11、邮储银行手续费与限额",
+    zhCnLabel: "日本 ATM 取现",
+    ko: "/ko/guides/money/atms-in-japan",
+    koTitle: "일본 ATM 출금 2026: 세븐은행·유초은행 수수료·한도",
+    koLabel: "일본 ATM 출금",
+    th: "/th/guides/money/atms-in-japan",
+    thTitle: "ถอนเงินที่ญี่ปุ่น ATM 2026: ค่าธรรมเนียม",
+    thLabel: "ถอนเงินที่ญี่ปุ่น",
+  },
   // Added 2027-01-03 (task jtk-20270103-TR01): Getting around Osaka (Klook Osaka Metro pass booking from
   // Korea on 30 Dec and an Umeda Sky Building booking on 2 Jan; the standard city-transport search for Korean,
   // Taiwanese, Hong Kong and Thai visitors; no edition yet), paired with osaka-to-kyoto. Titles lead with each

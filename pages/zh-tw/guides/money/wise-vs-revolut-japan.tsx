@@ -228,7 +228,7 @@ const copy: WiseVsRevolutCopy = {
       <>
         兩張卡都另計 ATM 本身的手續費，所以不論用哪一張，減少提領次數、每次多領一些都比較划算。每次提領上限為 Seven Bank（7-Eleven ATM）¥100,000（使用磁條交易時為
         ¥30,000）、日本郵政銀行 ¥50,000。哪些銀行的 ATM 接受海外發行的卡片，請看{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>日本 ATM 指南{EN}</Link>；依免費額度決定提領金額，請看{" "}
+        <Link href="/zh-tw/guides/money/atms-in-japan" style={L}>日本 ATM 指南</Link>；依免費額度決定提領金額，請看{" "}
         <Link href="/zh-tw/guides/money/how-much-yen-to-bring-japan" style={L}>去日本要換多少日幣</Link>。美國、澳洲與日本發行的 Wise 卡免費額度，請看{" "}
         <Link href="/zh-tw/guides/money/wise-card-japan" style={L}>在日本使用 Wise 卡</Link>。
       </>,
@@ -340,7 +340,7 @@ const copy: WiseVsRevolutCopy = {
     { href: "/zh-tw/guides/money/wise-card-japan", title: "Wise 卡在日本好用嗎？2026 7-Eleven ATM 提款手續費與免費額度" },
     { href: "/guides/money/revolut-card-japan", title: `在日本能用 Revolut 嗎？手續費與 ATM 2026${EN}` },
     { href: "/zh-tw/guides/money/best-travel-card-japan", title: "日本旅遊信用卡推薦 2026：澳洲、英國、美國怎麼選" },
-    { href: "/guides/money/atms-in-japan", title: `日本 ATM：海外發行卡片與手續費 2026${EN}` },
+    { href: "/zh-tw/guides/money/atms-in-japan", title: "日本 ATM 提款 2026：7-11、郵局手續費與上限" },
     { href: "/zh-tw/guides/money/how-much-yen-to-bring-japan", title: "去日本要換多少日幣？每天現金 ¥3,000～¥5,000" },
     { href: "/guides/money/cash-vs-card-japan", title: `日本現金還是刷卡 2026：哪裡能刷卡、哪裡需要日幣${EN}` },
     { href: "/zh-tw/guides/money/currency-exchange-japan", title: "在日本換日幣哪裡划算？機場換匯、ATM 領日幣比較 2026" },

@@ -613,7 +613,7 @@ const copy: JapanTravelBudgetCopy = {
         공개하고, 세븐은행은 금액을 공개하지 않습니다. 어디서 어떤 환율로 환전할 수 있는지는{" "}
         <Link href="/ko/guides/money/currency-exchange-japan" style={L}>일본 환전 가이드</Link>에, 해외에서 발급받은 카드를 사용할 수 있는
         ATM과 수수료는{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>일본 ATM 가이드{EN}</Link>에, 아직 카드 결제를 받지 않는 곳은{" "}
+        <Link href="/ko/guides/money/atms-in-japan" style={L}>일본 ATM 가이드</Link>에, 아직 카드 결제를 받지 않는 곳은{" "}
         <Link href="/guides/money/cash-vs-card-japan" hrefLang="en" style={L}>현금과 카드 비교{EN}</Link>에 있습니다.
       </>,
     ],
@@ -701,7 +701,7 @@ const copy: JapanTravelBudgetCopy = {
     { href: "/guides/attractions/japan-14-day-itinerary", title: "일본 14일 여행 일정(영어)" },
     { href: "/guides/money/cash-vs-card-japan", title: "일본 현금과 카드, 어디서 무엇을 쓸까(영어)" },
     { href: "/ko/guides/money/best-travel-card-japan", title: "일본 여행 카드 추천" },
-    { href: "/guides/money/atms-in-japan", title: "일본 ATM: 해외 발급 카드와 수수료(영어)" },
+    { href: "/ko/guides/money/atms-in-japan", title: "일본 ATM 출금 2026: 세븐은행·유초은행 수수료·한도" },
     { href: "/ko/guides/money/japan-ski-travel-insurance", title: "일본 스키 여행자보험 추천" },
     { href: "/guides/money", title: "일본 화폐·결제 가이드 전체(영어)" },
   ],

@@ -228,7 +228,7 @@ const copy: WiseVsRevolutCopy = {
       <>
         日本 ATM 运营方收取的手续费另计，所以不论用哪张，减少取现次数、每次多取一些都更划算。每次取现上限为 Seven Bank ¥100,000（使用磁条交易时为
         ¥30,000）、日本邮储银行 ¥50,000。哪些 ATM 网络接受境外发行的卡，请看{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>日本 ATM 指南{EN}</Link>；按免费额度决定取现金额，请看{" "}
+        <Link href="/zh-cn/guides/money/atms-in-japan" style={L}>日本 ATM 指南</Link>；按免费额度决定取现金额，请看{" "}
         <Link href="/zh-cn/guides/money/how-much-yen-to-bring-japan" style={L}>日本旅游带多少日元现金</Link>。美国、澳大利亚和日本发行的 Wise 卡的免费额度，请看{" "}
         <Link href="/zh-cn/guides/money/wise-card-japan" style={L}>在日本使用 Wise 卡</Link>。
       </>,
@@ -340,7 +340,7 @@ const copy: WiseVsRevolutCopy = {
     { href: "/zh-cn/guides/money/wise-card-japan", title: "Wise 卡在日本能用吗？7-11 ATM 取现手续费与免费额度 2026" },
     { href: "/guides/money/revolut-card-japan", title: `在日本能用 Revolut 吗？手续费和 ATM 2026${EN}` },
     { href: "/zh-cn/guides/money/best-travel-card-japan", title: "日本旅游银行卡推荐 2026：澳大利亚、英国、美国怎么选" },
-    { href: "/guides/money/atms-in-japan", title: `日本 ATM：境外发行的卡和手续费 2026${EN}` },
+    { href: "/zh-cn/guides/money/atms-in-japan", title: "日本 ATM 取现 2026：7-11、邮储银行手续费与限额" },
     { href: "/zh-cn/guides/money/how-much-yen-to-bring-japan", title: "日本旅游带多少日元现金？每天 ¥3,000～¥5,000" },
     { href: "/guides/money/cash-vs-card-japan", title: `日本用现金还是刷卡 2026：哪里能刷卡、哪里需要日元${EN}` },
     { href: "/zh-cn/guides/money/currency-exchange-japan", title: "日元兑换哪里划算？日本机场兑换 vs ATM 取现 2026" },

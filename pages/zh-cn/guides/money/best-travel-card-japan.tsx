@@ -445,7 +445,7 @@ const copy: TravelCardCopy = {
     note: (
       <>
         sevenbank.co.jp 和 jp-bank.japanpost.jp 的境外发行卡页面，于{CHK}核实。AEON 购物中心内的永旺银行（AEON Bank）ATM 是第三个网络，未列入本表。机器位置请看{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>日本 ATM 指南（英文）</Link>；ATM 取现与机场、市区兑换处的比较请看{" "}
+        <Link href="/zh-cn/guides/money/atms-in-japan" style={L}>日本 ATM 指南</Link>；ATM 取现与机场、市区兑换处的比较请看{" "}
         <Link href="/zh-cn/guides/money/currency-exchange-japan" style={L}>日本换汇</Link>。
       </>
     ),
@@ -525,7 +525,7 @@ const copy: TravelCardCopy = {
     { href: "/zh-cn/guides/money/best-travel-insurance-japan", title: "日本旅游保险推荐 2026：价格与保障比较" },
     { href: "/zh-cn/guides/money/wise-card-japan", title: "Wise 卡在日本能用吗？7-11 ATM 取现手续费与免费额度 2026" },
     { href: "/guides/money/cash-vs-card-japan", title: "日本现金与刷卡 2026（英文）" },
-    { href: "/guides/money/atms-in-japan", title: "日本 ATM：外国卡与手续费 2026（英文）" },
+    { href: "/zh-cn/guides/money/atms-in-japan", title: "日本 ATM 取现 2026：7-11、邮储银行手续费与限额" },
     { href: "/zh-cn/guides/transport/ic-cards-japan", title: "ICOCA 退卡手续费 ¥220？关西机场怎么退｜日本交通卡 2026" },
     { href: "/guides/money", title: "日本货币与付款指南一览（英文）" },
     { href: "/zh-cn/guides/money/contactless-payment-japan", title: "日本能用信用卡非接触式支付吗？2026 地铁、JR、便利店" },

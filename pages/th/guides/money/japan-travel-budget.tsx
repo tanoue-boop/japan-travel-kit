@@ -330,7 +330,7 @@ const copy: JapanTravelBudgetCopy = {
     h2: "ไปญี่ปุ่นควรพกเงินเยนเท่าไหร่",
     paras: [
       <>พกเงินสดน้อยกว่าที่คิด และไม่ต้องถอนบ่อยอย่างที่คิด ค่าใช้จ่ายในหน้านี้แบ่งได้ชัดเจน บัตรโดยสาร ค่าเข้าชม อินเทอร์เน็ตมือถือ และโรงแรมซื้อออนไลน์เป็นสกุลเงินของคุณได้ทั้งหมดก่อนเดินทาง เงินสดจึงเหลือไว้สำหรับร้านอาหารเครือข่าย ร้านอาหารเล็ก ๆ วัด และตู้จำหน่ายเครื่องดื่มอัตโนมัติ ก็คือค่าอาหาร {B.foodSaveLowToMidHigh} บวกเผื่ออีกเล็กน้อย เงินสดต่อวันตามรูปแบบการเที่ยว พร้อมยอดรวม 3, 7 และ 14 วัน อยู่ใน<Link href="/th/guides/money/how-much-yen-to-bring-japan" style={L}>ไปญี่ปุ่นควรพกเงินเยนเท่าไหร่</Link></>,
-      <>เหตุที่ควรถอนเงินสดให้น้อยครั้ง โดยถอนครั้งละมากขึ้น คือค่าธรรมเนียมของตู้ ATM ญี่ปุ่นคิดต่อครั้ง Japan Post Bank ประกาศ ¥220 รวมภาษีต่อครั้ง ส่วน Seven Bank ไม่ได้ประกาศตัวเลขเลย คู่มือ<Link href="/th/guides/money/currency-exchange-japan" style={L}>แลกเงินในญี่ปุ่น</Link> บอกว่าแลกเงินที่ไหนและอัตราเท่าไร <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>ATM ในญี่ปุ่น{EN}</Link> บอกว่าตู้ไหนรับบัตรต่างประเทศและเก็บค่าธรรมเนียมเท่าไร และ <Link href="/guides/money/cash-vs-card-japan" hrefLang="en" style={L}>เงินสดหรือบัตร{EN}</Link> บอกว่าที่ไหนยังใช้บัตรไม่ได้</>,
+      <>เหตุที่ควรถอนเงินสดให้น้อยครั้ง โดยถอนครั้งละมากขึ้น คือค่าธรรมเนียมของตู้ ATM ญี่ปุ่นคิดต่อครั้ง Japan Post Bank ประกาศ ¥220 รวมภาษีต่อครั้ง ส่วน Seven Bank ไม่ได้ประกาศตัวเลขเลย คู่มือ<Link href="/th/guides/money/currency-exchange-japan" style={L}>แลกเงินในญี่ปุ่น</Link> บอกว่าแลกเงินที่ไหนและอัตราเท่าไร <Link href="/th/guides/money/atms-in-japan" style={L}>ATM ในญี่ปุ่น</Link> บอกว่าตู้ไหนรับบัตรต่างประเทศและเก็บค่าธรรมเนียมเท่าไร และ <Link href="/guides/money/cash-vs-card-japan" hrefLang="en" style={L}>เงินสดหรือบัตร{EN}</Link> บอกว่าที่ไหนยังใช้บัตรไม่ได้</>,
     ],
   },
   save: {
@@ -397,7 +397,7 @@ const copy: JapanTravelBudgetCopy = {
     { href: "/guides/attractions/japan-14-day-itinerary", title: "แผนเที่ยวญี่ปุ่น 14 วัน (ภาษาอังกฤษ)" },
     { href: "/guides/money/cash-vs-card-japan", title: "เงินสดหรือบัตรในญี่ปุ่น (ภาษาอังกฤษ)" },
     { href: "/th/guides/money/best-travel-card-japan", title: "บัตรเที่ยวญี่ปุ่น บัตรไหนดี" },
-    { href: "/guides/money/atms-in-japan", title: "ATM ในญี่ปุ่น: บัตรต่างประเทศและค่าธรรมเนียม (ภาษาอังกฤษ)" },
+    { href: "/th/guides/money/atms-in-japan", title: "ถอนเงินที่ญี่ปุ่น ATM 2026: ค่าธรรมเนียม" },
     { href: "/th/guides/money/japan-ski-travel-insurance", title: "ประกันเดินทาง เล่นสกี ญี่ปุ่น" },
     { href: "/guides/money", title: "คู่มือเงินและการชำระเงินในญี่ปุ่นทั้งหมด (ภาษาอังกฤษ)" },
   ],

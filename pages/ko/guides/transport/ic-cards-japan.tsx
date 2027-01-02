@@ -667,8 +667,8 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
               일본 여행 카드 추천 가이드
             </Link>
             를, 발매기에서 충전할 현금은{" "}
-            <Link href="/guides/money/atms-in-japan" style={linkStyle}>
-              해외 발급 카드를 쓸 수 있는 일본 ATM 가이드(영어)
+            <Link href="/ko/guides/money/atms-in-japan" style={linkStyle}>
+              해외 발급 카드를 쓸 수 있는 일본 ATM 가이드
             </Link>
             를 보세요.
           </p>

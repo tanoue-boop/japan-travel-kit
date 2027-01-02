@@ -222,7 +222,7 @@ const copy: JapanTravelInsuranceCopy = {
         <a href={MHLW_URL} target="_blank" rel={PLAIN_REL}>厚生劳动省</a>。
         如果可能需要先付款再理赔，请准备一些日元现金（
         <Link href="/zh-cn/guides/money/how-much-yen-to-bring-japan">日本旅游带多少日元现金</Link>）和能在日本 ATM 使用的卡（
-        <Link href="/guides/money/atms-in-japan" hrefLang="en">日本 ATM 使用说明（英文）</Link>）。
+        <Link href="/zh-cn/guides/money/atms-in-japan">日本 ATM 使用说明</Link>）。
       </>
     ),
     cta: "获取日本旅游的 SafetyWing 报价 →",

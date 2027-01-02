@@ -154,7 +154,7 @@ const copy: WiseCardCopy = {
         最後確認：{D.seven} ·{" "}
         <a href={SEVEN_BANK_EN_URL} {...X} style={LA}>Seven 銀行：以海外卡片提領現金</a> ·{" "}
         <a href={WISE_CARD_FEES_GB_URL} {...X} style={LA}>Wise 卡片收費（英國）</a>。其他 ATM 與限額請看{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={LA}>日本可用海外卡片的 ATM{EN}</Link>。
+        <Link href="/zh-tw/guides/money/atms-in-japan" style={LA}>日本可用海外卡片的 ATM</Link>。
       </>
     ),
     cta: "申辦可在 7-Eleven ATM 使用的 Wise 卡 →",
@@ -340,7 +340,7 @@ const copy: WiseCardCopy = {
         <a href={JAPAN_POST_URL} {...X} style={LA}>日本郵政銀行海外卡片</a>。營業時間也不同：Seven 銀行的 Visa 與 Mastercard 服務為 00:00–24:00；日本郵政銀行
         ATM 週一至週六 07:00–23:00、週日與國定假日 07:00–21:00，設在 FamilyMart 的機台為 00:05–23:55。哪些機台在哪裡、卡片被拒時怎麼辦，請看同時介紹
         AEON 銀行與 Lawson 銀行的{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={LA}>日本可用海外卡片的 ATM{EN}</Link>。
+        <Link href="/zh-tw/guides/money/atms-in-japan" style={LA}>日本可用海外卡片的 ATM</Link>。
       </>
     ),
   },
@@ -501,7 +501,7 @@ const copy: WiseCardCopy = {
       </>,
       <>
         哪些機台接受海外卡片、卡片被拒時怎麼辦，請看本站的{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={LR}>日本 ATM 指南{EN}</Link>；哪些地方能刷卡，請看{" "}
+        <Link href="/zh-tw/guides/money/atms-in-japan" style={LR}>日本 ATM 指南</Link>；哪些地方能刷卡，請看{" "}
         <Link href="/guides/money/cash-vs-card-japan" hrefLang="en" style={LR}>現金與刷卡指南{EN}</Link>。
       </>,
       <>
@@ -520,7 +520,7 @@ const copy: WiseCardCopy = {
     { href: "/zh-tw/guides/money/how-much-yen-to-bring-japan", title: "去日本要換多少日幣？每天現金 ¥3,000～¥5,000" },
     { href: "/zh-tw/guides/money/wise-vs-revolut-japan", title: "Wise vs Revolut 日本旅遊比較 2026：多幣卡怎麼選" },
     { href: "/zh-tw/guides/money/best-travel-card-japan", title: "日本旅遊信用卡推薦 2026：澳洲、英國、美國怎麼選" },
-    { href: "/guides/money/atms-in-japan", title: `日本 ATM：海外卡片與手續費 2026${EN}` },
+    { href: "/zh-tw/guides/money/atms-in-japan", title: "日本 ATM 提款 2026：7-11、郵局手續費與上限" },
     { href: "/guides/money/cash-vs-card-japan", title: `日本現金還是刷卡 2026：能刷卡與需要日幣的地方${EN}` },
     { href: "/guides/money/revolut-card-japan", title: `在日本能用 Revolut 嗎？手續費與 ATM 2026${EN}` },
   ],

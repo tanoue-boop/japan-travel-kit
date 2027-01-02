@@ -634,8 +634,8 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
               日本旅遊信用卡推薦
             </Link>
             ；在售票機儲值所需的現金，請看{" "}
-            <Link href="/guides/money/atms-in-japan" style={linkStyle}>
-              日本可用外國卡提款的 ATM（英文）
+            <Link href="/zh-tw/guides/money/atms-in-japan" style={linkStyle}>
+              日本可用外國卡提款的 ATM
             </Link>
             。
           </p>

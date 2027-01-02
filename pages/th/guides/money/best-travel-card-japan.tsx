@@ -489,7 +489,7 @@ const copy: TravelCardCopy = {
       <>
         หน้าข้อมูลสำหรับบัตรที่ออกในต่างประเทศของ sevenbank.co.jp และ jp-bank.japanpost.jp ตรวจสอบเมื่อ {CHK} ATM ของ AEON Bank ในห้าง AEON เป็นเครือข่ายที่สาม
         ไม่ได้อยู่ในตารางนี้ ตำแหน่งของเครื่องดูได้ที่คู่มือ{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>ATM ในญี่ปุ่น (ภาษาอังกฤษ)</Link> ส่วนการเทียบการถอนเงินจาก ATM กับเคาน์เตอร์แลกเงินที่สนามบินและในเมือง ดูที่{" "}
+        <Link href="/th/guides/money/atms-in-japan" style={L}>ATM ในญี่ปุ่น</Link> ส่วนการเทียบการถอนเงินจาก ATM กับเคาน์เตอร์แลกเงินที่สนามบินและในเมือง ดูที่{" "}
         <Link href="/th/guides/money/currency-exchange-japan" style={L}>แลกเงินในญี่ปุ่น</Link>
       </>
     ),
@@ -577,7 +577,7 @@ const copy: TravelCardCopy = {
     { href: "/th/guides/money/best-travel-insurance-japan", title: "ประกันเดินทางญี่ปุ่น 2026: ที่ไหนดี เทียบราคา" },
     { href: "/th/guides/money/wise-card-japan", title: "บัตร Wise ใช้ที่ญี่ปุ่นได้ไหม 2026: กดเงิน ATM 7-Eleven ค่าธรรมเนียม" },
     { href: "/guides/money/cash-vs-card-japan", title: "เงินสดหรือบัตรในญี่ปุ่น 2026 (ภาษาอังกฤษ)" },
-    { href: "/guides/money/atms-in-japan", title: "ATM ในญี่ปุ่น: บัตรที่ออกในต่างประเทศและค่าธรรมเนียม 2026 (ภาษาอังกฤษ)" },
+    { href: "/th/guides/money/atms-in-japan", title: "ถอนเงินที่ญี่ปุ่น ATM 2026: ค่าธรรมเนียม" },
     { href: "/th/guides/transport/ic-cards-japan", title: "บัตร Suica PASMO ICOCA TOICA ต่างกันยังไง: บัตร IC ญี่ปุ่น 2026" },
     { href: "/guides/money", title: "คู่มือเงินและการชำระเงินในญี่ปุ่นทั้งหมด (ภาษาอังกฤษ)" },
     { href: "/th/guides/money/contactless-payment-japan", title: "จ่ายแบบแตะบัตรญี่ปุ่น 2026: รถไฟ JR ร้านค้า" },

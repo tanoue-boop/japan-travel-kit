@@ -228,7 +228,7 @@ const copy: JapanTravelInsuranceCopy = {
         <a href={TMG_INSURANCE_URL} target="_blank" rel={PLAIN_REL}>รัฐบาลกรุงโตเกียว ประกันสุขภาพ</a> และ{" "}
         <a href={MHLW_URL} target="_blank" rel={PLAIN_REL}>กระทรวงสาธารณสุขญี่ปุ่น</a> หากอาจต้องสำรองจ่ายก่อนแล้วจึงยื่นเคลมภายหลัง ควรพกเงินสดสกุลเยนติดตัวไว้ด้วย (
         <Link href="/th/guides/money/how-much-yen-to-bring-japan">เที่ยวญี่ปุ่น แลกเงินเยนเท่าไหร่</Link>) และบัตรที่ใช้กับตู้ ATM ในญี่ปุ่นได้ (
-        <Link href="/guides/money/atms-in-japan" hrefLang="en">ตู้ ATM ในญี่ปุ่น (ภาษาอังกฤษ)</Link>)
+        <Link href="/th/guides/money/atms-in-japan">ตู้ ATM ในญี่ปุ่น</Link>)
       </>
     ),
     cta: "ขอใบเสนอราคา SafetyWing สำหรับญี่ปุ่น →",

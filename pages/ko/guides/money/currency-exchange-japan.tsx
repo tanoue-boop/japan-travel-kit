@@ -171,7 +171,7 @@ const copy: CurrencyExchangeCopy = {
         <a href={WISE_URL} target="_blank" rel={WISE_REL}>Wise 카드</a>. Revolut 수치는{" "}
         <Link href="/guides/money/revolut-card-japan" hrefLang="en" style={L}>일본에서 Revolut 카드{EN}</Link> 가이드({REV} 확인)의
         수치입니다. 해외 발급 카드를 사용할 수 있는 ATM과 위치는{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>일본 ATM 가이드{EN}</Link>에, 어떤 카드를 가져갈지는{" "}
+        <Link href="/ko/guides/money/atms-in-japan" style={L}>일본 ATM 가이드</Link>에, 어떤 카드를 가져갈지는{" "}
         <Link href="/ko/guides/money/best-travel-card-japan" style={L}>일본 여행 카드 추천</Link>에 있습니다.
       </>
     ),
@@ -363,7 +363,7 @@ const copy: CurrencyExchangeCopy = {
     { href: "/ko/guides/money/how-much-yen-to-bring-japan", title: "일본 여행 엔화 환전 얼마? 현금 하루 ¥3,000~¥5,000" },
     { href: "/guides/money/cash-vs-card-japan", title: `일본 현금 vs 카드 2026: 카드를 쓸 수 있는 곳과 현금이 필요한 곳${EN}` },
     { href: "/ko/guides/money/best-travel-card-japan", title: "일본 여행 카드 추천 2026: 호주·영국·미국별 정리" },
-    { href: "/guides/money/atms-in-japan", title: `일본 ATM: 해외 발급 카드와 수수료 2026${EN}` },
+    { href: "/ko/guides/money/atms-in-japan", title: "일본 ATM 출금 2026: 세븐은행·유초은행 수수료·한도" },
     { href: "/guides/money/tokyo-trip-cost", title: `도쿄 여행 경비 2026: 하루, 5일, 7일 합계${EN}` },
     { href: "/guides/money", title: `일본 화폐·결제 가이드 전체${EN}` },
   ],

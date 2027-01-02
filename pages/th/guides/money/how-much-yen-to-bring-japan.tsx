@@ -416,7 +416,7 @@ const copy: YenCopy = {
     atmNote: (
       <>
         แหล่งข้อมูล: sevenbank.co.jp/intlcard/service.html และ jp-bank.japanpost.jp/en/ias/ ({D.atm}) ส่วน E-net และ Lawson Bank ตามที่ตรวจสอบสำหรับ{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>ATM ในญี่ปุ่น (ภาษาอังกฤษ)</Link>{" "}
+        <Link href="/th/guides/money/atms-in-japan" style={L}>ATM ในญี่ปุ่น</Link>{" "}
         ({D.atmGuide}) ซึ่งมีข้อมูลแบรนด์บัตรที่รับและกรณีของ AEON Bank ด้วย วงเงินต่อวันและค่าธรรมเนียมของธนาคารคุณเองคิดเพิ่มจากของตู้
       </>
     ),
@@ -429,7 +429,7 @@ const copy: YenCopy = {
         วงเงินฟรีและค่าธรรมเนียมส่วนที่เกินต่างกันตามประเทศที่ลงทะเบียนบัญชี ตัวเลขจึงอยู่ในคู่มือที่ตรวจสอบไว้:{" "}
         <Link href="/th/guides/money/wise-card-japan" style={L}>บัตร Wise ในญี่ปุ่น</Link>{" "}
         สำหรับวงเงินและ ATM ญี่ปุ่นที่รับบัตร และ{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>ATM ในญี่ปุ่น (ภาษาอังกฤษ)</Link>{" "}
+        <Link href="/th/guides/money/atms-in-japan" style={L}>ATM ในญี่ปุ่น</Link>{" "}
         สำหรับค่าธรรมเนียม เวลาให้บริการ และวงเงินของ 5 เครือข่าย กฎข้อหนึ่งใช้ได้ไม่ว่าจะพกบัตรอะไร: การกดเงินสดด้วยบัตรเครดิตคือการเบิกเงินสดล่วงหน้า ซึ่งปกติมีค่าธรรมเนียมและดอกเบี้ยตั้งแต่วันแรก ให้กดเงินเยนด้วยบัตรเดบิต
       </>
     ),
@@ -508,7 +508,7 @@ const copy: YenCopy = {
     { href: "/guides/money/revolut-card-japan", title: "บัตร Revolut ในญี่ปุ่น: ค่าธรรมเนียมและ ATM 2026 (ภาษาอังกฤษ)" },
     { href: "/th/guides/money/currency-exchange-japan", title: "แลกเงินเยนที่ไหนเรทดี? แลกเงินที่ญี่ปุ่น vs ตู้ ATM 2026" },
     { href: "/guides/money/cash-vs-card-japan", title: "เงินสดหรือบัตรในญี่ปุ่น 2026 (ภาษาอังกฤษ)" },
-    { href: "/guides/money/atms-in-japan", title: "ATM ในญี่ปุ่น: บัตรต่างประเทศและค่าธรรมเนียม 2026 (ภาษาอังกฤษ)" },
+    { href: "/th/guides/money/atms-in-japan", title: "ถอนเงินที่ญี่ปุ่น ATM 2026: ค่าธรรมเนียม" },
     { href: "/th/guides/money/japan-travel-budget", title: "เที่ยวญี่ปุ่น งบเท่าไหร่ 2026: ค่าใช้จ่ายต่อวันและค่าเดินทาง" },
     { href: "/th/guides/money/wise-card-japan", title: "บัตร Wise ใช้ที่ญี่ปุ่นได้ไหม 2026: กดเงิน ATM 7-Eleven ค่าธรรมเนียม" },
     { href: "/th/guides/transport/ic-cards-japan", title: "บัตร IC ญี่ปุ่น 2026: Suica, PASMO และ ICOCA" },

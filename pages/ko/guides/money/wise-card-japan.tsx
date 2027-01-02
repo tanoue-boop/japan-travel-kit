@@ -160,7 +160,7 @@ const copy: WiseCardCopy = {
         마지막 확인: {D.seven} ·{" "}
         <a href={SEVEN_BANK_EN_URL} {...X} style={LA}>세븐은행: 해외 발급 카드로 현금 인출</a> ·{" "}
         <a href={WISE_CARD_FEES_GB_URL} {...X} style={LA}>Wise 카드 수수료(영국)</a>. 다른 ATM과 한도는{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={LA}>해외 발급 카드를 쓸 수 있는 일본 ATM{EN}</Link>에서 비교했습니다.
+        <Link href="/ko/guides/money/atms-in-japan" style={LA}>해외 발급 카드를 쓸 수 있는 일본 ATM</Link>에서 비교했습니다.
       </>
     ),
     cta: "세븐일레븐 ATM용 Wise 카드 만들기 →",
@@ -357,7 +357,7 @@ const copy: WiseCardCopy = {
         <a href={JAPAN_POST_URL} {...X} style={LA}>유초은행 해외 발급 카드</a>. 이용 시간도 다릅니다. 세븐은행의 Visa·Mastercard 서비스는
         00:00~24:00입니다. 유초은행 ATM은 월~토 07:00~23:00, 일요일·공휴일 07:00~21:00이며, 패밀리마트 매장의 유초은행 ATM은
         00:05~23:55입니다. 어느 ATM이 어디에 있는지, 카드가 거절되면 어떻게 하는지는 이온은행과 로손은행까지 함께 다룬{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={LA}>해외 발급 카드를 쓸 수 있는 일본 ATM{EN}</Link>을 보세요.
+        <Link href="/ko/guides/money/atms-in-japan" style={LA}>해외 발급 카드를 쓸 수 있는 일본 ATM</Link>을 보세요.
       </>
     ),
   },
@@ -534,7 +534,7 @@ const copy: WiseCardCopy = {
       </>,
       <>
         해외 발급 카드를 받는 ATM과 카드가 거절됐을 때 대처법은{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={LR}>일본 ATM 가이드{EN}</Link>를, 카드를 쓸 수 있는 곳은{" "}
+        <Link href="/ko/guides/money/atms-in-japan" style={LR}>일본 ATM 가이드</Link>를, 카드를 쓸 수 있는 곳은{" "}
         <Link href="/guides/money/cash-vs-card-japan" hrefLang="en" style={LR}>현금 vs 카드 가이드{EN}</Link>를 보세요.
       </>,
       <>
@@ -555,7 +555,7 @@ const copy: WiseCardCopy = {
     { href: "/ko/guides/money/how-much-yen-to-bring-japan", title: "일본 여행 엔화 환전 얼마? 현금 하루 ¥3,000~¥5,000" },
     { href: "/ko/guides/money/wise-vs-revolut-japan", title: "와이즈 레볼루트 비교 2026: 일본 여행 트래블카드" },
     { href: "/ko/guides/money/best-travel-card-japan", title: "일본 여행 카드 추천 2026: 호주·영국·미국별 정리" },
-    { href: "/guides/money/atms-in-japan", title: `일본 ATM: 해외 발급 카드와 수수료 2026${EN}` },
+    { href: "/ko/guides/money/atms-in-japan", title: "일본 ATM 출금 2026: 세븐은행·유초은행 수수료·한도" },
     { href: "/guides/money/cash-vs-card-japan", title: `일본 현금 vs 카드 2026: 카드를 쓸 수 있는 곳과 현금이 필요한 곳${EN}` },
     { href: "/guides/money/revolut-card-japan", title: `일본에서 Revolut을 쓸 수 있을까? 수수료와 ATM 2026${EN}` },
   ],

@@ -415,7 +415,7 @@ const copy: YenCopy = {
     atmNote: (
       <>
         来源：sevenbank.co.jp/intlcard/service.html 与 jp-bank.japanpost.jp/en/ias/（{D.atm}）；E-net 与 Lawson 银行为
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>日本 ATM 攻略（英文）</Link>
+        <Link href="/zh-cn/guides/money/atms-in-japan" style={L}>日本 ATM 攻略</Link>
         核实的内容（{D.atmGuide}），该攻略也整理了受理的卡品牌与 AEON 银行的情况。除了机器的手续费，还要加上你自己银行的每日上限与手续费。
       </>
     ),
@@ -427,7 +427,7 @@ const copy: YenCopy = {
       <>
         免费额度与超出后的费用因账户注册国家而不同，因此数字整理在核实过的攻略中：额度与哪些日本 ATM 受理 Wise 卡，见
         <Link href="/zh-cn/guides/money/wise-card-japan" style={L}>在日本使用 Wise 卡</Link>；五个网络的手续费、营业时间与上限，见
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>日本 ATM 攻略（英文）</Link>。不论带什么卡，都有一条规则：用信用卡取现属于预借现金，通常有手续费，而且从第一天起计息。日元请用借记卡取现。
+        <Link href="/zh-cn/guides/money/atms-in-japan" style={L}>日本 ATM 攻略</Link>。不论带什么卡，都有一条规则：用信用卡取现属于预借现金，通常有手续费，而且从第一天起计息。日元请用借记卡取现。
       </>
     ),
   },
@@ -502,7 +502,7 @@ const copy: YenCopy = {
     { href: "/guides/money/revolut-card-japan", title: "在日本使用 Revolut：手续费与 ATM 2026（英文）" },
     { href: "/zh-cn/guides/money/currency-exchange-japan", title: "日元兑换哪里划算？日本机场兑换 vs ATM 取现 2026" },
     { href: "/guides/money/cash-vs-card-japan", title: "日本现金与银行卡 2026（英文）" },
-    { href: "/guides/money/atms-in-japan", title: "日本 ATM：境外发行的卡与手续费 2026（英文）" },
+    { href: "/zh-cn/guides/money/atms-in-japan", title: "日本 ATM 取现 2026：7-11、邮储银行手续费与限额" },
     { href: "/zh-cn/guides/money/japan-travel-budget", title: "去日本旅游要多少钱？2026 日本旅游预算与每天费用" },
     { href: "/zh-cn/guides/money/wise-card-japan", title: "Wise 卡在日本能用吗？7-11 ATM 取现手续费与免费额度 2026" },
     { href: "/zh-cn/guides/transport/ic-cards-japan", title: "日本交通 IC 卡 2026：Suica、PASMO 与 ICOCA" },

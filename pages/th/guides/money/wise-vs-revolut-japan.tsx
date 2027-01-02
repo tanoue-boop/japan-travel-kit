@@ -233,7 +233,7 @@ const copy: WiseVsRevolutCopy = {
       <>
         ค่าธรรมเนียมของตู้ ATM เองแยกต่างหากสำหรับบัตรทั้งสองใบ การถอนให้น้อยครั้งแต่ครั้งละมากขึ้นจึงช่วยประหยัดได้กับบัตรทั้งสองใบ Seven Bank ให้ถอนได้ ¥100,000 ต่อครั้ง
         (¥30,000 หากอ่านแถบแม่เหล็ก) และ Japan Post Bank ¥50,000 เครือข่าย ATM ที่รับบัตรต่างประเทศดูได้ใน{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>คู่มือ ATM ในญี่ปุ่น{EN}</Link> ส่วนการวางแผนถอนเงินสดให้ไม่เกินวงเงินฟรี ดู{" "}
+        <Link href="/th/guides/money/atms-in-japan" style={L}>คู่มือ ATM ในญี่ปุ่น</Link> ส่วนการวางแผนถอนเงินสดให้ไม่เกินวงเงินฟรี ดู{" "}
         <Link href="/th/guides/money/how-much-yen-to-bring-japan" style={L}>เที่ยวญี่ปุ่น แลกเงินเยนเท่าไหร่</Link> วงเงินถอนเงินสดฟรีของบัตร Wise
         ที่ออกในสหรัฐอเมริกา ออสเตรเลีย และญี่ปุ่น ดูได้ใน{" "}
         <Link href="/th/guides/money/wise-card-japan" style={L}>คู่มือบัตร Wise ในญี่ปุ่น</Link>
@@ -358,7 +358,7 @@ const copy: WiseVsRevolutCopy = {
     { href: "/th/guides/money/wise-card-japan", title: "บัตร Wise ใช้ที่ญี่ปุ่นได้ไหม 2026: กดเงิน ATM 7-Eleven ค่าธรรมเนียม" },
     { href: "/guides/money/revolut-card-japan", title: `ใช้ Revolut ในญี่ปุ่นได้ไหม? ค่าธรรมเนียมและ ATM 2026${EN}` },
     { href: "/th/guides/money/best-travel-card-japan", title: "บัตรเที่ยวญี่ปุ่น บัตรไหนดี 2026: ออสเตรเลีย อังกฤษ อเมริกา" },
-    { href: "/guides/money/atms-in-japan", title: `ATM ในญี่ปุ่น: บัตรต่างประเทศและค่าธรรมเนียม 2026${EN}` },
+    { href: "/th/guides/money/atms-in-japan", title: "ถอนเงินที่ญี่ปุ่น ATM 2026: ค่าธรรมเนียม" },
     { href: "/th/guides/money/how-much-yen-to-bring-japan", title: "เที่ยวญี่ปุ่น แลกเงินเยนเท่าไหร่ วันละ ¥3,000–¥5,000" },
     { href: "/guides/money/cash-vs-card-japan", title: `เงินสดหรือบัตรในญี่ปุ่น 2026: ที่ไหนใช้บัตรได้ ที่ไหนต้องใช้เงินเยน${EN}` },
     { href: "/th/guides/money/currency-exchange-japan", title: "แลกเงินเยนที่ไหนเรทดี? แลกเงินที่ญี่ปุ่น vs ตู้ ATM 2026" },

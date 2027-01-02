@@ -161,7 +161,7 @@ const copy: WiseCardCopy = {
         ตรวจสอบล่าสุด: {D.seven} ·{" "}
         <a href={SEVEN_BANK_EN_URL} {...X} style={LA}>Seven Bank: ถอนเงินสดด้วยบัตรต่างประเทศ</a> ·{" "}
         <a href={WISE_CARD_FEES_GB_URL} {...X} style={LA}>ค่าธรรมเนียมบัตร Wise (สหราชอาณาจักร)</a> ตู้ ATM อื่นและวงเงินดูได้ที่{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={LA}>ตู้ ATM ในญี่ปุ่นที่รับบัตรต่างประเทศ{EN}</Link>
+        <Link href="/th/guides/money/atms-in-japan" style={LA}>ตู้ ATM ในญี่ปุ่นที่รับบัตรต่างประเทศ</Link>
       </>
     ),
     cta: "สมัครบัตร Wise สำหรับตู้ ATM 7-Eleven →",
@@ -356,7 +356,7 @@ const copy: WiseCardCopy = {
         <a href={JAPAN_POST_URL} {...X} style={LA}>Japan Post Bank สำหรับบัตรต่างประเทศ</a> เวลาให้บริการก็ต่างกัน Seven Bank ให้บริการ Visa และ
         Mastercard 00:00–24:00 ตู้ Japan Post Bank เปิด 07:00–23:00 วันจันทร์–เสาร์ และ 07:00–21:00 วันอาทิตย์และวันหยุดนักขัตฤกษ์ ส่วนตู้ในร้าน
         FamilyMart เปิด 00:05–23:55 ภาพรวมว่าตู้ ATM แต่ละแห่งตั้งอยู่ที่ใด และต้องทำอย่างไรเมื่อบัตรถูกปฏิเสธ ดู{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={LA}>ตู้ ATM ในญี่ปุ่นที่รับบัตรต่างประเทศ{EN}</Link> ซึ่งรวม AEON Bank และ
+        <Link href="/th/guides/money/atms-in-japan" style={LA}>ตู้ ATM ในญี่ปุ่นที่รับบัตรต่างประเทศ</Link> ซึ่งรวม AEON Bank และ
         Lawson Bank ไว้ด้วย
       </>
     ),
@@ -535,7 +535,7 @@ const copy: WiseCardCopy = {
       </>,
       <>
         ตู้ไหนรับบัตรต่างประเทศ และต้องทำอย่างไรเมื่อบัตรถูกปฏิเสธ ดู{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={LR}>คู่มือตู้ ATM ในญี่ปุ่น{EN}</Link> ส่วนที่ไหนใช้บัตรได้บ้าง ดู{" "}
+        <Link href="/th/guides/money/atms-in-japan" style={LR}>คู่มือตู้ ATM ในญี่ปุ่น</Link> ส่วนที่ไหนใช้บัตรได้บ้าง ดู{" "}
         <Link href="/guides/money/cash-vs-card-japan" hrefLang="en" style={LR}>คู่มือเงินสดกับบัตร{EN}</Link>
       </>,
       <>
@@ -556,7 +556,7 @@ const copy: WiseCardCopy = {
     { href: "/th/guides/money/how-much-yen-to-bring-japan", title: "เที่ยวญี่ปุ่น แลกเงินเยนเท่าไหร่ วันละ ¥3,000–¥5,000" },
     { href: "/th/guides/money/wise-vs-revolut-japan", title: "Wise กับ Revolut ญี่ปุ่น 2026 ใบไหนคุ้มกว่า" },
     { href: "/th/guides/money/best-travel-card-japan", title: "บัตรเที่ยวญี่ปุ่น บัตรไหนดี 2026: ออสเตรเลีย อังกฤษ อเมริกา" },
-    { href: "/guides/money/atms-in-japan", title: `ตู้ ATM ในญี่ปุ่น: บัตรต่างประเทศและค่าธรรมเนียม 2026${EN}` },
+    { href: "/th/guides/money/atms-in-japan", title: "ถอนเงินที่ญี่ปุ่น ATM 2026: ค่าธรรมเนียม" },
     { href: "/guides/money/cash-vs-card-japan", title: `เงินสดหรือบัตรในญี่ปุ่น 2026: ที่ไหนใช้บัตรได้ ที่ไหนต้องใช้เงินเยน${EN}` },
     { href: "/guides/money/revolut-card-japan", title: `ใช้ Revolut ในญี่ปุ่นได้ไหม? ค่าธรรมเนียมและ ATM 2026${EN}` },
   ],

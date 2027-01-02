@@ -227,7 +227,7 @@ const copy: JapanTravelInsuranceCopy = {
         <a href={TMG_INSURANCE_URL} target="_blank" rel={PLAIN_REL}>도쿄도, 의료보험</a>,{" "}
         <a href={MHLW_URL} target="_blank" rel={PLAIN_REL}>후생노동성</a>. 먼저 결제한 뒤 보험금을 청구해야 할 수도 있다면 엔화 현금(
         <Link href="/ko/guides/money/how-much-yen-to-bring-japan">일본 여행 엔화 환전 얼마</Link>)과 일본 ATM에서 쓸 수 있는 카드(
-        <Link href="/guides/money/atms-in-japan" hrefLang="en">일본 ATM 이용법(영어)</Link>)를 챙기세요.
+        <Link href="/ko/guides/money/atms-in-japan">일본 ATM 이용법</Link>)를 챙기세요.
       </>
     ),
     cta: "일본 여행 SafetyWing 견적 받기 →",

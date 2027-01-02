@@ -487,7 +487,7 @@ const copy: YenCopy = {
     atmNote: (
       <>
         출처: sevenbank.co.jp/intlcard/service.html과 jp-bank.japanpost.jp/en/ias/({D.atm}), E-net과 로손은행은{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>일본 ATM 가이드(영어)</Link>에서 확인한 내용({D.atmGuide})이며,
+        <Link href="/ko/guides/money/atms-in-japan" style={L}>일본 ATM 가이드</Link>에서 확인한 내용({D.atmGuide})이며,
         이 가이드에는 받는 카드 브랜드와 이온은행 관련 내용도 있습니다. 기기 수수료와 별도로 본인 은행의 하루 한도와 수수료가 적용됩니다.
       </>
     ),
@@ -506,7 +506,7 @@ const copy: YenCopy = {
         ATM은{" "}
         <Link href="/ko/guides/money/wise-card-japan" style={L}>일본에서 Wise 카드</Link>, 다섯 네트워크의 수수료,
         이용 시간, 한도는{" "}
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>일본 ATM 가이드(영어)</Link>에 있습니다. 어떤 카드를 가져가든
+        <Link href="/ko/guides/money/atms-in-japan" style={L}>일본 ATM 가이드</Link>에 있습니다. 어떤 카드를 가져가든
         같은 규칙이 있습니다. 신용카드로 현금을 인출하면 현금서비스로 처리되며, 보통 수수료와 첫날부터 붙는 이자가 있습니다. 엔화는
         체크카드로 인출하세요.
       </>
@@ -610,7 +610,7 @@ const copy: YenCopy = {
     { href: "/guides/money/revolut-card-japan", title: "일본에서 Revolut 카드: 수수료와 ATM 2026(영어)" },
     { href: "/ko/guides/money/currency-exchange-japan", title: "일본 환전 어디서? 공항 환전소 vs ATM 수수료 2026" },
     { href: "/guides/money/cash-vs-card-japan", title: "일본 현금 vs 카드 2026(영어)" },
-    { href: "/guides/money/atms-in-japan", title: "일본 ATM: 해외 발급 카드와 수수료 2026(영어)" },
+    { href: "/ko/guides/money/atms-in-japan", title: "일본 ATM 출금 2026: 세븐은행·유초은행 수수료·한도" },
     { href: "/ko/guides/money/japan-travel-budget", title: "일본 여행 경비 하루 얼마? 2026 하루 예산·교통비 정리" },
     { href: "/ko/guides/money/wise-card-japan", title: "와이즈 카드 일본 2026: 세븐일레븐 ATM 수수료·무료 한도" },
     { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 추천 2026: 스이카·파스모·이코카" },

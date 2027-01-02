@@ -161,7 +161,7 @@ const copy: CurrencyExchangeCopy = {
         <a href={JAPAN_POST_URL} {...X}>日本邮储银行</a>和
         <a href={WISE_URL} target="_blank" rel={WISE_REL}>Wise 卡</a>。Revolut 的数字来自本站的
         <Link href="/guides/money/revolut-card-japan" hrefLang="en" style={L}>在日本使用 Revolut 卡{EN}</Link>（{REV}确认）。哪些 ATM 支持境外银行卡取现，以及这些 ATM 的位置，请看
-        <Link href="/guides/money/atms-in-japan" hrefLang="en" style={L}>日本 ATM 攻略{EN}</Link>；带哪张卡，请看
+        <Link href="/zh-cn/guides/money/atms-in-japan" style={L}>日本 ATM 攻略</Link>；带哪张卡，请看
         <Link href="/zh-cn/guides/money/best-travel-card-japan" style={L}>日本旅游银行卡推荐</Link>。
       </>
     ),
@@ -328,7 +328,7 @@ const copy: CurrencyExchangeCopy = {
     { href: "/zh-cn/guides/money/how-much-yen-to-bring-japan", title: "日本旅游带多少日元现金？每天 ¥3,000～¥5,000" },
     { href: "/guides/money/cash-vs-card-japan", title: `日本现金与银行卡对比 2026：哪里能刷卡、哪里要现金${EN}` },
     { href: "/zh-cn/guides/money/best-travel-card-japan", title: "日本旅游银行卡推荐 2026：澳大利亚、英国、美国怎么选" },
-    { href: "/guides/money/atms-in-japan", title: `日本 ATM：境外银行卡与手续费 2026${EN}` },
+    { href: "/zh-cn/guides/money/atms-in-japan", title: "日本 ATM 取现 2026：7-11、邮储银行手续费与限额" },
     { href: "/guides/money/tokyo-trip-cost", title: `东京旅费 2026：每天、5 天和 7 天合计${EN}` },
     { href: "/guides/money", title: `日本旅行换汇与支付攻略汇总${EN}` },
   ],
